@@ -1,0 +1,75 @@
+<?php
+
+use App\Models\Status;
+use App\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+
+class StatusSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        //
+        $exist = Status::where('slug','active')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Active',
+                'slug' => 'active',
+                'group' => 'account'
+            ]);
+        }
+
+        $exist = Status::where('slug','inactive')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Inactive',
+                'slug' => 'inactive',
+                'group' => 'account'
+            ]);
+        }
+
+        $exist = Status::where('slug','initiated')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Initiated',
+                'slug' => 'initiated',
+                'group' => 'txn'
+            ]);
+        }
+
+        $exist = Status::where('slug','success')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Success',
+                'slug' => 'success',
+                'group' => 'txn'
+            ]);
+        }
+
+
+        $exist = Status::where('slug','paid')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Paid',
+                'slug' => 'paid',
+                'group' => 'txn'
+            ]);
+        }
+
+        $exist = Status::where('slug','failed')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Failed',
+                'slug' => 'failed',
+                'group' => 'txn'
+            ]);
+        }
+
+    }
+}

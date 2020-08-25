@@ -1,0 +1,190 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Exceptions\PageException;
+use App\Http\Controllers\Controller;
+use App\Jobs\SendEmail;
+use App\Models\Company;
+use App\Models\CompanyStaff;
+use App\Models\Emailcontent;
+use App\Models\Mail;
+use App\Models\Otp;
+use App\Models\Role;
+use App\Models\Status;
+use App\Providers\RouteServiceProvider;
+use App\User;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
+
+class RegisterController extends Controller
+{
+    /*
+    |--------------------------------------------------------------------------
+    | Register Controller
+    |--------------------------------------------------------------------------
+    |
+    | This controller handles the registration of new users as well as their
+    | validation and creation. By default this controller uses a trait to
+    | provide this functionality without requiring any additional code.
+    |
+    */
+
+    use RegistersUsers;
+
+    /**
+     * Where to redirect users after registration.
+     *
+     * @var string
+     */
+    protected $redirectTo = RouteServiceProvider::HOME;
+
+    /**
+     * Create a new controller instance.
+     *
+     * @return void
+     */
+    public function __construct()
+    {
+        $this->middleware('guest');
+    }
+
+    public function signup()
+    {
+        try {
+            $data['title'] = 'Signup';
+
+            $data['signuppage'] = 'yes';
+
+            return view('auth.register')->with($data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    /**
+     * Get a validator for an incoming registration request.
+     *
+     * @param  array  $data
+     * @return \Illuminate\Contracts\Validation\Validator
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:3'],
+        ]);
+    }
+
+    /**
+     * Create a new user instance after a valid registration.
+     *
+     * @param  array  $data
+     * @return \App\User
+     */
+//    protected function create(array $data)
+//    {
+//        return User::create([
+//            'name' => $data['name'],
+//            'email' => $data['email'],
+//            'password' => Hash::make($data['password']),
+//        ]);
+//    }
+
+    protected function create(array $data)
+    {
+//            dd($data['email']);
+
+        $company_name = $data['company_name'];
+        $slug = Str::slug($company_name);
+
+        $is_company_exist = Company::where('slug',$slug)->first();
+
+        if(is_object($is_company_exist)){
+            session(['error'=>'Company already exists!, please create a new one']);
+            return back();
+        }
+
+        $insert = User::create(
+            [
+                'email' => $data['email'],
+                'firstname'=>$data['name'],
+                'phone'=>$data['phone'],
+                'role_id'=>Role::getId('hr'),
+                'password' => Hash::make($data['password']),
+            ]
+        );
+
+
+
+        if($insert){
+
+            //setup company
+            $company = new Company();
+            $company->name = $company_name;
+            $company->slug = $slug;
+            $company->phone = $data['phone'];
+            $company->domain = $data['domain'];
+//            $company->status_id = Status::getId('inactive');
+            $company->save();
+
+
+            //attach user to company
+            $company_staff = new CompanyStaff();
+            $company_staff->user_id = $insert->id;
+            $company_staff->company_id = $company->id;
+            $company_staff->save();
+
+
+            $verify_token = time().$insert->id;
+            $otp = new Otp();
+            $otp->value = $verify_token;
+            $otp->user_id = $insert->id;
+            $otp->save();
+
+            //send email
+            $mail = new Mail;
+            $mail->subject = 'Welcome to '.getConfig('app.name');
+            $mail->to = $data['email'];
+            $mail->template = 'signup';
+            $verify_link = url('email/verify',$verify_token);
+            $user_name =  $data['name'];
+
+            $msg = Emailcontent::getContent('welcome-email');
+            $msg = str_replace('{{name}}', $user_name, $msg);
+            $msg = str_replace('{{verifylink}}', $verify_link, $msg);
+
+            $mail->content = $msg;
+            $mail->save();
+
+            SendEmail::dispatch($mail);
+
+        }
+
+        session(['success'=>'Great to have you onboard, An email has been sent to you for verification…']);
+
+        return $insert;
+    }
+
+    public function register(Request $request)
+    {
+        $this->validator($request->all())->validate();
+
+        event(new Registered($user = $this->create($request->all())));
+
+        if ($response = $this->registered($request, $user)) {
+            return $response;
+        }
+
+        return $request->wantsJson()
+            ? new Response('', 201)
+            : redirect($this->redirectPath());
+
+    }
+}
