@@ -13,8 +13,14 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-$domain = '{user}.'.config('app.domain');
-Route::group(['domain' => $domain], function () {
+$domain = '{slug}.'.config('app.domain');
+Route::group(['domain' => $domain], function ($slug) {
+    //check domain
+    $domain = \App\Models\Company::where('domain',$slug)->first();
+    if(!is_object($domain)){
+        session(['error'=>'Domain does not exist!']);
+        return redirect()->away(config('app.url'));
+    }
     include_once('company.php');
 });
 
