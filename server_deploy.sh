@@ -7,7 +7,7 @@ echo "Deploying application ..."
 (php artisan down --message 'The app is being (quickly!) updated. Please try again in a minute.') || true
     # Update codebase
     git fetch origin master
-    git reset --hard origin/master
+#    git reset --hard origin/master
 
     # Install dependencies based on lock file
     # composer install --no-interaction --prefer-dist --optimize-autoloader
