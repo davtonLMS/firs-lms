@@ -6,7 +6,7 @@ echo "Deploying application ..."
 # Enter maintenance mode
 (php artisan down --message 'The app is being (quickly!) updated. Please try again in a minute.') || true
     # Update codebase
-    git fetch origin master
+    git pull origin master
 #    git reset --hard origin/master
 
     # Install dependencies based on lock file
