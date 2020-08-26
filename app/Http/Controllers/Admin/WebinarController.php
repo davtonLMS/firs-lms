@@ -55,7 +55,7 @@ class WebinarController extends Controller
         {
 
 //            $zoom = new Zoom();
-//lowkey
+//lowkeysert
 //            $response = $zoom->createWebinar();
 
             $url = 'https://login.microsoftonline.com/7aecadf6-b711-4870-8eb9-bbcfb14876d0/oauth2/v2.0/authorize?response_type=code&response_mode=query&state=12345&redirect_uri=http%3A%2F%2Fadmin.davton.local%2Fgetconsent&scope=offline_access%20user.read%20mail.read&client_id=e113d883-6e9d-4be2-b3fa-16f427494d52';
