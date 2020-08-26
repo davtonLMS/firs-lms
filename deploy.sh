@@ -10,9 +10,9 @@ git commit -m "upload new changes"
 (git push) || true
 
 #git fetch
-git checkout production
-git merge master
+#git checkout production
+#git merge master
 
-git push origin production
+git push origin master
 
-git checkout master
+#git checkout master
