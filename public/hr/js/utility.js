@@ -44,6 +44,7 @@ $(document).ready(function () {
                 $('#hr_roles').show()
         }
     }
+
     if (document.getElementById("departmentSubmit")) {
         let dept_button = document.getElementById("departmentSubmit");
         dept_button.onclick = addDepartment;
@@ -79,22 +80,22 @@ $(document).ready(function () {
             scrollTop: $(document).height()
         }, 1000)
     });
-    $('#choose_template').click(function () {
-        console.log('clea')
-        if ($('#card_one').is(":visible")) {
-            console.log($('#card_one').is(":visible"))
-            $('#card_one').hide('slow');
-            $('#card_two').show('slow');
-        }
-        else if ($('#card_two').is(":visible")) {
-            $('#card_two').hide('slow');
-            $('#card_three').show('slow');
-            $('#choose_template').text('Finish');
-        }
-        else if ($('#card_three').is(":visible")) {
-            window.location.href = `/dashboard/index.html`;
-        }
-    })
+    // $('#choose_template').click(function () {
+    //     console.log('clea')
+    //     if ($('#card_one').is(":visible")) {
+    //         console.log($('#card_one').is(":visible"))
+    //         $('#card_one').hide('slow');
+    //         $('#card_two').show('slow');
+    //     }
+    //     else if ($('#card_two').is(":visible")) {
+    //         $('#card_two').hide('slow');
+    //         $('#card_three').show('slow');
+    //         $('#choose_template').text('Finish');
+    //     }
+    //     else if ($('#card_three').is(":visible")) {
+    //         window.location.href = `/dashboard/index.html`;
+    //     }
+    // })
     if ($(".support_button").length) {
         $('.support_button').click(function () {
             $('.support-links').toggle('slow');
@@ -636,14 +637,14 @@ function homePageOnly(){
 
         //set current chat time
         var unique_time = $.now();
-        var currentdate = new Date(); 
+        var currentdate = new Date();
         var hours = currentdate.getHours();
         var minutes = currentdate.getMinutes();
         var ampm = hours >= 12 ? 'pm' : 'am';
         hours = hours % 12;
         hours = hours ? hours : 12; // the hour '0' should be '12'
         minutes = minutes < 10 ? '0'+minutes : minutes;
-        var datetime = hours + ":"  
+        var datetime = hours + ":"
                     + minutes + " " + ampm
 
                     $(".chat-sidebar").prepend('\
@@ -857,7 +858,7 @@ $(document).ready(function() {
         status = $("#select-contact").select2('data')[0].element.dataset['status'];
         img = $("#select-contact").select2('data')[0].element.dataset['demoSrc'];
         id = $("#select-contact").select2('data')[0].element.dataset['id'];
-        lastSeen = $("#select-contact").select2('data')[0].element.dataset['lastSeen'];        
+        lastSeen = $("#select-contact").select2('data')[0].element.dataset['lastSeen'];
         job = $("#select-contact").select2('data')[0].element.dataset['job'];
 
         //Set cursor to text area
@@ -880,19 +881,19 @@ $(document).ready(function() {
         return false;    //<---- Add this line
       }
     });
-    
+
     //When user sends a message
     $('#chat-send').on('click', function () {
         var unique_time = $.now();
         var chat = $('#chat-text').val()
-        var currentdate = new Date(); 
+        var currentdate = new Date();
         var hours = currentdate.getHours();
         var minutes = currentdate.getMinutes();
         var ampm = hours >= 12 ? 'pm' : 'am';
         hours = hours % 12;
         hours = hours ? hours : 12; // the hour '0' should be '12'
         minutes = minutes < 10 ? '0'+minutes : minutes;
-        var datetime = hours + ":"  
+        var datetime = hours + ":"
                     + minutes + " " + ampm
 
         //Check if the textarea is empty
@@ -1086,7 +1087,7 @@ $(document).on('click','#delete_user',function(e){
 
 // For Community
 $(function () {
-    
+
     $('.loadMore').hide();
     postlen = $('.card--dashboard').length
     for (i = 1; i <= postlen; i++) {
@@ -1136,6 +1137,12 @@ $(function () {
     };
 });
 $(function () {
+    gallen = $('.col-gallery .col-6').length
+    for (i = 1; i <= gallen; i++) {
+        $(".img-gallery").slice(0, 4).show();
+    };
+});
+$(function () {
     $(".card--dashboard").slice(0, 12).show();
     if($('.card--dashboard').length < 3){
         $(".loadPost").hide();
@@ -1159,9 +1166,9 @@ $("body").delegate(".comment-send", "click", function(){
     var img = $('.comment-text').data('img');
     var name = $('.comment-text').data('name');
     comment_id = $(".comment_reply#"+post_id).find("#comment-reply-comment-id").text();
-    var time = $.now(); 
+    var time = $.now();
     user_id = $(".comment_reply div div").data('user')
-    
+
     //Check if the textarea is empty
     if (comment != "") {
         if($('.comment_reply').is(':visible')){
@@ -1178,7 +1185,7 @@ $("body").delegate(".comment-send", "click", function(){
                     </div>
                 </div>`);
             $('.comment_reply').slideUp("slow");
-            
+
             $.ajax({
                 url: 'https://jsonplaceholder.typicode.com/todos/',
                 dataType: 'json',
@@ -1203,7 +1210,7 @@ $("body").delegate(".comment-send", "click", function(){
                                     </div>
                                     <div class="p-2 position-relative info cursor" data-user=`+user_id+`>\
                                         <p class="weight-semi-bold mb-1" id="comment-name">`+name+` </p>
-                                        <p class="font-13 font-weight-light mb-1" id="comment-text">`+comment+`</p>
+                                        <p class="font-14 font-weight-light mb-1" id="comment-text">`+comment+`</p>
                                     </div>
                                     <div class="ml-auto">
                                         <a href="#" class="show-comment">Reply</a>
@@ -1237,6 +1244,7 @@ $("body").delegate(".comment-send", "click", function(){
     plural();
 
     $('#input-'+id).val('');
+    $('.emojionearea-editor').text('');
 })
 
 $("body").delegate(".hide-comment", "click", function(e){
@@ -1357,14 +1365,14 @@ $("body").delegate(".info", "click", function(){
             $('#info').find('#avatar').attr('src',avatar);
         },
         error: function( jqXhr, textStatus, errorThrown ){
-            
+
         }
     });
     $('#info').modal('show');
 })
 
 $("body").delegate("#about-business", "click", function(e){
-        $(this).popover('show'); 
+        $(this).popover('show');
 });
 
 
@@ -1387,6 +1395,48 @@ $("body").delegate("#send-message", "click", function(e){
     // $.redirect('message.html', {'arg1': 'value1', 'arg2': 'value2'});
 })
 
+//Newly Added
 
+$(document).ready(function() {
+    $(".example1").emojioneArea();
+});
 
+$("body").delegate(".show-drop", "click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    id = $(this).attr('id')
+    $('.post#'+id).slideDown("slow");
+    $(this).text('Hide Comment');
+    $(this).removeClass('show-drop');
+    $(this).addClass('hide-drop');
+});
+$("body").delegate(".hide-drop", "click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    id = $(this).attr('id')
+    $('.post#'+id).slideUp("slow");
+    $(this).text('Show Comment');
+    $(this).removeClass('hide-drop');
+    $(this).addClass('show-drop');
+});
 
+$(function () {
+    $(".openDir").click(function () {
+        var desc = $(this).data('desc');
+        var title = $(this).data('title');
+        var ig = $(this).data('ig');
+        var web = $(this).data('web');
+        var email = $(this).data('email');
+        var cat = $(this).data('cat');
+        var phone = $(this).data('phone');
+        var email = $(this).data('email');
+        $(".modal-body .cat").html(cat);
+        $(".modal-body .web").html(`<a href="`+web+`" class="text-primary">`+web+`</a>`);
+        $(".modal-body .ig").html(`<a href="`+ig+`" class="text-primary">`+ig+`</a>`);
+        $(".modal-body .email").html(`<a href="mailto:/`+email+`" class="text-primary">`+email+`</a>`);
+        $(".modal-body .phone").html(`<a href="tel:/`+phone+`" class="text-primary">`+phone+`</a>`);
+        $(".modal-body .desc").html(desc);
+        $(".modal-body .title").html(title);
+        $(".modal-title").html(title);
+    })
+});

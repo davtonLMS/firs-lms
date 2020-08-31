@@ -22,9 +22,4 @@ class Course extends Model  {
         return $this->belongsTo('App\Models\Company');
     }
 
-
-    public static function getValue($key){
-        return DB::table('setting')->where('key',$key)->pluck('value')->first();
-    }
-
 }

@@ -12,6 +12,9 @@ class Group extends Model  {
     function __construct(){
     }
 
-
+    public function staff()
+    {
+        return $this->hasMany('App\Models\Group_Staff');
+    }
 
 }

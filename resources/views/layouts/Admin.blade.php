@@ -130,9 +130,7 @@
 
             $(document).ready( function () {
 
-                // $(document).ready(function() {
-                    // $('.data_table').DataTable();
-                    var table = $('.data_table').DataTable({
+                var table = $('.data_table').DataTable({
                         initComplete: function () {
                             this.api().columns('.select-filter').every( function () {
                                 var column = this;
@@ -154,93 +152,11 @@
                                 } );
                             } );
                         },
-                        // processing: true,
-                        // serverSide: true,
-                        // ajax: 'https://reqres.in/api/users',
-                        // columns: [
-                        //     { data: 'id' },
-                        //     { data: 'last_name' },
-                        //     { data: 'id', render: function (dataField) { return dataField+'0'; } },
-                        //     { data: 'id', render: function (dataField) { return dataField+'5'; } },
-                        //     { data: 'id', render: function (dataField) { return dataField+'2'; } },
-                        //     { data: 'last_name' },
-                        //     { data: 'first_name' },
-                        //     { data: 'id', render: function (dataField) { return '2020/04/0'+dataField; } },
-                        //     {
-                        //         "data": null,
-                        //         "defaultContent": `
-                        //                     <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#edit-company">View Detail</button>
-                        //                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        //                         <i class="fa fa-caret-down"></i>
-                        //                     </a>
-                        //                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                        //                         <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-company">View</a>
-                        //                         <a class="dropdown-item font-12" href="c_reports.html">Company Report</a>
-                        //                         <a class="dropdown-item font-12" href="c_leaderboard.html">Leaderboard</a>
-                        //                         <a class="dropdown-item font-12" href="c_staff.html">Staff</a>
-                        //                         <a class="dropdown-item font-12" href="c_department.html">Departments</a>
-                        //                         <a class="dropdown-item font-12" href="c_courses.html">Courses</a>
-                        //                         <a class="dropdown-item font-12" href="#">Disable</a>
-                        //                         <a class="dropdown-item font-12" href="#">Delete</a>
-                        //                     </div>
-                        //                     `
-                        //     }
-                        // ]
                     });
 
-
-
-                // } );
-
-                // var table = $('#leaders').DataTable({
-                //     initComplete: function () {
-                //         this.api().columns('.select-filter').every( function () {
-                //             var column = this;
-                //             var colTitle = this.header().innerHTML
-                //             var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-                //                 .prependTo( $('#filters-area') )
-                //                 .on( 'change', function () {
-                //                     var val = $.fn.dataTable.util.escapeRegex(
-                //                         $(this).val()
-                //                     );
-                //
-                //                     column
-                //                         .search( val ? '^'+val+'$' : '', true, false )
-                //                         .draw();
-                //                 } );
-                //
-                //             column.data().unique().sort().each( function ( d, j ) {
-                //                 // select.append( '<option>'+d+'</option>' )
-                //             } );
-                //         } );
-                //     },
-                //     // processing: true,
-                //     // serverSide: true,
-                //     ajax: 'https://reqres.in/api/users',
-                //     columns: [
-                //         { data: 'id' },
-                //         { data: 'last_name' },
-                //         { data: 'last_name' },
-                //         { data: 'id', render: function (dataField) { return '1'+dataField; } },
-                //         { data: 'id', render: function (dataField) { return '2020/04/0'+dataField; } },
-                //         {
-                //             "data": null,
-                //             "defaultContent": `<button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#edit-department">Edit Detail</button>
-                //                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                //                                 <i class="fa fa-caret-down"></i>
-                //                             </a>
-                //                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                //                                     <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-department">Edit</a>
-                //                                     <a class="dropdown-item font-12" href="view_staff.html">View Staff</a>
-                //                                     <a class="dropdown-item font-12" href="#">Delete</a>
-                //                                 </div>`
-                //         }
-                //     ]
-                // });
                 $('#searchbox').on( 'keyup', function () {
                     table.search( this.value ).draw();
                 } );
-
 
                 $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
                 $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
@@ -249,8 +165,6 @@
                 $('#min, #max').change(function () {
                     table.draw();
                 });
-
-
             });
         </script>
 
@@ -486,7 +400,6 @@
             });
         </script>
     @endif
-
 
     @if(isset($course_report_page) && $course_report_page = 'yes')
         <script>

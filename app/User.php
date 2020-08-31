@@ -35,7 +35,13 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
-    public function role(){
+    public function role()
+    {
         return $this->belongsTo('App\Models\Role');
+    }
+
+    public function companyStaff()
+    {
+        return $this->hasOne('App\Models\CompanyStaff')->where('disable','!=',1);
     }
 }

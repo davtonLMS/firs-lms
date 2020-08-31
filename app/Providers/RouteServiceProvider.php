@@ -46,14 +46,13 @@ class RouteServiceProvider extends ServiceProvider
     public function map()
     {
         $this->mapApiRoutes();
-
         $this->mapAdminRoutes();
-
-//        $this->mapWildRoutes();
+        $this->mapTenantRoutes();
 
         $this->mapWebRoutes();
+//        $this->mapTenantRoutes();
 
-        //
+
     }
 
     /**
@@ -65,7 +64,7 @@ class RouteServiceProvider extends ServiceProvider
      */
     protected function mapWebRoutes()
     {
-        Route::middleware('web')
+        Route::middleware(['web'])
             ->namespace($this->namespace)
             ->group(base_path('routes/web.php'));
     }
@@ -101,25 +100,22 @@ class RouteServiceProvider extends ServiceProvider
         $base_domain = config('app.domain');
         $wild_domain = '{user}.'.$base_domain;
 
-//        Route::group(['domain' => '{user}.leadingtraders.com.ng'], function () {
-//            Route::get('/', function ($user) {
-//                return 'You are visiting the sub-domain for user: '.$user;
-//            });
-//        });
+        Route::domain($wild_domain)
+            ->middleware('web')
+            ->namespace($this->admin_namespace)
+            ->group(base_path('routes/admin.php'));
+    }
 
-//        Route::
+    protected function mapTenantRoutes()
+    {
 
+        $domain = '{slug}.' . config('app.domain');
 
-//        if(config('app.env') == 'production'){
-            Route::domain($wild_domain)
-                ->middleware('web')
-                ->namespace($this->admin_namespace)
-                ->group(base_path('routes/admin.php'));
-//        } else {
-//            Route::domain('admin.themap.local')
-//                ->middleware('web')
-//                ->namespace($this->admin_namespace)
-//                ->group(base_path('routes/admin.php'));
-//        }
+        Route::domain($domain)
+            ->middleware(['web', 'auth', 'domain'])
+            ->namespace("$this->namespace")
+            ->name('tenant.')
+            ->group(base_path('routes/company.php'));
+
     }
 }

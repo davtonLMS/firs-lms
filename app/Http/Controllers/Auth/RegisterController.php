@@ -78,6 +78,7 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+//            'phone' => ['required', 'string', 'phone', 'unique:users'],
             'password' => ['required', 'string', 'min:3'],
         ]);
     }
@@ -105,10 +106,16 @@ class RegisterController extends Controller
         $slug = Str::slug($company_name);
 
         $is_company_exist = Company::where('slug',$slug)->first();
+        $is_user_exist = User::where('phone',$data['phone'])->first();
 
         if(is_object($is_company_exist)){
             session(['error'=>'Company already exists!, please create a new one']);
             return back();
+        }
+
+        if(is_object($is_user_exist)){
+            session(['error'=>'User already exists!, please create a new one']);
+            return redirect('signup');
         }
 
         $insert = User::create(

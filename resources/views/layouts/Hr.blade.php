@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DavtonLearn">
+    <meta name="author" content="">
+    <title>{{ $title ?? 'Davton LMS' }}</title>
+    <link rel="shortcut icon" href="{{ asset('hr/img/favicon.png') }}">
+
+    <!-- Bootstrap CSS CDN -->
+    <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
+
+    <!-- Font Awesome JS -->
+    <script defer src="{{ asset('hr/js/solid.js') }}"></script>
+    <script defer src="{{ asset('hr/js/fontawesome.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('hr/css/bootstrap-datepicker.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/file-upload-with-preview.min.css') }}">
+
+    @if(isset($course_staff) && $course_staff =='yes')
+        <style>
+            .form-control {
+                font-size: 1rem;
+                color: #B7B7B7;
+            }
+            .custom-select {
+                color: #4F4F4F;
+            }
+
+            #learning_path_draft .modal-dialog {
+                max-width: 440px !important;
+            }
+
+        </style>
+    @endif
+</head>
+
+<body class="dashboard-body">
+
+<div class="top_nav">
+    <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
+    <div class="container-fluid dashboard_nav py-0">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <a class="navbar-brand py-0" href="#">
+                <img src="{{ asset('hr/img/logo.svg') }}" class="mt-2" alt="Davton logo" width="" /></a>
+            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="nav navbar-nav ml-auto">
+
+                    <li class="nav-item px-md-1">
+                        <a class="nav-link text-dark" href="message.html" data-target="#">
+                            <img src="{{ asset('hr/img/mail.svg') }}" alt="Messages" class="mt-1">
+                        </a>
+                    </li>
+
+                    <li class="nav-item px-md-1">
+                        <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
+                            <img src="{{ asset('hr/img/notification.svg') }}" alt="user name" class="">
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown pr-md-4 pl-2">
+                        <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp; Hr247@asanta.com &nbsp;
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+                            <a class="dropdown-item font-12" href="#">Log Out</a>
+                            <a class="dropdown-item font-12" href="settings.html">Setting</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>
+<div class="wrapper">
+    <div class="" style="margin-top: 65px;z-index: 99999;width: 100%;">
+        @if(isset($subscription) && is_object($subscription))
+            <?php $days_expire = days_between(date('Y-m-d'), $subscription->enddate); ?>
+                @if($days_expire < 15)
+                <div class="alert alert-danger alert-dismissible fade show py-2 text-white font-14" role="alert" style="background: #F44336;border: 0;border-radius: 0;">
+                    <i class="fa fa-exclamation-triangle mr-2"></i>
+                    Your subscription expires in {{ $days_expire }} days
+                    <a href="{{ url('hr/billing') }}" class="alert-link text-white ml-3">Resolve Now!</a>
+                    <button type="button" class="close py-1" data-dismiss="alert" aria-label="Close">
+                        <span class="font-14 mt-3" aria-hidden="true"><i class="fa fa-times"></i></span>
+                    </button>
+                </div>
+                @endif
+        @endif
+
+    </div>
+    <!-- Sidebar  -->
+    @include('layouts.hr_sidebar')
+    <!-- Page Content  -->
+    @yield('content')
+
+</div>
+
+<footer style="position: fixed;top: 94vh;right: 5%">
+    <div class="btn-group dropup help">
+        <button type="button" class="btn btn-green" data-toggle="dropdown" aria-expanded="false">
+            <i class="fa fa-question-circle mr-3"></i>Get Help
+        </button>
+        <div class="dropdown-menu p-0 border-0" style="background: transparent;">
+            <div class="card text-white" style="width: 300px; right: 174px; max-width: 20rem;">
+                <!-- <div class="card-header bg-success">Header</div> -->
+                <div class="card-body p-0">
+                    <section id="tabs" class="project-tab bg-success">
+                        <nav>
+                            <div class="nav nav-tabs nav-fill border-0 p-3" id="nav-tab" role="tablist">
+                                <a
+                                    class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold p-0 font-14 border-0 text-white"
+                                    id="nav-answer-tab"
+                                    data-toggle="tab"
+                                    href="#nav-home"
+                                    role="tab"
+                                    aria-controls="nav-home"
+                                    aria-selected="true"
+                                    style="height: 20px">Answers</a>
+                                <a
+                                    class="nav-item nav-link text-uppercase weight-semi-bold p-0 font-14 border-0 text-white"
+                                    id="nav-ask-tab"
+                                    data-toggle="tab"
+                                    href="#nav-other"
+                                    role="tab"
+                                    aria-controls="nav-other"
+                                    aria-selected="false"
+                                    style="height: 20px">Contact Us</a> </div>
+                        </nav>
+                        <div class="tab-content my-3" id="nav-tabContent">
+                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                <div class="text-center pb-4 font-14">Instant Answers</div>
+                                <div>
+                                    <div class="bg-white" style="height: 300px; overflow-y: scroll;">
+                                        <div class="card m-3">
+                                            <div class="card-body">
+                                                <h6 class="card-subtitle mb-2 text-muted font-14 text-green">Card subtitle</h6>
+                                                <p class="font-13 card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                                <a href="#" class="card-link">Card link</a>
+                                                <a href="#" class="card-link">Another link</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="card m-3">
+                                            <div class="card-body">
+                                                <h6 class="card-subtitle mb-2 text-muted font-14 text-green">Card subtitle</h6>
+                                                <p class="font-13 card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                                                <a href="#" class="card-link">Card link</a>
+                                                <a href="#" class="card-link">Another link</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
+
+                                <div class="text-center pb-4 font-14">Start a Conversation</div>
+                                <div class="bg-white px-3" style="height: 300px; overflow-y: scroll;">
+                                    <form>
+                                        <div class="form-group">
+                                            <label for="exampleInputEmail1">Email address</label>
+                                            <input type="email" class="form-control" placeholder="Subject">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="exampleInputPassword1">Password</label>
+                                            <textarea class="form-control" rows="3" placeholder="How can i help you?"></textarea>
+                                        </div>
+                                        <div class="text-center">
+                                            <button type="submit" class="btn btn-green font-14 w-100">Send a message</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+<!-- jQuery CDN - Slim version (=without AJAX) -->
+<script src="{{ asset('hr/js/jquery.min.js') }}"></script>
+<script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script> -->
+
+
+<!-- Bootstrap JS -->
+<script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
+
+<script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+
+
+<script src="{{ asset('hr/js/chart.js/dist/Chart.min.js') }}"></script>
+<script src="{{ asset('hr/js/utility.js') }}"></script>
+<script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
+<script type="text/javascript">
+    $(document).on('click', '.help .dropdown-menu', function (e) {
+        e.stopPropagation();
+    });
+</script>
+
+<script>
+    $(document).ready(function () {
+
+        // TinyMCE editor Script
+        tinymce.init({
+            selector: ".tinymce",
+            menubar: false,
+            skin: 'light',
+            plugins: [
+                "advlist autolink link image lists charmap print preview hr anchor pagebreak code  ",
+                "searchreplace wordcount visualblocks visualchars insertdatetime nonbreaking spellchecker",
+                "fullscreen table contextmenu directionality emoticons paste textcolor  "
+            ],
+            image_advtab: true,
+            toolbar1: "bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | insertdatetime nonbreaking spellchecker contextmenu directionality paste textcolor codemirror | image | link unlink anchor | print preview |  forecolor backcolor | hr anchor pagebreak searchreplace wordcount visualblocks visualchars | code | fullscreen |  styleselect | fontselect fontsizeselect | table | cut copy paste",
+            image_advtab: true,
+        });
+
+    });
+
+
+    $(document).ready( function () {
+
+        var table = $('.data_table').DataTable({
+            initComplete: function () {
+                this.api().columns('.select-filter').every( function () {
+                    var column = this;
+                    var colTitle = this.header().innerHTML
+                    var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
+                        .prependTo( $('#filters-area') )
+                        .on( 'change', function () {
+                            var val = $.fn.dataTable.util.escapeRegex(
+                                $(this).val()
+                            );
+
+                            column
+                                .search( val ? '^'+val+'$' : '', true, false )
+                                .draw();
+                        } );
+
+                    column.data().unique().sort().each( function ( d, j ) {
+                        // select.append( '<option>'+d+'</option>' )
+                    } );
+                } );
+            },
+        });
+
+        $('#searchbox').on( 'keyup', function () {
+            table.search( this.value ).draw();
+        } );
+
+        $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+
+        // Event listener to the two range filtering inputs to redraw on input
+        $('#min, #max').change(function () {
+            table.draw();
+        });
+    });
+
+    $(document).ready( function () {
+        $(".view").attr('disabled','disabled');
+        $('#edit').on('click', function () {
+            $(".view").removeAttr('disabled');
+            $('#edit').hide();
+            $('#submit').show();
+        } );
+        $('#edit-single-staff').on('hidden.bs.modal', function (event) {
+            $(".view").attr('disabled','disabled');
+            $('#edit').show();
+            $('#submit').hide();
+        });
+    });
+</script>
+
+@if(isset($report_staff_page) && $report_staff_page == 'yes')
+    <script>
+        var color = "20A354"
+
+        var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
+
+        var barChartData = {
+            labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
+            datasets: [{
+                label: 'Course Completion',
+                backgroundColor: `#${color}`,
+                borderColor: `#${color}`,
+                borderWidth: 1,
+                data: [20, 19, 13, 50, 95]
+            }, {
+                label: 'Uncompleted Course ',
+                backgroundColor: "#E5E5E5",
+                borderColor: "#E5E5E5",
+                borderWidth: 1,
+                data: [
+                    57, 79, 20, 47, 60,
+                ]
+            }]
+
+        };
+
+        var ctx = document.getElementById('overall_data');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: barChartData,
+            options: {
+                scales: {
+                    xAxes: [{
+                        ticks: {
+                            fontSize: '11',
+                            fontColor: '#969da5'
+                        },
+                        gridLines: {
+                            color: 'rgba(0,0,0,0.05)',
+                            zeroLineColor: 'rgba(0,0,0,0.05)'
+                        },
+                        barThickness: 5,
+                        categoryPercentage: 0.2
+                    }],
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true
+                        },
+                        gridLines: {
+                            color: 'rgba(0,0,0,0.05)',
+                            zeroLineColor: '#6896f9'
+                        }
+                    }]
+                },
+                legend: {
+                    display: false
+                },
+                animation: {
+                    animateScale: true
+                }
+            }
+        });
+
+
+    </script>
+@endif
+
+@if(isset($course_staff) && $course_staff == 'yes')
+    <script>
+    $('[data-search]').on('keyup', function() {
+        var searchVal = $(this).val();
+        var filterItems = $('[data-filter-item]');
+
+        if ( searchVal != '' ) {
+            filterItems.addClass('hidden');
+            $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+        } else {
+            filterItems.removeClass('hidden');
+        }
+    });
+</script>
+@endif
+
+@if(isset($add_course) && $add_course == 'yes')
+<script>
+    var myUpload = new FileUploadWithPreview('myUploader',{
+        text: {
+            chooseFile: 'Upload Course Photo..',
+            browse: 'Upload',
+            selectedCount: 'files selected'
+        }
+    })
+
+    $('input.cost').keyup(function(event) {
+
+        // skip for arrow keys
+        if(event.which >= 37 && event.which <= 40) return;
+
+        // format number
+        $(this).val(function(index, value) {
+            return value
+                .replace(/\D/g, "")
+                .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                ;
+        });
+    });
+</script>
+<script>
+    $("#free").change(function() {
+        if(this.checked) {
+            $('.cost').prop('disabled','true')
+        }
+        else{
+            $('.cost').removeAttr('disabled')
+        }
+    });
+</script>
+@endif
+
+</body>
+@include('layouts.notify')
+</html>

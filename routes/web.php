@@ -13,16 +13,44 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-$domain = '{slug}.'.config('app.domain');
-Route::group(['domain' => $domain], function ($slug) {
-    //check domain
-    $domain = \App\Models\Company::where('domain',$slug)->first();
-    if(!is_object($domain)){
-        session(['error'=>'Domain does not exist!']);
-        return redirect()->away(config('app.url'));
-    }
-    include_once('company.php');
-});
+
+//$domain = '{slug}.'.config('app.domain');
+//Route::group(['domain' => $domain], function () {
+////    dd($domain);
+//    $subdomain = explode('.', request()->getHost())[0];
+//    //check domain
+//    $domain = \App\Models\Company::where('domain',$subdomain)->first();
+//
+//    if(!is_object($domain)){
+////        dd(config('app.url'));
+//        session(['error'=>'Domain does not exist!']);
+//        header('Location: ' . config('app.url'));
+//        exit();
+////        return redirect()->to('https://google.com',302);
+////         redirect(config('app.url'));
+////        return redirect()->away(config('app.url'));
+//    }
+//    include_once('company.php');
+//});
+
+
+//Route::domain('{domain}.'.config('app.domain'))->group(function ($router) {
+////    Route::get('user/{id}', function ($account, $id) {
+////        //
+////    });
+//    $subdomain = explode('.', request()->getHost())[0];
+//
+////    dd(config('app.url'));
+//    //check domain
+//    $domain = \App\Models\Company::where('domain',$subdomain)->first();
+//    if(!is_object($domain)){
+//        session(['error'=>'Domain does not exist!']);
+//        return redirect()->away(config('app.url'));
+//    } else {
+//        include_once('company.php');
+//    }
+//
+//});
 
 
 Route::get('/', 'ContentController@index');
@@ -55,7 +83,6 @@ Route::post('resetpassword', 'Auth\ResetPasswordController@reset')->name('resetp
 Route::post('password/reset', 'Auth\ResetPasswordController@reset');
 Route::any('signup', 'Auth\RegisterController@signup');
 Route::any('email/verify/{id}', 'Auth\VerificationController@verify')->name('verification.verify');
-
 Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
 
 //Route::get('logout', 'Auth\LoginController@logout');
@@ -70,6 +97,11 @@ Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
 
 
 
-
+//
+//$subdomain = explode('.', request()->getHost());
+////echo count($subdomain);exit;
+//if(count($subdomain)==3){
+//    echo count($subdomain);exit;
+//}
 
 

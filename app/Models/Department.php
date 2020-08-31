@@ -12,11 +12,6 @@ class Department extends Model  {
     function __construct(){
     }
 
-
-    public static function getValue($key){
-        return DB::table('setting')->where('key',$key)->pluck('value')->first();
-    }
-
     public function company()
     {
         return$this->belongsTo('App\Models\Company');

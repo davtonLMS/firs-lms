@@ -220,7 +220,7 @@ Route::middleware(['auth','role'])->group(function () {
 //
 
 
-    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');
+//    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');
 });
 
 

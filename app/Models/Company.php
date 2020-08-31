@@ -21,4 +21,17 @@ class Company extends Model  {
         return $this->hasMany('App\Models\Department');
     }
 
+    public function currentSubscription(){
+        $today = date('Y-m-d');
+        return $this->hasOne('App\Models\Subscription')
+            ->orderBy('id','desc')
+            ->where('startdate','<', $today)
+            ->where('enddate','>=', $today)
+            ->first();
+    }
+
+    public function subscription(){
+        return $this->hasMany('App\Models\Subscription')->orderBy('id','desc');
+    }
+
 }

@@ -58,7 +58,6 @@ class CategoryController extends Controller
         }
     }
 
-
     public function add(Request $request)
     {
         try

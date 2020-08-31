@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
@@ -28,7 +29,7 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    protected $redirectTo = '/dashboard';
 
     /**
      * Create a new controller instance.
@@ -40,11 +41,30 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
-    public function showLoginForm()
+    public function showLoginForm(Request $request)
     {
         $data['title'] = 'Login';
         $data['loginpage'] = 'yes';
-        return view('auth.login')->with($data);
+        $view = 'auth.login';
+
+        $domain_array = explode('.', $request->getHost());
+
+        if(count($domain_array) > 2){
+            //sub-domain detected
+            $sub = $domain_array[0];
+            if($sub != 'admin')
+            {
+                $company = Company::where('domain', $sub)->first();
+                if(!is_object($company)){
+                    session(['error'=>'Company not found']);
+                    return redirect(config('app.url'));
+                }
+                $data['company'] = $company;
+                $view = 'auth.company.login_' . $company->design;
+            }
+        }
+
+        return view($view)->with($data);
     }
 
     public function logout(Request $request)
@@ -83,13 +103,21 @@ class LoginController extends Controller
                 return redirect('/login');
             }
 
+            $role = Auth::user()->role;
 
-
-            if(is_object(Auth::user()->role)){
-                if(Auth::user()->role->slug == 'super-admin'){
+            if(is_object($role)){
+                if($role->slug == 'super-admin'){
                         return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
+
+                if($role->slug == 'hr'){
+                    $this->redirectTo = 'hr/dashboard';
+                } else {
+                    $this->redirectTo = 'staff/dashboard';
+                }
             }
+
+
 
 
             session(['success'=>'Login successful']);
