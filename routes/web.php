@@ -1,6 +1,6 @@
 <?php
 
-use Classiebit\Addchat\Addchat;
+use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
