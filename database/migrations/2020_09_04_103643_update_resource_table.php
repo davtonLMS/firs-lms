@@ -15,7 +15,7 @@ class UpdateResourceTable extends Migration
     {
         Schema::table('resource', function (Blueprint $table) {
             $table->integer('primary')->after('category_id')->nullable();
-            $table->string('videotype_id')->after('category_id')->nullable();
+//            $table->string('videotype_id')->after('category_id')->nullable();
         });
     }
 
