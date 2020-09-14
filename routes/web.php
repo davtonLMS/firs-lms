@@ -59,7 +59,6 @@ Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
 
 
 
-//
 //$subdomain = explode('.', request()->getHost());
 ////echo count($subdomain);exit;
 //if(count($subdomain)==3){
