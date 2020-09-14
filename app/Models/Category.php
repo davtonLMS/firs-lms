@@ -13,8 +13,8 @@ class Category extends Model  {
     }
 
 
-    public static function getValue($key){
-        return DB::table('setting')->where('key',$key)->pluck('value')->first();
+    public static function getId($slug){
+        return DB::table('category')->where('slug',$slug)->pluck('id')->first();
     }
 
 }

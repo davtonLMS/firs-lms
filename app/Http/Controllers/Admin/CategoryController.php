@@ -101,15 +101,16 @@ class CategoryController extends Controller
                         $user = new User();
                         $user->email = $email;
                         $user->phone = $phone;
+                        $user->company_id = $company->id;
                         $user->password = Hash::make($password);
                         $user->email_verified_at = date('Y-m-d');
                         $user->save();
 
                         //attach user to company
-                        $company_staff = new CompanyStaff();
-                        $company_staff->user_id = $user->id;
-                        $company_staff->company_id = $company->id;
-                        $company_staff->save();
+//                        $company_staff = new CompanyStaff();
+//                        $company_staff->user_id = $user->id;
+//                        $company_staff->company_id = $company->id;
+//                        $company_staff->save();
 
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
 

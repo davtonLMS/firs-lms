@@ -22,6 +22,9 @@
     <link rel="stylesheet" href="{{ asset('hr/css/custom.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/file-upload-with-preview.min.css') }}">
 
+    <!-- 1. Addchat css -->
+    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
+
     @if(isset($course_staff) && $course_staff =='yes')
         <style>
             .form-control {
@@ -38,9 +41,21 @@
 
         </style>
     @endif
+
+
+
+    @if(isset($preview_page) && $preview_page == 'yes')
+        <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />
+    @endif
 </head>
 
 <body class="dashboard-body">
+<!-- 2. AddChat widget -->
+<div id="addchat_app"
+     data-baseurl="<?php echo url('') ?>"
+     data-csrfname="<?php echo 'X-CSRF-Token' ?>"
+     data-csrftoken="<?php echo csrf_token() ?>"
+></div>
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
@@ -54,11 +69,11 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="nav navbar-nav ml-auto">
 
-                    <li class="nav-item px-md-1">
-                        <a class="nav-link text-dark" href="message.html" data-target="#">
-                            <img src="{{ asset('hr/img/mail.svg') }}" alt="Messages" class="mt-1">
-                        </a>
-                    </li>
+{{--                    <li class="nav-item px-md-1">--}}
+{{--                        <a class="nav-link text-dark" href="message.html" data-target="#">--}}
+{{--                            <img src="{{ asset('hr/img/mail.svg') }}" alt="Messages" class="mt-1">--}}
+{{--                        </a>--}}
+{{--                    </li>--}}
 
                     <li class="nav-item px-md-1">
                         <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
@@ -215,6 +230,12 @@
 <script src="{{ asset('hr/js/chart.js/dist/Chart.min.js') }}"></script>
 <script src="{{ asset('hr/js/utility.js') }}"></script>
 <script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>
+
+<script src="{{ asset('hr/js/select2.min.js') }}"></script>
+<script src="{{ asset('hr/js/typeahead.js') }}"></script>
+<script src="{{ asset('hr/js/modal.js') }}"></script>
+
+
 <script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
 <script type="text/javascript">
     $(document).on('click', '.help .dropdown-menu', function (e) {
@@ -224,6 +245,8 @@
 
 <script>
     $(document).ready(function () {
+
+        $('.js-example-basic-multiple').select2();
 
         // TinyMCE editor Script
         tinymce.init({
@@ -417,6 +440,262 @@
 </script>
 @endif
 
+@if(isset($add_resource) && $add_resource == 'yes')
+<script>
+    $(document).ready( function () {
+        $('.c-type').on('change', function() {
+            var c = $(this).val();
+            $(".group").hide();
+
+            var placeholder = '';
+            switch (c) {
+                case "youtube":
+                    placeholder = 'Enter youtube embed link e.g https://www.youtube.com/embed/OaLK_Q0ey_w';
+                    break;
+
+                case "vimeo":
+                    placeholder = 'Enter vimeo embed link e.g https://player.vimeo.com/video/336812660';
+                    break;
+
+                case "sprout":
+                    placeholder = 'Enter sprout embed link e.g https://videos.sproutvideo.com/embed/2898d2bb141ce2c990/2a3ed5a6d9baecd1';
+                    break;
+
+                case "google":
+                    placeholder = 'Enter google drive embed link e.g https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                    break;
+
+                case "sharepoint":
+                    placeholder = 'Enter sharepoint embed link e.g https://player.sharepoint.com/video/336812660';
+                    break;
+            }
+
+            $("#input").attr("placeholder", placeholder);
+            $("#input").show();
+
+        })
+
+        $('#file-upload').change(function() {
+            var i = $(this).prev('label').clone();
+            var file = $('#file-upload')[0].files[0].name;
+            $(this).prev('label').text(file);
+        });
+
+    });
+</script>
+@endif
+
+@if(isset($preview_page) && $preview_page == 'yes')
+    <script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
+
+    <script>
+        $(document).ready(function(){
+            $('.play-item').on('click', function(){
+                id = $(this).attr('id');
+                $('.play-item').css('color','black')
+                $(this).css('color','#00923a')
+                $('.vid-player').attr('src',id)
+            })
+        })
+    </script>
+@endif
+
+@if(isset($course_report_page) && $course_report_page == 'yes')
+    <script>
+        var color = "20A354"
+
+        var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
+
+        var barChartData = {
+            labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
+            datasets: [{
+                label: 'Course Completion',
+                backgroundColor: `#${color}`,
+                borderColor: `#${color}`,
+                borderWidth: 1,
+                data: [20, 19, 13, 50, 95]
+            }, {
+                label: 'Uncompleted Course ',
+                backgroundColor: "#E5E5E5",
+                borderColor: "#E5E5E5",
+                borderWidth: 1,
+                data: [
+                    57, 79, 20, 47, 60,
+                ]
+            }]
+
+        };
+
+        var ctx = document.getElementById('overall_data');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: barChartData,
+            options: {
+                scales: {
+                    xAxes: [{
+                        ticks: {
+                            fontSize: '11',
+                            fontColor: '#969da5'
+                        },
+                        gridLines: {
+                            color: 'rgba(0,0,0,0.05)',
+                            zeroLineColor: 'rgba(0,0,0,0.05)'
+                        },
+                        barThickness: 5,
+                        categoryPercentage: 0.2
+                    }],
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true
+                        },
+                        gridLines: {
+                            color: 'rgba(0,0,0,0.05)',
+                            zeroLineColor: '#6896f9'
+                        }
+                    }]
+                },
+                legend: {
+                    display: false
+                },
+                animation: {
+                    animateScale: true
+                }
+            }
+        });
+    </script>
+@endif
+
+@if(isset($webinar_page) && $webinar_page == 'yes')
+    <script>
+        $('[data-search]').on('keyup', function() {
+            var searchVal = $(this).val();
+            var filterItems = $('[data-filter-item]');
+
+            if ( searchVal != '' ) {
+                filterItems.addClass('hidden');
+                $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+            } else {
+                filterItems.removeClass('hidden');
+            }
+        });
+    </script>
+    <script>
+        $(document).ready( function () {
+            $(".view").attr('disabled','disabled');
+            $('#edit').on('click', function () {
+                $(".view").removeAttr('disabled');
+                $('#edit').hide();
+                $('#submit').show();
+            } );
+            $('#webinar').on('hidden.bs.modal', function (event) {
+                $(".view").attr('disabled','disabled');
+                $('#edit').show();
+                $('#submit').hide();
+            });
+        });
+
+        $('.js-data-example-ajax').select2({
+            ajax: {
+                url: 'https://reqres.in/api/users',
+                dataType: 'json'
+                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+            }
+        });
+
+        $("#check1").change(function() {
+            if(this.checked) {
+                $('.check1').prop('disabled','true')
+            }
+            else{
+                $('.check1').removeAttr('disabled')
+            }
+        });
+
+        $("#check2").change(function() {
+            if(this.checked) {
+                $('.check2').prop('disabled','true')
+            }
+            else{
+                $('.check2').removeAttr('disabled')
+            }
+        });
+
+        $("#check3").change(function() {
+            if(this.checked) {
+                $('.check3').prop('disabled','true')
+            }
+            else{
+                $('.check3').removeAttr('disabled')
+            }
+        });
+
+        $("#check4").change(function() {
+            if(this.checked) {
+                $('.check4').prop('disabled','true')
+            }
+            else{
+                $('.check4').removeAttr('disabled')
+            }
+        });
+
+
+
+        var myUpload = new FileUploadWithPreview('myUploader',{
+            text: {
+                chooseFile: 'Upload Webinar Cover',
+                browse: 'Upload',
+                selectedCount: 'files selected'
+            }
+        })
+
+        $('input.cost').keyup(function(event) {
+
+            // skip for arrow keys
+            if(event.which >= 37 && event.which <= 40) return;
+
+            // format number
+            $(this).val(function(index, value) {
+                return value
+                    .replace(/\D/g, "")
+                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                    ;
+            });
+        });
+
+
+
+        var myUpload = new FileUploadWithPreview('myUploaderUpdate',{
+            text: {
+                chooseFile: 'Upload Webinar Cover',
+                browse: 'Upload',
+                selectedCount: 'files selected'
+            }
+        })
+
+        $('input.cost').keyup(function(event) {
+
+            // skip for arrow keys
+            if(event.which >= 37 && event.which <= 40) return;
+
+            // format number
+            $(this).val(function(index, value) {
+                return value
+                    .replace(/\D/g, "")
+                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                    ;
+            });
+        });
+    </script>
+@endif
+
+
+<!-- 3. AddChat JS -->
+<!-- Modern browsers -->
+<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
+<!-- Fallback support for Older browsers -->
+<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>
 </body>
 @include('layouts.notify')
 </html>

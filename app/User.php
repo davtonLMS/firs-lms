@@ -40,8 +40,28 @@ class User extends Authenticatable
         return $this->belongsTo('App\Models\Role');
     }
 
-    public function companyStaff()
+    public function status()
     {
-        return $this->hasOne('App\Models\CompanyStaff')->where('disable','!=',1);
+        return $this->belongsTo('App\Models\Status');
+    }
+
+    public function company_staff()
+    {
+        return $this->hasOne('App\Models\Company_staff')->where('disable','!=',1);
+    }
+
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
+
+    public function department()
+    {
+        return $this->belongsTo('App\Models\Department');
+    }
+
+    public function gender()
+    {
+        return $this->belongsTo('App\Models\Gender');
     }
 }

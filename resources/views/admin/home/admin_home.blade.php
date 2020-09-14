@@ -18,11 +18,11 @@
                         <div class="row">
 
                             <div class="col-md-4 px-md-2 my-3">
-                                <a href="companies.html">
+                                <a href="{{ url('gettoken') }}">
                                     <div class="step-cards step-card--black">
                                         <div class="px-3 pt-4 pb-2 position-relative">
                                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Companies</p>
-                                            <p class="mb-0 text-white--dim">You have 20 companies.</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $company_count ?? 0 }} companies.</p>
                                             <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
                                             <button class="btn btn-white mt-1 font-12 py-1">Manage Companies</button>
                                         </div>
@@ -31,11 +31,11 @@
                             </div>
 
                             <div class="col-md-4 px-md-2 my-3">
-                                <a href="courses.html">
+                                <a href="{{ url('courses') }}">
                                     <div class="step-cards step-card--blue">
                                         <div class="px-3 pt-4 pb-2 position-relative">
                                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Courses</p>
-                                            <p class="mb-0 text-white--dim">You have 300 courses.</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $course_count ?? 0 }} courses.</p>
                                             <img src="{{ asset('admin/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
                                             <button class="btn btn-white mt-1 font-12 py-1">Manage Courses</button>
                                         </div>
@@ -57,32 +57,6 @@
                             </div>
 
                             <div class="col-md-4 px-md-2 my-3">
-                                <a href="users.html">
-                                    <div class="step-cards step-card--lime">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Users</p>
-                                            <p class="mb-0 text-white--dim">You have 1000 registered users.</p>
-                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
-                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Users</button>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-
-                            <div class="col-md-4 px-md-2 my-3">
-                                <a href="staff.html">
-                                    <div class="step-cards step-card--green">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Staff</p>
-                                            <p class="mb-0 text-white--dim">You have 50 staff.</p>
-                                            <!-- <img src="{{ asset('admin/img/staff_card.png') }}" class="img-fluid position-absolute card-image" /> -->
-                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Staff</button>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-
-                            <div class="col-md-4 px-md-2 my-3">
                                 <a href="courses.html">
                                     <div class="step-cards step-card--indigo">
                                         <div class="px-3 pt-4 pb-2 position-relative">
@@ -93,12 +67,40 @@
                                     </div>
                                 </a>
                             </div>
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('') }}">
+                                    <div class="step-cards step-card--lime">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Users</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $user_count ?? 0 }} registered users.</p>
+                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
+                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Users</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('staff') }}">
+                                    <div class="step-cards step-card--green">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Staff</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $staff_count ?? 0 }} staff.</p>
+                                            <!-- <img src="{{ asset('admin/img/staff_card.png') }}" class="img-fluid position-absolute card-image" /> -->
+                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Staff</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+
                         </div>
                     </div>
 
 
                     <div class="col-md-4 px-md-2 my-3">
-                        <a href="transaction.html">
+                        <a href="{{ url('transaction') }}">
                             <div class="step-cards step-card--purple">
                                 <div class="px-3 pt-4 pb-2 position-relative">
                                     <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Payment Transactions</p>
@@ -110,7 +112,7 @@
                     </div>
 
                     <div class="col-md-4 px-md-2 my-3">
-                        <a href="reports.html">
+                        <a href="{{ url('reports') }}">
                             <div class="step-cards step-card--orange">
                                 <div class="px-3 pt-4 pb-2 position-relative">
                                     <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Revenue</p>
@@ -122,11 +124,10 @@
                     </div>
 
                     <div class="col-md-4 px-md-2 my-3">
-                        <a href="settings.html">
+                        <a href="{{ url('settings') }}">
                             <div class="step-card step-cards step-card--white">
                                 <div class="px-3 pt-4 pb-2 position-relative">
                                     <p class="weight-semi-bold font-35 text-dark mb-0 mt-1">Manage Account</p>
-                                    <!-- <p class="mb-3 text-dark small line-height--14">Use the button below to manage<br> everthing regarding your account.</p> -->
                                     <img src="{{ asset('admin/img/manage_account_card.png') }}" width="120" class="img-fluid position-absolute card-image" />
                                     <button class="btn btn-card--white mt-1 font-12 py-1 px-4">Start Now</button>
                                 </div>

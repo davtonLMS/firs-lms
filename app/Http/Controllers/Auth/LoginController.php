@@ -103,11 +103,21 @@ class LoginController extends Controller
                 return redirect('/login');
             }
 
-            $role = Auth::user()->role;
+            $role = $user->role;
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
                         return redirect()->to('http://admin.'.getConfig('app.domain'));
+                }
+
+                if($role->slug == 'staff'){
+                    if(is_object($user->status)){
+                        if($user->status->slug == 'inactive'){
+                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
+                            \Auth::logout();
+                            return redirect('/login');
+                        }
+                    }
                 }
 
                 if($role->slug == 'hr'){

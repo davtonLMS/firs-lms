@@ -14,45 +14,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-//$domain = '{slug}.'.config('app.domain');
-//Route::group(['domain' => $domain], function () {
-////    dd($domain);
-//    $subdomain = explode('.', request()->getHost())[0];
-//    //check domain
-//    $domain = \App\Models\Company::where('domain',$subdomain)->first();
-//
-//    if(!is_object($domain)){
-////        dd(config('app.url'));
-//        session(['error'=>'Domain does not exist!']);
-//        header('Location: ' . config('app.url'));
-//        exit();
-////        return redirect()->to('https://google.com',302);
-////         redirect(config('app.url'));
-////        return redirect()->away(config('app.url'));
-//    }
-//    include_once('company.php');
-//});
-
-
-//Route::domain('{domain}.'.config('app.domain'))->group(function ($router) {
-////    Route::get('user/{id}', function ($account, $id) {
-////        //
-////    });
-//    $subdomain = explode('.', request()->getHost())[0];
-//
-////    dd(config('app.url'));
-//    //check domain
-//    $domain = \App\Models\Company::where('domain',$subdomain)->first();
-//    if(!is_object($domain)){
-//        session(['error'=>'Domain does not exist!']);
-//        return redirect()->away(config('app.url'));
-//    } else {
-//        include_once('company.php');
-//    }
-//
-//});
-
-
 Route::get('/', 'ContentController@index');
 Route::get('/home', 'ContentController@index');
 Route::get('/partner', 'ContentController@partner');
@@ -104,4 +65,21 @@ Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
 //    echo count($subdomain);exit;
 //}
 
+
+Route::any('community/individual', 'CommunityController@individual');
+Route::post('savecommunity', 'CommunityController@savecommunity');
+Route::post('savepost', 'CommunityController@savepost');
+Route::post('likepost', 'CommunityController@likepost');
+Route::post('savepostmedia', 'CommunityController@savepostmedia');
+Route::post('savereply', 'CommunityController@savereply');
+Route::post('saverereply', 'CommunityController@saverereply');
+Route::post('sendmessage', 'CommunityController@sendmessage');
+Route::post('replymessage', 'CommunityController@replymessage');
+Route::post('getmessages', 'CommunityController@getmessages');
+Route::post('deleteuser', 'CommunityController@deleteuser');
+Route::post('deletechat', 'CommunityController@deletechat');
+
+Addchat::routes();
+
+//Route::get('graphcallback', 'Admin\WebinarController@graphcallback');
 

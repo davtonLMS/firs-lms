@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
-use App\Models\CompanyStaff;
-use App\Models\CourseUser;
+use App\Models\Course_user;
 use App\Models\Department;
+use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 
@@ -22,11 +22,6 @@ class HrDashboardController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
-//        $this->data['company'] =  $request->tenant;
-//
-//
-
-
     }
 
     /**
@@ -41,8 +36,8 @@ class HrDashboardController extends Controller
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['staff_count'] = CompanyStaff::where('company_id',$company->id)->count();
-            $this->data['course_count'] = CourseUser::where('company_id',$company->id)->count();
+            $this->data['staff_count'] = User::where('company_id',$company->id)->count();
+            $this->data['course_count'] = Course_user::where('company_id',$company->id)->count();
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
             return view('hr.dashboard.hrdashboard')->with($this->data);

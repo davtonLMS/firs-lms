@@ -22,8 +22,6 @@ class CustomDomain
 
         $tenant = Company::where('domain', $sub)->first();
 
-//        dd($next);
-
         $subscription = $tenant->currentSubscription();
 
         if(is_object($tenant)){
@@ -32,21 +30,17 @@ class CustomDomain
             $request->merge([
                 'company' => true,
                 'subscription' => $subscription,
-                'domain' => $sub,
                 'tenant' => $tenant
             ]);
 
-//            dd($request);
-
             // Share tentant data with your views for easier
             // customization across the board
-            View::share('tenantColor', $tenant->color);
-            View::share('tenantName', $tenant->name);
+//            View::share('tenantColor', $tenant->color);
+//            View::share('tenantName', $tenant->name);
 
         } else {
             $request->merge(['company' => false]);
         }
-
 
         return $next($request);
     }

@@ -90,7 +90,7 @@ class Microsoft
         return json_decode($response);
     }
 
-    protected function getToken() {
+    public function getToken() {
 
         $url = 'https://login.microsoftonline.com/' . $this->tenant_id. '/oauth2/v2.0/token';
 
@@ -123,10 +123,10 @@ class Microsoft
 
     public function authorizeToken() {
 
-        $url = 'https://login.microsoftonline.com/' . $this->tenant_id. '/oauth2/v2.0/authorize';
+        $url = 'https://login.microsoftonline.com/common/oauth2/v2.0/authorize';
 
 
-//        https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize?
+//        https://login.microsoftonline.com/common/oauth2/v2.0/authorize?
 //        client_id=6731de76-14a6-49ae-97bc-6eba6914391e
 //        &response_type=code
 //        &redirect_uri=http%3A%2F%2Flocalhost%2Fmyapp%2F
@@ -134,16 +134,17 @@ class Microsoft
 //        &scope=offline_access%20user.read%20mail.read
 //        &state=12345
 
-        $redirect_uri = url('getconsent');
+        $redirect_uri = config('teams.OAUTH_REDIRECT_URI');
 
         $url .= "?response_type=code";
         $url .= "&response_mode=query";
         $url .= "&state=12345";
         $url .= "&redirect_uri=".urlencode($redirect_uri);
-        $url .= "&scope=offline_access%20user.read%20mail.read";
+        $url .= "&scope=https://graph.microsoft.com/.default";
         $url .= "&client_id=" . $this->client_id;
 
-        echo $url;exit;
+        return $url;
+        exit;
 
         $curl = curl_init();
         curl_setopt_array($curl, array(
@@ -207,7 +208,6 @@ class Microsoft
         return json_decode($response);
     }
 
-
     public function exception($ex)
     {
         report($ex);
@@ -221,8 +221,8 @@ class Microsoft
     {
 
         try {
-            $url = config('teams.graph_api_endpoint') . '/beta/me/onlineMeetings';
-//            $url = config('teams.graph_api_endpoint') . '/v1.0/me/onlineMeetings';
+            $url = config('teams.graph_api_endpoint') . '/beta//me/onlineMeetings';
+            $url = config('teams.graph_api_endpoint') . '/v1.0/me/onlineMeetings';
 
             $token = $this->getToken();
 
@@ -236,8 +236,8 @@ class Microsoft
 
             $payload = array();
             $payload['subject']  = 'Test Webinar';
-            $payload['startDateTime']   = "2020-08-25T14:30:34.2444915-07:00";
-            $payload['endDateTime']   = "2020-08-25T15:00:34.2464912-07:00";
+            $payload['startDateTime']   = "2020-09-25T14:30:34.2444915-07:00";
+            $payload['endDateTime']   = "2020-09-25T15:00:34.2464912-07:00";
 
             return $this->postRequest($payload, $url, $headers);
 

@@ -23,8 +23,4 @@ class Course_company extends Model  {
     }
 
 
-    public static function getValue($key){
-        return DB::table('setting')->where('key',$key)->pluck('value')->first();
-    }
-
 }

@@ -77,10 +77,10 @@
                                     @foreach($staff as $sta)
                                     <tr>
                                         <td class="text-dark">{{ $i }}</td>
-                                        <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
-                                        <td class="text-dark">{{ $sta->user->email }}</td>
+                                        <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }}</td>
+                                        <td class="text-dark">{{ $sta->email }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-                                            <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Delete</a>
+                                            <a href="{{ url('hr/department/removestaff/' . $sta->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" onclick="return confirm('Are you sure')">Remove</a>
                                         </td>
                                     </tr>
                                         <?php $i++; ?>
@@ -108,18 +108,21 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="" method="post">
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-9">
-                                        <select class="form-control custom-select select2 font-12" name="course_name" style="width: 100%; height: 50px !important">
+                                        <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important">
                                             <option  disabled>Select Department</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
+                                            @foreach($all_staffs as $staf)
+                                                <option value="{{ $staf->id }}">{{ $staf->firstname.' '.$staf->lastname }}</option>
+                                            @endforeach
+{{--                                            <option value="2">Two</option>--}}
+{{--                                            <option value="3">Three</option>--}}
                                         </select>
                                     </div>
                                     <div class="form-group col-lg-3">
-                                        <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="button">Add</button>
+                                        <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Add</button>
                                     </div>
                                 </div>
                             </form>

@@ -14,7 +14,11 @@ class Group extends Model  {
 
     public function staff()
     {
-        return $this->hasMany('App\Models\Group_Staff');
+        return $this->hasMany('App\Models\Group_staff');
     }
 
+    public function course()
+    {
+        return $this->hasMany('App\Models\Course_group');
+    }
 }

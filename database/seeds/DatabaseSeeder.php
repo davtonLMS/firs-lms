@@ -18,5 +18,8 @@ class DatabaseSeeder extends Seeder
         $this->call(StatusSeeder::class);
         $this->call(SettingSeeder::class);
         $this->call(EmailSeeder::class);
+        $this->call(VideotypeSeeder::class);
+        $this->call(CourseAssignmentTypeSeeder::class);
+        $this->call(GenderSeeder::class);
     }
 }

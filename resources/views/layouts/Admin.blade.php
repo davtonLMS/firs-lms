@@ -41,11 +41,11 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="nav navbar-nav ml-auto">
 
-                            <li class="nav-item px-md-1">
-                                <a class="nav-link text-dark" href="message.html" data-target="#">
-                                    <img src="{{ asset('admin/img/mail.svg') }}" alt="Messages" class="mt-1">
-                                </a>
-                            </li>
+{{--                            <li class="nav-item px-md-1">--}}
+{{--                                <a class="nav-link text-dark" href="message.html" data-target="#">--}}
+{{--                                    <img src="{{ asset('admin/img/mail.svg') }}" alt="Messages" class="mt-1">--}}
+{{--                                </a>--}}
+{{--                            </li>--}}
 
                             <li class="nav-item px-md-1">
                                 <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
@@ -60,8 +60,8 @@
                                 </a>
 
                                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                                    <a class="dropdown-item font-12" href="#">Log Out</a>
-                                    <a class="dropdown-item font-12" href="settings.html">Setting</a>
+                                    <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
+{{--                                    <a class="dropdown-item font-12" href="settings.html">Setting</a>--}}
                                 </div>
                             </li>
 

@@ -16,6 +16,23 @@ class VerifyCsrfToken extends Middleware
         'postcomment',
         'fetchcomment',
         'fetchcomments',
-        'likecomment'
+        'likecomment',
+
+
+        'savepostmedia',
+        'saveimage',
+        'savereply',
+        'saverereply',
+        'saveprofileimage',
+        'fetchcomments',
+        'forumfetchcomments',
+        'likecomment/{any}',
+        'likepost',
+        'forumpostcomment',
+        'sendmessage',
+        'getmessages',
+        'deleteuser',
+        'deletechat',
+        'getuser'
     ];
 }

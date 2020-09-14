@@ -6,14 +6,13 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendEmail;
 use App\Models\Company;
-use App\Models\CompanyStaff;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Otp;
 use App\Models\Role;
-use App\Models\Status;
 use App\Providers\RouteServiceProvider;
 use App\User;
+
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
@@ -143,10 +142,12 @@ class RegisterController extends Controller
 
 
             //attach user to company
-            $company_staff = new CompanyStaff();
-            $company_staff->user_id = $insert->id;
-            $company_staff->company_id = $company->id;
-            $company_staff->save();
+            $insert->company_id = $company->id;
+            $insert->save();
+//            $company_staff = new Company_staff();
+//            $company_staff->user_id = $insert->id;
+//            $company_staff->company_id = $company->id;
+//            $company_staff->save();
 
 
             $verify_token = time().$insert->id;

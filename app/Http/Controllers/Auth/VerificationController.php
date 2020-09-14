@@ -86,7 +86,7 @@ class VerificationController extends Controller
                 return redirect(route('login'));
             }
 
-            $data['company_staff'] = CompanyStaff::where('user_id',$otp->user->id)->first();
+            $data['company_staff'] = User::find($otp->user->id);
             $data['company'] = $company = $data['company_staff']->company;
             $data['user'] = $otp->user;
 

@@ -6,10 +6,24 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Course;
+use App\Models\Course_assignment_type;
 use App\Models\Course_company;
-use App\Models\LearningPath;
+use App\Models\Course_request;
+use App\Models\Course_user;
+use App\Models\Learning_path;
+use App\Models\Learning_path_course;
+use App\Models\Learning_path_level;
+use App\Models\Module;
+use App\Models\Quiz;
+use App\Models\Role;
+use App\Models\Topic;
+use App\Models\Resource;
+use App\Models\Videotype;
+use App\User;
+
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
 class HrCourseController extends Controller
@@ -24,6 +38,8 @@ class HrCourseController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['m'] = setRow($this->page_count);
+        $this->data['n'] = setRow($this->page_count);
     }
 
     /**
@@ -36,9 +52,19 @@ class HrCourseController extends Controller
         try {
             $company = $request->tenant;
 
-            $this->data['courses'] = Course_company::where('company_id',$company->id)->paginate($this->page_count);
-            $this->data['learning_paths'] = LearningPath::where('company_id',$company->id)->paginate($this->page_count);
-            $this->data['categories'] = Category::where('company_id',$company->id)->paginate($this->page_count);
+            $this->data['courses'] = Course_company::where('company_id',$company->id)
+                ->has('course')
+                ->has('company')
+                ->paginate($this->page_count);
+
+            $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
+            $this->data['categories'] = Category::where('company_id',$company->id)
+                ->where('group','course')
+                ->paginate($this->page_count);
+
+            $this->data['all_staffs'] = User::where('company_id',$company->id)
+                ->where('role_id',Role::getId('hr'))
+                ->get();
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e){
@@ -47,21 +73,52 @@ class HrCourseController extends Controller
 
     }
 
-    public function staff(Request $request, $user_id)
+    public function staffCourses(Request $request, $domain, $user_id)
     {
         try {
             $company = $request->tenant;
 
             $this->data['course_staff'] = 'yes';
 
-            return view('hr.course.hr_course_staff')->with($this->data);
+//            $this->data['courses'] = Course_user::
+
+            $type_self_id = Course_assignment_type::getId('self-enrolled');
+            $type_department_id = Course_assignment_type::getId('department');
+            $type_group_id = Course_assignment_type::getId('group');
+            $type_allstaff_id = Course_assignment_type::getId('all-staff');
+            $type_staff_id = Course_assignment_type::getId('staff');
+
+            $this->data['requested_course'] = Course_request::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->whereNull('status')
+                ->paginate($this->page_count);
+
+            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
+                ->has('course')
+                ->has('user')
+                ->where('company_id',$company->id)
+                ->whereIn('course_assignment_type_id',
+                    [$type_department_id, $type_group_id, $type_allstaff_id, $type_staff_id])
+                ->paginate($this->page_count);
+
+
+            $this->data['selfenrolled_course'] = Course_user::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->where('course_assignment_type_id',$type_self_id)
+                ->paginate($this->page_count);
+
+            $this->data['completed_course'] = Course_user::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->paginate($this->page_count);
+
+            return view('hr.course.hr_staff_courses')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
 
     }
 
-    public function add(Request $request, $user_id)
+    public function add(Request $request)
     {
         try {
             $company = $request->tenant;
@@ -82,10 +139,9 @@ class HrCourseController extends Controller
                 if(!is_object($is_exist))
                 {
 
-                    $cost = str_replace($request->input('cost'), ",", "");
-
                     $course = new Course();
                     $course->name = $request->input('name');
+                    $course->company_id = $company->id;
                     $course->slug = $slug;
                     $course->category_id = $request->input('category_id');
                     $course->synopsis = $request->input('synopsis');
@@ -93,10 +149,8 @@ class HrCourseController extends Controller
                     $course->retake = $request->input('retake');
                     $course->quiz_attempt = $request->input('quiz_attempt');
                     $course->passmark = $request->input('passmark');
-                    $course->cost = $cost;
-
-                    $course->minimum_order = $request->input('minimum_order');
-
+                    $course->staff_enrollment = $request->input('staff_enrollment');
+                    $course->video_hours = $request->input('course_length');
 
                     if ($request->hasFile('image')) {
                         if ($request->file('image')->isValid()) {
@@ -108,8 +162,15 @@ class HrCourseController extends Controller
                     $course->save();
 
                     if($course){
-                        session(['success'=>'Add Course Content']);
-                        return redirect('course/addcontent/'.$course->id);
+                        //add to course company
+
+                        $course_company = new Course_company();
+                        $course_company->company_id = $company->id;
+                        $course_company->course_id = $course->id;
+                        $course_company->save();
+
+                        session(['success'=>'Add Course Modules']);
+                        return redirect('hr/course/modules/'.$course->id);
                     } else {
                         session(['error'=>'Unable to add course']);
                         return redirect('course/add');
@@ -124,6 +185,337 @@ class HrCourseController extends Controller
             }
 
             return view('hr.course.hr_course_add')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function edit(Request $request, $domain, $course_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['add_course'] = 'yes';
+            $this->data['course'] = $course = Course::find($course_id);
+
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            $this->data['category'] = Category::where('group','course')
+                ->where('company_id',$company->id)
+                ->get();
+
+            if(isset($_POST) && !empty($_POST))
+            {
+
+                //add company
+                    $course->name = $request->input('name');
+                    $course->category_id = $request->input('category_id');
+                    $course->synopsis = $request->input('synopsis');
+                    $course->description = $request->input('description');
+                    $course->retake = $request->input('retake');
+                    $course->quiz_attempt = $request->input('quiz_attempt');
+                    $course->passmark = $request->input('passmark');
+                    $course->staff_enrollment = $request->input('staff_enrollment');
+                    $course->video_hours = $request->input('course_length');
+
+                    if ($request->hasFile('image')) {
+                        if ($request->file('image')->isValid()) {
+                            $path = $request->file('image')->store('');
+                            $course->image = 'images/'.$path;
+                        }
+                    }
+
+                    $course->save();
+
+                    if($course){
+                        session(['success'=>'Course editted successfully!']);
+                        return redirect('hr/courses');
+                    } else {
+                        session(['error'=>'Unable to edit course']);
+                        return redirect('hr/course/edit/'.$course_id);
+                    }
+
+
+            }
+
+            return view('hr.course.hr_course_add')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function detail(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Preview';
+
+            $this->data['course'] = $course = Course::find($course_id);
+
+//            dd($course->cost);
+
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            return view('hr.course.hr_course_detail')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function preview(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Preview';
+
+            $this->data['course'] = $course = Course::find($course_id);
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            $this->data['modules'] = $course->modules;
+
+            $this->data['preview_page'] = 'yes';
+
+            //get first course module
+            $module = $course->modules()->orderBy('position','asc')->first();
+
+            if(is_object($module)) {
+                if (is_object($module->topics)) {
+                    //get first module's topic
+                    $topic = $module->topics()->first();
+
+                    //get topic's primary content
+                    $primary_content = $topic->pryResource;
+
+                    if (is_object($primary_content)) {
+                        $this->data['primary_content'] = $primary_content;
+                    } else {
+                        $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                    }
+                } else {
+                    $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                }
+            } else {
+                session(['error'=>'Course has no modules yet']);
+                return redirect('hr/course/detail/'.$course_id);
+            }
+
+
+
+            return view('hr.course.hr_course_preview')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function report(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Report';
+
+            $this->data['course'] = $course = Course::find($course_id);
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            $this->data['modules'] = $course->modules;
+
+            $this->data['course_report_page'] = 'yes';
+
+            return view('hr.course.hr_course_report')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function quizzes(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Quizzes';
+
+            $this->data['course_id'] = $course_id;
+            $this->data['quiz'] = Quiz::where('course_id', $course_id)->paginate($this->page_count);
+            if(!is_object($this->data['quiz'])){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            return view('hr.course.hr_course_quiz')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function addQuiz(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Quizzes';
+
+            $this->data['course'] = $course = Course::find($course_id);
+            $this->data['modules'] = $course->modules;
+
+//            if(!is_object($this->data['quiz'])){
+//                session(['error'=>'Course does not exist!']);
+//                return redirect('hr/courses');
+//            }
+
+            return view('hr.course.hr_course_addquiz')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function modules(Request $request, $domain, $course_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['modules'] = Module::where('course_id',$course_id)->paginate($this->page_count);
+            $this->data['course'] = $course = Course::find($course_id);
+
+            if(isset($_POST) && !empty($_POST)){
+                $module = new Module();
+                $module->course_id = $course_id;
+                $module->name = $request->input('name');
+                $module->slug = Str::slug($request->input('name'));
+                $module->position = $request->input('position');
+                $module->save();
+
+                if($module){
+                    session(['success'=>'Module added']);
+                    return back();
+                }
+            }
+
+            return view('hr.course.hr_course_modules')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function topics(Request $request, $domain, $module_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
+            $this->data['module'] = $module = Module::find($module_id);
+            $this->data['module_id'] = $module_id;
+
+            if(isset($_POST) && !empty($_POST)){
+                $topic = new Topic();
+                $topic->course_id = $module->course_id;
+                $topic->module_id = $module->id;
+                $topic->name = $request->input('name');
+                $topic->slug = Str::slug($request->input('name'));
+                $topic->position = $request->input('position');
+                $topic->save();
+
+                if($topic){
+                    session(['success'=>'Topic added']);
+                    return back();
+                }
+            }
+
+            return view('hr.course.hr_course_topics')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function resources(Request $request, $domain, $topic_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['resources'] = Resource::where('topic_id',$topic_id)
+                ->has('category')
+                ->paginate($this->page_count);
+            $this->data['topic'] = $topic = Topic::find($topic_id);
+            $this->data['topic_id'] = $topic_id;
+            $this->data['module_id'] = $topic->module_id;
+            $this->data['videotype'] = Videotype::all();
+            $this->data['add_resource'] = 'yes';
+
+
+
+            if(isset($_POST) && !empty($_POST)){
+
+                $resource = new Resource();
+                $resource->user_id = Auth::id();
+                $resource->company_id = $company->id;
+                $resource->course_id = $topic->course_id;
+                $resource->module_id = $topic->module_id;
+                $resource->topic_id = $topic->id;
+                $resource->primary = $request->input('primary_content');
+                $resource->name = $request->input('name');
+                $resource->slug = Str::slug($request->input('name'));
+
+                if ($request->hasFile('scorm_file')) {
+                    if ($request->file('scorm_file')->isValid()) {
+                        $path = $request->file('scorm_file')->store('');
+
+                        $cat_id = Category::getId('scorm');
+
+                        $category_id = is_null($cat_id) ? 0 : $cat_id;
+                        $resource->category_id = $category_id;
+                        $resource->content = 'images/'.$path;
+                        $resource->save();
+                    }
+                }
+
+                if ($request->hasFile('document_file')) {
+                    if ($request->file('scorm_file')->isValid()) {
+                        $path = $request->file('scorm_file')->store('');
+
+                        $cat_id = Category::getId('document');
+
+                        $category_id = is_null($cat_id) ? 0 : $cat_id;
+
+                        $resource->category_id = $category_id;
+                        $resource->content = 'images/'.$path;
+                        $resource->save();
+                    }
+                }
+
+                $video_content = $request->input('videotype_slug');
+
+                if(!is_null($video_content)){
+                    $cat_id = Category::getId('video');
+                    $videotype = Videotype::where('slug',$request->input('videotype_slug'))->first();
+
+                    $category_id = is_int($cat_id) ? $cat_id : 0;
+                    $videotype_id = is_object($videotype) ? $videotype->id : 0;
+
+                    $resource->videotype_id = $videotype_id;
+                    $resource->category_id = $category_id;
+                    $resource->content = $request->input('content');
+                    $resource->save();
+                }
+
+                if($resource){
+                    session(['success'=>'Resource added to topic']);
+                    return back();
+                }
+            }
+
+            return view('hr.course.hr_topics_resources')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -147,6 +539,296 @@ class HrCourseController extends Controller
                 session(['success'=>'Category saved!']);
                 return back();
             }
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function staff(Request $request, $domain, $course_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['staffs'] = Course_user::where('course_id',$course_id)
+                ->where('company_id',$company->id)
+                ->has('user')
+                ->paginate($this->page_count);
+
+
+            $this->data['all_staffs'] = User::where('company_id',$company->id)
+                ->where('role_id',Role::getId('hr'))
+                ->get();
+
+            $this->data['course_id'] = $course_id;
+
+            return view('hr.course.hr_course_staff')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function assignStaffCourse(Request $request, $domain, $course_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $user_id = $request->input('user_id');
+            $is_exist = Course_user::where('user_id',$user_id)
+                ->where('course_id',$course_id)
+                ->where('company_id',$company->id)
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Staff already attached to course!']);
+                return back();
+            }
+
+            $staff = User::find($user_id);
+
+            $course_user = new Course_user();
+            $course_user->user_id = $user_id;
+            $course_user->course_id = $course_id;
+            $course_user->company_id = $company->id;
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+            $course_user->department_id = $staff->department_id;
+            $course_user->save();
+
+            if($course_user){
+                session(['success'=>'Staff attached to course']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function assignStaffCourseRaw(Request $request, $domain)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $course_id = $request->input('course_id');
+            $user_id = $request->input('assign_course_to_staff_id');
+            $is_exist = Course_user::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->where('course_id',$course_id)
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Staff already attached to course!']);
+                return back();
+            }
+
+            $staff = User::find($user_id);
+
+            $course_user = new Course_user();
+            $course_user->user_id = $user_id;
+            $course_user->course_id = $course_id;
+            $course_user->company_id = $company->id;
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+            $course_user->department_id = $staff->department_id;
+            $course_user->save();
+
+            if($course_user){
+                session(['success'=>'Staff attached to course']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function assignCourseToAllStaff(Request $request, $domain, $course_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            //get all company staff
+            $staff = User::where('company_id',$company->id)
+                ->where('role_id',Role::getId('staff'))
+                ->get();
+
+            foreach ($staff as $item){
+                //check if user is assigned
+                $user_id = $item->id;
+                $is_exist = Course_user::where('user_id',$user_id)
+                    ->where('company_id',$company->id)
+                    ->first();
+
+                if(!is_object($is_exist)){
+                    $course_user = new Course_user();
+                    $course_user->user_id = $user_id;
+                    $course_user->course_id = $course_id;
+                    $course_user->company_id = $company->id;
+                    $course_user->department_id = $item->department_id;
+                    $course_user->save();
+                }
+            }
+
+            session(['success'=>'Course assigned to all staffs!']);
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function addLearningPath(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $name = $request->input('name');
+            $level_count = $request->input('level');
+            $is_exist = Learning_path::where('name',$name)
+                ->where('company_id',$company->id)
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Learning path already exist!']);
+                return back();
+            }
+
+
+            $path = new Learning_path();
+            $path->company_id = $company->id;
+            $path->name = $name;
+            $path->level = $level_count;
+            $path->save();
+
+            if($path){
+                //create learning_path_level
+                for($i=0; $i < $level_count; $i++){
+                    $name = $i + 1;
+                    $level = new Learning_path_level();
+                    $level->learning_path_id = $path->id;
+                    $level->name = $name;
+                    $level->slug = "Level " . $name;
+                    $level->save();
+                }
+                session(['success'=>'Learning Path created']);
+            }
+
+            return redirect('hr/learningpath/setup/' . $path->id);
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function setupLearningPath(Request $request, $domain, $learning_path_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['learning_path'] = $path = Learning_path::find($learning_path_id);
+            $this->data['learning_path_level'] = $path->levels;
+            $this->data['learning_courses'] =
+                Learning_path_course::where('learning_path_id',$learning_path_id)
+                    ->has('learningPath')
+                    ->has('learningPathLevel')
+                    ->has('course')
+                    ->get();
+
+            if($this->data['learning_path_level']->count() == 0){
+                session(['error'=>'Learning path has no levels attached!']);
+                return redirect('hr/courses');
+            }
+
+            $this->data['courses'] = Course_company::where('company_id',$company->id)
+                ->get();
+
+            if(isset($_POST) && !empty($_POST))
+            {
+
+                $courses = $request->input('course_ids');
+                $level_id = $request->input('level_id');
+
+                if(is_array($courses))
+                {
+                    foreach ($courses as $course_id){
+                        //check if course exist in path
+                        $is_exist = Learning_path_course::where('course_id',$course_id)
+                            ->where('learning_path_level_id',$level_id)->first();
+
+                        if(!is_object($is_exist)){
+                            $level_course = new Learning_path_course();
+                            $level_course->course_id = $course_id;
+                            $level_course->learning_path_level_id = $level_id;
+                            $level_course->learning_path_id = $learning_path_id;
+                            $level_course->save();
+                        }
+
+                    }
+
+                    session(['success'=>'Course assigned to level']);
+                    return back();
+                } else {
+                    session(['error'=>'No course to assign']);
+                    return back();
+                }
+            }
+
+            return view('hr.course.hr_setup_learningpath')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function learningPathLevels(Request $request, $domain, $learning_path_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['title'] = 'Manage Learning Path Levels';
+            $this->data['learning_path'] = Learning_path::find($learning_path_id);
+            $this->data['learning_path_level'] = $this->data['learning_path']->levels;
+
+            if($this->data['learning_path_level']->count() == 0){
+                session(['error'=>'Learning path has no levels attached!']);
+                return redirect('hr/courses');
+            }
+
+            return view('hr.course.hr_learningpath_levels')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function learningPathCourses(Request $request, $domain, $learning_path_level_id)
+    {
+        try {
+
+            $company = $request->tenant;
+
+            $this->data['title'] = 'Manage Learning Path Level Courses';
+            $this->data['learning_path_level'] = Learning_path_level::find($learning_path_level_id);
+            $this->data['learning_path_id'] = $this->data['learning_path_level']->learning_path_id;
+
+            if(!is_object($this->data['learning_path_level'])){
+                session(['error'=>'Learning path has no levels attached!']);
+                return redirect('hr/courses');
+            }
+
+            $this->data['courses'] = Learning_path_course::where('learning_path_level_id',$learning_path_level_id)
+                ->has('learningPath')
+                ->has('learningPathLevel')
+                ->has('course')
+                ->paginate($this->page_count);
+
+
+            return view('hr.course.hr_learningpath_courses')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

@@ -76,21 +76,21 @@
                             <tbody>
                             @foreach($staff as $sta)
                             <tr>
-                                <th class="text-dark text-center">{{ $i }}</th>
-                                <th class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</th>
-                                <th class="text-dark select-filter">
-                                    @if(is_object($sta->user->companyStaff))
-                                        @if(is_object($sta->user->companyStaff->department))
-                                        {{ $sta->user->companyStaff->department->name }}
+                                <td class="text-dark text-center">{{ $i }}</td>
+                                <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
+                                <td class="text-dark select-filter">
+                                    @if(is_object($sta->user->company_staff))
+                                        @if(is_object($sta->user->company_staff->department))
+                                        {{ $sta->user->company_staff->department->name }}
                                         @endif
                                     @endif
-                                </th>
-                                <th class="text-dark">{{ $sta->user->email }}</th>
-                                <th class="text-dark" style="min-width: 100px">
+                                </td>
+                                <td class="text-dark">{{ $sta->user->email }}</td>
+                                <td class="text-dark" style="min-width: 100px">
                                     <a href="{{ url('delete/group_staff/'.$sta->id) }}"
                                        class="btn btn-outline--green py-1 font-11 bg-transparent d-lg-inline"
                                     onclick="return confirm('are you sure?')">Delete</a>
-                                </th>
+                                </td>
                             </tr>
                                 <?php $i++; ?>
                             @endforeach

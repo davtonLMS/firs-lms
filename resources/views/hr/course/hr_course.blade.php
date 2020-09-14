@@ -92,29 +92,37 @@
                                         </tr>
                                         </thead>
                                         <tbody>
+                                        @foreach($courses as $cou)
                                         <tr>
-                                            <td class="">#</td>
-                                            <td class="">Course</td>
-                                            <td class="">Category</td>
-                                            <td class="">Type</td>
-                                            <td class="">Created On</td>
+                                            <td class="">{{ $i }}</td>
+                                            <td class="">{{ $cou->course->name }}</td>
+                                            <td class="">
+                                                @if(is_object($cou->course->category))
+                                                    {{ $cou->course->category->name }}
+                                                @endif
+                                            </td>
+                                            <td class="">
+                                                @if(is_null($cou->company_id))
+                                                    Davton Course
+                                                @else Custom Course @endif</td>
+                                            <td class="">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                             <td class="" style="min-width: 100px">
-                                                <a href="c_edit_course.html" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>
+                                                <a href="{{ url('hr/course/edit/'.$cou->course_id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>
                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                     <i class="fa fa-caret-down"></i>
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="dropdown-item font-12" href="c_course_detail.html">Course Preview</a>
-                                                    <a class="dropdown-item font-12" href="c_course_report.html">View Report</a>
-                                                    <a class="dropdown-item font-12" href="c_modules.html">View Modules</a>
-                                                    <a class="dropdown-item font-12" href="c_course_quizes.html">View Quizzes</a>
-                                                    <a class="dropdown-item font-12" href="c_course_staff.html">View Staff</a>
-                                                    <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>
-                                                    <a class="dropdown-item font-12 d-lg-none" href="c_edit.html">Edit</a>
-                                                    <a class="dropdown-item font-12" href="#">Delete </a>
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/report/'.$cou->course_id) }}">View Report</a>
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/modules/'.$cou->course_id) }}">View Modules</a>
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/quizzes/'.$cou->course_id) }}">View Quizzes</a>
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/staff/'.$cou->course_id) }}">Manage Staff</a>
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/allstaffassign/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Assign To All Staff</a>
                                                 </div>
                                             </td>
                                         </tr>
+                                            <?php $i++; ?>
+                                        @endforeach
                                         </tbody>
                                     </table>
                                 </div>
@@ -153,6 +161,8 @@
 
                                 </div>
 
+
+                                @if(isset($learning_paths) && $learning_paths->count() == 0)
                                 <div class="px-4 py-5 mt-5 text-center d-nones">
                                     <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                                     <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Path added at the moment.</p>
@@ -160,9 +170,7 @@
 
                                     <button   class="btn btn-outline--green my-2 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
                                 </div>
-
-
-
+                                @else
                                 <table id="learning_path" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
                                     <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
@@ -171,32 +179,36 @@
                                         <th class="text-dark text-center">#</th>
                                         <th class="text-dark">Path Title</th>
                                         <th class="text-dark group-filter">Level</th>
-                                        <th class="text-dark group-filter">Stage</th>
                                         <th class="text-dark">Created On</th>
                                         <th class="text-dark" style="min-width: 100px">ACTION</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                    <tr>
-                                        <td class="">#</td>
-                                        <td class="text-">Path Title</td>
-                                        <td class="text-">Level</td>
-                                        <td class="text-">Stage</td>
-                                        <td class="text-">Created On</td>
+                                    @foreach($learning_paths as $lea)
+                                        <tr>
+                                        <td class="">{{ $m }}</td>
+                                        <td class="text-">{{ $lea->name }}</td>
+                                        <td class="text-">{{ $lea->level }}</td>
+{{--                                        <td class="text-">Stage</td>--}}
+                                        <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>
                                         <td class="text-" style="min-width: 100px">
                                             <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-target="#edit-path-Modal" data-toggle="modal">Edit Detail</a>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/levels/'.$lea->id) }}">Manage Levels</a>
                                                 <a class="dropdown-item font-12" href="c_assign_staff.html">Assign Staff</a>
                                                 <a class="dropdown-item font-12 d-lg-none" href="#" data-target="#edit-path-Modal" data-toggle="modal">Edit</a>
                                                 <a class="dropdown-item font-12" href="#">Delete</a>
                                             </div>
                                         </td>
                                     </tr>
+                                        <?php $m++; ?>
+                                    @endforeach
                                     </tbody>
                                 </table>
+                                @endif
                             </div>
 
                             <div class="tab-pane fade" id="nav-cat" role="tabpanel" aria-labelledby="nav-cat-tab">
@@ -230,16 +242,17 @@
 
                                 </div>
 
-                                <div class="px-4 py-5 mt-5 text-center d-nones">
+
+                                @if(isset($categories) && $categories->count() == 0)
+                                    <div class="px-4 py-5 mt-5 text-center d-nones">
                                     <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                                     <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Category added at the moment.</p>
                                     <p class="mb-0 font-weight-light font-13">Click “Add New Category” to create new course.</p>
 
                                     <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#category-Modal">+ Add New Category</button>
                                 </div>
-
-
-                                <div class="card--dashboard mt-4 p-3">
+                                @else
+                                    <div class="card--dashboard mt-4 p-3">
                                     <table id="categories" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
                                         <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
@@ -252,10 +265,11 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr>
-                                            <td class="">#</td>
-                                            <td class="">Category Title</td>
-                                            <td class="">Created On</td>
+                                        @foreach($categories as $cat)
+                                            <tr>
+                                            <td class="">{{ $n }}</td>
+                                            <td class="">{{ $cat->name }}</td>
+                                            <td class="">{{ date('Y-m-d', strtotime($cat->created_at)) }}</td>
                                             <td class="" style="min-width: 100px">
                                                 <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent" data-toggle="modal" data-target="#edit-category-modal">Edit Detail</a>
                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -266,9 +280,12 @@
                                                 </div>
                                             </td>
                                         </tr>
+                                            <?php $n++; ?>
+                                        @endforeach
                                         </tbody>
                                     </table>
                                 </div>
+                                @endif
                             </div>
                         </div>
 
@@ -285,25 +302,30 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Create Learning Path(s)</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                        </span>
+                    </button>
                 </div>
                 <div class="modal-body">
-                    <form method="get" action="c_course_stage.html">
+                    <form method="post" action="{{ url('hr/learningpath/add') }}">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control" required>
+                                <input id="" name="name" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control" required>
                             </div>
                         </div>
 
                         <div class="form-row mb-5">
                             <div class="form-group col-lg-12">
-                                <input class="form-control w-100" type="number" name="" placeholder="Enter the No. of levels" min="1" max="5" title="Maximum number of levels allowed is 5" data-toggle="tooltip" data-placement="right" required>
+                                <input class="form-control w-100" type="number" name="level" placeholder="Enter the No. of levels" title="Learning Path Levels" data-toggle="tooltip" data-placement="right" required>
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-lg-3 ml-auto mx-0 mt-5">
-                                <button   class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
+                                <button type="submit" class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
                             </div>
                         </div>
                     </form>
@@ -313,39 +335,6 @@
     </div>
     <!-- Learning path End -->
 
-    <!-- Edit Course Modal -->
-    <div class="modal fade" id="edit-course" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Edit Course</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                </div>
-                <div class="modal-body">
-                    <form method="get" action="c_course_stage_selected.html">
-                        <div class="form-row">
-                            <div class="form-group col-lg-12">
-                                <input id="" type="text" placeholder="Edit Course Title" class="form-control">
-                            </div>
-                        </div>
-
-                        <div class="form-row">
-                            <div class="form-group col-lg-12">
-                                <input id="" type="text" placeholder="Edit Course Category" class="form-control">
-                            </div>
-                        </div>
-
-                        <div class="row">
-                            <div class="col-lg-3 ml-auto mx-0 mt-5">
-                                <button   class="btn btn-success btn-sm btn-block mt-5">Submit</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Edit Course End -->
 
     <!-- Edit Learning path Modal -->
     <div class="modal fade" id="edit-path-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
@@ -377,23 +366,57 @@
     <!-- Learning path End -->
 
     <!-- Category Modal -->
+{{--    <div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">--}}
+{{--        <div class="modal-dialog modal-dialog-centered" role="document">--}}
+{{--            <div class="modal-content">--}}
+{{--                <div class="modal-header">--}}
+{{--                    <h6 class="modal-title text-center mx-auto">Create New Category</h6>--}}
+{{--                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>--}}
+{{--                </div>--}}
+{{--                <div class="modal-body">--}}
+{{--                    <form>--}}
+{{--                        <div class="form-row">--}}
+{{--                            <div class="form-group col-lg-12">--}}
+{{--                                <input id="departmentModalInput" type="text" placeholder="Enter a Category name" class="form-control">--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                        <div class="row">--}}
+{{--                            <div class="col-lg-3 ml-auto mx-0">--}}
+{{--                                <button type="button" class="btn font-13 btn-success btn-block">Submit</button>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </form>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+
+
+
+
+
+
+    <!-- Category Modal -->
     <div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Create New Category</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                    <h6 class="modal-title text-center mx-auto">Create New Category(s)</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
-                        <div class="form-row">
-                            <div class="form-group col-lg-12">
-                                <input id="departmentModalInput" type="text" placeholder="Enter a Category name" class="form-control">
+                    <form action="{{ url('hr/course/addcategory') }}" method="post">
+                        @csrf
+                        <div class="form-row justify-content-center">
+                            <div class="form-group col-lg-10">
+                                <input id="" type="text" name="category" placeholder="Enter a Category name" class="form-control">
                             </div>
                         </div>
+
                         <div class="row">
-                            <div class="col-lg-3 ml-auto mx-0">
-                                <button type="button" class="btn font-13 btn-success btn-block">Submit</button>
+                            <div class="col-lg-3 ml-auto mx-0 mt-4">
+                                <button type="submit" class="btn btn-success btn-block">Submit</button>
                             </div>
                         </div>
                     </form>
@@ -401,6 +424,9 @@
             </div>
         </div>
     </div>
+    <!-- Category Modal End -->
+
+
     <!-- Category Modal End -->
 
     <!--Edit Category Modal -->
@@ -439,14 +465,15 @@
                     <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form action="{{ url('hr/staff/course/assign/') }}" method="post">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <select class="custom-select select2" name="course_name" style="width: 100%; height: 50px !important">
+                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
                                     <option  disabled>Select Staff</option>
-                                    <option value="1">One</option>
-                                    <option value="2">Two</option>
-                                    <option value="3">Three</option>
+                                    @foreach($all_staffs as $all)
+                                        <option value="{{ $all->user_id }}">{{ $all->user->firstname.' '.$all->user->lastname }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>

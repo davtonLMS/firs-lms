@@ -86,87 +86,8 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('webinar', 'WebinarController@index');
     Route::any('getconsent', 'WebinarController@getconsent');
     Route::post('webinar/add', 'WebinarController@add');
-//    Route::get('admin/users', 'UserController@index');
-//    Route::get('users', 'UserController@index');
-//    Route::get('admins', 'UserController@admins');
-//    Route::get('user/download', 'DownloadController@users');
-//    Route::get('user', 'UserController@index');
-//    Route::get('user/feature/{any}', 'UserController@feature');
-//
-//    Route::any('user/add', 'UserController@add');
-//    Route::any('user/upload', 'UserController@upload');
-//    Route::any('user/addbankstatement/{id}', 'UserController@addBankStatement');
-//    Route::any('downloadbankstatement/{id}', 'UserController@downloadbankstatement');
-//    Route::any('user/edit/{any}', 'UserController@edit');
-//    Route::any('user/details/{any}', 'UserController@details');
-//    Route::any('user/status/{any}', 'UserController@status');
-//    Route::any('user/bvnvalidate/{id}', 'UserController@bvnvalidate');
-//    Route::any('profile', 'UserController@profile');
-//
-//    CHAT
-//    Route::any('chats', 'ChatController@index');
-//    Route::any('chat/user/{id}', 'ChatController@user');
-//    Route::any('chat/send/{id}', 'ChatController@send');
-//
-//
-//
-//    LOANS
-//    Route::any('loan', 'LoansController@index');
-//    Route::any('loan/process/{id}', 'LoansController@process');
-//    Route::any('loan/details/{id}', 'LoansController@details');
-//    Route::any('loan/downloadstatement/{id}', 'LoansController@downloadstatement');
-//    Route::any('loan/getcredit/report/{id}', 'LoansController@getCreditReport');
-//    Route::any('loan/recover/{id}', 'LoansController@recover');
-//    Route::any('loan/disburse/{id}', 'LoansController@disburse');
-//    Route::any('loan/users', 'UserController@loanCustomers');
-//    Route::any('loan/user/{id}', 'LoansController@user');
-//    Route::any('investment/users', 'UserController@investmentCustomers');
-//    Route::any('interests', 'InterestController@index');
-//    Route::any('interest/activate/{id}', 'InterestController@activate');
-//    Route::any('interest/setforuser/{id}', 'InterestController@setforuser');
-//    Route::any('interest/activateforuser/{id}', 'InterestController@activateforuser');
-//    Route::any('interest/user/{id}', 'InterestController@user');
-//    Route::any('interest/add', 'InterestController@add');
-//
-//    Route::any('amounts', 'InterestController@amounts');
-//    Route::any('amount/activate/{id}', 'InterestController@activateamount');
-//    Route::any('amount/setforuser/{id}', 'InterestController@setamountforuser');
-//    Route::any('amount/activateforuser/{id}', 'InterestController@activateamountforuser');
-//    Route::any('amount/user/{id}', 'InterestController@useramount');
-//    Route::any('amount/add', 'InterestController@addamount');
-//
-//    Route::any('charge/pendingloans','ChargeController@chargeDueLoans');
-//    Route::any('charge/partlypaidloans','ChargeController@chargePartlyPaidLoans');
-//
-//    Route::any('loan/decline/{id}', 'LoansController@decline');
-//    Route::any('deleteloan/{id}','LoansController@deleteloan');
-//    Route::any('loan/{status}', 'LoansController@status');
-//    Route::any('loan/status/dueloans', 'LoansController@dueloans');
-//    Route::any('loan/status/declined', 'LoansController@declinedloans');
-//    Route::any('loan/status/pending', 'LoansController@pending');
-//    Route::any('loan/status/paidloans', 'LoansController@paidloans');
-//    Route::any('loan/status/approved', 'LoansController@approvedloan');
-//    Route::any('loanfilter', 'LoansController@filter');
-//
-//
-//    investment
-//    Route::any('investment', 'InvestmentController@index');
-//    Route::any('investment/packages', 'InvestmentController@packages');
-//    Route::any('investment/addpackage', 'InvestmentController@addpackage');
-//    Route::any('package/investments/{id}', 'InvestmentController@investmentPackages');
-//    Route::any('investment/editpackage/{id}', 'InvestmentController@editpackage');
-//    Route::any('investment/transfer/{id}', 'InvestmentController@transfer');
-//    Route::any('investmentfilter', 'InvestmentController@filter');
-//
-//    Route::any('disburse/verifyotp/{reference}', 'LoansController@verifyotp');
-//
-//
-//    banks
-//    Route::any('banks', 'BankController@index');
-//    Route::any('banks/edit/{id}', 'BankController@edit');
-//
-//
-//    manage mails
+
+    //Manage mails
     Route::any('mails', 'MailController@index');
 //    Route::any('banks/edit/{id}', 'MailController@edit');
 //
@@ -231,3 +152,7 @@ Route::middleware(['auth','role'])->group(function () {
 //Route::post('password/reset', 'Auth\ResetPasswordController@reset');
 //Route::any('signup', 'Auth\RegisterController@signup');
 //Route::any('email/verify/{id}', 'Auth\VerificationController@verify');
+
+Route::get('webinarscope', 'WebinarController@index');
+Route::get('gettoken', 'WebinarController@gettoken');
+Route::get('graphcallback', 'WebinarController@graphcallback');

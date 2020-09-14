@@ -19,7 +19,7 @@ class Department extends Model  {
 
     public function staff()
     {
-        return$this->hasMany('App\Models\CompanyStaff', 'department_id');
+        return$this->hasMany('App\User', 'department_id');
     }
 
 }

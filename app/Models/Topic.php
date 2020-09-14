@@ -19,4 +19,12 @@ class Topic extends Model  {
     public function module(){
         return $this->belongsTo('App\Models\Module');
     }
+
+    public function resources(){
+        return $this->hasMany('App\Models\Resource');
+    }
+
+    public function pryResource(){
+        return $this->hasOne('App\Models\Resource')->where('primary',1);
+    }
 }

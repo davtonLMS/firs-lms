@@ -13,6 +13,7 @@ use App\Models\CompanyStaff;
 use App\Models\Content;
 use App\Models\Emailcontent;
 use App\Models\Mail;
+use App\Models\Role;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -43,9 +44,10 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Companies';
 
-            $this->data['staffs'] = CompanyStaff::orderBy('id','desc')
+            $this->data['staffs'] = User::orderBy('id','desc')
+                ->where('role_id',Role::getId('staff'))
                                             ->has('company')
-                                            ->has('staff')
+//                                            ->has('staff')
                                             ->has('department')
                                             ->paginate($this->page_count);
 
@@ -81,15 +83,16 @@ class StaffController extends Controller
                         $user = new User();
                         $user->email = $email;
                         $user->phone = $phone;
+                        $user->company_id = $company->id;
                         $user->password = Hash::make($password);
                         $user->email_verified_at = date('Y-m-d');
                         $user->save();
 
                         //attach user to company
-                        $company_staff = new CompanyStaff();
-                        $company_staff->user_id = $user->id;
-                        $company_staff->company_id = $company->id;
-                        $company_staff->save();
+//                        $company_staff = new CompanyStaff();
+//                        $company_staff->user_id = $user->id;
+//                        $company_staff->company_id = $company->id;
+//                        $company_staff->save();
 
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
 

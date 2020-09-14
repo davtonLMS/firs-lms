@@ -64,7 +64,7 @@
 
         <li>
             <a href="{{ url('hr/community') }}">
-                <img src="{{ asset('hr/img/blog.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Blog
+                <img src="{{ asset('hr/img/blog.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Community
             </a>
         </li>
 

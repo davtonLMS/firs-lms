@@ -17,6 +17,6 @@ class Module extends Model  {
     }
 
     public function topics(){
-        return $this->hasMany('App\Models\Topic');
+        return $this->hasMany('App\Models\Topic')->orderBy('position','asc');
     }
 }

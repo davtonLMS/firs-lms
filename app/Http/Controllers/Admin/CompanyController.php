@@ -5,18 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendEmail;
-use App\Models\Blog;
-use App\Models\Blogvideo;
-use App\Models\Category;
 use App\Models\Company;
-use App\Models\CompanyStaff;
-use App\Models\Content;
 use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Role;
-use App\Models\Status;
 use App\User;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -81,16 +76,17 @@ class CompanyController extends Controller
                         $user = new User();
                         $user->email = $email;
                         $user->phone = $phone;
+                        $user->company_id = $company->id;
                         $user->role_id = Role::getId('hr');
                         $user->password = Hash::make($password);
                         $user->email_verified_at = date('Y-m-d');
                         $user->save();
 
                         //attach user to company
-                        $company_staff = new CompanyStaff();
-                        $company_staff->user_id = $user->id;
-                        $company_staff->company_id = $company->id;
-                        $company_staff->save();
+//                        $company_staff = new CompanyStaff();
+//                        $company_staff->user_id = $user->id;
+//                        $company_staff->company_id = $company->id;
+//                        $company_staff->save();
 
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
 

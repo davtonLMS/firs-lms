@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Models\Webinar;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 
@@ -31,7 +32,11 @@ class HrWebinarController extends Controller
         try {
             $company = $request->tenant;
 
-            return view('hr.dashboard.hrdashboard')->with($this->data);
+            $this->data['webinars'] = Webinar::where('company_id',$company->id)
+                ->paginate($this->page_count);
+
+            $this->data['webinar_page'] = 'yes';
+            return view('hr.webinar.webinar')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

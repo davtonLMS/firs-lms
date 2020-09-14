@@ -42,7 +42,14 @@
                                                 <div class="form-group col-sm-7">
                                                     <select name="category_id" class="custom-select select2 font-14 w-100">
                                                         @foreach($category as $cat)
-                                                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
+                                                            <option
+                                                                value="{{ $cat->id }}"
+                                                                @if(is_object($course))
+                                                                    @if($course->category_id == $cat->id)
+                                                                        {{ 'selected="selected"' }}
+                                                                        @endif
+                                                                    @endif
+                                                            >{{ $cat->name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -53,7 +60,7 @@
 
                                             <div class="form-row">
                                                 <div class="form-group col-lg-11">
-                                                    <input type="text" name="name" placeholder="Enter Course Title" class="form-control" value="" />
+                                                    <input type="text" name="name" placeholder="Enter Course Title" class="form-control" value="{{ $course->name ?? '' }}" />
                                                 </div>
                                             </div>
 
@@ -70,7 +77,10 @@
                                                         </label>
 
                                                         <div class="col--5 custom-file-container__image-preview">
-                                                            <label><a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image"><img src="img/close-button.svg" class="img-fluid" style="width: 22px;" /></a></label>
+                                                            <label><a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image">
+                                                                    <img src="{{ asset('hr/img/close-button.svg') }}" class="img-fluid" style="width: 22px;" />
+                                                                </a>
+                                                            </label>
                                                         </div>
 
 
@@ -84,14 +94,14 @@
                                             <div class="form-row mt-3">
                                                 <div class="form-group col-lg-12">
                                                     <label>Synopsis</label>
-                                                    <textarea class="form-control" name="synopsis" placeholder="Enter brief synopsis of course (Max 100 characters)" rows="2"></textarea>
+                                                    <textarea class="form-control" name="synopsis" placeholder="Enter brief synopsis of course (Max 100 characters)" rows="2">{{ $course->synopsis ?? '' }}</textarea>
                                                 </div>
                                             </div>
 
                                             <div class="form-row mt-3">
                                                 <div class="form-group col-lg-12">
                                                     <label>Description</label>
-                                                    <textarea class="form-control tinymce" name="description" placeholder="Add a course description (Max 500 characters)" rows="13"></textarea>
+                                                    <textarea class="form-control tinymce" name="description" placeholder="Add a course description (Max 500 characters)" rows="13">{!! $course->description ?? '' !!}</textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -104,50 +114,30 @@
 
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Set Passmark e.g 70" name="" min="50" max="100">
+                                                    <input type="number" value="{{ $course->passmark ?? '' }}" class="form-control" placeholder="Set Passmark e.g 70" name="passmark" min="50" max="100">
                                                 </div>
                                             </div>
 
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Set Course Retake e.g 3" name="" min="1" max="3">
+                                                    <input type="number" value="{{ $course->retake ?? '' }}" class="form-control" placeholder="Set Course Retake e.g 3" name="retake" min="1" max="3">
                                                 </div>
                                             </div>
 
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Set Quiz Attempt e.g 3" name="" min="1" max="3">
-                                                </div>
-                                            </div>
-                                            <div class="d-flex align-items-center justify-content-between">
-                                                <p class="weight-semi-bold mt-4">Set Course Price Per User</p>
-                                                <div class="form-check mt-1">
-                                                  <input class="form-check-input view" type="checkbox" value="" id="free">
-                                                  <label class="form-check-label" for="sendall">
-                                                    Free
-                                                  </label>
-                                                </div>
-                                            </div>
-                                            <div class="input-group mb-3 col-sm-12 px-0">
-                                                <div class="input-group-prepend">
-                                                    <span class="input-group-text">&#x20A6;</span>
-                                                </div>
-                                                <input type="text" class="form-control cost" aria-label="Amount (to the nearest naira)">
-                                                <div class="input-group-append">
-                                                    <span class="input-group-text">.00</span>
-                                                </div>
-                                            </div>
-
-                                            <p class="weight-semi-bold mt-4">Set Minimum Order</p>
-
-                                            <div class="form-group row">
-                                                <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Set Minimum Order" name="" min="5">
+                                                    <input type="number" value="{{ $course->quiz_attempt ?? '' }}" class="form-control" placeholder="Set Quiz Attempt e.g 3" name="quiz_attempt" min="1" max="3">
                                                 </div>
                                             </div>
                                             <div class="form-check mt-1">
-                                              <input class="form-check-input view" type="checkbox" value="" id="free">
-                                              <label class="form-check-label weight-semi-bold font-16" for="sendall">
+                                              <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free"
+                                              @if(is_object($course))
+                                                  @if($course->staff_enrollment == 1)
+                                                    {{ 'checked="checked"' }}
+                                                  @endif
+                                              @endif
+                                                  >
+                                              <label class="form-check-labels weight-semi-bold font-16" for="sendall">
                                                 Enable Staff Self Enrollment
                                               </label>
                                             </div>
@@ -156,41 +146,8 @@
 
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Enetr total length of course videos in hours e.g 22" name="" min="">
+                                                    <input type="number" class="form-control" placeholder="Enter total length of course videos in hours e.g 22" name="course_length" value="{{ $course->video_hours ?? '' }}" min="">
                                                 </div>
-                                            </div>
-
-                                            <div class="form-group row">
-                                                <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Enter number of downloadable contents" name="" min="">
-                                                </div>
-                                            </div>
-                                            <div class="form-check mt-1">
-                                              <input class="form-check-input view" type="checkbox" value="">
-                                              <label class="form-check-label">
-                                                Enable Full-time access
-                                              </label>
-                                            </div>
-
-                                            <div class="form-check mt-1">
-                                              <input class="form-check-input view" type="checkbox" value="">
-                                              <label class="form-check-label">
-                                                Enable Access on mobile and TV
-                                              </label>
-                                            </div>
-
-                                            <div class="form-check mt-1">
-                                              <input class="form-check-input view" type="checkbox" value="">
-                                              <label class="form-check-label">
-                                                Enable Test
-                                              </label>
-                                            </div>
-
-                                            <div class="form-check mt-1">
-                                              <input class="form-check-input view" type="checkbox" value="">
-                                              <label class="form-check-label">
-                                                Enable Certificate of completion
-                                              </label>
                                             </div>
 
                                         </div>
@@ -200,7 +157,7 @@
                                 <div class="form-row mt-1 text-center">
                                     <div class="form-group col-lg-8 mx-auto">
                                         <div class="px-3 py-2">
-                                            <a href="c_modules.html" class="font-13 w-100 text-white btn btn-green px-5 md-btn-block my-2">Create Course</a>
+                                            <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 md-btn-block my-2">Save</button>
                                         </div>
                                     </div>
                                 </div>

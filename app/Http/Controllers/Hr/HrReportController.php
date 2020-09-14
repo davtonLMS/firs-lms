@@ -27,6 +27,21 @@ class HrReportController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
+    public function index(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            $this->data['report_staff_page'] = 'yes';
+
+            return view('hr.report.hr_report_home')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+
     public function staff(Request $request, $user_id)
     {
         try {

@@ -49,24 +49,152 @@ class WebinarController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
+
+    public function gettoken()
+    {
+        // Initialize the OAuth client
+        $oauthClient = new \League\OAuth2\Client\Provider\GenericProvider([
+            'clientId'                => config('teams.OAUTH_APP_ID'),
+            'clientSecret'            => config('teams.OAUTH_APP_PASSWORD'),
+            'redirectUri'             => config('teams.OAUTH_REDIRECT_URI'),
+            'urlAuthorize'            => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
+            'urlAccessToken'          => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_TOKEN_ENDPOINT'),
+            'urlResourceOwnerDetails' => '',
+            'scopes'                  => config('teams.OAUTH_SCOPES')
+        ]);
+
+
+        $authUrl = $oauthClient->getAuthorizationUrl();
+
+        // Save client state so we can validate in callback
+        session(['oauthState' => $oauthClient->getState()]);
+
+        // Redirect to AAD signin page
+        return redirect()->away($authUrl);
+    }
+
+    public function graphcallback(Request $request)
+    {
+        // Validate state
+        $expectedState = session('oauthState');
+        $request->session()->forget('oauthState');
+        $providedState = $request->query('state');
+
+        if (!isset($expectedState)) {
+            // If there is no expected state in the session,
+            // do nothing and redirect to the home page.
+            return redirect('/');
+        }
+
+        if (!isset($providedState) || $expectedState != $providedState) {
+            return redirect('/')
+                ->with('error', 'Invalid auth state')
+                ->with('errorDetail', 'The provided auth state did not match the expected value');
+        }
+
+        // Authorization code should be in the "code" query param
+        $authCode = $request->query('code');
+        if (isset($authCode)) {
+            // Initialize the OAuth client
+            $oauthClient = new \League\OAuth2\Client\Provider\GenericProvider([
+                'clientId'                => config('teams.OAUTH_APP_ID'),
+                'clientSecret'            => config('teams.OAUTH_APP_PASSWORD'),
+                'redirectUri'             => config('teams.OAUTH_REDIRECT_URI'),
+                'urlAuthorize'            => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
+                'urlAccessToken'          => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_TOKEN_ENDPOINT'),
+                'urlResourceOwnerDetails' => '',
+                'scopes'                  => config('teams.OAUTH_SCOPES')
+            ]);
+
+            try {
+                // Make the token request
+                $accessToken = $oauthClient->getAccessToken('authorization_code', [
+                    'code' => $authCode
+                ]);
+
+                // TEMPORARY FOR TESTING!
+                return redirect('/')
+                    ->with('error', 'Access token received')
+                    ->with('access_token', $accessToken->getToken() )
+                    ->with('errorDetail', $accessToken->getToken());
+            }
+            catch (League\OAuth2\Client\Provider\Exception\IdentityProviderException $e) {
+                return redirect('/')
+                    ->with('error', 'Error requesting access token')
+                    ->with('errorDetail', $e->getMessage());
+            }
+
+        }
+
+        return redirect('/')
+            ->with('error', $request->query('error_description'))
+            ->with('errorDetail', $request->query('error_description'));
+    }
+
+
+
     public function index(Request $request)
     {
         try
         {
 
+            dd($_SESSION);
 //            $zoom = new Zoom();
 //lowkeysert
 //            $response = $zoom->createWebinar();
 
-            $url = 'https://login.microsoftonline.com/7aecadf6-b711-4870-8eb9-bbcfb14876d0/oauth2/v2.0/authorize?response_type=code&response_mode=query&state=12345&redirect_uri=http%3A%2F%2Fadmin.davton.local%2Fgetconsent&scope=offline_access%20user.read%20mail.read&client_id=e113d883-6e9d-4be2-b3fa-16f427494d52';
-
+//            $url = 'https://login.microsoftonline.com/7aecadf6-b711-4870-8eb9-bbcfb14876d0/oauth2/v2.0/authorize?response_type=code&response_mode=query&state=12345&redirect_uri=http%3A%2F%2Fadmin.davton.local%2Fgetconsent&scope=offline_access%20user.read%20mail.read&client_id=e113d883-6e9d-4be2-b3fa-16f427494d52';
+            $team = new Microsoft();
+            //get token
+            $url = $team->authorizeToken();
 
             header('Location: ' . $url);
             exit();
+
+
+//            $oauthClient = new \League\OAuth2\Client\Provider\GenericProvider([
+//                'clientId'                => env('OAUTH_APP_ID'),
+//                'clientSecret'            => env('OAUTH_APP_PASSWORD'),
+//                'redirectUri'             => env('OAUTH_REDIRECT_URI'),
+//                'urlAuthorize'            => env('OAUTH_AUTHORITY').env('OAUTH_AUTHORIZE_ENDPOINT'),
+//                'urlAccessToken'          => env('OAUTH_AUTHORITY').env('OAUTH_TOKEN_ENDPOINT'),
+//                'urlResourceOwnerDetails' => '',
+//                'scopes'                  => env('OAUTH_SCOPES')
+//            ]);
+
+
+//            $provider = new \League\OAuth2\Client\Provider\GenericProvider([
+//                'clientId'                => config('teams.OAUTH_APP_ID'),    // The client ID assigned to you by the provider
+//                'clientSecret'            => config('teams.OAUTH_APP_PASSWORD'),   // The client password assigned to you by the provider
+//                'redirectUri'             => config('teams.OAUTH_REDIRECT_URI'),
+//                'urlAuthorize'            => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
+//                'urlAccessToken'          => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_TOKEN_ENDPOINT'),
+//                'urlResourceOwnerDetails' => ''
+//            ]);
+//
+//
+////            try {
+//
+//                // Try to get an access token using the resource owner password credentials grant.
+//                $accessToken = $provider->getAccessToken('password', [
+//                    'username' => 'tobiobasa@yahoo.com',
+//                    'password' => 'D@vton8020'
+//                ]);
+//
+//
+//                dd($accessToken);
+
+//            } catch (\League\OAuth2\Client\Provider\Exception\IdentityProviderException $e) {
+//
+//                // Failed to get the access token
+//                exit($e->getMessage());
+//
+//            }
+
 //
             $team = new Microsoft();
             //get token
-            $response = $team->authorizeToken();
+            $response = $team->createAMeeting();
 //
             dd($response);
 
