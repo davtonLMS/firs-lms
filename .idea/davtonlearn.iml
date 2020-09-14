@@ -41,6 +41,9 @@
       <excludeFolder url="file://$MODULE_DIR$/vendor/league/oauth1-client" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/league/oauth2-client" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/maatwebsite/excel" />
+      <excludeFolder url="file://$MODULE_DIR$/vendor/macsidigital/laravel-api-client" />
+      <excludeFolder url="file://$MODULE_DIR$/vendor/macsidigital/laravel-oauth2-client" />
+      <excludeFolder url="file://$MODULE_DIR$/vendor/macsidigital/laravel-zoom" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/maennchen/zipstream-php" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/markbaker/complex" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/markbaker/matrix" />
