@@ -2480,6 +2480,215 @@
         ]
     },
     {
+        "name": "macsidigital/laravel-api-client",
+        "version": "3.2.0",
+        "version_normalized": "3.2.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/MacsiDigital/laravel-api-client.git",
+            "reference": "f12b734c2e1460b50afc942943897276c43500ee"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/MacsiDigital/laravel-api-client/zipball/f12b734c2e1460b50afc942943897276c43500ee",
+            "reference": "f12b734c2e1460b50afc942943897276c43500ee",
+            "shasum": ""
+        },
+        "require": {
+            "firebase/php-jwt": "^5.0",
+            "guzzlehttp/guzzle": "~7.0|~6.0|~5.0|~4.0",
+            "illuminate/support": "^7.0|^8.0|^9.0",
+            "macsidigital/laravel-oauth2-client": "^1.1",
+            "nesbot/carbon": "^1.26.3 || ^2.0",
+            "php": "^7.3"
+        },
+        "require-dev": {
+            "friendsofphp/php-cs-fixer": "^2.16",
+            "orchestra/testbench": "^4.0|^5.0|^6.0",
+            "phpunit/phpunit": "^8.0|^9.0",
+            "psalm/plugin-laravel": "^1.4",
+            "vimeo/psalm": "^3.11"
+        },
+        "time": "2020-09-08T15:01:06+00:00",
+        "type": "library",
+        "extra": {
+            "laravel": {
+                "providers": [
+                    "MacsiDigital\\API\\Providers\\APIServiceProvider"
+                ],
+                "aliases": []
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "MacsiDigital\\API\\": "src"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Colin Hall",
+                "email": "colin@macsi.co.uk"
+            }
+        ],
+        "description": "Laravel API Client Builder package",
+        "homepage": "https://github.com/macsidigital/laravel-api-client",
+        "keywords": [
+            "laravel-api-client",
+            "macsidigital"
+        ],
+        "funding": [
+            {
+                "url": "https://github.com/MacsiDigital",
+                "type": "github"
+            }
+        ]
+    },
+    {
+        "name": "macsidigital/laravel-oauth2-client",
+        "version": "1.1.0",
+        "version_normalized": "1.1.0.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/MacsiDigital/laravel-oauth2-client.git",
+            "reference": "b72b653f22f9db8c893718b1caab6427dacf4a45"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/MacsiDigital/laravel-oauth2-client/zipball/b72b653f22f9db8c893718b1caab6427dacf4a45",
+            "reference": "b72b653f22f9db8c893718b1caab6427dacf4a45",
+            "shasum": ""
+        },
+        "require": {
+            "illuminate/support": "^6.0|^7.0|^8.0",
+            "league/oauth2-client": "^2.0",
+            "nesbot/carbon": "^1.26.3 || ^2.0",
+            "php": "^7.3"
+        },
+        "require-dev": {
+            "friendsofphp/php-cs-fixer": "^2.16",
+            "orchestra/testbench": "^4.0|^5.0|^6.0",
+            "phpunit/phpunit": "^8.0|^9.0",
+            "psalm/plugin-laravel": "^1.4",
+            "vimeo/psalm": "^3.11"
+        },
+        "time": "2020-09-08T15:17:13+00:00",
+        "type": "library",
+        "extra": {
+            "laravel": {
+                "providers": [
+                    "MacsiDigital\\OAuth2\\Providers\\OAuth2ServiceProvider"
+                ],
+                "aliases": []
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "MacsiDigital\\OAuth2\\": "src"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Colin Hall",
+                "email": "colin@macsi.co.uk"
+            }
+        ],
+        "description": "Laravel OAuth2 Client",
+        "homepage": "https://github.com/macsidigital/laravel-oauth2-client",
+        "keywords": [
+            "laravel-oauth2-client",
+            "macsidigital"
+        ],
+        "funding": [
+            {
+                "url": "https://github.com/MacsiDigital",
+                "type": "github"
+            }
+        ]
+    },
+    {
+        "name": "macsidigital/laravel-zoom",
+        "version": "4.1.1",
+        "version_normalized": "4.1.1.0",
+        "source": {
+            "type": "git",
+            "url": "https://github.com/MacsiDigital/laravel-zoom.git",
+            "reference": "b0af5617a1ad632f13c1a652391abb993606c3fb"
+        },
+        "dist": {
+            "type": "zip",
+            "url": "https://api.github.com/repos/MacsiDigital/laravel-zoom/zipball/b0af5617a1ad632f13c1a652391abb993606c3fb",
+            "reference": "b0af5617a1ad632f13c1a652391abb993606c3fb",
+            "shasum": ""
+        },
+        "require": {
+            "illuminate/support": "^7.0|^8.0",
+            "macsidigital/laravel-api-client": "^3.0",
+            "php": "^7.3"
+        },
+        "require-dev": {
+            "friendsofphp/php-cs-fixer": "^2.16",
+            "orchestra/testbench": "^5.0|^6.0",
+            "phpunit/phpunit": "^9.0",
+            "psalm/plugin-laravel": "^1.4",
+            "vimeo/psalm": "^3.11"
+        },
+        "time": "2020-09-11T09:54:19+00:00",
+        "type": "library",
+        "extra": {
+            "laravel": {
+                "providers": [
+                    "MacsiDigital\\Zoom\\Providers\\ZoomServiceProvider"
+                ],
+                "aliases": {
+                    "Zoom": "MacsiDigital\\Zoom\\Facades\\Zoom"
+                }
+            }
+        },
+        "installation-source": "dist",
+        "autoload": {
+            "psr-4": {
+                "MacsiDigital\\Zoom\\": "src"
+            }
+        },
+        "notification-url": "https://packagist.org/downloads/",
+        "license": [
+            "MIT"
+        ],
+        "authors": [
+            {
+                "name": "Colin Hall",
+                "email": "colin@macsi.co.uk",
+                "role": "Developer"
+            }
+        ],
+        "description": "Laravel Zoom package",
+        "homepage": "https://github.com/MacsiDigital/laravel-zoom",
+        "keywords": [
+            "api",
+            "client",
+            "laravel",
+            "laravel-zoom",
+            "macsidigital",
+            "zoom"
+        ],
+        "funding": [
+            {
+                "url": "https://github.com/MacsiDigital",
+                "type": "github"
+            }
+        ]
+    },
+    {
         "name": "maennchen/zipstream-php",
         "version": "2.1.0",
         "version_normalized": "2.1.0.0",
