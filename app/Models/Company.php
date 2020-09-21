@@ -14,7 +14,7 @@ class Company extends Model  {
 
 
     public function staffs(){
-        return $this->hasMany('App\Models\CompanyStaff');
+        return $this->hasMany('App\Models\Company_staff');
     }
 
     public function departments(){
