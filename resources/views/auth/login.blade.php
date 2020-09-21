@@ -4,7 +4,11 @@
 
     <div class="pt-lg-5 mt-lg-5">
         <div class="container">
-            <nav class="navbar d-none"><a class="navbar-brand mx-auto" href="dist/index.html"><img src="assets/img/davtonn.png" alt="" height="25"/></a></nav>
+{{--            <nav class="navbar d-none">--}}
+{{--                <a class="navbar-brand mx-auto" href="dist/index.html">--}}
+{{--                    <img src="assets/img/davtonn.png" alt="" height="25"/>--}}
+{{--                </a>--}}
+{{--            </nav>--}}
             <div class="text-center">
                 <div class="section-title font-weight-normal mb-3">Account Login</div>
                 <div class="row">
@@ -35,15 +39,20 @@
 
                     <div class="col-md-8 col-lg-5 col-xl-5 mx-auto" id="forgot-part" style="display: none;">
                         <p>Please enter your email address:</p>
-                        <form class="p-md-5 p-4" id="admin_wrapper" action="https://davtonlearn.herokuapp.com/dashboard/dashboard/index.html" method="get">
+                        <form class="p-md-5 p-4" action="{{ url('password/email') }}" method="post">
+                            @csrf
                             <div class="form-group input--indent position-relative">
-                                <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-mail"></span></span>
+                                <div class="input-group">
+                                    <span class="input-group-prepend">
+                                        <span class="input-group-text">
+                                            <span class="icon ion-md-mail"></span>
+                                        </span>
                                     </span>
-                                    <input class="form-control" type="text" placeholder="Enter your email" />
+                                    <input class="form-control" name="email" type="text" placeholder="Enter your email" />
                                 </div>
                             </div>
 
-                            <button id="submit" class="btn btn-primary btn-block mt-5 mb-4">Submit</button>
+                            <button type="submit" id="submit_old" class="btn btn-primary btn-block mt-5 mb-4">Submit</button>
 
                             <p class="text-center">
                                 <a href="#" class="mt-3 reset-password--color" id="back-login">< Back to Login</a>

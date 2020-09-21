@@ -1,5 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\CertificateController;
+use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\Admin\QuizController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,67 +26,66 @@ use Illuminate\Support\Facades\Route;
 
 //Route::middleware(['auth'])->group(function () {
 Route::middleware(['auth','role'])->group(function () {
-    Route::get('/', 'HomeController@index');
-    Route::get('dashboard', 'HomeController@index');
-    Route::get('home', 'HomeController@index');
+    Route::get('/', [HomeController::class,'index']);
+    Route::get('dashboard',  [HomeController::class,'index']);
+    Route::get('home',  [HomeController::class,'index']);
 
     //CMS
-    Route::any('clients', 'ContentController@clients');
-    Route::any('client/add', 'ContentController@addClient');
-    Route::any('whydavton', 'ContentController@whydavton');
-    Route::any('whydavton/add', 'ContentController@addWhyDavton');
-    Route::any('testimony', 'ContentController@testimony');
-    Route::any('testimony/add', 'ContentController@addTestimony');
-    Route::any('testimony/edit/{id}', 'ContentController@editTestimony');
-    Route::any('team', 'ContentController@team');
-    Route::any('team/add', 'ContentController@addTeam');
-    Route::any('team/edit/{id}', 'ContentController@editTeam');
-    Route::any('blog', 'ContentController@blog');
-    Route::any('blog/add', 'ContentController@addBlog');
-    Route::any('blog/edit/{id}', 'ContentController@editBlog');
-    Route::any('blog/feature/{id}', 'ContentController@featureBlog');
+    Route::any('clients',  [ContentController::class,'clients']);
+    Route::any('client/add', [ContentController::class,'addClient']);
+    Route::any('whydavton', [ContentController::class,'whydavton']);
+    Route::any('whydavton/add', [ContentController::class,'addWhyDavton']);
+    Route::any('testimony', [ContentController::class,'testimony']);
+    Route::any('testimony/add', [ContentController::class,'addTestimony']);
+    Route::any('testimony/edit/{id}', [ContentController::class,'editTestimony']);
+    Route::any('team/add', [ContentController::class,'addTeam']);
+    Route::any('team/edit/{id}', [ContentController::class,'editTeam']);
+    Route::any('blog', [ContentController::class,'blog']);
+    Route::any('blog/add', [ContentController::class,'addBlog']);
+    Route::any('blog/edit/{id}', [ContentController::class,'editBlog']);
+    Route::any('blog/feature/{id}', [ContentController::class,'featureBlog']);
 
-    Route::any('blogvideos/{id}', 'ContentController@blogVideos');
-    Route::any('blogvideo/add/{id}', 'ContentController@addBlogVideo');
+    Route::any('blogvideos/{id}', [ContentController::class,'blogVideos']);
+    Route::any('blogvideo/add/{id}', [ContentController::class,'addBlogVideo']);
 
 
     //COMPANIES
-    Route::any('company', 'CompanyController@index');
-    Route::any('company/reports/{id}', 'CompanyController@reports');
-    Route::any('company/leaderboard/{id}', 'CompanyController@leaderboard');
-    Route::any('company/staff/{id}', 'CompanyController@staff');
-    Route::any('company/department/{id}', 'CompanyController@department');
-    Route::any('company/courses/{id}', 'CompanyController@courses');
+    Route::any('company',  [CompanyController::class,'index']);
+    Route::any('company/reports/{id}', [CompanyController::class,'reports']);
+    Route::any('company/leaderboard/{id}', [CompanyController::class,'leaderboard']);
+    Route::any('company/staff/{id}', [CompanyController::class,'staff']);
+    Route::any('company/department/{id}', [CompanyController::class,'department']);
+    Route::any('company/courses/{id}', [CompanyController::class,'courses']);
 
-    Route::any('department', 'CompanyController@allDepartments');
+    Route::any('department', [CompanyController::class,'allDepartments']);
 
 
 
     //STAFF
-    Route::any('staffs', 'StaffController@index');
+    Route::any('staffs', [StaffController::class,'index']);
 
     //COURSES
-    Route::any('courses', 'CourseController@index');
-    Route::any('course/add', 'CourseController@add');
-    Route::any('course/library', 'CourseController@library');
-    Route::any('course/addcontent/{id}', 'CourseController@addcontent');
-    Route::any('course/detail/{id}', 'CourseController@detail');
-    Route::any('course/report/{id}', 'CourseController@report');
-    Route::any('course/topics/{id}', 'CourseController@topics');
-    Route::any('course/quiz/{id}', 'QuizController@index');
-    Route::any('course/staff/{id}', 'CourseController@addcontent');
-    Route::any('course/edit/{id}', 'CourseController@edit');
-    Route::any('course/delete/{id}', 'CourseController@addcontent');
+    Route::any('courses', [CourseController::class,'index']);
+    Route::any('course/add', [CourseController::class,'add']);
+    Route::any('course/library', [CourseController::class,'library']);
+    Route::any('course/addcontent/{id}', [CourseController::class,'addcontent']);
+    Route::any('course/detail/{id}', [CourseController::class,'detail']);
+    Route::any('course/report/{id}', [CourseController::class,'report']);
+    Route::any('course/topics/{id}', [CourseController::class,'topics']);
+    Route::any('course/quiz/{id}', [QuizController::class,'index']);
+    Route::any('course/staff/{id}', [CourseController::class,'addcontent']);
+    Route::any('course/edit/{id}', [CourseController::class,'edit']);
+    Route::any('course/delete/{id}', [CourseController::class,'addcontent']);
 
 
 
     //CERTFICATES
-    Route::any('certificate', 'CertificateController@index');
-    Route::any('reports', 'ReportController@index');
+    Route::any('certificate', [CertificateController::class,'index']);
+    Route::any('reports', [ReportController::class,'index']);
 
     //QUIZZES
-    Route::any('quiz', 'QuizController@index');
-    Route::any('quiz/add/{id}', 'QuizController@add');
+    Route::any('quiz', [QuizController::class,'index']);
+    Route::any('quiz/add/{id}', [QuizController::class,'add']);
 
 
     Route::post('category/course/add', 'CategoryController@addCourse');
@@ -88,7 +96,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('webinar/add', 'WebinarController@add');
 
     //Manage mails
-    Route::any('mails', 'MailController@index');
+//    Route::any('mails', 'MailController@index');
 //    Route::any('banks/edit/{id}', 'MailController@edit');
 //
 //
@@ -144,14 +152,7 @@ Route::middleware(['auth','role'])->group(function () {
 //    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');
 });
 
-
-//Route::get('logout', 'Auth\LoginController@logout');
-//Route::get('login', 'Auth\LoginController@showLoginForm');
-//Route::post('login', 'Auth\LoginController@login');
-//Route::post('resetpassword', 'Auth\ResetPasswordController@reset');
-//Route::post('password/reset', 'Auth\ResetPasswordController@reset');
-//Route::any('signup', 'Auth\RegisterController@signup');
-//Route::any('email/verify/{id}', 'Auth\VerificationController@verify');
+//Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 
 Route::get('webinarscope', 'WebinarController@index');
 Route::get('gettoken', 'WebinarController@gettoken');

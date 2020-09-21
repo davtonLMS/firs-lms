@@ -59,13 +59,14 @@
 
         <div class="col-lg-5" id="forgot-part" style="display: none;">
             <h3 class="text-center" style="color:#484747">Forgot Password</h3>
-            <form class="p-md-5 p-4" id="admin_wrapper" action="https://davtonlearn.herokuapp.com/dashboard/dashboard/index.html" method="get">
+            <form class="p-md-5 p-4" id="admin_wrapper" action="{{ url('password/reset') }}" method="post">
+                @csrf
                 <div class="form-group input--indent position-relative">
                     <img src="{{ asset('admin/img/email.svg') }}" class="field--img" alt="email field"  style="width: 16px"/>
                     <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
                 </div>
 
-                <button id="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
+                <button type="submit" id="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
 
                 <p class="text-center">
                     <a href="#" class="mt-3 reset-password--color" id="back-login">< Back to Login</a>
@@ -117,40 +118,40 @@
         $('#login-part').show();
     })
 
-    $("body").delegate("#submit", "click", function(e){
-        e.preventDefault()
-        Swal.showLoading({
-            title: 'Processing'
-        })
-        $.ajax({
-            url: 'https://reqres.in/api/users',
-            dataType: 'json',
-            type: 'post',
-            contentType: 'application/json',
-            data: JSON.stringify({'message':'-1'}),
-            processData: false,
-            success: function( data, textStatus, jQxhr ){
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Your Request was successful. An email has been sent to you',
-                    icon: 'success'
-                })
-                $('#forgot-part').hide();
-                $('#login-part').show();
-            },
-            error: function( jqXhr, textStatus, errorThrown ){
-                Swal.fire({
-                    title: 'Error!',
-                    text: 'An error occured while processing request! Please try again',
-                    icon: 'error'
-                })
-                $('#applyModal').modal('hide');
-            }
-        });
-    })
+    // $("body").delegate("#submit", "click", function(e){
+        // e.preventDefault()
+        // Swal.showLoading({
+        //     title: 'Processing'
+        // })
+        // $.ajax({
+        //     url: 'https://reqres.in/api/users',
+        //     dataType: 'json',
+        //     type: 'post',
+        //     contentType: 'application/json',
+        //     data: JSON.stringify({'message':'-1'}),
+        //     processData: false,
+        //     success: function( data, textStatus, jQxhr ){
+        //         Swal.fire({
+        //             title: 'Success!',
+        //             text: 'Your Request was successful. An email has been sent to you',
+        //             icon: 'success'
+        //         })
+        //         $('#forgot-part').hide();
+        //         $('#login-part').show();
+        //     },
+        //     error: function( jqXhr, textStatus, errorThrown ){
+        //         Swal.fire({
+        //             title: 'Error!',
+        //             text: 'An error occured while processing request! Please try again',
+        //             icon: 'error'
+        //         })
+        //         $('#applyModal').modal('hide');
+        //     }
+        // });
+    // })
 </script>
 
 </body>
 
-
+@include('layouts.notify')
 </html>

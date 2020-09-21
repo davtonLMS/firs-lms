@@ -347,7 +347,7 @@
 
     <script src="{{ asset('site/vendors/jquery/dist/jquery.min.js') }}"></script>
     <script src="{{ asset('site/vendors/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
-    <script src="{{ asset('site/vendors/owl.carousel/dist/owl.carousel.min.js') }}"></script>
+{{--    <script src="{{ asset('site/vendors/owl.carousel/dist/owl.carousel.min.js') }}"></script>--}}
     <script src="{{ asset('site/js/davton.js') }}"></script>
     <script src="{{ asset('site/js/intlTelInput.js') }}"></script>
     <script src="{{ asset('site/js/iziToast.js') }}"></script>
@@ -356,7 +356,8 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+{{--    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>--}}
+    @if(39==909)
     <script>
         $('.pricing-select').niceSelect();
     </script>
@@ -416,7 +417,9 @@
             })
         })
     </script>
+    @endif
 
+    @if(39==99)
     <script type="text/javascript">
 
         // List of sentences
@@ -477,6 +480,7 @@
         _INTERVAL_VAL = setInterval(Type, 100);
 
     </script>
+    @endif
 
     @if(isset($blogpage) && $blogpage='yes')
         <script src="{{ asset('site/js/jquery-modal-video.js') }}"></script>
@@ -686,37 +690,37 @@
                 $('#login-part').show();
             })
 
-            $("body").delegate("#submit", "click", function(e){
-                e.preventDefault()
-                Swal.showLoading({
-                    title: 'Processing'
-                })
-                $.ajax({
-                    url: 'https://reqres.in/api/users',
-                    dataType: 'json',
-                    type: 'post',
-                    contentType: 'application/json',
-                    data: JSON.stringify({'message':'-1'}),
-                    processData: false,
-                    success: function( data, textStatus, jQxhr ){
-                        Swal.fire({
-                            title: 'Success!',
-                            text: 'Your Request was successful. An email has been sent to you',
-                            icon: 'success'
-                        })
-                        $('#forgot-part').hide();
-                        $('#login-part').show();
-                    },
-                    error: function( jqXhr, textStatus, errorThrown ){
-                        Swal.fire({
-                            title: 'Error!',
-                            text: 'An error occured while processing request! Please try again',
-                            icon: 'error'
-                        })
-                        $('#applyModal').modal('hide');
-                    }
-                });
-            })
+            // $("body").delegate("#submit", "click", function(e){
+            //     e.preventDefault()
+            //     Swal.showLoading({
+            //         title: 'Processing'
+            //     })
+            //     $.ajax({
+            //         url: 'https://reqres.in/api/users',
+            //         dataType: 'json',
+            //         type: 'post',
+            //         contentType: 'application/json',
+            //         data: JSON.stringify({'message':'-1'}),
+            //         processData: false,
+            //         success: function( data, textStatus, jQxhr ){
+            //             Swal.fire({
+            //                 title: 'Success!',
+            //                 text: 'Your Request was successful. An email has been sent to you',
+            //                 icon: 'success'
+            //             })
+            //             $('#forgot-part').hide();
+            //             $('#login-part').show();
+            //         },
+            //         error: function( jqXhr, textStatus, errorThrown ){
+            //             Swal.fire({
+            //                 title: 'Error!',
+            //                 text: 'An error occured while processing request! Please try again',
+            //                 icon: 'error'
+            //             })
+            //             $('#applyModal').modal('hide');
+            //         }
+            //     });
+            // })
         </script>
     @endif
 

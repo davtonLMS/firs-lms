@@ -1,8 +1,17 @@
 <?php
 
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\ChatController;
+use App\Http\Controllers\CommunityController;
+use App\Http\Controllers\ContentController;
 use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Rap2hpoutre\LaravelLogViewer\LogViewerController;
 
 /*
 |--------------------------------------------------------------------------
@@ -15,69 +24,57 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', 'ContentController@index');
-Route::get('/home', 'ContentController@index');
-Route::get('/partner', 'ContentController@partner');
-Route::get('/pricing', 'ContentController@pricing');
-Route::get('/about', 'ContentController@about');
-Route::get('/team', 'ContentController@team');
-Route::get('/become', 'ContentController@become');
-Route::get('/terms', 'ContentController@terms');
-Route::get('/contact', 'ContentController@contact');
-Route::get('/content', 'ContentController@content');
-Route::get('/companies', 'ContentController@companies');
-Route::get('/corporate', 'ContentController@corporate');
-Route::get('/blog', 'ContentController@blog');
-Route::get('/blog/{slug}', 'ContentController@blogdetail');
+Route::get('/', [ContentController::class, 'index']);
+Route::get('/home',  [ContentController::class, 'index']);
+Route::get('/partner',  [ContentController::class, 'partner']);
+Route::get('/pricing',  [ContentController::class, 'pricing']);
+Route::get('/about',  [ContentController::class, 'about']);
+Route::get('/team',  [ContentController::class, 'team']);
+Route::get('/become',  [ContentController::class, 'become']);
+Route::get('/terms',  [ContentController::class, 'terms']);
+Route::get('/contact',  [ContentController::class, 'contact']);
+Route::get('/content',  [ContentController::class, 'content']);
+Route::get('/companies',  [ContentController::class, 'companies']);
+Route::get('/corporate',  [ContentController::class, 'corporate']);
+Route::get('/blog',  [ContentController::class, 'blog']);
+Route::get('/blog/{slug}',  [ContentController::class, 'blogdetail']);
 
 
 
 //blog chat
-Route::any('postcomment', 'ChatController@postcomment');
-Route::any('fetchcomment', 'ChatController@fetchcomment');
-Route::any('fetchcomments', 'ChatController@fetchcomment');
-Route::any('likecomment/{any}', 'ChatController@likecomment');
+Route::any('postcomment',  [ChatController::class, 'postcomment']);
+Route::any('fetchcomment',  [ChatController::class, 'fetchcomment']);
+Route::any('fetchcomments',  [ChatController::class, 'fetchcomment']);
+Route::any('likecomment/{any}', [ChatController::class, 'likecomment']);
 
 
 Auth::routes();
-Route::get('logout', 'Auth\LoginController@logout');
-Route::post('resetpassword', 'Auth\ResetPasswordController@reset')->name('resetpassword');
-Route::post('password/reset', 'Auth\ResetPasswordController@reset');
-Route::any('signup', 'Auth\RegisterController@signup');
-Route::any('email/verify/{id}', 'Auth\VerificationController@verify')->name('verification.verify');
-Route::get('logs', '\Rap2hpoutre\LaravelLogViewer\LogViewerController@index');
 
-//Route::get('logout', 'Auth\LoginController@logout');
-//Route::any('masterlogin', 'Auth\LoginController@masterlogin');
-//Route::post('resetpassword', 'Auth\ResetPasswordController@reset')->name('resetpassword');
-//Route::post('password/reset', 'Auth\ResetPasswordController@reset');
-//Route::any('signup', 'Auth\RegisterController@signup')->name('signup');//ac
-//Route::any('onboardlite', 'Auth\RegisterController@onboardlite')->name('onboardlite');
-//Route::any('signup/{type}', 'Auth\RegisterController@showRegistrationForm')->name('showsignup');
-//Route::any('email/verify/{id}', 'Auth\VerificationController@verify')->name('verification.verify');
-//Route::get('refreshcaptcha', 'Auth\RegisterController@refreshCaptcha');
+// Password Reset Routes...
+Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm']);
+Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail']);
+Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 
 
+Route::get('logout', [LoginController::class, 'logout']);
+Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
+Route::post('password/reset', [ResetPasswordController::class, 'reset']);
+Route::any('signup', [RegisterController::class, 'signup']);
+Route::any('email/verify/{id}', [VerificationController::class, 'verify']);
+Route::get('logs', [LogViewerController::class, 'index']);
 
-//$subdomain = explode('.', request()->getHost());
-////echo count($subdomain);exit;
-//if(count($subdomain)==3){
-//    echo count($subdomain);exit;
-//}
-
-
-Route::any('community/individual', 'CommunityController@individual');
-Route::post('savecommunity', 'CommunityController@savecommunity');
-Route::post('savepost', 'CommunityController@savepost');
-Route::post('likepost', 'CommunityController@likepost');
-Route::post('savepostmedia', 'CommunityController@savepostmedia');
-Route::post('savereply', 'CommunityController@savereply');
-Route::post('saverereply', 'CommunityController@saverereply');
-Route::post('sendmessage', 'CommunityController@sendmessage');
-Route::post('replymessage', 'CommunityController@replymessage');
-Route::post('getmessages', 'CommunityController@getmessages');
-Route::post('deleteuser', 'CommunityController@deleteuser');
-Route::post('deletechat', 'CommunityController@deletechat');
+Route::any('community/individual', [CommunityController::class,'individual']);
+Route::post('savecommunity', [CommunityController::class,'savecommunity']);
+Route::post('savepost', [CommunityController::class,'savepost']);
+Route::post('likepost', [CommunityController::class,'likepost']);
+Route::post('savepostmedia', [CommunityController::class,'savepostmedia']);
+Route::post('savereply', [CommunityController::class,'savereply']);
+Route::post('saverereply', [CommunityController::class,'saverereply']);
+Route::post('sendmessage', [CommunityController::class,'sendmessage']);
+Route::post('replymessage', [CommunityController::class,'replymessage']);
+Route::post('getmessages', [CommunityController::class,'getmessages']);
+Route::post('deleteuser', [CommunityController::class,'deleteuser']);
+Route::post('deletechat', [CommunityController::class,'deletechat']);
 
 Addchat::routes();
 
