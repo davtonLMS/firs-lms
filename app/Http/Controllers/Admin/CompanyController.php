@@ -53,6 +53,13 @@ class CompanyController extends Controller
                 $domain = $request->input('domain');
 
                 $is_exist = Company::where('domain',$domain)->first();
+                $email_exist = User::where('email',$email)->first();
+
+                if(is_object($email_exist))
+                {
+                    session(['error'=>'HR email exist, use another']);
+                    return redirect('company');
+                }
 
                 if(is_object($is_exist))
                 {
@@ -71,6 +78,7 @@ class CompanyController extends Controller
                     $company->save();
 
                     if($company){
+
                         //create hr account on user
                         $password = config('app.password');
                         $user = new User();
@@ -82,15 +90,7 @@ class CompanyController extends Controller
                         $user->email_verified_at = date('Y-m-d');
                         $user->save();
 
-                        //attach user to company
-//                        $company_staff = new CompanyStaff();
-//                        $company_staff->user_id = $user->id;
-//                        $company_staff->company_id = $company->id;
-//                        $company_staff->save();
-
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
-
-
 
                         $msg = Emailcontent::getContent('welcome-hr');
                         $msg = str_replace('{{company}}', $name, $msg);

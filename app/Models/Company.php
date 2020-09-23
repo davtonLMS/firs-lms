@@ -34,4 +34,8 @@ class Company extends Model  {
         return $this->hasMany('App\Models\Subscription')->orderBy('id','desc');
     }
 
+    public function location(){
+        return $this->belongsTo('App\Models\Country');
+    }
+
 }
