@@ -66,6 +66,7 @@
 
 <body>
     <header>
+        @if(34==22)
         <div class="container-fluid advert">
             <div class="row" style="background: #2a3049">
                 <div class="div1 d-none d-sm-flex col-sm-3"></div>
@@ -87,6 +88,8 @@
                 <div class="div3 d-none d-sm-flex col-sm-3"></div>
             </div>
         </div>
+        @endif
+
         <div class="navbar-fixed-top">
             <div class="navbar navbar-expand-md navbar-light fixed-top d-block">
                 <div class="menu-container mx-0 px-0 px-lg-5">
