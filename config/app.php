@@ -56,7 +56,7 @@ return [
     'domain' => env('APP_DOMAIN', 'davtonlms.com'),
     'password' => '123456',
 
-    'asset_url' => env('ASSET_URL', null),
+    'asset_url' => env('ASSET_URL', 'https://davtonlms.com'),
 
     /*
     |--------------------------------------------------------------------------
