@@ -25,12 +25,5 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-//        if (config('app.env') === 'production') {
-//            $request = new Request();
-//            $scheme = $request->getScheme();
-//            if ($scheme == 'http'){
-//                URL::forceScheme('https');
-//            }
-//        }
     }
 }

@@ -44,11 +44,11 @@
                             </div>
 
                             <div class="col-md-4 px-md-2 my-3">
-                                <a href="trainers.html">
+                                <a href="">
                                     <div class="step-cards step-card--brown">
                                         <div class="px-3 pt-4 pb-2 position-relative">
                                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Trainers</p>
-                                            <p class="mb-0 text-white--dim">You have 10 trainers.</p>
+                                            <p class="mb-0 text-white--dim">You have 0 trainers.</p>
                                             <img src="{{ asset('admin/img/staff_card.png') }}" class="img-fluid position-absolute card-image" />
                                             <button class="btn btn-white mt-1 font-12 py-1">Manage Trainers</button>
                                         </div>
@@ -57,11 +57,11 @@
                             </div>
 
                             <div class="col-md-4 px-md-2 my-3">
-                                <a href="courses.html">
+                                <a href="">
                                     <div class="step-cards step-card--indigo">
                                         <div class="px-3 pt-4 pb-2 position-relative">
                                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Trainees</p>
-                                            <p class="mb-0 text-white--dim">You have 600 trainees.</p>
+                                            <p class="mb-0 text-white--dim">You have 0 trainees.</p>
                                             <img src="{{ asset('admin/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
                                         </div>
                                     </div>
