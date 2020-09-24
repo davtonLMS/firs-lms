@@ -54,7 +54,7 @@ class HrCertificateController extends Controller
     public function index(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             return view('hr.certificate.hr_certificate')->with($this->data);
         } catch (\Exception $e){

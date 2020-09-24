@@ -50,7 +50,7 @@ class HrCourseController extends Controller
     public function index(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['courses'] = Course_company::where('company_id',$company->id)
                 ->has('course')
@@ -76,7 +76,7 @@ class HrCourseController extends Controller
     public function staffCourses(Request $request, $domain, $user_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course_staff'] = 'yes';
 
@@ -121,7 +121,7 @@ class HrCourseController extends Controller
     public function add(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['add_course'] = 'yes';
 
@@ -194,7 +194,7 @@ class HrCourseController extends Controller
     public function edit(Request $request, $domain, $course_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['add_course'] = 'yes';
             $this->data['course'] = $course = Course::find($course_id);
@@ -254,6 +254,7 @@ class HrCourseController extends Controller
         try
         {
             $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course'] = $course = Course::find($course_id);
 
@@ -275,6 +276,7 @@ class HrCourseController extends Controller
         try
         {
             $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course'] = $course = Course::find($course_id);
             if(!is_object($course)){
@@ -323,6 +325,7 @@ class HrCourseController extends Controller
         try
         {
             $this->data['title'] = 'Course Report';
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course'] = $course = Course::find($course_id);
             if(!is_object($course)){
@@ -345,6 +348,7 @@ class HrCourseController extends Controller
         try
         {
             $this->data['title'] = 'Course Quizzes';
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course_id'] = $course_id;
             $this->data['quiz'] = Quiz::where('course_id', $course_id)->paginate($this->page_count);
@@ -364,6 +368,7 @@ class HrCourseController extends Controller
         try
         {
             $this->data['title'] = 'Course Quizzes';
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['modules'] = $course->modules;
@@ -382,7 +387,7 @@ class HrCourseController extends Controller
     public function modules(Request $request, $domain, $course_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['modules'] = Module::where('course_id',$course_id)->paginate($this->page_count);
             $this->data['course'] = $course = Course::find($course_id);
@@ -411,7 +416,7 @@ class HrCourseController extends Controller
     public function topics(Request $request, $domain, $module_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
             $this->data['module'] = $module = Module::find($module_id);
@@ -442,7 +447,7 @@ class HrCourseController extends Controller
     public function resources(Request $request, $domain, $topic_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
                 ->has('category')
@@ -526,7 +531,7 @@ class HrCourseController extends Controller
     {
         try
         {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $category = new Category();
             $category->company_id = $company->id;
@@ -547,7 +552,7 @@ class HrCourseController extends Controller
     public function staff(Request $request, $domain, $course_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['staffs'] = Course_user::where('course_id',$course_id)
                 ->where('company_id',$company->id)
@@ -571,7 +576,7 @@ class HrCourseController extends Controller
     public function assignStaffCourse(Request $request, $domain, $course_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $user_id = $request->input('user_id');
@@ -610,7 +615,7 @@ class HrCourseController extends Controller
     public function assignStaffCourseRaw(Request $request, $domain)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $course_id = $request->input('course_id');
@@ -650,7 +655,7 @@ class HrCourseController extends Controller
     public function assignCourseToAllStaff(Request $request, $domain, $course_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //get all company staff
             $staff = User::where('company_id',$company->id)
@@ -686,7 +691,7 @@ class HrCourseController extends Controller
     public function addLearningPath(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $name = $request->input('name');
@@ -730,7 +735,7 @@ class HrCourseController extends Controller
     public function setupLearningPath(Request $request, $domain, $learning_path_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['learning_path'] = $path = Learning_path::find($learning_path_id);
             $this->data['learning_path_level'] = $path->levels;
@@ -789,7 +794,7 @@ class HrCourseController extends Controller
     public function learningPathLevels(Request $request, $domain, $learning_path_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Manage Learning Path Levels';
             $this->data['learning_path'] = Learning_path::find($learning_path_id);
@@ -810,7 +815,7 @@ class HrCourseController extends Controller
     {
         try {
 
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Manage Learning Path Level Courses';
             $this->data['learning_path_level'] = Learning_path_level::find($learning_path_level_id);

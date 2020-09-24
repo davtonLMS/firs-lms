@@ -30,7 +30,7 @@ class HrReportController extends Controller
     public function index(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['report_staff_page'] = 'yes';
 
@@ -42,10 +42,10 @@ class HrReportController extends Controller
     }
 
 
-    public function staff(Request $request, $user_id)
+    public function staff(Request $request, $domain, $user_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['report_staff_page'] = 'yes';
 
@@ -56,10 +56,10 @@ class HrReportController extends Controller
 
     }
 
-    public function groupReport(Request $request, $group_id)
+    public function groupReport(Request $request, $domain, $group_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['report_staff_page'] = 'yes';
 

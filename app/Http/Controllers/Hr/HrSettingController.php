@@ -29,7 +29,7 @@ class HrSettingController extends Controller
     public function billing(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             return view('hr.dashboard.hrdashboard')->with($this->data);
         } catch (\Exception $e){
@@ -41,7 +41,7 @@ class HrSettingController extends Controller
     public function setting(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             return view('hr.dashboard.hrdashboard')->with($this->data);
         } catch (\Exception $e){

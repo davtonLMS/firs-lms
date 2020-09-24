@@ -60,7 +60,7 @@
                                                 <span class="icon ion-md-lock"></span>
                                             </span>
                                         </span>
-                                        <input class="form-control" name="password" type="password" placeholder="Password" />
+                                        <input class="form-control" name="password" minlength="6" type="password" placeholder="Password" />
                                     </div>
                                 </div>
                                 <div class="form-group">

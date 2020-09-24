@@ -54,7 +54,7 @@ class HrStaffController extends Controller
     public function index(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['staffs'] = User::where('company_id',$company->id)
                 ->orderBy('id','desc')
@@ -118,7 +118,7 @@ class HrStaffController extends Controller
     public function add(Request $request, $domain)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
 
             $email = $request->input('email');
@@ -199,7 +199,7 @@ class HrStaffController extends Controller
     public function upload(Request $request, $domain)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $gender_male = Gender::where('name','Male')->first();
             $gender_female = Gender::where('name','Female')->first();
@@ -300,7 +300,7 @@ class HrStaffController extends Controller
     public function department(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['department'] = Department::where('company_id', $company->id)
                 ->orderBy('id','desc')
@@ -343,7 +343,7 @@ class HrStaffController extends Controller
     public function departmentStaff(Request $request, $domain, $department_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['staff'] = User::where('company_id', $company->id)
                 ->where('department_id',$department_id)
@@ -425,7 +425,7 @@ class HrStaffController extends Controller
     public function groupStaff(Request $request, $domain, $group_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['allstaff'] = User::where('company_id', $company->id)->get();
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
@@ -463,7 +463,7 @@ class HrStaffController extends Controller
     public function assignCourseToGroup(Request $request, $domain, $group_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['allstaff'] = User::where('company_id', $company->id)
                 ->where('role_id',Role::getId('hr'))
@@ -503,7 +503,8 @@ class HrStaffController extends Controller
     public function assignCourseToGroupRaw(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
+
             //check if user is assigned
             $course_id = $request->input('course_id');
             $group_id = $request->input('assign_course_to_staff_group_id');
@@ -541,7 +542,7 @@ class HrStaffController extends Controller
     public function assignStaffGroupRaw(Request $request, $domain)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $group_id = $request->input('group_id');
@@ -579,7 +580,7 @@ class HrStaffController extends Controller
     public function disableStaff(Request $request, $domain, $user_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $user = User::find($user_id);
@@ -603,7 +604,7 @@ class HrStaffController extends Controller
     public function enableStaff(Request $request, $domain, $user_id)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $user = User::find($user_id);

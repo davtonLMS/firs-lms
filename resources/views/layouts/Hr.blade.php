@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,21 +58,15 @@
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav py-0">
+    <div class="container-fluid dashboard_nav py-0" style="background-color: {{ $company->color ?? '' }};">
         <nav class="navbar navbar-expand-lg navbar-dark">
             <a class="navbar-brand py-0" href="#">
-                <img src="{{ asset('hr/img/logo.svg') }}" class="mt-2" alt="Davton logo" width="" /></a>
+                <img src="{{ asset( $company->logo ?? '' ) }}" class="mt-2" alt="Davton logo" width="" /></a>
             <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="nav navbar-nav ml-auto">
-
-{{--                    <li class="nav-item px-md-1">--}}
-{{--                        <a class="nav-link text-dark" href="message.html" data-target="#">--}}
-{{--                            <img src="{{ asset('hr/img/mail.svg') }}" alt="Messages" class="mt-1">--}}
-{{--                        </a>--}}
-{{--                    </li>--}}
 
                     <li class="nav-item px-md-1">
                         <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
@@ -83,12 +76,13 @@
 
                     <li class="nav-item dropdown pr-md-4 pl-2">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp; Hr247@asanta.com &nbsp;
+{{--                            <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp; --}}
+                            {{ Auth::user()->email }}&nbsp;
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                            <a class="dropdown-item font-12" href="#">Log Out</a>
-                            <a class="dropdown-item font-12" href="settings.html">Setting</a>
+                            <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
+                            <a class="dropdown-item font-12" href="{{ url('hr/settings') }}">Setting</a>
                         </div>
                     </li>
 

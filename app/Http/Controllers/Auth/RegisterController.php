@@ -72,15 +72,65 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
+//    protected function validator(array $data)
+//    {
+//        return Validator::make($data, [
+//            'name' => ['required', 'string', 'max:255'],
+//            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+////            'phone' => ['required', 'string', 'phone', 'unique:users'],
+//            'password' => ['required', 'string', 'min:6'],
+//        ]);
+//    }
+
+
     protected function validator(array $data)
     {
-        return Validator::make($data, [
+        $messages = [
+            'email.required' => 'The email is required.',
+            'email.email' => 'The email needs to have a valid format.',
+            'email.exists' => 'The email is not registered in the system.',
+        ];
+
+
+        $validator = Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-//            'phone' => ['required', 'string', 'phone', 'unique:users'],
             'password' => ['required', 'string', 'min:6'],
-        ]);
+        ], $messages);
+
+
+        if ($validator->fails()) {
+
+            $errors = $validator->errors();
+
+            $error_msg = 'Error Occured';
+
+//            if($errors->has('g-recaptcha-response') == true){
+//                $error_msg = $errors->first('captcha');
+//                $error_msg = 'Invalid Captcha, try again';
+//            }
+
+            if($errors->has('email') == true){
+                $error_msg = $errors->first('email');
+            }
+
+            if($errors->has('password') == true){
+                $error_msg = $errors->first('password');
+            }
+
+
+            if($errors->has('name') == true){
+                $error_msg = $errors->first('name');
+            }
+
+
+            session(['error' =>$error_msg]);
+            return $validator;
+        }
+
+        return $validator;
     }
+
 
     /**
      * Create a new user instance after a valid registration.
@@ -137,17 +187,12 @@ class RegisterController extends Controller
             $company->slug = $slug;
             $company->phone = $data['phone'];
             $company->domain = $data['domain'];
-//            $company->status_id = Status::getId('inactive');
             $company->save();
 
 
             //attach user to company
             $insert->company_id = $company->id;
             $insert->save();
-//            $company_staff = new Company_staff();
-//            $company_staff->user_id = $insert->id;
-//            $company_staff->company_id = $company->id;
-//            $company_staff->save();
 
 
             $verify_token = time().$insert->id;

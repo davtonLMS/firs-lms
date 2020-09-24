@@ -47,23 +47,12 @@ class VerificationController extends Controller
      */
     public function __construct()
     {
-//        $this->middleware('auth');
-//        $this->middleware('signed')->only('verify');
         $this->middleware('throttle:6,1')->only('verify', 'resend');
     }
 
 
     public function verify(Request $request, $token)
     {
-
-
-
-//        $user = $otp->user;
-//        $user->email_verified_at = date('Y-m-d');
-//        $user->save();
-
-//        session(['success'=>'Account verified, Kindly Login']);
-//        return redirect('login');
 
 
         try {

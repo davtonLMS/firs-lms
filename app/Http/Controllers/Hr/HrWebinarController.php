@@ -30,7 +30,7 @@ class HrWebinarController extends Controller
     public function index(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['webinars'] = Webinar::where('company_id',$company->id)
                 ->paginate($this->page_count);
@@ -46,7 +46,7 @@ class HrWebinarController extends Controller
     public function report(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             return view('hr.dashboard.hrdashboard')->with($this->data);
         } catch (\Exception $e){
