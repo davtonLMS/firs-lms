@@ -105,7 +105,7 @@
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-company">View</a>
+{{--                                                <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-company">View</a>--}}
                                                 <a class="dropdown-item font-12" href="{{ url('company/reports/'.$com->id) }}">Company Report</a>
                                                 <a class="dropdown-item font-12" href="{{ url('company/leaderboard/'.$com->id) }}">Leaderboard</a>
                                                 <a class="dropdown-item font-12" href="{{ url('company/staff/'.$com->id) }}">Staff</a>
@@ -189,7 +189,11 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h6 class="modal-title text-center mx-auto">Company Detail</h6>
-                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">
+                                    <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
                             <form>
