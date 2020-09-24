@@ -161,7 +161,7 @@
                                         <input id="departmentModalInput" type="text" placeholder="Company Name" name="name" class="form-control" required>
                                     </div>
                                     <div class="form-group col-lg-12">
-                                        <input id="departmentModalInput" type="text" placeholder="Comapny Email" name="email" class="form-control" required>
+                                        <input id="departmentModalInput" type="text" placeholder="Company Email" name="email" class="form-control" required>
                                     </div>
                                     <div class="form-group col-lg-12">
                                         <input id="departmentModalInput" type="text" placeholder="Contact No" name="phone" class="form-control" required>
