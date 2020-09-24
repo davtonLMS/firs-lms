@@ -18,7 +18,7 @@
                             Launch your digital training portal in just few minutes with davtonlms. Onboard, promote employee growth, and orchestrate learning across all departments.
                         </p>
                         <div class="form-group">
-                            <a href="register.html" class="btn btn-primary">Get started for free</a>
+                            <a href="{{ url('signup') }}" class="btn btn-primary">Get started for free</a>
                         </div>
                     </div>
                 </div>
@@ -120,11 +120,16 @@
                         <div class="card-body">
                             <div class="input-group pricing-calculator"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-people mt-2"></span></span>
                                 </span>
-                                <input id="staff-size" class="form-control font-18 font-weight-bold" type="text" placeholder="Enter no of staff" value="" title="Enter Your Staff Size" data-toggle="tooltip" data-placement="top" required/>
+                                <input id="staff-size" class="form-control font-18 font-weight-bold" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" required/>
                                 <select class="form-control pricing-select border-left font-18 font-weight-bold" id="payment-plan">
                                     <option value="1">Quarterly</option>
                                     <option value="2">Biannually</option>
                                     <option selected value="3">Annually</option>
+                                </select>
+                                <select class="form-control pricing-select border-left font-18 font-weight-bold" id="currency">
+                                    <option value="1">USD</option>
+                                    <option value="2">CAD</option>
+                                    <option selected value="3">NGN</option>
                                 </select>
                             </div>
                             <h4 class="mt-4" id="total-cost"></h4>

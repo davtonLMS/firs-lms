@@ -485,7 +485,88 @@
     </script>
     @endif
 
-    @if(isset($blogpage) && $blogpage='yes')
+    @if(isset($pricingpage) && $pricingpage == 'yes')
+        <script>
+            $('.pricing-select').niceSelect();
+        </script>
+        <script>
+            $(document).ready(function() {
+                cal_price();
+                function addCommas(nStr) {
+                    nStr += '';
+                    var x = nStr.split('.');
+                    var x1 = x[0];
+                    var x2 = x.length > 1 ? '.' + x[1] : '';
+                    var rgx = /(\d+)(\d{3})/;
+                    while (rgx.test(x1)) {
+                        x1 = x1.replace(rgx, '$1' + ',' + '$2');
+                    }
+                    return x1 + x2;
+                }
+                function cal_price(){
+                    size = $('#staff-size').val();
+                    plan = $('#payment-plan').val();
+                    currency = $('#currency').val();
+                    cost = 0;
+                    sign = '&#x20A6;';
+                    ex = 1
+                    if (plan == 1) {
+                        term = 'quarterly'
+                        rate = 0.25
+                    }
+                    if (plan == 2){
+                        term = 'half-yearly'
+                        rate = 0.5
+                    }
+                    if (plan == 3){
+                        term = 'annually'
+                        rate = 1
+                    }
+
+                    if (currency == 1) {
+                        sign = '&#x24;'
+                        ex = 0.0026
+                    }
+                    if (currency == 2){
+                        sign = 'C&#x24;'
+                        ex = 0.0034
+                    }
+                    if (currency == 3){
+                        sign = '&#x20A6;'
+                        ex = 1
+                    }
+
+                    if(size > 0 && size <= 5000){
+                        price = 5000;
+                    }
+                    else if(size > 5000 && size <= 10000){
+                        price = 3000;
+                    }
+                    else if(size > 10000){
+                        price = 2000;
+                    }
+                    else{
+                        price = 0
+                    }
+                    cost = size * price * rate * ex
+
+                    $('#total-cost').html('Your licence cost '+ sign + addCommas(cost) + ' ' + term)
+                }
+                $('#staff-size').on('input', function(){
+                    cal_price();
+
+                })
+                $('#payment-plan').on('change', function(){
+                    cal_price();
+                })
+                $('#currency').on('change', function(){
+                    cal_price();
+                })
+            })
+        </script>
+    @endif
+
+    @if(isset($blogpage) && $blogpage=='yes')
         <script src="{{ asset('site/js/jquery-modal-video.js') }}"></script>
         <script src="{{ asset('site/js/jquery.socialfloating.js') }}"></script>
         <script type="text/javascript">
@@ -679,7 +760,7 @@
         </script>
     @endif
 
-    @if(isset($loginpage) && $loginpage ='yes')
+    @if(isset($loginpage) && $loginpage =='yes')
         <script>
             $("body").delegate("#forgot-pwd", "click", function(e){
                 e.preventDefault()
@@ -727,7 +808,7 @@
         </script>
     @endif
 
-    @if(isset($signuppage) && $signuppage ='yes')
+    @if(isset($signuppage) && $signuppage =='yes')
         <script>
             $("body").delegate("#account-type", "change", function(e){
                 e.preventDefault()
