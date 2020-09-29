@@ -15,17 +15,17 @@ return [
     |
     */
 
-    'paths' => [''],
+    'paths' => ['*'],
 
-    'allowed_methods' => ['*'],
+    'allowed_methods' => ['PUT', 'GET', 'POST', 'DELETE', 'OPTIONS'],
 
     'allowed_origins' => ['https://davtonlearn.com'],
 
     'allowed_origins_patterns' => [],
 
-    'allowed_headers' => ['*'],
+    'allowed_headers' => ['origin', 'x-requested-with', 'content-type'],
 
-    'exposed_headers' => true,
+    'exposed_headers' => [],
 
     'max_age' => 0,
 
