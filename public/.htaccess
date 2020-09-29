@@ -21,9 +21,6 @@
 </IfModule>
 
 
-<ifmodule mod_headers.c="">
-   SetEnvIf Origin "^(.*\.davtonlearn\.com)$" ORIGIN_SUB_DOMAIN=$1
-   Header set Access-Control-Allow-Origin "%{ORIGIN_SUB_DOMAIN}e" env=ORIGIN_SUB_DOMAIN
-   Header set Access-Control-Allow-Methods: "*"
-   Header set Access-Control-Allow-Headers: "Origin, X-Requested-With, Content-Type, Accept, Authorization"
-</ifmodule>
+Header add Access-Control-Allow-Origin "*"
+Header add Access-Control-Allow-Headers "origin, x-requested-with, content-type"
+Header add Access-Control-Allow-Methods "PUT, GET, POST, DELETE, OPTIONS"
