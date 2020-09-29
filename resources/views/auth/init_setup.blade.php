@@ -288,9 +288,12 @@
                                 <div class="col-lg-5">
                                     <div class="card bg-success">
                                       <div class="card-body">
-                                        <p class="font-14 text-white">Based on your staff size of <span class="staff-val">1</span>, your minimum subscription will be &#8358; <span class="sub-val">25,000</span>/month.</p>
+                                        <p class="font-14 text-white">Based on your staff size of
+                                            <span class="staff-val">1</span>,
+                                            your minimum subscription will be &#8358;
+                                            <span class="sub-val">0</span>/month.</p>
 
-                                        <p class="font-13 text-white">However, you will recieve 14-day trial period.</p>
+                                        <p class="font-13 text-white">However, you will receive 14-day trial period.</p>
                                       </div>
                                     </div>
                                 </div>
@@ -399,62 +402,9 @@
             });
         </script>
 
-        <script type="text/javascript">
+        @include('auth.init_setup_js')
 
-            $(document).ready(function () {
 
-                $('[data-toggle="tooltip"]').tooltip()
-            });
-
-            $('.input-staff').on('input', function(){
-                val = $(this).val();
-                if(val >= 1 && val <= 100 ){
-                    price = 25000;
-                }
-                else if(val >= 101 && val <= 1000 ){
-                    price = 250000;
-                }
-                else if(val >= 1000){
-                    price = 2500000;
-                }
-                $('.sub-val').text(addCommas(price))
-                $('.staff-val').text(addCommas(val))
-            })
-
-            var fileInput = document.getElementById("logo_image");
-                // listening on when someone selects a file
-                fileInput .onchange = function(e) {
-                  e.preventDefault();
-
-                  // get the file someone selected
-                  var file = fileInput.files && fileInput.files[0];
-
-                  // create an image element with that selected file
-                  var img = new Image();
-                  img.src = window.URL.createObjectURL(file);
-
-                  // as soon as the image has been loaded
-                  img.onload = function() {
-                    var width = img.naturalWidth,
-                      height = img.naturalHeight;
-
-                    // unload it
-                    window.URL.revokeObjectURL(img.src);
-
-                    // check its dimensions
-                    if (width <= 250 && height <= 40) {
-                      // it fits
-                    } else {
-                      // it doesn't fit, unset the value
-                      // post an error
-                      fileInput.value = ""
-                      $('#logo_placeholder').attr('src','img/placeholder-logo.png')
-                      alert("Logo dimensions must not exceed 250px x 40px")
-                    }
-                  };
-
-                };
-        </script>
 
     </body>
 
