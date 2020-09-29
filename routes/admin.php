@@ -38,6 +38,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('testimony', [ContentController::class,'testimony']);
     Route::any('testimony/add', [ContentController::class,'addTestimony']);
     Route::any('testimony/edit/{id}', [ContentController::class,'editTestimony']);
+    Route::any('cmsteam', [ContentController::class,'team']);
     Route::any('team/add', [ContentController::class,'addTeam']);
     Route::any('team/edit/{id}', [ContentController::class,'editTeam']);
     Route::any('blog', [ContentController::class,'blog']);

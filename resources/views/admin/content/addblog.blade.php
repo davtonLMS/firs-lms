@@ -41,7 +41,7 @@
                                             <div class="form-row">
                                                 <div class="form-group col-lg-11">
                                                     <label>Name</label>
-                                                    <input type="text" name="name" class="form-control" value="{{ $blog->name ?? '' }}" />
+                                                    <input type="text" name="name" class="form-control" value="" />
                                                 </div>
                                             </div>
 
@@ -50,21 +50,11 @@
                                                     <select class="custom-selecwt form-control" name="category_id" required>
                                                         <option value="">Select One</option>
                                                         @foreach($category as $cat)
-                                                        <option value="{{ $cat->id }}" @if($cat->id == $blog->category_id) {{ 'selected="selected"' }} @endif >{{ $cat->name }}</option>
+                                                        <option value="{{ $cat->id }}" >{{ $cat->name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
-{{--                                                <div class="form-group col-sm-5">--}}
-{{--                                                    <button id="" class="btn btn-success btn-block font-13" type="button" data-toggle="modal" data-target="#category-modal" style="height: 40px">+ Add New Category</button>--}}
-{{--                                                </div>--}}
                                             </div>
-
-{{--                                            <div class="form-row">--}}
-{{--                                                <div class="form-group col-lg-11">--}}
-{{--                                                    <label>Order</label>--}}
-{{--                                                    <input type="text" name="order" class="form-control" value="{{ $content->order ?? '' }}" />--}}
-{{--                                                </div>--}}
-{{--                                            </div>--}}
 
                                             <div class="form-row">
                                                 <div class="form-group col-lg-11">

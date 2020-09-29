@@ -17,7 +17,7 @@
                 <div class="d-flex">
                     <div class="col px-0">
                         <p class="text-grey text-uppercase font-13">
-                            <a href="{{ url('testimony') }}">
+                            <a href="{{ url('cmsteam') }}">
                                 <img src="{{ asset('admin/img/back_button.png') }}" alt="" /> Back</a></p>
                     </div>
                 </div>

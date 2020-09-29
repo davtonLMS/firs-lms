@@ -139,7 +139,7 @@
         </a>
     </li>
     <li>
-        <a href="{{ url('team') }}">
+        <a href="{{ url('cmsteam') }}">
             <img src="{{ asset('admin/img/communication.svg') }}" class="mb-1 mr-3 img-fluid" width="15" /> Teams
         </a>
     </li>

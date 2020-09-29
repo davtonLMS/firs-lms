@@ -36,7 +36,7 @@ class ContentController extends Controller
         {
             $this->data['title'] = 'Manage Clients';
 
-            $this->data['clients'] = Blog::where('type','client')->get();
+            $this->data['clients'] = Content::where('type','client')->get();
 
             return view('admin.content.client')->with($this->data);
         } catch (\Exception $e){
@@ -52,7 +52,7 @@ class ContentController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
-                $client = new Blog();
+                $client = new Content();
 
                 $client->name = $request->input('name');
                 $client->link = $request->input('link');
@@ -90,7 +90,7 @@ class ContentController extends Controller
         {
             $this->data['title'] = 'Manage Reasons';
 
-            $this->data['clients'] = Blog::where('type','whydavton')->get();
+            $this->data['clients'] = Content::where('type','whydavton')->get();
 
             return view('admin.content.whydavton')->with($this->data);
         } catch (\Exception $e){
@@ -106,7 +106,7 @@ class ContentController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
-                $client = new Blog();
+                $client = new Content();
 
                 $client->name = $request->input('name');
                 $client->link = $request->input('link');
@@ -132,7 +132,7 @@ class ContentController extends Controller
                 }
             }
 
-            $this->data['clients'] = Blog::all();
+//            $this->data['clients'] = Content::all();
 
             return view('admin.content.addwhydavton')->with($this->data);
         } catch (\Exception $e){
@@ -146,7 +146,7 @@ class ContentController extends Controller
         {
             $this->data['title'] = 'Manage Testimony';
 
-            $this->data['testimony'] = Blog::where('type','testimony')->get();
+            $this->data['testimony'] = Content::where('type','testimony')->get();
 
             return view('admin.content.testimony')->with($this->data);
         } catch (\Exception $e){
@@ -162,7 +162,7 @@ class ContentController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
-                $client = new Blog();
+                $client = new Content();
 
                 $client->name = $request->input('name');
                 $client->link = $request->input('position');
@@ -198,7 +198,7 @@ class ContentController extends Controller
         {
             $this->data['title'] = 'Edit Testimony';
 
-            $this->data['content'] = $content = Blog::find($id);
+            $this->data['content'] = $content = Content::find($id);
 
             if(isset($_POST) && !empty($_POST))
             {
@@ -229,7 +229,6 @@ class ContentController extends Controller
         }
     }
 
-
     public function team()
     {
         try
@@ -252,7 +251,7 @@ class ContentController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
-                $client = new Blog();
+                $client = new Content();
 
                 $client->name = $request->input('name');
                 $client->link = $request->input('position');
@@ -318,7 +317,6 @@ class ContentController extends Controller
             throw new PageException($e);
         }
     }
-
 
     public function blog()
     {
@@ -424,7 +422,7 @@ class ContentController extends Controller
                 }
             }
 
-            return view('admin.content.addblog')->with($this->data);
+            return view('admin.content.editblog')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

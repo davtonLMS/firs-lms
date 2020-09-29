@@ -46,7 +46,7 @@ class SendEmail implements ShouldQueue
 
         Mail::to($mailer->to)->send(new GeneralMail($emaildata));
 
-        $this->mail->sent = 1;
+        $this->mail->status = 1;
         $this->mail->save();
 
     }
