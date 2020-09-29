@@ -11,10 +11,10 @@
                 <img class="img-fluid mx-auto baner-img d-none d-lg-block" style="position: absolute; right: 0;top: 100px" src="{{ asset('site/assets/img/banner_laptop.png') }}" alt="Davton Learn" />
 
                 <div class="col-md-5 order-md-1">
-                    <h1 class="mb-3 font-weight-bold font-40">Powering modern LMS <br> and e-learning solutions <br>for Africa</h1>
-                    <small class="text-primary">Explore Davtonlms today</small>
+                    <h1 class="mb-3 font-weight-bold font-40">Powering Modern LMS <br> and e-learning solutions <br>for Africa</h1>
+                    <small class="text-primary">Explore Davton Lms today</small>
                     <p class="mb-3">
-                        Launch your digital training portal in just few minutes with davtonlms. Onboard, promote employee growth, and orchestrate learning across all departments.
+                        Create active online learning communities for your employees and effective learning programs in just a few minutes.
                     </p>
                     <div class="form-group">
                         <a href="{{ url('signup') }}" class="btn btn-primary">Get started for free</a>
