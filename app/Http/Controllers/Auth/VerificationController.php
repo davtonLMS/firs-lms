@@ -115,9 +115,10 @@ class VerificationController extends Controller
                     $subscription->save();
 
 
-                    $url = 'http://' . $company->domain . '.' . config('app.domain');
+                    $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
                     session(['success'=>'Onboarding complete, you can setup your courses here...']);
-                    return redirect($url);
+
+                    return redirect()->to($url);
                 }
 
 
