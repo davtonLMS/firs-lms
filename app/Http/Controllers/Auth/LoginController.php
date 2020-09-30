@@ -134,7 +134,7 @@ class LoginController extends Controller
             return $this->sendLoginResponse($request);
         } else {
 
-            session(['error' =>'Unable to login!, Please try again']);
+            session(['error' =>'Invalid email or password!, Please try again']);
         }
 
         // If the login attempt was unsuccessful we will increment the number of attempts
