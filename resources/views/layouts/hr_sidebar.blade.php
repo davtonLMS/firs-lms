@@ -7,8 +7,8 @@
 
 
     <ul class="list-unstyled components">
-        <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>
-        <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Hr247@asanta.com</p>
+{{--        <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>--}}
+{{--        <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Hr247@asanta.com</p>--}}
 
         <li class="active">
             <a href="{{ url('hr/dashboard') }}">
@@ -95,7 +95,7 @@
         </li>
 
         <li>
-            <a href="{{ url('hr/settings') }}">
+            <a href="{{ url('hr/setting') }}">
                 <img src="{{ asset('hr/img/Settings.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Settings
             </a>
         </li>

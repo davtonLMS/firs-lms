@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\Request;
+
 if(!function_exists('arrayToObject')) {
     function arrayToObject($array)
     {
@@ -282,7 +284,8 @@ if(! function_exists('showBreadcrumb')){
         echo  $breadstring;
     }
 
-    if(!function_exists('getSecretKey')){
+
+if(!function_exists('getSecretKey')){
         function getSecretKey()
         {
             $mode = \App\Models\Setting::getValue('mode');
@@ -349,5 +352,26 @@ if(!function_exists('getArray')){
         }
 
         return $return_value;
+    }
+}
+
+if(! function_exists('checkSubscription')){
+    function checkSubscription(Request $request, $url){
+        $subscription = $request->subscription;
+
+
+        if(is_null($subscription))
+        {
+            session(['error'=>'Your subscription has expired, please go to billings to resolve']);
+            return redirect($url);
+        } else {
+            //check if subscription is valid
+            if(date('Y-m-d') > $subscription->enddate)
+            {
+                //subscription has expired
+                session(['error'=>'Your subscription has expired, please go to billings to resolve']);
+                return redirect($url);
+            }
+        }
     }
 }

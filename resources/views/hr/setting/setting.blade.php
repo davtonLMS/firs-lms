@@ -1,0 +1,107 @@
+@extends('layouts.Hr')
+@section('content')
+
+    <div id="content">
+
+
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+            <div class="container-fluid">
+                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                    <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                </button>
+            </div>
+        </nav>
+
+
+        <div class="row mx-md-2 my-5">
+            <div class="col-md-12">
+                <div class="d-flex">
+                    <div class="col px-0">
+                        <p class="text-green text-uppercase">SETTINGS</p>
+                    </div>
+                </div>
+
+                <div class="card--dashboard">
+                    <div class="d-flex border-bottom">
+                        <div class="col px-4">
+                            <h4 class="text-grey my-2 weight-semi-bold">Account Settings</h4>
+                        </div>
+                    </div>
+                    <div class="row mt-3 px-4">
+                        <div class="col-lg-4 my-3">
+                            <a href="{{ url('hr/company/profile') }}">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="img/company_profile.svg" alt="company profile" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Company’s  Profile</p>
+                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 my-3">
+                            <a href="{{ url('hr/changepassword') }}">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="img/manage_password.svg" alt="Manage Password" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Manage Password</p>
+                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 my-3">
+                            <a href="{{ url('hr/dashboard/customize') }}">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="img/customize_dashboard.svg" alt="Customize Dashboard" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Customize Dashboard</p>
+                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 my-3">
+                            <a href="email_preferences.html">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="img/settings_notifications.svg" alt="Notifications" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Notifications</p>
+                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <div class="col-lg-4 my-3">
+                            <a href="email_preferences.html">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="img/settings_notifications.svg" alt="Notifications" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Office 365 Integration</p>
+                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection

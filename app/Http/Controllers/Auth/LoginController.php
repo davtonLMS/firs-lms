@@ -4,10 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
+use App\Models\Device;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Jenssegers\Agent\Agent;
 
 class LoginController extends Controller
 {
@@ -102,14 +104,41 @@ class LoginController extends Controller
                 return redirect('/login');
             }
 
+            //log user device
+            $agent = new Agent();
+//            $device_type = $agent->isMobile() ? 'mobile' : 'desktop';
+            $device_type = $agent->isMobile() ? 1 : 2;
+            $device = new Device();
+            $device->company_id = $user->company_id;
+            $device->department_id = $user->department_id;
+            $device->user_id = $user->id;
+            $device->os = $agent->platform();
+            $device->name = $agent->device();
+            $device->browser = $agent->browser();
+            $device->type = $device_type;
+            $device->purpose = 'login';
+            $device->save();
+
+
             $role = $user->role;
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
+                        session(['success'=>'Login successful']);
                         return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
                 if($role->slug == 'staff'){
+
+                    if(is_object($user->company)){
+                        if(is_object($user->company->status)){
+                            if($user->company->status->slug == 'inactive'){
+                                session(['error'=>'Access denied. Please contact your HR for further details.']);
+                                \Auth::logout();
+                                return redirect('/login');
+                            }
+                        }
+                    }
                     if(is_object($user->status)){
                         if($user->status->slug == 'inactive'){
                             session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
@@ -117,6 +146,7 @@ class LoginController extends Controller
                             return redirect('/login');
                         }
                     }
+
                 }
 
                 if($role->slug == 'hr'){

@@ -42,14 +42,13 @@ class StaffController extends Controller
     {
         try
         {
-            $this->data['title'] = 'Manage Companies';
+            $this->data['title'] = 'Manage Staffs';
 
             $this->data['staffs'] = User::orderBy('id','desc')
                 ->where('role_id',Role::getId('staff'))
-                                            ->has('company')
-//                                            ->has('staff')
-                                            ->has('department')
-                                            ->paginate($this->page_count);
+                ->has('company')
+//                ->has('department')
+                ->paginate($this->page_count);
 
             if(isset($_POST) && !empty($_POST))
             {

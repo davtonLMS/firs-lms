@@ -111,8 +111,15 @@
                                                 <a class="dropdown-item font-12" href="{{ url('company/staff/'.$com->id) }}">Staff</a>
                                                 <a class="dropdown-item font-12" href="{{ url('company/department/'.$com->id) }}">Departments</a>
                                                 <a class="dropdown-item font-12" href="{{ url('company/courses/'.$com->id) }}">Courses</a>
-                                                <a class="dropdown-item font-12" href="#">Disable</a>
-                                                <a class="dropdown-item font-12" href="#">Delete</a>
+                                                @if(is_object($com->status))
+                                                    @if($com->status->slug == 'inactive')
+                                                        <a class="dropdown-item font-12" href="{{ url('company/enable/'.$com->id) }}" onclick="return confirm('Are you sure')">Activate</a>
+                                                    @else
+                                                        <a class="dropdown-item font-12" href="{{ url('company/disable/'.$com->id) }}" onclick="return confirm('Are you sure')">Disable</a>
+                                                    @endif
+                                                @else
+                                                    <a class="dropdown-item font-12" href="{{ url('company/disable/'.$com->id) }}" onclick="return confirm('Are you sure')">Disable</a>
+                                                @endif
                                             </div>
                                         </td>
                                     </tr>

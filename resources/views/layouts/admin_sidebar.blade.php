@@ -1,6 +1,6 @@
 <ul class="list-unstyled components">
-    <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>
-    <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Hr247@asanta.com</p>
+{{--    <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>--}}
+{{--    <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Hr247@asanta.com</p>--}}
 
     <li class="active">
         <a href="{{ url('dashboard') }}">
@@ -10,13 +10,13 @@
     </li>
 
     <li>
-        <a href="transaction.html">
+        <a href="{{ url('transaction') }}">
             <img src="{{ asset('admin/img/money-transfer.svg') }}" alt="quizes" class="mb-1 mr-3 img-fluid" width="15" /> Transaction
         </a>
     </li>
 
     <li>
-        <a href="invoice.html">
+        <a href="{{ url('invoice') }}">
             <img src="{{ asset('admin/img/invoices.svg') }}" alt="quizes" class="mb-1 mr-3 img-fluid" width="15" /> Invoice
         </a>
     </li>
@@ -34,12 +34,6 @@
             <img src="{{ asset('admin/img/staff.svg') }}" alt="staff" class="mb-1 mr-3 img-fluid" width="15" /> Staff
         </a>
     </li>
-
-{{--    <li>--}}
-{{--        <a href="{{ url('department') }}">--}}
-{{--            <img src="{{ asset('admin/img/department_sidebar.svg') }}" alt="department" class="mb-1 mr-3 img-fluid" width="15" /> Department--}}
-{{--        </a>--}}
-{{--    </li>--}}
 
     <li>
         <a href="{{ url('courses') }}">

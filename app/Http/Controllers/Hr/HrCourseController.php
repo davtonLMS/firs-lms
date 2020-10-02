@@ -191,6 +191,67 @@ class HrCourseController extends Controller
 
     }
 
+    public function saveCourse(Request $request)
+    {
+        try {
+                $company = $request->tenant;
+
+                //add company
+                $slug = Str::slug($request->input('name'));
+                $is_exist = Course::where('slug',$slug)->first();
+
+                if(!is_object($is_exist))
+                {
+
+                    $course = new Course();
+                    $course->name = $request->input('name');
+                    $course->company_id = $company->id;
+                    $course->slug = $slug;
+                    $course->category_id = $request->input('category_id');
+                    $course->synopsis = $request->input('synopsis');
+                    $course->description = $request->input('description');
+                    $course->retake = $request->input('retake');
+                    $course->quiz_attempt = $request->input('quiz_attempt');
+                    $course->passmark = $request->input('passmark');
+                    $course->staff_enrollment = $request->input('staff_enrollment');
+                    $course->video_hours = $request->input('course_length');
+
+                    if ($request->hasFile('image')) {
+                        if ($request->file('image')->isValid()) {
+                            $path = $request->file('image')->store('');
+                            $course->image = 'images/'.$path;
+                        }
+                    }
+
+                    $course->save();
+
+                    if($course){
+                        //add to course company
+
+                        $course_company = new Course_company();
+                        $course_company->company_id = $company->id;
+                        $course_company->course_id = $course->id;
+                        $course_company->save();
+
+                        session(['success'=>'Add Course Modules']);
+                        return redirect('hr/course/modules/'.$course->id);
+                    } else {
+                        session(['error'=>'Unable to add course']);
+                        return redirect('course/add');
+                    }
+
+
+                } else {
+                    session(['error'=>'Course already exists']);
+                    return back();
+                }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function edit(Request $request, $domain, $course_id)
     {
         try {
@@ -242,7 +303,7 @@ class HrCourseController extends Controller
 
             }
 
-            return view('hr.course.hr_course_add')->with($this->data);
+            return view('hr.course.hr_course_edit')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

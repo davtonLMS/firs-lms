@@ -26,12 +26,12 @@ class HrSettingController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function billing(Request $request)
+    public function billing(Request $request, $domain)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            return view('hr.dashboard.hrdashboard')->with($this->data);
+            return view('hr.setting.billing')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -43,10 +43,74 @@ class HrSettingController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            return view('hr.dashboard.hrdashboard')->with($this->data);
+            return view('hr.setting.setting')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
 
+    }
+
+    public function companyProfileView(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            return view('hr.setting.company_profile')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function companyProfileSave(Request $request)
+    {
+        try {
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function changePasswordView(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            return view('hr.setting.change_password')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function changePasswordSave(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            return view('hr.setting.company_profile')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function customizeDashboardView(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            return view('hr.setting.customize_dashboard')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function customizeDashboardSave(Request $request)
+    {
+        try {
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
     }
 }

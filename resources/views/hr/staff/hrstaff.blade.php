@@ -375,22 +375,22 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-4">
-                                <input type="text" name="firstname" class="form-control rounded-0" placeholder="First Name" >
+                                <input type="text" required="required" name="firstname" class="form-control rounded-0" placeholder="First Name" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" name="lastname" class="form-control rounded-0" placeholder="Last Name" >
+                                <input type="text" required="required" name="lastname" class="form-control rounded-0" placeholder="Last Name" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" name="email" class="form-control rounded-0" placeholder="Email" >
+                                <input type="text" required="required" name="email" class="form-control rounded-0" placeholder="Email" >
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group col-lg-4">
-                                <input type="text" name="staff_id" class="form-control rounded-0" placeholder="Staff ID" >
+                                <input type="text"  name="staff_id" class="form-control rounded-0" placeholder="Staff ID" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" name="staff_phone" class="form-control rounded-0" placeholder="Staff Tel No." >
+                                <input type="text" name="staff_phone" required="required" class="form-control rounded-0" placeholder="Staff Tel No." >
                             </div>
                             <div class="form-group col-lg-4">
                                 <select type="text" class="custom-select dim" name="department_id">
@@ -408,7 +408,7 @@
                             </div>
 
                             <div class="form-group col-lg-6">
-                                <select type="text" class="custom-select dim" name="gender_id">
+                                <select type="text" class="custom-select dim" required="required" name="gender_id">
                                     <option>Select Gender</option>
                                     @foreach($gender as $gen)
                                         <option value="{{ $gen->id }}">{{ $gen->name }}</option>

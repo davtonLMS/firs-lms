@@ -29,6 +29,7 @@ use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -54,6 +55,9 @@ class HrStaffController extends Controller
     public function index(Request $request)
     {
         try {
+
+//            checkSubscription($request, 'home');
+
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['staffs'] = User::where('company_id',$company->id)
@@ -118,17 +122,35 @@ class HrStaffController extends Controller
     public function add(Request $request, $domain)
     {
         try {
-            $this->data['company'] = $company = $request->tenant;
 
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'firstname' => 'required',
+                'lastname' => 'required',
+                'gender_id' => 'required',
+                'department_id' => 'required',
+//                'staff_id' => 'required',
+//                'staff_phone' => 'required',
+//                'staff_level' => 'required',
+            ]);
+            if ($validator->fails()) {
+
+                $errorString = implode(" | ",$validator->messages()->all());
+                session(['error'=>$errorString]);
+                return back();
+            }
+
+
+            $this->data['company'] = $company = $request->tenant;
 
             $email = $request->input('email');
             $firstname = $request->input('firstname');
             $lastname = $request->input('lastname');
             $gender_id = $request->input('gender_id');
-            $department_id = $request->input('department_id');
-            $staff_id = $request->input('staff_id');
+            $department_id = $request->input('department_id') ?? '';
+            $staff_id = $request->input('staff_id') ?? '';
             $staff_phone = $request->input('staff_phone');
-            $staff_level = $request->input('staff_level');
+            $staff_level = $request->input('staff_level') ?? '';
 
             //check if email exists in database
             $user_exist = User::where('email',$email)->first();
@@ -334,6 +356,38 @@ class HrStaffController extends Controller
             }
 
             return view('hr.staff.hr_department')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function saveDepartment(Request $request)
+    {
+        try {
+                $company = $request->tenant;
+
+                $slug = Str::slug($request->input('name'));
+
+                $is_exist = Department::where('slug', $slug)
+                    ->where('company_id',$company->id)
+                    ->first();
+
+                if(!is_object($is_exist)){
+                    $department = new Department();
+                    $department->company_id = $company->id;
+                    $department->name = $request->input('name');
+                    $department->slug = $slug;
+                    $department->save();
+
+                    if($department){
+                        session(['success'=>'Department created!']);
+                    }
+                } else {
+                    session(['error'=>'Department already exists!']);
+                }
+
+            return redirect('hr/department');
         } catch (\Exception $e){
             throw new PageException($e);
         }

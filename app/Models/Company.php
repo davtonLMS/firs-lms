@@ -14,7 +14,7 @@ class Company extends Model  {
 
 
     public function staffs(){
-        return $this->hasMany('App\Models\Company_staff');
+        return $this->hasMany('App\User')->where('role_id', Role::getId('staff'));
     }
 
     public function departments(){
@@ -36,6 +36,10 @@ class Company extends Model  {
 
     public function location(){
         return $this->belongsTo('App\Models\Country');
+    }
+
+    public function status(){
+        return $this->belongsTo('App\Models\Status');
     }
 
 }

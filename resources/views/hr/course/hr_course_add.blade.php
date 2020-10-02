@@ -42,14 +42,7 @@
                                                 <div class="form-group col-sm-7">
                                                     <select name="category_id" class="custom-select select2 font-14 w-100">
                                                         @foreach($category as $cat)
-                                                            <option
-                                                                value="{{ $cat->id }}"
-                                                                @if(is_object($course))
-                                                                    @if($course->category_id == $cat->id)
-                                                                        {{ 'selected="selected"' }}
-                                                                        @endif
-                                                                    @endif
-                                                            >{{ $cat->name }}</option>
+                                                            <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
@@ -130,13 +123,7 @@
                                                 </div>
                                             </div>
                                             <div class="form-check mt-1">
-                                              <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free"
-                                              @if(is_object($course))
-                                                  @if($course->staff_enrollment == 1)
-                                                    {{ 'checked="checked"' }}
-                                                  @endif
-                                              @endif
-                                                  >
+                                              <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free">
                                               <label class="form-check-labels weight-semi-bold font-16" for="sendall">
                                                 Enable Staff Self Enrollment
                                               </label>

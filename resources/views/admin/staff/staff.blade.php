@@ -6,7 +6,6 @@
 
                 <div class="position-relative">
 
-
                     <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
                         <div class="container-fluid">
                             <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto"  > <i alt="menu" class="fas fa-align-justify text-consolidated"></i> </button>
@@ -18,8 +17,6 @@
                                 <div class="col-lg-3 my-2">
                                     <p class="text-green text-uppercase mb-0">Staff</p>
                                 </div>
-
-
 
                             </div>
                             <div class="card--dashboard">
@@ -54,26 +51,32 @@
                                                 </div>
                                             </div>
 
-                                            <div class="text-right">
-                                                <div class="col-lg-2 my-4 text-right dropleft ml-auto">
-                                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Upload Staff </button>
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>
-                                                        <hr class="p-0 m-0">
-                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#single-modal">Single Upload</button>
-                                                    </div>
-                                                </div>
-                                            </div>
+{{--                                            <div class="text-right">--}}
+{{--                                                <div class="col-lg-2 my-4 text-right dropleft ml-auto">--}}
+{{--                                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Upload Staff </button>--}}
+{{--                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
+{{--                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>--}}
+{{--                                                        <hr class="p-0 m-0">--}}
+{{--                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#single-modal">Single Upload</button>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
 
-                                            <div class="px-4 py-5 mt-5 text-center position-relative d-none"> <img src="img/sad.png" class="img-fluid mt-5" />
+
+                                            @if(isset($courses) && $courses->count() == 0)
+                                            <div class="px-4 py-5 mt-5 text-center position-relative d-nones">
+                                                <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
                                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no member of staff at the moment.</p>
-                                                <p class="mb-0 font-weight-light font-13">Click Upload Staff to add new members.</p> <img src="img/Arrow.png" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
+                                                <p class="mb-0 font-weight-light font-13">Click Upload Staff to add new members.</p>
+                                                <img src="{{ asset('admin/img/Arrow.png') }}" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
                                             </div>
-
+                                            @else
                                             <div class="card--dashboard mt-4 p-3">
                                                 <table id="staff" class="data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" >
+                                                        <i class="fa fa-file-code mr-1"></i> Export Table
+                                                    </button>
                                                     <thead class="border-top--0">
                                                         <tr>
                                                             <th class="text-dark text-center">#</th>
@@ -90,11 +93,21 @@
                                                     @foreach($staffs as $sta)
                                                         <tr>
                                                             <td class="text-dark text-center">{{ $i }}</td>
-                                                            <td class="text-dark">{{ $sta->staff->firstname.' '.$sta->staff->lastname }}</td>
-                                                            <td class="text-dark">{{ $sta->staff->email }}</td>
+                                                            <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }}</td>
+                                                            <td class="text-dark">{{ $sta->email }}</td>
                                                             <td class="text-dark ">Gender</td>
-                                                            <td class="text-dark ">{{ $sta->company->name }}</td>
-                                                            <td class="text-dark ">{{ $sta->department->name }}</td>
+                                                            <td class="text-dark ">
+                                                                @if(is_object($sta->company))
+                                                                    {{ $sta->company->name }}
+                                                                @endif
+                                                            </td>
+
+                                                            <td class="text-dark ">
+                                                                @if(is_object($sta->department))
+                                                                    {{ $sta->department->name }}
+                                                                @endif
+                                                            </td>
+
                                                             <td class="text-dark">{{ date('Y-m-d', strtotime( $sta->created_at)) }}</td>
                                                             <td class="text-dark" style="min-width: 100px">
                                                                 <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-staff-group">Edit Detail</a>
@@ -107,14 +120,17 @@
                                                                     <a class="dropdown-item font-12" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group">Assign Course</a>
                                                                     <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-staff-group">Edit Detail</a>
                                                                     <a class="dropdown-item font-12" href="#">Disable </a>
-                                                                    <a class="dropdown-item font-12" href="#">Delete </a>
-                                                                </div></td>
+                                                                    <a class="dropdown-item font-12" href="{{ url('delete/users/'.$sta->id) }}" onclick="return confirm('Are you sure')">Delete </a>
+                                                                </div>
+
+                                                            </td>
                                                         </tr>
                                                         <?php $i++; ?>
                                                     @endforeach
                                                     </tbody>
                                                 </table>
                                             </div>
+                                            @endif
 
                                         </div>
 

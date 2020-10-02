@@ -4,17 +4,23 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Import\ExcelImport;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Department;
+use App\Models\Device;
 use App\Models\Emailcontent;
+use App\Models\Gender;
 use App\Models\Mail;
 use App\Models\Role;
+use App\Models\Status;
 use App\User;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Jenssegers\Agent\Agent;
+use Maatwebsite\Excel\Facades\Excel;
 
 class CompanyController extends Controller
 {
@@ -47,7 +53,6 @@ class CompanyController extends Controller
             {
                 //add company
                 $name = $request->input('name');
-//                $slug = Str::slug($name);
                 $email = $request->input('email');
                 $phone = $request->input('phone');
                 $domain = $request->input('domain');
@@ -121,7 +126,39 @@ class CompanyController extends Controller
     {
         try
         {
+            $this->data['company'] = Company::find($company_id);
+
+            if(!is_object($this->data['company']))
+            {
+                session(['error'=>'page does not exist']);
+                return back();
+            }
+
             $this->data['title'] = 'Manage Company Reports';
+
+            $this->data['reportpage'] = 'yes';
+
+            //get total number of device log for company
+            $device_total = Device::where('company_id',$company_id)->count();
+            $mobile_device_total = Device::where('company_id',$company_id)
+                ->where('type',1)
+                ->count();
+            $desktop_device_total = Device::where('company_id',$company_id)
+                ->where('type',2)
+                ->count();
+
+            if($device_total == 0)
+            {
+                $this->data['mobile_percent'] = 0;
+                $this->data['desktop_percent'] = 0;
+
+            } else {
+                $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
+                $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+
+            }
+
+
 
             return view('admin.company.company_reports')->with($this->data);
         } catch (\Exception $e){
@@ -146,6 +183,15 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Company Staffs';
+            $this->data['department'] = Department::where('company_id',$company_id)->get();
+            $this->data['gender'] = Gender::all();
+            $role_id = Role::getId('staff');
+            $this->data['staffs'] = User::where('company_id',$company_id)
+                ->where('role_id',$role_id)
+                ->paginate($this->page_count);
+
+            $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
+            $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
 
             return view('admin.company.c_staff')->with($this->data);
         } catch (\Exception $e){
@@ -153,11 +199,230 @@ class CompanyController extends Controller
         }
     }
 
+    public function departmentStaffs(Request $request, $department_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Manage Department Staffs';
+            $this->data['department'] = Department::find($department_id);
+            $this->data['gender'] = Gender::all();
+            $role_id = Role::getId('staff');
+            $this->data['staffs'] = User::where('department_id',$department_id)
+                ->where('role_id',$role_id)
+                ->paginate($this->page_count);
+
+//            $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
+//            $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
+
+            return view('admin.company.c_staff')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function addStaff(Request $request, $company_id)
+    {
+        try {
+            $company = Company::find($company_id);
+
+
+            $email = $request->input('email');
+            $firstname = $request->input('firstname');
+            $lastname = $request->input('lastname');
+            $gender_id = $request->input('gender_id');
+            $department_id = $request->input('department_id');
+            $staff_id = $request->input('staff_id');
+            $staff_phone = $request->input('staff_phone');
+            $staff_level = $request->input('staff_level');
+
+            //check if email exists in database
+            $user_exist = User::where('email',$email)->first();
+
+            if(is_object($user_exist)){
+                session(['error'=>'email exists, please use another!']);
+                return redirect('company/staff/' . $company_id);
+            } else {
+                //check if phone exists in database
+                $phone_exist = User::where('phone',$staff_phone)->first();
+
+                if(is_object($phone_exist))
+                {
+                    session(['error'=>'phone number exists, please use another!']);
+                    return redirect('company/staff/' . $company_id);
+                }
+
+                $password = uniqid();
+                $user = new User();
+                $user->company_id = $company_id;
+                $user->department_id = $department_id;
+                $user->firstname = $firstname;
+                $user->lastname = $lastname;
+                $user->email = $email;
+                $user->gender_id = $gender_id;
+                $user->phone = $staff_phone;
+                $user->staffid = $staff_id;
+                $user->stafflevel = $staff_level;
+                $user->role_id = Role::getId('staff');
+                $user->email_verified_at = date('Y-m-d');
+                $user->password = Hash::make($password);
+                $user->save();
+
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Welcome to '.getConfig('app.name');
+                $mail->to = $email;
+                $user_name =  $user->firstname.' '.$user->lastname;
+
+                $url = 'http://' . $company->domain . '.' .config('app.domain');
+
+                $msg = Emailcontent::getContent('welcome-staff');
+                $msg = str_replace('{{name}}', $user_name, $msg);
+                $msg = str_replace('{{url}}', $url, $msg);
+                $msg = str_replace('{{email}}', $email, $msg);
+                if(is_object($user_exist)){
+                    $msg = str_replace('{{password}}', "Use your existing password", $msg);
+                } else {
+                    $msg = str_replace('{{password}}', $password, $msg);
+                }
+                $mail->content = $msg;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+
+                session(['success'=>'Staff added!']);
+            }
+
+
+            return redirect('company/staff/' . $company_id);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function uploadStaffs(Request $request, $company_id)
+    {
+        try {
+            $company = Company::find($company_id);
+
+            $gender_male = Gender::where('name','Male')->first();
+            $gender_female = Gender::where('name','Female')->first();
+
+            $staff_role_id = Role::getId('staff');
+            $today = date('Y-m-d');
+            $mail_template = Emailcontent::getContent('welcome-staff');
+
+            if($request->hasFile('excel')){
+
+                $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
+
+                if(is_array($rows[0])){
+                    $i=0; $m=0; foreach ($rows[0] as $item) {
+                        # code...
+                        if($i > 0){
+
+                            $firstname = $item[0];;
+                            $lastname = $item[1];
+                            $email   = $item[2];
+                            $staff_id = $item[3];
+                            $staff_phone = $item[4];
+                            $staff_level = $item[5];
+                            $gender_name = $item[6];
+
+                            $gender_id = ($gender_name == 'Male') ? $gender_male->id : $gender_female->id;
+
+
+                            if(isset($firstname) && isset($lastname) && isset($email)){
+                                //check if email exists in database
+                                $user_exist = User::where('email',$email)->first();
+
+                                if(is_object($user_exist)){
+                                    $user = $user_exist;
+                                } else {
+                                    //check if phone exists in database
+                                    $phone_exist = User::where('phone',$staff_phone)->first();
+
+                                    if(!is_object($phone_exist))
+                                    {
+                                        $password = uniqid();
+                                        $user = new User();
+                                        $user->company_id = $company->id;
+                                        $user->staffid = $staff_id;
+                                        $user->stafflevel = $staff_level;
+                                        $user->firstname = $firstname;
+                                        $user->lastname = $lastname;
+                                        $user->email = $email;
+                                        $user->gender_id = $gender_id;
+                                        $user->phone = $staff_phone;
+                                        $user->role_id = $staff_role_id;
+                                        $user->email_verified_at = $today;
+                                        $user->password = Hash::make($password);
+                                        $user->save();
+
+
+                                        //send email
+                                        $mail = new Mail;
+                                        $mail->subject = 'Welcome to '.getConfig('app.name');
+                                        $mail->to = $email;
+                                        $user_name =  $user->firstname.' '.$user->lastname;
+                                        $url = 'http://' . $company->domain . '.' .config('app.domain');
+
+                                        $msg = $mail_template;
+                                        $msg = str_replace('{{name}}', $user_name, $msg);
+                                        $msg = str_replace('{{url}}', $url, $msg);
+                                        $msg = str_replace('{{email}}', $email, $msg);
+                                        if(is_object($user_exist)){
+                                            $msg = str_replace('{{password}}', "Use your existing password", $msg);
+                                        } else {
+                                            $msg = str_replace('{{password}}', $password, $msg);
+                                        }
+                                        $mail->content = $msg;
+                                        $mail->save();
+
+                                        SendEmail::dispatch($mail);
+
+                                        $m++;
+                                    }
+                                }
+
+                            }
+                        }
+                        $i++;}
+
+                    session(['success'=> $m . ' staff(s) onboarded successfully!']);
+                    return redirect('hr/staff');
+                }
+            }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function department(Request $request, $company_id)
     {
         try
         {
-            $this->data['title'] = 'Manage Company Reports';
+            $this->data['title'] = 'Manage Departments';
+
+            $this->data['departments'] = Department::where('company_id',$company_id)
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            if(isset($_POST) && !empty($_POST))
+            {
+                $department = new Department();
+
+                $department->company_id = $company_id;
+                $department->name = $request->input('name');
+                $department->save();
+
+
+                session(['success'=>'Department added!']);
+                return redirect('company/department/' . $company_id);
+            }
 
             return view('admin.company.c_department')->with($this->data);
         } catch (\Exception $e){
@@ -191,6 +456,47 @@ class CompanyController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+    public function disableCompany($company_id)
+    {
+        try {
+            $company = Company::find($company_id);
+
+            if(is_object($company)){
+                $company->status_id = Status::getId('inactive');
+                $company->save();
+                session(['success'=>'Company disabled!']);
+            } else {
+                session(['error'=>'Record does not exist!']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function enableCompany($company_id)
+    {
+        try {
+            $company = Company::find($company_id);
+
+            if(is_object($company)){
+                $company->status_id = Status::getId('active');
+                $company->save();
+                session(['success'=>'Company Activated successfully!']);
+            } else {
+                session(['error'=>'Record does not exist!']);
+            }
+
+            return back();
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
     }
 
 

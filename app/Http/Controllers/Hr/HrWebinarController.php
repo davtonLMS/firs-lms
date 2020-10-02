@@ -43,6 +43,19 @@ class HrWebinarController extends Controller
 
     }
 
+
+    public function save(Request $request)
+    {
+        try {
+
+
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function report(Request $request)
     {
         try {

@@ -65,16 +65,16 @@ Route::get('logs', [LogViewerController::class, 'index']);
 
 Route::any('community/individual', [CommunityController::class,'individual']);
 Route::post('savecommunity', [CommunityController::class,'savecommunity']);
-Route::post('savepost', [CommunityController::class,'savepost']);
-Route::post('likepost', [CommunityController::class,'likepost']);
-Route::post('savepostmedia', [CommunityController::class,'savepostmedia']);
-Route::post('savereply', [CommunityController::class,'savereply']);
-Route::post('saverereply', [CommunityController::class,'saverereply']);
-Route::post('sendmessage', [CommunityController::class,'sendmessage']);
-Route::post('replymessage', [CommunityController::class,'replymessage']);
+Route::post('savepost', [CommunityController::class,'savepost'])->middleware('check_subscription');
+Route::post('likepost', [CommunityController::class,'likepost'])->middleware('check_subscription');
+Route::post('savepostmedia', [CommunityController::class,'savepostmedia'])->middleware('check_subscription');
+Route::post('savereply', [CommunityController::class,'savereply'])->middleware('check_subscription');
+Route::post('saverereply', [CommunityController::class,'saverereply'])->middleware('check_subscription');
+Route::post('sendmessage', [CommunityController::class,'sendmessage'])->middleware('check_subscription');
+Route::post('replymessage', [CommunityController::class,'replymessage'])->middleware('check_subscription');
 Route::post('getmessages', [CommunityController::class,'getmessages']);
-Route::post('deleteuser', [CommunityController::class,'deleteuser']);
-Route::post('deletechat', [CommunityController::class,'deletechat']);
+Route::post('deleteuser', [CommunityController::class,'deleteuser'])->middleware('check_subscription');
+Route::post('deletechat', [CommunityController::class,'deletechat'])->middleware('check_subscription');
 
 Addchat::routes();
 

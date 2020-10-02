@@ -90,15 +90,38 @@
                                                         </tr>
                                                     </thead>
                                                     <tbody>
+                                                    @foreach($staffs as $sta)
                                                     <tr>
-                                                        <th class="text-dark text-center">#</th>
-                                                        <th class="text-dark">Full Name</th>
-                                                        <th class="text-dark">Email</th>
-                                                        <th class="text-dark select-filter">Gender</th>
-                                                        <th class="text-dark select-filter">Department</th>
-                                                        <th class="text-dark">Registered On</th>
-                                                        <th class="text-dark" style="min-width: 100px">ACTION</th>
+                                                        <td class="text-dark text-center">{{ $i }}</td>
+                                                        <td class="text-dark">{{ $sta->firstname. ' ' . $sta->lastname }}</td>
+                                                        <td class="text-dark">{{ $sta->email }}</td>
+                                                        <td class="text-dark select-filter">
+                                                            @if(is_object($sta->gender))
+                                                                {{ $sta->gender->name }}
+                                                            @endif
+                                                        </td>
+                                                        <td class="text-dark select-filter">
+                                                            @if(is_object($sta->department))
+                                                                {{ $sta->department->name }}
+                                                            @endif
+                                                        </td>
+                                                        <td class="text-dark">{{ $sta->created_at }}</td>
+                                                        <td class="text-dark" style="min-width: 100px">
+                                                            <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline edit_id" data-toggle="modal" data-target="#edit-staff-group">Edit Detail</a>
+                                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                                <i class="fa fa-caret-down"></i>
+                                                            </a>
+                                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                <a class="dropdown-item font-12" href="c_staff_report.html">View report</a>
+                                                                <a class="dropdown-item font-12" href="c_view_staff.html">View Staff</a>
+                                                                <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group">Assign Course</a>
+                                                                <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit-staff-group">Edit Detail</a>
+                                                                <a class="dropdown-item font-12" href="#">Disable </a>
+                                                                <a class="dropdown-item font-12" href="{{ url('delete/users/'.$sta->id) }}" onclick="return confirm('Are you sure')">Delete </a>
+                                                            </div>
+                                                        </td>
                                                     </tr>
+                                                    @endforeach
                                                     </tbody>
                                                 </table>
                                             </div>
@@ -137,9 +160,11 @@
                                                 </div>
                                             </div>
 
-                                            <div class="px-4 py-5 mt-5 text-center position-relative d-none"> <img src="img/sad.png" class="img-fluid mt-5" />
+                                            <div class="px-4 py-5 mt-5 text-center position-relative d-none">
+                                                <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
                                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no member of Learning Group at the</p>
-                                                <p class="mb-0 font-weight-light font-13">Click “+ New Group” to create new Group.</p> <img src="img/Arrow.png" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
+                                                <p class="mb-0 font-weight-light font-13">Click “+ New Group” to create new Group.</p>
+                                                <img src="{{ asset('admin/img/Arrow.png') }}" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
                                             </div>
 
                                             <div class="card--dashboard mt-4 p-3">
@@ -245,17 +270,22 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h6 class="modal-title text-center mx-auto">Add Multiple Member of Staff</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">
+                                    <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="{{ $upload_staffs_url }}" method="post" enctype="multipart/form-data">
+                                @csrf
                                 <div class="text-center mt-3">
-                                    <img src="img/xls.svg" alt="multiple staff upload" class="img-fluid" >
+                                    <img src="{{ asset('admin/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >
                                     <p class="font-13 text-dark mt-3"><a href="#" class="text-green">Download</a> and Upload edited our xlsx file here to add multiple users</p>
                                 </div>
 
                                 <div class="custom-file my-2">
-                                    <input type="file" class="custom-file-input" id="customFile">
+                                    <input type="file" class="custom-file-input" name="excel" id="customFile">
                                     <div class="dummy-label">
 
                                     </div>
@@ -266,11 +296,13 @@
 
                                 <div class="row mt-5">
                                     <div class="col-lg-9 ml-auto mx-0">
-                                        <p class="font-13 mt-2">Dowload our xlsx document. <a class="text-blue ml-3" href="#">Download</a></p>
+                                        <p class="font-13 mt-2">Download our xlsx document.
+                                            <a class="text-blue ml-3" download="download" href="{{ asset('template/davton_staff_onboard_template.xlsx') }}">Download</a>
+                                        </p>
                                     </div>
 
                                     <div class="col-lg-3 ml-auto mx-0">
-                                        <button   class="btn btn-success btn-block">Submit</button>
+                                        <button type="submit" class="btn btn-success btn-block">Submit</button>
                                     </div>
                                 </div>
                             </form>
@@ -287,65 +319,62 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h6 class="modal-title text-center mx-auto">Add a Single Staff Member</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">
+                                    <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="{{ $add_staff_url }}" method="post" enctype="multipart/form-data" >
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-4">
-                                        <input type="text" class="form-control rounded-0" placeholder="First Name" >
+                                        <input type="text" name="firstname" class="form-control rounded-0" placeholder="First Name" >
                                     </div>
                                     <div class="form-group col-lg-4">
-                                        <input type="text" class="form-control rounded-0" placeholder="Last Name" >
+                                        <input type="text" name="lastname" class="form-control rounded-0" placeholder="Last Name" >
                                     </div>
                                     <div class="form-group col-lg-4">
-                                        <input type="text" class="form-control rounded-0" placeholder="Email" >
+                                        <input type="email" name="email" class="form-control rounded-0" placeholder="Email" >
                                     </div>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group col-lg-4">
-                                        <input type="text" class="form-control rounded-0" placeholder="Staff ID" >
+                                        <input type="text" name="staff_id" class="form-control rounded-0" placeholder="Staff ID" >
                                     </div>
                                     <div class="form-group col-lg-4">
-                                        <input type="text" class="form-control rounded-0" placeholder="Staff Tel No." >
+                                        <input type="text" name="staff_phone" class="form-control rounded-0" placeholder="Staff Tel No." >
                                     </div>
                                     <div class="form-group col-lg-4">
-                                        <select type="text" class="custom-select dim ">
+                                        <select type="text" name="department_id" class="custom-select dim ">
                                             <option>Staff Department</option>
-                                            <option>Department 1</option>
-                                            <option>Department 2</option>
-                                            <option>Department 3</option>
-                                            <option>Department 4</option>
+                                            @foreach($department as $dep)
+                                            <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group col-lg-6">
-                                        <input type="text" class="form-control rounded-0 " placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c" >
+                                        <input type="text" name="staff_level" class="form-control rounded-0 " placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c" >
                                     </div>
 
                                     <div class="form-group col-lg-6">
-                                        <select type="text" class="custom-select dim">
+                                        <select type="text" name="gender_id" class="custom-select dim">
                                             <option>Select Gender</option>
-                                            <option>Male</option>
-                                            <option>Female</option>
+                                            @foreach($gender as $gen)
+                                            <option value="{{ $gen->id }}">{{ $gen->name }}</option>
+                                            @endforeach
                                         </select>
                                     </div>
                                 </div>
-
-                                <!-- <div class="custom-file">
-                                    <input type="file" class="custom-file-input" id="customFile">
-                                    <div class="dummy-label">
-
-                                    </div>
-                                    <label class="custom-file-label" for="customFile">Choose Profile Photo</label>
-                                </div> -->
 
                                 <div class="row mt-5">
                                     <div class="col-lg-4 ml-auto mx-0">
-                                        <button class="btn btn-success font-14 btn-block">Upload User</button>
+                                        <button name="submit" class="btn btn-success font-14 btn-block">Submit User</button>
                                     </div>
                                 </div>
                             </form>
@@ -361,7 +390,11 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h6 class="modal-title text-center mx-auto">Staff Detail</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">
+                                    <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
+                                </span>
+                            </button>
                         </div>
                         <div class="modal-body">
                             <form>
@@ -551,43 +584,4 @@
                 </div>
             </div>
             <!-- Assign Staff to Group Modal End -->
-
-            <!--Notification Modal-->
-            <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-                <div class="modal-dialog modal-right" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-left text-green">Notifications</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                        </div>
-
-                        <div class="onboarding-content with-radient px-3 pt-3">
-
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
-                            <hr class="mb-3 mt-0" />
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 @endsection

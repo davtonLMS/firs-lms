@@ -125,11 +125,11 @@
 
                                         <div class="row position-relative">
                                             <div class="col-lg-5 position-absolute text-center" style="bottom: -30px;">
-                                                <h6 class="font-weight-600 text_primary" >40%</h6>
+                                                <h6 class="font-weight-600 text_primary" >{{ $mobile_percent }}%</h6>
                                             </div>
 
                                             <div class="col-lg-5 offset-lg-2 text-center position-absolute" style="bottom: -25px; right: 0">
-                                                <img src="img/phone.png" width="15" alt="Phone" class="img-fluid"/>
+                                                <img src="{{ asset('admin/img/phone.png') }}" width="15" alt="Phone" class="img-fluid"/>
                                             </div>
                                         </div>
 
@@ -144,9 +144,13 @@
 
 
                                         <div class="row mb-2">
-                                            <div class="col-lg-5 offset-lg- text-center"><h6 class="font-weight-600 text_primary">60%</h6></div>
+                                            <div class="col-lg-5 offset-lg- text-center">
+                                                <h6 class="font-weight-600 text_primary">
+                                                    {{ $desktop_percent }}%
+                                                </h6>
+                                            </div>
                                             <div class="col-lg-5 offset-lg-2 text-center">
-                                                <img src="img/pc.png" width="25" alt="Computer" class="img-fluid"/>
+                                                <img src="{{ asset('admin/img/pc.png') }}" width="25" alt="Computer" class="img-fluid"/>
                                             </div>
                                         </div>
 
@@ -165,7 +169,13 @@
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
                                                 <h6 class="mb-2 font-18">Status</h6>
-                                                <h1 class="font-weight-900 font-60 text_primary">Active</h1>
+                                                <h1 class="font-weight-900 font-60 text_primary">
+                                                    @if(is_object($company->status))
+                                                        {{ $company->status->name }}
+                                                    @else
+                                                        Active
+                                                    @endif
+                                                </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
                                                     This place would contain explaination of the what this card shows.
                                                 </p>

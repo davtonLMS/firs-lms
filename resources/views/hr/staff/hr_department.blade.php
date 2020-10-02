@@ -132,11 +132,11 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form action="" method="post">
+                    <form action="{{ url('hr/department/save') }}" method="post">
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="departmentModalInput" type="text" placeholder="Enter a department name" name="name" class="form-control">
+                                <input id="departmentModalInput" type="text" required placeholder="Department name" name="name" class="form-control">
                             </div>
                         </div>
                         <div class="row mt-5">

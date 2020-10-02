@@ -55,10 +55,15 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('company/reports/{id}', [CompanyController::class,'reports']);
     Route::any('company/leaderboard/{id}', [CompanyController::class,'leaderboard']);
     Route::any('company/staff/{id}', [CompanyController::class,'staff']);
+    Route::any('company/addstaff/{id}', [CompanyController::class,'addStaff']);
+    Route::any('company/uploadstaff/{id}', [CompanyController::class, 'uploadStaffs']);
     Route::any('company/department/{id}', [CompanyController::class,'department']);
     Route::any('company/courses/{id}', [CompanyController::class,'courses']);
+    Route::any('company/disable/{id}', [CompanyController::class,'disableCompany']);
+    Route::any('company/enable/{id}', [CompanyController::class,'enableCompany']);
 
     Route::any('department', [CompanyController::class,'allDepartments']);
+    Route::any('department/staffs/{id}', [CompanyController::class,'departmentStaffs']);
 
 
 

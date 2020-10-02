@@ -53,7 +53,7 @@
 
     Swal.fire({
         title: '{{ $name }}',
-        text: '{{ $msg }}',
+        html: '{{ $msg }}',
         icon: '{{ $type }}'
     })
     <?php } ?>

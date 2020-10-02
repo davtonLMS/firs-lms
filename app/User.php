@@ -45,11 +45,6 @@ class User extends Authenticatable
         return $this->belongsTo('App\Models\Status');
     }
 
-    public function company_staff()
-    {
-        return $this->hasOne('App\Models\Company_staff')->where('disable','!=',1);
-    }
-
     public function company()
     {
         return $this->belongsTo('App\Models\Company');

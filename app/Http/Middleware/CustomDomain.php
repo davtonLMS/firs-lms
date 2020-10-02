@@ -20,26 +20,29 @@ class CustomDomain
         $domain = $request->getHost();
         $sub = explode('.', $domain)[0];
 
-        $tenant = Company::where('domain', $sub)->first();
+        if($sub != 'admin')
+        {
+            $tenant = Company::where('domain', $sub)->first();
 
-        $subscription = $tenant->currentSubscription();
+            $subscription = $tenant->currentSubscription();
 
-        if(is_object($tenant)){
-            // Append domain and tenant to the Request object
-            // for easy retrieval in the application.
-            $request->merge([
-                'company' => true,
-                'subscription' => $subscription,
-                'tenant' => $tenant
-            ]);
+            if(is_object($tenant)){
+                // Append domain and tenant to the Request object
+                // for easy retrieval in the application.
+                $request->merge([
+                    'company' => true,
+                    'subscription' => $subscription,
+                    'tenant' => $tenant
+                ]);
 
-            // Share tentant data with your views for easier
-            // customization across the board
+                // Share tentant data with your views for easier
+                // customization across the board
 //            View::share('tenantColor', $tenant->color);
 //            View::share('tenantName', $tenant->name);
 
-        } else {
-            $request->merge(['company' => false]);
+            } else {
+                $request->merge(['company' => false]);
+            }
         }
 
         return $next($request);

@@ -71,5 +71,6 @@ class Kernel extends HttpKernel
         'role' => \App\Http\Middleware\RolesAuth::class,
         'hr_route' => \App\Http\Middleware\HrRoute::class,
         'staff_route' => \App\Http\Middleware\StaffRoute::class,
+        'check_subscription' => \App\Http\Middleware\CheckSubscription::class,
     ];
 }
