@@ -25,7 +25,7 @@ class Company extends Model  {
         $today = date('Y-m-d');
         return $this->hasOne('App\Models\Subscription')
             ->orderBy('id','desc')
-            ->where('startdate','<', $today)
+            ->where('startdate','<=', $today)
             ->where('enddate','>=', $today)
             ->first();
     }

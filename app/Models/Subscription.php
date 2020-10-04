@@ -12,4 +12,9 @@ class Subscription extends Model  {
     function __construct(){
     }
 
+    public function plan()
+    {
+        return $this->belongsTo('App\Models\Plan');
+    }
+
 }

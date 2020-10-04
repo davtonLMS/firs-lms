@@ -17,10 +17,10 @@ class Paystack
     protected $base_url;
     protected $mode;
 
-    const PAYSTACK_SK = 'sk_live_d1f6155a6ea2d7a2fb5fcc8dc698ff683d8ba7a5';
-    const PAYSTACK_PK = 'pk_live_81e7490dd7106bc2243e99d12ab235f8932a8135';
-    const PAYSTACK_SK_STAGE = 'sk_test_5867e6a40a67f26cb18e189a1e6fa8d20cbbb8dc';
-    const PAYSTACK_PK_STAGE = 'pk_test_505abc96d1b158b6f8f501f6d1b08bc143ceb58b';
+    const PAYSTACK_SK = 'sk_live_919fc5a744ffa0b71bfd964d0a6608ccf82f657b';
+    const PAYSTACK_PK = 'pk_live_a7ad45c52619ae0f74ae622181e75c4d589cfab0';
+    const PAYSTACK_SK_STAGE = 'sk_test_60d4d0711c210b0b267b3bb8d69dfd0868d56dc1';
+    const PAYSTACK_PK_STAGE = 'pk_test_8ab66b67a94e5d2c99ae27989308e23d7c038c40';
     const BASE_URL = 'https://api.paystack.co';
     const BALANCE = '/balance';
     const TRANSFER_RECIPIENT = '/transferrecipient';

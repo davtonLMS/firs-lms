@@ -128,7 +128,7 @@ class LoginController extends Controller
                         return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
-                if($role->slug == 'staff'){
+                if($role->slug == 'staff' || $role->slug == 'hr'){
 
                     if(is_object($user->company)){
                         if(is_object($user->company->status)){
@@ -139,6 +139,7 @@ class LoginController extends Controller
                             }
                         }
                     }
+
                     if(is_object($user->status)){
                         if($user->status->slug == 'inactive'){
                             session(['error'=>'You do not have access to LMS portal. Please contact the HR']);

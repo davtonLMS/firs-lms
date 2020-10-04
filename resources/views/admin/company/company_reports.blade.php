@@ -184,7 +184,11 @@
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
                                                 <h6 class="mb-2 font-18">Subscription Plan</h6>
-                                                <h1 class="font-weight-900 font-60 text_primary">N399/m</h1>
+                                                <h1 class="font-weight-900 font-60 text_primary">
+                                                    @if(is_object($plan))
+                                                        {{ $plan->min_staff . ' - ' . $plan->max_staff.'/'.$plan->annual_cost }}
+                                                    @endif
+                                                </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
                                                     This place would contain explaination of the what this card shows.
                                                 </p>
@@ -193,7 +197,11 @@
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
                                                 <h6 class="mb-2 font-18">Due Date</h6>
-                                                <h1 class="font-weight-900 font-60 text_primary">2020/09/15</h1>
+                                                <h1 class="font-weight-900 font-60 text_primary">
+                                                    @if(is_object($subscription))
+                                                    {{ $subscription->enddate }}
+                                                    @endif
+                                                </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
                                                     This place would contain explaination of the what this card shows.
                                                 </p>
@@ -201,8 +209,8 @@
                                         </div>
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
-                                                <h6 class="mb-2 font-18">Active Users</h6>
-                                                <h1 class="font-weight-900 font-60 text_primary">184/200</h1>
+                                                <h6 class="mb-2 font-18">Active Staffs</h6>
+                                                <h1 class="font-weight-900 font-60 text_primary">{{ $active_staff_count.'/'.$staff_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
                                                     This place would contain explaination of the what this card shows.
                                                 </p>

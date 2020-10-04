@@ -58,5 +58,42 @@ class EmailSeeder extends Seeder
             ]);
         }
 
+
+        $content = 'Hello HR,<br><br>';
+        $content .= "Your company has just paid for a subscription successfully, see details below....<br><br>";
+        $content .= 'Staff Count: <b>{{staff_count}}</b><br>';
+        $content .= 'Duration: <b>{{frequency}}</b><br>';
+        $content .= 'Cost: <b>{{cost}}</b><br>';
+        $content .= 'Start Date: <b>{{startdate}}</b><br>';
+        $content .= 'End Date: <b>{{enddate}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','new-subscription')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'New Subscription',
+                'slug' => 'new-subscription',
+                'content'=>$content,
+            ]);
+        }
+
+
+        $content = 'Hello Admin,<br><br>';
+        $content .= "A company just paid for a subscription, see details below....<br><br>";
+        $content .= 'Company: <b>{{company}}</b><br>';
+        $content .= 'Staff Count: <b>{{staff_count}}</b><br>';
+        $content .= 'Duration: <b>{{frequency}}</b><br>';
+        $content .= 'Cost: <b>{{cost}}</b><br>';
+        $content .= 'Start Date: <b>{{startdate}}</b><br>';
+        $content .= 'End Date: <b>{{enddate}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','new-subscription-admin')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'New Subscription Admin',
+                'slug' => 'new-subscription-admin',
+                'content'=>$content,
+            ]);
+        }
+
     }
 }

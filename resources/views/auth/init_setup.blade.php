@@ -291,7 +291,7 @@
                                         <p class="font-14 text-white">Based on your staff size of
                                             <span class="staff-val">1</span>,
                                             your minimum subscription will be &#8358;
-                                            <span class="sub-val">0</span>/month.</p>
+                                            <span class="sub-val">0</span>/Annum.</p>
 
                                         <p class="font-13 text-white">However, you will receive 14-day trial period.</p>
                                       </div>

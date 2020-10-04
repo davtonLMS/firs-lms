@@ -1,7 +1,6 @@
 @extends('layouts.Hr')
 @section('content')
 
-    <!-- Page Content  -->
     <div id="content">
         <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
             <div class="container-fluid">
@@ -11,137 +10,126 @@
             </div>
         </nav>
 
-
-        <!-- <div class="row mx-md-2 mt-5">
-            <div class="col-md-8">
-                <div class="d-flex">
-                    <div class="col px-0">
-                        <p class="text-green text-uppercase font-16">Subscription & Billing</p>
-                    </div>
-                </div>
-            </div>
-        </div> -->
-
         <div class="row mx-md-2 my-2">
 
             <div class="col-md-12 my-5">
-                <p class="text-green text-uppercase font-15">Payment Method</p>
-                <div class="w-100 text-right mb-3">
-                    <a href="add_payment.html" class="btn btn-green font-12">Add New Credit Card</a>
-                </div>
-                <table id="" class="table-responsive-sm leaders dataTables_wrapper table table-striped">
-                    <thead>
-                    <tr>
-                        <th scope="col">Payment Card</th>
-                        <th scope="col">Billing Address</th>
-                        <th scope="col">Invoice Address</th>
-                        <th scope="col">Status</th>
-                        <th scope="col"></th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr class="border-bottom">
-                        <td style="width: 20%">Visa **95</td>
-                        <td style="width: 30%">Adeola Haruna 1A, Hughes Avenue, Alagomeji, Yaba, Lagos, 110001, NG</td>
-                        <td style="width: 30%">Adewale Ayuba Plot 3A, Olumuyiwa Street, Off Babington Ashaye Cresent, Omole Phase 1, Lagos, Nigeria.</td>
-                        <td style="width: 10%">Active</td>
-                        <td style="width: 10%">
-                            <a href="edit_payment.html"><i class="fa fa-edit mr-3 text-muted"></i></a>
-                            <a href="#"><i class="fa fa-trash text-muted"></i></a>
-                        </td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+                <p class="text-green text-uppercase font-15">Payment Card</p>
 
-            <div class="col-md-12">
-                <p class="text-green text-uppercase font-15">Invoice</p>
-                <div class="row">
-                    <div class="col-lg-2 mb-2">
-                        <input type="text" id="searchbox" placeholder="Search user" class="form-control form-control-sm font-13 form-border-default bg-trans" />
-                    </div>
 
-                    <div class="col-lg-12">
-                        <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                        <form id="filters-area" class="row justify-content-end">
-                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                <div class="row mx-md-2 mb-5">
+                    <div class="col-md-7">
+                        <div class="card">
+                            <div class="card-header bg-success py-4 text-center">
+                                <h2 class="text-center text-white">Do the math</h2>
+                                <span class="font-16 text-white">See how much it costs to use Davtonlms. Enter your no of staff into the calculator to see our charges.</span>
                             </div>
-                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
-                            </div>
-                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-                <div class="card--dashboard">
-                    <section id="tabs" class="project-tab">
-                        <div class="tab-content my-3" id="nav-tabContent">
-                            <div class="tab-pane fade show active px-3" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                            <div class="card-body">
+                                <form action="{{ url('hr/billing/getplan') }}" method="post" >
+                                    @csrf
+                                    <div class="input-group pricing-calculator" style="height: 38px">
+                                        <span class="input-group-prepend">
+                                            <span class="input-group-text">
+                                                <span class="icon ion-md-people"></span>
+                                            </span>
+                                        </span>
 
-                                <div class="px-4 py-5 mt-5 text-center position-relative d-none"> <img src="img/sad.png" class="img-fluid mt-5" />
-                                    <p class="mb-0 mt-3 font-weight-light font-13">You currently have no member of staff at the moment.</p>
-                                    <p class="mb-0 font-weight-light font-13">Click Upload Trainer to add new members.</p> <img src="img/Arrow.png" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
+                                        <input id="staff-size" name="staff_count" class="form-control font-16 font-weight-500" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" onkeypress='validate(event)' required/>
+                                        <input name="plan_cost" id="plan_cost" type="hidden" value="">
+                                        <select name="frequency" class="form-control pricing-select border-left font-16 font-weight-500" id="payment-plan">
+                                            <option value="quarter">Quarterly</option>
+                                            <option value="biannual">Biannually</option>
+                                            <option selected value="annual">Annually</option>
+                                        </select>
+                                        <select name="currency" class="form-control pricing-select curr border-left font-16 font-weight-500 pt-0" id="currency">
+{{--                                            <option value="usd">USD</option>--}}
+{{--                                            <option value="cad">CAD</option>--}}
+                                            <option selected value="ngn">NGN</option>
+                                        </select>
+                                        <input type="hidden" id="plan_id" name="plan_id" value="">
+                                    </div>
+                                    <h4 class="mt-4 font-25" id="total-cost"></h4>
+                                    <div class="mt-5 w-100 text-center">
+                                        <button type="submit" class="btn btn-green font-16" style="display: non;">Choose Plan</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="card--dashboard my-4">
+                            <div class="d-flex">
+                                <div class="col">
+                                    <p class="text-grey mt-3 mb-1 font-13">Recent Transaction: <span class="text-green font-weight-bold">Subcription, Courses & Payments</span></p>
+                                    <img src="img/medium_line.png" alt="short_line" class="img-fluid" />
+                                </div>
+                            </div>
+
+                            <div class="row justify-content-center px-4 mb-4">
+                                <div class="col-md-12 my-2">
+                                    <div class="d-flex rounded-5 mt-3 height-100p">
+                                        <div class="col-8">
+                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus euismod vitae nas</p>
+                                        </div>
+
+                                        <div class="col-3 offset-1 text-md-right">
+                                            <p class="font-12 px-1 mb-4">20/07/19</p>
+                                        </div>
+                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />
+                                    </div>
+
+                                    <div class="d-flex rounded-5 height-100p">
+                                        <div class="col-8 ">
+                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus</p>
+                                        </div>
+
+                                        <div class="col-3 offset-1 text-md-right">
+                                            <p class="font-12 px-1 mb-4">20/07/19</p>
+                                        </div>
+                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />
+                                    </div>
+
+                                    <div class="d-flex rounded-5 height-100p">
+                                        <div class="col-8">
+                                            <p class="font-12 px-1 mb-4">Susp</p>
+                                        </div>
+
+                                        <div class="col-3 offset-1 text-md-right">
+                                            <p class="font-12 px-1 mb-4">20/07/19</p>
+                                        </div>
+                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />
+                                    </div>
                                 </div>
 
-                                <table id="table_id" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
-                                    <thead class="border-top--0">
-                                    <tr>
-                                        <th class="text-dark text-center">#</th>
-                                        <th class="text-dark select-filter">Status</th>
-                                        <th class="text-dark select-filter">Invoice Total</th>
-                                        <th class="text-dark">Invoice Date</th>
-                                        <th class="text-dark">Due Date</th>
-                                        <th class="text-dark" style="min-width:100px;">Action</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                </table>
                             </div>
                         </div>
-                    </section>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
                     </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
+
+
+                    <div class="col-md-4">
+                        <div class="card--dashboard">
+                            <div class="d-flex">
+                                <div class="col">
+                                    <p class="text-grey mt-3 mb-1 font-13">Current Plan: <span class="text-green font-weight-bold">Free Plan</span></p>
+                                </div>
+                            </div>
+
+                            <div class="row px-4">
+                                <img src="img/short_line.png" alt="short_line" class="img-fluid" />
+                                <p class="text-green font-13 text-uppercase mt-2">Benefits:</p>
+                            </div>
                         </div>
 
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
+
+                        <div class="card--dashboard mt-3 text-center">
+                            <p class="text-grey mt-3 mb-0 font-13 text-center">20 Days Left</p>
+
+                            <div class="px-4 text-center">
+                                <img src="img/short_line.png" alt="short_line" class="img-fluid" />
+                                <p class="text-green font-12 mt-1 mb-2">Billing & Subcription</p>
+
+                                <p class="small">You have 20 days left of free trial. Let's help  keep track of your expenses by creating you first purchase. </p>
+
+                            </div>
                         </div>
                     </div>
                 </div>

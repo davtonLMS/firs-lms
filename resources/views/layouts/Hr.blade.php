@@ -16,6 +16,7 @@
     <!-- Font Awesome JS -->
     <script defer src="{{ asset('hr/js/solid.js') }}"></script>
     <script defer src="{{ asset('hr/js/fontawesome.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('hr/css/credit.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/custom.css') }}">
@@ -683,6 +684,118 @@
         });
     </script>
 @endif
+
+@if(isset($billing_page) && $billing_page == 'yes')
+    <script>
+        $('.pricing-select').niceSelect();
+    </script>
+    <script>
+        $(document).ready(function() {
+            // cal_price();
+            function addCommas(nStr) {
+                nStr += '';
+                var x = nStr.split('.');
+                var x1 = x[0];
+                var x2 = x.length > 1 ? '.' + x[1] : '';
+                var rgx = /(\d+)(\d{3})/;
+                while (rgx.test(x1)) {
+                    x1 = x1.replace(rgx, '$1' + ',' + '$2');
+                }
+                return x1 + x2;
+            }
+
+            function cal_price(){
+                var planArray = {!! str_replace('&quot;', '', $plan) !!};
+
+                size = $('#staff-size').val();
+                plan = $('#payment-plan').val();
+                currency = $('#currency').val();
+                cost = 0;
+                sign = '&#x20A6;';
+                ex = 1
+                plan_id = 0;
+
+                for (i = 0; i < planArray.length; i++) {
+
+                    if(size >= planArray[i].min && size <= planArray[i].max){
+                        annual_price = planArray[i].annual * size;
+                        biannual_price = planArray[i].biannual * size;
+                        quarter_price = planArray[i].quarter * size;
+                        plan_id = planArray[i].id;
+                    }
+
+                    if(plan === 'annual'){
+                        price = annual_price;
+                        term = 'annually'
+                    } else if(plan === 'biannual'){
+                        price = biannual_price;
+                        term = 'bi-annually'
+                    } else {
+                        price = quarter_price;
+                        term = 'quarterly'
+                    }
+                }
+
+                if (currency === 'usd') {
+                    sign = '&#x24;'
+                    ex = 0.0026
+                }
+                if (currency === 'cad'){
+                    sign = 'C&#x24;'
+                    ex = 0.0034
+                }
+                if (currency === 'ngn'){
+                    sign = '&#x20A6;'
+                    ex = 1
+                }
+
+                cost = price * ex
+
+                $('#plan_cost').val(cost)
+                $('#plan_id').val(plan_id)
+                $('.paying').val(cost)
+                $('#total-cost').html('Your licence cost '+ sign + addCommas(cost) + ' ' + term)
+            }
+
+            $('#staff-size').on('input', function(){
+                cal_price();
+            })
+
+            $('#payment-plan').on('change', function(){
+                cal_price();
+            })
+
+            $('#currency').on('change', function(){
+                cal_price();
+            })
+
+            $(".curr .current").on('DOMSubtreeModified', function () {
+                $(this).addClass($(this).html())
+                // if ($(this).html() == 'USD')
+                //   (alert('uy'))
+            });
+        })
+
+        function validate(evt) {
+            var theEvent = evt || window.event;
+
+            // Handle paste
+            if (theEvent.type === 'paste') {
+                key = event.clipboardData.getData('text/plain');
+            } else {
+                // Handle key press
+                var key = theEvent.keyCode || theEvent.which;
+                key = String.fromCharCode(key);
+            }
+            var regex = /[0-9]|\./;
+            if( !regex.test(key) ) {
+                theEvent.returnValue = false;
+                if(theEvent.preventDefault) theEvent.preventDefault();
+            }
+        }
+    </script>
+@endif
+
 
 
 <!-- 3. AddChat JS -->

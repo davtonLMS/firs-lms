@@ -12,4 +12,14 @@ class Transaction extends Model  {
     function __construct(){
     }
 
+    public function user()
+    {
+        return $this->belongsTo('App\User');
+    }
+
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
+
 }

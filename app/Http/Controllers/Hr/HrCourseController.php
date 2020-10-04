@@ -73,14 +73,36 @@ class HrCourseController extends Controller
 
     }
 
+    public function libraryCourses(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['library_courses'] = Course::whereNull('company_id')
+                ->paginate($this->page_count);
+
+            $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
+            $this->data['categories'] = Category::where('company_id',$company->id)
+                ->where('group','course')
+                ->paginate($this->page_count);
+
+            $this->data['all_staffs'] = User::where('company_id',$company->id)
+                ->where('role_id',Role::getId('hr'))
+                ->get();
+
+            return view('hr.course.hr_library_course')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function staffCourses(Request $request, $domain, $user_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['course_staff'] = 'yes';
-
-//            $this->data['courses'] = Course_user::
 
             $type_self_id = Course_assignment_type::getId('self-enrolled');
             $type_department_id = Course_assignment_type::getId('department');

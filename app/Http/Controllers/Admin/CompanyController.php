@@ -126,7 +126,30 @@ class CompanyController extends Controller
     {
         try
         {
-            $this->data['company'] = Company::find($company_id);
+            $company_id = (int) $company_id;
+            $this->data['company'] = $company = Company::find($company_id);
+
+            $this->data['subscription'] = $company->currentSubscription();
+
+            if(is_object($this->data['subscription'])){
+                $this->data['plan'] = $this->data['subscription']->plan;
+            } else {
+                $this->data['plan'] = null;
+            }
+
+            $staff_role_id = Role::getId('staff');
+            $hr_role_id = Role::getId('hr');
+            $active_id = Status::getId('active');
+            $inactive_id = Status::getId('inactive');
+
+            $this->data['staff_count'] = User::where('company_id',$company_id)
+                ->where('role_id',$staff_role_id)
+                ->count();
+
+            $this->data['active_staff_count'] = User::where('company_id',$company_id)
+                ->where('role_id',$staff_role_id)
+                ->whereNull('status_id')
+                ->count();
 
             if(!is_object($this->data['company']))
             {

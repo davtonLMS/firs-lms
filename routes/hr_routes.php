@@ -8,6 +8,7 @@ use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
 use App\Http\Controllers\Hr\HrWebinarController;
+use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 //HR ROUTES
@@ -51,6 +52,7 @@ Route::middleware(['hr_route'])->group(function () {
     Route::any('/hr/course/modules/{id}',  [HrCourseController::class, 'modules']);
     Route::any('/hr/course/modules/topics/{id}',  [HrCourseController::class, 'topics']);
     Route::any('/hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
+    Route::any('/hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 
     Route::any('/hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
     Route::any('/hr/report',  [HrCourseController::class, 'report']);
@@ -80,7 +82,10 @@ Route::middleware(['hr_route'])->group(function () {
 
 
     //SETTINGS
-    Route::any('/hr/billing',  [HrSettingController::class, 'billing']);
+    Route::get('/hr/billing',  [HrSettingController::class, 'billing']);
+    Route::post('/hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling']);
+    Route::get('/hr/billing/cards',  [HrSettingController::class, 'cards']);
+    Route::get('/hr/payment/addcard',  [PaymentController::class, 'hrAddCard']);
     Route::any('/hr/setting',  [HrSettingController::class, 'setting']);
     Route::get('/hr/company/profile',  [HrSettingController::class, 'companyProfileView']);
     Route::post('/hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->middleware('check_subscription');
@@ -89,4 +94,10 @@ Route::middleware(['hr_route'])->group(function () {
     Route::get('/hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
     Route::post('/hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
 });
+
+
+//payment route
+Route::get('/hr/payment/callback',  [PaymentController::class, 'hrCallBack']);
+Route::get('/hr/payment/cardcallback',  [PaymentController::class, 'hrCardCallBack']);
+
 ?>
