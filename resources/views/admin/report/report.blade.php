@@ -129,7 +129,7 @@
                             <div class="col-lg-6 col-md-6 my-2">
                                 <div class="report-card py-3 h-100">
                                     <h6 class="mb-2 font-18">Course Revenue Generated</h6>
-                                    <h1 class="font-weight-900 font-60 text_primary">&#8358;20000</h1>
+                                    <h1 class="font-weight-900 font-60 text_primary">{!! money_price($course_revenue) !!}</h1>
                                     <p class="font-12 text-dim mb-0 font-weight-light">
                                         This place would contain explaination of the what this card shows.
                                     </p>
@@ -138,7 +138,7 @@
                             <div class="col-lg-6 col-md-6 my-2">
                                 <div class="report-card py-3 h-100">
                                     <h6 class="mb-2 font-18">Subscription Revenue Generated</h6>
-                                    <h1 class="font-weight-900 font-60 text_primary">&#8358;20000</h1>
+                                    <h1 class="font-weight-900 font-60 text_primary">{!! money_price($subscription_revenue) !!}</h1>
                                     <p class="font-12 text-dim mb-0 font-weight-light">
                                         This place would contain explaination of the what this card shows.
                                     </p>
@@ -154,7 +154,7 @@
 
                             <div class="row position-relative">
                                 <div class="col-lg-5 position-absolute text-center" style="bottom: -30px;">
-                                    <h6 class="font-weight-600 text_primary" >40%</h6>
+                                    <h6 class="font-weight-600 text_primary" >{{ $mobile_percent }}%</h6>
                                 </div>
 
                                 <div class="col-lg-5 offset-lg-2 text-center position-absolute" style="bottom: -25px; right: 0">
@@ -173,7 +173,8 @@
 
 
                             <div class="row mb-2">
-                                <div class="col-lg-5 offset-lg- text-center"><h6 class="font-weight-600 text_primary">60%</h6></div>
+                                <div class="col-lg-5 offset-lg- text-center"><h6 class="font-weight-600 text_primary">
+                                    {{ $desktop_percent }}%</h6></div>
                                 <div class="col-lg-5 offset-lg-2 text-center">
                                     <img src="{{ asset('admin/img/pc.png') }}" width="25" alt="Computer" class="img-fluid"/>
                                 </div>
@@ -191,101 +192,3 @@
 </div>
 
 @endsection
-
-        </div>
-
-
-        <!-- jQuery CDN - Slim version (=without AJAX) -->
-        <script src="js/jquery.min.js"></script>
-        <!-- Popper.JS -->
-        <script src="js/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
-        <!-- Bootstrap JS -->
-        <script src="js/bootstrap.min.js"></script>
-
-        <script src="js/chart.js/dist/Chart.min.js"></script>
-        <script src="js/select2.min.js"></script>
-        <script src="js/typeahead.js"></script>
-        <script type="text/javascript" src="js/bootstrap-datepicker.js"></script>
-        <script src="js/utility.js"></script>
-
-        <script>
-
-            var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
-
-            var barChartData = {
-                labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
-                datasets: [{
-                    label: 'Course Completion',
-                    backgroundColor: "#20A354",
-                    borderColor: "#20A354",
-                    borderWidth: 1,
-                    data: [20, 19, 13, 50, 95]
-                }, {
-                    label: 'Uncompleted Course ',
-                    backgroundColor: "#E5E5E5",
-                    borderColor: "#E5E5E5",
-                    borderWidth: 1,
-                    data: [
-                        57, 79, 20, 47, 60,
-                    ]
-                }]
-
-            };
-
-            var ctx = document.getElementById('overall_data');
-
-            new Chart(ctx, {
-                type: 'bar',
-                data: barChartData,
-                options: {
-                    scales: {
-                        xAxes: [{
-                            ticks: {
-                                fontSize: '11',
-                                fontColor: '#969da5'
-                            },
-                            gridLines: {
-                                color: 'rgba(0,0,0,0.05)',
-                                zeroLineColor: 'rgba(0,0,0,0.05)'
-                            },
-                            barThickness: 5,
-                            categoryPercentage: 0.2
-                        }],
-                        yAxes: [{
-                            ticks: {
-                                beginAtZero: true
-                            },
-                            gridLines: {
-                                color: 'rgba(0,0,0,0.05)',
-                                zeroLineColor: '#6896f9'
-                            }
-                        }]
-                    },
-                    legend: {
-                        display: false
-                    },
-                    animation: {
-                        animateScale: true
-                    }
-                }
-            });
-
-
-        </script>
-         <script>
-            $(document).ready( function () {
-
-                $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-                $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
-                // Event listener to the two range filtering inputs to redraw on input
-                $('#min, #max').change(function () {
-                    table.draw();
-                });
-
-            });
-        </script>
-
-    </body>
-
-</html>

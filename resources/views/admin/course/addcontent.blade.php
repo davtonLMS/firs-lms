@@ -30,8 +30,9 @@
 
                             <div class="row mt-3">
                                 <div class="col-lg-12 mb-5">
-                                    <form class="">
+
                                         <div class="form-row">
+
                                             <div class="col-lg-5 my-2 border-right pr-0">
                                                 <div class="px-3 py-2">
                                                     <p class="mb-1">Selected Course Topics</p>
@@ -57,8 +58,12 @@
                                                     <div class="px-3 position-relative">
                                                         <h6 class="py-2 mb-0 font-3 weight-semi-bold">{{ $top->name }}</h6>
                                                         <div class="d-nne">
-                                                            <img src="{{ asset('admin/img/delete.svg') }}" class="position-absolute" style="right: 65px; top: 0px;" />
-                                                            <img src="{{ asset('admin/img/edit.svg') }}" class="position-absolute edit_course" style="right: 15px; top: 2px;" />
+                                                            <a href="#" onclick="return confirm('Are you sure')">
+                                                                <img src="{{ asset('admin/img/_delete.svg') }}" class="position-absolute" style="right: 65px; top: 0px;" />
+                                                            </a>
+                                                            <a href="#">
+                                                                <img src="{{ asset('admin/img/edit.svg') }}" class="position-absolute edit_course" style="right: 15px; top: 2px;" />
+                                                            </a>
                                                         </div>
                                                     </div>
 
@@ -79,120 +84,11 @@
                                                                     </div>
                                                                 @endforeach
                                                             @endif
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="{{ asset('admin/img/video_preview.jpg') }}" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="{{ asset('admin/img/play.png') }}" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html {{ url('course/preview/'.$course->id) }}">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
 
                                                         </div>
                                                     </div>
                                                 </div>
                                                 @endforeach
-{{--                                                <div class="border-bottom-2 course_content py-2 cursor">--}}
-{{--                                                    <div class="px-3 position-relative">--}}
-{{--                                                        <h6 class="py-2 mb-0 font-3 weight-semi-bold">Principles of Business  Management</h6>--}}
-{{--                                                        <div class="d-nne">--}}
-{{--                                                            <img src="img/delete.svg" class="position-absolute" style="right: 65px; top: 0px;" />--}}
-{{--                                                            <img src="img/edit.svg" class="position-absolute edit_course" style="right: 15px; top: 2px;" />--}}
-{{--                                                        </div>--}}
-{{--                                                    </div>--}}
-
-{{--                                                    <div class="pt-2 px-3 course_videos">--}}
-{{--                                                        <div class="row">--}}
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="text-center col-lg-4">--}}
-{{--                                                                <a href="#">--}}
-{{--                                                                    <div class="position-relative">--}}
-{{--                                                                        <img src="img/video_preview.jpg" alt="course title" class="img-fluid" />--}}
-{{--                                                                        <img src="img/play.png" alt="course title" class="position-absolute" style="bottom: 30px;left: 50px;" />--}}
-{{--                                                                    </div>--}}
-{{--                                                                </a>--}}
-{{--                                                                <p class="font-13 mb-0 text-green"><a href="course_preview.html">Preview</a></p>--}}
-{{--                                                                <p class="font-13 text-danger mb-2"><a href="#">Delete</a></p>--}}
-
-{{--                                                            </div>--}}
-
-{{--                                                        </div>--}}
-{{--                                                    </div>--}}
-{{--                                                </div>--}}
 
                                                 <div class="px-3 py-2 text-center mt-4">
                                                     <button type="button" class="btn btn-outline-success py-1" data-toggle="modal" data-target="#topic-modal">+ Add New Topic</button>
@@ -200,9 +96,12 @@
                                             </div>
 
 
+
                                             <div class="col-lg-6 my-2">
+                                                <form action="{{ url('course/savecontent/'.$course->id) }}" method="post" enctype="multipart/form-data">
+                                                    @csrf
                                                 <div class="px-3 py-2">
-                                                    <h4 class="weight-semi-bold text-center">Principles of Business  Management</h4>
+                                                    <h4 class="weight-semi-bold text-center">{{ $course->name }}</h4>
 
 
                                                     <div class="form-group row mt-4">
@@ -221,7 +120,7 @@
                                                         <div class="form-group row mt-4">
                                                             <div class="col-lg-4 mx-auto col-4 my-2 upload-btn-wrapper">
                                                                 <button type="button" class="btn btn-green btn-upload btn-block font-13">Browse File</button>
-                                                                <input type="file" name="company_profile">
+                                                                <input type="file" name="text_content">
                                                             </div>
                                                         </div>
 
@@ -237,13 +136,13 @@
                                                         <div class="form-group row mt-4">
                                                             <div class="col-lg-4 mx-auto col-4 my-2 upload-btn-wrapper">
                                                                 <button type="button" class="btn btn-green btn-upload btn-block font-13">Browse File</button>
-                                                                <input type="file" name="company_profile">
+                                                                <input type="file" name="scorm_content">
                                                             </div>
                                                         </div>
 
                                                         <div class="form-group row mt-4">
                                                             <div class="col-sm-6 mx-auto text-center">
-                                                                <button type="button" class="btn btn-green py-1 font-14">Add SCORM Content</button>
+                                                                <button type="submit" class="btn btn-green py-1 font-14">Add SCORM Content</button>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -252,22 +151,24 @@
 
                                                         <div class="form-group row mt-4">
                                                             <div class="col-sm-10 mx-auto">
-                                                                <input type="url" class="form-control" placeholder="i.e https://www.youtube.com/watch?v=tKoeT4fbJc4e" />
+                                                                <input type="url" name="video_content" class="form-control" placeholder="i.e https://www.youtube.com/watch?v=tKoeT4fbJc4e" />
                                                             </div>
                                                         </div>
 
                                                         <div class="form-group row mt-4">
                                                             <div class="col-sm-4 mx-auto text-center">
-                                                                <button type="button" class="btn btn-green py-1">Add Video</button>
+                                                                <button type="submit" class="btn btn-green py-1">Add Video</button>
                                                             </div>
                                                         </div>
                                                     </div>
 
                                                 </div>
+                                                </form>
                                             </div>
+
                                         </div>
 
-                                    </form>
+
                                 </div>
                             </div>
 
@@ -296,7 +197,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="" method="post">
+                            <form action="{{ url('course/savetopic/'.$course->id) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row justify-content-center">
                                     <div class="form-group col-lg-10">
@@ -317,44 +218,6 @@
             <!-- topic Modal End -->
 
 
-            <!--Notification Modal-->
-            <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-                <div class="modal-dialog modal-right" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-left text-green">Notifications</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                        </div>
-
-                        <div class="onboarding-content with-radient px-3 pt-3">
-
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
-                            <hr class="mb-3 mt-0" />
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
 <div id="holder"></div>
 @endsection

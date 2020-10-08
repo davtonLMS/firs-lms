@@ -32,24 +32,24 @@
 
                     <div class="row mt-3 px-4">
                         <div class="col-lg-10 mt-3 mb-5">
-                            <form class="" action="" method="post">
+                            <form action="" method="post">
                                 @csrf
                                 <div class="form-row">
                                     <div class="form-group col-md-5 mr-md-4">
                                         <label for="current_password" class="text-grey small">Enter current password</label>
-                                        <input type="password" required class="form-control   mb-2" id="current_password" name="current_password" placeholder="">
+                                        <input type="password" required class="form-control mb-2" name="current_password" >
                                     </div>
 
                                     <div class="form-group col-md-5">
                                         <label for="new_password" class="text-grey small">Create new password</label>
-                                        <input type="password" required class="form-control   mb-2" id="new_password" name="password" placeholder="">
+                                        <input type="password" required class="form-control mb-2" name="password" >
                                     </div>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group col-md-5 mr-md-4">
                                         <label for="verify_password" class="text-grey small">Verify new Password</label>
-                                        <input type="password" required class="form-control mb-2" id="verify_password" name="password_confirmation" placeholder="">
+                                        <input type="password" required class="form-control mb-2" name="password_confirmation" >
                                     </div>
                                 </div>
 

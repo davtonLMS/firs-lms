@@ -13,8 +13,21 @@ class Category extends Model  {
     }
 
 
-    public static function getId($slug){
-        return DB::table('category')->where('slug',$slug)->pluck('id')->first();
+    public static function getId($slug, $group=null){
+        if(is_null($group))
+        {
+            $record = DB::table('category')
+                ->where('slug',$slug)
+                ->pluck('id')
+                ->first();
+        } else {
+            $record = DB::table('category')
+                ->where('slug',$slug)
+                ->where('group',$group)
+                ->pluck('id')
+                ->first();
+        }
+        return $record;
     }
 
 }

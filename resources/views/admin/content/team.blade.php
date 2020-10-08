@@ -51,12 +51,13 @@
                                     <td>{{ $item->link }}</td>
                                     <td><img src="{{ showImg($item->image) }}" alt="tag" style="height: 50px"></td>
                                     <td>
+                                        <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#edit-company">Manage</button>
                                         <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            <i class="fa fa-arrow-circle-down"></i>
+                                            <i class="fa fa-caret-down"></i>
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                             <a class="dropdown-item font-12" href="{{ url('team/edit/'.$item->id) }}">Edit</a>
-                                            <a class="dropdown-item font-12" href="{{ url('delete/content/'.$item->id) }}" onclick="return confirm('are you sure?')" >Delete</a>
+                                            <a class="dropdown-item font-12" href="{{ url('delete/content/'.$item->id) }}" onclick="return confirm('are you sure?')">Delete</a>
                                         </div>
                                     </td>
                                 </tr>

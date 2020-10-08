@@ -98,11 +98,26 @@
 
                                             <div class="form-row px-1" id="departmentModalItems"></div>
 
-                                            <div class="form-row mt-3">
-                                                <div class="form-group col-lg-10">
-                                                    <textarea name="description" class="form-control" placeholder="Add a course description (Max 500 characters)" rows="3">{{ $course->description ?? '' }}</textarea>
-                                                </div>
+{{--                                            <div class="form-row mt-3">--}}
+{{--                                                <div class="form-group col-lg-10">--}}
+{{--                                                    <textarea name="description" class="form-control" placeholder="Add a course description (Max 500 characters)" rows="3">{{ $course->description ?? '' }}</textarea>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+
+                                        <div class="form-row mt-3">
+                                            <div class="form-group col-lg-12">
+                                                <label>Synopsis</label>
+                                                <textarea class="form-control" name="synopsis" placeholder="Enter brief synopsis of course (Max 100 characters)" rows="2">{{ $course->synopsis ?? '' }}</textarea>
                                             </div>
+                                        </div>
+
+                                        <div class="form-row mt-3">
+                                            <div class="form-group col-lg-12">
+                                                <label>Description</label>
+                                                <textarea class="form-control tinymce" name="description" placeholder="Add a course description (Max 500 characters)" rows="13">{!! $course->description ?? '' !!}</textarea>
+                                            </div>
+                                        </div>
+
                                         </div>
                                     </div>
 

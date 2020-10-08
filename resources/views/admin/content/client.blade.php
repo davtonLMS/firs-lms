@@ -45,20 +45,10 @@
                         <a class="btn btn-green py-1 font-13" href="{{ url('client/add') }}" >Add Client</a>
                     </div>
 
-                    <div class="card--dashboard">
-{{--                        <div class="px-4 py-5 mt-5 text-center d-none">--}}
-{{--                            <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />--}}
-{{--                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no department at the moments.</p>--}}
-{{--                            <p class="mb-0 font-weight-light font-13">Click “Add New Department” to create new departments.</p>--}}
-
-{{--                            <button type="button" class="btn btn-green my-4" data-toggle="modal" data-target="#dept-modal">Add New Department</button>--}}
-{{--                        </div>--}}
-                    </div>
 
 
                     <div class="card--dashboard p-3 mt-3">
                         <table id="leaderss" class="table-responsive-sm leaderss dataTables_wrappers table table-striped" style="width:100%">
-{{--                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>--}}
                             <thead class="border-top--0">
                                 <tr>
                                     <th class="text-dark text-center">#</th>
@@ -76,11 +66,13 @@
                                     <td>{{ $item->link }}</td>
                                     <td><img src="{{ showImg($item->image) }}" alt="tag" style="height: 50px"></td>
                                     <td>
+                                        <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#edit-company">Manage</button>
                                         <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            <i class="fa fa-arrow-circle-down"></i>
+                                            <i class="fa fa-caret-down"></i>
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                            <a class="dropdown-item font-12" href="{{ url('delete/client/'.$item->id) }}" onclick="return confirm('are you sure?')" >Delete</a>
+                                            <a class="dropdown-item font-12" href="{{ url('client/edit/'.$item->id) }}">Edit</a>
+                                            <a class="dropdown-item font-12" href="{{ url('delete/content/'.$item->id) }}" onclick="return confirm('are you sure?')">Delete</a>
                                         </div>
                                     </td>
                                 </tr>
@@ -88,9 +80,7 @@
                             @endforeach
                             </tbody>
                         </table>
-
                     </div>
-
                 </div>
             </div>
         </div>

@@ -15,6 +15,8 @@
         <!-- Our Custom CSS -->
         <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
+
 
         <!-- Font Awesome JS -->
         <script defer src="{{ asset('hr/js/solid.js') }}"></script>
@@ -43,24 +45,75 @@
                 margin:20px 0px;
             }
             .tooltip-inner {
-              background-color: #eee !important;
-              color: #333;
+                background-color: #eee !important;
+                color: #333;
             }
 
             .bs-tooltip-top .arrow::before {
-              border-top-color: #eee!important;
+                border-top-color: #eee!important;
             }
 
             .bs-tooltip-right .arrow::before {
-              border-right-color: #eee!important;
+                border-right-color: #eee!important;
             }
 
             .bs-tooltip-bottom .arrow::before {
-              border-bottom-color: #eee!important;
+                border-bottom-color: #eee!important;
             }
 
             .bs-tooltip-left .arrow::before {
-              border-left-color: #eee!important;
+                border-left-color: #eee!important;
+            }
+
+            .curr{
+                padding-top: 4px;
+            }
+
+            li[data-value="1"]::before, .curr .current.USD::before {
+                content: "";
+                background-image:url(img/United-States-Flag-icon.png);
+                background-size: 100% 100%;
+                display: inline-block;
+                height: 25px;
+                width:25px;
+                position:relative;
+                top:5px;
+                margin-right: 5px
+            }
+
+            li[data-value="2"]::before, .curr .current.CAD::before {
+                content: "";
+                background-image:url(img/Canada-Flag-icon.png);
+                background-size: 100% 100%;
+                display: inline-block;
+                height: 25px;
+                width:25px;
+                position:relative;
+                top:5px;
+                margin-right: 5px
+            }
+
+            li[data-value="3"]::before, .curr .current.NGN::before, .curr .current::before {
+                content: "";
+                background-image:url(img/Nigeria-Flag-icon.png);
+                background-size: 100% 100%;
+                display: inline-block;
+                height: 25px;
+                width:25px;
+                position:relative;
+                top:5px;
+                margin-right: 5px
+            }
+
+            input.font-16::-webkit-input-placeholder {
+                font-size: 16px!important;
+                font-weight: 500;
+                line-height: 3;
+            }
+
+            .input-group>.custom-file, .input-group>.custom-select, .input-group>.form-control, .input-group>.form-control-plaintext{
+                line-height: 27px;
+                border: 1px solid #ccc;
             }
 
         </style>
@@ -86,6 +139,10 @@
                         @csrf
 
                     <div class="init_setup_card">
+                        <div class="alert alert-danger error" role="alert" style="display: none;">
+                            Please ensure all fields are completed before you continue.
+                        </div>
+
                         <div class="" id="card_one">
 
                             <div class="px-3 pt-3 border-bottom" style="background: rgba(20, 90, 155, 0.05);">
@@ -227,7 +284,7 @@
                                                 <input type="radio" id="default" value="default" name="certificate_type" class="custom-control-input">
                                                 <label class="custom-control-label small" for="default">Default</label>
                                             </div>
-                                            <img src="{{ asset('hr/img/default.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
+                                            <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
                                         </div>
 
                                         <div class="col">
@@ -235,7 +292,7 @@
                                                 <input type="radio" id="style_a" value="style_a" name="certificate_type" class="custom-control-input">
                                                 <label class="custom-control-label small" for="style_a">Style A</label>
                                             </div>
-                                            <img src="{{ asset('hr/img/style_a.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
+                                            <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
                                         </div>
 
                                         <div class="col">
@@ -243,7 +300,7 @@
                                                 <input type="radio" id="style_b" value="style_b" name="certificate_type" class="custom-control-input">
                                                 <label class="custom-control-label small" for="style_b">Style B</label>
                                             </div>
-                                            <img src="{{ asset('hr/img/style_b.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
+                                            <img src="{{ asset('hr/img/cert3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
                                         </div>
 
                                     </div>
@@ -265,6 +322,8 @@
                                 </div>
                             </div>
 
+
+                            @if(38383==3)
                             <div class="row p-4">
                                 <div class="col-lg-7">
 {{--                                    <p class="font-14 mb-2 weight-semi-bold text-left">Customize Login</p>--}}
@@ -298,26 +357,84 @@
                                     </div>
                                 </div>
                             </div>
+                            @endif
+
+                            <div class="row p-4">
+                                <div class="col-lg-10 mx-auto">
+
+                                    <div class="card">
+                                        <div class="card-header bg-success py-4 text-center">
+                                            <h2 class="text-center text-white">Do the math</h2>
+                                            <span class="font-16 text-white">See how much it costs to use Davtonlms. Enter your no of staff into the calculator to see our charges.</span>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="input-group pricing-calculator" style="height: 38px">
+                                                <span class="input-group-prepend">
+                                                    <span class="input-group-text">
+                                                        <span class="fa fa-user-friends"></span>
+                                                    </span>
+                                                </span>
+                                                <input id="staff-size" class="form-control font-16 font-weight-500" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" onkeypress='validate(event)' style="height: 42px" required/>
+                                                <select name="frequency" class="form-control pricing-select border-left font-16 font-weight-500" id="payment-plan" style="line-height: 27px">
+                                                    <option value="quarter">Quarterly</option>
+                                                    <option value="biannual">Biannually</option>
+                                                    <option selected value="annual">Annually</option>
+                                                </select>
+                                                <select name="currency" class="form-control pricing-select curr border-left font-16 font-weight-500 pt-0" id="currency">
+{{--                                                    <option value="1">USD</option>--}}
+{{--                                                    <option value="2">CAD</option>--}}
+                                                    <option selected value="ngn">NGN</option>
+                                                </select>
+                                                <input type="hidden" class="paying" name="paying" value="">
+                                                <input type="hidden" id="plan_id" name="plan_id" value="">
+                                                <input name="plan_cost" id="plan_cost" type="hidden" value="">
+                                            </div>
+                                            <h4 class="mt-4 font-25" id="total-cost"></h4>
+                                        </div>
+                                    </div>
+
+                                    <p class="font-13 mt-3">Download this xlsx document to upload your employees. <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" download="" class="text-primary">Download</a></p>
+
+                                </div>
+                            </div>
 
                         </div>
                     </div>
 
-                    <div class="px-3">
-                        <div class="row my-4">
-                            <div class="ml-auto px-3">
-                                <a href="#" class="">Continue Later</a>
+                        <div class="px-3">
+                            <div class="row my-4">
+                                <div class="ml-auto px-3">
+                                    <a href="#" id="skip" class="">Skip</a>
 
-{{--                                <button class="btn btn-green font-13 ml-5" type="button" id="choose_template">Next</button>--}}
-                                <span  id="choose_template">Next</span>
-{{--                                <button class="btn btn-green font-13 ml-5" type="button" id="choose_template">Next</button>--}}
+                                    <button class="btn btn-green font-13 ml-5" type="button" id="previous" style="display: none;">Back</button>
+                                    <button class="btn btn-green font-13 ml-5" type="button" id="choose_template">Continue</button>
+                                    <button class="btn btn-green font-13 ml-5" type="submit" id="finish" style="display: none;">Finish</button>
+                                </div>
                             </div>
                         </div>
-                    </div>
+
+                        <!-- Modal -->
+                        <div class="modal fade" id="confirmation" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered" role="document">
+                                <div class="modal-content">
+                                    <div class="modal-body">
+                                        <div class="my-2 w-100 text-center">
+                                            <h6 class="pb-4 font-weight-400" style="line-height: 24px">The payment provider will attempt to charge your card for validation. This card will be automatically debited after your 14 days trial period. <br><br>Please proceed to make payment.</h6>
+                                            <button type="submit" class="btn btn-green font-16" style="display: non;" id="submitBtn">Proceed</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
                     </form>
 
                 </div>
             </div>
         </div>
+
+
 
 
         <!-- jQuery CDN - Slim version (=without AJAX) -->
@@ -331,35 +448,37 @@
         <script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
         <script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
         <script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+
 
         <script>
-            $(document).ready(function () {
-                var next_btn = '<button class="btn btn-green font-13 ml-5" type="button">Next</button>';
-                var finish_btn = '<button class="btn btn-green font-13 ml-5" type="submit">Finish</button>';
-                $('#choose_template').html(next_btn);
-
-                $('#choose_template').click(function () {
-                    console.log('clea')
-
-                    if ($('#card_one').is(":visible")) {
-                        console.log($('#card_one').is(":visible"))
-                        $('#card_one').hide('slow');
-                        $('#card_two').show('slow');
-                        $('#choose_template').html(next_btn);
-                    }
-
-
-                    else if ($('#card_two').is(":visible")) {
-                        $('#card_two').hide('slow');
-                        $('#card_three').show('slow');
-                        $('#choose_template').html(finish_btn);
-                    }
-                    else if ($('#card_three').is(":visible")) {
-                        $("#myForm").submit();
-                        // window.location.href = `/dashboard/index.html`;
-                    }
-                })
-            });
+            // $(document).ready(function () {
+            //     var next_btn = '<button class="btn btn-green font-13 ml-5" type="button">Next</button>';
+            //     var finish_btn = '<button class="btn btn-green font-13 ml-5" type="submit">Finish</button>';
+            //     $('#choose_template').html(next_btn);
+            //
+            //     $('#choose_template').click(function () {
+            //         console.log('clea')
+            //
+            //         if ($('#card_one').is(":visible")) {
+            //             console.log($('#card_one').is(":visible"))
+            //             $('#card_one').hide('slow');
+            //             $('#card_two').show('slow');
+            //             $('#choose_template').html(next_btn);
+            //         }
+            //
+            //
+            //         else if ($('#card_two').is(":visible")) {
+            //             $('#card_two').hide('slow');
+            //             $('#card_three').show('slow');
+            //             $('#choose_template').html(finish_btn);
+            //         }
+            //         else if ($('#card_three').is(":visible")) {
+            //             $("#myForm").submit();
+            //             // window.location.href = `/dashboard/index.html`;
+            //         }
+            //     })
+            // });
             function addCommas(nStr) {
                 nStr += '';
                 var x = nStr.split('.');
@@ -375,6 +494,11 @@
 
         <script>
             $(document).ready( function() {
+
+                $("#submitBtn").click(function(){
+                    $("#myForm").submit(); // Submit the form
+                });
+
 
               $('.demo').each( function() {
                 $(this).minicolors({

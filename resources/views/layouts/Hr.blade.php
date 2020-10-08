@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="{{ asset('hr/css/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/custom.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/file-upload-with-preview.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
 
     <!-- 1. Addchat css -->
     <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
@@ -77,13 +78,12 @@
 
                     <li class="nav-item dropdown pr-md-4 pl-2">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-{{--                            <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp; --}}
                             {{ Auth::user()->email }}&nbsp;
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                             <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-                            <a class="dropdown-item font-12" href="{{ url('hr/settings') }}">Setting</a>
+{{--                            <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>--}}
                         </div>
                     </li>
 
@@ -223,7 +223,11 @@
 
 
 <script src="{{ asset('hr/js/chart.js/dist/Chart.min.js') }}"></script>
+@if(isset($dashboard_view) && $dashboard_view == 'yes')
+
+@else
 <script src="{{ asset('hr/js/utility.js') }}"></script>
+@endif
 <script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>
 
 <script src="{{ asset('hr/js/select2.min.js') }}"></script>
@@ -232,6 +236,11 @@
 
 
 <script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
+
+<script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
+<script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
+<script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
+
 <script type="text/javascript">
     $(document).on('click', '.help .dropdown-menu', function (e) {
         e.stopPropagation();
@@ -796,6 +805,39 @@
     </script>
 @endif
 
+@if(isset($dashboard_view) && $dashboard_view == 'yes')
+
+    <script>
+        $(document).ready( function() {
+
+            $('.demo').each( function() {
+                $(this).minicolors({
+                    control: $(this).attr('data-control') || 'hue',
+                    defaultValue: $(this).attr('data-defaultValue') || '',
+                    format: $(this).attr('data-format') || 'hex',
+                    keywords: $(this).attr('data-keywords') || '',
+                    inline: $(this).attr('data-inline') === 'true',
+                    letterCase: $(this).attr('data-letterCase') || 'lowercase',
+                    opacity: $(this).attr('data-opacity'),
+                    position: $(this).attr('data-position') || 'bottom',
+                    swatches: $(this).attr('data-swatches') ? $(this).attr('data-swatches').split('|') : [],
+                    change: function(value, opacity) {
+                        if( !value ) return;
+                        if( opacity ) value += ', ' + opacity;
+                        if( typeof console === 'object' ) {
+                            // console.log(value);
+                        }
+                    },
+                    theme: 'bootstrap'
+                });
+
+            });
+
+        });
+    </script>
+
+    @include('auth.init_setup_js')
+@endif
 
 
 <!-- 3. AddChat JS -->

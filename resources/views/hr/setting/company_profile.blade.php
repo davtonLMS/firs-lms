@@ -31,26 +31,26 @@
 
                     <div class="row mt-3 px-4">
                         <div class="col-lg-10 mt-3 mb-5">
-                            <form action="" method="post">
+                            <form action="" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label for="company_name" class="text-grey small">Admin Name</label>
 
-                                        <input type="text" class="form-control mb-2" disabled id="company_name" name="company_name" placeholder="Company Name">
+                                        <input type="text" class="form-control mb-2" disabled id="company_name" name="company_name" value="{{ $company->name }}">
                                         <label for="company_name" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your first name until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="email" class="text-grey small">Email</label>
-                                        <input type="text" class="form-control mb-2" disabled id="email" name="email" placeholder="Email">
+                                        <input type="text" class="form-control mb-2" disabled id="email" name="email" value="{{ $company->email }}">
 
                                         <label for="email" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your first name until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="mobile_no" class="text-grey small">Phone Number</label>
-                                        <input name="phone" type="tel" class="phone form-control element-block pl-5"  required>
+                                        <input name="phone" type="tel" class="phone form-control element-block pl-5"  required value="{{ $company->phone }}">
                                     </div>
 
                                     <div class="form-group col-md-6">

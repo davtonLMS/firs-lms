@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAccessController;
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\ContentController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\StaffController;
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,8 +35,10 @@ Route::middleware(['auth','role'])->group(function () {
     //CMS
     Route::any('clients',  [ContentController::class,'clients']);
     Route::any('client/add', [ContentController::class,'addClient']);
+    Route::any('client/edit/{id}', [ContentController::class,'editClient']);
     Route::any('whydavton', [ContentController::class,'whydavton']);
     Route::any('whydavton/add', [ContentController::class,'addWhyDavton']);
+    Route::any('whydavton/edit/{id}', [ContentController::class,'editWhyDavton']);
     Route::any('testimony', [ContentController::class,'testimony']);
     Route::any('testimony/add', [ContentController::class,'addTestimony']);
     Route::any('testimony/edit/{id}', [ContentController::class,'editTestimony']);
@@ -74,7 +78,12 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('courses', [CourseController::class,'index']);
     Route::any('course/add', [CourseController::class,'add']);
     Route::any('course/library', [CourseController::class,'library']);
-    Route::any('course/addcontent/{id}', [CourseController::class,'addcontent']);
+    Route::get('course/addcontent/{id}', [CourseController::class,'addcontent']);
+    Route::any('course/modules/{id}', [CourseController::class,'modules']);
+    Route::any('course/modules/topics/{id}', [CourseController::class,'topics']);
+    Route::any('topic/resources/{id}', [CourseController::class,'resources']);
+    Route::post('course/savetopic/{id}', [CourseController::class, 'saveTopic']);
+    Route::post('course/savecontent/{id}', [CourseController::class, 'saveContent']);
     Route::any('course/detail/{id}', [CourseController::class,'detail']);
     Route::any('course/report/{id}', [CourseController::class,'report']);
     Route::any('course/topics/{id}', [CourseController::class,'topics']);
@@ -133,13 +142,15 @@ Route::middleware(['auth','role'])->group(function () {
 //    Route::any('editaccount/{any}', 'SettingController@editaccount');
 //
 //
-//    access control
-//    Route::any('access', 'AccessController@index');
-//    Route::any('access/add', 'AccessController@addAccess');
-//    Route::any('access/edit/{id}', 'AccessController@editAccess');
-//    Route::any('access/assignroute/{id}', 'AccessController@assignRoute');
-//    Route::any('access/routes/{id}', 'AccessController@accessRoutes');
-//    Route::any('role/access/{id}', 'AccessController@roleAccess');
+
+    //access control
+    Route::any('access', [AdminAccessController::class,'index']);
+    Route::any('access/add',  [AdminAccessController::class,'addAccess']);
+    Route::any('access/edit/{id}',  [AdminAccessController::class,'editAccess']);
+    Route::any('access/assignroute/{id}',  [AdminAccessController::class,'assignRoute']);
+    Route::any('access/routes/{id}',  [AdminAccessController::class,'accessRoutes']);
+    Route::any('role/access/{id}', [AdminAccessController::class,'roleAccess']);
+
 //        Route::any('permissions', 'AccessController@permission');
 //    Route::any('routes', 'AccessController@routes');
 //    Route::any('permission/assign/{id}', 'AccessController@assign');
@@ -156,6 +167,9 @@ Route::middleware(['auth','role'])->group(function () {
 
 
 //    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');
+
+    //COURSES
+    Route::any('transaction', [TransactionController::class,'index']);
 });
 
 //Route::post('password/reset', [ResetPasswordController::class, 'reset']);

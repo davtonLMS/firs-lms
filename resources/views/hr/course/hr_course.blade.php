@@ -102,9 +102,15 @@
                                                 @endif
                                             </td>
                                             <td class="">
-                                                @if(is_null($cou->company_id))
-                                                    Davton Course
-                                                @else Custom Course @endif</td>
+                                                @if(is_object($cou->course))
+                                                    @if(is_null($cou->course->company_id))
+                                                        Davton Course
+                                                    @else
+                                                        Custom Course
+                                                    @endif
+
+                                                @endif
+                                            </td>
                                             <td class="">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                             <td class="" style="min-width: 100px">
                                                 <a href="{{ url('hr/course/edit/'.$cou->course_id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>

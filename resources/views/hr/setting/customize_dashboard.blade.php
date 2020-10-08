@@ -47,9 +47,12 @@
                                             </div>
                                             <div class="upload-btn-wrapper">
                                                 <button class="btn btn-green font-11 py-1 px-3 mb-2 cursor-pointer">Upload Logo</button>
-                                                <input id="logo_image" type="file" />
+                                                <input id="logo_image" name="logo" type="file" />
                                             </div>
-                                            <p class="font-11 text-muted text-left">Arcu nec lacus, mauris nisi, lectus. Amet sed tortor ac odio morbi in justo faucibus. Tellus hendrerit pellentesque eu, ac porta integer amet vulputate egestas.</p>
+{{--                                            <p class="font-11 text-muted text-left">Arcu nec lacus, mauris nisi, lectus. --}}
+{{--                                                Amet sed tortor ac odio morbi in justo faucibus. --}}
+{{--                                                Tellus hendrerit pellentesque eu, --}}
+{{--                                                ac porta integer amet vulputate egestas.</p>--}}
                                         </div>
                                     </div>
 
@@ -61,12 +64,11 @@
 
                                             <div class="form-group row">
                                                 <div class="col-sm-7">
-                                                    <input type="url" class="form-control" id="domain_url" placeholder="Adeyemi Inc">
+                                                    <input type="text" name="domain" value="{{ $company->domain }}" class="form-control" id="domain_url" value="{{ $company->domain }}">
                                                 </div>
                                                 <label for="domain_url" class="px-0 col-sm-2 col-form-label">.davtonlms.com</label>
                                             </div>
 
-                                            <p class="font-11 text-muted text-left">Arcu nec lacus, mauris nisi, lectus. Amet sed tortor ac odio morbi in justo faucibus. Tellus hendrerit pellentesque eu, ac porta integer amet vulputate egestas.</p>
                                         </div>
                                     </div>
 
@@ -76,11 +78,14 @@
                                             <p class="font-13 mb-2 weight-semi-bold text-left">Select company color</p>
 
                                             <div class="form-group">
-                                                <input type="text" id="hue-demo" class="form-control demo font-13" data-control="hue" value="#ff6161">
+                                                <input type="text" id="hue-demo" class="form-control demo font-13" name="company_color"  data-control="hue" value="{{ $company->color }}">
                                             </div>
 
 
-                                            <p class="font-11 text-muted text-left">Arcu nec lacus, mauris nisi, lectus. Amet sed tortor ac odio morbi in justo faucibus. Tellus hendrerit pellentesque eu, ac porta integer amet vulputate egestas.</p>
+{{--                                            <p class="font-11 text-muted text-left">Arcu nec lacus, mauris nisi, lectus. --}}
+{{--                                                Amet sed tortor ac odio morbi in justo faucibus. --}}
+{{--                                                Tellus hendrerit pellentesque eu, --}}
+{{--                                                ac porta integer amet vulputate egestas.</p>--}}
                                         </div>
                                     </div>
 
@@ -94,7 +99,7 @@
                                             <div class="d-flex">
                                                 <div class="col">
                                                     <div class="custom-control custom-radio">
-                                                        <input type="radio" id="home_default" name="page_design" class="custom-control-input">
+                                                        <input type="radio" id="home_default" @if($company->design == 'default'){{ 'checked="checked"' }}@endif value="default" name="page_design" class="custom-control-input">
                                                         <label class="custom-control-label small" for="home_default">Default</label>
                                                     </div>
                                                     <img src="{{ asset('hr/img/login1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
@@ -102,7 +107,7 @@
 
                                                 <div class="col">
                                                     <div class="custom-control custom-radio">
-                                                        <input type="radio" id="home_style_a" name="page_design" class="custom-control-input">
+                                                        <input type="radio" id="home_style_a" value="style_a" @if($company->design == 'style_a'){{ 'checked="checked"' }}@endif name="page_design" class="custom-control-input">
                                                         <label class="custom-control-label small" for="home_style_a">Style A</label>
                                                     </div>
                                                     <img src="{{ asset('hr/img/login2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
@@ -110,7 +115,7 @@
 
                                                 <div class="col">
                                                     <div class="custom-control custom-radio">
-                                                        <input type="radio" id="home_style_b" name="page_design" class="custom-control-input">
+                                                        <input type="radio" id="home_style_b" value="style_b" @if($company->design == 'style_b'){{ 'checked="checked"' }}@endif name="page_design" class="custom-control-input">
                                                         <label class="custom-control-label small" for="home_style_b">Style B</label>
                                                     </div>
                                                     <img src="{{ asset('hr/img/login3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
@@ -131,7 +136,7 @@
                                         <div class="d-flex">
                                             <div class="col">
                                                 <div class="custom-control custom-radio">
-                                                    <input type="radio" id="default" name="certificate_type" class="custom-control-input">
+                                                    <input type="radio" id="default" value="default" name="certificate_type" @if($company->certificate == 'default'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="default">Default</label>
                                                 </div>
                                                 <img src="{{ asset('hr/img/default.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
@@ -139,7 +144,7 @@
 
                                             <div class="col">
                                                 <div class="custom-control custom-radio">
-                                                    <input type="radio" id="style_a" name="certificate_type" class="custom-control-input">
+                                                    <input type="radio" id="style_a" value="style_a" name="certificate_type" @if($company->certificate == 'style_a'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="style_a">Style A</label>
                                                 </div>
                                                 <img src="{{ asset('hr/img/style_a.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
@@ -147,7 +152,7 @@
 
                                             <div class="col">
                                                 <div class="custom-control custom-radio">
-                                                    <input type="radio" id="style_b" name="certificate_type" class="custom-control-input">
+                                                    <input type="radio" id="style_b" value="style_b" name="certificate_type" @if($company->certificate == 'style_b'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="style_b">Style B</label>
                                                 </div>
                                                 <img src="{{ asset('hr/img/style_b.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />

@@ -115,7 +115,7 @@
                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                                 <a class="dropdown-item font-12" href="{{ url('course/detail/'.$cou->id) }}">Course Preview</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('course/report/'.$cou->id) }}">View Report</a>
-                                                                <a class="dropdown-item font-12" href="topics.html {{ url('course/topics/'.$cou->id) }}">View Topics</a>
+                                                                <a class="dropdown-item font-12" href="{{ url('course/modules/'.$cou->id) }}">View Modules</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('course/quiz/'.$cou->id) }}">View Quizzes</a>
                                                                 <a class="dropdown-item font-12" href="view_staff.html {{ url('course/staff/'.$cou->id) }}">View Staff</a>
                                                                 <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>

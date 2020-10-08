@@ -38,6 +38,12 @@
                                                 <p class="font-12">{{ $course->synopsis }}</p>
                                             </div>
                                         </div>
+                                        <div class="col-lg-3">
+                                            <div class="p-4">
+                                                <h5>{!! money_price($course->cost) !!}/User</h5>
+                                                <p class="text-muted font-14 mb-1">Mininmum Order: {{ $course->minimum_order }}</p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -58,7 +64,7 @@
                                                 <div class="px-4 my-4">
                                                     @if(!is_null($course->cost) && ($course->cost > 0))
                                                     <div class="mb-3">
-                                                        <button class="btn btn-green font-12 px-4 btn-block" type="button">Pay for Course</button>
+                                                        <button class="btn btn-green font-12 px-4 btn-block" type="button" data-toggle="modal" data-target="#pay-Modal">Pay for Course</button>
                                                     </div>
                                                     @endif
                                                     <div class="mb-2">
@@ -68,12 +74,10 @@
                                                         <p class="mb-2">This course includes: </p>
                                                         <ul class="list-unstyled">
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clock"></i>
-                                                                {{ $course->video_hours }} hours on-demand video</li>
-{{--                                                            <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-book"></i> 63 Articles</li>--}}
-
+                                                                {{ $course->video_hours ?? '2' }} hours on-demand video</li>
                                                             @if(is_object($course->resource))
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-cloud-download-alt"></i>
-                                                                {{ $course->resource->count() }} Downloadable resourses</li>
+                                                                {{ $course->resource->count() }} Downloadable resourse(s)</li>
                                                             @endif
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-star"></i> Full-time access</li>
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-tv"></i> Access on Mobile and Desktop</li>
@@ -97,42 +101,37 @@
                 </div>
             </div>
 
-            <!--Notification Modal-->
-            <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-                <div class="modal-dialog modal-right" role="document">
+            <!-- Pay Modal -->
+            <div class="modal fade" id="pay-Modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h6 class="modal-title text-left text-green">Notifications</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                            <h6 class="modal-title text-center mx-auto">Pay for Course</h6>
+                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">
+                                    <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                                </span>
+                            </button>
                         </div>
+                        <div class="modal-body">
+                            <form method="post" action="{{ url('hr/course/processpayment/'.$course->id) }}">
+                                @csrf
 
-                        <div class="onboarding-content with-radient px-3 pt-3">
-
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
+                                <div class="form-row">
+                                    <div class="form-group col-lg-12">
+                                        <input class="form-control w-100" type="number" name="license_count" placeholder="Enter Order Number i.e No. of licence" min="{{ $course->minimum_order }}" title="Minimum number of orders allowed is {{ $course->minimum_order }}" data-toggle="tooltip" data-placement="right" required>
+                                    </div>
                                 </div>
 
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
+                                <div class="row">
+                                    <div class="col-lg-3 ml-auto mx-0">
+                                        <button class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
+                                    </div>
                                 </div>
-                            </div>
-                            <hr class="mb-3 mt-0" />
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
+                            </form>
                         </div>
                     </div>
                 </div>
             </div>
+            <!-- Pay End -->
 @endsection

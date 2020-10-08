@@ -13,7 +13,7 @@
         <div class="row mx-md-2 my-2">
 
             <div class="col-md-12 my-5">
-                <p class="text-green text-uppercase font-15">Payment Card</p>
+                <p class="text-green text-uppercase font-15">Manage Subscription</p>
 
 
                 <div class="row mx-md-2 mb-5">
@@ -55,53 +55,53 @@
                             </div>
                         </div>
 
-                        <div class="card--dashboard my-4">
-                            <div class="d-flex">
-                                <div class="col">
-                                    <p class="text-grey mt-3 mb-1 font-13">Recent Transaction: <span class="text-green font-weight-bold">Subcription, Courses & Payments</span></p>
-                                    <img src="img/medium_line.png" alt="short_line" class="img-fluid" />
-                                </div>
-                            </div>
+{{--                        <div class="card--dashboard my-4">--}}
+{{--                            <div class="d-flex">--}}
+{{--                                <div class="col">--}}
+{{--                                    <p class="text-grey mt-3 mb-1 font-13">Recent Transaction: <span class="text-green font-weight-bold">Subcription, Courses & Payments</span></p>--}}
+{{--                                    <img src="img/medium_line.png" alt="short_line" class="img-fluid" />--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
 
-                            <div class="row justify-content-center px-4 mb-4">
-                                <div class="col-md-12 my-2">
-                                    <div class="d-flex rounded-5 mt-3 height-100p">
-                                        <div class="col-8">
-                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus euismod vitae nas</p>
-                                        </div>
+{{--                            <div class="row justify-content-center px-4 mb-4">--}}
+{{--                                <div class="col-md-12 my-2">--}}
+{{--                                    <div class="d-flex rounded-5 mt-3 height-100p">--}}
+{{--                                        <div class="col-8">--}}
+{{--                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus euismod vitae nas</p>--}}
+{{--                                        </div>--}}
 
-                                        <div class="col-3 offset-1 text-md-right">
-                                            <p class="font-12 px-1 mb-4">20/07/19</p>
-                                        </div>
-                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />
-                                    </div>
+{{--                                        <div class="col-3 offset-1 text-md-right">--}}
+{{--                                            <p class="font-12 px-1 mb-4">20/07/19</p>--}}
+{{--                                        </div>--}}
+{{--                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />--}}
+{{--                                    </div>--}}
 
-                                    <div class="d-flex rounded-5 height-100p">
-                                        <div class="col-8 ">
-                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus</p>
-                                        </div>
+{{--                                    <div class="d-flex rounded-5 height-100p">--}}
+{{--                                        <div class="col-8 ">--}}
+{{--                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus</p>--}}
+{{--                                        </div>--}}
 
-                                        <div class="col-3 offset-1 text-md-right">
-                                            <p class="font-12 px-1 mb-4">20/07/19</p>
-                                        </div>
-                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />
-                                    </div>
+{{--                                        <div class="col-3 offset-1 text-md-right">--}}
+{{--                                            <p class="font-12 px-1 mb-4">20/07/19</p>--}}
+{{--                                        </div>--}}
+{{--                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />--}}
+{{--                                    </div>--}}
 
-                                    <div class="d-flex rounded-5 height-100p">
-                                        <div class="col-8">
-                                            <p class="font-12 px-1 mb-4">Susp</p>
-                                        </div>
+{{--                                    <div class="d-flex rounded-5 height-100p">--}}
+{{--                                        <div class="col-8">--}}
+{{--                                            <p class="font-12 px-1 mb-4">Susp</p>--}}
+{{--                                        </div>--}}
 
-                                        <div class="col-3 offset-1 text-md-right">
-                                            <p class="font-12 px-1 mb-4">20/07/19</p>
-                                        </div>
-                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />
-                                    </div>
-                                </div>
+{{--                                        <div class="col-3 offset-1 text-md-right">--}}
+{{--                                            <p class="font-12 px-1 mb-4">20/07/19</p>--}}
+{{--                                        </div>--}}
+{{--                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 
 
-                            </div>
-                        </div>
+{{--                            </div>--}}
+{{--                        </div>--}}
                     </div>
 
 
@@ -109,28 +109,46 @@
                         <div class="card--dashboard">
                             <div class="d-flex">
                                 <div class="col">
-                                    <p class="text-grey mt-3 mb-1 font-13">Current Plan: <span class="text-green font-weight-bold">Free Plan</span></p>
+                                    <p class="text-grey mt-3 mb-1 font-13">Current Plan:
+                                        <span class="text-green font-weight-bold">
+                                            @if(is_object($subscription_plan))
+                                                {{ $subscription_plan->min_staff . ' - ' . $subscription_plan->max_staff.' / '.money_price($subscription_plan->annual_cost) }}
+                                            @endif
+                                        </span>
+                                    </p>
                                 </div>
                             </div>
 
                             <div class="row px-4">
                                 <img src="img/short_line.png" alt="short_line" class="img-fluid" />
-                                <p class="text-green font-13 text-uppercase mt-2">Benefits:</p>
+{{--                                <p class="text-green font-13 text-uppercase mt-2">Benefits:</p>--}}
                             </div>
                         </div>
 
 
-                        <div class="card--dashboard mt-3 text-center">
-                            <p class="text-grey mt-3 mb-0 font-13 text-center">20 Days Left</p>
-
-                            <div class="px-4 text-center">
+                        <div class="card--dashboard">
+                            <div class="d-flex">
+                                <div class="col">
+                                    <p class="text-grey mt-3 mb-1 font-13">Epxires on:
+                                        <span class="text-green font-weight-bold">
+                                            {{ date('Y-m-d', strtotime($enddate)) }}
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row px-4">
                                 <img src="img/short_line.png" alt="short_line" class="img-fluid" />
-                                <p class="text-green font-12 mt-1 mb-2">Billing & Subcription</p>
-
-                                <p class="small">You have 20 days left of free trial. Let's help  keep track of your expenses by creating you first purchase. </p>
-
                             </div>
                         </div>
+
+
+{{--                        <div class="card--dashboard mt-3 text-center">--}}
+{{--                            <p class="text-grey mt-3 mb-0 font-13 text-center">Epxires on: {{ date('Y-m-d', strtotime($enddate)) }} </p>--}}
+
+{{--                            <div class="px-4 text-center">--}}
+{{--                                <img src="img/short_line.png" alt="short_line" class="img-fluid" />--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
                     </div>
                 </div>
             </div>

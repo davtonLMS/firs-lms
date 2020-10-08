@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Import\ExcelImport;
 use App\Jobs\SendEmail;
 use App\Models\Company;
+use App\Models\Course;
+use App\Models\Course_company;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\Emailcontent;
@@ -149,6 +151,14 @@ class CompanyController extends Controller
             $this->data['active_staff_count'] = User::where('company_id',$company_id)
                 ->where('role_id',$staff_role_id)
                 ->whereNull('status_id')
+                ->count();
+
+
+            $this->data['davton_course_count'] = Course_company::where('company_id',$company_id)
+                ->whereNotNull('license_count')
+                ->count();
+
+            $this->data['custom_course_count'] = Course::where('company_id',$company_id)
                 ->count();
 
             if(!is_object($this->data['company']))

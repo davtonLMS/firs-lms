@@ -52,24 +52,27 @@
             <div class="row mt-5">
                 <div class="col-md-6">
                     @foreach($cards as $car)
-                        <a href="#" class="chosse-card">
-                        <div class="credit-card-wrap">
-                            <div class="mk-icon-world-map"></div>
-                            <div class="credit-card-inner">
-                                <div class="mk-icon-sim"></div>
-                                <div class="credit-font credit-card-number text-uppercase">xxxx xxxx xxxx 3010</div>
-                                <footer class="footer">
-                                    <div class="clearfix">
-                                        <div class="pull-left">
-                                            <div class="credit-card-date"><span class="title">Expires End</span><span class="credit-font">01/22</span></div>
-                                            <div class="credit-font credit-author text-uppercase">JAMES SMART</div>
+                        <a href="{{ url('hr/payment/chargecard/'.$car->id) }}" class="chosse-card" onclick="return confirm('Do you want to use?')">
+                            <div class="credit-card-wrap">
+                                <div class="mk-icon-world-map"></div>
+                                <div class="credit-card-inner">
+                                    <div class="mk-icon-sim"></div>
+                                    <div class="credit-font credit-card-number text-uppercase">xxxx xxxx xxxx {{ $car->number }}</div>
+                                    <footer class="footer">
+                                        <div class="clearfix">
+                                            <div class="pull-left">
+                                                <div class="credit-card-date">
+                                                    <span class="title">Expires End</span>
+                                                    <span class="credit-font">{{ $car->expiry_month.'/'.$car->expiry_year }}</span>
+                                                </div>
+                                                <div class="credit-font credit-author text-uppercase">{{ $car->bank }}</div>
+                                            </div>
+                                            <div class="pull-right"><div class="mk-icon-visa"></div></div>
                                         </div>
-                                        <div class="pull-right"><div class="mk-icon-visa"></div></div>
-                                    </div>
-                                </footer>
+                                    </footer>
+                                </div>
                             </div>
-                        </div>
-                    </a>
+                        </a>
                     @endforeach
                 </div>
             </div>

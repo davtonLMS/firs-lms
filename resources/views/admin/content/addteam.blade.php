@@ -70,7 +70,7 @@
                                                 <div class="form-group col-lg-11">
                                                     <div class="custom-file-container" data-upload-id="myUploader">
                                                         <label class="custom-file-container__custom-file" >
-                                                            <input name="logo" type="file" class="custom-file-container__custom-file__custom-file-input" accept="*">
+                                                            <input name="logo" type="file" class="form-control" accept="*">
                                                         </label>
                                                     </div>
                                                 </div>

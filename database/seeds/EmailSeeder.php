@@ -95,5 +95,20 @@ class EmailSeeder extends Seeder
             ]);
         }
 
+
+        $content = 'Hello {{name}},<br><br>';
+        $content .= "You have just been onboarded on {{url}} as an HR, see find details below...<br><br>";
+        $content .= 'Email: <b>{{email}}</b><br>';
+        $content .= 'Password: <b>{{password}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','add-hr')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Add HR',
+                'slug' => 'add-hr',
+                'content'=>$content,
+            ]);
+        }
+
     }
 }

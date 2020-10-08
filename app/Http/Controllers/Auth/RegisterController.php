@@ -149,7 +149,6 @@ class RegisterController extends Controller
 
     protected function create(array $data)
     {
-//            dd($data['email']);
 
         $company_name = $data['company_name'];
         $slug = Str::slug($company_name);

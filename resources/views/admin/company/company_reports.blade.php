@@ -186,7 +186,7 @@
                                                 <h6 class="mb-2 font-18">Subscription Plan</h6>
                                                 <h1 class="font-weight-900 font-60 text_primary">
                                                     @if(is_object($plan))
-                                                        {{ $plan->min_staff . ' - ' . $plan->max_staff.'/'.$plan->annual_cost }}
+                                                        {{ $plan->min_staff . ' - ' . $plan->max_staff.' / '.money_price($plan->annual_cost) }}
                                                     @endif
                                                 </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
@@ -199,7 +199,7 @@
                                                 <h6 class="mb-2 font-18">Due Date</h6>
                                                 <h1 class="font-weight-900 font-60 text_primary">
                                                     @if(is_object($subscription))
-                                                    {{ $subscription->enddate }}
+                                                        {{ $subscription->enddate }}
                                                     @endif
                                                 </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
@@ -209,7 +209,7 @@
                                         </div>
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
-                                                <h6 class="mb-2 font-18">Active Staffs</h6>
+                                                <h6 class="mb-2 font-18">Active Staff</h6>
                                                 <h1 class="font-weight-900 font-60 text_primary">{{ $active_staff_count.'/'.$staff_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
                                                     This place would contain explaination of the what this card shows.
@@ -219,18 +219,18 @@
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
                                                 <h6 class="mb-2 font-18">Total Courses Bought</h6>
-                                                <h1 class="font-weight-900 font-60 text_primary">200</h1>
+                                                <h1 class="font-weight-900 font-60 text_primary">{{ $davton_course_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    This place would contain explanation of the what this card shows.
                                                 </p>
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-md-6 my-2">
                                             <div class="report-card py-3 h-100">
                                                 <h6 class="mb-2 font-18">Total Custom Courses</h6>
-                                                <h1 class="font-weight-900 font-60 text_primary">200</h1>
+                                                <h1 class="font-weight-900 font-60 text_primary">{{ $custom_course_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    This place would contain explanation of the what this card shows.
                                                 </p>
                                             </div>
                                         </div>

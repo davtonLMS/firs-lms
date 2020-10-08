@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
@@ -103,6 +104,10 @@ class LoginController extends Controller
                 \Auth::logout();
                 return redirect('/login');
             }
+
+            //check if user records in permission_user
+            $access = new AccessControl();
+            $access->setUserPermissions($user);
 
             //log user device
             $agent = new Agent();

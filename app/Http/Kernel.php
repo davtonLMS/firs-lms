@@ -69,6 +69,7 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role' => \App\Http\Middleware\RolesAuth::class,
+        'company_role' => \App\Http\Middleware\CompanyRolesAuth::class,
         'hr_route' => \App\Http\Middleware\HrRoute::class,
         'staff_route' => \App\Http\Middleware\StaffRoute::class,
         'check_subscription' => \App\Http\Middleware\CheckSubscription::class,

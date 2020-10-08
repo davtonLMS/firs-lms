@@ -59,4 +59,9 @@ class User extends Authenticatable
     {
         return $this->belongsTo('App\Models\Gender');
     }
+
+    public function accessPaths()
+    {
+        return $this->hasMany('App\Models\Access_user');
+    }
 }

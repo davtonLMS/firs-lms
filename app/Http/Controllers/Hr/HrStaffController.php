@@ -108,8 +108,6 @@ class HrStaffController extends Controller
                     session(['error'=>'Learning Group already exists!']);
                     return redirect('hr/staff');
                 }
-
-
             }
 
             return view('hr.staff.hrstaff')->with($this->data);

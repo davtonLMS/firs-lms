@@ -24,6 +24,18 @@ class Topic extends Model  {
         return $this->hasMany('App\Models\Resource');
     }
 
+    public function scormResources(){
+        return $this->hasMany('App\Models\Resource')->where('category_id',Category::getId('scorm','topic'));
+    }
+
+    public function videoResources(){
+        return $this->hasMany('App\Models\Resource')->where('category_id',Category::getId('video','topic'));
+    }
+
+    public function docResources(){
+        return $this->hasMany('App\Models\Resource')->where('category_id',Category::getId('document','topic'));
+    }
+
     public function pryResource(){
         return $this->hasOne('App\Models\Resource')->where('primary',1);
     }

@@ -22,4 +22,24 @@ class Transaction extends Model  {
         return $this->belongsTo('App\Models\Company');
     }
 
+    public function course()
+    {
+        return $this->belongsTo('App\Models\Course');
+    }
+
+    public function subscription()
+    {
+        return $this->belongsTo('App\Models\Subscription');
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo('App\Models\Plan');
+    }
+
+    public function webinar()
+    {
+        return $this->belongsTo('App\Models\Webinar');
+    }
+
 }

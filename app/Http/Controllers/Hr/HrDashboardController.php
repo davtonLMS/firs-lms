@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Models\Course_company;
 use App\Models\Course_user;
 use App\Models\Department;
 use App\User;
@@ -37,7 +38,7 @@ class HrDashboardController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['staff_count'] = User::where('company_id',$company->id)->count();
-            $this->data['course_count'] = Course_user::where('company_id',$company->id)->count();
+            $this->data['course_count'] = Course_company::where('company_id',$company->id)->count();
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
             return view('hr.dashboard.hrdashboard')->with($this->data);

@@ -10,6 +10,7 @@ use App\Models\CompanyStaff;
 use App\Models\Emailcontent;
 use App\Models\Otp;
 use App\Models\Mail;
+use App\Models\Plan;
 use App\Models\Role;
 use App\Models\Subscription;
 use App\Providers\RouteServiceProvider;
@@ -58,26 +59,60 @@ class VerificationController extends Controller
         try {
             $data['title'] = 'Setup Company';
 
-            $otp = Otp::where('value',$token)->first();
+            $otp = Otp::where('value', $token)->first();
 
-            if(is_null($otp)){
-                session(['error' =>'Email account does not exist']);
-                return redirect('home');
-            }
+            if (config('app.env') == 'production') {
 
-            if(is_null($otp->user)){
-                session(['error'=>'User record not found or expired']);
-                return redirect('home');
-            }
+                if (is_null($otp)) {
+                    session(['error' => 'Email account does not exist']);
+                    return redirect('home');
+                }
 
-            if($otp->user->email_verified_at != null){
-                session(['success' =>'Email verified already!, please login to continue']);
-                return redirect(route('login'));
+                if (is_null($otp->user)) {
+                    session(['error' => 'User record not found or expired']);
+                    return redirect('home');
+                }
+
+                if ($otp->user->email_verified_at != null) {
+                    session(['success' => 'Email verified already!, please login to continue']);
+                    return redirect(route('login'));
+                }
+
             }
 
             $data['company_staff'] = User::find($otp->user->id);
             $data['company'] = $company = $data['company_staff']->company;
-            $data['user'] = $otp->user;
+            $data['user'] = $user = $otp->user;
+
+
+            $plan = Plan::all();
+            $plan_array = [];
+
+            foreach ($plan as $item)
+            {
+                if( $item->annual_cost == 0)
+                {
+                    $annual_cost = $item->annual_cost;
+                    $biannual_cost = $item->annual_cost;
+                    $quarter_cost = $item->annual_cost;
+                } else {
+                    $annual_cost = $item->annual_cost;
+                    $biannual_cost = $item->annual_cost / 2;
+                    $quarter_cost = $item->annual_cost / 4;
+                }
+
+                $array['id'] = $item->id;
+                $array['min'] = $item->min_staff;
+                $array['max'] = $item->max_staff;
+                $array['annual'] = $annual_cost;
+                $array['biannual'] = $biannual_cost;
+                $array['quarter'] = $quarter_cost;
+
+                array_push($plan_array, $array);
+            }
+
+            $data['plan'] = json_encode($plan_array);
+
 
             if(isset($_POST) && !empty($_POST))
             {
@@ -86,7 +121,7 @@ class VerificationController extends Controller
                 $company->headline = $request->input('headline');
                 $company->body = $request->input('body');
                 $company->certificate = $request->input('certificate_type');
-                $company->employee_count = $request->input('employee_count');
+                $company->employee_count = '';
 
                 if ($request->hasFile('logo')) {
                     if ($request->file('logo')->isValid()) {
@@ -110,15 +145,34 @@ class VerificationController extends Controller
                     $enddate = date('Y-m-d', strtotime(CarbonImmutable::now()->add(14, 'day')));
 
                     $subscription->company_id = $company->id;
+                    $subscription->plan_id = $request->input('plan_id');
+                    $subscription->staff_count = $request->input('staff_count');
+                    $subscription->frequency = $request->input('frequency');
+                    $subscription->cost = 0;
                     $subscription->startdate = $startdate;
                     $subscription->enddate = $enddate;
                     $subscription->save();
 
 
                     $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
-                    session(['success'=>'Onboarding complete, you can setup your courses here...']);
 
-                    return redirect()->to($url);
+                    session([
+                        'success'=>'Onboarding complete, you can setup your courses here...',
+                        'free_subscription'=>'yes',
+                        'url'=>$url,
+                        'user_id'=>$user->id,
+                        'user_email'=>$user->email,
+                        'company_id'=>$company->id,
+                        'subscription_id'=>$subscription->id,
+                        'plan_cost'=>$request->input('plan_cost'),
+                        'frequency'=>$request->input('frequency'),
+                        'staff_count'=>$request->input('staff_count'),
+                        'plan_id'=>$request->input('plan_id'),
+                        'currency'=>$request->input('currency')]);
+
+
+
+                    return redirect('payment/addcard');
                 }
 
 

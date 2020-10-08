@@ -92,9 +92,8 @@ if(! function_exists('money_price')){
         setlocale(LC_MONETARY, "en_US");
         $price = str_replace(',', '', $price);
         $price = floatval($price);
-        return "<span>&#8358;</span>" . number_format($price, 2);
+        return "₦" . number_format($price, 2);
     }
-
 }
 
 if(! function_exists('money_priceNoDecimal')){
@@ -126,56 +125,6 @@ if(! function_exists('asset_getUrlImage')){
 
 
         return 'images/'.$filename;
-
-    }
-}
-
-if(! function_exists('push_toweb')){
-    function push_toweb($pusharray, $user_id)
-    {
-
-        if(getConfig('app.env') == 'production'){
-
-            $token = Token::where('user_id',$user_id)->get();
-
-            if(!is_null($token)){
-                foreach ($token as $item) {
-                    $vap_public_key = getConfig('app.push_vap_public_key');
-                    $vap_private_key = getConfig('app.push_vap_private_key');
-                    $public_key = $item->publickey;
-                    $endpoint = $item->endpoint;
-                    $authKey = $item->auth;
-
-                    $subject = getConfig('app.name').' | '.$pusharray['web_subject'];
-
-                    $auth = array( 'VAPID' =>
-                        array('subject'=>$subject,'publicKey'=>$vap_public_key,'privateKey'=>$vap_private_key)
-                    );
-
-                    $subscription = PushSubscription::create([
-                        'endpoint'=>$endpoint, 'publicKey'=>$public_key, 'authToken'=>$authKey]);
-
-                    $payload = '{
-                                  "title": "'.$subject.'",
-                                  "body": "'.$pusharray['web_body'].'",
-                                  "icon": "'.$pusharray['web_icon'].'",
-                                  "action": "'.$pusharray['web_action'].'",
-                                  "requireInteraction": true
-                                }';
-
-                    $webPush = new WebPush($auth);
-
-                    // send one notification and flush directly
-                    $data = $webPush->sendNotification( $subscription, $payload, true );
-
-                    return json_encode($payload);
-
-                }
-            }
-
-        }
-
-
 
     }
 }
@@ -373,5 +322,13 @@ if(! function_exists('checkSubscription')){
                 return redirect($url);
             }
         }
+    }
+}
+
+if(! function_exists('index')){
+    function index($counter){
+        $i = $counter;
+        echo $counter;
+        $i++;
     }
 }

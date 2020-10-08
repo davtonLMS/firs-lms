@@ -48,12 +48,6 @@
             </a>
         </li>
 
-{{--        <li>--}}
-{{--            <a href="c_quizes.html">--}}
-{{--                <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="quizes" class="mb-1 mr-3 img-fluid" width="15" /> Quizzes--}}
-{{--            </a>--}}
-{{--        </li>--}}
-
         <p class="text-dull text-left ml-4 my-2 font-12">Communications</p>
 
 {{--        <li>--}}
@@ -75,7 +69,7 @@
         </li>
 
         <li>
-            <a href="development.html">
+            <a href="{{ url('hr/development') }}">
                 <img src="{{ asset('hr/img/courses.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Course Development
             </a>
         </li>
@@ -83,14 +77,13 @@
         <p class="text-dull text-left ml-4 my-2 font-12">Account Management</p>
 
         <li>
-            <a href="{{ url('hr/admin') }}">
+            <a href="{{ url('hr/admins') }}">
                 <img src="{{ asset('hr/img/admins.png') }}" alt="Admin" class="mb-1 mr-3 img-fluid" width="15" /> Admins
-                </a>
-            </li>
-
-            <li>
-                <a href="{{ url('hr/billing') }}">
-                    <img src="{{ asset('hr/img/billing.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Billing & Subcription
+            </a>
+        </li>
+        <li>
+            <a href="{{ url('hr/billing') }}">
+                <img src="{{ asset('hr/img/billing.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Billing & Subcription
             </a>
         </li>
 
@@ -100,11 +93,11 @@
             </a>
         </li>
 
-        <li>
-            <a href="{{ url('logout') }}">
-                <img src="{{ asset('hr/img/logout.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Log Out
-            </a>
-        </li>
+{{--        <li>--}}
+{{--            <a href="{{ url('logout') }}">--}}
+{{--                <img src="{{ asset('hr/img/logout.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Log Out--}}
+{{--            </a>--}}
+{{--        </li>--}}
 
         <button type="button" class="btn btn-green px-4 position-relative support_button"><img src="{{ asset('hr/img/question.png') }}" class="img-fluid"> Support</button>
 

@@ -55,6 +55,7 @@ class HrCourseController extends Controller
             $this->data['courses'] = Course_company::where('company_id',$company->id)
                 ->has('course')
                 ->has('company')
+                ->groupBy('course_id')
                 ->paginate($this->page_count);
 
             $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
@@ -341,7 +342,6 @@ class HrCourseController extends Controller
 
             $this->data['course'] = $course = Course::find($course_id);
 
-//            dd($course->cost);
 
             if(!is_object($course)){
                 session(['error'=>'Course does not exist!']);
@@ -349,6 +349,31 @@ class HrCourseController extends Controller
             }
 
             return view('hr.course.hr_course_detail')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function processPurchase(Request $request, $domain, $course_id)
+    {
+        try
+        {
+
+            $course = Course::find($course_id);
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            $cost = $course->cost * $request->input('license_count');
+
+            session([
+                'course_cost'=>$cost,
+                'license_count'=>$request->input('license_count'),
+                'success'=>'Add or select a card to continue..']);
+
+            return redirect('hr/course/buy/cards/'.$course_id);
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -569,8 +594,8 @@ class HrCourseController extends Controller
                 }
 
                 if ($request->hasFile('document_file')) {
-                    if ($request->file('scorm_file')->isValid()) {
-                        $path = $request->file('scorm_file')->store('');
+                    if ($request->file('document_file')->isValid()) {
+                        $path = $request->file('document_file')->store('');
 
                         $cat_id = Category::getId('document');
 

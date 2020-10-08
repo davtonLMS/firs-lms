@@ -8,6 +8,7 @@ use App\Models\Blog;
 use App\Models\Blogvideo;
 use App\Models\Category;
 use App\Models\Content;
+use http\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -61,9 +62,7 @@ class ContentController extends Controller
                 if ($request->hasFile('logo')) {
                     if ($request->file('logo')->isValid()) {
                         $path = $request->file('logo')->store('');
-
                         $client->image = 'images/'.$path;
-//                        $project->save();
                     }
                 }
 
@@ -79,6 +78,45 @@ class ContentController extends Controller
             $this->data['clients'] = Blog::all();
 
             return view('admin.content.addclient')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function editClient(Request $request, $id)
+    {
+        try
+        {
+            $this->data['title'] = 'Edit Client';
+
+            $this->data['client'] = $client = Content::find($id);
+
+            if(isset($_POST) && !empty($_POST))
+            {
+//                $client = new Content();
+
+                $client->name = $request->input('name');
+                $client->link = $request->input('link');
+//                $client->type = 'client';
+
+                if ($request->hasFile('logo')) {
+                    if ($request->file('logo')->isValid()) {
+                        $path = $request->file('logo')->store('');
+                        $client->image = 'images/'.$path;
+                    }
+                }
+
+
+                $client->save();
+
+                if($client){
+                    session(['success'=>'Record saved!']);
+                    return redirect('clients');
+                }
+            }
+
+
+            return view('admin.content.editclient')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -135,6 +173,44 @@ class ContentController extends Controller
 //            $this->data['clients'] = Content::all();
 
             return view('admin.content.addwhydavton')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function editWhyDavton(Request $request, $id)
+    {
+        try
+        {
+            $this->data['title'] = 'Edit Reason';
+
+            $this->data['record'] = $model = Content::find($id);
+
+            if(isset($_POST) && !empty($_POST))
+            {
+
+                $model->name = $request->input('name');
+                $model->link = $request->input('link');
+                $model->order = $request->input('order');
+                $model->description = $request->input('description');
+
+                if ($request->hasFile('logo')) {
+                    if ($request->file('logo')->isValid()) {
+                        $path = $request->file('logo')->store('');
+                        $model->image = 'images/'.$path;
+                    }
+                }
+
+                $model->save();
+
+                if($model){
+                    session(['success'=>'Record saved!']);
+                    return redirect('whydavton');
+                }
+            }
+
+
+            return view('admin.content.editwhydavton')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -223,7 +299,7 @@ class ContentController extends Controller
                 }
             }
 
-            return view('admin.content.addtestimony')->with($this->data);
+            return view('admin.content.edittestimony')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -271,7 +347,7 @@ class ContentController extends Controller
 
                 if($client){
                     session(['success'=>'Record saved!']);
-                    return redirect('team');
+                    return redirect('cmsteam');
                 }
             }
 
@@ -287,7 +363,7 @@ class ContentController extends Controller
         {
             $this->data['title'] = 'Edit Team';
 
-            $this->data['content'] = $content = Blog::find($id);
+            $this->data['content'] = $content = Content::find($id);
 
             if(isset($_POST) && !empty($_POST))
             {
@@ -308,11 +384,11 @@ class ContentController extends Controller
 
                 if($content){
                     session(['success'=>'Record saved!']);
-                    return redirect('tean');
+                    return redirect('cmsteam');
                 }
             }
 
-            return view('admin.content.addteam')->with($this->data);
+            return view('admin.content.editteam')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

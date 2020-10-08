@@ -30,23 +30,23 @@
                     </div>
 
                     <div class="px-4 py-3">
-                        <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">
-                            <li class="nav-item">
-                                <a class="nav-link active course-link" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Most popular</a>
-                            </li>
+{{--                        <ul class="nav nav-tabs mb-4" id="myTab" role="tablist">--}}
+{{--                            <li class="nav-item">--}}
+{{--                                <a class="nav-link active course-link" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Most popular</a>--}}
+{{--                            </li>--}}
 
-                            <li class="nav-item">
-                                <a class="nav-link course-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Trending</a>
-                            </li>
-                        </ul>
+{{--                            <li class="nav-item">--}}
+{{--                                <a class="nav-link course-link" id="profile-tab" data-toggle="tab" href="#profile" role="tab" aria-controls="profile" aria-selected="false">Trending</a>--}}
+{{--                            </li>--}}
+{{--                        </ul>--}}
                         <div class="tab-content mb-5" id="myTabContent">
                             <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
                                 <div class="row">
                                     @foreach($library_courses as $lic)
                                     <div class="col-lg-3 my-2">
-                                        <a href="c_course_detail.html">
+                                        <a href="{{ url('hr/course/detail/'.$lic->id) }}">
                                             <div class="course_detail_right">
-                                                <div class="course_detail_img" style="background-image: url(img/course_placeholder.jpg);">
+                                                <div class="course_detail_img" style="background-image: url({{ asset($lic->image) }});">
                                                 </div>
 
                                                 <div class="px-3 my-2">
@@ -54,7 +54,9 @@
                                                         {{ $lic->name }}
                                                     </div>
                                                     <div class="mt-2">
-                                                        <p class="small mb-0"> <img src="img/star.png"  alt="rating" class="img-fluid"/>  </p>
+                                                        <p class="small mb-0">
+                                                            <img src="img/star.png"  alt="rating" class="img-fluid"/>
+                                                        </p>
                                                     </div>
 
 {{--                                                    <p class="small mb-4">Kirill Eremenko</p>--}}

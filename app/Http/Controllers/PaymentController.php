@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Jobs\SendEmail;
+use App\Models\Company;
+use App\Models\Course_company;
 use App\Models\Mail;
 use App\Models\Subscription;
 use App\Thirdparty\Paystack;
@@ -23,6 +25,7 @@ use App\Models\Transaction;
 use App\Models\Webhook;
 use App\Models\Card;
 use App\Models\Emailcontent;
+use Illuminate\Support\Str;
 
 
 class PaymentController extends Controller
@@ -36,33 +39,23 @@ class PaymentController extends Controller
     {
     }
 
-    public function hrAddCard(Request $request, $domain)
+    public function addCard(Request $request)
     {
-        $company = $request->tenant;
+        $company = Company::find(session()->pull('company_id'));
         //add user card
-        $user_id = Auth::id();
 
-        if(session()->exists('plan_cost'))
-        {
-            $staff_count =  session()->pull('staff_count');
-            $frequency =    session()->pull('frequency');
-            $currency =     session()->pull('currency');
-            $plan_cost =    session()->pull('plan_cost');
-            $plan_id =    session()->pull('plan_id');
+        $user_id = session()->pull('user_id');
+        $email = session()->pull('user_email');
 
-            $reference_name = 'cacard_';
-            $amount = $plan_cost;
-            $description = 'Charge and Add Card for Subscription';
-            $callback_url = url('hr/payment/callback');
+        $staff_count =  session()->pull('staff_count');
+        $frequency =    session()->pull('frequency');
+        $plan_id =    session()->pull('plan_id');
 
-        } else {
-
-            $reference_name = 'addcard_';
-            $amount = 50;
-            $description = 'Add Card';
-            $callback_url = url('hr/payment/cardcallback');
-
-        }
+        $reference_name = 'addfreecard_';
+        $amount = 50;
+        $description = 'Add Card for Free Subscription';
+        $callback_url = url('payment/callback');
+        $slug = 'free';
 
 
         do {
@@ -84,6 +77,169 @@ class PaymentController extends Controller
         $transaction->amount =  $amount;
         $transaction->status_id =  Status::getId('initiated');
         $transaction->description  = $description;
+        $transaction->subscription_id  = session()->pull('subscription_id');
+        $transaction->slug  = $slug;
+        $transaction->save();
+
+
+        $payload['email'] = $email;
+        $payload['amount'] = $amount * 100;
+        $payload['reference'] = $reference;
+        $payload['callback_url'] = $callback_url;
+
+
+        //initialize transaction by calling paystack helper
+        $paystack = new Paystack();
+        $tranx = $paystack->init((object) $payload);
+
+        if(isset($tranx->api_status)){
+            session(['error'=>$tranx->msg]);
+            return back();
+        }
+
+        header('Location: ' . $tranx->data->authorization_url);
+        exit();
+    }
+
+    public function callBack()
+    {
+
+        $data['title'] = 'Transaction Status';
+
+        $reference = isset($_GET['reference']) ? $_GET['reference'] : '';
+
+        $transaction = $data['transaction'] = Transaction::where('reference',$reference)->first();
+
+        $user = $transaction->user;
+        $company = $transaction->company;
+
+        if($transaction->callback == 1){
+            session(['success'=>'Transaction Updated']);
+            $data['payment_status'] = true;
+            $data['status'] = 'Transaction Status';
+            $data['msg']  = 'Your payment for the subscription was processed. Please click on transactions to see updates';
+        } else {
+
+            if(!$reference){
+                die('No reference supplied');
+            }
+
+            $paystack = new Paystack();
+            $tranx = $paystack->verify($reference);
+
+            if(isset($tranx->api_status)){
+                session(['error'=> $tranx->msg]);
+                return back();
+            }
+
+            $auth = $tranx->data->authorization;
+
+            //save thirdparty and comprehensive payment into
+            if('success' == $tranx->data->status){
+                //check if card exist
+                $card_exist = Card::where('number',$auth->last4)
+                    ->where('email', $user->email)
+                    ->where('bank',$auth->bank)
+                    ->first();
+
+                if(!is_object($card_exist)){
+                    //save card record
+                    $card = new Card;
+
+                    $card->company_id = $transaction->company_id;
+                    $card->user_id = $transaction->user_id;
+                    $card->number = $auth->last4;
+                    $card->auth_code = $auth->authorization_code;
+                    $card->expiry_month = $auth->exp_month;
+                    $card->expiry_year = $auth->exp_year;
+                    $card->bin = $auth->bin;
+                    $card->bank = $auth->bank;
+                    $card->email = $user->email;
+                    $card->reference = $auth->signature;
+                    $card->card_type = $auth->card_type;
+                    $card->save();
+                }
+
+                $data['status'] = 'Transaction Successful';
+
+                //set investment and repayment
+                $this->setFreeSubscription($transaction);
+
+                $data['payment_status'] = true;
+                $data['msg']  = "Your card has been added successfully and you can start using the platform \n";
+                $data['msg'] .= " A mail will be sent to you soon. Please click the button below to continue";
+            } else {
+                $data['status'] = 'Transaction Approved!';
+                $data['msg'] =  'Transaction has been approved, ';
+                $data['msg'] .= 'please see admin to reconcile the subscription';
+            }
+
+        }
+
+        //UPDATE TRANSACTION TABLE
+        $transaction->callback = 1;
+        $transaction->save();
+
+        $data['amount_paid'] = money_price($transaction->amount);
+
+        $url = session()->pull('url');
+        $data['url'] = url($url);
+
+        return view('payment.paystatus')->with($data);
+    }
+
+    public function hrAddCard(Request $request, $domain)
+    {
+        $company = $request->tenant;
+        //add user card
+
+        $user_id = Auth::id();
+
+
+        if(session()->exists('plan_cost'))
+        {
+            $staff_count =  session()->pull('staff_count');
+            $frequency =    session()->pull('frequency');
+            $currency =     session()->pull('currency');
+            $plan_cost =    session()->pull('plan_cost');
+            $plan_id =    session()->pull('plan_id');
+
+            $reference_name = 'cacard_';
+            $amount = $plan_cost;
+            $description = 'Charge and Add Card for Subscription';
+            $callback_url = url('hr/payment/callback');
+            $slug = Str::slug($description);
+
+        } else {
+
+            $reference_name = 'addcard_';
+            $amount = 50;
+            $description = 'Add Card';
+            $slug = Str::slug($description);
+            $callback_url = url('hr/payment/cardcallback');
+
+        }
+
+        do {
+            $reference = $reference_name.$user_id.time();
+            $is_exist = Transaction::where('reference', $reference)->first();
+        } while(!is_null($is_exist));
+
+        //get plan details
+
+
+        //SAVE INTO TRANSACTION
+        $transaction = new Transaction;
+        $transaction->company_id =  $company->id;
+        $transaction->user_id =  $user_id;
+        $transaction->plan_id =  $plan_id;
+        $transaction->staff_count =  $staff_count ?? '';
+        $transaction->frequency =  $frequency ?? '';
+        $transaction->reference =  $reference;
+        $transaction->amount =  $amount;
+        $transaction->status_id =  Status::getId('initiated');
+        $transaction->description  = $description;
+        $transaction->slug  = $slug;
         $transaction->save();
 
 
@@ -165,13 +321,15 @@ class PaymentController extends Controller
                     $card->save();
                 }
 
+                $data['status'] = 'Transaction Successful';
+
                 //set investment and repayment
                 $this->setSubscription($transaction);
 
                 $data['payment_status'] = true;
                 $data['status'] = 'Transaction Successful';
-                $data['msg']  = 'Your payment for the subscription was successful and your payment status';
-                $data['msg'] .= ' has been updated, <br> A mail will be sent to you soon. Please click the button below to continue';
+                $data['msg']  = "Your payment for the subscription was successful and your payment status has been updated, \n";
+                $data['msg'] .= " A mail will be sent to you soon. Please click the button below to continue";
             } else {
                 $data['status'] = 'Transaction Approved!';
                 $data['msg'] =  'Transaction has been approved, ';
@@ -283,35 +441,192 @@ class PaymentController extends Controller
         return view('payment.paystatus')->with($data);
     }
 
-    public function paynow($package_id, $card_id, $unit)
+    public function hrCourseAddCard(Request $request, $domain, $course_id)
     {
-        //check if user has added a card
-        $user = Auth::user();
-        $card = Card::find($card_id);
-        $package = Package::find($package_id);
+
+        $company = $request->tenant;
+        $user_id = Auth::id();
+
+        if(session()->exists('course_cost'))
+        {
+            $license_count =  session()->pull('license_count');
+            $reference_name = 'add_card_course_';
+            $amount = session()->pull('course_cost');
+            $callback_url = url('hr/payment/course/callback');
+        } else {
+            session(['error'=>'License count missing for the purchase!']);
+            return redirect('hr/course/detail/'.$course_id);
+        }
+
 
         do {
-            $reference = 'themap_'.$user->id.time();
+            $reference = $reference_name.$user_id.time();
             $is_exist = Transaction::where('reference', $reference)->first();
         } while(!is_null($is_exist));
 
-        $amount = $unit * $package->cost;
+        //get plan details
 
+
+        //SAVE INTO TRANSACTION
         $transaction = new Transaction;
-        $transaction->user_id =  $user->id;
-        $transaction->package_id =  $package_id;
-        $transaction->unit =  $unit;
+        $transaction->company_id =  $company->id;
+        $transaction->user_id =  $user_id;
+        $transaction->course_id =  $course_id;
+        $transaction->staff_count =  $license_count ?? '';
         $transaction->reference =  $reference;
         $transaction->amount =  $amount;
         $transaction->status_id =  Status::getId('initiated');
-        $transaction->description  = 'Pay For Investment from Card';
+        $transaction->description  = 'Charge and Add Card For Library Course';
+        $transaction->save();
+
+
+        $payload['email'] = Auth::user()->email;
+        $payload['amount'] = $amount * 100;
+        $payload['reference'] = $reference;
+        $payload['callback_url'] = $callback_url;
+
+
+        //initialize transaction by calling paystack helper
+        $paystack = new Paystack();
+        $tranx = $paystack->init((object) $payload);
+
+        if(isset($tranx->api_status)){
+            session(['error'=>$tranx->msg]);
+            return back();
+        }
+
+        header('Location: ' . $tranx->data->authorization_url);
+        exit();
+    }
+
+    public function hrCourseCallBack()
+    {
+
+        $data['title'] = 'Transaction Status';
+
+        $reference = isset($_GET['reference']) ? $_GET['reference'] : '';
+
+        $transaction = $data['transaction'] = Transaction::where('reference',$reference)->first();
+
+        $user = $transaction->user;
+        $company = $transaction->company;
+        $course = $transaction->course;
+
+        if($transaction->callback == 1){
+            session(['success'=>'Transaction Updated']);
+            $data['payment_status'] = true;
+            $data['status'] = 'Transaction Status';
+            $data['msg']  = 'Your payment for the course was processed. Please click on transactions to see updates';
+        } else {
+
+            if(!$reference){
+                die('No reference supplied');
+            }
+
+            $paystack = new Paystack();
+            $tranx = $paystack->verify($reference);
+
+            if(isset($tranx->api_status)){
+                session(['error'=> $tranx->msg]);
+                return back();
+            }
+
+            $auth = $tranx->data->authorization;
+
+            //save thirdparty and comprehensive payment into
+            if('success' == $tranx->data->status){
+                //check if card exist
+                $card_exist = Card::where('number',$auth->last4)
+                    ->where('email', $user->email)
+                    ->where('bank',$auth->bank)
+                    ->first();
+
+                if(!is_object($card_exist)){
+                    //save card record
+                    $card = new Card;
+
+                    $card->company_id = $transaction->company_id;
+                    $card->user_id = $transaction->user_id;
+                    $card->number = $auth->last4;
+                    $card->auth_code = $auth->authorization_code;
+                    $card->expiry_month = $auth->exp_month;
+                    $card->expiry_year = $auth->exp_year;
+                    $card->bin = $auth->bin;
+                    $card->bank = $auth->bank;
+                    $card->email = $user->email;
+                    $card->reference = $auth->signature;
+                    $card->card_type = $auth->card_type;
+                    $card->save();
+                }
+
+                //set investment and repayment
+                $this->getCourse($transaction);
+
+                $data['payment_status'] = true;
+                $data['status'] = 'Transaction Successful';
+                $data['msg']  = 'Your payment for the course was successful and your payment status';
+                $data['msg'] .= ' has been updated, <br> A mail will be sent to you soon. Please click the button below to continue';
+            } else {
+                $data['status'] = 'Transaction Approved!';
+                $data['msg'] =  'Transaction has been approved, ';
+                $data['msg'] .= 'please see admin to reconcile the purchase';
+            }
+
+        }
+
+        //UPDATE TRANSACTION TABLE
+        $transaction->callback = 1;
+        $transaction->save();
+
+        $data['amount_paid'] = money_price($transaction->amount);
+
+        $data['url'] = url('hr/courses');
+
+        return view('payment.paystatus')->with($data);
+    }
+
+    public function hrCourseChargeCard(Request $request, $domain, $card_id, $course_id)
+    {
+        //check if user has added a card
+        $company = $request->tenant;
+        $user = Auth::user();
+        $card = Card::find($card_id);
+
+        if(session()->exists('course_cost'))
+        {
+            $staff_count =  session()->pull('license_count');
+            $reference_name = 'charge_card_course_';
+            $amount = session()->pull('course_cost');
+        } else {
+            session(['error'=>'License count missing for the purchase!']);
+            return redirect('hr/course/detail/'.$course_id);
+        }
+
+
+        do {
+            $reference = $reference_name.$user->id.time();
+            $is_exist = Transaction::where('reference', $reference)->first();
+        } while(!is_null($is_exist));
+
+
+        $transaction = new Transaction;
+        $transaction->user_id =  $user->id;
+        $transaction->company_id =  $company->id;
+        $transaction->course_id =  $course_id;
+        $transaction->staff_count =  $staff_count;
+        $transaction->reference =  $reference;
+        $transaction->amount =  $amount;
+        $transaction->status_id =  Status::getId('initiated');
+        $transaction->description  = 'Buy Library Course';
         $transaction->save();
 
 
         $postdata['email'] = $card->email;
-        $postdata['amount'] = $amount;
+        $postdata['amount'] = $amount * 100; //in kobo
         $postdata['auth_code'] = $card->auth_code;
-        $postdata['reference'] = $reference ;
+        $postdata['reference'] = $reference;
+
+//        dd($postdata);
 
         //call paystack charge
         $paystack = new Paystack();
@@ -329,15 +644,15 @@ class PaymentController extends Controller
             $transaction->save();
 
             session(['error'=>$tranx->message]);
-            return redirect('investments');
+            return redirect('hr/course/detail/'.$course_id);
 
         } else {
 
             if('success' == $tranx->data->status){ // transaction was successful...
 
-                $this->setInvestment($transaction);
-                session(['success'=>'Investment bought successfully']);
-                return redirect('investments');
+                $this->getCourse($transaction);
+                session(['success'=>'Course bought and assigned successfully']);
+                return redirect('hr/course/detail/'.$course_id);
 
             } else if ($tranx->data->status == 'failed') {
 
@@ -346,126 +661,98 @@ class PaymentController extends Controller
                 $transaction->save();
 
                 session(['error'=>'Payment Failed: '.$tranx->data->gateway_response]);
-                return redirect('investment');
+                return redirect('hr/course/detail/'.$course_id);
             }
         }
 
     }
 
-    public function transfer(Request $request, $id)
+    public function hrSubscriptionChargeCard(Request $request, $domain, $card_id)
     {
+        //check if user has added a card
+        $company = $request->tenant;
+        $user = Auth::user();
+        $card = Card::find($card_id);
 
-        $withdraw = Withdraw::find($id);
+        if(session()->exists('plan_cost'))
+        {
+            $staff_count =  session()->pull('staff_count');
+            $frequency =    session()->pull('frequency');
+            $currency =     session()->pull('currency');
+            $plan_cost =    session()->pull('plan_cost');
+            $plan_id =    session()->pull('plan_id');
 
-        $broker = $withdraw->broker;
-        $environment_mode = Setting::getValue('broker_mode');
+            $reference_name = 'cacard_';
+            $amount = $plan_cost;
+            $description = 'Charge Card for Subscription';
 
-        if(!is_object($broker->bankAccount)){
-            //broker has not added bank account
-            //redirect to add bank account
-            session(['error'=>'Please add your account details first']);
-            return redirect('addbankaccount');
+        } else {
+            session(['error'=>'Plan cost missing!']);
+            return redirect('hr/billing');
         }
-
-        //create transfer recipent
-        $name    = $broker->firstname.' '.$broker->lastname;
-        $account = $broker->bankAccount;
-
-        $account_number     = $account->number;
-        $bank_code  = $account->bank->code;
-        $amount = $withdraw->amount;
-        $kobo_amount = $amount * 100;
 
 
         do {
-            $reference = 'pc_withdraw_'.time();
+            $reference = $reference_name.$user->id.time();
             $is_exist = Transaction::where('reference', $reference)->first();
         } while(!is_null($is_exist));
 
 
-
-        $initiated_status_id = Status::getId('initiated','txn');
-
+        //SAVE INTO TRANSACTION
         $transaction = new Transaction;
-        $transaction->broker_id =  $broker->id;
-        $transaction->amount =  $withdraw->amount;
+        $transaction->company_id =  $company->id;
+        $transaction->user_id =  $user->id;
+        $transaction->plan_id =  $plan_id;
+        $transaction->staff_count =  $staff_count ?? '';
+        $transaction->frequency =  $frequency ?? '';
         $transaction->reference =  $reference;
-        $transaction->status_id =  $initiated_status_id;
+        $transaction->amount =  $amount;
+        $transaction->status_id =  Status::getId('initiated');
+        $transaction->description  = $description;
         $transaction->save();
 
-        $withdraw->transaction_id = $transaction->id;
-        $withdraw->save();
 
+        $postdata['email'] = $card->email;
+        $postdata['amount'] = $amount * 100; //in kobo
+        $postdata['auth_code'] = $card->auth_code;
+        $postdata['reference'] = $reference;
 
-        $getcode_payload["type"] = "nuban";
-        $getcode_payload["name"] = $name;
-        $getcode_payload["description"] = "Transfer to ".$name;
-        $getcode_payload["account_number"] = $account_number;
-        $getcode_payload["bank_code"] = $bank_code;
-        $getcode_payload["currency"] = "NGN";
-        $getcode_payload["environment"] = $environment_mode;
+        //call paystack charge
+        $paystack = new Paystack();
+        $tranx = $paystack->charge((object) $postdata);
 
-        $getRecipientCode = $this->getRecipientCode($getcode_payload);
-
-        // echo json_encode($getRecipientCode);exit;
-        if($getRecipientCode->status != true){
-            $transaction->status_id = Status::getId('recipient-code-failed');
-            $transaction->description = 'Withdrawal failed: '.$getRecipientCode->message;
-            $transaction->save();
-
-            session(['error'=>"Withdrawal failed: ".$getRecipientCode->message]);
-            return redirect('broker/withdraw');
+        if(isset($tranx->api_status)){
+            session(['error'=>$tranx->msg]);
+            return back();
         }
 
-        $recipient_code = $getRecipientCode->data->recipient_code;
+        if(!$tranx->status){
 
-//        $amount = $investment->amount;
-
-
-        $payload['source'] = 'balance';
-        $payload['reason'] = "Paddycover Broker Withdrawal";
-        $payload['amount'] = $kobo_amount;
-        $payload['recipient'] = $recipient_code;
-        $payload['metadata']['id'] = $withdraw->id;
-        $payload['metadata']['reference'] = $reference;
-        $payload["environment"] = $environment_mode;
-
-        $transfer_response = $this->transferRecipient($payload);
-
-        // echo json_encode($transfer_response);exit;
-        if($transfer_response->status == true && $transfer_response->data->status == 'otp'){
-            //stage complete
-            //use another endpoint to collect otp
-            $transfer_code = $transfer_response->data->transfer_code;
-            $transaction->transfer_code = $transfer_code;
+            $transaction->description   =  $tranx->message;
+            $transaction->status_id       =  Status::getId('failed');
             $transaction->save();
 
-            session(['success'=>"Please supply Withdrawal Approval OTP "]);
-            return redirect('broker/withdraw');
-
-        } else if ($transfer_response->status == true) {
-            //update db
-            //no otp is called, update necessary models
-            $this->processWithdrawal($withdraw);
-
-            session(['success'=>$transfer_response->message]);
-            return redirect('broker/withdraw');
-
-//            $data['status'] = true;
-//            $data['msg'] = "success";;
-//            $data['data'] = [];
-//            return response()->json($data, 200);
+            session(['error'=>$tranx->message]);
+            return redirect('hr/billing');
 
         } else {
-            //update transaction
-            $transaction->status_id = Status::getId('transfer-failed');
-            $transaction->description = 'Withdrawal failed: '.$transfer_response->message;
-            $transaction->save();
 
-            session(['error'=>"Withdrawal failed: ".$transfer_response->message]);
-            return redirect('broker/withdraw');
+            if('success' == $tranx->data->status){ // transaction was successful...
+
+                $this->setSubscription($transaction);
+                session(['success'=>'Subscription renewed successfully']);
+                return redirect('hr/billing');
+
+            } else if ($tranx->data->status == 'failed') {
+
+                $transaction->description =  $tranx->data->gateway_response;
+                $transaction->status_id     =  Status::getId('failed');
+                $transaction->save();
+
+                session(['error'=>'Payment Failed: '.$tranx->data->gateway_response]);
+                return redirect('hr/billing');
+            }
         }
-
 
     }
 
@@ -541,6 +828,112 @@ class PaymentController extends Controller
 
         //UPDATE TRANSACTION TABLE
         $transaction->status_id = Status::getId('success');
+        $transaction->save();
+    }
+
+    protected function setFreeSubscription(Transaction $transaction)
+    {
+        $user = $transaction->user;
+        $subscription = $transaction->subscription;
+        $company = $transaction->company;
+
+        //send mail to user
+//        $msg = Emailcontent::getContent('new-subscription');
+//        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
+//        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
+//        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
+//        $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
+//        $msg = str_replace('{{enddate}}', $enddate, $msg);
+//
+//
+//        $mail = new Mail;
+//        $mail->subject = 'New Subscription';
+//        $mail->to = $user->email;
+//        $mail->content =  $msg;
+//        $mail->save();
+//        SendEmail::dispatch($mail);
+
+
+
+        //send mail to admin
+        $msg = Emailcontent::getContent('new-subscription-admin');
+        $msg = str_replace('{{company}}', $company->name ?? '', $msg);
+        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
+        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
+        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
+        $msg = str_replace('{{startdate}}', $subscription->startdate, $msg);
+        $msg = str_replace('{{enddate}}', $subscription->enddate, $msg);
+
+
+        $mail = new Mail;
+        $mail->subject = 'Free Subscription';
+        $mail->to = Setting::getValue('admin_email');
+        $mail->content =  $msg;
+        $mail->save();
+        SendEmail::dispatch($mail);
+
+
+        //UPDATE TRANSACTION TABLE
+        $transaction->status_id = Status::getId('success');
+        $transaction->save();
+    }
+
+    protected function getCourse(Transaction $transaction)
+    {
+        $user = $transaction->user;
+
+        //assign course to company
+        $assign = new Course_company();
+        $assign->company_id = $transaction->company_id;
+        $assign->license_count = $transaction->staff_count;
+        $assign->course_id = $transaction->course_id;
+        $assign->save();
+
+
+        //update subscription
+//        $transaction->subscription_id = $subscription->id;
+//        $transaction->save();
+
+
+        //send mail to user
+//        $msg = Emailcontent::getContent('new-subscription');
+//        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
+//        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
+//        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
+//        $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
+//        $msg = str_replace('{{enddate}}', $enddate, $msg);
+//
+
+//        $mail = new Mail;
+//        $mail->subject = 'New Subscription';
+//        $mail->to = $user->email;
+//        $mail->content =  $msg;
+//        $mail->save();
+//        SendEmail::dispatch($mail);
+
+
+
+        //send mail to admin
+//        $msg = Emailcontent::getContent('new-subscription-admin');
+//        $msg = str_replace('{{company}}', $company->name ?? '', $msg);
+//        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
+//        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
+//        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
+//        $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
+//        $msg = str_replace('{{enddate}}', $enddate, $msg);
+//
+//
+//        $mail = new Mail;
+//        $mail->subject = 'New Subscription';
+//        $mail->to = Setting::getValue('admin_email');
+//        $mail->content =  $msg;
+//        $mail->save();
+//        SendEmail::dispatch($mail);
+
+
+        //UPDATE TRANSACTION TABLE
+        $transaction->course_company_id = $assign->id;
+        $transaction->status_id     =  Status::getId('success','txn');
         $transaction->save();
     }
 

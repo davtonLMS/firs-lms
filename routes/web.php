@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ContentController;
+use App\Http\Controllers\PaymentController;
 use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -75,6 +76,11 @@ Route::post('replymessage', [CommunityController::class,'replymessage'])->middle
 Route::post('getmessages', [CommunityController::class,'getmessages']);
 Route::post('deleteuser', [CommunityController::class,'deleteuser'])->middleware('check_subscription');
 Route::post('deletechat', [CommunityController::class,'deletechat'])->middleware('check_subscription');
+
+//payment
+Route::get('payment/addcard',  [PaymentController::class, 'addCard']);
+Route::get('payment/callback',  [PaymentController::class, 'callback']);
+
 
 Addchat::routes();
 

@@ -4,10 +4,27 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Jobs\SendEmail;
+use App\Models\Access;
+use App\Models\Access_user;
 use App\Models\Card;
+use App\Models\Country;
+use App\Models\Coursedev;
+use App\Models\Emailcontent;
+use App\Models\Mail;
 use App\Models\Plan;
+use App\Models\Role;
+use App\Models\Setting;
+use App\Models\State;
+use App\Models\Subscription;
+use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+
+//use Illuminate\Validation\Validator;
 
 class HrSettingController extends Controller
 {
@@ -32,6 +49,15 @@ class HrSettingController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+            $this->data['subscription'] = $request->subscription;
+
+            if(is_object($this->data['subscription'])){
+                $this->data['subscription_plan'] = $this->data['subscription']->plan;
+                $this->data['enddate'] = $this->data['subscription']->enddate;
+            } else {
+                $this->data['subscription_plan'] = null;
+                $this->data['enddate'] = null;
+            }
 
             $plan = Plan::all();
             $plan_array = [];
@@ -106,6 +132,21 @@ class HrSettingController extends Controller
 
     }
 
+    public function courseCards(Request $request, $domain, $course_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['course_id'] = $course_id;
+
+            $this->data['cards'] = $cards = Card::where('company_id',$company->id)->get();
+
+            return view('hr.setting.course_cards')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function setting(Request $request)
     {
         try {
@@ -116,6 +157,144 @@ class HrSettingController extends Controller
             throw new PageException($e);
         }
 
+    }
+
+    public function admins(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['user'] = Auth::user();
+
+            $this->data['admins'] = User::where('company_id',$company->id)
+                ->where('role_id', Role::getId('hr'))
+                ->where('id','!=',Auth::id())
+                ->get();
+
+            return view('hr.setting.hr_admins')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function adminsAdd(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['access'] = Access::where('type','hr')->get();
+
+            return view('hr.setting.hr_admins_add')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function adminsSave(Request $request)
+    {
+        try {
+             $company = $request->tenant;
+
+             $password = config('app.password');
+
+             $email = $request->input('email');
+             $is_exist = User::where('email',$email)->first();
+
+             if(!is_object($is_exist))
+             {
+                 //add hr
+                 $user = new User();
+                 $user->company_id = $company->id;
+                 $user->role_id = Role::getId('hr');
+                 $user->phone = time();
+                 $user->firstname = $request->input('firstname');
+                 $user->email = $email;
+                 $user->password = Hash::make($password);
+                 $user->email_verified_at = date('Y-m-d');
+                 $user->save();
+
+                 if($user){
+                     //attach user to access paths
+                     $access_ids = $request->input('access_id');
+
+                     foreach ($access_ids as $aci)
+                     {
+                         $access_user = new Access_user();
+                         $access_user->user_id = $user->id;
+                         $access_user->access_id = $aci;
+                         $access_user->save();
+                     }
+
+
+                     //send email
+                     $mail = new Mail;
+                     $mail->subject = 'Welcome to '.getConfig('app.name');
+                     $mail->to = $user->email;
+
+                     $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
+
+                     $msg = Emailcontent::getContent('add-hr');
+                     $msg = str_replace('{{name}}', $user->firstname, $msg);
+                     $msg = str_replace('{{email}}', $user->email, $msg);
+                     $msg = str_replace('{{password}}', $password, $msg);
+                     $msg = str_replace('{{url}}', $url, $msg);
+
+                     $mail->content = $msg;
+                     $mail->save();
+
+                     SendEmail::dispatch($mail);
+                 }
+
+
+
+             }
+
+
+                session(['success'=>'Admin added successfully']);
+                return redirect('hr/admins');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function adminProfile(Request $request, $domain)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['user'] = Auth::user();
+
+            $this->data['country'] = Country::all();
+            $this->data['state'] = State::all();
+
+            return view('hr.setting.hr_admin_profile')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function adminProfileSave(Request $request, $domain)
+    {
+        try {
+            $company = $request->tenant;
+
+            $user = Auth::user();
+            $user->phone = $request->input('phone');
+            $user->country_id = $request->input('country_id');
+            $user->state_id = $request->input('state_id');
+            $user->lga = $request->input('lga');
+            $user->address = $request->input('address');
+            $user->save();
+
+            session(['success'=>'Profile edited!']);
+            return back();
+
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
     }
 
     public function companyProfileView(Request $request)
@@ -151,12 +330,43 @@ class HrSettingController extends Controller
         }
     }
 
-    public function changePasswordSave(Request $request)
+    public function changePasswordSave(Request $request, $domain)
     {
         try {
-            $this->data['company'] = $company = $request->tenant;
+            $validator = Validator::make($request->all(), [
+                'current_password' => 'required|string',
+                'password' => ['required', 'string', 'min:6'],
+                'password_confirmation' => ['required', 'string', 'min:6'],
+            ]);
 
-            return view('hr.setting.company_profile')->with($this->data);
+            if ($validator->fails()) {
+                $errorString = implode(",",$validator->messages()->all());
+                session(['error'=>$errorString]);
+                return back();
+            }
+
+            $user = Auth::user();
+
+            $current_password = $request->input('current_password');
+            $password = $request->input('password');
+            $password_confirmation = $request->input('password_confirmation');
+
+
+            if(Hash::check($current_password, $user->password))
+            {
+                if($password == $password_confirmation){
+                    $user->password = Hash::make($password);
+                    $user->save();
+
+                    session(['success'=>'Password changed successfully!']);
+                } else {
+                    session(['error'=>'Password does not match!']);
+                }
+            } else {
+                session(['error'=>'Invalid current password!']);
+            }
+
+            return redirect('hr/changepassword');
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -167,18 +377,110 @@ class HrSettingController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
+            $this->data['dashboard_view'] = 'yes';
+
             return view('hr.setting.customize_dashboard')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
     }
 
-    public function customizeDashboardSave(Request $request)
+    public function customizeDashboardSave(Request $request, $domain)
     {
         try {
+
+            $company = $request->tenant;
+
+            $company->color = $request->input('company_color');
+            $company->design = $request->input('page_design');
+//            $company->headline = $request->input('headline');
+//            $company->body = $request->input('body');
+            $company->certificate = $request->input('certificate_type');
+//            $company->employee_count = $request->input('employee_count');
+
+                if ($request->hasFile('logo')) {
+                    if ($request->file('logo')->isValid()) {
+                        $path = $request->file('logo')->store('');
+                        $company->logo = 'images/'.$path;
+                    }
+                }
+
+                $company->save();
+
+                if($company){
+                    session(['success'=>'Update saved...']);
+                } else {
+                    session(['success'=>'No changes were saved...']);
+                }
+
+            return redirect('hr/setting');
 
         } catch (\Exception $e){
             throw new PageException($e);
         }
     }
+
+    public function development(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['requests'] = Coursedev::orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            return view('hr.setting.hr_development')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function developmentSave(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+            $user = Auth::user();
+
+                $coursedev = new Coursedev();
+                $coursedev->company_id = $company->id;
+                $coursedev->user_id = $user->id;
+                $coursedev->type = $request->input('type');
+                $coursedev->description = $request->input('description');
+                $coursedev->save();
+
+                if($coursedev)
+                {
+                    //send message to davton admin
+                    $admin = Setting::getValue('admin_email');
+
+                    //send email
+                    $mail = new Mail;
+                    $mail->subject = 'Course Development Request';
+                    $mail->to = $admin;
+
+                    $message = "Hello Admin,<br>";
+                    $message .= "A company has just requested for course development, see details below...<br><br>";
+                    $message .= "Company: ".$company->name." <br>";
+                    $message .= "Contact Name: " . $user->firstname . ' ' . $user->lastname . " <br>";
+                    $message .= "Contact Email: " . $user->email . " <br>";
+                    $message .= "Contact Phone: " . $user->phone . " <br>";
+                    $message .= "Request Type: ".ucfirst($request->input('type'))." <br>";
+                    $message .= "Description: ".$request->input('description')." <br>";
+
+
+                    $mail->content = $message;
+                    $mail->save();
+
+                    SendEmail::dispatch($mail);
+
+                    session(['success'=>'Request sent successfully']);
+                    return back();
+                }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
 }
