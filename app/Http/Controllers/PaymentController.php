@@ -7,7 +7,7 @@ use App\Models\Company;
 use App\Models\Course_company;
 use App\Models\Mail;
 use App\Models\Subscription;
-use App\Thirdparty\Paystack;
+use App\ThirdParty\Paystack;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
