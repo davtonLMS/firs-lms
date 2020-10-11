@@ -132,6 +132,8 @@ class LoginController extends Controller
 
 
             $role = $user->role;
+            $company = $user->company;
+            $status = $user->status;
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
@@ -141,9 +143,9 @@ class LoginController extends Controller
 
                 if($role->slug == 'staff' || $role->slug == 'hr'){
 
-                    if(is_object($user->company)){
-                        if(is_object($user->company->status)){
-                            if($user->company->status->slug == 'inactive'){
+                    if(is_object($company)){
+                        if(is_object($company->status)){
+                            if($company->status->slug == 'inactive'){
                                 session(['error'=>'Access denied. Please contact your HR for further details.']);
                                 \Auth::logout();
                                 return redirect('/login');
@@ -151,8 +153,8 @@ class LoginController extends Controller
                         }
                     }
 
-                    if(is_object($user->status)){
-                        if($user->status->slug == 'inactive'){
+                    if(is_object($status)){
+                        if($status->slug == 'inactive'){
                             session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
                             \Auth::logout();
                             return redirect('/login');
@@ -162,9 +164,27 @@ class LoginController extends Controller
                 }
 
                 if($role->slug == 'hr'){
-                    $this->redirectTo = 'hr/dashboard';
+                    if(is_object($company)){
+                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
+                        $this->redirectTo = $url;
+                    } else {
+                        session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
+                        \Auth::logout();
+                        return redirect('/login');
+                    }
                 } else {
-                    $this->redirectTo = 'staff/dashboard';
+//                    $this->redirectTo = 'staff/dashboard';
+//                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/staff/dashboard';
+//                        $this->redirectTo = $url;
+
+                    if(is_object($company)){
+                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/staff/dashboard';
+                        $this->redirectTo = $url;
+                    } else {
+                        session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
+                        \Auth::logout();
+                        return redirect('/login');
+                    }
                 }
             }
 
