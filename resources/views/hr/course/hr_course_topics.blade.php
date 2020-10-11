@@ -68,7 +68,7 @@
                     <div class="card--dashboard">
                         <div class="px-4 py-5 mt-5 text-center d-nones">
                             <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
-                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Topic at the moments.</p>
+                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Topic at the moment.</p>
                             <p class="mb-0 font-weight-light font-13">Click “Add New Topic” to create new topic.</p>
 
                             <a href="#" data-toggle="modal" data-target="#add_topic" class="btn font-13 btn-green py-1 text-white">Add New Topic</a>
@@ -144,7 +144,7 @@
                                 <input id="departmentModalInput" name="name" type="text" placeholder="Enter a Topic Name" class="form-control">
                             </div>
                             <div class="form-group col-lg-12">
-                                <input name="position" type="number" min="1" class="form-control" placeholder="Enter a number">
+                                <input name="position" type="number" min="1" class="form-control" placeholder="Enter order number">
                             </div>
                         </div>
 {{--                        <div class="form-row">--}}
