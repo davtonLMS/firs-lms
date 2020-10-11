@@ -724,6 +724,12 @@
                 ex = 1
                 plan_id = 0;
 
+                console.log(plan)
+
+                var annual_price = 0;
+                var biannual_price = 0;
+                var quarter_price = 0;
+
                 for (i = 0; i < planArray.length; i++) {
 
                     if(size >= planArray[i].min && size <= planArray[i].max){
