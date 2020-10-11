@@ -191,10 +191,16 @@
                             <div class="form-group col-lg-12">
                                 <input id="departmentModalInput" name="name" type="text" placeholder="Enter a Resource Title" class="form-control" required="">
                             </div>
+{{--                            <div class="form-group col-lg-12">--}}
+{{--                                <div class="custom-control custom-checkbox mt-2">--}}
+{{--                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-input" id="check2">--}}
+{{--                                    <label class="custom-control-label" for="check1">Set As Primary Content</label><br >--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="form-group col-lg-12">
-                                <div class="custom-control custom-checkbox mt-2">
-                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-input" id="check1">
-                                    <label class="custom-control-label" for="check1">Set As Primary Content</label><br >
+                                <div class="mt-2">
+                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-inputs form-check" id="check1">
+                                    <label class="custom-control-labels" for="check1">Set As Primary Content</label><br >
                                 </div>
                             </div>
                             <div class="form-group row mt-4">
@@ -253,7 +259,7 @@
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-lg-12">
-                                    <input name="content" style="display: none;" id="input" type="text" placeholder="" class="form-control group font-16">
+                                    <input name="content" style="display: none;" id="input" type="text" placeholder="" class="form-control group font-16" required>
                                 </div>
                             </div>
                             <div class="row mt-5">
