@@ -52,7 +52,7 @@ class Paystack
 
     protected function postRequest($payload, $url)
     {
-        $curl = curl_init();
+        $curl = \curl_init();
 
         $headers = [
             "authorization: Bearer " . $this->secret_key,
@@ -87,7 +87,7 @@ class Paystack
 
     protected function getRequest($url)
     {
-        $curl = curl_init();
+        $curl = \curl_init();
 
         $headers = [
             "authorization: Bearer " . $this->secret_key,
