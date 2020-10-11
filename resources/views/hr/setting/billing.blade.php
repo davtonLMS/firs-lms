@@ -129,7 +129,7 @@
                         <div class="card--dashboard">
                             <div class="d-flex">
                                 <div class="col">
-                                    <p class="text-grey mt-3 mb-1 font-13">Epxires on:
+                                    <p class="text-grey mt-3 mb-1 font-13">Expires on:
                                         <span class="text-green font-weight-bold">
                                             {{ date('Y-m-d', strtotime($enddate)) }}
                                         </span>
