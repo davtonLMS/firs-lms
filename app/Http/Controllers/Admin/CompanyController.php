@@ -102,6 +102,8 @@ class CompanyController extends Controller
                         $msg = Emailcontent::getContent('welcome-hr');
                         $msg = str_replace('{{company}}', $name, $msg);
                         $msg = str_replace('{{domain}}', $full_domain, $msg);
+                        $msg = str_replace('{{email}}', $email, $msg);
+                        $msg = str_replace('{{password}}', $password, $msg);
 
                         $mail = new Mail;
                         $mail->subject = 'Welcome to '.config('app.name');

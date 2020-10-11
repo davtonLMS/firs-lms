@@ -63,7 +63,13 @@ class LoginController extends Controller
                     return redirect(config('app.url'));
                 }
                 $data['company'] = $company;
-                $view = 'auth.company.login_' . $company->design;
+
+                if(is_null($company->design)){
+                    $view = 'auth.company.login_default';
+                } else {
+                    $view = 'auth.company.login_' . $company->design;
+                }
+
             }
         }
 
