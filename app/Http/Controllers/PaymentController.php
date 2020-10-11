@@ -770,6 +770,7 @@ class PaymentController extends Controller
         $subscription->plan_id      = $transaction->plan_id;
         $subscription->staff_count  = $transaction->staff_count;
         $subscription->frequency    = $transaction->frequency;
+        $subscription->cost    = $transaction->amount;
         $subscription->startdate    = date('Y-m-d');
 
         //get frequency
