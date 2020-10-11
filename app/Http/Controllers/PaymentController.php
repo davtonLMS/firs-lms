@@ -258,6 +258,12 @@ class PaymentController extends Controller
             return back();
         }
 
+        if($tranx->status == false)
+        {
+            session(['error'=>$tranx->message]);
+            return back();
+        }
+
         header('Location: ' . $tranx->data->authorization_url);
         exit();
     }
