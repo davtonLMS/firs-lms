@@ -89,9 +89,7 @@
                     <div class="flex-center">
                         <div class="flex-content">
                             <div class="heading text-primary mb-5">Leverage training to drive your business</div>
-{{--                            <div class="sub-heading">Reports that make sense</div>--}}
-                            <p>The learning experience aligns courses and training to the needs of your business. Acquisition of the necessary skills through courses that align with the business needs will help you achieve your business goals.</p>
-{{--                            <p class="mb-4">With 23 easy-to-read reports, you can quickly overview training results across all departments.</p>--}}
+                            <p>The learning experience aligns courses and training to the needs of your business. Acquisition of the necessary skills through courses that align with the business needs.</p>
                             <a class="text-primary" href="{{ url('signup') }}">Explore davtonlms now</a>
                         </div>
                     </div>
