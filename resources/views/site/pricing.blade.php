@@ -12,7 +12,8 @@
                     <div class="banner-split"></div>
                 </div>
                 <div class="col-md pt-lg-5 order-md-1">
-                    <div class="flex-content"><small class="text-primary">Explore Davtonlms today</small>
+                    <div class="flex-content">
+{{--                        <small class="text-primary">Explore Davtonlms today</small>--}}
                         <h1 class="mb-3 font-weight-bold font-30">Simple, Affordable Pricing</h1>
                         <p class="mb-3">
                             Launch your digital training portal in just few minutes with davtonlms. Onboard, promote employee growth, and orchestrate learning across all departments.
@@ -39,7 +40,7 @@
                                     </div>
                                 </div>
                                 <div class="col text-left px-3">
-                                    <p class="text-pink mb-2 font-18 font-weight-bold">Blended learning</p>
+                                    <p class="text-pink mb-2 font-18 font-weight-bold">Webinars and Training</p>
                                     <p class="font-weight-100 line-height-20 font-16"> Mix eLearning with instructor-led training. Deliver instructor-led training events.</p>
                                 </div>
                             </div>
@@ -134,28 +135,28 @@
                             </div>
                             <h4 class="mt-4" id="total-cost"></h4>
                         </div>
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item font-16 font-weight-bold">
-                                Free, automatic settlement
-                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>
-                            </li>
-                            <li class="list-group-item font-16 font-weight-bold">
-                                Local fees capped at NGN 2,000
-                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>
-                            </li>
-                            <li class="list-group-item font-16 font-weight-bold">
-                                Volume discounts available
-                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>
-                            </li>
-                            <li class="list-group-item font-16 font-weight-bold">
-                                No hidden fees or charges
-                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>
-                            </li>
-                            <li class="list-group-item font-16 font-weight-bold">
-                                Zero integration fee
-                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>
-                            </li>
-                        </ul>
+{{--                        <ul class="list-group list-group-flush">--}}
+{{--                            <li class="list-group-item font-16 font-weight-bold">--}}
+{{--                                Free, automatic settlement--}}
+{{--                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>--}}
+{{--                            </li>--}}
+{{--                            <li class="list-group-item font-16 font-weight-bold">--}}
+{{--                                Local fees capped at NGN 2,000--}}
+{{--                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>--}}
+{{--                            </li>--}}
+{{--                            <li class="list-group-item font-16 font-weight-bold">--}}
+{{--                                Volume discounts available--}}
+{{--                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>--}}
+{{--                            </li>--}}
+{{--                            <li class="list-group-item font-16 font-weight-bold">--}}
+{{--                                No hidden fees or charges--}}
+{{--                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>--}}
+{{--                            </li>--}}
+{{--                            <li class="list-group-item font-16 font-weight-bold">--}}
+{{--                                Zero integration fee--}}
+{{--                                <i class="ion-ios-checkmark text-pink float-right font-25"></i>--}}
+{{--                            </li>--}}
+{{--                        </ul>--}}
                     </div>
                 </div>
             </div>
@@ -184,73 +185,6 @@
                             </div>
                         </div>
                     @endforeach
-
-{{--                    <div class="testimony">--}}
-{{--                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed--}}
-{{--                            the courses</div>--}}
-{{--                        <div class="testimony-user">--}}
-{{--                            <div class="testimony-user-img"><img src="assets/img/testimonies/user.png" alt="Leslie Cutter" /></div>--}}
-{{--                            <div class="testimony-user-details">--}}
-{{--                                <div class="testimony-user-name">Leslie Cutter</div>--}}
-{{--                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>--}}
-{{--                            </div><a class="testimony-user-link" href="javascript:"><img src="assets/svg/social/linkedin-in.svg" alt=""/></a>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                    <div class="testimony">--}}
-{{--                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed--}}
-{{--                            the courses</div>--}}
-{{--                        <div class="testimony-user">--}}
-{{--                            <div class="testimony-user-img"><img src="assets/img/testimonies/user.png" alt="Leslie Cutter" /></div>--}}
-{{--                            <div class="testimony-user-details">--}}
-{{--                                <div class="testimony-user-name">Leslie Cutter</div>--}}
-{{--                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>--}}
-{{--                            </div><a class="testimony-user-link" href="javascript:"><img src="assets/svg/social/linkedin-in.svg" alt=""/></a>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                    <div class="testimony">--}}
-{{--                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed--}}
-{{--                            the courses</div>--}}
-{{--                        <div class="testimony-user">--}}
-{{--                            <div class="testimony-user-img"><img src="assets/img/testimonies/user.png" alt="Leslie Cutter" /></div>--}}
-{{--                            <div class="testimony-user-details">--}}
-{{--                                <div class="testimony-user-name">Leslie Cutter</div>--}}
-{{--                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>--}}
-{{--                            </div><a class="testimony-user-link" href="javascript:"><img src="assets/svg/social/linkedin-in.svg" alt=""/></a>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                    <div class="testimony">--}}
-{{--                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed--}}
-{{--                            the courses</div>--}}
-{{--                        <div class="testimony-user">--}}
-{{--                            <div class="testimony-user-img"><img src="assets/img/testimonies/user.png" alt="Leslie Cutter" /></div>--}}
-{{--                            <div class="testimony-user-details">--}}
-{{--                                <div class="testimony-user-name">Leslie Cutter</div>--}}
-{{--                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>--}}
-{{--                            </div><a class="testimony-user-link" href="javascript:"><img src="assets/svg/social/linkedin-in.svg" alt=""/></a>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                    <div class="testimony">--}}
-{{--                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed--}}
-{{--                            the courses</div>--}}
-{{--                        <div class="testimony-user">--}}
-{{--                            <div class="testimony-user-img"><img src="assets/img/testimonies/user.png" alt="Leslie Cutter" /></div>--}}
-{{--                            <div class="testimony-user-details">--}}
-{{--                                <div class="testimony-user-name">Leslie Cutter</div>--}}
-{{--                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>--}}
-{{--                            </div><a class="testimony-user-link" href="javascript:"><img src="assets/svg/social/linkedin-in.svg" alt=""/></a>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
-{{--                    <div class="testimony">--}}
-{{--                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed--}}
-{{--                            the courses</div>--}}
-{{--                        <div class="testimony-user">--}}
-{{--                            <div class="testimony-user-img"><img src="assets/img/testimonies/user.png" alt="Leslie Cutter" /></div>--}}
-{{--                            <div class="testimony-user-details">--}}
-{{--                                <div class="testimony-user-name">Leslie Cutter</div>--}}
-{{--                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>--}}
-{{--                            </div><a class="testimony-user-link" href="javascript:"><img src="assets/svg/social/linkedin-in.svg" alt=""/></a>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
                 </div>
                 <div class="scroll-slider" data-target=".testimony-wrapper">
                     <div class="scroll-slider-track"></div>
