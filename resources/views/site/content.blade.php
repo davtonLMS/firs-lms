@@ -7,7 +7,12 @@
                 <div class="col-md-6 px-5 py-5">
                     <!-- <h4 class="font-45 font-weight-bold">Start creating courses</h4> -->
                     <div class="font-45 font-weight-bold d-flex text-primary" id="text"></div>
-                    <p class="font-25 mt-4">Companies who use Easygenerator create courses 12x faster. We simplify and accelerate your learning development.</p>
+                    <p class="font-25 mt-4">Davton LMS is an expert content creator.
+                        We develop courses ranging from scrum format to videos with illustrative graphics and voiceovers, explainer training videos as well as instructor-led videos.
+
+                        <br>
+                        Contact us today for your content digitization.
+                    </p>
                     <a href="#" data-toggle="modal" data-target="#contentModal" class="btn btn-primary mt-4 p-3 px-5 font-20" style="border-radius: 50px;">Get Started Now</a>
                     <!-- Modal -->
                     <div class="modal" id="contentModal" role="dialog" aria-labelledby="contentModal" aria-hidden="true">
