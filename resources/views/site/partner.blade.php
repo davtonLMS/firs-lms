@@ -14,7 +14,7 @@
                     <div class="flex-content"><small class="text-primary">Explore Davtonlms today</small>
                         <h4 class="mb-3">Become a partner and start earning for referal</h4>
                         <p class="mb-3">
-                            Launch your digital training portal in just few minutes with davtonlms. Onboard, promote employee growth, and orchestrate learning across all departments.
+                            As an HR Professional or Executive, earn money by referring your company and other companies to use Davton LMS. We are committed to working with you to improve learning while also getting extra revenue.
                         </p>
                         <div class="form-group">
                             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#partnerModal">Get started for free</button>
@@ -31,20 +31,20 @@
             <div class="row justify-content-around">
                 <div class="col-md-3">
                     <div class="text-center">
-                        <h6 class="mb-5">Sign Up</h6><img class="img-fluid mb-4" src="{{ asset('site/assets/svg/smartphone.svg') }}" alt="Sign Up" style="max-height: 120px" />
-                        <p>Promote our course links on your website or app, Promote our course links on your website or app</p>
+                        <h6 class="mb-5">Register</h6><img class="img-fluid mb-4" src="{{ asset('site/assets/svg/smartphone.svg') }}" alt="Sign Up" style="max-height: 120px" />
+                        <p>Register and become a partner and start enjoying the benefits accrued to partners.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="text-center">
                         <h6 class="mb-5">Refer a company</h6><img class="img-fluid mb-4" src="{{ asset('site/assets/svg/refer.svg') }}" alt="Refer a company" style="max-height: 120px" />
-                        <p>Promote our course links on your website or app, Promote our course links on your website or app</p>
+                        <p>As an HR Professional/Executive, refer your organization and other organizations to use Davton Learn LMS.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="text-center">
                         <h6 class="mb-5">Get Paid</h6><img class="img-fluid mb-4" src="{{ asset('site/assets/svg/get-paid.svg') }}" alt="Get Paid" style="max-height: 120px" />
-                        <p>Promote our course links on your website or app, Promote our course links on your website or app</p>
+                        <p>Start making money and enjoy a robust compensation by helping others to learn. It’s as simple as it sounds!</p>
                     </div>
                 </div>
 
@@ -60,72 +60,21 @@
             <div class="section-title">Join the thousands of people using DavtonLMS</div>
             <div class="testimonies">
                 <div class="testimony-wrapper slick-center">
-                    <div class="testimony">
-                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed
-                            the courses</div>
-                        <div class="testimony-user">
-                            <div class="testimony-user-img"><img src="{{ asset('site/assets/img/testimonies/user.png') }}" alt="Leslie Cutter" /></div>
-                            <div class="testimony-user-details">
-                                <div class="testimony-user-name">Leslie Cutter</div>
-                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>
-                            </div><a class="testimony-user-link" href="javascript:"><img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
+                    @foreach($testimony as $tes)
+                        <div class="testimony">
+                            <div class="testimony-text">{{ $tes->description }}</div>
+                            <div class="testimony-user">
+                                <div class="testimony-user-img">
+                                    <img src="{{ showImg($tes->image) }}" alt="{{ $tes->name }}" />
+                                </div>
+                                <div class="testimony-user-details">
+                                    <div class="testimony-user-name">{{ $tes->name }}</div>
+                                    <div class="testimony-user-title">{{ $tes->link }}</div>
+                                </div><a class="testimony-user-link" href="javascript:">
+                                    <img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="testimony">
-                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed
-                            the courses</div>
-                        <div class="testimony-user">
-                            <div class="testimony-user-img"><img src="{{ asset('site/assets/img/testimonies/user.png') }}" alt="Leslie Cutter" /></div>
-                            <div class="testimony-user-details">
-                                <div class="testimony-user-name">Leslie Cutter</div>
-                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>
-                            </div><a class="testimony-user-link" href="javascript:"><img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
-                        </div>
-                    </div>
-                    <div class="testimony">
-                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed
-                            the courses</div>
-                        <div class="testimony-user">
-                            <div class="testimony-user-img"><img src="{{ asset('site/assets/img/testimonies/user.png') }}" alt="Leslie Cutter" /></div>
-                            <div class="testimony-user-details">
-                                <div class="testimony-user-name">Leslie Cutter</div>
-                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>
-                            </div><a class="testimony-user-link" href="javascript:"><img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
-                        </div>
-                    </div>
-                    <div class="testimony">
-                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed
-                            the courses</div>
-                        <div class="testimony-user">
-                            <div class="testimony-user-img"><img src="{{ asset('site/assets/img/testimonies/user.png') }}" alt="Leslie Cutter" /></div>
-                            <div class="testimony-user-details">
-                                <div class="testimony-user-name">Leslie Cutter</div>
-                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>
-                            </div><a class="testimony-user-link" href="javascript:"><img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
-                        </div>
-                    </div>
-                    <div class="testimony">
-                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed
-                            the courses</div>
-                        <div class="testimony-user">
-                            <div class="testimony-user-img"><img src="{{ asset('site/assets/img/testimonies/user.png') }}" alt="Leslie Cutter" /></div>
-                            <div class="testimony-user-details">
-                                <div class="testimony-user-name">Leslie Cutter</div>
-                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>
-                            </div><a class="testimony-user-link" href="javascript:"><img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
-                        </div>
-                    </div>
-                    <div class="testimony">
-                        <div class="testimony-text">With Davtonlearn, when new people are coming on board, we assign them the training, they take it on their own time, and it's very convenient for everyone. Plus we have records of what people have taken and if they've completed
-                            the courses</div>
-                        <div class="testimony-user">
-                            <div class="testimony-user-img"><img src="{{ asset('site/assets/img/testimonies/user.png') }}" alt="Leslie Cutter" /></div>
-                            <div class="testimony-user-details">
-                                <div class="testimony-user-name">Leslie Cutter</div>
-                                <div class="testimony-user-title">Media communications specialist at Anonymous Ltd.</div>
-                            </div><a class="testimony-user-link" href="javascript:"><img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
                 <div class="scroll-slider" data-target=".testimony-wrapper">
                     <div class="scroll-slider-track"></div>

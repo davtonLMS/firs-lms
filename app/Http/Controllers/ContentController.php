@@ -48,6 +48,9 @@ class ContentController extends Controller
     {
         try
         {
+            $this->data['testimony'] = Content::where('type','testimony')->orderBy('order','asc')->get();
+
+
             return view('site.partner')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
