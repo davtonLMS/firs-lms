@@ -58,7 +58,7 @@
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center" style="background: #611f69">
                         <div class="reason-img mb-5 mb-md-2 mt-md-5"><img width="250" src="{{ asset('site/assets/img/startups.png') }}" alt="Launch in a snap" /></div>
                         <div class="reason-title text-white">Davtonlms for<br> Startups</div>
-                        <div class="text-white font-18">Upload content, invite users, and start tracking results just in one day. Seriously.</div>
+                        <div class="text-white font-18">We help growing companies scale through and manage employee training and development. We focus on developing your employees while you focus on your company's growth.</div>
                         <a href="{{ url('signup') }}" class="font-20 mt-3 text-white"><i class="ion-ios-arrow-dropright-circle"></i> Learn More</a>
                     </div>
                 </div>
@@ -66,7 +66,7 @@
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center" style="background: #aaa9ed">
                         <div class="reason-img mb-5 mb-md-2 mt-md-5"><img width="270" src="{{ asset('site/assets/img/sme.jpg') }}" alt="Dedicated tech support" /></div>
                         <div class="reason-title text-dark">Davtonlms for<br> SMEs</div>
-                        <div class="text-dark font-18">Support experts are ready to help you over the phone, email, or live chat. 83% of cases get resolved in 2 hours.</div>
+                        <div class="text-dark font-18">Our integration and unique features will help your growing business deliver best-in-class learning experiences tied towards your company's goals.</div>
                         <a href="{{ url('signup') }}" class="font-20 mt-3 text-dark"><i class="ion-ios-arrow-dropright-circle"></i> Learn More</a>
                     </div>
                 </div>
@@ -74,7 +74,7 @@
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center" style="background: #cddcbf">
                         <div class="reason-img mb-5 mb-md-2 mt-md-5"><img width="250" src="{{ asset('site/assets/img/large_org.jpg') }}" alt="Mobile learning" /></div>
                         <div class="reason-title text-dark">Davtonlms for<br> Large Organisations</div>
-                        <div class="text-dark font-18">Learners can study when and where they want to, even offline, with native applications for iOS and Android.</div>
+                        <div class="text-dark font-18">We understand the challenges of dealing with a large workforce and this is why our learning platform uses self enrollment and insightful reporting to enable your employees learn with flexibility and minimal supervision and achieve a unified workflow.</div>
                         <a href="{{ url('signup') }}" class="font-20 mt-3 text-dark"><i class="ion-ios-arrow-dropright-circle"></i> Learn More</a>
                     </div>
                 </div>
@@ -89,13 +89,16 @@
                     <div class="flex-center">
                         <div class="flex-content">
                             <div class="heading text-primary mb-5">Leverage training to drive your business</div>
-                            <div class="sub-heading">Reports that make sense</div>
-                            <p>With 23 easy-to-read reports, you can quickly overview training results across all departments, or get in-depth data about each employee or content item. </p>
-                            <p class="mb-4">With 23 easy-to-read reports, you can quickly overview training results across all departments.</p><a class="text-primary" href="">Explore davtonlms now</a>
+{{--                            <div class="sub-heading">Reports that make sense</div>--}}
+                            <p>The learning experience aligns courses and training to the needs of your business. Acquisition of the necessary skills through courses that align with the business needs will help you achieve your business goals.</p>
+{{--                            <p class="mb-4">With 23 easy-to-read reports, you can quickly overview training results across all departments.</p>--}}
+                            <a class="text-primary" href="{{ url('signup') }}">Explore davtonlms now</a>
                         </div>
                     </div>
                 </div>
-                <div class="col-md-7"><img class="img-fluid" src="{{ asset('site/assets/img/screens/leverage.jpg') }}" alt="Leverage training to drive your business" /></div>
+                <div class="col-md-7">
+                    <img class="img-fluid" src="{{ asset('site/assets/img/screens/leverage.jpg') }}" alt="Leverage training to drive your business" />
+                </div>
             </div>
         </div>
     </div>
