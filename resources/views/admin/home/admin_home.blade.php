@@ -68,21 +68,23 @@
                                 </a>
                             </div>
 
-                            <div class="col-md-4 px-md-2 my-3">
-                                <a href="{{ url('') }}">
-                                    <div class="step-cards step-card--lime">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Users</p>
-                                            <p class="mb-0 text-white--dim">You have {{ $user_count ?? 0 }} registered users.</p>
-                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
-                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Users</button>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
+{{--                            <div class="col-md-4 px-md-2 my-3">--}}
+{{--                                <a href="{{ url('') }}">--}}
+{{--                                    <div class="step-cards step-card--lime">--}}
+{{--                                        <div class="px-3 pt-4 pb-2 position-relative">--}}
+{{--                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Users</p>--}}
+{{--                                            <p class="mb-0 text-white--dim">You have {{ $user_count ?? 0 }} registered users.</p>--}}
+{{--                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />--}}
+{{--                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Users</button>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </a>--}}
+{{--                            </div>--}}
+
+
 
                             <div class="col-md-4 px-md-2 my-3">
-                                <a href="{{ url('staff') }}">
+                                <a href="{{ url('staffs') }}">
                                     <div class="step-cards step-card--green">
                                         <div class="px-3 pt-4 pb-2 position-relative">
                                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Staff</p>
@@ -94,22 +96,22 @@
                                 </a>
                             </div>
 
-
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('transaction') }}">
+                                    <div class="step-cards step-card--purple">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Payment Transactions</p>
+                                            <img src="{{ asset('admin/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
+                                            <button class="btn btn-white mt-1 font-12 py-1">View Transactions</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
 
-                    <div class="col-md-4 px-md-2 my-3">
-                        <a href="{{ url('transaction') }}">
-                            <div class="step-cards step-card--purple">
-                                <div class="px-3 pt-4 pb-2 position-relative">
-                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Payment Transactions</p>
-                                    <img src="{{ asset('admin/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
-                                    <button class="btn btn-white mt-1 font-12 py-1">View Transactions</button>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+
 
                     <div class="col-md-4 px-md-2 my-3">
                         <a href="{{ url('reports') }}">

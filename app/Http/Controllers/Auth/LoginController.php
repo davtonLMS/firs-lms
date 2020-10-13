@@ -137,7 +137,7 @@ class LoginController extends Controller
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
-                        session(['success'=>'Login successful']);
+//                        session(['success'=>'Login successful']);
                         return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 

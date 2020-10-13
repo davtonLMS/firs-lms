@@ -57,6 +57,7 @@ class TransactionController extends Controller
             $this->data['sub_transaction'] = Transaction::orderBy('id','desc')
                 ->has('company')
                 ->has('plan')
+                ->has('subscription')
                 ->where('status_id',Status::getId('success'))
                 ->paginate($this->page_count);
 

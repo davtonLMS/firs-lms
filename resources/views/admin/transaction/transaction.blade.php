@@ -75,7 +75,7 @@
                                                 <td class="text-dark select-filter">
                                                     {{ $sub->company->name }}
                                                 </td>
-                                                <td class="text-dark select-filter">{!! $sub->plan->min_staff . ' - ' .$sub->plan->max_staff . '/' . money_price($sub->plan->annual_cost) !!} </td>
+                                                <td class="text-dark select-filter">{!! $sub->plan->min_staff . ' - ' .$sub->plan->max_staff . '/' . money_price($sub->cost) !!} </td>
                                                 <td class="text-dark">{!! money_price($sub->amount) !!}</td>
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($sub->created_at)) }}</td>
                                             </tr>
