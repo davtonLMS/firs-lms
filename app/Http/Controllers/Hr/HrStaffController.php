@@ -60,7 +60,10 @@ class HrStaffController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
+            $staff_role_id = Role::getId('staff');
+
             $this->data['staffs'] = User::where('company_id',$company->id)
+                ->where('role_id',$staff_role_id)
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
 
