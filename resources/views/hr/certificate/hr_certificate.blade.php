@@ -55,15 +55,15 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        <tr>
-                                            <td class="text-dark text-center">#</td>
-                                            <td class="text-dark">Full Name</td>
-                                            <td class="text-dark select-filter">Course Completed</td>
-                                            <td class="text-dark">Date Completed</td>
-                                            <td class="text-dark" style="min-width: 100px">
-                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">View Certificate</a>
-                                            </td>
-                                        </tr>
+{{--                                        <tr>--}}
+{{--                                            <td class="text-dark text-center">#</td>--}}
+{{--                                            <td class="text-dark">Full Name</td>--}}
+{{--                                            <td class="text-dark select-filter">Course Completed</td>--}}
+{{--                                            <td class="text-dark">Date Completed</td>--}}
+{{--                                            <td class="text-dark" style="min-width: 100px">--}}
+{{--                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">View Certificate</a>--}}
+{{--                                            </td>--}}
+{{--                                        </tr>--}}
                                         </tbody>
                                     </table>
                                 </div>
