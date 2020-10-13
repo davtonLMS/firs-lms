@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Davton Learn'),
+    'name' => env('APP_NAME', 'Davton LMS'),
 
     /*
     |--------------------------------------------------------------------------

@@ -118,7 +118,11 @@
 
 <footer style="position: fixed;top: 94vh;right: 5%">
     <div class="btn-group dropup help">
-        <button type="button" class="btn btn-green" data-toggle="dropdown" aria-expanded="false">
+        <button type="button" class="btn" style="
+                        color: #fff; background-color: {{ $company->color ?? '' }};
+                        border-color: {{ $company->color ?? '' }};
+                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+                    " data-toggle="dropdown" aria-expanded="false">
             <i class="fa fa-question-circle mr-3"></i>Get Help
         </button>
         <div class="dropdown-menu p-0 border-0" style="background: transparent;">

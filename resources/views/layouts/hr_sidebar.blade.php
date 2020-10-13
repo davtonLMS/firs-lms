@@ -93,13 +93,17 @@
             </a>
         </li>
 
-{{--        <li>--}}
-{{--            <a href="{{ url('logout') }}">--}}
-{{--                <img src="{{ asset('hr/img/logout.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Log Out--}}
-{{--            </a>--}}
-{{--        </li>--}}
 
-        <button type="button" class="btn btn-green px-4 position-relative support_button"><img src="{{ asset('hr/img/question.png') }}" class="img-fluid"> Support</button>
+        <button type="button"
+                class="btn px-4 position-relative support_button"
+                style="
+                    color: #fff; background-color: {{ $company->color ?? '' }};
+                    border-color: {{ $company->color ?? '' }};
+                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
+                    ">
+            <img src="{{ asset('hr/img/question.png') }}" class="img-fluid">
+            Support
+        </button>
 
         <div class="support-links pt-4 none">
 

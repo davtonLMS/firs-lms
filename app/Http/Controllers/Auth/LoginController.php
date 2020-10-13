@@ -191,7 +191,7 @@ class LoginController extends Controller
 
 
 
-            session(['success'=>'Login successful']);
+//            session(['success'=>'Login successful']);
 
             return $this->sendLoginResponse($request);
         } else {

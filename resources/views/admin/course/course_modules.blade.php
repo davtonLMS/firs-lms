@@ -69,7 +69,7 @@
                                 <div class="card--dashboard">
                                 <div class="px-4 py-5 mt-5 text-center d-nones">
                                     <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
-                                    <p class="mb-0 mt-3 font-weight-light font-13">You currently have no modules at the moments.</p>
+                                    <p class="mb-0 mt-3 font-weight-light font-13">You currently have no modules at the moment.</p>
                                     <p class="mb-0 font-weight-light font-13">Click “Add New Module” to create new module.</p>
 
                                     <a href="#" data-toggle="modal" data-target="#add_module" class="btn font-13 btn-green py-1 text-white">Add New Module</a>

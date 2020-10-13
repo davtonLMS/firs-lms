@@ -50,8 +50,8 @@
                         <div class="card--dashboard">
                             <div class="px-4 py-5 mt-5 text-center d-nones">
                                 <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
-                                <p class="mb-0 mt-3 font-weight-light font-13">You currently have no webinar at the moments.</p>
-                                <p class="mb-0 font-weight-light font-13">Click “Create Webinar to create new departments.</p>
+                                <p class="mb-0 mt-3 font-weight-light font-13">You currently have no webinar at the moment.</p>
+                                <p class="mb-0 font-weight-light font-13">Click “Create Webinar" to create a new webinar.</p>
 
                                 <button type="button" class="btn btn-green my-4" data-toggle="modal" data-target="#compose">Create Webinar</button>
                             </div>

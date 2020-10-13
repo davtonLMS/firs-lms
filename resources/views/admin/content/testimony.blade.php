@@ -48,8 +48,8 @@
                     <div class="card--dashboard">
 {{--                        <div class="px-4 py-5 mt-5 text-center d-none">--}}
 {{--                            <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />--}}
-{{--                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no department at the moments.</p>--}}
-{{--                            <p class="mb-0 font-weight-light font-13">Click “Add New Department” to create new departments.</p>--}}
+{{--                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no department at the moment.</p>--}}
+{{--                            <p class="mb-0 font-weight-light font-13">Click “Add New Department” to create a new department.</p>--}}
 
 {{--                            <button type="button" class="btn btn-green my-4" data-toggle="modal" data-target="#dept-modal">Add New Department</button>--}}
 {{--                        </div>--}}

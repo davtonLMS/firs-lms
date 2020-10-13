@@ -166,7 +166,7 @@ class PaymentController extends Controller
                 $this->setFreeSubscription($transaction);
 
                 $data['payment_status'] = true;
-                $data['msg']  = "Your card has been added successfully and you can start using the platform \n";
+                $data['msg']  = "Your card has been added successfully and you can start using the platform. \n";
                 $data['msg'] .= " A mail will be sent to you soon. Please click the button below to continue";
             } else {
                 $data['status'] = 'Transaction Approved!';
