@@ -381,7 +381,7 @@
                                                     <option selected value="annual">Annually</option>
                                                 </select>
                                                 <select name="currency" class="form-control pricing-select curr border-left font-16 font-weight-500 pt-0" id="currency">
-{{--                                                    <option value="1">USD</option>--}}
+                                                    <option value="usd">USD</option>
 {{--                                                    <option value="2">CAD</option>--}}
                                                     <option selected value="ngn">NGN</option>
                                                 </select>
