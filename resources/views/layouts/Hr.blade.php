@@ -43,8 +43,6 @@
         </style>
     @endif
 
-
-
     @if(isset($preview_page) && $preview_page == 'yes')
         <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />
     @endif

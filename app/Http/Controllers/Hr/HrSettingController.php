@@ -231,7 +231,7 @@ class HrSettingController extends Controller
                      $mail->subject = 'Welcome to '.getConfig('app.name');
                      $mail->to = $user->email;
 
-                     $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
+                     $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
                      $msg = Emailcontent::getContent('add-hr');
                      $msg = str_replace('{{name}}', $user->firstname, $msg);

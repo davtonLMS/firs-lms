@@ -97,7 +97,7 @@ class EmailSeeder extends Seeder
 
 
         $content = 'Hello {{name}},<br><br>';
-        $content .= "You have just been onboarded on {{url}} as an HR, see find details below...<br><br>";
+        $content .= "You have just been onboarded on {{url}} as an HR, find details below...<br><br>";
         $content .= 'Email: <b>{{email}}</b><br>';
         $content .= 'Password: <b>{{password}}</b><br>';
 

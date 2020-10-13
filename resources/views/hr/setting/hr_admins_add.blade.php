@@ -4,6 +4,8 @@
     <div id="content">
 
 
+
+
         <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
             <div class="container-fluid">
                 <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
@@ -34,7 +36,7 @@
                 <div class="card--dashboard">
                     <div class="px-4 pt-4">
 {{--                        <h5 class="font-weight-bold">Adeyemi Inc.  Admin</h5>--}}
-                        <p class="small">You can invite a new user to access your DavtonLearn LMS account. Only give access to people you trust, since users can see your information and other users data. Learn more about all user types and what they can do.</p>
+                        <p class="small">You can invite a new user to access your DavtonLMS account. Only give access to people you trust, since users can see your information and other users data. Learn more about all user types and what they can do.</p>
                     </div>
                     <hr class="my-0" />
                     <div class="px-4">
@@ -71,7 +73,7 @@
 
                                     <div class="form-row">
                                         <div class="form-group col-lg-10">
-                                            <select name="access_id[]" id="" class="select2" multiple style="width:100%" >
+                                            <select name="access_id[]" id="" class="select2" multiple style="width:100%" data-placeholder="Assign access points here">
                                                 <option value="">Please select</option>
                                                 @foreach($access as $item)
                                                     <option
@@ -99,46 +101,7 @@
 
                     </div>
 
-                    <div class="p-4 row">
-                        <div class="col-lg-8">
-                            <div class="border border-bottom-0 rounded">
-                                <div class="p-3 border-bottom d-flex flex-column flex-lg-row">
-                                    <div class="col-lg-8 px-md-0">
-                                        <p class="small mb-0">Meristem • Hr.meristem@gmail.com</p>
-                                        <p class="small text-muted mb-2">Owner</p>
-                                    </div>
 
-                                    <div class="col-lg-4 px-md-0">
-                                        <a href="admin_profile.html" class="btn btn- btn-outline-dark float-md-right font-12" type="button">Manage your profile </a>
-                                    </div>
-                                </div>
-
-
-                                <div class="p-3 border-bottom d-flex flex-column flex-lg-row">
-                                    <div class="col-lg-8 col-8 px-md-0">
-                                        <p class="small mb-0">Meristem • Hr.meristem@gmail.com</p>
-                                        <p class="small text-muted mb-2">Hr</p>
-                                    </div>
-                                    <div class="col-lg-4 col-12 px-0 position-relative">
-                                        <button class="btn btn-sm btn-success font-12 py-0 admin--btn" type="button">Active</button>
-                                        <button class="btn btn- btn-danger float-md-right font-12" type="button">De-Activate User</button>
-                                    </div>
-
-                                </div>
-                                <div class="p-3 border-bottom d-flex flex-column flex-lg-row">
-                                    <div class="col-lg-8 col-8 px-0">
-                                        <p class="small mb-0">Meristem • johnDoe.meristem@gmail.com</p>
-
-                                        <p class="small text-muted mb-2">Reviewer</p>
-                                    </div>
-                                    <div class="col-lg-4 col-12 px-0 position-relative">
-                                        <button class="btn btn-sm btn-success font-12 py-0 admin--btn" type="button">Active</button>
-                                        <button class="btn btn- btn-danger float-md-right font-12" type="button">De-Activate User</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
