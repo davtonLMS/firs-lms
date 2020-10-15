@@ -112,13 +112,12 @@
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_staff_to_group" data-id="{{ $sta->id }}">Assign Staff to Group</a>
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff" data-id="{{ $sta->id }}">Assign Course</a>
                                                         <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>
-
                                                         @if(is_object($sta->status))
                                                             @if($sta->status->slug == 'inactive')
                                                                 <a class="dropdown-item font-12" href="{{ url('hr/staff/enable/'.$sta->id) }}" onclick="return confirm('Are you sure')">Enable Staff </a>
+                                                            @else
+                                                                <a class="dropdown-item font-12" href="{{ url('hr/staff/disable/'.$sta->id) }}" onclick="return confirm('Are you sure')">Disable Staff </a>
                                                             @endif
-                                                        @else
-                                                            <a class="dropdown-item font-12" href="{{ url('hr/staff/disable/'.$sta->id) }}" onclick="return confirm('Are you sure')">Disable </a>
                                                         @endif
                                                         <a class="dropdown-item font-12" href="{{ url('delete/users/'.$sta->id) }}" onclick="return confirm('Are you sure')">Delete </a>
                                                     </div>
@@ -238,18 +237,6 @@
         </div>
     </div>
 
-    <div aria-hidden="true" class="onboarding-modal modal fade animated" id="acc_details" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content text-center">
-                <button aria-label="Close" class="close text-right pr-2" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-                <div class="onboarding-content with-radient px-3">
-                    <ul class="list-unstyled">
-                        <li class="font-weight-bold text-left text-green my-2"><a href="#">Sign Out</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
 
 
     <!-- Learning Group Modal -->
@@ -290,7 +277,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Edit Learning Group</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                 </div>
                 <div class="modal-body">
                     <form>
@@ -368,7 +355,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Add a Single Staff Member</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                 </div>
                 <div class="modal-body">
                     <form action="{{ url('hr/staff/add') }}" method="post">
@@ -435,7 +422,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Staff Detail</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal"/></span> </button>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                 </div>
                 <div class="modal-body">
                     <form>
@@ -512,7 +499,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Add Staff to Company</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
                     <form>
@@ -542,7 +529,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
                     <form action="{{ url('/hr/assignstafftocourse') }}" method="post">
@@ -610,7 +597,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Assign Staff to Group</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
                     <form action="{{ url('hr/assignstafftogroup') }}" method="post">

@@ -125,7 +125,7 @@
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Add Module</h6>
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
-                            <img src="img/modal_cancel.svg" alt="close modal"/></span>
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span>
                     </button>
                 </div>
                 <div class="modal-body">

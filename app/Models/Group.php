@@ -17,6 +17,11 @@ class Group extends Model  {
         return $this->hasMany('App\Models\Group_staff');
     }
 
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
+
     public function course()
     {
         return $this->hasMany('App\Models\Course_group');

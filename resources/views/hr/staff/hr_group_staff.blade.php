@@ -124,7 +124,7 @@
                                 <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important">
                                     <option  disabled>Select Staff</option>
                                     @foreach($allstaff as $all)
-                                    <option value="{{ $all->user->id }}">{{ $all->user->firstname.' '.$all->user->lastname }}</option>
+                                    <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -139,43 +139,4 @@
     </div>
     <!-- Assign Staff Modal End -->
 
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    @endsection
+@endsection

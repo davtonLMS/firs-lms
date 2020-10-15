@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\CourseController;
 use App\Http\Controllers\Admin\HomeController;
+use App\Http\Controllers\Admin\LearningGroupController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\StaffController;
@@ -73,6 +74,19 @@ Route::middleware(['auth','role'])->group(function () {
 
     //STAFF
     Route::any('staffs', [StaffController::class,'index']);
+    Route::any('staff/report/{id}', [StaffController::class,'report']);
+    Route::any('staff/disable/{id}', [StaffController::class,'disableStaff']);
+    Route::any('staff/enable/{id}', [StaffController::class,'enableStaff']);
+    Route::post('staff/edit', [StaffController::class,'editStaff']);
+
+
+    //learning group
+    Route::post('learninggroup/add', [LearningGroupController::class,'addLearningGroup']);
+    Route::get('group/disable/{id}', [LearningGroupController::class, 'disableGroup']);
+    Route::get('group/enable/{id}', [LearningGroupController::class, 'enableGroup']);
+    Route::any('group/report/{id}', [LearningGroupController::class, 'groupReport'] );
+    Route::any('group/staff/{id}',  [LearningGroupController::class, 'groupStaff']);
+
 
     //COURSES
     Route::any('courses', [CourseController::class,'index']);

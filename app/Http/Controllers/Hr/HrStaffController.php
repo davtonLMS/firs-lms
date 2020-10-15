@@ -56,8 +56,6 @@ class HrStaffController extends Controller
     {
         try {
 
-//            checkSubscription($request, 'home');
-
             $this->data['company'] = $company = $request->tenant;
 
             $staff_role_id = Role::getId('staff');
@@ -130,9 +128,6 @@ class HrStaffController extends Controller
                 'lastname' => 'required',
                 'gender_id' => 'required',
                 'department_id' => 'required',
-//                'staff_id' => 'required',
-//                'staff_phone' => 'required',
-//                'staff_level' => 'required',
             ]);
             if ($validator->fails()) {
 
@@ -152,6 +147,7 @@ class HrStaffController extends Controller
             $staff_id = $request->input('staff_id') ?? '';
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
+            $active_status_id = Status::getId('active');
 
             //check if email exists in database
             $user_exist = User::where('email',$email)->first();
@@ -182,6 +178,7 @@ class HrStaffController extends Controller
                 $user->stafflevel = $staff_level;
                 $user->role_id = Role::getId('staff');
                 $user->email_verified_at = date('Y-m-d');
+                $user->status_id = $active_status_id;
                 $user->password = Hash::make($password);
                 $user->save();
 
@@ -228,6 +225,7 @@ class HrStaffController extends Controller
             $gender_female = Gender::where('name','Female')->first();
 
             $staff_role_id = Role::getId('staff');
+            $active_status_id = Status::getId('active');
             $today = date('Y-m-d');
             $mail_template = Emailcontent::getContent('welcome-staff');
 
@@ -276,6 +274,7 @@ class HrStaffController extends Controller
                                             $user->phone = $staff_phone;
                                             $user->role_id = $staff_role_id;
                                             $user->email_verified_at = $today;
+                                            $user->status_id = $active_status_id;
                                             $user->password = Hash::make($password);
                                             $user->save();
 

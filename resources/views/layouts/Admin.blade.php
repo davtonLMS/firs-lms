@@ -401,7 +401,7 @@
         </script>
     @endif
 
-    @if(isset($course_report_page) && $course_report_page = 'yes')
+    @if(isset($course_report_page) && $course_report_page == 'yes')
         <script>
             var color = "20A354"
 
@@ -463,6 +463,66 @@
                         animateScale: true
                     }
                 }
+            });
+        </script>
+    @endif
+
+    @if(isset($staffpage) && $staffpage == 'yes')
+        <script>
+            $(document).ready(function (){
+                $('.adminEditStaff').click(function() {
+                    var user_id = $(this).attr("data-uid");
+                    var company_id = $(this).attr("data-cid");
+                    var gender_id = $(this).attr("data-gid");
+
+                    var url = "{{ url('api/company/userdepartment') }}" + "/" + user_id
+
+                    //get and set gender options
+                    $.get( "{{ url('api/get/gender') }}", function( data ) {
+                        var appendGender = '';
+                        $.each(data.data, function(i,o){
+                            if(o.id == gender_id)
+                            {
+                                appendGender += '<option selected value="'+o.id+'">'+o.name+'</option>';
+                            } else {
+                                appendGender += '<option value="'+o.id+'">'+o.name+'</option>';
+                            }
+                        });
+
+                        $('#genders').append(appendGender);
+                    }, "json" );
+
+
+                    //get departments
+                    $.get( url, function( data ) {
+                        // console.log(data)
+                        var user = data.data.user
+                        var toAppend = '';
+                        $.each(data.data.department, function(i,o){
+                            if(o.id == user.department_id)
+                            {
+                                toAppend += '<option selected value="'+o.id+'">'+o.name+'</option>';
+                            } else {
+                                toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
+                            }
+                        });
+
+                        $('#departments').append(toAppend);
+
+                        //append user details
+                        $('#fname').val(user.firstname);
+                        $('#lname').val(user.lastname);
+                        $('#email').val(user.email);
+                        $('#uid').val(user.id);
+                        $('#sid').val(user.staffid);
+                        $('#sph').val(user.phone);
+                        $('#staff_level').val(user.stafflevel);
+                    }, "json" );
+
+
+                    $('#edit-single-staff').modal('show');
+                    $('#edit-single-staff').modal('show');
+                });
             });
         </script>
     @endif

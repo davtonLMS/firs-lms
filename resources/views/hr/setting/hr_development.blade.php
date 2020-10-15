@@ -92,7 +92,7 @@
                     <h6 class="modal-title text-center mx-auto">Create Request</h6>
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">
-                            <img src="img/modal_cancel.svg" alt="close modal"/>
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
                         </span>
                     </button>
                 </div>
