@@ -62,6 +62,15 @@ class StatusSeeder extends Seeder
             ]);
         }
 
+        $exist = Status::where('slug','unpaid')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Unpaid',
+                'slug' => 'unpaid',
+                'group' => 'txn'
+            ]);
+        }
+
         $exist = Status::where('slug','failed')->first();
         if(!is_object($exist)){
             DB::table('status')->insert([

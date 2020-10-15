@@ -17,4 +17,9 @@ class Subscription extends Model  {
         return $this->belongsTo('App\Models\Plan');
     }
 
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
+
 }

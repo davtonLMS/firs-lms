@@ -374,7 +374,7 @@
                                                         <span class="fa fa-user-friends"></span>
                                                     </span>
                                                 </span>
-                                                <input id="staff-size" class="form-control font-16 font-weight-500" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" onkeypress='validate(event)' style="height: 42px" required/>
+                                                <input id="staff-size" name="staff_count" class="form-control font-16 font-weight-500" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" onkeypress='validate(event)' style="height: 42px" required/>
                                                 <select name="frequency" class="form-control pricing-select border-left font-16 font-weight-500" id="payment-plan" style="line-height: 27px">
                                                     <option value="quarter">Quarterly</option>
                                                     <option value="biannual">Biannually</option>

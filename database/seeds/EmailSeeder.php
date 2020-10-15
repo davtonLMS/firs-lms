@@ -101,7 +101,7 @@ class EmailSeeder extends Seeder
         $content .= 'Email: <b>{{email}}</b><br>';
         $content .= 'Password: <b>{{password}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','add-hr')->first();
+        $exist = Emailcontent::where('slug','add-hr')->first();
         if(!is_object($exist)){
             DB::table('emailcontent')->insert([
                 'name' => 'Add HR',
@@ -109,6 +109,24 @@ class EmailSeeder extends Seeder
                 'content'=>$content,
             ]);
         }
+
+        $content = "<p>Hello {{name}},<br><br>";
+        $content .= "Thank you for choosing us. We appreciate you</p> ";
+        $content .= "<p>As a courtesy reminder, please be informed that there is a pending renewal for your subscription in the next {{days}} day(s).<br><br> See details below...</p>";
+        $content .= 'Due Date: <b>{{duedate}}</b><br>';
+        $content .= 'Amount Due: <b>{{amount}}</b><br>';
+        $content .= 'Plan Count: <b>{{staff_count}}</b><br>';
+
+        $exist = Emailcontent::where('slug','invoice-notification')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Invoice Notification',
+                'slug' => 'invoice-notification',
+                'content'=>$content,
+            ]);
+        }
+
+
 
     }
 }

@@ -108,7 +108,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/quiz/{id}', [QuizController::class,'index']);
     Route::any('course/staff/{id}', [CourseController::class,'addcontent']);
     Route::any('course/edit/{id}', [CourseController::class,'edit']);
-    Route::any('course/delete/{id}', [CourseController::class,'addcontent']);
+    Route::any('course/delete/{id}', [CourseController::class,'delete']);
 
 
 
