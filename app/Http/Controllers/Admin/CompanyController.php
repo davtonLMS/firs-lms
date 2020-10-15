@@ -48,6 +48,7 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Companies';
+            $this->data['company_page'] = 'yes';
 
             $this->data['companies'] = Company::orderBy('id','desc')->paginate($this->page_count);
 
@@ -121,6 +122,46 @@ class CompanyController extends Controller
             }
 
             return view('admin.company.company')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function edit(Request $request)
+    {
+        try
+        {
+                //add company
+                $name = $request->input('name');
+                $email = $request->input('email');
+                $phone = $request->input('phone');
+                $company_id = $request->input('company_id');
+
+                $email_exist = User::where('email',$email)
+                    ->where('company_id','!=',$company_id)
+                    ->first();
+
+                if(is_object($email_exist))
+                {
+                    session(['error'=>'Email exist, please use another email']);
+                    return redirect('company');
+                }
+                //insert company
+                $company = Company::find($company_id);
+
+                $company->name = $name;
+                $company->slug = Str::slug($name);
+                $company->email = $email;
+                $company->phone = $phone;
+                $company->save();
+
+                if($company){
+                    session(['success'=>'Company edited successfully!']);
+                } else {
+                    session(['error'=>'Unable to edit company']);
+                }
+
+                return redirect('company');
         } catch (\Exception $e){
             throw new PageException($e);
         }

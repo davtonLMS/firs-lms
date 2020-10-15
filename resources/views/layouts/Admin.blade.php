@@ -468,94 +468,135 @@
     @endif
 
     @if(isset($staffpage) && $staffpage == 'yes')
-        <script>
-            $(document).ready(function (){
-                $('.adminEditStaff').click(function() {
-                    var user_id = $(this).attr("data-uid");
-                    var company_id = $(this).attr("data-cid");
-                    var gender_id = $(this).attr("data-gid");
+            <script>
+                $(document).ready(function (){
+                    $('.adminEditStaff').click(function() {
+                        var user_id = $(this).attr("data-uid");
+                        var company_id = $(this).attr("data-cid");
+                        var gender_id = $(this).attr("data-gid");
 
-                    var url = "{{ url('api/company/userdepartment') }}" + "/" + user_id
+                        var url = "{{ url('api/company/userdepartment') }}" + "/" + user_id
 
-                    //get and set gender options
-                    $.get( "{{ url('api/get/gender') }}", function( data ) {
-                        var appendGender = '';
-                        $.each(data.data, function(i,o){
-                            if(o.id == gender_id)
-                            {
-                                appendGender += '<option selected value="'+o.id+'">'+o.name+'</option>';
-                            } else {
-                                appendGender += '<option value="'+o.id+'">'+o.name+'</option>';
-                            }
-                        });
+                        //get and set gender options
+                        $.get( "{{ url('api/get/gender') }}", function( data ) {
+                            var appendGender = '';
+                            $.each(data.data, function(i,o){
+                                if(o.id == gender_id)
+                                {
+                                    appendGender += '<option selected value="'+o.id+'">'+o.name+'</option>';
+                                } else {
+                                    appendGender += '<option value="'+o.id+'">'+o.name+'</option>';
+                                }
+                            });
 
-                        $('#genders').append(appendGender);
-                    }, "json" );
+                            $('#genders').append(appendGender);
+                        }, "json" );
 
 
-                    //get departments
-                    $.get( url, function( data ) {
-                        // console.log(data)
-                        var user = data.data.user
-                        var toAppend = '';
-                        $.each(data.data.department, function(i,o){
-                            if(o.id == user.department_id)
-                            {
-                                toAppend += '<option selected value="'+o.id+'">'+o.name+'</option>';
-                            } else {
+                        //get departments
+                        $.get( url, function( data ) {
+                            // console.log(data)
+                            var user = data.data.user
+                            var toAppend = '';
+                            $.each(data.data.department, function(i,o){
+                                if(o.id == user.department_id)
+                                {
+                                    toAppend += '<option selected value="'+o.id+'">'+o.name+'</option>';
+                                } else {
+                                    toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
+                                }
+                            });
+
+                            $('#departments').append(toAppend);
+
+                            //append user details
+                            $('#fname').val(user.firstname);
+                            $('#lname').val(user.lastname);
+                            $('#email').val(user.email);
+                            $('#uid').val(user.id);
+                            $('#sid').val(user.staffid);
+                            $('#sph').val(user.phone);
+                            $('#staff_level').val(user.stafflevel);
+                        }, "json" );
+
+
+                        $('#edit-single-staff').modal('show');
+                    });
+
+
+                    $('.adminEditGroup').click(function() {
+                        var group_id = $(this).attr("data-id");
+                        var groupname = $(this).attr("data-groupname");
+
+                        $('#groupId').val(group_id);
+                        $('#groupName').val(groupname);
+
+                        $('#edit-staff-group').modal('show');
+                    });
+
+                    $('.adminGroupAssignCourse').click(function() {
+                        var group_id = $(this).attr("data-id");
+                        var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
+
+                        //get courses
+                        $.get( url, function( data ) {
+                            // console.log(data)
+                            var toAppend = '';
+                            $.each(data.data, function(i,o){
                                 toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
-                            }
-                        });
+                            });
 
-                        $('#departments').append(toAppend);
+                            $('#adminAssignCourse').append(toAppend);
 
-                        //append user details
-                        $('#fname').val(user.firstname);
-                        $('#lname').val(user.lastname);
-                        $('#email').val(user.email);
-                        $('#uid').val(user.id);
-                        $('#sid').val(user.staffid);
-                        $('#sph').val(user.phone);
-                        $('#staff_level').val(user.stafflevel);
-                    }, "json" );
+                            $('#groupIdCourse').val(group_id);
+                        }, "json" );
 
 
-                    $('#edit-single-staff').modal('show');
+                        $('#assign_course_to_staff_group').modal('show');
+                    });
                 });
+            </script>
+        @endif
 
+    @if(isset($company_page) && $company_page == 'yes')
+            <script>
+                $(document).ready(function (){
+                    $('.adminEditCompany').click(function() {
+                        var id = $(this).attr("data-id");
+                        var name = $(this).attr("data-name");
+                        var email = $(this).attr("data-email");
+                        var phone = $(this).attr("data-phone");
 
-                $('.adminEditGroup').click(function() {
-                    var group_id = $(this).attr("data-id");
-                    var groupname = $(this).attr("data-groupname");
+                        $('#com_id').val(id);
+                        $('#com_name').val(name);
+                        $('#com_email').val(email);
+                        $('#com_phone').val(phone);
 
-                    $('#groupId').val(group_id);
-                    $('#groupName').val(groupname);
+                        $('#edit-company').modal('show');
+                    });
 
-                    $('#edit-staff-group').modal('show');
-                });
+                    $('.adminGroupAssignCourse').click(function() {
+                        var group_id = $(this).attr("data-id");
+                        var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
 
-                $('.adminGroupAssignCourse').click(function() {
-                    var group_id = $(this).attr("data-id");
-                    var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
-
-                    //get courses
-                    $.get( url, function( data ) {
-                        // console.log(data)
-                        var toAppend = '';
-                        $.each(data.data, function(i,o){
+                        //get courses
+                        $.get( url, function( data ) {
+                            // console.log(data)
+                            var toAppend = '';
+                            $.each(data.data, function(i,o){
                                 toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
-                        });
+                            });
 
-                        $('#adminAssignCourse').append(toAppend);
+                            $('#adminAssignCourse').append(toAppend);
 
-                        $('#groupIdCourse').val(group_id);
-                    }, "json" );
+                            $('#groupIdCourse').val(group_id);
+                        }, "json" );
 
 
-                    $('#assign_course_to_staff_group').modal('show');
+                        $('#assign_course_to_staff_group').modal('show');
+                    });
                 });
-            });
-        </script>
+            </script>
     @endif
 
     </body>

@@ -57,6 +57,7 @@ Route::middleware(['auth','role'])->group(function () {
 
     //COMPANIES
     Route::any('company',  [CompanyController::class,'index']);
+    Route::post('company/edit',  [CompanyController::class,'edit']);
     Route::any('company/reports/{id}', [CompanyController::class,'reports']);
     Route::any('company/leaderboard/{id}', [CompanyController::class,'leaderboard']);
     Route::any('company/staff/{id}', [CompanyController::class,'staff']);

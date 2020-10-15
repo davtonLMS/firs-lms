@@ -100,7 +100,7 @@
                                             </td>
                                             <td>{{ date('Y-m-d', strtotime($com->created_at)) }}</td>
                                         <td>
-                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#edit-company">View Detail</button>
+                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline adminEditCompany" data-name="{{ $com->name }}" data-id="{{ $com->id }}" data-email="{{ $com->email }}" data-phone="{{ $com->phone }}">View Detail</button>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
@@ -135,20 +135,6 @@
                 </div>
             </div>
 
-
-            <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="acc_details" role="dialog" tabindex="-1">
-                <div class="modal-dialog modal-right" role="document">
-                    <div class="modal-content text-center">
-                        <button aria-label="Close" class="close text-right pr-2" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-                        <div class="onboarding-content with-radient px-3">
-
-                            <ul class="list-unstyled">
-                                <li class="font-weight-bold text-left text-green my-2"><a href="#">Sign Out</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <!-- Comapny Modal -->
             <div class="modal fade" id="dept-modal" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
@@ -203,27 +189,25 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form>
-
+                            <form action="{{ url('company/edit') }}" method="post">
+                                @csrf
                                 <div class="form-group col-lg-12">
                                     <label class="font-12">Company Name</label>
-                                    <input id="departmentModalInput" type="text" placeholder="Company Name" class="form-control view font-12" value="Company Name">
+                                    <input id="com_id" name="company_id" type="hidden"  value="">
+                                    <input id="com_name" name="name" type="text" class="form-control view font-12" value="">
                                 </div>
                                 <div class="form-group col-lg-12">
                                     <label class="font-12">Company Email</label>
-                                    <input id="departmentModalInput" type="text" placeholder="Company Email" class="form-control view font-12" value="Company Email">
+                                    <input id="com_email" name="email" type="text" class="form-control view font-12" value="">
                                 </div>
                                 <div class="form-group col-lg-12">
                                     <label class="font-12">Contact No</label>
-                                    <input id="departmentModalInput" type="text" placeholder="Contact No" class="form-control view font-12" value="Contact No">
+                                    <input id="com_phone" name="phone" type="text" class="form-control view font-12" value="">
                                 </div>
 
                                 <div class="row mt-5">
                                     <div class="col-lg-3 ml-auto mx-0" id="edit">
-                                        <button type="button" class="btn btn-success btn-block">Edit</button>
-                                    </div>
-                                    <div class="col-lg-3 ml-auto mx-0" id="submit" style="display: none;">
-                                        <button type="button" class="btn btn-success btn-block">Submit</button>
+                                        <button type="submit" class="btn btn-success btn-block">Edit</button>
                                     </div>
                                 </div>
                             </form>
