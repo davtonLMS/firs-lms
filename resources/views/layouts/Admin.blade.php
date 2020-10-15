@@ -521,7 +521,17 @@
 
 
                     $('#edit-single-staff').modal('show');
-                    $('#edit-single-staff').modal('show');
+                });
+
+
+                $('.adminEditGroup').click(function() {
+                    var group_id = $(this).attr("data-id");
+                    var groupname = $(this).attr("data-groupname");
+
+                    $('#groupId').val(group_id);
+                    $('#groupName').val(groupname);
+
+                    $('#edit-staff-group').modal('show');
                 });
             });
         </script>

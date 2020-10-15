@@ -121,7 +121,7 @@
 
                                                             <td class="text-dark">{{ date('Y-m-d', strtotime( $sta->created_at)) }}</td>
                                                             <td class="text-dark" style="min-width: 100px">
-                                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline adminEditStaff"  data-uid="{{ $sta->id }}" data-cid="{{ $sta->company_id }}" data-gid="{{ $sta->gender_id }}">Edit Detail</a>
+                                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline adminEditStaff"  data-uid="{{ $sta->id }}" data-cid="{{ $sta->company_id }}" data-gid="{{ $sta->gender_id }}">View/Edit Detail</a>
                                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                                     <i class="fa fa-caret-down"></i>
                                                                 </a>
@@ -218,7 +218,7 @@
                                                             </td>
                                                             <td class="text-dark">{{ date('Y-m-d', strtotime($gro->created_at)) }}</td>
                                                             <td class="text-dark" style="min-width: 100px">
-                                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-staff-group">Edit Detail</a>
+                                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline adminEditGroup" data-id="{{ $gro->id }}" data-groupname="{{ $gro->name }}">Edit Detail</a>
                                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                                     <i class="fa fa-caret-down"></i>
                                                                 </a>
@@ -304,15 +304,17 @@
                             <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="{{ url('learninggroup/edit') }}" method="post">
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
-                                        <input id="departmentModalInput" type="text" placeholder="Enter a group name" class="form-control" value="Group 1">
+                                        <input type="text" placeholder="Enter a group name" id="groupName" name="group_name" class="form-control" value="">
+                                        <input type="hidden" id="groupId" name="group_id" value="">
                                     </div>
                                 </div>
                                 <div class="row mt-5">
                                     <div class="col-lg-3 ml-auto mx-0">
-                                        <button class="btn btn-success font-14 btn-block">Submit</button>
+                                        <button type="submit" class="btn btn-success font-14 btn-block">Save</button>
                                     </div>
                                 </div>
                             </form>

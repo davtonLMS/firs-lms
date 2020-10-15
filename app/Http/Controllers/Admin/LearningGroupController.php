@@ -54,27 +54,55 @@ class LearningGroupController extends Controller
 
             $group_name = $request->input('group_name');
             $company_id = $request->input('company_id');
-                $slug = Str::slug($group_name);
+            $slug = Str::slug($group_name);
 
-                $is_exist = Group::where('slug', $slug)
-                    ->where('company_id',$company_id)
-                    ->first();
+            $is_exist = Group::where('slug', $slug)
+                ->where('company_id',$company_id)
+                ->first();
 
-                if(!is_object($is_exist)){
-                    $group = new Group();
-                    $group->company_id = $company_id;
-                    $group->name = $group_name;
-                    $group->slug = $slug;
-                    $group->save();
+            if(!is_object($is_exist)){
+                $group = new Group();
+                $group->company_id = $company_id;
+                $group->name = $group_name;
+                $group->slug = $slug;
+                $group->save();
 
-                    if($group){
-                        session(['success'=>'Learning Group Created!']);
-                        return redirect('staffs');
-                    }
-                } else {
-                    session(['error'=>'Learning Group already exists!']);
+                if($group){
+                    session(['success'=>'Learning Group Created!']);
                     return redirect('staffs');
                 }
+            } else {
+                session(['error'=>'Learning Group already exists!']);
+                return redirect('staffs');
+            }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function editLearningGroup(Request $request)
+    {
+        try {
+
+            $group_name = $request->input('group_name');
+            $group_id = $request->input('group_id');
+            $slug = Str::slug($group_name);
+
+                $group = Group::find($group_id);
+                $group->name = $group_name;
+                $group->slug = $slug;
+                $group->save();
+
+                if($group){
+                    session(['success'=>'Learning Group edited!']);
+                    return back();
+                }
+//            } else {
+//                session(['error'=>'Learning Group already exists!']);
+//                return redirect('staffs');
+//            }
 
         } catch (\Exception $e){
             throw new PageException($e);
