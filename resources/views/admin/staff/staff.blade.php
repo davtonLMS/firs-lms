@@ -225,7 +225,7 @@
                                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                                     <a class="dropdown-item font-12" href="{{ url('group/report/'.$gro->id) }}">View report</a>
                                                                     <a class="dropdown-item font-12" href="{{ url('group/staff/'.$gro->id) }}">View Staff</a>
-                                                                    <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group" data-id="{{ $gro->id }}">Assign Course</a>
+                                                                    <a class="dropdown-item font-12 get_id adminGroupAssignCourse" href="#" data-id="{{ $gro->id }}">Assign Course</a>
 
                                                                     @if(is_object($gro->status))
                                                                         @if($gro->status->slug == 'inactive')
@@ -385,6 +385,39 @@
                 </div>
             </div>
             <!-- single staff upload Modal End -->
+
+            <!-- Assign Course to Learning Group Modal -->
+            <div class="modal fade" id="assign_course_to_staff_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title text-center mx-auto">Assign Course to Learning Group</h6>
+                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                        </span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{{ url('assigncoursegroup') }}" method="post">
+                                @csrf
+                                <div class="form-row">
+                                    <div class="form-group col-lg-9">
+                                        <input type="hidden" id="groupIdCourse" name="group_id" value="">
+                                        <select id="adminAssignCourse" class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
+                                            <option  disabled>Select Course</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-3">
+                                        <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Assign</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Assign Course to Learning Group Modal End -->
 
 @endsection
 

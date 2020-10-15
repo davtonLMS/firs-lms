@@ -87,6 +87,8 @@ Route::middleware(['auth','role'])->group(function () {
     Route::get('group/enable/{id}', [LearningGroupController::class, 'enableGroup']);
     Route::any('group/report/{id}', [LearningGroupController::class, 'groupReport'] );
     Route::any('group/staff/{id}',  [LearningGroupController::class, 'groupStaff']);
+    Route::post('assigncoursegroup',  [LearningGroupController::class, 'assignCourseToGroupRaw']);
+
 
 
     //COURSES

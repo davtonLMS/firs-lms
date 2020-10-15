@@ -533,6 +533,27 @@
 
                     $('#edit-staff-group').modal('show');
                 });
+
+                $('.adminGroupAssignCourse').click(function() {
+                    var group_id = $(this).attr("data-id");
+                    var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
+
+                    //get courses
+                    $.get( url, function( data ) {
+                        // console.log(data)
+                        var toAppend = '';
+                        $.each(data.data, function(i,o){
+                                toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
+                        });
+
+                        $('#adminAssignCourse').append(toAppend);
+
+                        $('#groupIdCourse').val(group_id);
+                    }, "json" );
+
+
+                    $('#assign_course_to_staff_group').modal('show');
+                });
             });
         </script>
     @endif

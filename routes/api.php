@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('company/userdepartment/{id}', [DataController::class,'getUserDepartment']);
+Route::get('company/getgroup/{id}', [DataController::class,'getGroupDetails']);
 Route::get('get/gender', [DataController::class,'getGender']);
 
 

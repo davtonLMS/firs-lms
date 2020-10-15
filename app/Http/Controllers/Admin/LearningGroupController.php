@@ -14,6 +14,7 @@ use App\Models\Company;
 use App\Models\CompanyStaff;
 use App\Models\Content;
 use App\Models\Course_company;
+use App\Models\Course_group;
 use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Gender;
@@ -228,6 +229,52 @@ class LearningGroupController extends Controller
         }
 
     }
+
+    public function assignCourseToGroupRaw(Request $request)
+    {
+        try {
+
+            $course_id = $request->input('course_id');
+            $group_id = $request->input('group_id');
+
+            $group = Group::where('id',$group_id)->has('company')->first();
+            $company = $group->company;
+            if(!is_object($group))
+            {
+                session(['error'=>'group record invalid']);
+                return back();
+            }
+
+            $is_exist = Course_group::where('group_id',$group_id)
+                ->where('course_id',$course_id)
+                ->first();
+
+            if(!is_object($is_exist))
+            {
+                $course_group = new Course_group();
+                $course_group->company_id = $company->id;
+                $course_group->group_id = $group_id;
+                $course_group->course_id = $course_id;
+                $course_group->save();
+
+                if($course_group){
+                    session(['success'=>'Course assigned to group!']);
+                } else {
+                    session(['error'=>'Unable to assign course!']);
+                }
+
+            } else {
+                session(['error'=>'Course assigned already!']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
 
 
 }

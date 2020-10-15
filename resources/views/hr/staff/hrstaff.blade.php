@@ -280,10 +280,12 @@
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form action="{{ url('hr/learninggroup/edit') }}" method="post">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="departmentModalInput" type="text" placeholder="Enter a group name" class="form-control">
+                                <input type="text" placeholder="Enter a group name" id="groupName" name="group_name" class="form-control" value="">
+                                <input type="hidden" id="groupId" name="group_id" value="">
                             </div>
                         </div>
                         <div class="row mt-5">
@@ -347,7 +349,6 @@
         </div>
     </div>
     <!-- Multiple staff upload Modal End -->
-
 
     <!-- single staff upload Modal -->
     <div class="modal fade" id="single-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
@@ -493,35 +494,6 @@
     </div>
     <!-- single staff upload Modal End -->
 
-    <!-- Add Staff to Company Modal -->
-    <div class="modal fade" id="add_staff_to_company" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Add Staff to Company</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                </div>
-                <div class="modal-body">
-                    <form>
-                        <div class="form-row">
-                            <div class="form-group col-lg-9">
-                                <select class="custom-select select2" name="course_name" style="width: 100%; height: 40px !important">
-                                    <option  disabled>Select Company</option>
-                                    <option value="1">One</option>
-                                    <option value="2">Two</option>
-                                    <option value="3">Three</option>
-                                </select>
-                            </div>
-                            <div class="form-group col-lg-3">
-                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="button">Add</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Add Staff to Company Modal End -->
 
     <!-- Assign Course to Staff Modal -->
     <div class="modal fade" id="assign_course_to_staff" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
