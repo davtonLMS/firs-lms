@@ -41,7 +41,7 @@
                                         <div class="col-lg-3">
                                             <div class="p-4">
                                                 <h5>{!! money_price($course->cost) !!}/User</h5>
-                                                <p class="text-muted font-14 mb-1">Mininmum Order: {{ $course->minimum_order }}</p>
+                                                <p class="text-muted font-14 mb-1">Minimum Order: {{ $course->minimum_order }}</p>
                                             </div>
                                         </div>
                                     </div>

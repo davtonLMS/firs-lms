@@ -331,6 +331,55 @@ class CourseController extends Controller
         }
     }
 
+    public function preview(Request $request, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::find($course_id);
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('courses');
+            }
+
+            $this->data['modules'] = $course->modules;
+
+            $this->data['preview_page'] = 'yes';
+
+            //get first course module
+            $module = $course->modules()->orderBy('position','asc')->first();
+
+            if(is_object($module)) {
+                if (is_object($module->topics)) {
+                    //get first module's topic
+                    $topic = $module->topics()->first();
+
+                    //get topic's primary content
+                    $primary_content = $topic->pryResource;
+
+                    if (is_object($primary_content)) {
+                        $this->data['primary_content'] = $primary_content;
+                    } else {
+                        $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                    }
+                } else {
+                    $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                }
+            } else {
+                session(['error'=>'Course has no modules yet']);
+                return redirect('course/detail/'.$course_id);
+            }
+
+
+
+            return view('admin.course.course_preview')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     public function report(Request $request, $course_id)
     {
         try
@@ -345,22 +394,9 @@ class CourseController extends Controller
         }
     }
 
-//    public function topics(Request $request, $course_id)
-//    {
-//        try
-//        {
-//            $this->data['title'] = 'Course Preview';
-//
-//            return view('admin.course.course_topic')->with($this->data);
-//        } catch (\Exception $e){
-//            throw new PageException($e);
-//        }
-//    }
-
     public function modules(Request $request, $course_id)
     {
         try {
-//            $this->data['company'] = $company = $request->tenant;
 
             $this->data['modules'] = Module::where('course_id',$course_id)->paginate($this->page_count);
             $this->data['course'] = $course = Course::find($course_id);

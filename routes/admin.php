@@ -103,6 +103,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('course/savetopic/{id}', [CourseController::class, 'saveTopic']);
     Route::post('course/savecontent/{id}', [CourseController::class, 'saveContent']);
     Route::any('course/detail/{id}', [CourseController::class,'detail']);
+    Route::any('course/preview/{id}',  [CourseController::class, 'preview']);
     Route::any('course/report/{id}', [CourseController::class,'report']);
     Route::any('course/topics/{id}', [CourseController::class,'topics']);
     Route::any('course/quiz/{id}', [QuizController::class,'index']);
