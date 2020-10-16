@@ -55,7 +55,7 @@
 
                             <li class="nav-item dropdown pr-md-4 pl-2">
                                 <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp;
+{{--                                    <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp;--}}
                                     {{ Auth::user()->email }} &nbsp;
                                 </a>
 

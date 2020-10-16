@@ -64,11 +64,11 @@
 
     <p class="text-dull text-left ml-4 my-2 font-12">Communications</p>
 
-    <li>
-        <a href="{{ url('message') }}">
-            <img src="{{ asset('admin/img/communication.svg') }}" alt="Message" class="mb-1 mr-3 img-fluid" width="15" /> Message
-        </a>
-    </li>
+{{--    <li>--}}
+{{--        <a href="{{ url('message') }}">--}}
+{{--            <img src="{{ asset('admin/img/communication.svg') }}" alt="Message" class="mb-1 mr-3 img-fluid" width="15" /> Message--}}
+{{--        </a>--}}
+{{--    </li>--}}
 
     <li>
         <a href="{{ url('community') }}">
