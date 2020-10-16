@@ -140,7 +140,7 @@ class CourseController extends Controller
 
             $path = asset($course->image);
             $type = pathinfo($path, PATHINFO_EXTENSION);
-            $data = file_get_contents($path);
+            $data = file_get_contents_curl($path);
             $this->data['b64'] = 'data:image/' . $type . ';base64,' . base64_encode($data);
 
 
