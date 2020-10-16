@@ -32,7 +32,7 @@ class GeneralMail extends Mailable
     {
 
         if(isset($this->data['attachedfile'])){
-            return $this->view('emails.signup')
+            return $this->view('emails.default')
                 ->attach($this->data['attachedfile'])
                 ->subject($this->data['subject'])
                 ->with([ 'msg' => $this->data['msg']]);

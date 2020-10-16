@@ -186,8 +186,10 @@ Route::middleware(['auth','role'])->group(function () {
 
 //    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');
 
-    //COURSES
-    Route::any('transaction', [TransactionController::class,'index']);
+    //BILLING,SUBSCRIPTION AND TRANSACTIONS
+    Route::get('transaction', [TransactionController::class,'index']);
+    Route::get('invoice', [TransactionController::class,'invoice']);
+
 });
 
 //Route::post('password/reset', [ResetPasswordController::class, 'reset']);
@@ -195,3 +197,6 @@ Route::middleware(['auth','role'])->group(function () {
 Route::get('webinarscope', 'WebinarController@index');
 Route::get('gettoken', 'WebinarController@gettoken');
 Route::get('graphcallback', 'WebinarController@graphcallback');
+
+//Route::get('invoice/view/{id}', [TransactionController::class,'invoiceView']);
+//Route::get('downloadpdf', [TransactionController::class,'downloadPdf']);

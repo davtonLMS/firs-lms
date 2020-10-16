@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -85,4 +86,7 @@ Route::get('payment/callback',  [PaymentController::class, 'callback']);
 Addchat::routes();
 
 //Route::get('graphcallback', 'Admin\WebinarController@graphcallback');
+
+Route::get('invoice/view/{id}', [TransactionController::class,'invoiceView']);
+
 

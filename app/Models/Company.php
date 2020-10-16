@@ -38,8 +38,14 @@ class Company extends Model  {
         return $this->belongsTo('App\Models\Country');
     }
 
-    public function status(){
+    public function status()
+    {
         return $this->belongsTo('App\Models\Status');
+    }
+
+    public function country()
+    {
+        return $this->belongsTo('App\Models\Country');
     }
 
 }

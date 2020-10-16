@@ -12,6 +12,19 @@ class Invoice extends Model  {
     function __construct(){
     }
 
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
 
+    public function status()
+    {
+        return $this->belongsTo('App\Models\Status');
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo('App\Models\Plan');
+    }
 
 }

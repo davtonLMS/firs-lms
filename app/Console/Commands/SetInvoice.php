@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\SendAttachment;
 use App\Jobs\SendEmail;
 use App\Models\Emailcontent;
 use App\Models\Invoice;
@@ -10,6 +11,8 @@ use App\Models\Plan;
 use App\Models\Status;
 use App\Models\Subscription;
 
+use App\Models\Transaction;
+use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -68,31 +71,63 @@ class SetInvoice extends Command
                 $company = $item->company;
 
                 //calculate amount based on current subscription staff count
-                $company_plan = Plan::where('min_staff','>=',$item->staff_count)
-                    ->where('max_staff','<=',$item->staff_count)
-                    ->first();
+                $all_plan = Plan::all();
+                foreach ($all_plan as $all){
+                    if($item->staff_count >= $all->min_staff  &&  $item->staff_count <= $all->max_staff)
+                    {
+                        $company_plan = Plan::find($all->id);
+                    }
+                }
 
                 if(is_object($company_plan))
                 {
                     switch ($item->frequency)
                     {
                         case 'quarter':
-                            $amount = $company_plan->annual_cost / 4;
+                            $amount = ($company_plan->annual_cost / 4) * $item->staff_count;
                             break;
 
                         case 'biannual':
-                            $amount = $company_plan->annual_cost / 2;
+                            $amount = ($company_plan->annual_cost / 2) * $item->staff_count;
                             break;
 
                         case 'annual':
-                            $amount = $company_plan->annual_cost;
+                            $amount = $company_plan->annual_cost * $item->staff_count;
                             break;
 
                         default:
-                            $amount = $company_plan->annual_cost;
+                            $amount = $company_plan->annual_cost * $item->staff_count;
                             break;
                     }
 
+
+
+
+                    //insert invoice
+                    do {
+                        $reference = 'DVL'.time();
+                        $is_exist = Invoice::where('reference', $reference)->first();
+                    } while(!is_null($is_exist));
+
+                    $invoice  = new Invoice();
+                    $invoice->reference = $reference;
+                    $invoice->company_id = $company->id;
+                    $invoice->plan_id = $company_plan->id;
+                    $invoice->frequency = $item->frequency;
+                    $invoice->status_id = $unpaid_status_id;
+                    $invoice->startdate = $today;
+                    $invoice->enddate = $item->enddate;
+                    $invoice->amount = $amount;
+                    $invoice->save();
+
+                    //generate pdf
+                    $path = base_path('public/invoicepdfs/');
+                    $url = url('invoice/view/'.$invoice->id);
+                    $file_name = $path.$reference.'.pdf';
+                    PDF::loadFile($url)->save($file_name);
+
+
+                    //send mail
                     $msg = Emailcontent::getContent('invoice-notification');
                     $msg = str_replace('{{name}}', $company->name, $msg);
                     $msg = str_replace('{{days}}', $days, $msg);
@@ -105,25 +140,13 @@ class SetInvoice extends Command
                     $mailer->subject = $subject;
                     $mailer->to = $company->email;
                     $mailer->content = $msg;
+                    $mailer->template = $file_name;
                     $mailer->save();
-                    SendEmail::dispatch($mailer);
-
-
-                    //insert invoice
-                    $invoice  = new Invoice();
-                    $invoice->company_id = $company->id;
-                    $invoice->status_id = $unpaid_status_id;
-                    $invoice->startdate = $today;
-                    $invoice->enddate = $item->enddate;
-                    $invoice->amount = $amount;
-                    $invoice->save();
-
+                    SendAttachment::dispatch($mailer);
                 }
 
             }
         }
 
-        $data['status'] = true;
-        echo json_encode($data);
     }
 }
