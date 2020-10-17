@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminAccessController;
 use App\Http\Controllers\Admin\CertificateController;
+use App\Http\Controllers\Admin\CommunityController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\CourseController;
@@ -9,6 +10,7 @@ use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\LearningGroupController;
 use App\Http\Controllers\Admin\QuizController;
 use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Auth\ResetPasswordController;
@@ -129,21 +131,16 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('getconsent', 'WebinarController@getconsent');
     Route::post('webinar/add', 'WebinarController@add');
 
+
+    //SETTINGS
+    Route::get('admins',  [SettingController::class, 'admins']);
+    Route::get('admin/profile',  [SettingController::class, 'adminProfile']);
+    Route::post('admin/profile',  [SettingController::class, 'adminProfileSave']);
+    Route::get('admins/add',  [SettingController::class, 'adminsAdd']);
+    Route::post('admins/add',  [SettingController::class, 'adminsSave']);
+
     //Manage mails
 //    Route::any('mails', 'MailController@index');
-//    Route::any('banks/edit/{id}', 'MailController@edit');
-//
-//
-//    download records
-//    Route::any('export/loans/all', 'DownloadController@allloans');
-//    Route::any('export/loans/due', 'DownloadController@dueloans');
-//    Route::any('export/loans/approved', 'DownloadController@approvedloans');
-//    Route::any('export/loans/paid', 'DownloadController@paidloans');
-//    Route::any('export/loans/pending', 'DownloadController@pendingloans');
-//    Route::any('export/loans/declined', 'DownloadController@declinedloans');
-//    Route::any('export/users', 'DownloadController@users');
-//
-//
 //
 //    TRANSACTIONS
 //    Route::any('transaction/loan/{id}', 'TransactionController@loan');
@@ -169,6 +166,16 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('access/assignroute/{id}',  [AdminAccessController::class,'assignRoute']);
     Route::any('access/routes/{id}',  [AdminAccessController::class,'accessRoutes']);
     Route::any('role/access/{id}', [AdminAccessController::class,'roleAccess']);
+
+
+    Route::any('community',                 [CommunityController::class,'index']);
+    Route::any('community/images/{id}',     [CommunityController::class,'images']);
+    Route::any('community/replies/{id}',    [CommunityController::class,'replies']);
+    Route::any('community/setzip/{id}',     [CommunityController::class,'setzip']);
+    Route::any('forum/addgroup',            [CommunityController::class,'addgroup']);
+    Route::any('forum/addtopic',            [CommunityController::class,'addtopic']);
+    Route::any('forum/editgroup/{any}',     [CommunityController::class,'editgroup']);
+    Route::any('forum/edittopic/{any}',     [CommunityController::class,'edittopic']);
 
 //        Route::any('permissions', 'AccessController@permission');
 //    Route::any('routes', 'AccessController@routes');

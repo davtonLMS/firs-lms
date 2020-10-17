@@ -87,7 +87,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::any('/hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
     Route::any('/hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
 
-//      REPORTS
+    //REPORTS
     Route::any('/hr/reports',  [HrReportController::class, 'index']);
 
     //COMMUNITY

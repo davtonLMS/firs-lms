@@ -217,5 +217,24 @@ class AccessSeeder extends Seeder
             $access->save();
         }
 
+        $admin_access_array[0]['name'] = 'View Dashboard';
+        $admin_access_array[0]['slug'] = 'view-dashboard';
+
+
+        foreach ($admin_access_array as $aaa)
+        {
+            $exist = Access::where('slug',$aaa['slug'])
+                ->where('type','admin')
+                ->first();
+            if(!is_object($exist)){
+                $access = new Access();
+                $access->name = $aaa['name'];
+                $access->slug = $aaa['slug'];
+                $access->type = 'admin';
+                $access->save();
+            }
+        }
+
+
     }
 }

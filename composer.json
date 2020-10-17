@@ -30,7 +30,8 @@
         "macsidigital/laravel-zoom": "^4.1",
         "microsoft/microsoft-graph": "^1.18",
         "rap2hpoutre/laravel-log-viewer": "^1.6",
-        "spatie/laravel-activitylog": "^3.14"
+        "spatie/laravel-activitylog": "^3.14",
+      "ext-zip": "*"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",
