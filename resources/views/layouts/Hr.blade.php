@@ -98,7 +98,7 @@
                 <div class="alert alert-danger alert-dismissible fade show py-2 text-white font-14" role="alert" style="background: #F44336;border: 0;border-radius: 0;">
                     <i class="fa fa-exclamation-triangle mr-2"></i>
                     Your subscription expires in {{ $days_expire }} days
-                    <a href="{{ url('hr/billing') }}" class="alert-link text-white ml-3">Resolve Now!</a>
+                    <a href="{{ url('hr/billing') }}" class="alert-link text-white ml-3">Pay Now!</a>
                     <button type="button" class="close py-1" data-dismiss="alert" aria-label="Close">
                         <span class="font-14 mt-3" aria-hidden="true"><i class="fa fa-times"></i></span>
                     </button>

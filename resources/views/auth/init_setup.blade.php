@@ -265,7 +265,7 @@
                                 <div class="form-row">
                                     <div class="form-group col-lg-8">
                                         <label for="body_text" class="small">Body Text</label>
-                                        <textarea name="body" type="text" rows="4" maxlength="200" class="form-control  font-13" id="body_text" placeholder="Enter Body Text"  title="Maximum number of characters allowed is 200" data-toggle="tooltip" data-placement="right" >Launch your digital training portal in just few minutes with davtonlms.  Onboard, promote employee growth, and orchestrate learning across all departments.</textarea>
+                                        <textarea name="body" type="text" rows="4" maxlength="200" class="form-control  font-13" id="body_text" placeholder="Enter Body Text"  title="Maximum number of characters allowed is 200" data-toggle="tooltip" data-placement="right" >Launch your digital training portal in just a few minutes with davtonlms.  Onboard, promote employee growth, and orchestrate learning across all departments.</textarea>
                                     </div>
                                 </div>
                             </div>

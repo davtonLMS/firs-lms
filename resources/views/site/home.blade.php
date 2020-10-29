@@ -116,8 +116,10 @@
                                 <div class="testimony-user-details">
                                     <div class="testimony-user-name">{{ $tes->name }}</div>
                                     <div class="testimony-user-title">{{ $tes->link }}</div>
-                                </div><a class="testimony-user-link" href="javascript:">
-                                    <img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
+                                </div>
+{{--                                <a class="testimony-user-link" href="javascript:">--}}
+{{--                                    <img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/>--}}
+{{--                                </a>--}}
                             </div>
                         </div>
                     @endforeach

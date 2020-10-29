@@ -91,7 +91,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group" style="display: none" id="codeBox">
                                     <div class="input-group">
                                         <span class="input-group-prepend">
                                             <span class="input-group-text">

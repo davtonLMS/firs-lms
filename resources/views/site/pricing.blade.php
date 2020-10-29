@@ -110,6 +110,33 @@
                                 </div>
                             </div>
                         </div>
+
+                        <div class="col-12 col-md-6 mb-2">
+                            <div class="row flex-nowrap">
+                                <div class="col-auto px-1">
+                                    <div class="feat-icon">
+                                        <div class="ion-ios-school font-25"></div>
+                                    </div>
+                                </div>
+                                <div class="col text-left px-3">
+                                    <p class="text-pink mb-2 font-18 font-weight-bold"> Course Marketplace/Library </p>
+                                    <p class="font-weight-100 line-height-20 font-16"> Get access to hundreds of up to date learning resources and courses relevant for the future of work and staff productivity. </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 mb-2">
+                            <div class="row flex-nowrap">
+                                <div class="col-auto px-1">
+                                    <div class="feat-icon">
+                                        <div class="ion-ios-videocam font-25"></div>
+                                    </div>
+                                </div>
+                                <div class="col text-left px-3">
+                                    <p class="text-pink mb-2 font-18 font-weight-bold"> Community & Forums </p>
+                                    <p class="font-weight-100 line-height-20 font-16"> Get your organisation social. Davtonlms comes with a community & forum to engage your staff. </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-5">

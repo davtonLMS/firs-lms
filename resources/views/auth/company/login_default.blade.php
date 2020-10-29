@@ -50,7 +50,7 @@
                             <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">
                         </div>
 
-                        <p class="text-right">
+                        <p class="text-right" style="">
                             <a href="#" class="mt-3 reset-password--color font-13" id="forgot-pwd">Forgot Password?</a>
                         </p>
 

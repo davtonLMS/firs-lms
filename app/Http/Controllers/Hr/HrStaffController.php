@@ -284,7 +284,7 @@ class HrStaffController extends Controller
                                             $mail->subject = 'Welcome to '.getConfig('app.name');
                                             $mail->to = $email;
                                             $user_name =  $user->firstname.' '.$user->lastname;
-                                            $url = 'http://' . $domain . '.' .config('app.domain');
+                                            $url = 'https://' . $domain . '.' .config('app.domain');
 
                                             $msg = $mail_template;
                                             $msg = str_replace('{{name}}', $user_name, $msg);
@@ -308,7 +308,7 @@ class HrStaffController extends Controller
                             }
                             $i++;}
 
-                        session(['success'=> $m . ' staff(s) onboarded successfully!']);
+                        session(['success'=> $m . ' staff onboarded successfully!']);
                         return redirect('hr/staff');
                     }
             }
