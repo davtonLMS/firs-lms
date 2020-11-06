@@ -138,7 +138,7 @@ class WebinarController extends Controller
         try
         {
 
-            dd($_SESSION);
+//            dd($_SESSION);
 //            $zoom = new Zoom();
 //lowkeysert
 //            $response = $zoom->createWebinar();

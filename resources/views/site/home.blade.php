@@ -37,7 +37,7 @@
                 @foreach($reasons as $rea)
                 <div class="col-md-4">
                     <div class="reason text-center">
-                        <div class="reason-img"><img width="30" src="{{ asset($rea->image) }}" alt="{{ $rea->name }}" /></div>
+                        <div class="reason-img"><img width="60" src="{{ asset($rea->image) }}" alt="{{ $rea->name }}" /></div>
                         <div class="reason-title text-dark">{{ $rea->name }}</div>
                         <div class="text-dark">{{ $rea->description }}</div>
                     </div>
