@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\Content;
+use App\Models\Plan;
 use Illuminate\Http\Request;
 
 class ContentController extends Controller
@@ -64,6 +65,35 @@ class ContentController extends Controller
         {
             $this->data['testimony'] = Content::where('type','testimony')->orderBy('order','asc')->get();
             $this->data['pricingpage'] = 'yes';
+
+            $plan = Plan::all();
+            $plan_array = [];
+
+            foreach ($plan as $item)
+            {
+                if( $item->annual_cost == 0)
+                {
+                    $annual_cost = $item->annual_cost;
+                    $biannual_cost = $item->annual_cost;
+                    $quarter_cost = $item->annual_cost;
+                } else {
+                    $annual_cost = $item->annual_cost;
+                    $biannual_cost = $item->annual_cost / 2;
+                    $quarter_cost = $item->annual_cost / 4;
+                }
+
+                $array['id'] = $item->id;
+                $array['min'] = $item->min_staff;
+                $array['max'] = $item->max_staff;
+                $array['annual'] = $annual_cost;
+                $array['biannual'] = $biannual_cost;
+                $array['quarter'] = $quarter_cost;
+
+                array_push($plan_array, $array);
+            }
+
+            $this->data['plan'] = json_encode($plan_array);
+
             return view('site.pricing')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -143,6 +173,8 @@ class ContentController extends Controller
     {
         try
         {
+            $this->data['contentpage'] = 'yes';
+
             return view('site.content')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);

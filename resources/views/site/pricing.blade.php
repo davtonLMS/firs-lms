@@ -150,14 +150,14 @@
                                 </span>
                                 <input id="staff-size" class="form-control font-18 font-weight-bold" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" required/>
                                 <select class="form-control pricing-select border-left font-18 font-weight-bold" id="payment-plan">
-                                    <option value="1">Quarterly</option>
-                                    <option value="2">Biannually</option>
-                                    <option selected value="3">Annually</option>
+                                    <option value="quarter">Quarterly</option>
+                                    <option value="biannual">Biannually</option>
+                                    <option selected value="annual">Annually</option>
                                 </select>
-                                <select class="form-control pricing-select border-left font-18 font-weight-bold" id="currency">
-                                    <option value="1">USD</option>
-                                    <option value="2">CAD</option>
-                                    <option selected value="3">NGN</option>
+                                <select class="form-control pricing-select curr border-left font-18 font-weight-bold" id="currency">
+                                    <option value="usd">USD</option>
+{{--                                    <option value="2">CAD</option>--}}
+                                    <option selected value="ngn">NGN</option>
                                 </select>
                             </div>
                             <h4 class="mt-4" id="total-cost"></h4>

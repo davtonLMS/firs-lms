@@ -359,70 +359,21 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
-{{--    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>--}}
-    @if(39==909)
+
     <script>
-        $('.pricing-select').niceSelect();
+        $('input:radio[name="have_promo_code"]').change(
+            function(){
+                if ($(this).is(':checked') && $(this).val() == 'yes') {
+                    // append goes here
+                    $("#codeBox").show();
+                } else {
+                    $("#codeBox").hide();
+                }
+            });
     </script>
-    <script>
-        $(document).ready(function() {
-            cal_price();
-            function addCommas(nStr) {
-                nStr += '';
-                var x = nStr.split('.');
-                var x1 = x[0];
-                var x2 = x.length > 1 ? '.' + x[1] : '';
-                var rgx = /(\d+)(\d{3})/;
-                while (rgx.test(x1)) {
-                    x1 = x1.replace(rgx, '$1' + ',' + '$2');
-                }
-                return x1 + x2;
-            }
-            function cal_price(){
-                size = $('#staff-size').val();
-                plan = $('#payment-plan').val();
-                cost = 0;
-                if (plan == 1) {
-                    term = 'quarterly'
-                    rate = 0.25
-                }
-                if (plan == 2){
-                    term = 'half-yearly'
-                    rate = 0.5
-                }
-                if (plan == 3){
-                    term = 'annually'
-                    rate = 1
-                }
 
-                if(size > 0 && size <= 5000){
-                    price = 5000;
-                }
-                else if(size > 5000 && size <= 10000){
-                    price = 3000;
-                }
-                else if(size > 10000){
-                    price = 2000;
-                }
-                else{
-                    price = 0
-                }
-                cost = size * price * rate
-                $('#total-cost').html('Your licence cost &#x20A6;'+ addCommas(cost) + ' ' + term)
-            }
-            $('#staff-size').on('input', function(){
-                cal_price();
 
-            })
-            $('#payment-plan').on('change', function(){
-                cal_price();
-
-            })
-        })
-    </script>
-    @endif
-
-    @if(39==99)
+    @if(isset($contentpage) && $contentpage == 'yes')
     <script type="text/javascript">
 
         // List of sentences
@@ -488,10 +439,9 @@
     @if(isset($pricingpage) && $pricingpage == 'yes')
         <script>
             $('.pricing-select').niceSelect();
-        </script>
-        <script>
+
             $(document).ready(function() {
-                cal_price();
+                // cal_price();
                 function addCommas(nStr) {
                     nStr += '';
                     var x = nStr.split('.');
@@ -503,65 +453,79 @@
                     }
                     return x1 + x2;
                 }
+
                 function cal_price(){
+                    var planArray = {!! str_replace('&quot;', '', $plan) !!};
+
                     size = $('#staff-size').val();
                     plan = $('#payment-plan').val();
                     currency = $('#currency').val();
                     cost = 0;
                     sign = '&#x20A6;';
                     ex = 1
-                    if (plan == 1) {
-                        term = 'quarterly'
-                        rate = 0.25
-                    }
-                    if (plan == 2){
-                        term = 'half-yearly'
-                        rate = 0.5
-                    }
-                    if (plan == 3){
-                        term = 'annually'
-                        rate = 1
+                    plan_id = 0;
+
+                    for (i = 0; i < planArray.length; i++) {
+
+                        if(size >= planArray[i].min && size <= planArray[i].max){
+                            annual_price = planArray[i].annual * size;
+                            biannual_price = planArray[i].biannual * size;
+                            quarter_price = planArray[i].quarter * size;
+                            plan_id = planArray[i].id;
+                        }
+
+                        if(plan === 'annual'){
+                            price = annual_price;
+                            term = 'annually'
+                        } else if(plan === 'biannual'){
+                            price = biannual_price;
+                            term = 'bi-annually'
+                        } else {
+                            price = quarter_price;
+                            term = 'quarterly'
+                        }
                     }
 
-                    if (currency == 1) {
+                    if (currency === 'usd') {
                         sign = '&#x24;'
                         ex = 0.0026
                     }
-                    if (currency == 2){
+                    if (currency === 'cad'){
                         sign = 'C&#x24;'
                         ex = 0.0034
                     }
-                    if (currency == 3){
+                    if (currency === 'ngn'){
                         sign = '&#x20A6;'
                         ex = 1
                     }
 
-                    if(size > 0 && size <= 5000){
-                        price = 5000;
-                    }
-                    else if(size > 5000 && size <= 10000){
-                        price = 3000;
-                    }
-                    else if(size > 10000){
-                        price = 2000;
-                    }
-                    else{
-                        price = 0
-                    }
-                    cost = size * price * rate * ex
+                    cost = price * ex
 
+                    $('#plan_cost').val(cost)
+                    $('#plan_id').val(plan_id)
+                    $('.paying').val(cost)
                     $('#total-cost').html('Your licence cost '+ sign + addCommas(cost) + ' ' + term)
                 }
+
                 $('#staff-size').on('input', function(){
                     cal_price();
-
                 })
+
                 $('#payment-plan').on('change', function(){
                     cal_price();
                 })
+
                 $('#currency').on('change', function(){
                     cal_price();
                 })
+
+                $(".curr .current").on('DOMSubtreeModified', function () {
+                    $(this).addClass($(this).html())
+                    // if ($(this).html() == 'USD')
+                    //   (alert('uy'))
+                });
+
+
             })
         </script>
     @endif

@@ -774,7 +774,7 @@ header.request{
 
 .menu>ul {
     margin: 0 auto;
-    width: 80%;
+    width: 90%;
     list-style: none;
     padding: 0;
     position: relative;
@@ -990,6 +990,48 @@ header.request{
 .seprator.blog{
     margin: 6px 15px;
     height: 5px;
+}
+
+/*select.curr option[value="1"]  { background-image:url(Nigeria-Flag-icon.png);   }*/
+
+.curr{
+    padding-top: 4px;
+}
+
+li[data-value="1"]::before, .curr .current.USD::before {
+  content: "";
+  background-image:url(United-States-Flag-icon.png);
+  background-size: 100% 100%;
+  display: inline-block;
+  height: 25px;
+  width:25px;
+  position:relative;
+  top:5px;
+  margin-right: 5px
+}
+
+li[data-value="2"]::before, .curr .current.CAD::before {
+  content: "";
+  background-image:url(Canada-Flag-icon.png);
+  background-size: 100% 100%;
+  display: inline-block;
+  height: 25px;
+  width:25px;
+  position:relative;
+  top:5px;
+  margin-right: 5px
+}
+
+li[data-value="3"]::before, .curr .current.NGN::before, .curr .current::before {
+  content: "";
+  background-image:url(Nigeria-Flag-icon.png);
+  background-size: 100% 100%;
+  display: inline-block;
+  height: 25px;
+  width:25px;
+  position:relative;
+  top:5px;
+  margin-right: 5px
 }
 
 @media (max-width: 1199px){
