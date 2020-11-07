@@ -71,7 +71,7 @@
 
             li[data-value="1"]::before, .curr .current.USD::before {
                 content: "";
-                background-image:url(img/United-States-Flag-icon.png);
+                background-image:url(asset('img/United-States-Flag-icon.png'));
                 background-size: 100% 100%;
                 display: inline-block;
                 height: 25px;
@@ -83,7 +83,7 @@
 
             li[data-value="2"]::before, .curr .current.CAD::before {
                 content: "";
-                background-image:url(img/Canada-Flag-icon.png);
+                background-image:url(asset('img/Canada-Flag-icon.png'));
                 background-size: 100% 100%;
                 display: inline-block;
                 height: 25px;
@@ -95,7 +95,7 @@
 
             li[data-value="3"]::before, .curr .current.NGN::before, .curr .current::before {
                 content: "";
-                background-image:url(img/Nigeria-Flag-icon.png);
+                background-image:url(asset('img/Nigeria-Flag-icon.png'));
                 background-size: 100% 100%;
                 display: inline-block;
                 height: 25px;
@@ -126,7 +126,7 @@
 
             <div class="col-md-4">
                 <div class="px-4 pt-5 pb-2 position-relative text-center">
-                    <img src="{{ asset('hr/img/davton_learn.png') }}" class="img-fluid" alt="davton learn" />
+                    <img src="{{ asset('site/assets/img/davtonn.png') }}" class="img-fluid" alt="davton learn" style="width: 200px;" />
                 </div>
             </div>
 
