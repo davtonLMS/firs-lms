@@ -6,7 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Jobs\SendEmail;
 use App\Models\Company;
-use App\Models\CompanyStaff;
+//use App\Models\CompanyStaff;
 use App\Models\Emailcontent;
 use App\Models\Otp;
 use App\Models\Mail;
@@ -18,6 +18,9 @@ use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Auth\VerifiesEmails;
 use Illuminate\Http\Request;
+use Intervention\Image\Facades\Image;
+
+//use Intervention\Image\Image;
 
 class VerificationController extends Controller
 {
@@ -54,6 +57,29 @@ class VerificationController extends Controller
 
     public function verify(Request $request, $token)
     {
+
+        $logo = "images/AFWd7TqhriGObI2vxJs5fRSTD5hjsPAMbhJEWbAA.jpeg";
+
+        $upload_file = $request->file('logo');
+        $height = Image::make($logo)->height();
+        $width = Image::make($logo)->width();
+
+//        dd($width);
+
+
+//        $logos = "images/AFWd7TqhriGObI2vxJs5fRSTD5hjsPAMbhJEWb.jpeg";
+//
+////        dd(public_path($logos));
+//
+//        $img = Image::make(asset($logo));
+//        // now you are able to resize the instance
+//        $img->resize(250, 40);
+//        // finally we save the image as a new file
+//        $img->save(public_path($logo));
+
+//        dd($img);
+
+
 
 
         try {
@@ -127,6 +153,20 @@ class VerificationController extends Controller
                     if ($request->file('logo')->isValid()) {
                         $path = $request->file('logo')->store('');
                         $company->logo = 'images/'.$path;
+
+                        $height = Image::make(public_path($company->logo))->height();
+                        $width = Image::make(public_path($company->logo))->width();
+
+                        if(($height == 250) && ($width == 40))
+                        {
+
+                        } else {
+                            $img = Image::make(asset($company->logo));
+                            // now you are able to resize the instance
+                            $img->resize(250, 40);
+                            // finally we save the image as a new file
+                            $img->save(public_path($company->logo));
+                        }
                     }
                 }
 

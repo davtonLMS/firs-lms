@@ -93,15 +93,15 @@
             window.URL.revokeObjectURL(img.src);
 
             // check its dimensions
-            if (width <= 250 && height <= 40) {
-                // it fits
-            } else {
-                // it doesn't fit, unset the value
-                // post an error
-                fileInput.value = ""
-                $('#logo_placeholder').attr('src','img/placeholder-logo.png')
-                alert("Logo dimensions must not exceed 250px x 40px")
-            }
+            // if (width <= 250 && height <= 40) {
+            //     // it fits
+            // } else {
+            //     // it doesn't fit, unset the value
+            //     // post an error
+            //     fileInput.value = ""
+            //     $('#logo_placeholder').attr('src','img/placeholder-logo.png')
+            //     alert("Logo dimensions must not exceed 250px x 40px")
+            // }
         };
 
     };
@@ -151,16 +151,16 @@
             // unload it
             window.URL.revokeObjectURL(img.src);
 
-            // check its dimensions
-            if (width <= 250 && height <= 40) {
-                // it fits
-            } else {
-                // it doesn't fit, unset the value
-                // post an error
-                fileInput.value = ""
-                $('#logo_placeholder').attr('src','img/placeholder-logo.png')
-                alert("Logo dimensions must not exceed 250px x 40px")
-            }
+            // // check its dimensions
+            // if (width <= 250 && height <= 40) {
+            //     // it fits
+            // } else {
+            //     // it doesn't fit, unset the value
+            //     // post an error
+            //     fileInput.value = ""
+            //     $('#logo_placeholder').attr('src','img/placeholder-logo.png')
+            //     alert("Logo dimensions must not exceed 250px x 40px")
+            // }
         };
 
     };

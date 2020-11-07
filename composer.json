@@ -11,6 +11,7 @@
         "php": "^7.2.5",
         "ext-curl": "*",
         "ext-json": "*",
+        "ext-zip": "*",
         "barryvdh/laravel-snappy": "^0.4.8",
         "classiebit/addchat-laravel": "^1.0",
         "doctrine/dbal": "^2.10",
@@ -20,6 +21,7 @@
         "guzzlehttp/guzzle": "^7.0.1",
         "h4cc/wkhtmltoimage-amd64": "0.12.x",
         "h4cc/wkhtmltopdf-amd64": "0.12.x",
+        "intervention/image": "^2.5",
         "jenssegers/agent": "^2.6",
         "laravel/framework": "^8.0",
         "laravel/socialite": "^5.0",
@@ -30,8 +32,7 @@
         "macsidigital/laravel-zoom": "^4.1",
         "microsoft/microsoft-graph": "^1.18",
         "rap2hpoutre/laravel-log-viewer": "^1.6",
-        "spatie/laravel-activitylog": "^3.14",
-      "ext-zip": "*"
+        "spatie/laravel-activitylog": "^3.14"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",
