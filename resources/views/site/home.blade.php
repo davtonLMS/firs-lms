@@ -58,11 +58,11 @@
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center" style="background: #611f69">
                         <div class="reason-img mb-5 mb-md-2 mt-md-5"><img width="250" src="{{ asset('site/assets/img/startups.png') }}" alt="Launch in a snap" /></div>
                         <div class="reason-title text-white">Davtonlms for<br> Startups</div>
-                        <div class="text-white font-18">We help growing companies scale through and manage employee training and development. We focus on developing your employees while you focus on your company's growth.</div>
+                        <div class="text-white font-18 mb-5">We help growing companies scale through and manage employee training and development. We focus on developing your employees while you focus on your company's growth.</div>
 
 
                         <div style="position: absolute;bottom: 10px;left: 50%;margin-left: -70px;">
-                            <a href="{{ url('signup') }}" class="font-20 mt-3 text-dark">
+                            <a href="{{ url('signup') }}" class="font-20 mt-3 text-white">
                                 <i class="ion-ios-arrow-dropright-circle"></i> Learn More
                             </a>
                         </div>
@@ -72,7 +72,7 @@
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center" style="background: #aaa9ed">
                         <div class="reason-img mb-5 mb-md-2 mt-md-5"><img width="270" src="{{ asset('site/assets/img/sme.jpg') }}" alt="Dedicated tech support" /></div>
                         <div class="reason-title text-dark">Davtonlms for<br> SMEs</div>
-                        <div class="text-dark font-18">Our integration and unique features will help your growing business deliver best-in-class learning experiences tied towards your company's goals.</div>
+                        <div class="text-dark font-18 mb-5">Our integration and unique features will help your growing business deliver best-in-class learning experiences tied towards your company's goals.</div>
 
                         <div style="position: absolute;bottom: 10px;left: 50%;margin-left: -70px;">
                             <a href="{{ url('signup') }}" class="font-20 mt-3 text-dark">
@@ -85,7 +85,7 @@
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center" style="background: #cddcbf">
                         <div class="reason-img mb-5 mb-md-2 mt-md-5"><img width="250" src="{{ asset('site/assets/img/large_org.jpg') }}" alt="Mobile learning" /></div>
                         <div class="reason-title text-dark">Davtonlms for<br> Large Organisations</div>
-                        <div class="text-dark font-18">We understand the challenges of dealing with a large workforce and this is why our learning platform uses self enrollment and insightful reporting to enable your employees learn with flexibility and minimal supervision and achieve a unified workflow.</div>
+                        <div class="text-dark font-18 mb-5">We understand the challenges of dealing with a large workforce and this is why our learning platform uses self enrollment and insightful reporting to enable your employees learn with flexibility and minimal supervision and achieve a unified workflow.</div>
 
                         <div style="position: absolute;bottom: 10px;left: 50%;margin-left: -70px;">
                             <a href="{{ url('signup') }}" class="font-20 mt-3 text-dark">
