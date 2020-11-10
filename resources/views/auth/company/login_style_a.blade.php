@@ -57,7 +57,7 @@
                     @csrf
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/email.svg') }}"  class="field--img" alt="email field" style="width: 16px" />
-                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your Email">
+                        <input type="email" class="form-control" id="emails" name="email" placeholder="Enter your Email">
                     </div>
 
                     <div class="form-group input--indent position-relative">
@@ -80,7 +80,7 @@
                     <img src="{{ asset('hr/img/davtonlogo.svg') }}"  class="img-fluid mb-5" alt="davton learn" />
                 </div>
                 <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>
-                <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="" method="post">
+                <form class="p-md-5 p-4 col-md-12" id="admin_wrappers" action="" method="post">
                     @csrf
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/email.svg') }}"  style="width: 16px" class="field--img" alt="email field" />
@@ -107,8 +107,8 @@
 <!-- Bootstrap JS -->
 <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('hr/js/chart.js/dist/Chart.min.js') }}"></script>
-<script src="{{ asset('hr/js/utility.js') }}"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+{{--<script src="{{ asset('hr/js/utility.js') }}"></script>--}}
+{{--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>--}}
 <script>
     $("body").delegate("#forgot-pwd", "click", function(e){
         e.preventDefault()
@@ -120,38 +120,6 @@
         e.preventDefault()
         $('#forgot-part').hide();
         $('#login-part').show();
-    })
-
-    $("body").delegate("#submit", "click", function(e){
-        e.preventDefault()
-        Swal.showLoading({
-            title: 'Processing'
-        })
-        $.ajax({
-            url: 'https://reqres.in/api/users',
-            dataType: 'json',
-            type: 'post',
-            contentType: 'application/json',
-            data: JSON.stringify({'message':'-1'}),
-            processData: false,
-            success: function( data, textStatus, jQxhr ){
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Your Request was successful. An email has been sent to you',
-                    icon: 'success'
-                })
-                $('#forgot-part').hide();
-                $('#login-part').show();
-            },
-            error: function( jqXhr, textStatus, errorThrown ){
-                Swal.fire({
-                    title: 'Error!',
-                    text: 'An error occured while processing request! Please try again',
-                    icon: 'error'
-                })
-                $('#applyModal').modal('hide');
-            }
-        });
     })
 </script>
 

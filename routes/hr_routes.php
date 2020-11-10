@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\Hr\HrAccessController;
 use App\Http\Controllers\Hr\HrCertificateController;
@@ -12,9 +13,11 @@ use App\Http\Controllers\Hr\HrWebinarController;
 use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('/',  [LoginController::class, 'login']);
 //HR ROUTES
 Route::middleware(['hr_route','company_role'])->group(function () {
     Route::get('/home',  [HrDashboardController::class, 'index']);
+
     Route::get('/hr',  [HrDashboardController::class, 'index']);
     Route::get('/hr/dashboard',  [HrDashboardController::class, 'index']);
     Route::any('/hr/staff',  [HrStaffController::class, 'index']);

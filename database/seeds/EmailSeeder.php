@@ -127,6 +127,22 @@ class EmailSeeder extends Seeder
         }
 
 
+        $content = "<p>Hello Admin,<br><br>";
+        $content .= "A staff just requested for a course, see details below.</p> ";
+        $content .= 'Course: <b>{{courseName}}</b><br>';
+        $content .= 'Staff: <b>{{userName}}</b><br>';
+        $content .= 'Request Date: <b>{{requestDate}}</b><br>';
+
+        $exist = Emailcontent::where('slug','course-request')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Course Request',
+                'slug' => 'course-request',
+                'content'=>$content,
+            ]);
+        }
+
+
 
     }
 }

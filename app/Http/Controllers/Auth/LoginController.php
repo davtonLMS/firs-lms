@@ -8,8 +8,10 @@ use App\Models\Company;
 use App\Models\Device;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Jenssegers\Agent\Agent;
 
 class LoginController extends Controller
@@ -87,7 +89,7 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        // echo json_encode($request->all());exit;
+//         echo json_encode($request->all());exit;
         $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
@@ -101,14 +103,14 @@ class LoginController extends Controller
 
 
         $login = $this->attemptLogin($request);
-        if($login) {
 
+
+        if($login) {
             $user = Auth::user();
 
             if($user->email_verified_at == null) {
                 session(['error'=>'Please verify account first']);
-                \Auth::logout();
-                return redirect('/login');
+                return redirect('/logout');
             }
 
             //check if user records in permission_user
@@ -117,7 +119,6 @@ class LoginController extends Controller
 
             //log user device
             $agent = new Agent();
-//            $device_type = $agent->isMobile() ? 'mobile' : 'desktop';
             $device_type = $agent->isMobile() ? 1 : 2;
             $device = new Device();
             $device->company_id = $user->company_id;
@@ -137,18 +138,15 @@ class LoginController extends Controller
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
-//                        session(['success'=>'Login successful']);
-                        return redirect()->to('http://admin.'.getConfig('app.domain'));
+                    return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
                 if($role->slug == 'staff' || $role->slug == 'hr'){
-
                     if(is_object($company)){
                         if(is_object($company->status)){
                             if($company->status->slug == 'inactive'){
                                 session(['error'=>'Access denied. Please contact your HR for further details.']);
-                                \Auth::logout();
-                                return redirect('/login');
+                                return redirect('/logout');
                             }
                         }
                     }
@@ -156,43 +154,38 @@ class LoginController extends Controller
                     if(is_object($status)){
                         if($status->slug == 'inactive'){
                             session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-                            \Auth::logout();
-                            return redirect('/login');
+                            return redirect('/logout');
+                        }
+                    }
+
+                    if($role->slug == 'hr'){
+                        if(is_object($company)){
+//                            $url = 'http://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
+                            $url = '/hr/dashboard';
+                            $this->redirectTo = $url;
+                        } else {
+                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
+                            return redirect('/logout');
+                        }
+                    }
+
+
+                    if($role->slug == 'staff'){
+                        if(is_object($company)){
+//                            $url = 'http://' . $company->domain . '.' . config('app.domain') . '/staff/dashboard';
+                            $url = '/sf/dashboard';
+                            $this->redirectTo = $url;
+                        } else {
+                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
+                            return redirect('/logout');
                         }
                     }
 
                 }
 
-                if($role->slug == 'hr'){
-                    if(is_object($company)){
-                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
-                        $this->redirectTo = $url;
-                    } else {
-                        session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-                        \Auth::logout();
-                        return redirect('/login');
-                    }
-                } else {
-//                    $this->redirectTo = 'staff/dashboard';
-//                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/staff/dashboard';
-//                        $this->redirectTo = $url;
-
-                    if(is_object($company)){
-                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/staff/dashboard';
-                        $this->redirectTo = $url;
-                    } else {
-                        session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-                        \Auth::logout();
-                        return redirect('/login');
-                    }
-                }
             }
 
-
-
-
-//            session(['success'=>'Login successful']);
-
+            session(['success'=>'Login successful']);
             return $this->sendLoginResponse($request);
         } else {
 
@@ -205,5 +198,24 @@ class LoginController extends Controller
         $this->incrementLoginAttempts($request);
 
         return $this->sendFailedLoginResponse($request);
+    }
+
+    protected function sendLoginResponse(Request $request)
+    {
+        $request->session()->regenerate();
+
+        $this->clearLoginAttempts($request);
+
+        if ($response = $this->authenticated($request, $this->guard()->user())) {
+//            Log::info('authenticated login is true');
+            return $response;
+        }
+
+//        Log::info($this->redirectPath());
+        return redirect($this->redirectPath());
+
+//        return $request->wantsJson()
+//            ? new JsonResponse([], 204)
+//            : redirect()->intended($this->redirectPath());
     }
 }

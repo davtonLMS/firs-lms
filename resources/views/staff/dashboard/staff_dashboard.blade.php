@@ -18,12 +18,12 @@
                 <div class="row">
 
                     <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                        <a href="staff_course.html">
+                        <a href="{{ url('sf/course') }}">
                             <div class="step-card--green">
                                 <div class="px-3 pt-2 pb-2 position-relative">
-                                    <h2 class="text-white font-weight-bold">01</h2>
+                                    <h2 class="text-white font-weight-bold">{{ $assigned_course }}</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Assigned Courses</p>
-                                    <p class="mb-0 text-white--dim">oops! You have no courses.</p>
+                                    <p class="mb-0 text-white--dim">You have {{ $assigned_course }} courses.</p>
                                     <img src="{{ asset('staff/img/staff_card.png') }}" class="img-fluid position-absolute card-image" />
                                     <button class="btn btn-white mt-1 font-12 py-1">Manage Courses</button>
                                 </div>
@@ -32,10 +32,10 @@
                     </div>
 
                     <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                        <a href="staff_course.html">
+                        <a href="{{ url('sf/course') }}">
                             <div class="step-card--blue">
                                 <div class="px-3 pt-2 pb-2 position-relative">
-                                    <h2 class="text-white font-weight-bold">01</h2>
+                                    <h2 class="text-white font-weight-bold">##</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Requested Courses</p>
                                     <p class="mb-0 text-white--dim">No Course requested yet.</p>
                                     <img src="{{ asset('staff/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
@@ -46,10 +46,10 @@
                     </div>
 
                     <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                        <a href="staff_course.html">
+                        <a href="{{ url('sf/course') }}">
                             <div class="step-card--green">
                                 <div class="px-3 pt-2 pb-2 position-relative">
-                                    <h2 class="text-white font-weight-bold">01</h2>
+                                    <h2 class="text-white font-weight-bold">##</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Completed Courses</p>
                                     <p class="mb-0 text-white--dim">No Course assigned yet.</p>
                                     <img src="{{ asset('staff/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
@@ -68,10 +68,10 @@
         <div class="row mx-md-1 my-lg-5">
 
             <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                <a href="staff_report_detail.html">
+                <a href="{{ url('sf/course') }}">
                     <div class="step-card--purple">
                         <div class="px-3 pt-2 pb-2 position-relative">
-                            <h2 class="text-white font-weight-bold">01</h2>
+                            <h2 class="text-white font-weight-bold">##</h2>
                             <p class="weight-semi-bold font-35 text-white mb-0">Uncompleted Courses</p>
                             <p class="mb-0 text-white--dim">You have 0 uncompleted courses.</p>
                             <img src="{{ asset('staff/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
@@ -82,7 +82,7 @@
             </div>
 
             <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                <a href="staff_settings.html">
+                <a href="{{ url('sf/setting') }}">
                     <div class="step-card step-card--white">
                         <div class="px-3 pt-4 pb-2 position-relative">
                             <p class="weight-semi-bold font-35 text-dark mb-0 mt-1">Manage Account</p>

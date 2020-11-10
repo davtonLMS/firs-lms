@@ -82,7 +82,6 @@ class CompanyController extends Controller
                     $company->email = $email;
                     $company->phone = $phone;
                     $company->domain = $domain;
-//                    $company->status_id = Status::getId('active');
                     $company->save();
 
                     if($company){

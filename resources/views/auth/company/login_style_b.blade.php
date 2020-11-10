@@ -105,7 +105,7 @@
 <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('hr/js/chart.js/dist/Chart.min.js') }}"></script>
 <script src="{{ asset('hr/js/utility.js') }}"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+{{--<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>--}}
 <script>
     $("body").delegate("#forgot-pwd", "click", function(e){
         e.preventDefault()
@@ -119,37 +119,37 @@
         $('#login-part').show();
     })
 
-    $("body").delegate("#submit", "click", function(e){
-        e.preventDefault()
-        Swal.showLoading({
-            title: 'Processing'
-        })
-        $.ajax({
-            url: 'https://reqres.in/api/users',
-            dataType: 'json',
-            type: 'post',
-            contentType: 'application/json',
-            data: JSON.stringify({'message':'-1'}),
-            processData: false,
-            success: function( data, textStatus, jQxhr ){
-                Swal.fire({
-                    title: 'Success!',
-                    text: 'Your Request was successful. An email has been sent to you',
-                    icon: 'success'
-                })
-                $('#forgot-part').hide();
-                $('#login-part').show();
-            },
-            error: function( jqXhr, textStatus, errorThrown ){
-                Swal.fire({
-                    title: 'Error!',
-                    text: 'An error occured while processing request! Please try again',
-                    icon: 'error'
-                })
-                $('#applyModal').modal('hide');
-            }
-        });
-    })
+    // $("body").delegate("#submit", "click", function(e){
+    //     e.preventDefault()
+    //     Swal.showLoading({
+    //         title: 'Processing'
+    //     })
+    //     $.ajax({
+    //         url: 'https://reqres.in/api/users',
+    //         dataType: 'json',
+    //         type: 'post',
+    //         contentType: 'application/json',
+    //         data: JSON.stringify({'message':'-1'}),
+    //         processData: false,
+    //         success: function( data, textStatus, jQxhr ){
+    //             Swal.fire({
+    //                 title: 'Success!',
+    //                 text: 'Your Request was successful. An email has been sent to you',
+    //                 icon: 'success'
+    //             })
+    //             $('#forgot-part').hide();
+    //             $('#login-part').show();
+    //         },
+    //         error: function( jqXhr, textStatus, errorThrown ){
+    //             Swal.fire({
+    //                 title: 'Error!',
+    //                 text: 'An error occured while processing request! Please try again',
+    //                 icon: 'error'
+    //             })
+    //             $('#applyModal').modal('hide');
+    //         }
+    //     });
+    // })
 </script>
 
 </body>

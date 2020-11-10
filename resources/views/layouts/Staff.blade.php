@@ -43,18 +43,14 @@
     <img src="{{ asset('staff/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
     <div class="container-fluid dashboard_nav py-0">
         <nav class="navbar navbar-expand-lg navbar-dark">
-            <a class="navbar-brand py-0" href="#"><img src="{{ asset('staff/img/logo.svg') }}" class="mt-2" alt="Davton logo" width="" /></a>
+            <a class="navbar-brand py-0" href="#">
+                <img src="{{ asset( $company->logo ?? '' ) }}" class="mt-2" alt="Davton logo" width="" />
+            </a>
             <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="nav navbar-nav ml-auto">
-
-                    <li class="nav-item px-md-1">
-                        <a class="nav-link text-dark" href="staff_message.html">
-                            <img src="{{ asset('staff/img/mail.svg') }}" alt="Messages" class="mt-1">
-                        </a>
-                    </li>
 
                     <li class="nav-item px-md-1">
                         <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
@@ -64,12 +60,13 @@
 
                     <li class="nav-item dropdown pr-md-4 pl-2">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <img src="images/tobi.jpg') }}" style="border-radius: 50%;width: 30px">&nbsp; &nbsp; Hr247@asanta.com &nbsp;
+{{--                            <img src="{{ asset('images/tobi.jpg') }}" style="border-radius: 50%;width: 30px">&nbsp; &nbsp; --}}
+                            {{ Auth::user()->email }}&nbsp; &nbsp;
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                            <a class="dropdown-item font-12" href="#">Log Out</a>
-                            <a class="dropdown-item font-12" href="staff_settings.html">Setting</a>
+                            <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
+                            <a class="dropdown-item font-12" href="{{ url('sf/setting') }}">Setting</a>
                         </div>
                     </li>
 
