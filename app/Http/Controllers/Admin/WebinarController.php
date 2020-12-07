@@ -11,7 +11,7 @@ use App\Models\Blog;
 use App\Models\Blogvideo;
 use App\Models\Category;
 use App\Models\Company;
-use App\Models\CompanyStaff;
+//use App\Models\Company_staff;
 use App\Models\Content;
 use App\Models\Course;
 use App\Models\Department;
@@ -22,13 +22,22 @@ use App\Models\Role;
 use App\Models\Status;
 use App\Models\Topic;
 use App\Models\Webinar;
+use App\Models\Webinar_attendee;
+use App\Models\Webinar_hr;
+use App\Models\Webinar_register;
 use App\ThirdParty\Microsoft;
 use App\ThirdParty\Zoom;
 use App\User;
+//use http\Cookie;
+use DateTime;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cookie;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+
+use Validator;
+//use Symfony\Component\HttpFoundation\Cookie;
 
 class WebinarController extends Controller
 {
@@ -73,134 +82,46 @@ class WebinarController extends Controller
         return redirect()->away($authUrl);
     }
 
-    public function graphcallback(Request $request)
-    {
-        // Validate state
-        $expectedState = session('oauthState');
-        $request->session()->forget('oauthState');
-        $providedState = $request->query('state');
-
-        if (!isset($expectedState)) {
-            // If there is no expected state in the session,
-            // do nothing and redirect to the home page.
-            return redirect('/');
-        }
-
-        if (!isset($providedState) || $expectedState != $providedState) {
-            return redirect('/')
-                ->with('error', 'Invalid auth state')
-                ->with('errorDetail', 'The provided auth state did not match the expected value');
-        }
-
-        // Authorization code should be in the "code" query param
-        $authCode = $request->query('code');
-        if (isset($authCode)) {
-            // Initialize the OAuth client
-            $oauthClient = new \League\OAuth2\Client\Provider\GenericProvider([
-                'clientId'                => config('teams.OAUTH_APP_ID'),
-                'clientSecret'            => config('teams.OAUTH_APP_PASSWORD'),
-                'redirectUri'             => config('teams.OAUTH_REDIRECT_URI'),
-                'urlAuthorize'            => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
-                'urlAccessToken'          => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_TOKEN_ENDPOINT'),
-                'urlResourceOwnerDetails' => '',
-                'scopes'                  => config('teams.OAUTH_SCOPES')
-            ]);
-
-            try {
-                // Make the token request
-                $accessToken = $oauthClient->getAccessToken('authorization_code', [
-                    'code' => $authCode
-                ]);
-
-                // TEMPORARY FOR TESTING!
-                return redirect('/')
-                    ->with('error', 'Access token received')
-                    ->with('access_token', $accessToken->getToken() )
-                    ->with('errorDetail', $accessToken->getToken());
-            }
-            catch (League\OAuth2\Client\Provider\Exception\IdentityProviderException $e) {
-                return redirect('/')
-                    ->with('error', 'Error requesting access token')
-                    ->with('errorDetail', $e->getMessage());
-            }
-
-        }
-
-        return redirect('/')
-            ->with('error', $request->query('error_description'))
-            ->with('errorDetail', $request->query('error_description'));
-    }
-
-
-
     public function index(Request $request)
     {
         try
         {
 
-//            dd($_SESSION);
-//            $zoom = new Zoom();
-//lowkeysert
-//            $response = $zoom->createWebinar();
+//         $webinar = Webinar::find(43);
+//         dd(unserialize($webinar->response));
 
-//            $url = 'https://login.microsoftonline.com/7aecadf6-b711-4870-8eb9-bbcfb14876d0/oauth2/v2.0/authorize?response_type=code&response_mode=query&state=12345&redirect_uri=http%3A%2F%2Fadmin.davton.local%2Fgetconsent&scope=offline_access%20user.read%20mail.read&client_id=e113d883-6e9d-4be2-b3fa-16f427494d52';
-            $team = new Microsoft();
-            //get token
-            $url = $team->authorizeToken();
+            if(isset($_GET['code']))
+            {
+                if(isset($_COOKIE['webinar_id']))
+                {
+                    $webinar_id = $_COOKIE['webinar_id'];
+                    setcookie("webinar_id", "", time() - 3600);
 
-            header('Location: ' . $url);
-            exit();
+                    $team = new Microsoft();
+                    $authorization_code = $request->query('code');
+                    $accessToken = $team->getAccessToken($authorization_code);
 
+                    if($accessToken)
+                    {
+                        $webinar = Webinar::find($webinar_id);
+                        $meeting = $team->createAMeeting($webinar);
+                        $webinar->link = $meeting->joinUrl;
+                        $webinar->response = serialize($meeting);
+                        $webinar->save();
 
-//            $oauthClient = new \League\OAuth2\Client\Provider\GenericProvider([
-//                'clientId'                => env('OAUTH_APP_ID'),
-//                'clientSecret'            => env('OAUTH_APP_PASSWORD'),
-//                'redirectUri'             => env('OAUTH_REDIRECT_URI'),
-//                'urlAuthorize'            => env('OAUTH_AUTHORITY').env('OAUTH_AUTHORIZE_ENDPOINT'),
-//                'urlAccessToken'          => env('OAUTH_AUTHORITY').env('OAUTH_TOKEN_ENDPOINT'),
-//                'urlResourceOwnerDetails' => '',
-//                'scopes'                  => env('OAUTH_SCOPES')
-//            ]);
+                        session(['success'=>'Webinar created']);
+                        return redirect('webinar');
+                    }
+                }
+            }
 
-
-//            $provider = new \League\OAuth2\Client\Provider\GenericProvider([
-//                'clientId'                => config('teams.OAUTH_APP_ID'),    // The client ID assigned to you by the provider
-//                'clientSecret'            => config('teams.OAUTH_APP_PASSWORD'),   // The client password assigned to you by the provider
-//                'redirectUri'             => config('teams.OAUTH_REDIRECT_URI'),
-//                'urlAuthorize'            => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
-//                'urlAccessToken'          => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_TOKEN_ENDPOINT'),
-//                'urlResourceOwnerDetails' => ''
-//            ]);
-//
-//
-////            try {
-//
-//                // Try to get an access token using the resource owner password credentials grant.
-//                $accessToken = $provider->getAccessToken('password', [
-//                    'username' => 'tobiobasa@yahoo.com',
-//                    'password' => 'D@vton8020'
-//                ]);
-//
-//
-//                dd($accessToken);
-
-//            } catch (\League\OAuth2\Client\Provider\Exception\IdentityProviderException $e) {
-//
-//                // Failed to get the access token
-//                exit($e->getMessage());
-//
-//            }
-
-//
-            $team = new Microsoft();
-            //get token
-            $response = $team->createAMeeting();
-//
-            dd($response);
 
             $this->data['title'] = 'Manage Webinar';
 
             $this->data['webinar'] = Webinar::orderBy('id','desc')->paginate($this->page_count);
+
+            $hr_roleid = Role::getId('hr');
+            $this->data['hr'] = User::where('role_id',$hr_roleid)->get();
 
             $this->data['webinarpage'] = 'yes';
 
@@ -210,45 +131,52 @@ class WebinarController extends Controller
         }
     }
 
-    public function getconsent()
-    {
-        if(isset($_GET['code'])){
-            echo $_GET['code'];
-        } else {
-            echo 'get consent';
-        }
-
-        exit;
-    }
-
-
     public function add(Request $request)
     {
         try
         {
 
             $slug = Str::slug($request->input('name'));
-            $date = $request->input('date');
-            $time = $request->input('time');
             $medium = $request->input('medium');
 
             $category = Category::where('slug',$medium)->first();
 
             $category_id = is_object($category) ? $category->id : null;
 
-            $is_exist = Webinar::where('slug',$slug)->where('date',$date)->first();
+            $is_exist = Webinar::where('slug',$slug)->first();
+
+            $date = date('Y-m-d', strtotime($request->input('date')));
+            $start_time = date('H:i:s', strtotime($request->input('start_time')));
+            $end_time = date('H:i:s', strtotime($request->input('end_time')));
+            $period = $start_time.' - '.$end_time;
 
             if(!is_object($is_exist)){
+
+                if($request->input('free_webinar') == 'yes')
+                {
+                    //get all hrs
+                    $cost = 0;
+                } else {
+                    $cost = $request->input('cost');
+                }
+
+
+
                 $webinar = new Webinar();
                 $webinar->name = $request->input('name');
                 $webinar->slug = $slug;
                 $webinar->user_id = Auth::id();
                 $webinar->category_id = $category_id;
                 $webinar->link = $request->input('link');
-                $webinar->date = $date->input('date');
-                $webinar->time = $time->input('link');
+                $webinar->tags = $request->input('tag');
+                $webinar->date = $date;
+                $webinar->start_time = $start_time;
+                $webinar->end_time = $end_time;
                 $webinar->participants = $request->input('participants');
-                $webinar->cost = $request->input('cost');
+                $webinar->cost = $cost;
+                $webinar->description = $request->input('description');
+                $webinar->speaker = $request->input('speaker');
+                $webinar->speaker_bio = $request->input('speaker_bio');
 
                 if ($request->hasFile('image')) {
                     if ($request->file('image')->isValid()) {
@@ -259,21 +187,60 @@ class WebinarController extends Controller
 
                 $webinar->save();
 
-                if(is_object($category)){
-                    switch ($medium){
-                        case 'zoom':
-                            CreateWebinarZoom::dispatch($webinar);
-                            break;
-
-                        case 'microsoft-team':
-                            CreateWebinarMicrosoft::dispatch($webinar);
-                            break;
+                if($webinar)
+                {
+                    //map hrs to webinar
+                    if($request->input('send_to_all') == 'yes')
+                    {
+                        //get all hrs
+                        $all_hrs = User::where('role_id',Role::getId('hr'))
+                            ->whereNotNull('company_id')
+                            ->get();
+                    } else {
+                        $all_hrs = User::whereIn('id', $request->input('hr'))
+                            ->whereNotNull('company_id')
+                            ->get();
                     }
-                }
 
-                if($webinar){
-                    session(['success'=>'Webinar Created']);
-                    return redirect('webinar');
+                    foreach ($all_hrs as $item_hr)
+                    {
+                        $webinar_hr = new Webinar_hr();
+                        $webinar_hr->webinar_id = $webinar->id;
+                        $webinar_hr->company_id = $item_hr->company_id;
+                        $webinar_hr->user_id = $item_hr->id;
+                        $webinar_hr->save();
+
+                        $msg = Emailcontent::getContent('webinar-to-hr');
+                        $msg = str_replace('{{name}}', $webinar->name, $msg);
+                        $msg = str_replace('{{date}}', $webinar->date, $msg);
+                        $msg = str_replace('{{time}}', $period, $msg);
+                        $msg = str_replace('{{participants}}', $webinar->participants, $msg);
+
+                        $mail = new Mail;
+                        $mail->subject = 'New Webinar';
+                        $mail->to = $item_hr->email;
+                        $mail->content = $msg;
+                        $mail->save();
+
+                        SendEmail::dispatch($mail);
+                    }
+
+
+                    if(is_object($category)){
+                        switch ($medium){
+                            case 'zoom':
+                                CreateWebinarZoom::dispatch($webinar);
+                                session(['success'=>'Webinar Created']);
+                                return redirect('webinar');
+                                break;
+
+                            case 'microsoft-team':
+                                setcookie("webinar_id", $webinar->id, time() + 5);
+                                $team = new Microsoft();
+                                $team->authorizeToken();
+                                break;
+                        }
+                    }
                 }
 
             } else {
@@ -281,10 +248,244 @@ class WebinarController extends Controller
                 return redirect('webinar');
             }
 
-
-
         } catch (\Exception $e){
             throw new PageException($e);
         }
     }
+
+    public function graphcallback(Request $request)
+    {
+//        dd($request->cookie('webinar_id'));
+
+
+        return redirect('webinar');
+    }
+
+    public function gethrs(Request $request)
+    {
+        try
+        {
+
+            $users = User::all();
+
+            $data['status'] = true;
+            $data['data'] = $users;
+
+            return response()->json($data, 200);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function registrants(Request $request,string $webinar_slug)
+    {
+        try
+        {
+            $validator = Validator::make(['webinar_slug' => $webinar_slug], [
+                'webinar_slug' => 'required|string|exists:webinar,slug'
+            ]);
+
+            if ($validator->fails()) {
+                $errorString = implode(",",$validator->messages()->all());
+                $error_data['status'] = false;
+                $error_data['msg'] = $errorString;
+
+                return redirect('webinar')->with('error', $errorString);
+            }
+
+            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+
+            if(!is_object($webinar))
+            {
+                return redirect('webinar')->with('error','Medium record not found!');
+            }
+
+            $this->data['slug'] = $webinar_slug;
+            $this->data['regs'] = Webinar_register::where('webinar_id',$webinar->id)
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            return view('admin.webinar.webinar_registrants')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function getRegistrants(Request $request,string $webinar_slug)
+    {
+        try
+        {
+
+            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+
+            if(!is_object($webinar))
+            {
+                return redirect('webinar')->with('success','Record not found!');
+            }
+
+
+            if($webinar->medium->slug == 'zoom')
+            {
+                $zoom = new Zoom();
+                $response = $zoom->registrants($webinar);
+
+                if(is_object($response))
+                {
+                    if(is_array($response->registrants))
+                    {
+                        foreach ($response->registrants as $item)
+                        {
+                            $is_exist = Webinar_register::where('email',$item->email)
+                                ->where('webinar_id',$webinar->id)
+                                ->first();
+
+                            if(!is_object($is_exist))
+                            {
+                                //record does not exist, save
+                                $user_exist = User::where('email',$item->email)->first();
+
+                                $webinar_register = new Webinar_register();
+                                $webinar_register->webinar_id = $webinar->id;
+                                $webinar_register->user_id = is_object($user_exist) ? $user_exist->id : '';
+                                $webinar_register->firstname = $item->first_name;
+                                $webinar_register->lastname = $item->last_name;
+                                $webinar_register->email = $item->email;
+                                $webinar_register->registered_date = $item->create_time;
+                                $webinar_register->save();
+                            }
+//                        if()
+                        }
+                    }
+                }
+            } else {
+                //get registrants for microsoft team
+            }
+
+            return redirect('webinar/registrants/'.$webinar_slug);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function attendees(Request $request,string $webinar_slug)
+    {
+        try
+        {
+            $validator = Validator::make(['webinar_slug' => $webinar_slug], [
+                'webinar_slug' => 'required|string|exists:webinar,slug'
+            ]);
+
+            if ($validator->fails()) {
+                $errorString = implode(",",$validator->messages()->all());
+                $error_data['status'] = false;
+                $error_data['msg'] = $errorString;
+
+                return redirect('webinar')->with('error', $errorString);
+            }
+
+            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+
+            if(!is_object($webinar))
+            {
+                return redirect('webinar')->with('error','Medium record not found!');
+            }
+
+            $this->data['slug'] = $webinar_slug;
+            $this->data['regs'] = Webinar_attendee::where('webinar_id',$webinar->id)
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            return view('admin.webinar.webinar_attendees')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function getAttendees(Request $request,string $webinar_slug)
+    {
+        try
+        {
+
+            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+
+            if(!is_object($webinar))
+            {
+                return redirect('webinar')->with('success','Record not found!');
+            }
+
+
+            if($webinar->medium->slug == 'zoom')
+            {
+                $zoom = new Zoom();
+                $response = $zoom->attendees($webinar);
+
+                if(is_object($response))
+                {
+                    if(is_array($response->participants))
+                    {
+                        foreach ($response->participants as $item)
+                        {
+                            $is_exist = Webinar_attendee::where('email',$item->email)
+                                ->where('webinar_id',$webinar->id)
+                                ->first();
+
+                            if(!is_object($is_exist))
+                            {
+                                //record does not exist, save
+                                $user_exist = User::where('email',$item->email)->first();
+
+                                $webinar_attendee = new Webinar_attendee();
+                                $webinar_attendee->webinar_id = $webinar->id;
+                                $webinar_attendee->user_id = is_object($user_exist) ? $user_exist->id : '';
+                                $webinar_attendee->user_name = $item->user_name;
+                                $webinar_attendee->email = $item->email;
+                                $webinar_attendee->save();
+                            }
+//                        if()
+                        }
+                    }
+                }
+            } else {
+                //get attendees for microsoft team
+                $microsoft = new Microsoft();
+
+                $response = $microsoft->getMeeting($webinar);
+
+                dd($response);
+
+                if(is_object($response))
+                {
+                    if(is_array($response->participants))
+                    {
+                        foreach ($response->participants->attendees as $item)
+                        {
+                            $is_exist = Webinar_attendee::where('email',$item->email)
+                                ->where('webinar_id',$webinar->id)
+                                ->first();
+
+                            if(!is_object($is_exist))
+                            {
+                                //record does not exist, save
+                                $user_exist = User::where('email',$item->email)->first();
+
+                                $webinar_attendee = new Webinar_attendee();
+                                $webinar_attendee->webinar_id = $webinar->id;
+                                $webinar_attendee->user_id = is_object($user_exist) ? $user_exist->id : '';
+                                $webinar_attendee->user_name = $item->user_name;
+                                $webinar_attendee->email = $item->email;
+                                $webinar_attendee->save();
+                            }
+//                        if()
+                        }
+                    }
+                }
+            }
+
+            return redirect('webinar/attendees/'.$webinar_slug);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+
 }

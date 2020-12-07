@@ -34,12 +34,15 @@ class CreateWebinarZoom implements ShouldQueue
     public function handle()
     {
         //
-
+        $webinar = Webinar::find($this->webinar->id);
         $zoom = new Zoom();
+        $response = $zoom->createWebinar($webinar);
 
-        $response = $zoom->createWebinar();
-
-        dd($response);
+        $webinar->link = $response->join_url;
+        $webinar->join_url = $response->join_url;
+        $webinar->registration_url = $response->registration_url;
+        $webinar->response = serialize($response);
+        $webinar->save();
 
     }
 }

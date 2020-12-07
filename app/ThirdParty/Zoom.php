@@ -5,6 +5,7 @@ namespace App\ThirdParty;
 
 
 use App\Models\Setting;
+use App\Models\Webinar;
 
 class Zoom
 {
@@ -61,10 +62,12 @@ class Zoom
     {
         $curl = curl_init();
 
+        $token = $this->getJwtToken();
+
         $headers = [
-            "authorization: Bearer " . $this->secret_key,
+            "authorization: Bearer " . $token,
             "Content-Type: application/json",
-            "cache-control: no-cache"
+            "Accept: application/json"
         ];
 
         $url = $this->base_url . $url;
@@ -89,7 +92,6 @@ class Zoom
         return json_decode($response);
     }
 
-
     protected function getJwtToken() {
         $payload = [
             'iss' => $this->api_key, // Issuer of the token
@@ -99,10 +101,8 @@ class Zoom
         ];
 
         // As you can see we are passing `JWT_SECRET` as the second parameter that will
-        // be used to decode the token in the future.
         return \Firebase\JWT\JWT::encode($payload, $this->api_secret);
     }
-
 
     public function exception($ex)
     {
@@ -113,27 +113,33 @@ class Zoom
         return (object) $data;
     }
 
-    public function createWebinar()
+    public function createWebinar(Webinar $webinar)
     {
 
         try {
             $url = 'users/tobi@davtonlearn.com/webinars';
-//            $url = 'users/me/webinars';
 
-            $post_time  = '2020-08-29';
-            $start_time = gmdate("Y-m-d\TH:i:s", strtotime($post_time));
+            $raw_startdatetime =  $webinar->date.' '.$webinar->start_time;
+            $raw_enddatetime =  $webinar->date.' '.$webinar->end_time;
+            $start_date_time = gmdate("Y-m-d\TH:i:s", strtotime($raw_startdatetime));
+            $end_date_time = gmdate("Y-m-d\TH:i:s", strtotime($raw_enddatetime));
             $payload = array();
 
-            $payload['topic']  = 'Test Webinar';
+            $password = strtotime($webinar->created_at);
+
+            $duration_minutes = (strtotime($webinar->end_time) - strtotime($webinar->start_time)) / 60;
+
+
+            $payload['topic']  = $webinar->name;
             $payload['type']   = 5;
-            $payload['start_time']       = !empty($data['type']) ? $data['type'] : 2; //Scheduled
-            $payload['duration'] = '60';
+            $payload['start_time'] = $start_date_time; //Scheduled
+            $payload['duration'] = $duration_minutes;
             $payload['timezone']   = 'Africa/Lagos';
-            $payload['password']   = 'kore';
-            $payload['agenda']   = 'agenda';
+            $payload['password']   = $password;
+            $payload['agenda']   = $webinar->name;
             $payload['recurrence']['type']   = 1;
             $payload['recurrence']['repeat_interval']   = 1;
-            $payload['recurrence']['end_date_time']   = '2020-09-22T06:59:00Z';
+            $payload['recurrence']['end_date_time']   = $end_date_time;
             $payload['settings']['host_video']   = "true";
             $payload['settings']['panelists_video']   = "true";
             $payload['settings']['practice_session']   = "true";
@@ -142,14 +148,46 @@ class Zoom
             $payload['settings']['registration_type']   = 2;
             $payload['settings']['audio']   = "both";
             $payload['settings']['auto_recording']   = "none";
-            $payload['settings']['enforce_login']   = "false";
+            $payload['settings']['enforce_login']   = "true";
             $payload['settings']['close_registration']   = "true";
             $payload['settings']['show_share_button']   = "true";
-            $payload['settings']['allow_multiple_devices']   = "false";
+            $payload['settings']['allow_multiple_devices']   = "true";
             $payload['settings']['registrants_email_notification']   = "true";
 
 
             return $this->postRequest($payload, $url);
+
+        } catch (\Exception $ex){
+            return $this->exception($ex);
+        }
+    }
+
+    public function registrants(Webinar $webinar)
+    {
+
+        try {
+
+            $response = unserialize($webinar->response);
+
+            $url = '/webinars/'.$response->id.'/registrants';
+
+            return $this->getRequest($url);
+
+        } catch (\Exception $ex){
+            return $this->exception($ex);
+        }
+    }
+
+    public function attendees(Webinar $webinar)
+    {
+
+        try {
+
+            $response = unserialize($webinar->response);
+
+            $url = '/metrics/webinars/'.$response->id.'/participants';
+
+            return $this->getRequest($url);
 
         } catch (\Exception $ex){
             return $this->exception($ex);

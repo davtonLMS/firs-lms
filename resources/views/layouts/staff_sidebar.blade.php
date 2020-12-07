@@ -44,7 +44,7 @@
         </li>
 
         <li>
-            <a href="staff_webinar.html">
+            <a href="{{ url('sf/webinar') }}">
                 <img src="{{ asset('staff/img/blog.png') }}" alt="Webinar" class="mb-1 mr-3 img-fluid" width="15" /> Webinar
             </a>
         </li>

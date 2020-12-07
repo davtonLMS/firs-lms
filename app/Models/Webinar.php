@@ -12,5 +12,10 @@ class Webinar extends Model  {
     function __construct(){
     }
 
+    public function medium()
+    {
+        return $this->belongsTo('App\Models\Category','category_id');
+    }
+
 
 }

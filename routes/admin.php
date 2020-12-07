@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TransactionController;
+use App\Http\Controllers\Admin\WebinarController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use Illuminate\Support\Facades\Route;
 
@@ -127,9 +128,15 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('category/course/add', 'CategoryController@addCourse');
 
     //WEBINAR
-    Route::any('webinar', 'WebinarController@index');
-    Route::any('getconsent', 'WebinarController@getconsent');
-    Route::post('webinar/add', 'WebinarController@add');
+    Route::get('webinar', [WebinarController::class,'index']);
+    Route::get('webinar/registrants/{any}', [WebinarController::class,'registrants']);
+    Route::get('webinar/getregistrants/{any}', [WebinarController::class,'getRegistrants']);
+
+    Route::get('webinar/attendees/{any}', [WebinarController::class,'attendees']);
+    Route::get('webinar/getattendees/{any}', [WebinarController::class,'getAttendees']);
+
+    Route::any('getconsent',  [WebinarController::class,'getconsent']);
+    Route::post('webinar/add',  [WebinarController::class,'add']);
 
 
     //SETTINGS
@@ -202,9 +209,11 @@ Route::middleware(['auth','role'])->group(function () {
 
 //Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 
-Route::get('webinarscope', 'WebinarController@index');
-Route::get('gettoken', 'WebinarController@gettoken');
-Route::get('graphcallback', 'WebinarController@graphcallback');
+Route::get('webinarscope',   [WebinarController::class,'index']);
+Route::get('gettoken',   [WebinarController::class,'gettoken']);
+Route::get('webinar/callback',   [WebinarController::class,'callback']);
+Route::get('graphcallback',  [WebinarController::class,'graphcallback']);
+Route::get('gethrs', [WebinarController::class,'gethrs']);
 
 //Route::get('invoice/view/{id}', [TransactionController::class,'invoiceView']);
 //Route::get('downloadpdf', [TransactionController::class,'downloadPdf']);

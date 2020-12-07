@@ -1,5 +1,7 @@
 @extends('layouts.Admin')
 @section('content')
+
+
     <!-- Page Content  -->
     <div id="content">
         <div class="position-relative">
@@ -64,7 +66,7 @@
                                 <tr>
                                     <th class="text-dark text-center">#</th>
                                     <th class="text-dark">Webinar</th>
-                                    <th class="text-dark select-filter">Company</th>
+                                    <th class="text-dark select-filter">Medium</th>
                                     <th class="text-dark">Date</th>
                                     <th class="text-dark">Time</th>
                                     <th class="text-dark d-none">Status</th>
@@ -74,29 +76,34 @@
                                 </tr>
                             </thead>
                             <tbody>
+                            @for($m =0; $m<count($webinar); $m++ )
+                                <?php $web = $webinar[$m]; ?>
                                 <tr>
-                                    <th class="text-dark text-center">#</th>
-                                    <th class="text-dark">Webinar</th>
-                                    <th class="text-dark select-filter">Company</th>
-                                    <th class="text-dark">Date</th>
-                                    <th class="text-dark">Time</th>
-                                    <th class="text-dark d-none">Status</th>
-                                    <th class="text-dark select-filter">Participant</th>
-                                    <th class="text-dark">Date Created</th>
-                                    <th class="text-dark" style="min-width: 100px">
+                                    <td class=" text-center">{{ $i }}</td>
+                                    <td >{{ $web->name }}</td>
+                                    <td >{{ $web->medium->name ?? '' }}</td>
+                                    <td >{{ $web->date }}</td>
+                                    <td >{{ $web->start_time.' - '.$web->end_time }}</td>
+                                    <td class="d-none">Status</td>
+                                    <td >{{ $web->participants }}</td>
+                                    <td >{{ date('Y-m-d', strtotime($web->created_at)) }}</td>
+                                    <td style="min-width: 100px">
                                         <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#webinar">Edit Detail</button>
                                         <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             <i class="fa fa-caret-down"></i>
                                         </a>
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                             <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#webinar">Edit</a>
-                                            <a class="dropdown-item font-12" href="view_registrant.html">View Registrants</a>
-                                            <a class="dropdown-item font-12" href="view_attendee.html">View Attendees</a>
+                                            <a class="dropdown-item font-12" href="{{ url('webinar/registrants/'.$web->slug) }}">View Registrants</a>
+                                            <a class="dropdown-item font-12" href="{{ url('webinar/attendees/'.$web->slug) }}">View Attendees</a>
                                             <a class="dropdown-item font-12" href="#">Disable</a>
                                             <a class="dropdown-item font-12" href="#">Delete</a>
                                         </div>
-                                    </th>
+                                    </td>
                                 </tr>
+                                <?php $i++; ?>
+                            @endfor
+
                             </tbody>
                         </table>
 
@@ -109,24 +116,11 @@
     </div>
 
 
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="acc_details" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content text-center">
-                <button aria-label="Close" class="close text-right pr-2" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-                <div class="onboarding-content with-radient px-3">
-
-                    <ul class="list-unstyled">
-                        <li class="font-weight-bold text-left text-green my-2"><a href="#">Sign Out</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div class="modal fade" id="compose" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <form action="{{ url('webinar/add') }}" method="post" class="modal-content" enctype="multipart/form-data">
-                @csrf
+                <form action="{{ url('webinar/add') }}" method="post" class="modal-content" enctype="multipart/form-data">
+                    @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Create Webinar</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -136,18 +130,23 @@
                 <div class="modal-body">
                     <div class="form-row">
                         <div class="form-group col-lg-9 select2-webinar">
-                            <select class="js-example-basic-single w-100 contact check1" name="state" id="select-contact"  multiple="multiple">
-                                <option></option>
+                            <select class="create-webinars w-100 contact check1" name="hr[]" id="select-contact" multiple="multiple">
+                                @foreach($hr as $item)
+                                    <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
+                                @endforeach
                             </select>
                         </div>
                         <div class="form-group col-lg-3">
                             <div class="custom-control custom-checkbox mt-2">
-                                <input type="checkbox" class="custom-control-input" id="check1">
+                                <input type="checkbox" name="send_to_all" value="yes" class="custom-control-input" id="check1">
                                 <label class="custom-control-label" for="check1">Send to all HRs</label><br >
                             </div>
                         </div>
+                        <div class="form-group col-lg-9 select2-cat">
+                            <input name="tag" type="text" placeholder="Tag" class="form-control">
+                        </div>
                         <div class="form-group col-lg-5">
-                            <input id="departmentModalInput" type="text" name="name" placeholder="Webinar Title" class="form-control">
+                            <input name="name" id="departmentModalInput" type="text" placeholder="Webinar Title" class="form-control">
                         </div>
                         <div class="form-group col-lg-4">
                             <input id="departmentModalInput" type="text" name="link" placeholder="Webinar Link" class="form-control">
@@ -166,11 +165,14 @@
                                 </label>
                             </div>
                         </div>
-                        <div class="form-group col-lg-6">
-                            <input id="departmentModalInput" type="text" name="date" placeholder="Webinar Date" class="form-control">
+                        <div class="form-group col-lg-4">
+                            <input id="departmentModalInput" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
                         </div>
-                        <div class="form-group col-lg-6">
-                            <input id="departmentModalInput" type="text" name="time" placeholder="Webinar Time" class="form-control">
+                        <div class="form-group col-lg-4">
+                            <input id="departmentModalInput" type="time" name="start_time" placeholder="Webinar Start Time" class="form-control" required>
+                        </div>
+                        <div class="form-group col-lg-4">
+                            <input id="departmentModalInput" type="time" name="end_time" placeholder="Webinar End Time" class="form-control" required>
                         </div>
                         <div class="form-group col-lg-6">
                             <div class="input-group mb-3 col-sm-12 px-0">
@@ -185,35 +187,47 @@
                                 </div>
 
                                 <div class="custom-control custom-checkbox mt-2 ml-2">
-                                    <input type="checkbox" class="custom-control-input" id="check2">
+                                    <input type="checkbox" name="free_webinar" value="yes" class="custom-control-input" id="check2">
                                     <label class="custom-control-label" for="check2">Free Webinar</label><br >
                                 </div>
                             </div>
-                            <textarea id="departmentModalInput" type="text" name="description" placeholder="Description about webinar" class="form-control" rows="6"></textarea>
+                            <textarea name="description" id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control" rows="5" required></textarea>
                         </div>
                         <div class="form-group col-lg-6">
                             <div class="custom-file-container" data-upload-id="myUploader">
 
                                 <label class="custom-file-container__custom-file" >
                                     <input type="hidden" name="MAX_FILE_SIZE" value="10485760" />
-                                    <input type="file" name="image" class="custom-file-container__custom-file__custom-file-input" accept="*">
+                                    <input type="file" name="image" class="custom-file-container__custom-file__custom-file-input" accept="*" required>
                                     <span class="custom-file-container__custom-file__custom-file-control"></span>
                                 </label>
 
                                 <div class="col--5 custom-file-container__image-preview">
-                                    <label><a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image"><img src="img/close-button.svg" class="img-fluid" style="width: 22px;" /></a></label>
+                                    <label>
+                                        <a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image">
+                                            <img src="{{ asset('admin/img/close-button.svg') }}" class="img-fluid" style="width: 22px;" />
+                                        </a>
+                                    </label>
                                 </div>
                             </div>
+                        </div>
+                        <div class="form-group col-lg-6">
+                            <div class="input-group mb-3 col-sm-12 px-0">
+                                <input id="departmentModalInput" name="speaker" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
+                            </div>
+                        </div>
+                        <div class="form-group col-lg-6">
+                            <textarea name="speaker_bio" id="departmentModalInput" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-3 ml-auto mx-0">
-                            <button type="button" class="btn btn-success btn-block">Create Webinar</button>
+                            <button type="submit" class="btn btn-success btn-block">Create</button>
                         </div>
                     </div>
-                </form>
-            </div>
+            </form>
         </div>
+    </div>
     </div>
 
     <!-- Edit Webinar Modal -->
@@ -292,7 +306,7 @@
                                 </div>
 
                                 <label>Webinar Description</label>
-                                <textarea id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control view" rows="6"></textarea>
+                                <textarea name="description" id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control view" rows="6"></textarea>
                             </div>
                             <div class="form-group col-lg-6">
                                 <label>Cover Image</label>
@@ -324,43 +338,4 @@
         </div>
     </div>
     <!-- Webinar Modal End -->
-
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection

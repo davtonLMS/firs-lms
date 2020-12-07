@@ -19,13 +19,23 @@
         <link rel="stylesheet" href="{{ asset('admin/css/select2.min.css') }}">
         <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/file-upload-with-preview.min.css') }}">
-        <link rel="stylesheet" href="{{ asset('admin/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jquery.datepick.css') }}">
 
 
 
         <!-- Font Awesome JS -->
         <script defer src="{{ asset('admin/js/solid.js') }}"></script>
         <script defer src="{{ asset('admin/js/fontawesome.js') }}"></script>
+
+    @if(isset($webinarpage) && $webinarpage == 'yes')
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/css/select2.min.css" rel="stylesheet" />
+        <style type="text/css">
+            .select2-container--default .select2-search--inline .select2-search__field{
+                width: 100%!important;
+            }
+        </style>
+    @endif
     </head>
 
     <body class="dashboard-body">
@@ -41,12 +51,6 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="nav navbar-nav ml-auto">
 
-{{--                            <li class="nav-item px-md-1">--}}
-{{--                                <a class="nav-link text-dark" href="message.html" data-target="#">--}}
-{{--                                    <img src="{{ asset('admin/img/mail.svg') }}" alt="Messages" class="mt-1">--}}
-{{--                                </a>--}}
-{{--                            </li>--}}
-
                             <li class="nav-item px-md-1">
                                 <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
                                     <img src="{{ asset('admin/img/notification.svg') }}" alt="user name" class="">
@@ -55,13 +59,11 @@
 
                             <li class="nav-item dropdown pr-md-4 pl-2">
                                 <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-{{--                                    <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp;--}}
                                     {{ Auth::user()->email }} &nbsp;
                                 </a>
 
                                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                                     <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-{{--                                    <a class="dropdown-item font-12" href="settings.html">Setting</a>--}}
                                 </div>
                             </li>
 
@@ -94,6 +96,8 @@
         <script type="text/javascript" src="{{ asset('admin/js/dataTables.select.min.js') }}"></script>
         <script type="text/javascript" src="{{ asset('admin/js/dataTables.bootstrap4.min.js') }}"></script>
         <script type="text/javascript" src="{{ asset('admin/js/bootstrap-datepicker.js') }}"></script>
+        <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
+        <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
         <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
         <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
         <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
@@ -105,6 +109,7 @@
         <script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
         <script src="{{ asset('admin/js/select2.min.js') }}"></script>
         <script src="{{ asset('admin/js/utility.js') }}"></script>
+{{--        <script src="{{ asset('admin/js/speaker.js') }}"></script>--}}
         <script src="{{ asset('admin/js/file-upload-with-preview.min.js') }}"></script>
 
         <script>
@@ -124,6 +129,8 @@
                     toolbar1: "bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | insertdatetime nonbreaking spellchecker contextmenu directionality paste textcolor codemirror | image | link unlink anchor | print preview |  forecolor backcolor | hr anchor pagebreak searchreplace wordcount visualblocks visualchars | code | fullscreen |  styleselect | fontselect fontsizeselect | table | cut copy paste",
                     image_advtab: true,
                 });
+
+                $(".datepicker").datepick({dateFormat: 'yyyy-mm-dd'});
 
             });
 
@@ -166,6 +173,8 @@
                     table.draw();
                 });
             });
+
+
         </script>
 
     @if(isset($addcoursepage) && $addcoursepage == 'yes' )
@@ -295,6 +304,123 @@
 
     @if(isset($webinarpage) && $webinarpage == 'yes')
         <script>
+            $(document).ready(function(){
+                $('.chat-conversation').hide();
+
+                function formatRepo (repo) {
+                    if (repo.loading) {
+                        return repo.text;
+                    }
+
+                    var $container = $(
+                        "<div class='select2-result-repository clearfix'>" +
+                        "<div class='select2-result-repository__title'></div>" +
+                        "</div>" +
+                        "</div>" +
+                        "</div>"
+                    );
+
+                    $container.find(".select2-result-repository__title").text(repo.first_name);
+
+                    return $container;
+                }
+
+                function formatRepoSelection (repo) {
+                    return repo.first_name || repo.text;
+                }
+
+                $(".create-webinars").select2();
+
+                $('.create-webinar').select2({
+                    placeholder: "Select Users",
+                    dropdownParent: $("#create-webinar"),
+                    ajax: {
+                        url: "{{ url('gethrs') }}",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+
+                })
+                $('.select-cat').select2({
+                    placeholder: "Select Categories",
+                    dropdownParent: $("#create-webinar"),
+                    ajax: {
+                        url: "https://reqres.in/api/users",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+
+                })
+
+                $('.edit-cat').select2({
+                    placeholder: "Select Categories",
+                    dropdownParent: $("#edit-webinar"),
+                    ajax: {
+                        url: "https://reqres.in/api/users",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+                })
+            })
+
+
             $(document).ready( function () {
                 $(".view").attr('disabled','disabled');
                 $('#edit').on('click', function () {
@@ -352,8 +478,8 @@
                     $('.check4').removeAttr('disabled')
                 }
             });
-        </script>
-        <script>
+
+
             var myUpload = new FileUploadWithPreview('myUploader',{
                 text: {
                     chooseFile: 'Upload Webinar Cover',
@@ -375,8 +501,8 @@
                         ;
                 });
             });
-        </script>
-        <script>
+
+
             var myUpload = new FileUploadWithPreview('myUploaderUpdate',{
                 text: {
                     chooseFile: 'Upload Webinar Cover',
