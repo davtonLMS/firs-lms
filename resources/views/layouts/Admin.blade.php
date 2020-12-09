@@ -161,6 +161,8 @@
                         },
                     });
 
+                $('.js-example-basic-multiple').select2();
+
                 $('#searchbox').on( 'keyup', function () {
                     table.search( this.value ).draw();
                 } );
@@ -723,6 +725,55 @@
                     });
                 });
             </script>
+    @endif
+
+
+    @if(isset($course_page) && $course_page == 'yes')
+        <script>
+            $(document).ready(function (){
+                $('.adminEditCategory').click(function() {
+                    var id = $(this).attr("data-id");
+                    var name = $(this).attr("data-name");
+
+                    $('#cat_id').val(id);
+                    $('#cat_name').val(name);
+                    $('#edit-category-modal').modal('show');
+                });
+
+                $('.adminEditPath').click(function() {
+                    var level = $(this).attr("data-level");
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#path_id').val(id);
+                    $('#path_name').val(name);
+                    $('#path_level').val(level);
+
+                    $('#edit-path-Modal').modal('show');
+                });
+
+                $('.adminGroupAssignCourse').click(function() {
+                    var group_id = $(this).attr("data-id");
+                    var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
+
+                    //get courses
+                    $.get( url, function( data ) {
+                        // console.log(data)
+                        var toAppend = '';
+                        $.each(data.data, function(i,o){
+                            toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
+                        });
+
+                        $('#adminAssignCourse').append(toAppend);
+
+                        $('#groupIdCourse').val(group_id);
+                    }, "json" );
+
+
+                    $('#assign_course_to_staff_group').modal('show');
+                });
+            });
+        </script>
     @endif
 
     </body>

@@ -145,6 +145,7 @@ return array(
     'App\\Models\\Videotype' => $baseDir . '/app/Models/Videotype.php',
     'App\\Models\\Webhook' => $baseDir . '/app/Models/Webhook.php',
     'App\\Models\\Webinar' => $baseDir . '/app/Models/Webinar.php',
+    'App\\Models\\Webinar_attendee' => $baseDir . '/app/Models/Webinar_attendee.php',
     'App\\Models\\Webinar_hr' => $baseDir . '/app/Models/Webinar_hr.php',
     'App\\Models\\Webinar_register' => $baseDir . '/app/Models/Webinar_register.php',
     'App\\Providers\\AppServiceProvider' => $baseDir . '/app/Providers/AppServiceProvider.php',

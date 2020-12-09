@@ -113,6 +113,18 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/staff/{id}', [CourseController::class,'addcontent']);
     Route::any('course/edit/{id}', [CourseController::class,'edit']);
     Route::any('course/delete/{id}', [CourseController::class,'delete']);
+    Route::post('course/addcategory',  [CourseController::class, 'addCategory']);
+    Route::post('course/editcategory',  [CourseController::class, 'editCategory']);
+
+    //LEARNING PATH
+    Route::post('learningpath/add',   [CourseController::class, 'addLearningPath']);
+    Route::post('learningpath/edit',   [CourseController::class, 'editLearningPath']);
+    Route::get('learningpath/staff/{id}',   [CourseController::class, 'learningPathStaff']);
+    Route::post('learningpath/assignstaff/{id}',   [CourseController::class, 'assignStaffToLearningPath']);
+    Route::any('learningpath/setup/{id}', [CourseController::class, 'setupLearningPath']);
+    Route::any('learningpath/levels/{id}',  [CourseController::class, 'learningPathLevels']);
+    Route::any('learningpath/courses/{id}',  [CourseController::class, 'learningPathCourses']);
+
 
 
 

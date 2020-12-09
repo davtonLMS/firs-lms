@@ -880,6 +880,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Models\\Videotype' => __DIR__ . '/../..' . '/app/Models/Videotype.php',
         'App\\Models\\Webhook' => __DIR__ . '/../..' . '/app/Models/Webhook.php',
         'App\\Models\\Webinar' => __DIR__ . '/../..' . '/app/Models/Webinar.php',
+        'App\\Models\\Webinar_attendee' => __DIR__ . '/../..' . '/app/Models/Webinar_attendee.php',
         'App\\Models\\Webinar_hr' => __DIR__ . '/../..' . '/app/Models/Webinar_hr.php',
         'App\\Models\\Webinar_register' => __DIR__ . '/../..' . '/app/Models/Webinar_register.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',

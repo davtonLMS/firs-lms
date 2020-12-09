@@ -247,9 +247,7 @@
     $(document).on('click', '.help .dropdown-menu', function (e) {
         e.stopPropagation();
     });
-</script>
 
-<script>
     $(document).ready(function () {
 
         $('.js-example-basic-multiple').select2();

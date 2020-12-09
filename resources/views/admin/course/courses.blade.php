@@ -166,34 +166,54 @@
 
                                         </div>
 
-                                        <div class="px-4 py-5 mt-5 text-center d-none">
-                                            <img src="img/sad.png" class="img-fluid mt-5" />
-                                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Path added at the moment. </p>
-                                            <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
+                                        @if(isset($learning_paths) && $learning_paths->count() == 0)
+                                            <div class="px-4 py-5 mt-5 text-center d-nones">
+                                                <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
+                                                <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Path added at the moment.</p>
+                                                <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
 
-                                            <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
-                                        </div>
-
-
-                                        <div class="card--dashboard mt-4 p-3">
-                                            <table id="learning_path" class="leaders table-responsive-lg dataTables_wrapper table table-striped" style="width:100%">
+                                                <button   class="btn btn-outline--green my-2 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
+                                            </div>
+                                        @else
+                                            <table id="learning_path" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
                                                 <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
                                                 <thead class="border-top--0">
-                                                    <tr>
-                                                        <th class="text-dark text-center">#</th>
-                                                        <th class="text-dark">Path Title</th>
-                                                        <th class="text-dark group-filter">Levels</th>
-                                                        <th class="text-dark group-filter">Stages</th>
-                                                        <th class="text-dark">Created On</th>
-                                                        <th class="text-dark" style="min-width:100px;">ACTION</th>
-                                                    </tr>
+                                                <tr>
+                                                    <th class="text-dark text-center">#</th>
+                                                    <th class="text-dark">Path Title</th>
+                                                    <th class="text-dark group-filter">Level</th>
+                                                    <th class="text-dark">Created On</th>
+                                                    <th class="text-dark" style="min-width: 100px">ACTION</th>
+                                                </tr>
                                                 </thead>
                                                 <tbody>
-
+                                                @foreach($learning_paths as $lea)
+                                                    <tr>
+                                                        <td class="">{{ $m }}</td>
+                                                        <td class="text-">{{ $lea->name }}</td>
+                                                        <td class="text-">{{ $lea->level }}</td>
+                                                        <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>
+                                                        <td class="text-" style="min-width: 100px">
+                                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline adminEditPath" data-name="{{ $lea->name }}" data-id="{{ $lea->id }}" data-level="{{ $lea->level }}">Edit</button>
+                                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                                <i class="fa fa-caret-down"></i>
+                                                            </a>
+                                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                <a class="dropdown-item font-12" href="{{ url('learningpath/levels/'.$lea->id) }}">Manage Levels</a>
+                                                                <a class="dropdown-item font-12" href="{{ url('learningpath/staff/'.$lea->id) }}">Assign Staff</a>
+                                                                <a class="dropdown-item font-12" onclick="return confirm('are you sure?')" href="{{ url('delete/learning_path/'.$lea->id) }}">Delete</a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                    <?php $m++; ?>
+                                                @endforeach
                                                 </tbody>
                                             </table>
-                                        </div>
+                                        @endif
+
+
+                                        <div class="card--dashboard mt-4 p-3"></div>
                                     </div>
 
                                     <div class="tab-pane fade" id="nav-cat" role="tabpanel" aria-labelledby="nav-cat-tab">
@@ -227,32 +247,53 @@
 
                                         </div>
 
-                                        <div class="px-4 py-5 mt-5 text-center d-none">
-                                            <img src="img/sad.png" class="img-fluid mt-5" />
-                                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Category added at the moment.</p>
-                                            <p class="mb-0 font-weight-light font-13">Click “Add New Category” to create new course.</p>
 
-                                            <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#category-Modal">+ Add New Category</button>
-                                        </div>
+                                        @if(isset($categories) && $categories->count() == 0)
+                                            <div class="px-4 py-5 mt-5 text-center d-nones">
+                                                <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
+                                                <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Category added at the moment.</p>
+                                                <p class="mb-0 font-weight-light font-13">Click “Add New Category” to create new course.</p>
 
+                                                <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#category-Modal">+ Add New Category</button>
+                                            </div>
+                                        @else
+                                            <div class="card--dashboard mt-4 p-3">
+                                                <table id="categories" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                        <div class="card--dashboard mt-4 p-3">
-                                            <table id="categories" class="leaders table-responsive-lg dataTables_wrapper table table-striped" style="width:100%">
-
-                                                <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
-                                                <thead class="border-top--0">
+                                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                                    <thead class="border-top--0">
                                                     <tr>
                                                         <th class="text-dark text-center">#</th>
                                                         <th class="text-dark">Category Title</th>
                                                         <th class="text-dark">Created On</th>
-                                                        <th class="text-dark" style="min-width:100px;">ACTION</th>
+                                                        <th class="text-dark" style="min-width: 100px">ACTION</th>
                                                     </tr>
-                                                </thead>
-                                                <tbody>
+                                                    </thead>
+                                                    <tbody>
+                                                    @foreach($categories as $cat)
+                                                        <tr>
+                                                            <td class="">{{ $n }}</td>
+                                                            <td class="">{{ $cat->name }}</td>
+                                                            <td class="">{{ date('Y-m-d', strtotime($cat->created_at)) }}</td>
+                                                            <td class="" style="min-width: 100px">
+                                                                <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline adminEditCategory" data-name="{{ $cat->name }}"  data-id="{{ $cat->id }}">Edit</button>
+                                                                <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                                    <i class="fa fa-caret-down"></i>
+                                                                </a>
+                                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                    <a class="dropdown-item font-12" onclick="return confirm('are you sure')" href="{{ url('delete/category/'.$cat->id) }}">Delete</a>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <?php $n++; ?>
+                                                    @endforeach
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        @endif
 
-                                                </tbody>
-                                            </table>
-                                        </div>
+
+
                                     </div>
                                 </div>
 
@@ -272,64 +313,51 @@
                             <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                         </div>
                         <div class="modal-body">
-                            <form method="get" action="course_stage.html">
+                            <form method="post" action="{{ url('learningpath/add') }}">
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
-                                        <input id="" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control" required>
+                                        <input id="" name="name" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control" required>
                                     </div>
                                 </div>
 
                                 <div class="form-row mb-5">
                                     <div class="form-group col-lg-12">
-                                        <input class="form-control w-100" type="number" name="" placeholder="Enter the No. of levels" min="1" max="5" title="Maximum number of levels allowed is 5" data-toggle="tooltip" data-placement="right" required>
+                                        <input class="form-control w-100" type="number" name="level" placeholder="Enter the No. of levels" title="Learning Path Levels" data-toggle="tooltip" data-placement="right" required>
                                     </div>
                                 </div>
 
                                 <div class="row">
                                     <div class="col-lg-3 ml-auto mx-0 mt-5">
-                                        <button   class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
+                                        <button type="submit" class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
                                     </div>
                                 </div>
                             </form>
+
+{{--                            <form method="get" action="course_stage.html">--}}
+{{--                                <div class="form-row">--}}
+{{--                                    <div class="form-group col-lg-12">--}}
+{{--                                        <input id="" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control" required>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="form-row mb-5">--}}
+{{--                                    <div class="form-group col-lg-12">--}}
+{{--                                        <input class="form-control w-100" type="number" name="" placeholder="Enter the No. of levels" min="1" max="5" title="Maximum number of levels allowed is 5" data-toggle="tooltip" data-placement="right" required>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+
+{{--                                <div class="row">--}}
+{{--                                    <div class="col-lg-3 ml-auto mx-0 mt-5">--}}
+{{--                                        <button   class="btn btn-success btn-sm btn-block mt-5">Proceed</button>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </form>--}}
                         </div>
                     </div>
                 </div>
             </div>
             <!-- Learning path End -->
-
-            <!-- Edit Course Modal -->
-            <div class="modal fade" id="edit-course" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-center mx-auto">Edit Course</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                        </div>
-                        <div class="modal-body">
-                            <form method="get" action="course_stage_selected.html">
-                                <div class="form-row">
-                                    <div class="form-group col-lg-12">
-                                        <input id="" type="text" placeholder="Edit Course Title" class="form-control">
-                                    </div>
-                                </div>
-
-                                <div class="form-row">
-                                    <div class="form-group col-lg-12">
-                                        <input id="" type="text" placeholder="Edit Course Category" class="form-control">
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-lg-3 ml-auto mx-0 mt-5">
-                                        <button   class="btn btn-success btn-sm btn-block mt-5">Submit</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Edit Course End -->
 
             <!-- Edit Learning path Modal -->
             <div class="modal fade" id="edit-path-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
@@ -340,17 +368,19 @@
                             <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                         </div>
                         <div class="modal-body">
-                            <form method="get" action="course_stage_selected.html">
+                            <form method="post" action="{{ url('learningpath/edit') }}">
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
-                                        <input id="" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control">
+                                        <input id="path_name" name="name" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control">
+                                        <input id="path_id" name="id" type="hidden" >
                                     </div>
                                 </div>
-                                <input class="form-control w-100" type="number" name="" placeholder="Enter the No. of levels" min="1" max="5" title="Maximum number of stages allowed is 5" data-toggle="tooltip" data-placement="right" required>
+                                <input id="path_level" class="form-control w-100" type="number" name="level" placeholder="Enter the No. of levels" min="1" max="5" title="Maximum number of stages allowed is 5" data-toggle="tooltip" data-placement="right" required>
 
                                 <div class="row">
                                     <div class="col-lg-3 ml-auto mx-0 mt-5">
-                                        <button   class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
+                                        <button type="submit"  class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
                                     </div>
                                 </div>
                             </form>
@@ -361,33 +391,6 @@
             <!-- Learning path End -->
 
 
-            <!-- Category Modal -->
-            <div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-center mx-auto">Create New Category</h6>
-                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                        </div>
-                        <div class="modal-body">
-                            <form>
-                                <div class="form-row">
-                                    <div class="form-group col-lg-12">
-                                        <input id="departmentModalInput" type="text" placeholder="Enter a Category name" class="form-control">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-lg-3 ml-auto mx-0">
-                                        <button type="button" class="btn font-13 btn-success btn-block">Submit</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Category Modal End -->
-
             <!--Edit Category Modal -->
             <div class="modal fade" id="edit-category-modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
@@ -397,15 +400,48 @@
                             <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="{{ url('course/editcategory') }}" method="post">
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
-                                        <input id="" type="text" placeholder="Enter a Category name" class="form-control">
+                                        <input id="cat_name" type="text" name="name" value="" class="form-control">
+                                        <input id="cat_id" type="hidden" name="id" class="form-control">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-lg-3 ml-auto mx-0">
-                                        <button type="button" class="btn font-13 btn-success btn-block">Submit</button>
+                                        <button type="submit" class="btn font-13 btn-success btn-block">Submit</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Category Modal End -->
+
+
+            <!-- Category Modal -->
+            <div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h6 class="modal-title text-center mx-auto">Create New Category(s)</h6>
+                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
+                        </div>
+                        <div class="modal-body">
+                            <form action="{{ url('course/addcategory') }}" method="post">
+                                @csrf
+                                <div class="form-row justify-content-center">
+                                    <div class="form-group col-lg-10">
+                                        <input id="" type="text" name="category" placeholder="Enter a Category name" class="form-control">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-lg-3 ml-auto mx-0 mt-4">
+                                        <button type="submit" class="btn btn-success btn-block">Submit</button>
                                     </div>
                                 </div>
                             </form>
@@ -420,25 +456,24 @@
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
+                            <h6 class="modal-title text-center mx-auto">Assign Staff to Learning Path</h6>
                             <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="{{ url('learningpath/assignstaff') }}" method="post">
+                                @csrf
                                 <div class="form-row">
+                                    <input type="hidden" name="path_id" id="path_id">
                                     <div class="form-group col-lg-12">
-                                        <select class="custom-select select2" name="course_name" style="width: 100%; height: 50px !important">
-                                            <option  disabled>Select Staff</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
+                                        <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
+
                                         </select>
                                     </div>
                                 </div>
                                 <div class="form-row" id="departmentModalItems"></div>
                                 <div class="row mt-5">
                                     <div class="col-lg-3 ml-auto mx-0">
-                                        <button type="button" class="btn btn-success btn-block mt-5">Submit</button>
+                                        <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>
                                     </div>
                                 </div>
                             </form>
@@ -448,43 +483,5 @@
             </div>
             <!-- Assign Staff Modal End -->
 
-            <!--Notification Modal-->
-            <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-                <div class="modal-dialog modal-right" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-left text-green">Notifications</h6>
-                            <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                        </div>
-
-                        <div class="onboarding-content with-radient px-3 pt-3">
-
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
-                            <hr class="mb-3 mt-0" />
-                            <div class="row">
-                                <div class="col-lg-2">
-                                    <img src="img/notify.png" alt="notify" />
-                                </div>
-
-                                <div class="col-lg-9">
-                                    <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                    <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                    <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 @endsection
 

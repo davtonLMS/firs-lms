@@ -15,8 +15,9 @@ class CreateLearningPathTable extends Migration
     {
         Schema::create('learning_path', function (Blueprint $table) {
             $table->id();
-            $table->integer('company_id');
+            $table->integer('company_id')->nullable();
             $table->string('name');
+            $table->string('slug')->nullable();
             $table->integer('level');
             $table->timestamps();
         });

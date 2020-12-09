@@ -258,7 +258,7 @@
                                     <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#category-Modal">+ Add New Category</button>
                                 </div>
                                 @else
-                                    <div class="card--dashboard mt-4 p-3">
+                                <div class="card--dashboard mt-4 p-3">
                                     <table id="categories" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
                                         <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
@@ -282,7 +282,7 @@
                                                     <i class="fa fa-caret-down"></i>
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="dropdown-item font-12" href="#">Delete</a>
+                                                    <a class="dropdown-item font-12" onclick="return confirm('are you sure')" href="{{ url('delete/category/'.$cat->id) }}">Delete</a>
                                                 </div>
                                             </td>
                                         </tr>
@@ -372,37 +372,6 @@
     <!-- Learning path End -->
 
     <!-- Category Modal -->
-{{--    <div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">--}}
-{{--        <div class="modal-dialog modal-dialog-centered" role="document">--}}
-{{--            <div class="modal-content">--}}
-{{--                <div class="modal-header">--}}
-{{--                    <h6 class="modal-title text-center mx-auto">Create New Category</h6>--}}
-{{--                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>--}}
-{{--                </div>--}}
-{{--                <div class="modal-body">--}}
-{{--                    <form>--}}
-{{--                        <div class="form-row">--}}
-{{--                            <div class="form-group col-lg-12">--}}
-{{--                                <input id="departmentModalInput" type="text" placeholder="Enter a Category name" class="form-control">--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                        <div class="row">--}}
-{{--                            <div class="col-lg-3 ml-auto mx-0">--}}
-{{--                                <button type="button" class="btn font-13 btn-success btn-block">Submit</button>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-{{--                    </form>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-
-
-
-
-
-
-    <!-- Category Modal -->
     <div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
@@ -432,8 +401,6 @@
     </div>
     <!-- Category Modal End -->
 
-
-    <!-- Category Modal End -->
 
     <!--Edit Category Modal -->
     <div class="modal fade" id="edit-category-modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">

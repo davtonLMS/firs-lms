@@ -12,11 +12,17 @@ use App\Models\Company;
 use App\Models\CompanyStaff;
 use App\Models\Content;
 use App\Models\Course;
+use App\Models\Course_company;
 use App\Models\Department;
 use App\Models\Emailcontent;
+use App\Models\Learning_path;
+use App\Models\Learning_path_course;
+use App\Models\Learning_path_level;
+use App\Models\Learning_path_staff;
 use App\Models\Mail;
 use App\Models\Module;
 use App\Models\Resource;
+use App\Models\Role;
 use App\Models\Topic;
 use App\Models\Videotype;
 use App\User;
@@ -37,6 +43,8 @@ class CourseController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['m'] = setRow($this->page_count);
+        $this->data['n'] = setRow($this->page_count);
     }
 
     /**
@@ -51,6 +59,17 @@ class CourseController extends Controller
             $this->data['title'] = 'Manage Courses';
 
             $this->data['courses'] = Course::orderBy('id','desc')->has('category')->paginate($this->page_count);
+
+            $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
+
+
+
+
+            $this->data['categories'] = Category::whereNull('company_id')
+                ->where('group','course')
+                ->paginate($this->page_count);
+
+            $this->data['course_page'] = 'yes';
 
             return view('admin.course.courses')->with($this->data);
         } catch (\Exception $e){
@@ -236,6 +255,45 @@ class CourseController extends Controller
             }
 
             return view('admin.course.addcontent')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function addCategory(Request $request)
+    {
+        try
+        {
+            $category = new Category();
+//            $category->company_id = $company->id;
+            $category->name = $request->input('category');
+            $category->slug = Str::slug($request->input('category'));
+            $category->group = 'course';
+            $category->save();
+
+            if($category){
+                session(['success'=>'Category saved!']);
+                return back();
+            }
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function editCategory(Request $request)
+    {
+        try
+        {
+            $category = Category::find($request->input('id'));
+            $category->name = $request->input('name');
+            $category->slug = Str::slug($request->input('name'));
+            $category->group = 'course';
+            $category->save();
+
+            if($category){
+                session(['success'=>'Category saved!']);
+                return back();
+            }
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -533,6 +591,235 @@ class CourseController extends Controller
             throw new PageException($e);
         }
 
+    }
+
+
+
+    //LEARNING PATH
+    public function addLearningPath(Request $request)
+    {
+        try {
+//            $this->data['company'] = $company = $request->tenant;
+
+            //check if user is assigned
+            $name = $request->input('name');
+            $slug = Str::slug($name);
+            $level_count = $request->input('level');
+            $is_exist = Learning_path::where('slug',$slug)
+                ->whereNull('company_id')
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Learning path already exist!']);
+                return back();
+            }
+
+
+            $path = new Learning_path();
+//            $path->company_id = $company->id;
+            $path->name = $name;
+            $path->slug = $slug;
+            $path->level = $level_count;
+            $path->save();
+
+            if($path){
+                //create learning_path_level
+                for($i=0; $i < $level_count; $i++){
+                    $name = $i + 1;
+                    $level = new Learning_path_level();
+                    $level->learning_path_id = $path->id;
+                    $level->name = $name;
+                    $level->slug = "Level " . $name;
+                    $level->save();
+                }
+                session(['success'=>'Learning Path created']);
+            }
+
+            return redirect('learningpath/setup/' . $path->id);
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function editLearningPath(Request $request)
+    {
+        try {
+
+            $path = Learning_path::find($request->input('id'));
+            $path->name     = $request->input('name');
+            $path->slug     = Str::slug($request->input('name'));
+            $path->level    = $request->input('level');
+            $path->save();
+
+            return redirect('learningpath/setup/' . $path->id)->with('success','Learning Path edited');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function learningPathStaff(Request $request, $learning_path_id){
+        try {
+
+            $this->data['title'] = 'Manage Learning Path Users';
+            $this->data['learning_path_id'] = $learning_path_id;
+
+            $this->data['staffs'] = User::where('role_id',Role::getId('staff'))
+                ->orderBy('id','desc')
+                ->get();
+
+            $this->data['learning_staffs'] = Learning_path_staff::where('learning_path_id',$learning_path_id)
+                ->with('user')
+                ->paginate($this->page_count);
+
+
+            return view('admin.course.learningpath_staff')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function assignStaffToLearningPath(Request $request, $learning_path_id){
+        try {
+
+            //check if user is assigned
+//            $path_id = $request->input('learning_path_id');
+            $user_id = $request->input('user_id');
+
+//            dd($request->all());
+            $is_exist = Learning_path_staff::where('user_id',$user_id)
+                ->where('learning_path_id',$learning_path_id)
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Staff already attached to learning path!']);
+                return back();
+            }
+
+
+            $group_staff = new Learning_path_staff();
+            $group_staff->learning_path_id = $learning_path_id;
+            $group_staff->user_id = $user_id;
+            $group_staff->save();
+
+            if($group_staff){
+                //re-assign all courses assigned group to user
+                session(['success'=>'Staff added to learning path']);
+            } else {
+                session(['error'=>'Unable to add staff to learning path!']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function setupLearningPath(Request $request, $learning_path_id)
+    {
+        try {
+
+            $this->data['learning_path'] = $path = Learning_path::find($learning_path_id);
+            $this->data['learning_path_level'] = $path->levels;
+            $this->data['learning_courses'] =
+                Learning_path_course::where('learning_path_id',$learning_path_id)
+                    ->has('learningPath')
+                    ->has('learningPathLevel')
+                    ->has('course')
+                    ->get();
+
+            if($this->data['learning_path_level']->count() == 0){
+                session(['error'=>'Learning path has no levels attached!']);
+                return redirect('courses');
+            }
+
+            $this->data['courses'] = Course::whereNull('company_id')->get();
+
+            if(isset($_POST) && !empty($_POST))
+            {
+
+                $courses = $request->input('course_ids');
+                $level_id = $request->input('level_id');
+
+                if(is_array($courses))
+                {
+                    foreach ($courses as $course_id){
+                        //check if course exist in path
+                        $is_exist = Learning_path_course::where('course_id',$course_id)
+                            ->where('learning_path_level_id',$level_id)->first();
+
+                        if(!is_object($is_exist)){
+                            $level_course = new Learning_path_course();
+                            $level_course->course_id = $course_id;
+                            $level_course->learning_path_level_id = $level_id;
+                            $level_course->learning_path_id = $learning_path_id;
+                            $level_course->save();
+                        }
+
+                    }
+
+                    session(['success'=>'Course assigned to level']);
+                    return back();
+                } else {
+                    session(['error'=>'No course to assign']);
+                    return back();
+                }
+            }
+
+            return view('admin.course.setup_learningpath')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function learningPathLevels(Request $request, $learning_path_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['title'] = 'Manage Learning Path Levels';
+            $this->data['learning_path'] = Learning_path::find($learning_path_id);
+            $this->data['learning_path_level'] = $this->data['learning_path']->levels;
+
+            if($this->data['learning_path_level']->count() == 0){
+                session(['error'=>'Learning path has no levels attached!']);
+                return redirect('courses');
+            }
+
+            return view('admin.course.learningpath_levels')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function learningPathCourses(Request $request, $learning_path_level_id)
+    {
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['title'] = 'Manage Learning Path Level Courses';
+            $this->data['learning_path_level'] = Learning_path_level::find($learning_path_level_id);
+            $this->data['learning_path_id'] = $this->data['learning_path_level']->learning_path_id;
+
+            if(!is_object($this->data['learning_path_level'])){
+                session(['error'=>'Learning path has no levels attached!']);
+                return redirect('courses');
+            }
+
+            $this->data['courses'] = Learning_path_course::where('learning_path_level_id',$learning_path_level_id)
+                ->has('learningPath')
+                ->has('learningPathLevel')
+                ->has('course')
+                ->paginate($this->page_count);
+
+
+            return view('admin.course.learningpath_courses')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
     }
 
 }

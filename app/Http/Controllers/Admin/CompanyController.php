@@ -65,14 +65,12 @@ class CompanyController extends Controller
 
                 if(is_object($email_exist))
                 {
-                    session(['error'=>'HR email exist, use another']);
-                    return redirect('company');
+                    return redirect('company')->with('error','HR email exist, use another');
                 }
 
                 if(is_object($is_exist))
                 {
-                    session(['error'=>'Company exist']);
-                    return redirect('company');
+                    return redirect('company')->with('error','Company exist');
                 } else {
                     //insert company
                     $company = new Company();
@@ -113,8 +111,7 @@ class CompanyController extends Controller
 
                         SendEmail::dispatch($mail);
 
-                        session(['success'=>'Company Created successfully!']);
-                        return redirect('company');
+                        return redirect('company')->with('success','Company Created successfully!');
                     }
                 }
 
