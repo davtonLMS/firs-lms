@@ -23,7 +23,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
 use Maatwebsite\Excel\Facades\Excel;
-use Spatie\Activitylog\Models\Activity;
 
 class CompanyController extends Controller
 {
