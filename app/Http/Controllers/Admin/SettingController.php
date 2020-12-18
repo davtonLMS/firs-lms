@@ -77,15 +77,16 @@ class SettingController extends Controller
     public function adminsSave(Request $request)
     {
         try {
-//             $company = $request->tenant;
 
              $password = config('app.password');
 
              $email = $request->input('email');
              $is_exist = User::where('email',$email)->first();
 
-             if(!is_object($is_exist))
+             if(is_object($is_exist))
              {
+               return redirect('admins')->with('error','User exist already!');
+             }
                  //add hr
                  $user = new User();
                  $user->role_id = Role::getId('admin');
@@ -130,7 +131,7 @@ class SettingController extends Controller
 
 
 
-             }
+//             }
 
 
                 session(['success'=>'Admin added successfully']);

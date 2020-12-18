@@ -213,7 +213,7 @@ Route::middleware(['auth','role'])->group(function () {
 
 //
 
-    Route::get('audits', 'AccessController@auditlog');
+    Route::get('audits', [AdminAccessController::class,'auditlog']);
 
 
 //    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');

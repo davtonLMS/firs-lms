@@ -9,6 +9,7 @@ use App\Models\Access;
 use App\Models\Access_user;
 use App\Models\Access_routes;
 //use App\Models\Audits;
+use App\Models\Audits;
 use App\Models\Route;
 use App\User;
 use Illuminate\Http\Request;
@@ -18,7 +19,7 @@ use Illuminate\Support\Str;
 
 /*
  */
-class AdminAccessController extends Controller{
+class AdminAccessController extends Controller {
 
     /**
      * call the parent construct
@@ -31,7 +32,6 @@ class AdminAccessController extends Controller{
         $this->data['m'] = setRow($this->page_count);
         $this->data['n'] = setRow($this->page_count);
     }
-
 
     public function index(Request $request)
     {
@@ -327,24 +327,26 @@ class AdminAccessController extends Controller{
 
     public function auditlog()
     {
-        $data['title'] = "Audit Log";
+        $this->data['title'] = "Audit Log";
 
-        $db_models = getModels(app_path().'/Models', 'App\Models');
+//        $db_models = getModels(app_path().'/Models', 'App\Models');
 
-        $data['db_models'] = [];
+        $this->data['audits'] = Audits::orderBy('id','desc')->paginate($this->page_count);
+//
+//        if(is_array($db_models)){
+//            foreach ($db_models as $key){
+//                $log_count = Audits::where('auditable_type', $key)->count();
+//
+//                $splitted = explode('\\', $key);
+//                $new_model = $splitted[2];
+//
+//                array_push($data['audits'], array('model'=>$new_model,'count'=>$log_count));
+//            }
+//        }
 
-        if(is_array($db_models)){
-            foreach ($db_models as $key){
-                $log_count = Audits::where('auditable_type', $key)->count();
+//        dd($data['audits']);
 
-                $splitted = explode('\\', $key);
-                $new_model = $splitted[2];
-
-                array_push($data['db_models'], array('model'=>$new_model,'count'=>$log_count));
-            }
-        }
-
-        return view('admin.access.auditlog')->with($data);
+        return view('admin.setting.auditlog')->with($this->data);
     }
 
     public function auditlogItems($model)
