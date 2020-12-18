@@ -5,7 +5,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use OwenIt\Auditing\Contracts\Auditable;
 
-
 class Card extends Model implements Auditable {
 
     use \OwenIt\Auditing\Auditable;
