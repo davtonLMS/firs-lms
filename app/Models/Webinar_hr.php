@@ -3,14 +3,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
+use Spatie\Activitylog\Traits\LogsActivity;
+class Webinar_hr extends Model implements Auditable {
 
-class Webinar_hr extends Model  {
+    use \OwenIt\Auditing\Auditable;
 
+    function __construct(){
+        parent::__construct();
+    }
 
     protected $table = 'webinar_hr';
 
-    function __construct(){
-    }
+
 
     public function webinar()
     {

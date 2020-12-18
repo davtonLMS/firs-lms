@@ -25,34 +25,8 @@ namespace Beta\Microsoft\Graph\Model;
 class ScopedRoleMembership extends Entity
 {
     /**
-    * Gets the roleId
-    *
-    * @return string The roleId
-    */
-    public function getRoleId()
-    {
-        if (array_key_exists("roleId", $this->_propDict)) {
-            return $this->_propDict["roleId"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the roleId
-    *
-    * @param string $val The roleId
-    *
-    * @return ScopedRoleMembership
-    */
-    public function setRoleId($val)
-    {
-        $this->_propDict["roleId"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the administrativeUnitId
+    * Unique identifier for the administrative unit that the directory role is scoped to
     *
     * @return string The administrativeUnitId
     */
@@ -67,6 +41,7 @@ class ScopedRoleMembership extends Entity
     
     /**
     * Sets the administrativeUnitId
+    * Unique identifier for the administrative unit that the directory role is scoped to
     *
     * @param string $val The administrativeUnitId
     *
@@ -79,7 +54,37 @@ class ScopedRoleMembership extends Entity
     }
     
     /**
+    * Gets the roleId
+    * Unique identifier for the directory role that the member is in.
+    *
+    * @return string The roleId
+    */
+    public function getRoleId()
+    {
+        if (array_key_exists("roleId", $this->_propDict)) {
+            return $this->_propDict["roleId"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the roleId
+    * Unique identifier for the directory role that the member is in.
+    *
+    * @param string $val The roleId
+    *
+    * @return ScopedRoleMembership
+    */
+    public function setRoleId($val)
+    {
+        $this->_propDict["roleId"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the roleMemberInfo
+    * Role member identity information. Represents the user that is a member of this scoped-role.
     *
     * @return Identity The roleMemberInfo
     */
@@ -98,6 +103,7 @@ class ScopedRoleMembership extends Entity
     
     /**
     * Sets the roleMemberInfo
+    * Role member identity information. Represents the user that is a member of this scoped-role.
     *
     * @param Identity $val The roleMemberInfo
     *

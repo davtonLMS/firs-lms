@@ -23,6 +23,39 @@ namespace Beta\Microsoft\Graph\Model;
 */
 class Win32LobAppMsiInformation extends Entity
 {
+
+    /**
+    * Gets the packageType
+    * The MSI package type. Possible values are: perMachine, perUser, dualPurpose.
+    *
+    * @return Win32LobAppMsiPackageType The packageType
+    */
+    public function getPackageType()
+    {
+        if (array_key_exists("packageType", $this->_propDict)) {
+            if (is_a($this->_propDict["packageType"], "Beta\Microsoft\Graph\Model\Win32LobAppMsiPackageType")) {
+                return $this->_propDict["packageType"];
+            } else {
+                $this->_propDict["packageType"] = new Win32LobAppMsiPackageType($this->_propDict["packageType"]);
+                return $this->_propDict["packageType"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the packageType
+    * The MSI package type. Possible values are: perMachine, perUser, dualPurpose.
+    *
+    * @param Win32LobAppMsiPackageType $val The value to assign to the packageType
+    *
+    * @return Win32LobAppMsiInformation The Win32LobAppMsiInformation
+    */
+    public function setPackageType($val)
+    {
+        $this->_propDict["packageType"] = $val;
+         return $this;
+    }
     /**
     * Gets the productCode
     * The MSI product code.
@@ -49,6 +82,34 @@ class Win32LobAppMsiInformation extends Entity
     public function setProductCode($val)
     {
         $this->_propDict["productCode"] = $val;
+        return $this;
+    }
+    /**
+    * Gets the productName
+    * The MSI product name.
+    *
+    * @return string The productName
+    */
+    public function getProductName()
+    {
+        if (array_key_exists("productName", $this->_propDict)) {
+            return $this->_propDict["productName"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the productName
+    * The MSI product name.
+    *
+    * @param string $val The value of the productName
+    *
+    * @return Win32LobAppMsiInformation
+    */
+    public function setProductName($val)
+    {
+        $this->_propDict["productName"] = $val;
         return $this;
     }
     /**
@@ -80,31 +141,31 @@ class Win32LobAppMsiInformation extends Entity
         return $this;
     }
     /**
-    * Gets the upgradeCode
-    * The MSI upgrade code.
+    * Gets the publisher
+    * The MSI publisher.
     *
-    * @return string The upgradeCode
+    * @return string The publisher
     */
-    public function getUpgradeCode()
+    public function getPublisher()
     {
-        if (array_key_exists("upgradeCode", $this->_propDict)) {
-            return $this->_propDict["upgradeCode"];
+        if (array_key_exists("publisher", $this->_propDict)) {
+            return $this->_propDict["publisher"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the upgradeCode
-    * The MSI upgrade code.
+    * Sets the publisher
+    * The MSI publisher.
     *
-    * @param string $val The value of the upgradeCode
+    * @param string $val The value of the publisher
     *
     * @return Win32LobAppMsiInformation
     */
-    public function setUpgradeCode($val)
+    public function setPublisher($val)
     {
-        $this->_propDict["upgradeCode"] = $val;
+        $this->_propDict["publisher"] = $val;
         return $this;
     }
     /**
@@ -135,93 +196,32 @@ class Win32LobAppMsiInformation extends Entity
         $this->_propDict["requiresReboot"] = $val;
         return $this;
     }
-
     /**
-    * Gets the packageType
-    * The MSI package type.
+    * Gets the upgradeCode
+    * The MSI upgrade code.
     *
-    * @return Win32LobAppMsiPackageType The packageType
+    * @return string The upgradeCode
     */
-    public function getPackageType()
+    public function getUpgradeCode()
     {
-        if (array_key_exists("packageType", $this->_propDict)) {
-            if (is_a($this->_propDict["packageType"], "Beta\Microsoft\Graph\Model\Win32LobAppMsiPackageType")) {
-                return $this->_propDict["packageType"];
-            } else {
-                $this->_propDict["packageType"] = new Win32LobAppMsiPackageType($this->_propDict["packageType"]);
-                return $this->_propDict["packageType"];
-            }
-        }
-        return null;
-    }
-
-    /**
-    * Sets the packageType
-    * The MSI package type.
-    *
-    * @param Win32LobAppMsiPackageType $val The value to assign to the packageType
-    *
-    * @return Win32LobAppMsiInformation The Win32LobAppMsiInformation
-    */
-    public function setPackageType($val)
-    {
-        $this->_propDict["packageType"] = $val;
-         return $this;
-    }
-    /**
-    * Gets the productName
-    * The MSI product name.
-    *
-    * @return string The productName
-    */
-    public function getProductName()
-    {
-        if (array_key_exists("productName", $this->_propDict)) {
-            return $this->_propDict["productName"];
+        if (array_key_exists("upgradeCode", $this->_propDict)) {
+            return $this->_propDict["upgradeCode"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the productName
-    * The MSI product name.
+    * Sets the upgradeCode
+    * The MSI upgrade code.
     *
-    * @param string $val The value of the productName
-    *
-    * @return Win32LobAppMsiInformation
-    */
-    public function setProductName($val)
-    {
-        $this->_propDict["productName"] = $val;
-        return $this;
-    }
-    /**
-    * Gets the publisher
-    * The MSI publisher.
-    *
-    * @return string The publisher
-    */
-    public function getPublisher()
-    {
-        if (array_key_exists("publisher", $this->_propDict)) {
-            return $this->_propDict["publisher"];
-        } else {
-            return null;
-        }
-    }
-
-    /**
-    * Sets the publisher
-    * The MSI publisher.
-    *
-    * @param string $val The value of the publisher
+    * @param string $val The value of the upgradeCode
     *
     * @return Win32LobAppMsiInformation
     */
-    public function setPublisher($val)
+    public function setUpgradeCode($val)
     {
-        $this->_propDict["publisher"] = $val;
+        $this->_propDict["upgradeCode"] = $val;
         return $this;
     }
 }

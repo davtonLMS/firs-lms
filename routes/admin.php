@@ -208,7 +208,12 @@ Route::middleware(['auth','role'])->group(function () {
 //    Route::any('auditlog', 'AccessController@auditlog');
 //    Route::any('auditlog/{model}', 'AccessController@auditlogItems');
 //    Route::any('auditlog/details/{id}', 'AccessController@auditlogDetails');
+
+
+
 //
+
+    Route::get('audits', 'AccessController@auditlog');
 
 
 //    Route::any('delete/{model}/{id}', 'DeleteController@index')->name('delete');

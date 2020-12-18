@@ -60,39 +60,6 @@ class Win32LobAppProductCodeRule extends Win32LobAppRule
         $this->_propDict["productCode"] = $val;
         return $this;
     }
-
-    /**
-    * Gets the productVersionOperator
-    * The product version comparison operator.
-    *
-    * @return Win32LobAppRuleOperator The productVersionOperator
-    */
-    public function getProductVersionOperator()
-    {
-        if (array_key_exists("productVersionOperator", $this->_propDict)) {
-            if (is_a($this->_propDict["productVersionOperator"], "Beta\Microsoft\Graph\Model\Win32LobAppRuleOperator")) {
-                return $this->_propDict["productVersionOperator"];
-            } else {
-                $this->_propDict["productVersionOperator"] = new Win32LobAppRuleOperator($this->_propDict["productVersionOperator"]);
-                return $this->_propDict["productVersionOperator"];
-            }
-        }
-        return null;
-    }
-
-    /**
-    * Sets the productVersionOperator
-    * The product version comparison operator.
-    *
-    * @param Win32LobAppRuleOperator $val The value to assign to the productVersionOperator
-    *
-    * @return Win32LobAppProductCodeRule The Win32LobAppProductCodeRule
-    */
-    public function setProductVersionOperator($val)
-    {
-        $this->_propDict["productVersionOperator"] = $val;
-         return $this;
-    }
     /**
     * Gets the productVersion
     * The product version comparison value.
@@ -120,5 +87,38 @@ class Win32LobAppProductCodeRule extends Win32LobAppRule
     {
         $this->_propDict["productVersion"] = $val;
         return $this;
+    }
+
+    /**
+    * Gets the productVersionOperator
+    * The product version comparison operator. Possible values are: notConfigured, equal, notEqual, greaterThan, greaterThanOrEqual, lessThan, lessThanOrEqual.
+    *
+    * @return Win32LobAppRuleOperator The productVersionOperator
+    */
+    public function getProductVersionOperator()
+    {
+        if (array_key_exists("productVersionOperator", $this->_propDict)) {
+            if (is_a($this->_propDict["productVersionOperator"], "Beta\Microsoft\Graph\Model\Win32LobAppRuleOperator")) {
+                return $this->_propDict["productVersionOperator"];
+            } else {
+                $this->_propDict["productVersionOperator"] = new Win32LobAppRuleOperator($this->_propDict["productVersionOperator"]);
+                return $this->_propDict["productVersionOperator"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the productVersionOperator
+    * The product version comparison operator. Possible values are: notConfigured, equal, notEqual, greaterThan, greaterThanOrEqual, lessThan, lessThanOrEqual.
+    *
+    * @param Win32LobAppRuleOperator $val The value to assign to the productVersionOperator
+    *
+    * @return Win32LobAppProductCodeRule The Win32LobAppProductCodeRule
+    */
+    public function setProductVersionOperator($val)
+    {
+        $this->_propDict["productVersionOperator"] = $val;
+         return $this;
     }
 }

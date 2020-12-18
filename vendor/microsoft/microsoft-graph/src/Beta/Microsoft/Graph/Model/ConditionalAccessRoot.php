@@ -26,29 +26,29 @@ class ConditionalAccessRoot extends Entity
 {
 
      /** 
-     * Gets the policies
+     * Gets the authenticationContextClassReferences
      *
-     * @return array The policies
+     * @return array The authenticationContextClassReferences
      */
-    public function getPolicies()
+    public function getAuthenticationContextClassReferences()
     {
-        if (array_key_exists("policies", $this->_propDict)) {
-           return $this->_propDict["policies"];
+        if (array_key_exists("authenticationContextClassReferences", $this->_propDict)) {
+           return $this->_propDict["authenticationContextClassReferences"];
         } else {
             return null;
         }
     }
     
     /** 
-    * Sets the policies
+    * Sets the authenticationContextClassReferences
     *
-    * @param ConditionalAccessPolicy $val The policies
+    * @param AuthenticationContextClassReference $val The authenticationContextClassReferences
     *
     * @return ConditionalAccessRoot
     */
-    public function setPolicies($val)
+    public function setAuthenticationContextClassReferences($val)
     {
-		$this->_propDict["policies"] = $val;
+		$this->_propDict["authenticationContextClassReferences"] = $val;
         return $this;
     }
     
@@ -77,6 +77,34 @@ class ConditionalAccessRoot extends Entity
     public function setNamedLocations($val)
     {
 		$this->_propDict["namedLocations"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the policies
+     *
+     * @return array The policies
+     */
+    public function getPolicies()
+    {
+        if (array_key_exists("policies", $this->_propDict)) {
+           return $this->_propDict["policies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the policies
+    *
+    * @param ConditionalAccessPolicy $val The policies
+    *
+    * @return ConditionalAccessRoot
+    */
+    public function setPolicies($val)
+    {
+		$this->_propDict["policies"] = $val;
         return $this;
     }
     

@@ -25,6 +25,35 @@ namespace Beta\Microsoft\Graph\Model;
 class SecurityBaselineState extends Entity
 {
     /**
+    * Gets the displayName
+    * The display name of the security baseline
+    *
+    * @return string The displayName
+    */
+    public function getDisplayName()
+    {
+        if (array_key_exists("displayName", $this->_propDict)) {
+            return $this->_propDict["displayName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the displayName
+    * The display name of the security baseline
+    *
+    * @param string $val The displayName
+    *
+    * @return SecurityBaselineState
+    */
+    public function setDisplayName($val)
+    {
+        $this->_propDict["displayName"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the securityBaselineTemplateId
     * The security baseline template id
     *
@@ -54,31 +83,64 @@ class SecurityBaselineState extends Entity
     }
     
     /**
-    * Gets the displayName
-    * The display name of the security baseline
+    * Gets the state
+    * Security baseline compliance state
     *
-    * @return string The displayName
+    * @return SecurityBaselineComplianceState The state
     */
-    public function getDisplayName()
+    public function getState()
     {
-        if (array_key_exists("displayName", $this->_propDict)) {
-            return $this->_propDict["displayName"];
+        if (array_key_exists("state", $this->_propDict)) {
+            if (is_a($this->_propDict["state"], "Beta\Microsoft\Graph\Model\SecurityBaselineComplianceState")) {
+                return $this->_propDict["state"];
+            } else {
+                $this->_propDict["state"] = new SecurityBaselineComplianceState($this->_propDict["state"]);
+                return $this->_propDict["state"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the state
+    * Security baseline compliance state
+    *
+    * @param SecurityBaselineComplianceState $val The state
+    *
+    * @return SecurityBaselineState
+    */
+    public function setState($val)
+    {
+        $this->_propDict["state"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the userPrincipalName
+    * User Principal Name
+    *
+    * @return string The userPrincipalName
+    */
+    public function getUserPrincipalName()
+    {
+        if (array_key_exists("userPrincipalName", $this->_propDict)) {
+            return $this->_propDict["userPrincipalName"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the displayName
-    * The display name of the security baseline
+    * Sets the userPrincipalName
+    * User Principal Name
     *
-    * @param string $val The displayName
+    * @param string $val The userPrincipalName
     *
     * @return SecurityBaselineState
     */
-    public function setDisplayName($val)
+    public function setUserPrincipalName($val)
     {
-        $this->_propDict["displayName"] = $val;
+        $this->_propDict["userPrincipalName"] = $val;
         return $this;
     }
     

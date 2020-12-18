@@ -24,57 +24,31 @@ namespace Beta\Microsoft\Graph\Model;
 */
 class ExactMatchDataStore extends Entity
 {
-    /**
-    * Gets the displayName
-    *
-    * @return string The displayName
-    */
-    public function getDisplayName()
+
+     /** 
+     * Gets the columns
+     *
+     * @return array The columns
+     */
+    public function getColumns()
     {
-        if (array_key_exists("displayName", $this->_propDict)) {
-            return $this->_propDict["displayName"];
+        if (array_key_exists("columns", $this->_propDict)) {
+           return $this->_propDict["columns"];
         } else {
             return null;
         }
     }
     
-    /**
-    * Sets the displayName
+    /** 
+    * Sets the columns
     *
-    * @param string $val The displayName
-    *
-    * @return ExactMatchDataStore
-    */
-    public function setDisplayName($val)
-    {
-        $this->_propDict["displayName"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the description
-    *
-    * @return string The description
-    */
-    public function getDescription()
-    {
-        if (array_key_exists("description", $this->_propDict)) {
-            return $this->_propDict["description"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the description
-    *
-    * @param string $val The description
+    * @param ExactDataMatchStoreColumn $val The columns
     *
     * @return ExactMatchDataStore
     */
-    public function setDescription($val)
+    public function setColumns($val)
     {
-        $this->_propDict["description"] = $val;
+		$this->_propDict["columns"] = $val;
         return $this;
     }
     
@@ -106,6 +80,60 @@ class ExactMatchDataStore extends Entity
     public function setDataLastUpdatedDateTime($val)
     {
         $this->_propDict["dataLastUpdatedDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the description
+    *
+    * @return string The description
+    */
+    public function getDescription()
+    {
+        if (array_key_exists("description", $this->_propDict)) {
+            return $this->_propDict["description"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the description
+    *
+    * @param string $val The description
+    *
+    * @return ExactMatchDataStore
+    */
+    public function setDescription($val)
+    {
+        $this->_propDict["description"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the displayName
+    *
+    * @return string The displayName
+    */
+    public function getDisplayName()
+    {
+        if (array_key_exists("displayName", $this->_propDict)) {
+            return $this->_propDict["displayName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the displayName
+    *
+    * @param string $val The displayName
+    *
+    * @return ExactMatchDataStore
+    */
+    public function setDisplayName($val)
+    {
+        $this->_propDict["displayName"] = $val;
         return $this;
     }
     

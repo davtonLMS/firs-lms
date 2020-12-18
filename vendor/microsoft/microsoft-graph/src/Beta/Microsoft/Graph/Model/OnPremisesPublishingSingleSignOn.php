@@ -25,40 +25,9 @@ class OnPremisesPublishingSingleSignOn extends Entity
 {
 
     /**
-    * Gets the SingleSignOnMode
+    * Gets the kerberosSignOnSettings
     *
-    * @return SingleSignOnMode The SingleSignOnMode
-    */
-    public function getSingleSignOnMode()
-    {
-        if (array_key_exists("singleSignOnMode", $this->_propDict)) {
-            if (is_a($this->_propDict["singleSignOnMode"], "Beta\Microsoft\Graph\Model\SingleSignOnMode")) {
-                return $this->_propDict["singleSignOnMode"];
-            } else {
-                $this->_propDict["singleSignOnMode"] = new SingleSignOnMode($this->_propDict["singleSignOnMode"]);
-                return $this->_propDict["singleSignOnMode"];
-            }
-        }
-        return null;
-    }
-
-    /**
-    * Sets the SingleSignOnMode
-    *
-    * @param SingleSignOnMode $val The value to assign to the SingleSignOnMode
-    *
-    * @return OnPremisesPublishingSingleSignOn The OnPremisesPublishingSingleSignOn
-    */
-    public function setSingleSignOnMode($val)
-    {
-        $this->_propDict["SingleSignOnMode"] = $val;
-         return $this;
-    }
-
-    /**
-    * Gets the KerberosSignOnSettings
-    *
-    * @return KerberosSignOnSettings The KerberosSignOnSettings
+    * @return KerberosSignOnSettings The kerberosSignOnSettings
     */
     public function getKerberosSignOnSettings()
     {
@@ -74,15 +43,46 @@ class OnPremisesPublishingSingleSignOn extends Entity
     }
 
     /**
-    * Sets the KerberosSignOnSettings
+    * Sets the kerberosSignOnSettings
     *
-    * @param KerberosSignOnSettings $val The value to assign to the KerberosSignOnSettings
+    * @param KerberosSignOnSettings $val The value to assign to the kerberosSignOnSettings
     *
     * @return OnPremisesPublishingSingleSignOn The OnPremisesPublishingSingleSignOn
     */
     public function setKerberosSignOnSettings($val)
     {
-        $this->_propDict["KerberosSignOnSettings"] = $val;
+        $this->_propDict["kerberosSignOnSettings"] = $val;
+         return $this;
+    }
+
+    /**
+    * Gets the singleSignOnMode
+    *
+    * @return SingleSignOnMode The singleSignOnMode
+    */
+    public function getSingleSignOnMode()
+    {
+        if (array_key_exists("singleSignOnMode", $this->_propDict)) {
+            if (is_a($this->_propDict["singleSignOnMode"], "Beta\Microsoft\Graph\Model\SingleSignOnMode")) {
+                return $this->_propDict["singleSignOnMode"];
+            } else {
+                $this->_propDict["singleSignOnMode"] = new SingleSignOnMode($this->_propDict["singleSignOnMode"]);
+                return $this->_propDict["singleSignOnMode"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the singleSignOnMode
+    *
+    * @param SingleSignOnMode $val The value to assign to the singleSignOnMode
+    *
+    * @return OnPremisesPublishingSingleSignOn The OnPremisesPublishingSingleSignOn
+    */
+    public function setSingleSignOnMode($val)
+    {
+        $this->_propDict["singleSignOnMode"] = $val;
          return $this;
     }
 }

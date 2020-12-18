@@ -3,13 +3,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Status extends Model  {
+class Status extends Model implements Auditable {
 
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'status';
 
     function __construct(){
+        parent::__construct();
     }
 
     public static function getValue($key){

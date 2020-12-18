@@ -4,15 +4,19 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
 
 /**
  */
-class Community_replies extends Model
-{
+class Community_replies extends Model implements Auditable {
 
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'community_replies';
 
+    function __construct(){
+        parent::__construct();
+    }
 
     public function community()
     {

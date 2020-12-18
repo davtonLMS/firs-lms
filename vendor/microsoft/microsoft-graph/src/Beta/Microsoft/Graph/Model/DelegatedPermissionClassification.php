@@ -25,61 +25,8 @@ namespace Beta\Microsoft\Graph\Model;
 class DelegatedPermissionClassification extends Entity
 {
     /**
-    * Gets the permissionId
-    *
-    * @return string The permissionId
-    */
-    public function getPermissionId()
-    {
-        if (array_key_exists("permissionId", $this->_propDict)) {
-            return $this->_propDict["permissionId"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the permissionId
-    *
-    * @param string $val The permissionId
-    *
-    * @return DelegatedPermissionClassification
-    */
-    public function setPermissionId($val)
-    {
-        $this->_propDict["permissionId"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the permissionName
-    *
-    * @return string The permissionName
-    */
-    public function getPermissionName()
-    {
-        if (array_key_exists("permissionName", $this->_propDict)) {
-            return $this->_propDict["permissionName"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the permissionName
-    *
-    * @param string $val The permissionName
-    *
-    * @return DelegatedPermissionClassification
-    */
-    public function setPermissionName($val)
-    {
-        $this->_propDict["permissionName"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the classification
+    * The classification value being given. Possible value: low. Does not support $filter.
     *
     * @return PermissionClassificationType The classification
     */
@@ -98,6 +45,7 @@ class DelegatedPermissionClassification extends Entity
     
     /**
     * Sets the classification
+    * The classification value being given. Possible value: low. Does not support $filter.
     *
     * @param PermissionClassificationType $val The classification
     *
@@ -106,6 +54,64 @@ class DelegatedPermissionClassification extends Entity
     public function setClassification($val)
     {
         $this->_propDict["classification"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the permissionId
+    * The unique identifier (id) for the delegated permission listed in the oauth2PermissionScopes collection of the servicePrincipal. Required on create. Does not support $filter.
+    *
+    * @return string The permissionId
+    */
+    public function getPermissionId()
+    {
+        if (array_key_exists("permissionId", $this->_propDict)) {
+            return $this->_propDict["permissionId"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the permissionId
+    * The unique identifier (id) for the delegated permission listed in the oauth2PermissionScopes collection of the servicePrincipal. Required on create. Does not support $filter.
+    *
+    * @param string $val The permissionId
+    *
+    * @return DelegatedPermissionClassification
+    */
+    public function setPermissionId($val)
+    {
+        $this->_propDict["permissionId"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the permissionName
+    * The claim value (value) for the delegated permission listed in the oauth2PermissionScopes collection of the servicePrincipal. Does not support $filter.
+    *
+    * @return string The permissionName
+    */
+    public function getPermissionName()
+    {
+        if (array_key_exists("permissionName", $this->_propDict)) {
+            return $this->_propDict["permissionName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the permissionName
+    * The claim value (value) for the delegated permission listed in the oauth2PermissionScopes collection of the servicePrincipal. Does not support $filter.
+    *
+    * @param string $val The permissionName
+    *
+    * @return DelegatedPermissionClassification
+    */
+    public function setPermissionName($val)
+    {
+        $this->_propDict["permissionName"] = $val;
         return $this;
     }
     

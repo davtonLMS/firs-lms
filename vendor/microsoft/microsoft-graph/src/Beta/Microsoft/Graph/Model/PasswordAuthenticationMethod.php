@@ -25,29 +25,33 @@ namespace Beta\Microsoft\Graph\Model;
 class PasswordAuthenticationMethod extends AuthenticationMethod
 {
     /**
-    * Gets the password
+    * Gets the createdDateTime
     *
-    * @return string The password
+    * @return \DateTime The createdDateTime
     */
-    public function getPassword()
+    public function getCreatedDateTime()
     {
-        if (array_key_exists("password", $this->_propDict)) {
-            return $this->_propDict["password"];
-        } else {
-            return null;
+        if (array_key_exists("createdDateTime", $this->_propDict)) {
+            if (is_a($this->_propDict["createdDateTime"], "\DateTime")) {
+                return $this->_propDict["createdDateTime"];
+            } else {
+                $this->_propDict["createdDateTime"] = new \DateTime($this->_propDict["createdDateTime"]);
+                return $this->_propDict["createdDateTime"];
+            }
         }
+        return null;
     }
     
     /**
-    * Sets the password
+    * Sets the createdDateTime
     *
-    * @param string $val The password
+    * @param \DateTime $val The createdDateTime
     *
     * @return PasswordAuthenticationMethod
     */
-    public function setPassword($val)
+    public function setCreatedDateTime($val)
     {
-        $this->_propDict["password"] = $val;
+        $this->_propDict["createdDateTime"] = $val;
         return $this;
     }
     
@@ -79,6 +83,33 @@ class PasswordAuthenticationMethod extends AuthenticationMethod
     public function setCreationDateTime($val)
     {
         $this->_propDict["creationDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the password
+    *
+    * @return string The password
+    */
+    public function getPassword()
+    {
+        if (array_key_exists("password", $this->_propDict)) {
+            return $this->_propDict["password"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the password
+    *
+    * @param string $val The password
+    *
+    * @return PasswordAuthenticationMethod
+    */
+    public function setPassword($val)
+    {
+        $this->_propDict["password"] = $val;
         return $this;
     }
     

@@ -25,6 +25,33 @@ namespace Beta\Microsoft\Graph\Model;
 class BookingService extends BookingNamedEntity
 {
     /**
+    * Gets the additionalInformation
+    *
+    * @return string The additionalInformation
+    */
+    public function getAdditionalInformation()
+    {
+        if (array_key_exists("additionalInformation", $this->_propDict)) {
+            return $this->_propDict["additionalInformation"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the additionalInformation
+    *
+    * @param string $val The additionalInformation
+    *
+    * @return BookingService
+    */
+    public function setAdditionalInformation($val)
+    {
+        $this->_propDict["additionalInformation"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the defaultDuration
     *
     * @return Duration The defaultDuration
@@ -229,6 +256,33 @@ class BookingService extends BookingNamedEntity
     }
     
     /**
+    * Gets the isLocationOnline
+    *
+    * @return bool The isLocationOnline
+    */
+    public function getIsLocationOnline()
+    {
+        if (array_key_exists("isLocationOnline", $this->_propDict)) {
+            return $this->_propDict["isLocationOnline"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the isLocationOnline
+    *
+    * @param bool $val The isLocationOnline
+    *
+    * @return BookingService
+    */
+    public function setIsLocationOnline($val)
+    {
+        $this->_propDict["isLocationOnline"] = boolval($val);
+        return $this;
+    }
+    
+    /**
     * Gets the notes
     *
     * @return string The notes
@@ -252,37 +306,6 @@ class BookingService extends BookingNamedEntity
     public function setNotes($val)
     {
         $this->_propDict["notes"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the preBuffer
-    *
-    * @return Duration The preBuffer
-    */
-    public function getPreBuffer()
-    {
-        if (array_key_exists("preBuffer", $this->_propDict)) {
-            if (is_a($this->_propDict["preBuffer"], "Beta\Microsoft\Graph\Model\Duration")) {
-                return $this->_propDict["preBuffer"];
-            } else {
-                $this->_propDict["preBuffer"] = new Duration($this->_propDict["preBuffer"]);
-                return $this->_propDict["preBuffer"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the preBuffer
-    *
-    * @param Duration $val The preBuffer
-    *
-    * @return BookingService
-    */
-    public function setPreBuffer($val)
-    {
-        $this->_propDict["preBuffer"] = $val;
         return $this;
     }
     
@@ -314,6 +337,37 @@ class BookingService extends BookingNamedEntity
     public function setPostBuffer($val)
     {
         $this->_propDict["postBuffer"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the preBuffer
+    *
+    * @return Duration The preBuffer
+    */
+    public function getPreBuffer()
+    {
+        if (array_key_exists("preBuffer", $this->_propDict)) {
+            if (is_a($this->_propDict["preBuffer"], "Beta\Microsoft\Graph\Model\Duration")) {
+                return $this->_propDict["preBuffer"];
+            } else {
+                $this->_propDict["preBuffer"] = new Duration($this->_propDict["preBuffer"]);
+                return $this->_propDict["preBuffer"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the preBuffer
+    *
+    * @param Duration $val The preBuffer
+    *
+    * @return BookingService
+    */
+    public function setPreBuffer($val)
+    {
+        $this->_propDict["preBuffer"] = $val;
         return $this;
     }
     

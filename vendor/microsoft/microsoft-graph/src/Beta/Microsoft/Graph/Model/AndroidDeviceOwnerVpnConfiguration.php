@@ -25,101 +25,6 @@ namespace Beta\Microsoft\Graph\Model;
 class AndroidDeviceOwnerVpnConfiguration extends VpnConfiguration
 {
     /**
-    * Gets the connectionType
-    * Connection type.
-    *
-    * @return AndroidVpnConnectionType The connectionType
-    */
-    public function getConnectionType()
-    {
-        if (array_key_exists("connectionType", $this->_propDict)) {
-            if (is_a($this->_propDict["connectionType"], "Beta\Microsoft\Graph\Model\AndroidVpnConnectionType")) {
-                return $this->_propDict["connectionType"];
-            } else {
-                $this->_propDict["connectionType"] = new AndroidVpnConnectionType($this->_propDict["connectionType"]);
-                return $this->_propDict["connectionType"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the connectionType
-    * Connection type.
-    *
-    * @param AndroidVpnConnectionType $val The connectionType
-    *
-    * @return AndroidDeviceOwnerVpnConfiguration
-    */
-    public function setConnectionType($val)
-    {
-        $this->_propDict["connectionType"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the proxyServer
-    * Proxy server.
-    *
-    * @return VpnProxyServer The proxyServer
-    */
-    public function getProxyServer()
-    {
-        if (array_key_exists("proxyServer", $this->_propDict)) {
-            if (is_a($this->_propDict["proxyServer"], "Beta\Microsoft\Graph\Model\VpnProxyServer")) {
-                return $this->_propDict["proxyServer"];
-            } else {
-                $this->_propDict["proxyServer"] = new VpnProxyServer($this->_propDict["proxyServer"]);
-                return $this->_propDict["proxyServer"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the proxyServer
-    * Proxy server.
-    *
-    * @param VpnProxyServer $val The proxyServer
-    *
-    * @return AndroidDeviceOwnerVpnConfiguration
-    */
-    public function setProxyServer($val)
-    {
-        $this->_propDict["proxyServer"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the targetedPackageIds
-    * Targeted App package IDs.
-    *
-    * @return string The targetedPackageIds
-    */
-    public function getTargetedPackageIds()
-    {
-        if (array_key_exists("targetedPackageIds", $this->_propDict)) {
-            return $this->_propDict["targetedPackageIds"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the targetedPackageIds
-    * Targeted App package IDs.
-    *
-    * @param string $val The targetedPackageIds
-    *
-    * @return AndroidDeviceOwnerVpnConfiguration
-    */
-    public function setTargetedPackageIds($val)
-    {
-        $this->_propDict["targetedPackageIds"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the alwaysOn
     * Whether or not to enable always-on VPN connection.
     *
@@ -178,35 +83,216 @@ class AndroidDeviceOwnerVpnConfiguration extends VpnConfiguration
     }
     
     /**
-    * Gets the identityCertificate
-    * Identity certificate for client authentication when authentication method is certificate.
+    * Gets the connectionType
+    * Connection type.
     *
-    * @return AndroidDeviceOwnerCertificateProfileBase The identityCertificate
+    * @return AndroidVpnConnectionType The connectionType
     */
-    public function getIdentityCertificate()
+    public function getConnectionType()
     {
-        if (array_key_exists("identityCertificate", $this->_propDict)) {
-            if (is_a($this->_propDict["identityCertificate"], "Beta\Microsoft\Graph\Model\AndroidDeviceOwnerCertificateProfileBase")) {
-                return $this->_propDict["identityCertificate"];
+        if (array_key_exists("connectionType", $this->_propDict)) {
+            if (is_a($this->_propDict["connectionType"], "Beta\Microsoft\Graph\Model\AndroidVpnConnectionType")) {
+                return $this->_propDict["connectionType"];
             } else {
-                $this->_propDict["identityCertificate"] = new AndroidDeviceOwnerCertificateProfileBase($this->_propDict["identityCertificate"]);
-                return $this->_propDict["identityCertificate"];
+                $this->_propDict["connectionType"] = new AndroidVpnConnectionType($this->_propDict["connectionType"]);
+                return $this->_propDict["connectionType"];
             }
         }
         return null;
     }
     
     /**
-    * Sets the identityCertificate
-    * Identity certificate for client authentication when authentication method is certificate.
+    * Sets the connectionType
+    * Connection type.
     *
-    * @param AndroidDeviceOwnerCertificateProfileBase $val The identityCertificate
+    * @param AndroidVpnConnectionType $val The connectionType
     *
     * @return AndroidDeviceOwnerVpnConfiguration
     */
-    public function setIdentityCertificate($val)
+    public function setConnectionType($val)
     {
-        $this->_propDict["identityCertificate"] = $val;
+        $this->_propDict["connectionType"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the customData
+    * Custom data to define key/value pairs specific to a VPN provider. This collection can contain a maximum of 25 elements.
+     *
+     * @return array The customData
+     */
+    public function getCustomData()
+    {
+        if (array_key_exists("customData", $this->_propDict)) {
+           return $this->_propDict["customData"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the customData
+    * Custom data to define key/value pairs specific to a VPN provider. This collection can contain a maximum of 25 elements.
+    *
+    * @param KeyValue $val The customData
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setCustomData($val)
+    {
+		$this->_propDict["customData"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the customKeyValueData
+    * Custom data to define key/value pairs specific to a VPN provider. This collection can contain a maximum of 25 elements.
+     *
+     * @return array The customKeyValueData
+     */
+    public function getCustomKeyValueData()
+    {
+        if (array_key_exists("customKeyValueData", $this->_propDict)) {
+           return $this->_propDict["customKeyValueData"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the customKeyValueData
+    * Custom data to define key/value pairs specific to a VPN provider. This collection can contain a maximum of 25 elements.
+    *
+    * @param KeyValuePair $val The customKeyValueData
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setCustomKeyValueData($val)
+    {
+		$this->_propDict["customKeyValueData"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the microsoftTunnelSiteId
+    * Microsoft Tunnel site ID.
+    *
+    * @return string The microsoftTunnelSiteId
+    */
+    public function getMicrosoftTunnelSiteId()
+    {
+        if (array_key_exists("microsoftTunnelSiteId", $this->_propDict)) {
+            return $this->_propDict["microsoftTunnelSiteId"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the microsoftTunnelSiteId
+    * Microsoft Tunnel site ID.
+    *
+    * @param string $val The microsoftTunnelSiteId
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setMicrosoftTunnelSiteId($val)
+    {
+        $this->_propDict["microsoftTunnelSiteId"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the proxyServer
+    * Proxy server.
+    *
+    * @return VpnProxyServer The proxyServer
+    */
+    public function getProxyServer()
+    {
+        if (array_key_exists("proxyServer", $this->_propDict)) {
+            if (is_a($this->_propDict["proxyServer"], "Beta\Microsoft\Graph\Model\VpnProxyServer")) {
+                return $this->_propDict["proxyServer"];
+            } else {
+                $this->_propDict["proxyServer"] = new VpnProxyServer($this->_propDict["proxyServer"]);
+                return $this->_propDict["proxyServer"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the proxyServer
+    * Proxy server.
+    *
+    * @param VpnProxyServer $val The proxyServer
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setProxyServer($val)
+    {
+        $this->_propDict["proxyServer"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the targetedMobileApps
+    * Targeted mobile apps. This collection can contain a maximum of 500 elements.
+     *
+     * @return array The targetedMobileApps
+     */
+    public function getTargetedMobileApps()
+    {
+        if (array_key_exists("targetedMobileApps", $this->_propDict)) {
+           return $this->_propDict["targetedMobileApps"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the targetedMobileApps
+    * Targeted mobile apps. This collection can contain a maximum of 500 elements.
+    *
+    * @param AppListItem $val The targetedMobileApps
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setTargetedMobileApps($val)
+    {
+		$this->_propDict["targetedMobileApps"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the targetedPackageIds
+    * Targeted App package IDs.
+    *
+    * @return string The targetedPackageIds
+    */
+    public function getTargetedPackageIds()
+    {
+        if (array_key_exists("targetedPackageIds", $this->_propDict)) {
+            return $this->_propDict["targetedPackageIds"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the targetedPackageIds
+    * Targeted App package IDs.
+    *
+    * @param string $val The targetedPackageIds
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setTargetedPackageIds($val)
+    {
+        $this->_propDict["targetedPackageIds"] = $val;
         return $this;
     }
     
@@ -240,6 +326,39 @@ class AndroidDeviceOwnerVpnConfiguration extends VpnConfiguration
     public function setDerivedCredentialSettings($val)
     {
         $this->_propDict["derivedCredentialSettings"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the identityCertificate
+    * Identity certificate for client authentication when authentication method is certificate.
+    *
+    * @return AndroidDeviceOwnerCertificateProfileBase The identityCertificate
+    */
+    public function getIdentityCertificate()
+    {
+        if (array_key_exists("identityCertificate", $this->_propDict)) {
+            if (is_a($this->_propDict["identityCertificate"], "Beta\Microsoft\Graph\Model\AndroidDeviceOwnerCertificateProfileBase")) {
+                return $this->_propDict["identityCertificate"];
+            } else {
+                $this->_propDict["identityCertificate"] = new AndroidDeviceOwnerCertificateProfileBase($this->_propDict["identityCertificate"]);
+                return $this->_propDict["identityCertificate"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the identityCertificate
+    * Identity certificate for client authentication when authentication method is certificate.
+    *
+    * @param AndroidDeviceOwnerCertificateProfileBase $val The identityCertificate
+    *
+    * @return AndroidDeviceOwnerVpnConfiguration
+    */
+    public function setIdentityCertificate($val)
+    {
+        $this->_propDict["identityCertificate"] = $val;
         return $this;
     }
     

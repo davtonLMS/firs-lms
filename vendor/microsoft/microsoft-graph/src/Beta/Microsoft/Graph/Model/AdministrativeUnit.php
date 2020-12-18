@@ -25,34 +25,8 @@ namespace Beta\Microsoft\Graph\Model;
 class AdministrativeUnit extends DirectoryObject
 {
     /**
-    * Gets the displayName
-    *
-    * @return string The displayName
-    */
-    public function getDisplayName()
-    {
-        if (array_key_exists("displayName", $this->_propDict)) {
-            return $this->_propDict["displayName"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the displayName
-    *
-    * @param string $val The displayName
-    *
-    * @return AdministrativeUnit
-    */
-    public function setDisplayName($val)
-    {
-        $this->_propDict["displayName"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the description
+    * An optional description for the administrative unit.
     *
     * @return string The description
     */
@@ -67,6 +41,7 @@ class AdministrativeUnit extends DirectoryObject
     
     /**
     * Sets the description
+    * An optional description for the administrative unit.
     *
     * @param string $val The description
     *
@@ -79,7 +54,37 @@ class AdministrativeUnit extends DirectoryObject
     }
     
     /**
+    * Gets the displayName
+    * Display name for the administrative unit.
+    *
+    * @return string The displayName
+    */
+    public function getDisplayName()
+    {
+        if (array_key_exists("displayName", $this->_propDict)) {
+            return $this->_propDict["displayName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the displayName
+    * Display name for the administrative unit.
+    *
+    * @param string $val The displayName
+    *
+    * @return AdministrativeUnit
+    */
+    public function setDisplayName($val)
+    {
+        $this->_propDict["displayName"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the visibility
+    * Controls whether the administrative unit and its members are hidden or public. Can be set to HiddenMembership or Public. If not set, default behavior is Public. When set to HiddenMembership, only members of the administrative unit can list other members of the adminstrative unit.
     *
     * @return string The visibility
     */
@@ -94,6 +99,7 @@ class AdministrativeUnit extends DirectoryObject
     
     /**
     * Sets the visibility
+    * Controls whether the administrative unit and its members are hidden or public. Can be set to HiddenMembership or Public. If not set, default behavior is Public. When set to HiddenMembership, only members of the administrative unit can list other members of the adminstrative unit.
     *
     * @param string $val The visibility
     *
@@ -108,6 +114,7 @@ class AdministrativeUnit extends DirectoryObject
 
      /** 
      * Gets the members
+    * Users and groups that are members of this Adminsitrative Unit. HTTP Methods: GET (list members), POST (add members), DELETE (remove members).
      *
      * @return array The members
      */
@@ -122,6 +129,7 @@ class AdministrativeUnit extends DirectoryObject
     
     /** 
     * Sets the members
+    * Users and groups that are members of this Adminsitrative Unit. HTTP Methods: GET (list members), POST (add members), DELETE (remove members).
     *
     * @param DirectoryObject $val The members
     *
@@ -136,6 +144,7 @@ class AdministrativeUnit extends DirectoryObject
 
      /** 
      * Gets the scopedRoleMembers
+    * Scoped-role members of this Administrative Unit.  HTTP Methods: GET (list scopedRoleMemberships), POST (add scopedRoleMembership), DELETE (remove scopedRoleMembership).
      *
      * @return array The scopedRoleMembers
      */
@@ -150,6 +159,7 @@ class AdministrativeUnit extends DirectoryObject
     
     /** 
     * Sets the scopedRoleMembers
+    * Scoped-role members of this Administrative Unit.  HTTP Methods: GET (list scopedRoleMemberships), POST (add scopedRoleMembership), DELETE (remove scopedRoleMembership).
     *
     * @param ScopedRoleMembership $val The scopedRoleMembers
     *

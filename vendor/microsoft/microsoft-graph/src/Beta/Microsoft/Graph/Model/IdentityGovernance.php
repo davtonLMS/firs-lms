@@ -22,39 +22,8 @@ namespace Beta\Microsoft\Graph\Model;
 * @license   https://opensource.org/licenses/MIT MIT License
 * @link      https://graph.microsoft.com
 */
-class IdentityGovernance extends Entity
+class IdentityGovernance extends 
 {
-    /**
-    * Gets the entitlementManagement
-    *
-    * @return EntitlementManagement The entitlementManagement
-    */
-    public function getEntitlementManagement()
-    {
-        if (array_key_exists("entitlementManagement", $this->_propDict)) {
-            if (is_a($this->_propDict["entitlementManagement"], "Beta\Microsoft\Graph\Model\EntitlementManagement")) {
-                return $this->_propDict["entitlementManagement"];
-            } else {
-                $this->_propDict["entitlementManagement"] = new EntitlementManagement($this->_propDict["entitlementManagement"]);
-                return $this->_propDict["entitlementManagement"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the entitlementManagement
-    *
-    * @param EntitlementManagement $val The entitlementManagement
-    *
-    * @return IdentityGovernance
-    */
-    public function setEntitlementManagement($val)
-    {
-        $this->_propDict["entitlementManagement"] = $val;
-        return $this;
-    }
-    
     /**
     * Gets the accessReviews
     *
@@ -87,6 +56,37 @@ class IdentityGovernance extends Entity
     }
     
     /**
+    * Gets the appConsent
+    *
+    * @return AppConsentApprovalRoute The appConsent
+    */
+    public function getAppConsent()
+    {
+        if (array_key_exists("appConsent", $this->_propDict)) {
+            if (is_a($this->_propDict["appConsent"], "Beta\Microsoft\Graph\Model\AppConsentApprovalRoute")) {
+                return $this->_propDict["appConsent"];
+            } else {
+                $this->_propDict["appConsent"] = new AppConsentApprovalRoute($this->_propDict["appConsent"]);
+                return $this->_propDict["appConsent"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the appConsent
+    *
+    * @param AppConsentApprovalRoute $val The appConsent
+    *
+    * @return IdentityGovernance
+    */
+    public function setAppConsent($val)
+    {
+        $this->_propDict["appConsent"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the termsOfUse
     *
     * @return TermsOfUseContainer The termsOfUse
@@ -114,6 +114,37 @@ class IdentityGovernance extends Entity
     public function setTermsOfUse($val)
     {
         $this->_propDict["termsOfUse"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the entitlementManagement
+    *
+    * @return EntitlementManagement The entitlementManagement
+    */
+    public function getEntitlementManagement()
+    {
+        if (array_key_exists("entitlementManagement", $this->_propDict)) {
+            if (is_a($this->_propDict["entitlementManagement"], "Beta\Microsoft\Graph\Model\EntitlementManagement")) {
+                return $this->_propDict["entitlementManagement"];
+            } else {
+                $this->_propDict["entitlementManagement"] = new EntitlementManagement($this->_propDict["entitlementManagement"]);
+                return $this->_propDict["entitlementManagement"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the entitlementManagement
+    *
+    * @param EntitlementManagement $val The entitlementManagement
+    *
+    * @return IdentityGovernance
+    */
+    public function setEntitlementManagement($val)
+    {
+        $this->_propDict["entitlementManagement"] = $val;
         return $this;
     }
     

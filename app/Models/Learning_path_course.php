@@ -3,13 +3,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
+use Spatie\Activitylog\Traits\LogsActivity;
+class Learning_path_course extends Model implements Auditable {
 
-class Learning_path_course extends Model  {
-
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'learning_path_course';
 
     function __construct(){
+        parent::__construct();
     }
 
     public function learningPath()

@@ -3,13 +3,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Subscription extends Model  {
+class Subscription extends Model implements Auditable {
 
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'subscription';
 
     function __construct(){
+        parent::__construct();
     }
 
     public function plan()

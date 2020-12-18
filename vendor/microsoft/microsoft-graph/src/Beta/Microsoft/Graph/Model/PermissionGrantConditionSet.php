@@ -25,7 +25,124 @@ namespace Beta\Microsoft\Graph\Model;
 class PermissionGrantConditionSet extends Entity
 {
     /**
+    * Gets the clientApplicationIds
+    * A list of appId values for the client applications to match with, or a list with the single value 'all' to match any client application. Default is the single value 'all'.
+    *
+    * @return string The clientApplicationIds
+    */
+    public function getClientApplicationIds()
+    {
+        if (array_key_exists("clientApplicationIds", $this->_propDict)) {
+            return $this->_propDict["clientApplicationIds"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the clientApplicationIds
+    * A list of appId values for the client applications to match with, or a list with the single value 'all' to match any client application. Default is the single value 'all'.
+    *
+    * @param string $val The clientApplicationIds
+    *
+    * @return PermissionGrantConditionSet
+    */
+    public function setClientApplicationIds($val)
+    {
+        $this->_propDict["clientApplicationIds"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the clientApplicationPublisherIds
+    * A list of Microsoft Partner Network (MPN) IDs for verified publishers of the client application, or a list with the single value 'all' to match with client apps from any publisher. Default is the single value 'all'.
+    *
+    * @return string The clientApplicationPublisherIds
+    */
+    public function getClientApplicationPublisherIds()
+    {
+        if (array_key_exists("clientApplicationPublisherIds", $this->_propDict)) {
+            return $this->_propDict["clientApplicationPublisherIds"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the clientApplicationPublisherIds
+    * A list of Microsoft Partner Network (MPN) IDs for verified publishers of the client application, or a list with the single value 'all' to match with client apps from any publisher. Default is the single value 'all'.
+    *
+    * @param string $val The clientApplicationPublisherIds
+    *
+    * @return PermissionGrantConditionSet
+    */
+    public function setClientApplicationPublisherIds($val)
+    {
+        $this->_propDict["clientApplicationPublisherIds"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the clientApplicationsFromVerifiedPublisherOnly
+    * Set to true to only match on client applications with a verified publisher. Set to false to match on any client app, even if it does not have a verified publisher. Default is false.
+    *
+    * @return bool The clientApplicationsFromVerifiedPublisherOnly
+    */
+    public function getClientApplicationsFromVerifiedPublisherOnly()
+    {
+        if (array_key_exists("clientApplicationsFromVerifiedPublisherOnly", $this->_propDict)) {
+            return $this->_propDict["clientApplicationsFromVerifiedPublisherOnly"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the clientApplicationsFromVerifiedPublisherOnly
+    * Set to true to only match on client applications with a verified publisher. Set to false to match on any client app, even if it does not have a verified publisher. Default is false.
+    *
+    * @param bool $val The clientApplicationsFromVerifiedPublisherOnly
+    *
+    * @return PermissionGrantConditionSet
+    */
+    public function setClientApplicationsFromVerifiedPublisherOnly($val)
+    {
+        $this->_propDict["clientApplicationsFromVerifiedPublisherOnly"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the clientApplicationTenantIds
+    * A list of Azure Active Directory tenant IDs in which the client application is registered, or a list with the single value 'all' to match with client apps registered in any tenant. Default is the single value 'all'.
+    *
+    * @return string The clientApplicationTenantIds
+    */
+    public function getClientApplicationTenantIds()
+    {
+        if (array_key_exists("clientApplicationTenantIds", $this->_propDict)) {
+            return $this->_propDict["clientApplicationTenantIds"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the clientApplicationTenantIds
+    * A list of Azure Active Directory tenant IDs in which the client application is registered, or a list with the single value 'all' to match with client apps registered in any tenant. Default is the single value 'all'.
+    *
+    * @param string $val The clientApplicationTenantIds
+    *
+    * @return PermissionGrantConditionSet
+    */
+    public function setClientApplicationTenantIds($val)
+    {
+        $this->_propDict["clientApplicationTenantIds"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the permissionClassification
+    * The permission classification for the permission being granted, or 'all' to match with any permission classification (including permissions which are not classified). Default is all.
     *
     * @return string The permissionClassification
     */
@@ -40,6 +157,7 @@ class PermissionGrantConditionSet extends Entity
     
     /**
     * Sets the permissionClassification
+    * The permission classification for the permission being granted, or 'all' to match with any permission classification (including permissions which are not classified). Default is all.
     *
     * @param string $val The permissionClassification
     *
@@ -52,7 +170,37 @@ class PermissionGrantConditionSet extends Entity
     }
     
     /**
+    * Gets the permissions
+    * The list of id values for the specific permissions to match with, or a list with the single value 'all' to match with any permission. The id of delegated permissions can be found in the oauth2PermissionScopes property of the API's **servicePrincipal** object. The id of application permissions can be found in the appRoles property of the API's **servicePrincipal** object. The id of resource-specific application permissions can be found in the resourceSpecificApplicationPermissions property of the API's **servicePrincipal** object. Default is the single value 'all'.
+    *
+    * @return string The permissions
+    */
+    public function getPermissions()
+    {
+        if (array_key_exists("permissions", $this->_propDict)) {
+            return $this->_propDict["permissions"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the permissions
+    * The list of id values for the specific permissions to match with, or a list with the single value 'all' to match with any permission. The id of delegated permissions can be found in the oauth2PermissionScopes property of the API's **servicePrincipal** object. The id of application permissions can be found in the appRoles property of the API's **servicePrincipal** object. The id of resource-specific application permissions can be found in the resourceSpecificApplicationPermissions property of the API's **servicePrincipal** object. Default is the single value 'all'.
+    *
+    * @param string $val The permissions
+    *
+    * @return PermissionGrantConditionSet
+    */
+    public function setPermissions($val)
+    {
+        $this->_propDict["permissions"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the permissionType
+    * The permission type of the permission being granted. Possible values: application for application permissions (e.g. app roles) or delegated for delegated permissions. The value delegatedUserConsentable indicates delegated permissions which have not been configured by the API publisher to require admin consent—this value may be used in built-in permission grant policies, but cannot be used in custom permission grant policies. Required.
     *
     * @return PermissionType The permissionType
     */
@@ -71,6 +219,7 @@ class PermissionGrantConditionSet extends Entity
     
     /**
     * Sets the permissionType
+    * The permission type of the permission being granted. Possible values: application for application permissions (e.g. app roles) or delegated for delegated permissions. The value delegatedUserConsentable indicates delegated permissions which have not been configured by the API publisher to require admin consent—this value may be used in built-in permission grant policies, but cannot be used in custom permission grant policies. Required.
     *
     * @param PermissionType $val The permissionType
     *
@@ -84,6 +233,7 @@ class PermissionGrantConditionSet extends Entity
     
     /**
     * Gets the resourceApplication
+    * The appId of the resource application (e.g. the API) for which a permission is being granted, or any to match with any resource application or API. Default is any.
     *
     * @return string The resourceApplication
     */
@@ -98,6 +248,7 @@ class PermissionGrantConditionSet extends Entity
     
     /**
     * Sets the resourceApplication
+    * The appId of the resource application (e.g. the API) for which a permission is being granted, or any to match with any resource application or API. Default is any.
     *
     * @param string $val The resourceApplication
     *
@@ -106,141 +257,6 @@ class PermissionGrantConditionSet extends Entity
     public function setResourceApplication($val)
     {
         $this->_propDict["resourceApplication"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the permissions
-    *
-    * @return string The permissions
-    */
-    public function getPermissions()
-    {
-        if (array_key_exists("permissions", $this->_propDict)) {
-            return $this->_propDict["permissions"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the permissions
-    *
-    * @param string $val The permissions
-    *
-    * @return PermissionGrantConditionSet
-    */
-    public function setPermissions($val)
-    {
-        $this->_propDict["permissions"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the clientApplicationIds
-    *
-    * @return string The clientApplicationIds
-    */
-    public function getClientApplicationIds()
-    {
-        if (array_key_exists("clientApplicationIds", $this->_propDict)) {
-            return $this->_propDict["clientApplicationIds"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the clientApplicationIds
-    *
-    * @param string $val The clientApplicationIds
-    *
-    * @return PermissionGrantConditionSet
-    */
-    public function setClientApplicationIds($val)
-    {
-        $this->_propDict["clientApplicationIds"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the clientApplicationTenantIds
-    *
-    * @return string The clientApplicationTenantIds
-    */
-    public function getClientApplicationTenantIds()
-    {
-        if (array_key_exists("clientApplicationTenantIds", $this->_propDict)) {
-            return $this->_propDict["clientApplicationTenantIds"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the clientApplicationTenantIds
-    *
-    * @param string $val The clientApplicationTenantIds
-    *
-    * @return PermissionGrantConditionSet
-    */
-    public function setClientApplicationTenantIds($val)
-    {
-        $this->_propDict["clientApplicationTenantIds"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the clientApplicationPublisherIds
-    *
-    * @return string The clientApplicationPublisherIds
-    */
-    public function getClientApplicationPublisherIds()
-    {
-        if (array_key_exists("clientApplicationPublisherIds", $this->_propDict)) {
-            return $this->_propDict["clientApplicationPublisherIds"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the clientApplicationPublisherIds
-    *
-    * @param string $val The clientApplicationPublisherIds
-    *
-    * @return PermissionGrantConditionSet
-    */
-    public function setClientApplicationPublisherIds($val)
-    {
-        $this->_propDict["clientApplicationPublisherIds"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the clientApplicationsFromVerifiedPublisherOnly
-    *
-    * @return bool The clientApplicationsFromVerifiedPublisherOnly
-    */
-    public function getClientApplicationsFromVerifiedPublisherOnly()
-    {
-        if (array_key_exists("clientApplicationsFromVerifiedPublisherOnly", $this->_propDict)) {
-            return $this->_propDict["clientApplicationsFromVerifiedPublisherOnly"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the clientApplicationsFromVerifiedPublisherOnly
-    *
-    * @param bool $val The clientApplicationsFromVerifiedPublisherOnly
-    *
-    * @return PermissionGrantConditionSet
-    */
-    public function setClientApplicationsFromVerifiedPublisherOnly($val)
-    {
-        $this->_propDict["clientApplicationsFromVerifiedPublisherOnly"] = boolval($val);
         return $this;
     }
     

@@ -52,6 +52,37 @@ class PolicyRoot extends Entity
         return $this;
     }
     
+    /**
+    * Gets the authorizationPolicy
+    *
+    * @return AuthorizationPolicy The authorizationPolicy
+    */
+    public function getAuthorizationPolicy()
+    {
+        if (array_key_exists("authorizationPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["authorizationPolicy"], "Microsoft\Graph\Model\AuthorizationPolicy")) {
+                return $this->_propDict["authorizationPolicy"];
+            } else {
+                $this->_propDict["authorizationPolicy"] = new AuthorizationPolicy($this->_propDict["authorizationPolicy"]);
+                return $this->_propDict["authorizationPolicy"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the authorizationPolicy
+    *
+    * @param AuthorizationPolicy $val The authorizationPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setAuthorizationPolicy($val)
+    {
+        $this->_propDict["authorizationPolicy"] = $val;
+        return $this;
+    }
+    
 
      /** 
      * Gets the claimsMappingPolicies
@@ -105,6 +136,34 @@ class PolicyRoot extends Entity
     public function setHomeRealmDiscoveryPolicies($val)
     {
 		$this->_propDict["homeRealmDiscoveryPolicies"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the permissionGrantPolicies
+     *
+     * @return array The permissionGrantPolicies
+     */
+    public function getPermissionGrantPolicies()
+    {
+        if (array_key_exists("permissionGrantPolicies", $this->_propDict)) {
+           return $this->_propDict["permissionGrantPolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the permissionGrantPolicies
+    *
+    * @param PermissionGrantPolicy $val The permissionGrantPolicies
+    *
+    * @return PolicyRoot
+    */
+    public function setPermissionGrantPolicies($val)
+    {
+		$this->_propDict["permissionGrantPolicies"] = $val;
         return $this;
     }
     
@@ -164,6 +223,34 @@ class PolicyRoot extends Entity
         return $this;
     }
     
+
+     /** 
+     * Gets the conditionalAccessPolicies
+     *
+     * @return array The conditionalAccessPolicies
+     */
+    public function getConditionalAccessPolicies()
+    {
+        if (array_key_exists("conditionalAccessPolicies", $this->_propDict)) {
+           return $this->_propDict["conditionalAccessPolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the conditionalAccessPolicies
+    *
+    * @param ConditionalAccessPolicy $val The conditionalAccessPolicies
+    *
+    * @return PolicyRoot
+    */
+    public function setConditionalAccessPolicies($val)
+    {
+		$this->_propDict["conditionalAccessPolicies"] = $val;
+        return $this;
+    }
+    
     /**
     * Gets the identitySecurityDefaultsEnforcementPolicy
     *
@@ -192,34 +279,6 @@ class PolicyRoot extends Entity
     public function setIdentitySecurityDefaultsEnforcementPolicy($val)
     {
         $this->_propDict["identitySecurityDefaultsEnforcementPolicy"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the conditionalAccessPolicies
-     *
-     * @return array The conditionalAccessPolicies
-     */
-    public function getConditionalAccessPolicies()
-    {
-        if (array_key_exists("conditionalAccessPolicies", $this->_propDict)) {
-           return $this->_propDict["conditionalAccessPolicies"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the conditionalAccessPolicies
-    *
-    * @param ConditionalAccessPolicy $val The conditionalAccessPolicies
-    *
-    * @return PolicyRoot
-    */
-    public function setConditionalAccessPolicies($val)
-    {
-		$this->_propDict["conditionalAccessPolicies"] = $val;
         return $this;
     }
     

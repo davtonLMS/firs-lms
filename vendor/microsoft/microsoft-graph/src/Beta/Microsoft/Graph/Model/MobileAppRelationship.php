@@ -25,6 +25,64 @@ namespace Beta\Microsoft\Graph\Model;
 class MobileAppRelationship extends Entity
 {
     /**
+    * Gets the targetDisplayName
+    * The target mobile app's display name.
+    *
+    * @return string The targetDisplayName
+    */
+    public function getTargetDisplayName()
+    {
+        if (array_key_exists("targetDisplayName", $this->_propDict)) {
+            return $this->_propDict["targetDisplayName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the targetDisplayName
+    * The target mobile app's display name.
+    *
+    * @param string $val The targetDisplayName
+    *
+    * @return MobileAppRelationship
+    */
+    public function setTargetDisplayName($val)
+    {
+        $this->_propDict["targetDisplayName"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the targetDisplayVersion
+    * The target mobile app's display version.
+    *
+    * @return string The targetDisplayVersion
+    */
+    public function getTargetDisplayVersion()
+    {
+        if (array_key_exists("targetDisplayVersion", $this->_propDict)) {
+            return $this->_propDict["targetDisplayVersion"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the targetDisplayVersion
+    * The target mobile app's display version.
+    *
+    * @param string $val The targetDisplayVersion
+    *
+    * @return MobileAppRelationship
+    */
+    public function setTargetDisplayVersion($val)
+    {
+        $this->_propDict["targetDisplayVersion"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the targetId
     * The target mobile app's app id.
     *
@@ -54,31 +112,64 @@ class MobileAppRelationship extends Entity
     }
     
     /**
-    * Gets the targetDisplayName
-    * The target mobile app's display name.
+    * Gets the targetPublisher
+    * The target mobile app's publisher.
     *
-    * @return string The targetDisplayName
+    * @return string The targetPublisher
     */
-    public function getTargetDisplayName()
+    public function getTargetPublisher()
     {
-        if (array_key_exists("targetDisplayName", $this->_propDict)) {
-            return $this->_propDict["targetDisplayName"];
+        if (array_key_exists("targetPublisher", $this->_propDict)) {
+            return $this->_propDict["targetPublisher"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the targetDisplayName
-    * The target mobile app's display name.
+    * Sets the targetPublisher
+    * The target mobile app's publisher.
     *
-    * @param string $val The targetDisplayName
+    * @param string $val The targetPublisher
     *
     * @return MobileAppRelationship
     */
-    public function setTargetDisplayName($val)
+    public function setTargetPublisher($val)
     {
-        $this->_propDict["targetDisplayName"] = $val;
+        $this->_propDict["targetPublisher"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the targetType
+    * The type of relationship indicating whether the target is a parent or child.
+    *
+    * @return MobileAppRelationshipType The targetType
+    */
+    public function getTargetType()
+    {
+        if (array_key_exists("targetType", $this->_propDict)) {
+            if (is_a($this->_propDict["targetType"], "Beta\Microsoft\Graph\Model\MobileAppRelationshipType")) {
+                return $this->_propDict["targetType"];
+            } else {
+                $this->_propDict["targetType"] = new MobileAppRelationshipType($this->_propDict["targetType"]);
+                return $this->_propDict["targetType"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the targetType
+    * The type of relationship indicating whether the target is a parent or child.
+    *
+    * @param MobileAppRelationshipType $val The targetType
+    *
+    * @return MobileAppRelationship
+    */
+    public function setTargetType($val)
+    {
+        $this->_propDict["targetType"] = $val;
         return $this;
     }
     

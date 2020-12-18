@@ -3,13 +3,16 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Module extends Model  {
+class Module extends Model implements Auditable {
 
+    use \OwenIt\Auditing\Auditable;
 
     protected $table = 'module';
 
     function __construct(){
+        parent::__construct();
     }
 
     public function course(){

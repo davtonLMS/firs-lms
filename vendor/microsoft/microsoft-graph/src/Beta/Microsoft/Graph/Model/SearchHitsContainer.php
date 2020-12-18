@@ -25,7 +25,39 @@ class SearchHitsContainer extends Entity
 {
 
     /**
+    * Gets the aggregations
+    *
+    * @return SearchAggregation The aggregations
+    */
+    public function getAggregations()
+    {
+        if (array_key_exists("aggregations", $this->_propDict)) {
+            if (is_a($this->_propDict["aggregations"], "Beta\Microsoft\Graph\Model\SearchAggregation")) {
+                return $this->_propDict["aggregations"];
+            } else {
+                $this->_propDict["aggregations"] = new SearchAggregation($this->_propDict["aggregations"]);
+                return $this->_propDict["aggregations"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the aggregations
+    *
+    * @param SearchAggregation $val The value to assign to the aggregations
+    *
+    * @return SearchHitsContainer The SearchHitsContainer
+    */
+    public function setAggregations($val)
+    {
+        $this->_propDict["aggregations"] = $val;
+         return $this;
+    }
+
+    /**
     * Gets the hits
+    * A collection of the search results.
     *
     * @return SearchHit The hits
     */
@@ -44,6 +76,7 @@ class SearchHitsContainer extends Entity
 
     /**
     * Sets the hits
+    * A collection of the search results.
     *
     * @param SearchHit $val The value to assign to the hits
     *
@@ -55,33 +88,8 @@ class SearchHitsContainer extends Entity
          return $this;
     }
     /**
-    * Gets the total
-    *
-    * @return int The total
-    */
-    public function getTotal()
-    {
-        if (array_key_exists("total", $this->_propDict)) {
-            return $this->_propDict["total"];
-        } else {
-            return null;
-        }
-    }
-
-    /**
-    * Sets the total
-    *
-    * @param int $val The value of the total
-    *
-    * @return SearchHitsContainer
-    */
-    public function setTotal($val)
-    {
-        $this->_propDict["total"] = $val;
-        return $this;
-    }
-    /**
     * Gets the moreResultsAvailable
+    * Provides information if more results are available. Based on this information, you can adjust the from and size properties of the searchRequest accordingly.
     *
     * @return bool The moreResultsAvailable
     */
@@ -96,6 +104,7 @@ class SearchHitsContainer extends Entity
 
     /**
     * Sets the moreResultsAvailable
+    * Provides information if more results are available. Based on this information, you can adjust the from and size properties of the searchRequest accordingly.
     *
     * @param bool $val The value of the moreResultsAvailable
     *
@@ -104,6 +113,34 @@ class SearchHitsContainer extends Entity
     public function setMoreResultsAvailable($val)
     {
         $this->_propDict["moreResultsAvailable"] = $val;
+        return $this;
+    }
+    /**
+    * Gets the total
+    * The total number of results. Note this is not the number of results on the page, but the total number of results satisfying the query.
+    *
+    * @return int The total
+    */
+    public function getTotal()
+    {
+        if (array_key_exists("total", $this->_propDict)) {
+            return $this->_propDict["total"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the total
+    * The total number of results. Note this is not the number of results on the page, but the total number of results satisfying the query.
+    *
+    * @param int $val The value of the total
+    *
+    * @return SearchHitsContainer
+    */
+    public function setTotal($val)
+    {
+        $this->_propDict["total"] = $val;
         return $this;
     }
 }

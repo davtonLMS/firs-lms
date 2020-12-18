@@ -66,6 +66,8 @@ class SetInvoice extends Command
             {
                 $days = days_between($today, $item->enddate);
 
+                if(in_array($days,['7','3']))
+
                 $subject = 'Upcoming Invoice';
 
                 $company = $item->company;
@@ -105,7 +107,7 @@ class SetInvoice extends Command
 
                     //insert invoice
                     do {
-                        $reference = 'DVL'.time();
+                        $reference = 'dvl'.time();
                         $is_exist = Invoice::where('reference', $reference)->first();
                     } while(!is_null($is_exist));
 

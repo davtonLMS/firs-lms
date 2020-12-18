@@ -36,7 +36,7 @@ You get full source-code, hence AddChat lives and runs on your server/hosting in
 4. Customer support (<larecipe-badge type="black" circle icon="fa fa-lock"></larecipe-badge> Pro)
 5. Multi-user groups (<larecipe-badge type="black" circle icon="fa fa-lock"></larecipe-badge> Pro)
 
-and a lot more features coming up in **AddChat Pro** ⚡️
+and a lot more features available in **AddChat Pro** ⚡️
 
 
 ## Why AddChat ?
@@ -96,7 +96,7 @@ AddChat is designed in **CSS Flexbox** and **Sass**. Let's see what's so special
         * Small phones
         * Android Phones
         * iPhones
-        * iPad & iPad Pro0
+        * iPad & iPad Pro
         * Small-Medium Size Laptops
         * Large Desktops
 
@@ -106,7 +106,7 @@ AddChat is designed in **CSS Flexbox** and **Sass**. Let's see what's so special
 
 ## Multi-regional
 
-AddChat is compatible with all languages and timezones. AddChat auto adapts and adjust website's default timezone and language. Please refer to the Language section for more info about **adding a new language** in [AddChat Laravel](https://addchat-docs.classiebit.com/docs/1.0/admin/multi-language-laravel)
+AddChat is compatible with all languages and timezones. AddChat auto adapts and adjust regional settings according to your website's default timezone and language. Please refer to the Language section for more info about **adding a new language** in [AddChat Laravel](https://addchat-docs.classiebit.com/docs/1.0/admin/multi-language-laravel)
 
 --- 
 
@@ -139,8 +139,8 @@ AddChat is compatible with all languages and timezones. AddChat auto adapts and 
 
 - **AddChat Laravel Pro**
 
-    + [Live](https://addchat-laravel-pro.classiebit.com) - Coming soon
-    + [Purchase](https://classiebit.com/addchat-laravel-pro) - Subscribe now for notifications, will be soon available for Purchase here
+    + [Live](https://addchat-laravel-pro.classiebit.com) - Live preview available now.
+    + [Purchase](https://classiebit.com/addchat-laravel-pro) - Available for purchase now - Flat 50% Off (limited time offer)
 
 
 ---
@@ -158,7 +158,7 @@ AddChat can be installed via composer. Smooth... 🍻
 
 ### Prerequisites
 
-* Laravel version 5.5 / 5.6 / 5.7 / 5.8 / 6.x
+* Laravel version 5.5 / 5.6 / 5.7 / 5.8 / 6.x / 7.x / 8.x
 * Make sure to install AddChat package on a **Fresh** or **Existing** Laravel application. 
 * We also assume that you've setup the database.
 * If you're running MySql version older than < 5.7 then disable strict mode in Laravel `config/database.php` `'strict' => false`

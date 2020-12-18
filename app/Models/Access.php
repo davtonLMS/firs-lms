@@ -3,14 +3,17 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Access extends Model  {
+class Access extends Model  implements Auditable {
 
-
-    protected $table = 'access';
+    use \OwenIt\Auditing\Auditable;
 
     function __construct(){
+        parent::__construct();
     }
+
+    protected $table = 'access';
 
 
     public function accessRoute()

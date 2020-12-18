@@ -29,6 +29,7 @@ class CategoryColor extends Enum
     /**
     * The Enum CategoryColor
     */
+    const NONE = "none";
     const PRESET0 = "preset0";
     const PRESET1 = "preset1";
     const PRESET2 = "preset2";
@@ -54,5 +55,4 @@ class CategoryColor extends Enum
     const PRESET22 = "preset22";
     const PRESET23 = "preset23";
     const PRESET24 = "preset24";
-    const NONE = "none";
 }

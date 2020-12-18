@@ -29,6 +29,7 @@ class SecurityNetworkProtocol extends Enum
     /**
     * The Enum SecurityNetworkProtocol
     */
+    const UNKNOWN = "unknown";
     const IP = "ip";
     const ICMP = "icmp";
     const IGMP = "igmp";
@@ -52,5 +53,4 @@ class SecurityNetworkProtocol extends Enum
     const SPX = "spx";
     const SPX_II = "spxII";
     const UNKNOWN_FUTURE_VALUE = "unknownFutureValue";
-    const UNKNOWN = "unknown";
 }

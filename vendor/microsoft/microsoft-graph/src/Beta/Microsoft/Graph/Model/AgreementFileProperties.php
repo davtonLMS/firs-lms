@@ -25,83 +25,33 @@ namespace Beta\Microsoft\Graph\Model;
 class AgreementFileProperties extends Entity
 {
     /**
-    * Gets the fileName
+    * Gets the createdDateTime
     *
-    * @return string The fileName
+    * @return \DateTime The createdDateTime
     */
-    public function getFileName()
+    public function getCreatedDateTime()
     {
-        if (array_key_exists("fileName", $this->_propDict)) {
-            return $this->_propDict["fileName"];
-        } else {
-            return null;
+        if (array_key_exists("createdDateTime", $this->_propDict)) {
+            if (is_a($this->_propDict["createdDateTime"], "\DateTime")) {
+                return $this->_propDict["createdDateTime"];
+            } else {
+                $this->_propDict["createdDateTime"] = new \DateTime($this->_propDict["createdDateTime"]);
+                return $this->_propDict["createdDateTime"];
+            }
         }
+        return null;
     }
     
     /**
-    * Sets the fileName
+    * Sets the createdDateTime
     *
-    * @param string $val The fileName
+    * @param \DateTime $val The createdDateTime
     *
     * @return AgreementFileProperties
     */
-    public function setFileName($val)
+    public function setCreatedDateTime($val)
     {
-        $this->_propDict["fileName"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the language
-    *
-    * @return string The language
-    */
-    public function getLanguage()
-    {
-        if (array_key_exists("language", $this->_propDict)) {
-            return $this->_propDict["language"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the language
-    *
-    * @param string $val The language
-    *
-    * @return AgreementFileProperties
-    */
-    public function setLanguage($val)
-    {
-        $this->_propDict["language"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the isDefault
-    *
-    * @return bool The isDefault
-    */
-    public function getIsDefault()
-    {
-        if (array_key_exists("isDefault", $this->_propDict)) {
-            return $this->_propDict["isDefault"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the isDefault
-    *
-    * @param bool $val The isDefault
-    *
-    * @return AgreementFileProperties
-    */
-    public function setIsDefault($val)
-    {
-        $this->_propDict["isDefault"] = boolval($val);
+        $this->_propDict["createdDateTime"] = $val;
         return $this;
     }
     
@@ -133,6 +83,114 @@ class AgreementFileProperties extends Entity
     public function setFileData($val)
     {
         $this->_propDict["fileData"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the fileName
+    *
+    * @return string The fileName
+    */
+    public function getFileName()
+    {
+        if (array_key_exists("fileName", $this->_propDict)) {
+            return $this->_propDict["fileName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the fileName
+    *
+    * @param string $val The fileName
+    *
+    * @return AgreementFileProperties
+    */
+    public function setFileName($val)
+    {
+        $this->_propDict["fileName"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the isDefault
+    *
+    * @return bool The isDefault
+    */
+    public function getIsDefault()
+    {
+        if (array_key_exists("isDefault", $this->_propDict)) {
+            return $this->_propDict["isDefault"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the isDefault
+    *
+    * @param bool $val The isDefault
+    *
+    * @return AgreementFileProperties
+    */
+    public function setIsDefault($val)
+    {
+        $this->_propDict["isDefault"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the isMajorVersion
+    *
+    * @return bool The isMajorVersion
+    */
+    public function getIsMajorVersion()
+    {
+        if (array_key_exists("isMajorVersion", $this->_propDict)) {
+            return $this->_propDict["isMajorVersion"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the isMajorVersion
+    *
+    * @param bool $val The isMajorVersion
+    *
+    * @return AgreementFileProperties
+    */
+    public function setIsMajorVersion($val)
+    {
+        $this->_propDict["isMajorVersion"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the language
+    *
+    * @return string The language
+    */
+    public function getLanguage()
+    {
+        if (array_key_exists("language", $this->_propDict)) {
+            return $this->_propDict["language"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the language
+    *
+    * @param string $val The language
+    *
+    * @return AgreementFileProperties
+    */
+    public function setLanguage($val)
+    {
+        $this->_propDict["language"] = $val;
         return $this;
     }
     

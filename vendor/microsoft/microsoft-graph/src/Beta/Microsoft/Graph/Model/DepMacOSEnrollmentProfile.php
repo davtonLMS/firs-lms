@@ -25,31 +25,60 @@ namespace Beta\Microsoft\Graph\Model;
 class DepMacOSEnrollmentProfile extends DepEnrollmentBaseProfile
 {
     /**
-    * Gets the registrationDisabled
-    * Indicates if registration is disabled
+    * Gets the accessibilityScreenDisabled
+    * Indicates if Accessibility screen is disabled
     *
-    * @return bool The registrationDisabled
+    * @return bool The accessibilityScreenDisabled
     */
-    public function getRegistrationDisabled()
+    public function getAccessibilityScreenDisabled()
     {
-        if (array_key_exists("registrationDisabled", $this->_propDict)) {
-            return $this->_propDict["registrationDisabled"];
+        if (array_key_exists("accessibilityScreenDisabled", $this->_propDict)) {
+            return $this->_propDict["accessibilityScreenDisabled"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the registrationDisabled
-    * Indicates if registration is disabled
+    * Sets the accessibilityScreenDisabled
+    * Indicates if Accessibility screen is disabled
     *
-    * @param bool $val The registrationDisabled
+    * @param bool $val The accessibilityScreenDisabled
     *
     * @return DepMacOSEnrollmentProfile
     */
-    public function setRegistrationDisabled($val)
+    public function setAccessibilityScreenDisabled($val)
     {
-        $this->_propDict["registrationDisabled"] = boolval($val);
+        $this->_propDict["accessibilityScreenDisabled"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the chooseYourLockScreenDisabled
+    * Indicates if iCloud Documents and Desktop screen is disabled
+    *
+    * @return bool The chooseYourLockScreenDisabled
+    */
+    public function getChooseYourLockScreenDisabled()
+    {
+        if (array_key_exists("chooseYourLockScreenDisabled", $this->_propDict)) {
+            return $this->_propDict["chooseYourLockScreenDisabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the chooseYourLockScreenDisabled
+    * Indicates if iCloud Documents and Desktop screen is disabled
+    *
+    * @param bool $val The chooseYourLockScreenDisabled
+    *
+    * @return DepMacOSEnrollmentProfile
+    */
+    public function setChooseYourLockScreenDisabled($val)
+    {
+        $this->_propDict["chooseYourLockScreenDisabled"] = boolval($val);
         return $this;
     }
     
@@ -141,31 +170,89 @@ class DepMacOSEnrollmentProfile extends DepEnrollmentBaseProfile
     }
     
     /**
-    * Gets the chooseYourLockScreenDisabled
-    * Indicates if iCloud Documents and Desktop screen is disabled
+    * Gets the passCodeDisabled
+    * Indicates if Passcode setup pane is disabled
     *
-    * @return bool The chooseYourLockScreenDisabled
+    * @return bool The passCodeDisabled
     */
-    public function getChooseYourLockScreenDisabled()
+    public function getPassCodeDisabled()
     {
-        if (array_key_exists("chooseYourLockScreenDisabled", $this->_propDict)) {
-            return $this->_propDict["chooseYourLockScreenDisabled"];
+        if (array_key_exists("passCodeDisabled", $this->_propDict)) {
+            return $this->_propDict["passCodeDisabled"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the chooseYourLockScreenDisabled
-    * Indicates if iCloud Documents and Desktop screen is disabled
+    * Sets the passCodeDisabled
+    * Indicates if Passcode setup pane is disabled
     *
-    * @param bool $val The chooseYourLockScreenDisabled
+    * @param bool $val The passCodeDisabled
     *
     * @return DepMacOSEnrollmentProfile
     */
-    public function setChooseYourLockScreenDisabled($val)
+    public function setPassCodeDisabled($val)
     {
-        $this->_propDict["chooseYourLockScreenDisabled"] = boolval($val);
+        $this->_propDict["passCodeDisabled"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the registrationDisabled
+    * Indicates if registration is disabled
+    *
+    * @return bool The registrationDisabled
+    */
+    public function getRegistrationDisabled()
+    {
+        if (array_key_exists("registrationDisabled", $this->_propDict)) {
+            return $this->_propDict["registrationDisabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the registrationDisabled
+    * Indicates if registration is disabled
+    *
+    * @param bool $val The registrationDisabled
+    *
+    * @return DepMacOSEnrollmentProfile
+    */
+    public function setRegistrationDisabled($val)
+    {
+        $this->_propDict["registrationDisabled"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the zoomDisabled
+    * Indicates if zoom setup pane is disabled
+    *
+    * @return bool The zoomDisabled
+    */
+    public function getZoomDisabled()
+    {
+        if (array_key_exists("zoomDisabled", $this->_propDict)) {
+            return $this->_propDict["zoomDisabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the zoomDisabled
+    * Indicates if zoom setup pane is disabled
+    *
+    * @param bool $val The zoomDisabled
+    *
+    * @return DepMacOSEnrollmentProfile
+    */
+    public function setZoomDisabled($val)
+    {
+        $this->_propDict["zoomDisabled"] = boolval($val);
         return $this;
     }
     

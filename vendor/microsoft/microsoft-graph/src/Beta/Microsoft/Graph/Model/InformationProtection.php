@@ -25,33 +25,61 @@ namespace Beta\Microsoft\Graph\Model;
 class InformationProtection extends Entity
 {
     /**
-    * Gets the policy
+    * Gets the bitlocker
     *
-    * @return InformationProtectionPolicy The policy
+    * @return Bitlocker The bitlocker
     */
-    public function getPolicy()
+    public function getBitlocker()
     {
-        if (array_key_exists("policy", $this->_propDict)) {
-            if (is_a($this->_propDict["policy"], "Beta\Microsoft\Graph\Model\InformationProtectionPolicy")) {
-                return $this->_propDict["policy"];
+        if (array_key_exists("bitlocker", $this->_propDict)) {
+            if (is_a($this->_propDict["bitlocker"], "Beta\Microsoft\Graph\Model\Bitlocker")) {
+                return $this->_propDict["bitlocker"];
             } else {
-                $this->_propDict["policy"] = new InformationProtectionPolicy($this->_propDict["policy"]);
-                return $this->_propDict["policy"];
+                $this->_propDict["bitlocker"] = new Bitlocker($this->_propDict["bitlocker"]);
+                return $this->_propDict["bitlocker"];
             }
         }
         return null;
     }
     
     /**
-    * Sets the policy
+    * Sets the bitlocker
     *
-    * @param InformationProtectionPolicy $val The policy
+    * @param Bitlocker $val The bitlocker
     *
     * @return InformationProtection
     */
-    public function setPolicy($val)
+    public function setBitlocker($val)
     {
-        $this->_propDict["policy"] = $val;
+        $this->_propDict["bitlocker"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the dataLossPreventionPolicies
+     *
+     * @return array The dataLossPreventionPolicies
+     */
+    public function getDataLossPreventionPolicies()
+    {
+        if (array_key_exists("dataLossPreventionPolicies", $this->_propDict)) {
+           return $this->_propDict["dataLossPreventionPolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the dataLossPreventionPolicies
+    *
+    * @param DataLossPreventionPolicy $val The dataLossPreventionPolicies
+    *
+    * @return InformationProtection
+    */
+    public function setDataLossPreventionPolicies($val)
+    {
+		$this->_propDict["dataLossPreventionPolicies"] = $val;
         return $this;
     }
     
@@ -114,31 +142,34 @@ class InformationProtection extends Entity
         return $this;
     }
     
-
-     /** 
-     * Gets the dataLossPreventionPolicies
-     *
-     * @return array The dataLossPreventionPolicies
-     */
-    public function getDataLossPreventionPolicies()
+    /**
+    * Gets the policy
+    *
+    * @return InformationProtectionPolicy The policy
+    */
+    public function getPolicy()
     {
-        if (array_key_exists("dataLossPreventionPolicies", $this->_propDict)) {
-           return $this->_propDict["dataLossPreventionPolicies"];
-        } else {
-            return null;
+        if (array_key_exists("policy", $this->_propDict)) {
+            if (is_a($this->_propDict["policy"], "Beta\Microsoft\Graph\Model\InformationProtectionPolicy")) {
+                return $this->_propDict["policy"];
+            } else {
+                $this->_propDict["policy"] = new InformationProtectionPolicy($this->_propDict["policy"]);
+                return $this->_propDict["policy"];
+            }
         }
+        return null;
     }
     
-    /** 
-    * Sets the dataLossPreventionPolicies
+    /**
+    * Sets the policy
     *
-    * @param DataLossPreventionPolicy $val The dataLossPreventionPolicies
+    * @param InformationProtectionPolicy $val The policy
     *
     * @return InformationProtection
     */
-    public function setDataLossPreventionPolicies($val)
+    public function setPolicy($val)
     {
-		$this->_propDict["dataLossPreventionPolicies"] = $val;
+        $this->_propDict["policy"] = $val;
         return $this;
     }
     

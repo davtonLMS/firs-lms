@@ -26,29 +26,29 @@ class RbacApplicationMultiple extends Entity
 {
 
      /** 
-     * Gets the roleDefinitions
+     * Gets the resourceNamespaces
      *
-     * @return array The roleDefinitions
+     * @return array The resourceNamespaces
      */
-    public function getRoleDefinitions()
+    public function getResourceNamespaces()
     {
-        if (array_key_exists("roleDefinitions", $this->_propDict)) {
-           return $this->_propDict["roleDefinitions"];
+        if (array_key_exists("resourceNamespaces", $this->_propDict)) {
+           return $this->_propDict["resourceNamespaces"];
         } else {
             return null;
         }
     }
     
     /** 
-    * Sets the roleDefinitions
+    * Sets the resourceNamespaces
     *
-    * @param UnifiedRoleDefinition $val The roleDefinitions
+    * @param UnifiedRbacResourceNamespace $val The resourceNamespaces
     *
     * @return RbacApplicationMultiple
     */
-    public function setRoleDefinitions($val)
+    public function setResourceNamespaces($val)
     {
-		$this->_propDict["roleDefinitions"] = $val;
+		$this->_propDict["resourceNamespaces"] = $val;
         return $this;
     }
     
@@ -77,6 +77,34 @@ class RbacApplicationMultiple extends Entity
     public function setRoleAssignments($val)
     {
 		$this->_propDict["roleAssignments"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the roleDefinitions
+     *
+     * @return array The roleDefinitions
+     */
+    public function getRoleDefinitions()
+    {
+        if (array_key_exists("roleDefinitions", $this->_propDict)) {
+           return $this->_propDict["roleDefinitions"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the roleDefinitions
+    *
+    * @param UnifiedRoleDefinition $val The roleDefinitions
+    *
+    * @return RbacApplicationMultiple
+    */
+    public function setRoleDefinitions($val)
+    {
+		$this->_propDict["roleDefinitions"] = $val;
         return $this;
     }
     

@@ -29,6 +29,7 @@ class CalendarColor extends Enum
     /**
     * The Enum CalendarColor
     */
+    const AUTO = "auto";
     const LIGHT_BLUE = "lightBlue";
     const LIGHT_GREEN = "lightGreen";
     const LIGHT_ORANGE = "lightOrange";
@@ -39,5 +40,4 @@ class CalendarColor extends Enum
     const LIGHT_BROWN = "lightBrown";
     const LIGHT_RED = "lightRed";
     const MAX_COLOR = "maxColor";
-    const AUTO = "auto";
 }

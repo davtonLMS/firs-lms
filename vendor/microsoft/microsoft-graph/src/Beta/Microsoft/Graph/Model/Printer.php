@@ -25,33 +25,56 @@ namespace Beta\Microsoft\Graph\Model;
 class Printer extends PrinterBase
 {
     /**
-    * Gets the registeredDateTime
+    * Gets the acceptingJobs
     *
-    * @return \DateTime The registeredDateTime
+    * @return bool The acceptingJobs
     */
-    public function getRegisteredDateTime()
+    public function getAcceptingJobs()
     {
-        if (array_key_exists("registeredDateTime", $this->_propDict)) {
-            if (is_a($this->_propDict["registeredDateTime"], "\DateTime")) {
-                return $this->_propDict["registeredDateTime"];
-            } else {
-                $this->_propDict["registeredDateTime"] = new \DateTime($this->_propDict["registeredDateTime"]);
-                return $this->_propDict["registeredDateTime"];
-            }
+        if (array_key_exists("acceptingJobs", $this->_propDict)) {
+            return $this->_propDict["acceptingJobs"];
+        } else {
+            return null;
         }
-        return null;
     }
     
     /**
-    * Sets the registeredDateTime
+    * Sets the acceptingJobs
     *
-    * @param \DateTime $val The registeredDateTime
+    * @param bool $val The acceptingJobs
     *
     * @return Printer
     */
-    public function setRegisteredDateTime($val)
+    public function setAcceptingJobs($val)
     {
-        $this->_propDict["registeredDateTime"] = $val;
+        $this->_propDict["acceptingJobs"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the hasPhysicalDevice
+    *
+    * @return bool The hasPhysicalDevice
+    */
+    public function getHasPhysicalDevice()
+    {
+        if (array_key_exists("hasPhysicalDevice", $this->_propDict)) {
+            return $this->_propDict["hasPhysicalDevice"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the hasPhysicalDevice
+    *
+    * @param bool $val The hasPhysicalDevice
+    *
+    * @return Printer
+    */
+    public function setHasPhysicalDevice($val)
+    {
+        $this->_propDict["hasPhysicalDevice"] = boolval($val);
         return $this;
     }
     
@@ -83,85 +106,61 @@ class Printer extends PrinterBase
     }
     
     /**
-    * Gets the acceptingJobs
+    * Gets the registeredDateTime
     *
-    * @return bool The acceptingJobs
+    * @return \DateTime The registeredDateTime
     */
-    public function getAcceptingJobs()
+    public function getRegisteredDateTime()
     {
-        if (array_key_exists("acceptingJobs", $this->_propDict)) {
-            return $this->_propDict["acceptingJobs"];
-        } else {
-            return null;
+        if (array_key_exists("registeredDateTime", $this->_propDict)) {
+            if (is_a($this->_propDict["registeredDateTime"], "\DateTime")) {
+                return $this->_propDict["registeredDateTime"];
+            } else {
+                $this->_propDict["registeredDateTime"] = new \DateTime($this->_propDict["registeredDateTime"]);
+                return $this->_propDict["registeredDateTime"];
+            }
         }
+        return null;
     }
     
     /**
-    * Sets the acceptingJobs
+    * Sets the registeredDateTime
     *
-    * @param bool $val The acceptingJobs
+    * @param \DateTime $val The registeredDateTime
     *
     * @return Printer
     */
-    public function setAcceptingJobs($val)
+    public function setRegisteredDateTime($val)
     {
-        $this->_propDict["acceptingJobs"] = boolval($val);
+        $this->_propDict["registeredDateTime"] = $val;
         return $this;
     }
     
 
      /** 
-     * Gets the allowedUsers
+     * Gets the connectors
      *
-     * @return array The allowedUsers
+     * @return array The connectors
      */
-    public function getAllowedUsers()
+    public function getConnectors()
     {
-        if (array_key_exists("allowedUsers", $this->_propDict)) {
-           return $this->_propDict["allowedUsers"];
+        if (array_key_exists("connectors", $this->_propDict)) {
+           return $this->_propDict["connectors"];
         } else {
             return null;
         }
     }
     
     /** 
-    * Sets the allowedUsers
+    * Sets the connectors
     *
-    * @param PrintUserIdentity $val The allowedUsers
-    *
-    * @return Printer
-    */
-    public function setAllowedUsers($val)
-    {
-		$this->_propDict["allowedUsers"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the allowedGroups
-     *
-     * @return array The allowedGroups
-     */
-    public function getAllowedGroups()
-    {
-        if (array_key_exists("allowedGroups", $this->_propDict)) {
-           return $this->_propDict["allowedGroups"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the allowedGroups
-    *
-    * @param PrintIdentity $val The allowedGroups
+    * @param PrintConnector $val The connectors
     *
     * @return Printer
     */
-    public function setAllowedGroups($val)
+    public function setConnectors($val)
     {
-		$this->_propDict["allowedGroups"] = $val;
+		$this->_propDict["connectors"] = $val;
         return $this;
     }
     
@@ -198,29 +197,29 @@ class Printer extends PrinterBase
     
 
      /** 
-     * Gets the connectors
+     * Gets the shares
      *
-     * @return array The connectors
+     * @return array The shares
      */
-    public function getConnectors()
+    public function getShares()
     {
-        if (array_key_exists("connectors", $this->_propDict)) {
-           return $this->_propDict["connectors"];
+        if (array_key_exists("shares", $this->_propDict)) {
+           return $this->_propDict["shares"];
         } else {
             return null;
         }
     }
     
     /** 
-    * Sets the connectors
+    * Sets the shares
     *
-    * @param PrintConnector $val The connectors
+    * @param PrinterShare $val The shares
     *
     * @return Printer
     */
-    public function setConnectors($val)
+    public function setShares($val)
     {
-		$this->_propDict["connectors"] = $val;
+		$this->_propDict["shares"] = $val;
         return $this;
     }
     

@@ -22,7 +22,7 @@ namespace Beta\Microsoft\Graph\Model;
 * @license   https://opensource.org/licenses/MIT MIT License
 * @link      https://graph.microsoft.com
 */
-class PolicyRoot extends Entity
+class PolicyRoot extends 
 {
     /**
     * Gets the authenticationFlowsPolicy
@@ -52,6 +52,37 @@ class PolicyRoot extends Entity
     public function setAuthenticationFlowsPolicy($val)
     {
         $this->_propDict["authenticationFlowsPolicy"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the b2cAuthenticationMethodsPolicy
+    *
+    * @return B2cAuthenticationMethodsPolicy The b2cAuthenticationMethodsPolicy
+    */
+    public function getB2cAuthenticationMethodsPolicy()
+    {
+        if (array_key_exists("b2cAuthenticationMethodsPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["b2cAuthenticationMethodsPolicy"], "Beta\Microsoft\Graph\Model\B2cAuthenticationMethodsPolicy")) {
+                return $this->_propDict["b2cAuthenticationMethodsPolicy"];
+            } else {
+                $this->_propDict["b2cAuthenticationMethodsPolicy"] = new B2cAuthenticationMethodsPolicy($this->_propDict["b2cAuthenticationMethodsPolicy"]);
+                return $this->_propDict["b2cAuthenticationMethodsPolicy"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the b2cAuthenticationMethodsPolicy
+    *
+    * @param B2cAuthenticationMethodsPolicy $val The b2cAuthenticationMethodsPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setB2cAuthenticationMethodsPolicy($val)
+    {
+        $this->_propDict["b2cAuthenticationMethodsPolicy"] = $val;
         return $this;
     }
     
@@ -228,6 +259,34 @@ class PolicyRoot extends Entity
     
 
      /** 
+     * Gets the privateLinkResourcePolicies
+     *
+     * @return array The privateLinkResourcePolicies
+     */
+    public function getPrivateLinkResourcePolicies()
+    {
+        if (array_key_exists("privateLinkResourcePolicies", $this->_propDict)) {
+           return $this->_propDict["privateLinkResourcePolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the privateLinkResourcePolicies
+    *
+    * @param PrivateLinkResourcePolicy $val The privateLinkResourcePolicies
+    *
+    * @return PolicyRoot
+    */
+    public function setPrivateLinkResourcePolicies($val)
+    {
+		$this->_propDict["privateLinkResourcePolicies"] = $val;
+        return $this;
+    }
+    
+
+     /** 
      * Gets the tokenIssuancePolicies
      *
      * @return array The tokenIssuancePolicies
@@ -344,6 +403,34 @@ class PolicyRoot extends Entity
         return $this;
     }
     
+
+     /** 
+     * Gets the conditionalAccessPolicies
+     *
+     * @return array The conditionalAccessPolicies
+     */
+    public function getConditionalAccessPolicies()
+    {
+        if (array_key_exists("conditionalAccessPolicies", $this->_propDict)) {
+           return $this->_propDict["conditionalAccessPolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the conditionalAccessPolicies
+    *
+    * @param ConditionalAccessPolicy $val The conditionalAccessPolicies
+    *
+    * @return PolicyRoot
+    */
+    public function setConditionalAccessPolicies($val)
+    {
+		$this->_propDict["conditionalAccessPolicies"] = $val;
+        return $this;
+    }
+    
     /**
     * Gets the identitySecurityDefaultsEnforcementPolicy
     *
@@ -372,34 +459,6 @@ class PolicyRoot extends Entity
     public function setIdentitySecurityDefaultsEnforcementPolicy($val)
     {
         $this->_propDict["identitySecurityDefaultsEnforcementPolicy"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the conditionalAccessPolicies
-     *
-     * @return array The conditionalAccessPolicies
-     */
-    public function getConditionalAccessPolicies()
-    {
-        if (array_key_exists("conditionalAccessPolicies", $this->_propDict)) {
-           return $this->_propDict["conditionalAccessPolicies"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the conditionalAccessPolicies
-    *
-    * @param ConditionalAccessPolicy $val The conditionalAccessPolicies
-    *
-    * @return PolicyRoot
-    */
-    public function setConditionalAccessPolicies($val)
-    {
-		$this->_propDict["conditionalAccessPolicies"] = $val;
         return $this;
     }
     

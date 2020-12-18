@@ -207,7 +207,7 @@ class Device extends DirectoryObject
     
     /**
     * Gets the deviceMetadata
-    * For interal use only. Set to null.
+    * For internal use only. Set to null.
     *
     * @return string The deviceMetadata
     */
@@ -222,7 +222,7 @@ class Device extends DirectoryObject
     
     /**
     * Sets the deviceMetadata
-    * For interal use only. Set to null.
+    * For internal use only. Set to null.
     *
     * @param string $val The deviceMetadata
     *
@@ -263,7 +263,7 @@ class Device extends DirectoryObject
     
     /**
     * Gets the deviceVersion
-    * For interal use only.
+    * For internal use only.
     *
     * @return int The deviceVersion
     */
@@ -278,7 +278,7 @@ class Device extends DirectoryObject
     
     /**
     * Sets the deviceVersion
-    * For interal use only.
+    * For internal use only.
     *
     * @param int $val The deviceVersion
     *
@@ -545,7 +545,7 @@ class Device extends DirectoryObject
     
     /**
     * Gets the onPremisesLastSyncDateTime
-    * The last time at which the object was synced with the on-premises directory.The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 would look like this: '2014-01-01T00:00:00Z' Read-only.
+    * The last time at which the object was synced with the on-premises directory. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 would look like this: '2014-01-01T00:00:00Z' Read-only.
     *
     * @return \DateTime The onPremisesLastSyncDateTime
     */
@@ -564,7 +564,7 @@ class Device extends DirectoryObject
     
     /**
     * Sets the onPremisesLastSyncDateTime
-    * The last time at which the object was synced with the on-premises directory.The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 would look like this: '2014-01-01T00:00:00Z' Read-only.
+    * The last time at which the object was synced with the on-premises directory. The Timestamp type represents date and time information using ISO 8601 format and is always in UTC time. For example, midnight UTC on Jan 1, 2014 would look like this: '2014-01-01T00:00:00Z' Read-only.
     *
     * @param \DateTime $val The onPremisesLastSyncDateTime
     *
@@ -665,7 +665,7 @@ class Device extends DirectoryObject
     
     /**
     * Gets the physicalIds
-    * For interal use only. Not nullable.
+    * For internal use only. Not nullable.
     *
     * @return string The physicalIds
     */
@@ -680,7 +680,7 @@ class Device extends DirectoryObject
     
     /**
     * Sets the physicalIds
-    * For interal use only. Not nullable.
+    * For internal use only. Not nullable.
     *
     * @param string $val The physicalIds
     *
@@ -811,87 +811,6 @@ class Device extends DirectoryObject
     }
     
     /**
-    * Gets the name
-    *
-    * @return string The name
-    */
-    public function getName()
-    {
-        if (array_key_exists("name", $this->_propDict)) {
-            return $this->_propDict["name"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the name
-    *
-    * @param string $val The name
-    *
-    * @return Device
-    */
-    public function setName($val)
-    {
-        $this->_propDict["Name"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the manufacturer
-    *
-    * @return string The manufacturer
-    */
-    public function getManufacturer()
-    {
-        if (array_key_exists("manufacturer", $this->_propDict)) {
-            return $this->_propDict["manufacturer"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the manufacturer
-    *
-    * @param string $val The manufacturer
-    *
-    * @return Device
-    */
-    public function setManufacturer($val)
-    {
-        $this->_propDict["Manufacturer"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the model
-    *
-    * @return string The model
-    */
-    public function getModel()
-    {
-        if (array_key_exists("model", $this->_propDict)) {
-            return $this->_propDict["model"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the model
-    *
-    * @param string $val The model
-    *
-    * @return Device
-    */
-    public function setModel($val)
-    {
-        $this->_propDict["Model"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the kind
     *
     * @return string The kind
@@ -914,34 +833,92 @@ class Device extends DirectoryObject
     */
     public function setKind($val)
     {
-        $this->_propDict["Kind"] = $val;
+        $this->_propDict["kind"] = $val;
         return $this;
     }
     
     /**
-    * Gets the status
+    * Gets the manufacturer
+    * Manufacturer of the device. Read-only.
     *
-    * @return string The status
+    * @return string The manufacturer
     */
-    public function getStatus()
+    public function getManufacturer()
     {
-        if (array_key_exists("status", $this->_propDict)) {
-            return $this->_propDict["status"];
+        if (array_key_exists("manufacturer", $this->_propDict)) {
+            return $this->_propDict["manufacturer"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the status
+    * Sets the manufacturer
+    * Manufacturer of the device. Read-only.
     *
-    * @param string $val The status
+    * @param string $val The manufacturer
     *
     * @return Device
     */
-    public function setStatus($val)
+    public function setManufacturer($val)
     {
-        $this->_propDict["Status"] = $val;
+        $this->_propDict["manufacturer"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the model
+    * Model of the device. Read-only.
+    *
+    * @return string The model
+    */
+    public function getModel()
+    {
+        if (array_key_exists("model", $this->_propDict)) {
+            return $this->_propDict["model"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the model
+    * Model of the device. Read-only.
+    *
+    * @param string $val The model
+    *
+    * @return Device
+    */
+    public function setModel($val)
+    {
+        $this->_propDict["model"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the name
+    *
+    * @return string The name
+    */
+    public function getName()
+    {
+        if (array_key_exists("name", $this->_propDict)) {
+            return $this->_propDict["name"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the name
+    *
+    * @param string $val The name
+    *
+    * @return Device
+    */
+    public function setName($val)
+    {
+        $this->_propDict["name"] = $val;
         return $this;
     }
     
@@ -968,7 +945,34 @@ class Device extends DirectoryObject
     */
     public function setPlatform($val)
     {
-        $this->_propDict["Platform"] = $val;
+        $this->_propDict["platform"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the status
+    *
+    * @return string The status
+    */
+    public function getStatus()
+    {
+        if (array_key_exists("status", $this->_propDict)) {
+            return $this->_propDict["status"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the status
+    *
+    * @param string $val The status
+    *
+    * @return Device
+    */
+    public function setStatus($val)
+    {
+        $this->_propDict["status"] = $val;
         return $this;
     }
     

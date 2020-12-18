@@ -25,29 +25,33 @@ namespace Beta\Microsoft\Graph\Model;
 class Chat extends Entity
 {
     /**
-    * Gets the topic
+    * Gets the chatType
     *
-    * @return string The topic
+    * @return ChatType The chatType
     */
-    public function getTopic()
+    public function getChatType()
     {
-        if (array_key_exists("topic", $this->_propDict)) {
-            return $this->_propDict["topic"];
-        } else {
-            return null;
+        if (array_key_exists("chatType", $this->_propDict)) {
+            if (is_a($this->_propDict["chatType"], "Beta\Microsoft\Graph\Model\ChatType")) {
+                return $this->_propDict["chatType"];
+            } else {
+                $this->_propDict["chatType"] = new ChatType($this->_propDict["chatType"]);
+                return $this->_propDict["chatType"];
+            }
         }
+        return null;
     }
     
     /**
-    * Sets the topic
+    * Sets the chatType
     *
-    * @param string $val The topic
+    * @param ChatType $val The chatType
     *
     * @return Chat
     */
-    public function setTopic($val)
+    public function setChatType($val)
     {
-        $this->_propDict["topic"] = $val;
+        $this->_propDict["chatType"] = $val;
         return $this;
     }
     
@@ -113,6 +117,61 @@ class Chat extends Entity
         return $this;
     }
     
+    /**
+    * Gets the topic
+    *
+    * @return string The topic
+    */
+    public function getTopic()
+    {
+        if (array_key_exists("topic", $this->_propDict)) {
+            return $this->_propDict["topic"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the topic
+    *
+    * @param string $val The topic
+    *
+    * @return Chat
+    */
+    public function setTopic($val)
+    {
+        $this->_propDict["topic"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the installedApps
+     *
+     * @return array The installedApps
+     */
+    public function getInstalledApps()
+    {
+        if (array_key_exists("installedApps", $this->_propDict)) {
+           return $this->_propDict["installedApps"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the installedApps
+    *
+    * @param TeamsAppInstallation $val The installedApps
+    *
+    * @return Chat
+    */
+    public function setInstalledApps($val)
+    {
+		$this->_propDict["installedApps"] = $val;
+        return $this;
+    }
+    
 
      /** 
      * Gets the members
@@ -144,6 +203,7 @@ class Chat extends Entity
 
      /** 
      * Gets the messages
+    * A collection of all the messages in the chat. Nullable.
      *
      * @return array The messages
      */
@@ -158,6 +218,7 @@ class Chat extends Entity
     
     /** 
     * Sets the messages
+    * A collection of all the messages in the chat. Nullable.
     *
     * @param ChatMessage $val The messages
     *
@@ -171,29 +232,29 @@ class Chat extends Entity
     
 
      /** 
-     * Gets the installedApps
+     * Gets the tabs
      *
-     * @return array The installedApps
+     * @return array The tabs
      */
-    public function getInstalledApps()
+    public function getTabs()
     {
-        if (array_key_exists("installedApps", $this->_propDict)) {
-           return $this->_propDict["installedApps"];
+        if (array_key_exists("tabs", $this->_propDict)) {
+           return $this->_propDict["tabs"];
         } else {
             return null;
         }
     }
     
     /** 
-    * Sets the installedApps
+    * Sets the tabs
     *
-    * @param TeamsAppInstallation $val The installedApps
+    * @param TeamsTab $val The tabs
     *
     * @return Chat
     */
-    public function setInstalledApps($val)
+    public function setTabs($val)
     {
-		$this->_propDict["installedApps"] = $val;
+		$this->_propDict["tabs"] = $val;
         return $this;
     }
     

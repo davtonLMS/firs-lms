@@ -24,6 +24,34 @@ namespace Beta\Microsoft\Graph\Model;
 class OmaSetting extends Entity
 {
     /**
+    * Gets the description
+    * Description.
+    *
+    * @return string The description
+    */
+    public function getDescription()
+    {
+        if (array_key_exists("description", $this->_propDict)) {
+            return $this->_propDict["description"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the description
+    * Description.
+    *
+    * @param string $val The value of the description
+    *
+    * @return OmaSetting
+    */
+    public function setDescription($val)
+    {
+        $this->_propDict["description"] = $val;
+        return $this;
+    }
+    /**
     * Gets the displayName
     * Display Name.
     *
@@ -52,31 +80,31 @@ class OmaSetting extends Entity
         return $this;
     }
     /**
-    * Gets the description
-    * Description.
+    * Gets the isEncrypted
+    * Indicates whether the value field is encrypted.
     *
-    * @return string The description
+    * @return bool The isEncrypted
     */
-    public function getDescription()
+    public function getIsEncrypted()
     {
-        if (array_key_exists("description", $this->_propDict)) {
-            return $this->_propDict["description"];
+        if (array_key_exists("isEncrypted", $this->_propDict)) {
+            return $this->_propDict["isEncrypted"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the description
-    * Description.
+    * Sets the isEncrypted
+    * Indicates whether the value field is encrypted.
     *
-    * @param string $val The value of the description
+    * @param bool $val The value of the isEncrypted
     *
     * @return OmaSetting
     */
-    public function setDescription($val)
+    public function setIsEncrypted($val)
     {
-        $this->_propDict["description"] = $val;
+        $this->_propDict["isEncrypted"] = $val;
         return $this;
     }
     /**

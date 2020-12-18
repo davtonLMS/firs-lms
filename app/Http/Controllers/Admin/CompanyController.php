@@ -23,6 +23,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
 use Maatwebsite\Excel\Facades\Excel;
+use Spatie\Activitylog\Models\Activity;
 
 class CompanyController extends Controller
 {
@@ -72,6 +73,18 @@ class CompanyController extends Controller
                 {
                     return redirect('company')->with('error','Company exist');
                 } else {
+
+                    $company_slug = Str::slug($name);
+                    $is_company_exist = Company::where('slug',$company_slug)->first();
+                    $is_user_exist = User::where('email',$email)
+                        ->where('phone',$phone)
+                        ->first();
+
+                    if(is_object($is_company_exist) || is_object($is_user_exist))
+                    {
+                        return redirect('company')->with('error','Company or User existed!');
+                    }
+
                     //insert company
                     $company = new Company();
 

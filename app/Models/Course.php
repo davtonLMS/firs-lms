@@ -2,15 +2,17 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
 
-class Course extends Model  {
+class Course extends Model implements Auditable{
 
-
-    protected $table = 'course';
+    use \OwenIt\Auditing\Auditable;
 
     function __construct(){
+        parent::__construct();
     }
+
+    protected $table = 'course';
 
     public function category()
     {
@@ -30,6 +32,11 @@ class Course extends Model  {
     public function company()
     {
         return $this->belongsTo('App\Models\Company');
+    }
+
+    protected static function boot()
+    {
+        parent::boot();
     }
 
 }

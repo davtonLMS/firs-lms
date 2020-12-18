@@ -5,7 +5,7 @@
 ![Header Image](https://github.com/MacsiDigital/repo-design/raw/master/laravel-zoom/header.png)
 
 <p align="center">
- <a href="https://github.com/MacsiDigital/laravel-zoom/actions?query=workflow%3Atests"><img src="https://github.com/MacsiDigital/laravel-zoom/workflows/Run%20tests/badge.svg" style="max-width:100%;"  alt="tests badge"></a>
+ <a href="https://github.com/MacsiDigital/laravel-zoom/actions?query=workflow%3ATests"><img src="https://github.com/MacsiDigital/laravel-zoom/workflows/Tests/badge.svg" style="max-width:100%;"  alt="tests badge"></a>
  <a href="https://packagist.org/packages/macsidigital/laravel-zoom"><img src="https://img.shields.io/packagist/v/macsidigital/laravel-zoom.svg?style=flat-square" alt="version badge"/></a>
  <a href="https://packagist.org/packages/macsidigital/laravel-zoom"><img src="https://img.shields.io/packagist/dt/macsidigital/laravel-zoom.svg?style=flat-square" alt="downloads badge"/></a>
 </p>
@@ -585,7 +585,7 @@ This is the main access for most models in Zoom.
     $meeting = Zoom::meeting()->make([
       'topic' => 'New meeting',
       'type' => 8,
-      'start_time' => new Carbon('2020-08-12 10:00:00'); // best to use a Carbon instance here.
+      'start_time' => new Carbon('2020-08-12 10:00:00'), // best to use a Carbon instance here.
     ]);
 
     $meeting->recurrence()->make([
@@ -688,7 +688,7 @@ This is the main access for most models in Zoom.
     $webinar = Zoom::webinar()->make([
       'topic' => 'New webinar',
       'type' => 8,
-      'start_time' => new Carbon('2020-08-12 10:00:00'); // best to use a Carbon instance here.
+      'start_time' => new Carbon('2020-08-12 10:00:00'), // best to use a Carbon instance here.
     ]);
 
     $webinar->recurrence()->make([
@@ -852,11 +852,11 @@ Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
 
 ## Security
 
-If you discover any security-related issues, please email [info@macsi.co.uk](mailto:info@masi.co.uk) instead of using the issue tracker.
+If you discover any security-related issues, please email [info@macsi.co.uk](mailto:info@macsi.co.uk) instead of using the issue tracker.
 
 ## Credits
 
-- [Colin Hall](https://github.com/ColinHall)
+- [Colin Hall](https://github.com/colinhall17)
 - [MacsiDigital](https://github.com/MacsiDigital)
 - [All Contributors](../../contributors)
 

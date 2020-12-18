@@ -23,6 +23,115 @@ namespace Beta\Microsoft\Graph\Model;
 */
 class SearchRequest extends Entity
 {
+    /**
+    * Gets the aggregationFilters
+    *
+    * @return string The aggregationFilters
+    */
+    public function getAggregationFilters()
+    {
+        if (array_key_exists("aggregationFilters", $this->_propDict)) {
+            return $this->_propDict["aggregationFilters"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the aggregationFilters
+    *
+    * @param string $val The value of the aggregationFilters
+    *
+    * @return SearchRequest
+    */
+    public function setAggregationFilters($val)
+    {
+        $this->_propDict["aggregationFilters"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the aggregations
+    *
+    * @return AggregationOption The aggregations
+    */
+    public function getAggregations()
+    {
+        if (array_key_exists("aggregations", $this->_propDict)) {
+            if (is_a($this->_propDict["aggregations"], "Beta\Microsoft\Graph\Model\AggregationOption")) {
+                return $this->_propDict["aggregations"];
+            } else {
+                $this->_propDict["aggregations"] = new AggregationOption($this->_propDict["aggregations"]);
+                return $this->_propDict["aggregations"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the aggregations
+    *
+    * @param AggregationOption $val The value to assign to the aggregations
+    *
+    * @return SearchRequest The SearchRequest
+    */
+    public function setAggregations($val)
+    {
+        $this->_propDict["aggregations"] = $val;
+         return $this;
+    }
+    /**
+    * Gets the contentSources
+    *
+    * @return string The contentSources
+    */
+    public function getContentSources()
+    {
+        if (array_key_exists("contentSources", $this->_propDict)) {
+            return $this->_propDict["contentSources"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the contentSources
+    *
+    * @param string $val The value of the contentSources
+    *
+    * @return SearchRequest
+    */
+    public function setContentSources($val)
+    {
+        $this->_propDict["contentSources"] = $val;
+        return $this;
+    }
+    /**
+    * Gets the enableTopResults
+    *
+    * @return bool The enableTopResults
+    */
+    public function getEnableTopResults()
+    {
+        if (array_key_exists("enableTopResults", $this->_propDict)) {
+            return $this->_propDict["enableTopResults"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the enableTopResults
+    *
+    * @param bool $val The value of the enableTopResults
+    *
+    * @return SearchRequest
+    */
+    public function setEnableTopResults($val)
+    {
+        $this->_propDict["enableTopResults"] = $val;
+        return $this;
+    }
 
     /**
     * Gets the entityTypes
@@ -55,29 +164,55 @@ class SearchRequest extends Entity
          return $this;
     }
     /**
-    * Gets the contentSources
+    * Gets the fields
     *
-    * @return string The contentSources
+    * @return string The fields
     */
-    public function getContentSources()
+    public function getFields()
     {
-        if (array_key_exists("contentSources", $this->_propDict)) {
-            return $this->_propDict["contentSources"];
+        if (array_key_exists("fields", $this->_propDict)) {
+            return $this->_propDict["fields"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the contentSources
+    * Sets the fields
     *
-    * @param string $val The value of the contentSources
+    * @param string $val The value of the fields
     *
     * @return SearchRequest
     */
-    public function setContentSources($val)
+    public function setFields($val)
     {
-        $this->_propDict["contentSources"] = $val;
+        $this->_propDict["fields"] = $val;
+        return $this;
+    }
+    /**
+    * Gets the from
+    *
+    * @return int The from
+    */
+    public function getFrom()
+    {
+        if (array_key_exists("from", $this->_propDict)) {
+            return $this->_propDict["from"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the from
+    *
+    * @param int $val The value of the from
+    *
+    * @return SearchRequest
+    */
+    public function setFrom($val)
+    {
+        $this->_propDict["from"] = $val;
         return $this;
     }
 
@@ -112,32 +247,6 @@ class SearchRequest extends Entity
          return $this;
     }
     /**
-    * Gets the from
-    *
-    * @return int The from
-    */
-    public function getFrom()
-    {
-        if (array_key_exists("from", $this->_propDict)) {
-            return $this->_propDict["from"];
-        } else {
-            return null;
-        }
-    }
-
-    /**
-    * Sets the from
-    *
-    * @param int $val The value of the from
-    *
-    * @return SearchRequest
-    */
-    public function setFrom($val)
-    {
-        $this->_propDict["from"] = $val;
-        return $this;
-    }
-    /**
     * Gets the size
     *
     * @return int The size
@@ -163,6 +272,37 @@ class SearchRequest extends Entity
         $this->_propDict["size"] = $val;
         return $this;
     }
+
+    /**
+    * Gets the sortProperties
+    *
+    * @return SortProperty The sortProperties
+    */
+    public function getSortProperties()
+    {
+        if (array_key_exists("sortProperties", $this->_propDict)) {
+            if (is_a($this->_propDict["sortProperties"], "Beta\Microsoft\Graph\Model\SortProperty")) {
+                return $this->_propDict["sortProperties"];
+            } else {
+                $this->_propDict["sortProperties"] = new SortProperty($this->_propDict["sortProperties"]);
+                return $this->_propDict["sortProperties"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the sortProperties
+    *
+    * @param SortProperty $val The value to assign to the sortProperties
+    *
+    * @return SearchRequest The SearchRequest
+    */
+    public function setSortProperties($val)
+    {
+        $this->_propDict["sortProperties"] = $val;
+         return $this;
+    }
     /**
     * Gets the stored_fields
     *
@@ -187,32 +327,6 @@ class SearchRequest extends Entity
     public function setStored_fields($val)
     {
         $this->_propDict["storedFields"] = $val;
-        return $this;
-    }
-    /**
-    * Gets the enableTopResults
-    *
-    * @return bool The enableTopResults
-    */
-    public function getEnableTopResults()
-    {
-        if (array_key_exists("enableTopResults", $this->_propDict)) {
-            return $this->_propDict["enableTopResults"];
-        } else {
-            return null;
-        }
-    }
-
-    /**
-    * Sets the enableTopResults
-    *
-    * @param bool $val The value of the enableTopResults
-    *
-    * @return SearchRequest
-    */
-    public function setEnableTopResults($val)
-    {
-        $this->_propDict["enableTopResults"] = $val;
         return $this;
     }
 }

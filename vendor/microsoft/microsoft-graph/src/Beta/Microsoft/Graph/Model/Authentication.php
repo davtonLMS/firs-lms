@@ -26,146 +26,6 @@ class Authentication extends Entity
 {
 
      /** 
-     * Gets the methods
-     *
-     * @return array The methods
-     */
-    public function getMethods()
-    {
-        if (array_key_exists("methods", $this->_propDict)) {
-           return $this->_propDict["methods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the methods
-    *
-    * @param AuthenticationMethod $val The methods
-    *
-    * @return Authentication
-    */
-    public function setMethods($val)
-    {
-		$this->_propDict["methods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the securityQuestionMethods
-     *
-     * @return array The securityQuestionMethods
-     */
-    public function getSecurityQuestionMethods()
-    {
-        if (array_key_exists("securityQuestionMethods", $this->_propDict)) {
-           return $this->_propDict["securityQuestionMethods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the securityQuestionMethods
-    *
-    * @param SecurityQuestionAuthenticationMethod $val The securityQuestionMethods
-    *
-    * @return Authentication
-    */
-    public function setSecurityQuestionMethods($val)
-    {
-		$this->_propDict["securityQuestionMethods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the phoneMethods
-     *
-     * @return array The phoneMethods
-     */
-    public function getPhoneMethods()
-    {
-        if (array_key_exists("phoneMethods", $this->_propDict)) {
-           return $this->_propDict["phoneMethods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the phoneMethods
-    *
-    * @param PhoneAuthenticationMethod $val The phoneMethods
-    *
-    * @return Authentication
-    */
-    public function setPhoneMethods($val)
-    {
-		$this->_propDict["phoneMethods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the passwordMethods
-     *
-     * @return array The passwordMethods
-     */
-    public function getPasswordMethods()
-    {
-        if (array_key_exists("passwordMethods", $this->_propDict)) {
-           return $this->_propDict["passwordMethods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the passwordMethods
-    *
-    * @param PasswordAuthenticationMethod $val The passwordMethods
-    *
-    * @return Authentication
-    */
-    public function setPasswordMethods($val)
-    {
-		$this->_propDict["passwordMethods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the operations
-     *
-     * @return array The operations
-     */
-    public function getOperations()
-    {
-        if (array_key_exists("operations", $this->_propDict)) {
-           return $this->_propDict["operations"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the operations
-    *
-    * @param LongRunningOperation $val The operations
-    *
-    * @return Authentication
-    */
-    public function setOperations($val)
-    {
-		$this->_propDict["operations"] = $val;
-        return $this;
-    }
-    
-
-     /** 
      * Gets the emailMethods
      *
      * @return array The emailMethods
@@ -189,90 +49,6 @@ class Authentication extends Entity
     public function setEmailMethods($val)
     {
 		$this->_propDict["emailMethods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the oathMethods
-     *
-     * @return array The oathMethods
-     */
-    public function getOathMethods()
-    {
-        if (array_key_exists("oathMethods", $this->_propDict)) {
-           return $this->_propDict["oathMethods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the oathMethods
-    *
-    * @param SoftwareOathAuthenticationMethod $val The oathMethods
-    *
-    * @return Authentication
-    */
-    public function setOathMethods($val)
-    {
-		$this->_propDict["oathMethods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the microsoftAuthenticatorMethods
-     *
-     * @return array The microsoftAuthenticatorMethods
-     */
-    public function getMicrosoftAuthenticatorMethods()
-    {
-        if (array_key_exists("microsoftAuthenticatorMethods", $this->_propDict)) {
-           return $this->_propDict["microsoftAuthenticatorMethods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the microsoftAuthenticatorMethods
-    *
-    * @param MicrosoftAuthenticatorAuthenticationMethod $val The microsoftAuthenticatorMethods
-    *
-    * @return Authentication
-    */
-    public function setMicrosoftAuthenticatorMethods($val)
-    {
-		$this->_propDict["microsoftAuthenticatorMethods"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the passwordlessMicrosoftAuthenticatorMethods
-     *
-     * @return array The passwordlessMicrosoftAuthenticatorMethods
-     */
-    public function getPasswordlessMicrosoftAuthenticatorMethods()
-    {
-        if (array_key_exists("passwordlessMicrosoftAuthenticatorMethods", $this->_propDict)) {
-           return $this->_propDict["passwordlessMicrosoftAuthenticatorMethods"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the passwordlessMicrosoftAuthenticatorMethods
-    *
-    * @param PasswordlessMicrosoftAuthenticatorAuthenticationMethod $val The passwordlessMicrosoftAuthenticatorMethods
-    *
-    * @return Authentication
-    */
-    public function setPasswordlessMicrosoftAuthenticatorMethods($val)
-    {
-		$this->_propDict["passwordlessMicrosoftAuthenticatorMethods"] = $val;
         return $this;
     }
     
@@ -306,29 +82,141 @@ class Authentication extends Entity
     
 
      /** 
-     * Gets the temporaryAccessPassMethods
+     * Gets the methods
      *
-     * @return array The temporaryAccessPassMethods
+     * @return array The methods
      */
-    public function getTemporaryAccessPassMethods()
+    public function getMethods()
     {
-        if (array_key_exists("temporaryAccessPassMethods", $this->_propDict)) {
-           return $this->_propDict["temporaryAccessPassMethods"];
+        if (array_key_exists("methods", $this->_propDict)) {
+           return $this->_propDict["methods"];
         } else {
             return null;
         }
     }
     
     /** 
-    * Sets the temporaryAccessPassMethods
+    * Sets the methods
     *
-    * @param TemporaryAccessPassAuthenticationMethod $val The temporaryAccessPassMethods
+    * @param AuthenticationMethod $val The methods
     *
     * @return Authentication
     */
-    public function setTemporaryAccessPassMethods($val)
+    public function setMethods($val)
     {
-		$this->_propDict["temporaryAccessPassMethods"] = $val;
+		$this->_propDict["methods"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the operations
+     *
+     * @return array The operations
+     */
+    public function getOperations()
+    {
+        if (array_key_exists("operations", $this->_propDict)) {
+           return $this->_propDict["operations"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the operations
+    *
+    * @param LongRunningOperation $val The operations
+    *
+    * @return Authentication
+    */
+    public function setOperations($val)
+    {
+		$this->_propDict["operations"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the passwordlessMicrosoftAuthenticatorMethods
+     *
+     * @return array The passwordlessMicrosoftAuthenticatorMethods
+     */
+    public function getPasswordlessMicrosoftAuthenticatorMethods()
+    {
+        if (array_key_exists("passwordlessMicrosoftAuthenticatorMethods", $this->_propDict)) {
+           return $this->_propDict["passwordlessMicrosoftAuthenticatorMethods"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the passwordlessMicrosoftAuthenticatorMethods
+    *
+    * @param PasswordlessMicrosoftAuthenticatorAuthenticationMethod $val The passwordlessMicrosoftAuthenticatorMethods
+    *
+    * @return Authentication
+    */
+    public function setPasswordlessMicrosoftAuthenticatorMethods($val)
+    {
+		$this->_propDict["passwordlessMicrosoftAuthenticatorMethods"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the passwordMethods
+     *
+     * @return array The passwordMethods
+     */
+    public function getPasswordMethods()
+    {
+        if (array_key_exists("passwordMethods", $this->_propDict)) {
+           return $this->_propDict["passwordMethods"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the passwordMethods
+    *
+    * @param PasswordAuthenticationMethod $val The passwordMethods
+    *
+    * @return Authentication
+    */
+    public function setPasswordMethods($val)
+    {
+		$this->_propDict["passwordMethods"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the phoneMethods
+     *
+     * @return array The phoneMethods
+     */
+    public function getPhoneMethods()
+    {
+        if (array_key_exists("phoneMethods", $this->_propDict)) {
+           return $this->_propDict["phoneMethods"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the phoneMethods
+    *
+    * @param PhoneAuthenticationMethod $val The phoneMethods
+    *
+    * @return Authentication
+    */
+    public function setPhoneMethods($val)
+    {
+		$this->_propDict["phoneMethods"] = $val;
         return $this;
     }
     

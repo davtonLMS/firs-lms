@@ -676,6 +676,39 @@ class Organization extends DirectoryObject
     }
     
     /**
+    * Gets the certificateConnectorSetting
+    * Certificate connector setting.
+    *
+    * @return CertificateConnectorSetting The certificateConnectorSetting
+    */
+    public function getCertificateConnectorSetting()
+    {
+        if (array_key_exists("certificateConnectorSetting", $this->_propDict)) {
+            if (is_a($this->_propDict["certificateConnectorSetting"], "Beta\Microsoft\Graph\Model\CertificateConnectorSetting")) {
+                return $this->_propDict["certificateConnectorSetting"];
+            } else {
+                $this->_propDict["certificateConnectorSetting"] = new CertificateConnectorSetting($this->_propDict["certificateConnectorSetting"]);
+                return $this->_propDict["certificateConnectorSetting"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the certificateConnectorSetting
+    * Certificate connector setting.
+    *
+    * @param CertificateConnectorSetting $val The certificateConnectorSetting
+    *
+    * @return Organization
+    */
+    public function setCertificateConnectorSetting($val)
+    {
+        $this->_propDict["certificateConnectorSetting"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the mobileDeviceManagementAuthority
     * Mobile device management authority. Possible values are: unknown, intune, sccm, office365.
     *
@@ -709,63 +742,33 @@ class Organization extends DirectoryObject
     }
     
     /**
-    * Gets the certificateConnectorSetting
-    * Certificate connector setting.
+    * Gets the branding
     *
-    * @return CertificateConnectorSetting The certificateConnectorSetting
+    * @return OrganizationalBranding The branding
     */
-    public function getCertificateConnectorSetting()
+    public function getBranding()
     {
-        if (array_key_exists("certificateConnectorSetting", $this->_propDict)) {
-            if (is_a($this->_propDict["certificateConnectorSetting"], "Beta\Microsoft\Graph\Model\CertificateConnectorSetting")) {
-                return $this->_propDict["certificateConnectorSetting"];
+        if (array_key_exists("branding", $this->_propDict)) {
+            if (is_a($this->_propDict["branding"], "Beta\Microsoft\Graph\Model\OrganizationalBranding")) {
+                return $this->_propDict["branding"];
             } else {
-                $this->_propDict["certificateConnectorSetting"] = new CertificateConnectorSetting($this->_propDict["certificateConnectorSetting"]);
-                return $this->_propDict["certificateConnectorSetting"];
+                $this->_propDict["branding"] = new OrganizationalBranding($this->_propDict["branding"]);
+                return $this->_propDict["branding"];
             }
         }
         return null;
     }
     
     /**
-    * Sets the certificateConnectorSetting
-    * Certificate connector setting.
+    * Sets the branding
     *
-    * @param CertificateConnectorSetting $val The certificateConnectorSetting
-    *
-    * @return Organization
-    */
-    public function setCertificateConnectorSetting($val)
-    {
-        $this->_propDict["certificateConnectorSetting"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the brandings
-     *
-     * @return array The brandings
-     */
-    public function getBrandings()
-    {
-        if (array_key_exists("brandings", $this->_propDict)) {
-           return $this->_propDict["brandings"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the brandings
-    *
-    * @param OrganizationalBranding $val The brandings
+    * @param OrganizationalBranding $val The branding
     *
     * @return Organization
     */
-    public function setBrandings($val)
+    public function setBranding($val)
     {
-		$this->_propDict["brandings"] = $val;
+        $this->_propDict["branding"] = $val;
         return $this;
     }
     

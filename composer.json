@@ -31,8 +31,8 @@
         "maatwebsite/excel": "^3.1",
         "macsidigital/laravel-zoom": "^4.1",
         "microsoft/microsoft-graph": "^1.18",
-        "rap2hpoutre/laravel-log-viewer": "^1.6",
-        "spatie/laravel-activitylog": "^3.14"
+        "owen-it/laravel-auditing": "^12.0",
+        "rap2hpoutre/laravel-log-viewer": "^1.6"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",

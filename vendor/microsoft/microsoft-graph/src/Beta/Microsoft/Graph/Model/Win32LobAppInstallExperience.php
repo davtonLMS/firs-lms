@@ -25,6 +25,39 @@ class Win32LobAppInstallExperience extends Entity
 {
 
     /**
+    * Gets the deviceRestartBehavior
+    * Device restart behavior. Possible values are: basedOnReturnCode, allow, suppress, force.
+    *
+    * @return Win32LobAppRestartBehavior The deviceRestartBehavior
+    */
+    public function getDeviceRestartBehavior()
+    {
+        if (array_key_exists("deviceRestartBehavior", $this->_propDict)) {
+            if (is_a($this->_propDict["deviceRestartBehavior"], "Beta\Microsoft\Graph\Model\Win32LobAppRestartBehavior")) {
+                return $this->_propDict["deviceRestartBehavior"];
+            } else {
+                $this->_propDict["deviceRestartBehavior"] = new Win32LobAppRestartBehavior($this->_propDict["deviceRestartBehavior"]);
+                return $this->_propDict["deviceRestartBehavior"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the deviceRestartBehavior
+    * Device restart behavior. Possible values are: basedOnReturnCode, allow, suppress, force.
+    *
+    * @param Win32LobAppRestartBehavior $val The value to assign to the deviceRestartBehavior
+    *
+    * @return Win32LobAppInstallExperience The Win32LobAppInstallExperience
+    */
+    public function setDeviceRestartBehavior($val)
+    {
+        $this->_propDict["deviceRestartBehavior"] = $val;
+         return $this;
+    }
+
+    /**
     * Gets the runAsAccount
     * Indicates the type of execution context the app runs in.
     *
@@ -54,39 +87,6 @@ class Win32LobAppInstallExperience extends Entity
     public function setRunAsAccount($val)
     {
         $this->_propDict["runAsAccount"] = $val;
-         return $this;
-    }
-
-    /**
-    * Gets the deviceRestartBehavior
-    * Device restart behavior.
-    *
-    * @return Win32LobAppRestartBehavior The deviceRestartBehavior
-    */
-    public function getDeviceRestartBehavior()
-    {
-        if (array_key_exists("deviceRestartBehavior", $this->_propDict)) {
-            if (is_a($this->_propDict["deviceRestartBehavior"], "Beta\Microsoft\Graph\Model\Win32LobAppRestartBehavior")) {
-                return $this->_propDict["deviceRestartBehavior"];
-            } else {
-                $this->_propDict["deviceRestartBehavior"] = new Win32LobAppRestartBehavior($this->_propDict["deviceRestartBehavior"]);
-                return $this->_propDict["deviceRestartBehavior"];
-            }
-        }
-        return null;
-    }
-
-    /**
-    * Sets the deviceRestartBehavior
-    * Device restart behavior.
-    *
-    * @param Win32LobAppRestartBehavior $val The value to assign to the deviceRestartBehavior
-    *
-    * @return Win32LobAppInstallExperience The Win32LobAppInstallExperience
-    */
-    public function setDeviceRestartBehavior($val)
-    {
-        $this->_propDict["deviceRestartBehavior"] = $val;
          return $this;
     }
 }

@@ -25,60 +25,6 @@ namespace Beta\Microsoft\Graph\Model;
 class ConnectedOrganization extends Entity
 {
     /**
-    * Gets the displayName
-    *
-    * @return string The displayName
-    */
-    public function getDisplayName()
-    {
-        if (array_key_exists("displayName", $this->_propDict)) {
-            return $this->_propDict["displayName"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the displayName
-    *
-    * @param string $val The displayName
-    *
-    * @return ConnectedOrganization
-    */
-    public function setDisplayName($val)
-    {
-        $this->_propDict["displayName"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the description
-    *
-    * @return string The description
-    */
-    public function getDescription()
-    {
-        if (array_key_exists("description", $this->_propDict)) {
-            return $this->_propDict["description"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the description
-    *
-    * @param string $val The description
-    *
-    * @return ConnectedOrganization
-    */
-    public function setDescription($val)
-    {
-        $this->_propDict["description"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the createdBy
     *
     * @return string The createdBy
@@ -133,6 +79,88 @@ class ConnectedOrganization extends Entity
     public function setCreatedDateTime($val)
     {
         $this->_propDict["createdDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the description
+    *
+    * @return string The description
+    */
+    public function getDescription()
+    {
+        if (array_key_exists("description", $this->_propDict)) {
+            return $this->_propDict["description"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the description
+    *
+    * @param string $val The description
+    *
+    * @return ConnectedOrganization
+    */
+    public function setDescription($val)
+    {
+        $this->_propDict["description"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the displayName
+    *
+    * @return string The displayName
+    */
+    public function getDisplayName()
+    {
+        if (array_key_exists("displayName", $this->_propDict)) {
+            return $this->_propDict["displayName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the displayName
+    *
+    * @param string $val The displayName
+    *
+    * @return ConnectedOrganization
+    */
+    public function setDisplayName($val)
+    {
+        $this->_propDict["displayName"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the identitySources
+     *
+     * @return array The identitySources
+     */
+    public function getIdentitySources()
+    {
+        if (array_key_exists("identitySources", $this->_propDict)) {
+           return $this->_propDict["identitySources"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the identitySources
+    *
+    * @param IdentitySource $val The identitySources
+    *
+    * @return ConnectedOrganization
+    */
+    public function setIdentitySources($val)
+    {
+		$this->_propDict["identitySources"] = $val;
         return $this;
     }
     
@@ -194,59 +222,34 @@ class ConnectedOrganization extends Entity
         return $this;
     }
     
-
-     /** 
-     * Gets the identitySources
-     *
-     * @return array The identitySources
-     */
-    public function getIdentitySources()
+    /**
+    * Gets the state
+    *
+    * @return ConnectedOrganizationState The state
+    */
+    public function getState()
     {
-        if (array_key_exists("identitySources", $this->_propDict)) {
-           return $this->_propDict["identitySources"];
-        } else {
-            return null;
+        if (array_key_exists("state", $this->_propDict)) {
+            if (is_a($this->_propDict["state"], "Beta\Microsoft\Graph\Model\ConnectedOrganizationState")) {
+                return $this->_propDict["state"];
+            } else {
+                $this->_propDict["state"] = new ConnectedOrganizationState($this->_propDict["state"]);
+                return $this->_propDict["state"];
+            }
         }
+        return null;
     }
     
-    /** 
-    * Sets the identitySources
+    /**
+    * Sets the state
     *
-    * @param IdentitySource $val The identitySources
+    * @param ConnectedOrganizationState $val The state
     *
     * @return ConnectedOrganization
     */
-    public function setIdentitySources($val)
+    public function setState($val)
     {
-		$this->_propDict["identitySources"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the internalSponsors
-     *
-     * @return array The internalSponsors
-     */
-    public function getInternalSponsors()
-    {
-        if (array_key_exists("internalSponsors", $this->_propDict)) {
-           return $this->_propDict["internalSponsors"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the internalSponsors
-    *
-    * @param DirectoryObject $val The internalSponsors
-    *
-    * @return ConnectedOrganization
-    */
-    public function setInternalSponsors($val)
-    {
-		$this->_propDict["internalSponsors"] = $val;
+        $this->_propDict["state"] = $val;
         return $this;
     }
     
@@ -275,6 +278,34 @@ class ConnectedOrganization extends Entity
     public function setExternalSponsors($val)
     {
 		$this->_propDict["externalSponsors"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the internalSponsors
+     *
+     * @return array The internalSponsors
+     */
+    public function getInternalSponsors()
+    {
+        if (array_key_exists("internalSponsors", $this->_propDict)) {
+           return $this->_propDict["internalSponsors"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the internalSponsors
+    *
+    * @param DirectoryObject $val The internalSponsors
+    *
+    * @return ConnectedOrganization
+    */
+    public function setInternalSponsors($val)
+    {
+		$this->_propDict["internalSponsors"] = $val;
         return $this;
     }
     

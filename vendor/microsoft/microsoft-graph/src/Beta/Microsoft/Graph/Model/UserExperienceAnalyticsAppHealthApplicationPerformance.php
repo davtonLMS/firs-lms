@@ -25,234 +25,118 @@ namespace Beta\Microsoft\Graph\Model;
 class UserExperienceAnalyticsAppHealthApplicationPerformance extends Entity
 {
     /**
-    * Gets the appName
-    * The name of the application.
-    *
-    * @return string The appName
-    */
-    public function getAppName()
-    {
-        if (array_key_exists("appName", $this->_propDict)) {
-            return $this->_propDict["appName"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the appName
-    * The name of the application.
-    *
-    * @param string $val The appName
-    *
-    * @return UserExperienceAnalyticsAppHealthApplicationPerformance
-    */
-    public function setAppName($val)
-    {
-        $this->_propDict["appName"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the appFriendlyName
-    * The friendly name of the application.
-    *
-    * @return string The appFriendlyName
-    */
-    public function getAppFriendlyName()
-    {
-        if (array_key_exists("appFriendlyName", $this->_propDict)) {
-            return $this->_propDict["appFriendlyName"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the appFriendlyName
-    * The friendly name of the application.
-    *
-    * @param string $val The appFriendlyName
-    *
-    * @return UserExperienceAnalyticsAppHealthApplicationPerformance
-    */
-    public function setAppFriendlyName($val)
-    {
-        $this->_propDict["appFriendlyName"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the appPublisher
-    * The publisher of the application.
-    *
-    * @return string The appPublisher
-    */
-    public function getAppPublisher()
-    {
-        if (array_key_exists("appPublisher", $this->_propDict)) {
-            return $this->_propDict["appPublisher"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the appPublisher
-    * The publisher of the application.
-    *
-    * @param string $val The appPublisher
-    *
-    * @return UserExperienceAnalyticsAppHealthApplicationPerformance
-    */
-    public function setAppPublisher($val)
-    {
-        $this->_propDict["appPublisher"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the activeDevices
+    * Gets the activeDeviceCount
     * The number of devices where the app has been active. Valid values -2147483648 to 2147483647
     *
-    * @return int The activeDevices
+    * @return int The activeDeviceCount
     */
-    public function getActiveDevices()
+    public function getActiveDeviceCount()
     {
-        if (array_key_exists("activeDevices", $this->_propDict)) {
-            return $this->_propDict["activeDevices"];
+        if (array_key_exists("activeDeviceCount", $this->_propDict)) {
+            return $this->_propDict["activeDeviceCount"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the activeDevices
+    * Sets the activeDeviceCount
     * The number of devices where the app has been active. Valid values -2147483648 to 2147483647
     *
-    * @param int $val The activeDevices
+    * @param int $val The activeDeviceCount
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setActiveDevices($val)
+    public function setActiveDeviceCount($val)
     {
-        $this->_propDict["activeDevices"] = intval($val);
+        $this->_propDict["activeDeviceCount"] = intval($val);
         return $this;
     }
     
     /**
-    * Gets the totalAppUsageDuration
-    * The total usage time of the application in minutes. Valid values -2147483648 to 2147483647
-    *
-    * @return int The totalAppUsageDuration
-    */
-    public function getTotalAppUsageDuration()
-    {
-        if (array_key_exists("totalAppUsageDuration", $this->_propDict)) {
-            return $this->_propDict["totalAppUsageDuration"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the totalAppUsageDuration
-    * The total usage time of the application in minutes. Valid values -2147483648 to 2147483647
-    *
-    * @param int $val The totalAppUsageDuration
-    *
-    * @return UserExperienceAnalyticsAppHealthApplicationPerformance
-    */
-    public function setTotalAppUsageDuration($val)
-    {
-        $this->_propDict["totalAppUsageDuration"] = intval($val);
-        return $this;
-    }
-    
-    /**
-    * Gets the totalAppCrashes
+    * Gets the appCrashCount
     * The number of crashes for the app. Valid values -2147483648 to 2147483647
     *
-    * @return int The totalAppCrashes
+    * @return int The appCrashCount
     */
-    public function getTotalAppCrashes()
+    public function getAppCrashCount()
     {
-        if (array_key_exists("totalAppCrashes", $this->_propDict)) {
-            return $this->_propDict["totalAppCrashes"];
+        if (array_key_exists("appCrashCount", $this->_propDict)) {
+            return $this->_propDict["appCrashCount"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the totalAppCrashes
+    * Sets the appCrashCount
     * The number of crashes for the app. Valid values -2147483648 to 2147483647
     *
-    * @param int $val The totalAppCrashes
+    * @param int $val The appCrashCount
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setTotalAppCrashes($val)
+    public function setAppCrashCount($val)
     {
-        $this->_propDict["totalAppCrashes"] = intval($val);
+        $this->_propDict["appCrashCount"] = intval($val);
         return $this;
     }
     
     /**
-    * Gets the totalAppHangs
-    * The number of hangs for the app. Valid values -2147483648 to 2147483647
+    * Gets the appDisplayName
+    * The friendly name of the application.
     *
-    * @return int The totalAppHangs
+    * @return string The appDisplayName
     */
-    public function getTotalAppHangs()
+    public function getAppDisplayName()
     {
-        if (array_key_exists("totalAppHangs", $this->_propDict)) {
-            return $this->_propDict["totalAppHangs"];
+        if (array_key_exists("appDisplayName", $this->_propDict)) {
+            return $this->_propDict["appDisplayName"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the totalAppHangs
-    * The number of hangs for the app. Valid values -2147483648 to 2147483647
+    * Sets the appDisplayName
+    * The friendly name of the application.
     *
-    * @param int $val The totalAppHangs
+    * @param string $val The appDisplayName
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setTotalAppHangs($val)
+    public function setAppDisplayName($val)
     {
-        $this->_propDict["totalAppHangs"] = intval($val);
+        $this->_propDict["appDisplayName"] = $val;
         return $this;
     }
     
     /**
-    * Gets the meanTimeToFailure
-    * The mean time to failure for the app in minutes. Valid values -2147483648 to 2147483647
+    * Gets the appHangCount
+    * The number of hangs for the app. Valid values -2147483648 to 2147483647
     *
-    * @return int The meanTimeToFailure
+    * @return int The appHangCount
     */
-    public function getMeanTimeToFailure()
+    public function getAppHangCount()
     {
-        if (array_key_exists("meanTimeToFailure", $this->_propDict)) {
-            return $this->_propDict["meanTimeToFailure"];
+        if (array_key_exists("appHangCount", $this->_propDict)) {
+            return $this->_propDict["appHangCount"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the meanTimeToFailure
-    * The mean time to failure for the app in minutes. Valid values -2147483648 to 2147483647
+    * Sets the appHangCount
+    * The number of hangs for the app. Valid values -2147483648 to 2147483647
     *
-    * @param int $val The meanTimeToFailure
+    * @param int $val The appHangCount
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setMeanTimeToFailure($val)
+    public function setAppHangCount($val)
     {
-        $this->_propDict["meanTimeToFailure"] = intval($val);
+        $this->_propDict["appHangCount"] = intval($val);
         return $this;
     }
     
@@ -315,118 +199,118 @@ class UserExperienceAnalyticsAppHealthApplicationPerformance extends Entity
     }
     
     /**
-    * Gets the allOrgsHealthScore
-    * The median health score of the application across all organizations. Valid values -1.79769313486232E+308 to 1.79769313486232E+308
+    * Gets the appName
+    * The name of the application.
     *
-    * @return float The allOrgsHealthScore
+    * @return string The appName
     */
-    public function getAllOrgsHealthScore()
+    public function getAppName()
     {
-        if (array_key_exists("allOrgsHealthScore", $this->_propDict)) {
-            return $this->_propDict["allOrgsHealthScore"];
+        if (array_key_exists("appName", $this->_propDict)) {
+            return $this->_propDict["appName"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the allOrgsHealthScore
-    * The median health score of the application across all organizations. Valid values -1.79769313486232E+308 to 1.79769313486232E+308
+    * Sets the appName
+    * The name of the application.
     *
-    * @param float $val The allOrgsHealthScore
+    * @param string $val The appName
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setAllOrgsHealthScore($val)
+    public function setAppName($val)
     {
-        $this->_propDict["allOrgsHealthScore"] = $val;
+        $this->_propDict["appName"] = $val;
         return $this;
     }
     
     /**
-    * Gets the allOrgsMeanTimeToFailure
-    * The median mean time to failure across all orgs for the app in minutes. Valid values -2147483648 to 2147483647
+    * Gets the appPublisher
+    * The publisher of the application.
     *
-    * @return int The allOrgsMeanTimeToFailure
+    * @return string The appPublisher
     */
-    public function getAllOrgsMeanTimeToFailure()
+    public function getAppPublisher()
     {
-        if (array_key_exists("allOrgsMeanTimeToFailure", $this->_propDict)) {
-            return $this->_propDict["allOrgsMeanTimeToFailure"];
+        if (array_key_exists("appPublisher", $this->_propDict)) {
+            return $this->_propDict["appPublisher"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the allOrgsMeanTimeToFailure
-    * The median mean time to failure across all orgs for the app in minutes. Valid values -2147483648 to 2147483647
+    * Sets the appPublisher
+    * The publisher of the application.
     *
-    * @param int $val The allOrgsMeanTimeToFailure
+    * @param string $val The appPublisher
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setAllOrgsMeanTimeToFailure($val)
+    public function setAppPublisher($val)
     {
-        $this->_propDict["allOrgsMeanTimeToFailure"] = intval($val);
+        $this->_propDict["appPublisher"] = $val;
         return $this;
     }
     
     /**
-    * Gets the tenantId
-    * The id of the tenant associated with this app object.
+    * Gets the appUsageDuration
+    * The total usage time of the application in minutes. Valid values -2147483648 to 2147483647
     *
-    * @return string The tenantId
+    * @return int The appUsageDuration
     */
-    public function getTenantId()
+    public function getAppUsageDuration()
     {
-        if (array_key_exists("tenantId", $this->_propDict)) {
-            return $this->_propDict["tenantId"];
+        if (array_key_exists("appUsageDuration", $this->_propDict)) {
+            return $this->_propDict["appUsageDuration"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the tenantId
-    * The id of the tenant associated with this app object.
+    * Sets the appUsageDuration
+    * The total usage time of the application in minutes. Valid values -2147483648 to 2147483647
     *
-    * @param string $val The tenantId
+    * @param int $val The appUsageDuration
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setTenantId($val)
+    public function setAppUsageDuration($val)
     {
-        $this->_propDict["tenantId"] = $val;
+        $this->_propDict["appUsageDuration"] = intval($val);
         return $this;
     }
     
     /**
-    * Gets the memaTimeGenerated
-    * The time when aggregation was performed in MEMA.
+    * Gets the meanTimeToFailureInMinutes
+    * The mean time to failure for the app in minutes. Valid values -2147483648 to 2147483647
     *
-    * @return string The memaTimeGenerated
+    * @return int The meanTimeToFailureInMinutes
     */
-    public function getMemaTimeGenerated()
+    public function getMeanTimeToFailureInMinutes()
     {
-        if (array_key_exists("memaTimeGenerated", $this->_propDict)) {
-            return $this->_propDict["memaTimeGenerated"];
+        if (array_key_exists("meanTimeToFailureInMinutes", $this->_propDict)) {
+            return $this->_propDict["meanTimeToFailureInMinutes"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the memaTimeGenerated
-    * The time when aggregation was performed in MEMA.
+    * Sets the meanTimeToFailureInMinutes
+    * The mean time to failure for the app in minutes. Valid values -2147483648 to 2147483647
     *
-    * @param string $val The memaTimeGenerated
+    * @param int $val The meanTimeToFailureInMinutes
     *
     * @return UserExperienceAnalyticsAppHealthApplicationPerformance
     */
-    public function setMemaTimeGenerated($val)
+    public function setMeanTimeToFailureInMinutes($val)
     {
-        $this->_propDict["memaTimeGenerated"] = $val;
+        $this->_propDict["meanTimeToFailureInMinutes"] = intval($val);
         return $this;
     }
     

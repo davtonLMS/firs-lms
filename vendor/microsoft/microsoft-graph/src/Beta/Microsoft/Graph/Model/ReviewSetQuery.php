@@ -25,83 +25,122 @@ namespace Beta\Microsoft\Graph\Model;
 class ReviewSetQuery extends Entity
 {
     /**
-    * Gets the query
-    *
-    * @return string The query
-    */
-    public function getQuery()
-    {
-        if (array_key_exists("query", $this->_propDict)) {
-            return $this->_propDict["query"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the query
-    *
-    * @param string $val The query
-    *
-    * @return ReviewSetQuery
-    */
-    public function setQuery($val)
-    {
-        $this->_propDict["query"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the lastModifiedBy
-    *
-    * @return string The lastModifiedBy
-    */
-    public function getLastModifiedBy()
-    {
-        if (array_key_exists("lastModifiedBy", $this->_propDict)) {
-            return $this->_propDict["lastModifiedBy"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the lastModifiedBy
-    *
-    * @param string $val The lastModifiedBy
-    *
-    * @return ReviewSetQuery
-    */
-    public function setLastModifiedBy($val)
-    {
-        $this->_propDict["lastModifiedBy"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the createdBy
     *
-    * @return string The createdBy
+    * @return IdentitySet The createdBy
     */
     public function getCreatedBy()
     {
         if (array_key_exists("createdBy", $this->_propDict)) {
-            return $this->_propDict["createdBy"];
-        } else {
-            return null;
+            if (is_a($this->_propDict["createdBy"], "Beta\Microsoft\Graph\Model\IdentitySet")) {
+                return $this->_propDict["createdBy"];
+            } else {
+                $this->_propDict["createdBy"] = new IdentitySet($this->_propDict["createdBy"]);
+                return $this->_propDict["createdBy"];
+            }
         }
+        return null;
     }
     
     /**
     * Sets the createdBy
     *
-    * @param string $val The createdBy
+    * @param IdentitySet $val The createdBy
     *
     * @return ReviewSetQuery
     */
     public function setCreatedBy($val)
     {
         $this->_propDict["createdBy"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the createdDateTime
+    *
+    * @return \DateTime The createdDateTime
+    */
+    public function getCreatedDateTime()
+    {
+        if (array_key_exists("createdDateTime", $this->_propDict)) {
+            if (is_a($this->_propDict["createdDateTime"], "\DateTime")) {
+                return $this->_propDict["createdDateTime"];
+            } else {
+                $this->_propDict["createdDateTime"] = new \DateTime($this->_propDict["createdDateTime"]);
+                return $this->_propDict["createdDateTime"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the createdDateTime
+    *
+    * @param \DateTime $val The createdDateTime
+    *
+    * @return ReviewSetQuery
+    */
+    public function setCreatedDateTime($val)
+    {
+        $this->_propDict["createdDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the displayName
+    *
+    * @return string The displayName
+    */
+    public function getDisplayName()
+    {
+        if (array_key_exists("displayName", $this->_propDict)) {
+            return $this->_propDict["displayName"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the displayName
+    *
+    * @param string $val The displayName
+    *
+    * @return ReviewSetQuery
+    */
+    public function setDisplayName($val)
+    {
+        $this->_propDict["displayName"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the lastModifiedBy
+    *
+    * @return IdentitySet The lastModifiedBy
+    */
+    public function getLastModifiedBy()
+    {
+        if (array_key_exists("lastModifiedBy", $this->_propDict)) {
+            if (is_a($this->_propDict["lastModifiedBy"], "Beta\Microsoft\Graph\Model\IdentitySet")) {
+                return $this->_propDict["lastModifiedBy"];
+            } else {
+                $this->_propDict["lastModifiedBy"] = new IdentitySet($this->_propDict["lastModifiedBy"]);
+                return $this->_propDict["lastModifiedBy"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the lastModifiedBy
+    *
+    * @param IdentitySet $val The lastModifiedBy
+    *
+    * @return ReviewSetQuery
+    */
+    public function setLastModifiedBy($val)
+    {
+        $this->_propDict["lastModifiedBy"] = $val;
         return $this;
     }
     
@@ -137,60 +176,29 @@ class ReviewSetQuery extends Entity
     }
     
     /**
-    * Gets the displayName
+    * Gets the query
     *
-    * @return string The displayName
+    * @return string The query
     */
-    public function getDisplayName()
+    public function getQuery()
     {
-        if (array_key_exists("displayName", $this->_propDict)) {
-            return $this->_propDict["displayName"];
+        if (array_key_exists("query", $this->_propDict)) {
+            return $this->_propDict["query"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the displayName
+    * Sets the query
     *
-    * @param string $val The displayName
-    *
-    * @return ReviewSetQuery
-    */
-    public function setDisplayName($val)
-    {
-        $this->_propDict["displayName"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the createdDateTime
-    *
-    * @return \DateTime The createdDateTime
-    */
-    public function getCreatedDateTime()
-    {
-        if (array_key_exists("createdDateTime", $this->_propDict)) {
-            if (is_a($this->_propDict["createdDateTime"], "\DateTime")) {
-                return $this->_propDict["createdDateTime"];
-            } else {
-                $this->_propDict["createdDateTime"] = new \DateTime($this->_propDict["createdDateTime"]);
-                return $this->_propDict["createdDateTime"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the createdDateTime
-    *
-    * @param \DateTime $val The createdDateTime
+    * @param string $val The query
     *
     * @return ReviewSetQuery
     */
-    public function setCreatedDateTime($val)
+    public function setQuery($val)
     {
-        $this->_propDict["createdDateTime"] = $val;
+        $this->_propDict["query"] = $val;
         return $this;
     }
     

@@ -26,35 +26,8 @@ class PermissionGrantPolicy extends PolicyBase
 {
 
      /** 
-     * Gets the includes
-     *
-     * @return array The includes
-     */
-    public function getIncludes()
-    {
-        if (array_key_exists("includes", $this->_propDict)) {
-           return $this->_propDict["includes"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the includes
-    *
-    * @param PermissionGrantConditionSet $val The includes
-    *
-    * @return PermissionGrantPolicy
-    */
-    public function setIncludes($val)
-    {
-		$this->_propDict["includes"] = $val;
-        return $this;
-    }
-    
-
-     /** 
      * Gets the excludes
+    * Condition sets which are excluded in this permission grant policy. Automatically expanded on GET.
      *
      * @return array The excludes
      */
@@ -69,6 +42,7 @@ class PermissionGrantPolicy extends PolicyBase
     
     /** 
     * Sets the excludes
+    * Condition sets which are excluded in this permission grant policy. Automatically expanded on GET.
     *
     * @param PermissionGrantConditionSet $val The excludes
     *
@@ -77,6 +51,36 @@ class PermissionGrantPolicy extends PolicyBase
     public function setExcludes($val)
     {
 		$this->_propDict["excludes"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the includes
+    * Condition sets which are included in this permission grant policy. Automatically expanded on GET.
+     *
+     * @return array The includes
+     */
+    public function getIncludes()
+    {
+        if (array_key_exists("includes", $this->_propDict)) {
+           return $this->_propDict["includes"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the includes
+    * Condition sets which are included in this permission grant policy. Automatically expanded on GET.
+    *
+    * @param PermissionGrantConditionSet $val The includes
+    *
+    * @return PermissionGrantPolicy
+    */
+    public function setIncludes($val)
+    {
+		$this->_propDict["includes"] = $val;
         return $this;
     }
     

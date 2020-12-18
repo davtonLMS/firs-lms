@@ -25,31 +25,31 @@ namespace Beta\Microsoft\Graph\Model;
 class WindowsProtectionState extends Entity
 {
     /**
-    * Gets the malwareProtectionEnabled
-    * Anti malware is enabled or not
+    * Gets the antiMalwareVersion
+    * Current anti malware version
     *
-    * @return bool The malwareProtectionEnabled
+    * @return string The antiMalwareVersion
     */
-    public function getMalwareProtectionEnabled()
+    public function getAntiMalwareVersion()
     {
-        if (array_key_exists("malwareProtectionEnabled", $this->_propDict)) {
-            return $this->_propDict["malwareProtectionEnabled"];
+        if (array_key_exists("antiMalwareVersion", $this->_propDict)) {
+            return $this->_propDict["antiMalwareVersion"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the malwareProtectionEnabled
-    * Anti malware is enabled or not
+    * Sets the antiMalwareVersion
+    * Current anti malware version
     *
-    * @param bool $val The malwareProtectionEnabled
+    * @param string $val The antiMalwareVersion
     *
     * @return WindowsProtectionState
     */
-    public function setMalwareProtectionEnabled($val)
+    public function setAntiMalwareVersion($val)
     {
-        $this->_propDict["malwareProtectionEnabled"] = boolval($val);
+        $this->_propDict["antiMalwareVersion"] = $val;
         return $this;
     }
     
@@ -87,89 +87,31 @@ class WindowsProtectionState extends Entity
     }
     
     /**
-    * Gets the realTimeProtectionEnabled
-    * Real time protection is enabled or not?
+    * Gets the engineVersion
+    * Current endpoint protection engine's version
     *
-    * @return bool The realTimeProtectionEnabled
+    * @return string The engineVersion
     */
-    public function getRealTimeProtectionEnabled()
+    public function getEngineVersion()
     {
-        if (array_key_exists("realTimeProtectionEnabled", $this->_propDict)) {
-            return $this->_propDict["realTimeProtectionEnabled"];
+        if (array_key_exists("engineVersion", $this->_propDict)) {
+            return $this->_propDict["engineVersion"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the realTimeProtectionEnabled
-    * Real time protection is enabled or not?
+    * Sets the engineVersion
+    * Current endpoint protection engine's version
     *
-    * @param bool $val The realTimeProtectionEnabled
-    *
-    * @return WindowsProtectionState
-    */
-    public function setRealTimeProtectionEnabled($val)
-    {
-        $this->_propDict["realTimeProtectionEnabled"] = boolval($val);
-        return $this;
-    }
-    
-    /**
-    * Gets the networkInspectionSystemEnabled
-    * Network inspection system enabled or not?
-    *
-    * @return bool The networkInspectionSystemEnabled
-    */
-    public function getNetworkInspectionSystemEnabled()
-    {
-        if (array_key_exists("networkInspectionSystemEnabled", $this->_propDict)) {
-            return $this->_propDict["networkInspectionSystemEnabled"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the networkInspectionSystemEnabled
-    * Network inspection system enabled or not?
-    *
-    * @param bool $val The networkInspectionSystemEnabled
+    * @param string $val The engineVersion
     *
     * @return WindowsProtectionState
     */
-    public function setNetworkInspectionSystemEnabled($val)
+    public function setEngineVersion($val)
     {
-        $this->_propDict["networkInspectionSystemEnabled"] = boolval($val);
-        return $this;
-    }
-    
-    /**
-    * Gets the quickScanOverdue
-    * Quick scan overdue or not?
-    *
-    * @return bool The quickScanOverdue
-    */
-    public function getQuickScanOverdue()
-    {
-        if (array_key_exists("quickScanOverdue", $this->_propDict)) {
-            return $this->_propDict["quickScanOverdue"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the quickScanOverdue
-    * Quick scan overdue or not?
-    *
-    * @param bool $val The quickScanOverdue
-    *
-    * @return WindowsProtectionState
-    */
-    public function setQuickScanOverdue($val)
-    {
-        $this->_propDict["quickScanOverdue"] = boolval($val);
+        $this->_propDict["engineVersion"] = $val;
         return $this;
     }
     
@@ -203,64 +145,6 @@ class WindowsProtectionState extends Entity
     }
     
     /**
-    * Gets the signatureUpdateOverdue
-    * Signature out of date or not?
-    *
-    * @return bool The signatureUpdateOverdue
-    */
-    public function getSignatureUpdateOverdue()
-    {
-        if (array_key_exists("signatureUpdateOverdue", $this->_propDict)) {
-            return $this->_propDict["signatureUpdateOverdue"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the signatureUpdateOverdue
-    * Signature out of date or not?
-    *
-    * @param bool $val The signatureUpdateOverdue
-    *
-    * @return WindowsProtectionState
-    */
-    public function setSignatureUpdateOverdue($val)
-    {
-        $this->_propDict["signatureUpdateOverdue"] = boolval($val);
-        return $this;
-    }
-    
-    /**
-    * Gets the rebootRequired
-    * Reboot required or not?
-    *
-    * @return bool The rebootRequired
-    */
-    public function getRebootRequired()
-    {
-        if (array_key_exists("rebootRequired", $this->_propDict)) {
-            return $this->_propDict["rebootRequired"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the rebootRequired
-    * Reboot required or not?
-    *
-    * @param bool $val The rebootRequired
-    *
-    * @return WindowsProtectionState
-    */
-    public function setRebootRequired($val)
-    {
-        $this->_propDict["rebootRequired"] = boolval($val);
-        return $this;
-    }
-    
-    /**
     * Gets the fullScanRequired
     * Full scan required or not?
     *
@@ -290,122 +174,31 @@ class WindowsProtectionState extends Entity
     }
     
     /**
-    * Gets the engineVersion
-    * Current endpoint protection engine's version
+    * Gets the isVirtualMachine
+    * Indicates whether the device is a virtual machine.
     *
-    * @return string The engineVersion
+    * @return bool The isVirtualMachine
     */
-    public function getEngineVersion()
+    public function getIsVirtualMachine()
     {
-        if (array_key_exists("engineVersion", $this->_propDict)) {
-            return $this->_propDict["engineVersion"];
+        if (array_key_exists("isVirtualMachine", $this->_propDict)) {
+            return $this->_propDict["isVirtualMachine"];
         } else {
             return null;
         }
     }
     
     /**
-    * Sets the engineVersion
-    * Current endpoint protection engine's version
+    * Sets the isVirtualMachine
+    * Indicates whether the device is a virtual machine.
     *
-    * @param string $val The engineVersion
-    *
-    * @return WindowsProtectionState
-    */
-    public function setEngineVersion($val)
-    {
-        $this->_propDict["engineVersion"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the signatureVersion
-    * Current malware definitions version
-    *
-    * @return string The signatureVersion
-    */
-    public function getSignatureVersion()
-    {
-        if (array_key_exists("signatureVersion", $this->_propDict)) {
-            return $this->_propDict["signatureVersion"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the signatureVersion
-    * Current malware definitions version
-    *
-    * @param string $val The signatureVersion
+    * @param bool $val The isVirtualMachine
     *
     * @return WindowsProtectionState
     */
-    public function setSignatureVersion($val)
+    public function setIsVirtualMachine($val)
     {
-        $this->_propDict["signatureVersion"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the antiMalwareVersion
-    * Current anti malware version
-    *
-    * @return string The antiMalwareVersion
-    */
-    public function getAntiMalwareVersion()
-    {
-        if (array_key_exists("antiMalwareVersion", $this->_propDict)) {
-            return $this->_propDict["antiMalwareVersion"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the antiMalwareVersion
-    * Current anti malware version
-    *
-    * @param string $val The antiMalwareVersion
-    *
-    * @return WindowsProtectionState
-    */
-    public function setAntiMalwareVersion($val)
-    {
-        $this->_propDict["antiMalwareVersion"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the lastQuickScanDateTime
-    * Last quick scan datetime
-    *
-    * @return \DateTime The lastQuickScanDateTime
-    */
-    public function getLastQuickScanDateTime()
-    {
-        if (array_key_exists("lastQuickScanDateTime", $this->_propDict)) {
-            if (is_a($this->_propDict["lastQuickScanDateTime"], "\DateTime")) {
-                return $this->_propDict["lastQuickScanDateTime"];
-            } else {
-                $this->_propDict["lastQuickScanDateTime"] = new \DateTime($this->_propDict["lastQuickScanDateTime"]);
-                return $this->_propDict["lastQuickScanDateTime"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the lastQuickScanDateTime
-    * Last quick scan datetime
-    *
-    * @param \DateTime $val The lastQuickScanDateTime
-    *
-    * @return WindowsProtectionState
-    */
-    public function setLastQuickScanDateTime($val)
-    {
-        $this->_propDict["lastQuickScanDateTime"] = $val;
+        $this->_propDict["isVirtualMachine"] = boolval($val);
         return $this;
     }
     
@@ -443,35 +236,6 @@ class WindowsProtectionState extends Entity
     }
     
     /**
-    * Gets the lastQuickScanSignatureVersion
-    * Last quick scan signature version
-    *
-    * @return string The lastQuickScanSignatureVersion
-    */
-    public function getLastQuickScanSignatureVersion()
-    {
-        if (array_key_exists("lastQuickScanSignatureVersion", $this->_propDict)) {
-            return $this->_propDict["lastQuickScanSignatureVersion"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the lastQuickScanSignatureVersion
-    * Last quick scan signature version
-    *
-    * @param string $val The lastQuickScanSignatureVersion
-    *
-    * @return WindowsProtectionState
-    */
-    public function setLastQuickScanSignatureVersion($val)
-    {
-        $this->_propDict["lastQuickScanSignatureVersion"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the lastFullScanSignatureVersion
     * Last full scan signature version
     *
@@ -497,6 +261,68 @@ class WindowsProtectionState extends Entity
     public function setLastFullScanSignatureVersion($val)
     {
         $this->_propDict["lastFullScanSignatureVersion"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the lastQuickScanDateTime
+    * Last quick scan datetime
+    *
+    * @return \DateTime The lastQuickScanDateTime
+    */
+    public function getLastQuickScanDateTime()
+    {
+        if (array_key_exists("lastQuickScanDateTime", $this->_propDict)) {
+            if (is_a($this->_propDict["lastQuickScanDateTime"], "\DateTime")) {
+                return $this->_propDict["lastQuickScanDateTime"];
+            } else {
+                $this->_propDict["lastQuickScanDateTime"] = new \DateTime($this->_propDict["lastQuickScanDateTime"]);
+                return $this->_propDict["lastQuickScanDateTime"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the lastQuickScanDateTime
+    * Last quick scan datetime
+    *
+    * @param \DateTime $val The lastQuickScanDateTime
+    *
+    * @return WindowsProtectionState
+    */
+    public function setLastQuickScanDateTime($val)
+    {
+        $this->_propDict["lastQuickScanDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the lastQuickScanSignatureVersion
+    * Last quick scan signature version
+    *
+    * @return string The lastQuickScanSignatureVersion
+    */
+    public function getLastQuickScanSignatureVersion()
+    {
+        if (array_key_exists("lastQuickScanSignatureVersion", $this->_propDict)) {
+            return $this->_propDict["lastQuickScanSignatureVersion"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the lastQuickScanSignatureVersion
+    * Last quick scan signature version
+    *
+    * @param string $val The lastQuickScanSignatureVersion
+    *
+    * @return WindowsProtectionState
+    */
+    public function setLastQuickScanSignatureVersion($val)
+    {
+        $this->_propDict["lastQuickScanSignatureVersion"] = $val;
         return $this;
     }
     
@@ -530,6 +356,271 @@ class WindowsProtectionState extends Entity
     public function setLastReportedDateTime($val)
     {
         $this->_propDict["lastReportedDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the malwareProtectionEnabled
+    * Anti malware is enabled or not
+    *
+    * @return bool The malwareProtectionEnabled
+    */
+    public function getMalwareProtectionEnabled()
+    {
+        if (array_key_exists("malwareProtectionEnabled", $this->_propDict)) {
+            return $this->_propDict["malwareProtectionEnabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the malwareProtectionEnabled
+    * Anti malware is enabled or not
+    *
+    * @param bool $val The malwareProtectionEnabled
+    *
+    * @return WindowsProtectionState
+    */
+    public function setMalwareProtectionEnabled($val)
+    {
+        $this->_propDict["malwareProtectionEnabled"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the networkInspectionSystemEnabled
+    * Network inspection system enabled or not?
+    *
+    * @return bool The networkInspectionSystemEnabled
+    */
+    public function getNetworkInspectionSystemEnabled()
+    {
+        if (array_key_exists("networkInspectionSystemEnabled", $this->_propDict)) {
+            return $this->_propDict["networkInspectionSystemEnabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the networkInspectionSystemEnabled
+    * Network inspection system enabled or not?
+    *
+    * @param bool $val The networkInspectionSystemEnabled
+    *
+    * @return WindowsProtectionState
+    */
+    public function setNetworkInspectionSystemEnabled($val)
+    {
+        $this->_propDict["networkInspectionSystemEnabled"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the productStatus
+    * Product Status of Windows Defender Antivirus
+    *
+    * @return WindowsDefenderProductStatus The productStatus
+    */
+    public function getProductStatus()
+    {
+        if (array_key_exists("productStatus", $this->_propDict)) {
+            if (is_a($this->_propDict["productStatus"], "Beta\Microsoft\Graph\Model\WindowsDefenderProductStatus")) {
+                return $this->_propDict["productStatus"];
+            } else {
+                $this->_propDict["productStatus"] = new WindowsDefenderProductStatus($this->_propDict["productStatus"]);
+                return $this->_propDict["productStatus"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the productStatus
+    * Product Status of Windows Defender Antivirus
+    *
+    * @param WindowsDefenderProductStatus $val The productStatus
+    *
+    * @return WindowsProtectionState
+    */
+    public function setProductStatus($val)
+    {
+        $this->_propDict["productStatus"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the quickScanOverdue
+    * Quick scan overdue or not?
+    *
+    * @return bool The quickScanOverdue
+    */
+    public function getQuickScanOverdue()
+    {
+        if (array_key_exists("quickScanOverdue", $this->_propDict)) {
+            return $this->_propDict["quickScanOverdue"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the quickScanOverdue
+    * Quick scan overdue or not?
+    *
+    * @param bool $val The quickScanOverdue
+    *
+    * @return WindowsProtectionState
+    */
+    public function setQuickScanOverdue($val)
+    {
+        $this->_propDict["quickScanOverdue"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the realTimeProtectionEnabled
+    * Real time protection is enabled or not?
+    *
+    * @return bool The realTimeProtectionEnabled
+    */
+    public function getRealTimeProtectionEnabled()
+    {
+        if (array_key_exists("realTimeProtectionEnabled", $this->_propDict)) {
+            return $this->_propDict["realTimeProtectionEnabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the realTimeProtectionEnabled
+    * Real time protection is enabled or not?
+    *
+    * @param bool $val The realTimeProtectionEnabled
+    *
+    * @return WindowsProtectionState
+    */
+    public function setRealTimeProtectionEnabled($val)
+    {
+        $this->_propDict["realTimeProtectionEnabled"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the rebootRequired
+    * Reboot required or not?
+    *
+    * @return bool The rebootRequired
+    */
+    public function getRebootRequired()
+    {
+        if (array_key_exists("rebootRequired", $this->_propDict)) {
+            return $this->_propDict["rebootRequired"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the rebootRequired
+    * Reboot required or not?
+    *
+    * @param bool $val The rebootRequired
+    *
+    * @return WindowsProtectionState
+    */
+    public function setRebootRequired($val)
+    {
+        $this->_propDict["rebootRequired"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the signatureUpdateOverdue
+    * Signature out of date or not?
+    *
+    * @return bool The signatureUpdateOverdue
+    */
+    public function getSignatureUpdateOverdue()
+    {
+        if (array_key_exists("signatureUpdateOverdue", $this->_propDict)) {
+            return $this->_propDict["signatureUpdateOverdue"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the signatureUpdateOverdue
+    * Signature out of date or not?
+    *
+    * @param bool $val The signatureUpdateOverdue
+    *
+    * @return WindowsProtectionState
+    */
+    public function setSignatureUpdateOverdue($val)
+    {
+        $this->_propDict["signatureUpdateOverdue"] = boolval($val);
+        return $this;
+    }
+    
+    /**
+    * Gets the signatureVersion
+    * Current malware definitions version
+    *
+    * @return string The signatureVersion
+    */
+    public function getSignatureVersion()
+    {
+        if (array_key_exists("signatureVersion", $this->_propDict)) {
+            return $this->_propDict["signatureVersion"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the signatureVersion
+    * Current malware definitions version
+    *
+    * @param string $val The signatureVersion
+    *
+    * @return WindowsProtectionState
+    */
+    public function setSignatureVersion($val)
+    {
+        $this->_propDict["signatureVersion"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the tamperProtectionEnabled
+    * Indicates whether the Windows Defender tamper protection feature is enabled.
+    *
+    * @return bool The tamperProtectionEnabled
+    */
+    public function getTamperProtectionEnabled()
+    {
+        if (array_key_exists("tamperProtectionEnabled", $this->_propDict)) {
+            return $this->_propDict["tamperProtectionEnabled"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the tamperProtectionEnabled
+    * Indicates whether the Windows Defender tamper protection feature is enabled.
+    *
+    * @param bool $val The tamperProtectionEnabled
+    *
+    * @return WindowsProtectionState
+    */
+    public function setTamperProtectionEnabled($val)
+    {
+        $this->_propDict["tamperProtectionEnabled"] = boolval($val);
         return $this;
     }
     
