@@ -6,7 +6,7 @@
     'aliases' => 
     array (
     ),
-    'reference' => '624433e6ac8ab55fd895f92fb54e780c5c33a411',
+    'reference' => '54e3f200e8af5107c3a635a89386dec5e95d59a2',
     'name' => 'laravel/laravel',
   ),
   'versions' => 
@@ -553,7 +553,7 @@
       'aliases' => 
       array (
       ),
-      'reference' => '624433e6ac8ab55fd895f92fb54e780c5c33a411',
+      'reference' => '54e3f200e8af5107c3a635a89386dec5e95d59a2',
     ),
     'laravel/socialite' => 
     array (
