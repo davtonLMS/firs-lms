@@ -324,6 +324,114 @@
     });
 </script>
 
+@if(isset($course_page) && $course_page == 'yes')
+    <script>
+        $(document).ready(function (){
+
+            $('.editPathModal').click(function() {
+                var name = $(this).attr("data-name");
+                var level = $(this).attr("data-level");
+                var id = $(this).attr("data-id");
+
+                $('#path_name').val(name);
+                $('#path_id').val(id);
+                $('#path_level').val(level);
+
+                $('#edit-path-Modal').modal('show');
+            });
+
+            $('.editCategory').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#cat_name').val(name);
+                $('#cat_id').val(id);
+
+                $('#edit-category-modal').modal('show');
+            });
+
+
+            $('.editLearningGroup').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#groupName').val(name);
+                $('#groupId').val(id);
+
+                $('#edit-staff-group').modal('show');
+            });
+        });
+    </script>
+@endif
+
+@if(isset($staff_page) && $staff_page == 'yes')
+    <script>
+        $(document).ready(function (){
+            // $('.adminEditCategory').click(function() {
+            //     var id = $(this).attr("data-id");
+            //     var name = $(this).attr("data-name");
+            //
+            //     $('#cat_id').val(id);
+            //     $('#cat_name').val(name);
+            //     $('#edit-category-modal').modal('show');
+            // });
+
+            $('.editSingleStaff').click(function() {
+                var firstname = $(this).attr("data-fname");
+                var lastname = $(this).attr("data-lname");
+                var email = $(this).attr("data-email");
+                var phone = $(this).attr("data-phone");
+                var staff_id = $(this).attr("data-staff_id");
+                var staff_level = $(this).attr("data-staff_level");
+                var department_id = $(this).attr("data-department_id");
+                var gender_id = $(this).attr("data-gender_id");
+                var id = $(this).attr("data-id");
+
+                $('#ess_fname').val(firstname);
+                $('#ess_lname').val(lastname);
+                $('#ess_email').val(email);
+                $('#ess_phone').val(phone);
+                $('#ess_sid').val(staff_id);
+                $('#ess_stafflevel').val(staff_level);
+                $('#ess_did').val(department_id);
+                $('#ess_gid').val(gender_id);
+                $('#ess_id').val(id);
+
+                $('#edit-single-staff').modal('show');
+            });
+
+
+            $('.editLearningGroup').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#groupName').val(name);
+                $('#groupId').val(id);
+
+                $('#edit-staff-group').modal('show');
+            });
+        });
+    </script>
+@endif
+
+@if(isset($department_page) && $department_page == 'yes')
+    <script>
+        $(document).ready(function (){
+            $('.editDept').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#edit_dept_name').val(name);
+                $('#edit_dept_id').val(id);
+
+                $('#edit-department').modal('show');
+            });
+
+
+        });
+    </script>
+@endif
+
 @if(isset($report_staff_page) && $report_staff_page == 'yes')
     <script>
         var color = "20A354"

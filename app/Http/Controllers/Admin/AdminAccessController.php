@@ -39,24 +39,23 @@ class AdminAccessController extends Controller {
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Manage Modules';
-            $this->data['routes'] = Access::paginate($this->page_count);
+            $this->data['routes'] = Access::where('type','admin')->paginate($this->page_count);
 
-            return view('access.admin.modules')->with($this->data);
+            return view('access.admin.admin_modules')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
     }
 
-    public function addAccess(Request $request, $domain)
+    public function addAccess(Request $request)
     {
 
         try {
 
                 $access = new Access();
-                $access->company_id = $request->input('name');
                 $access->name = $request->input('name');
                 $access->slug = Str::slug($request->input('name'));
-                $access->type = $request->input('type');
+                $access->type = 'admin';
                 $access->save();
 
                 if($access){
@@ -108,10 +107,14 @@ class AdminAccessController extends Controller {
 
         try {
 
-            $data['title'] = 'Assign Access to Routes';
+            $this->data['title'] = 'Assign Access to Routes';
 
-            $data['routes'] = Route::all();
-            $data['access'] = Access::find($access_id);
+            $this->data['routes'] = Route::all();
+            $this->data['access'] = Access::find($access_id);
+
+            $this->data['access_routes'] = Access_routes::where('access_id',$access_id)->paginate($this->page_count);
+//            $this->data['access'] = Access::find($access_id);
+
 
             if(isset($_POST) && !empty($_POST)){
 
@@ -132,11 +135,10 @@ class AdminAccessController extends Controller {
                 return redirect('access/routes/'.$access_id);
             }
 
-            return view('access.admin.assignRoute')->with($data);
+            return view('access.admin.assignRoute')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
-
 
     }
 
@@ -155,7 +157,7 @@ class AdminAccessController extends Controller {
         }
     }
 
-    public function routes(Request $request, $domain)
+    public function routes(Request $request)
     {
 
         try {
@@ -166,6 +168,7 @@ class AdminAccessController extends Controller {
                 //call update routes function
                 $accessControl = new AccessControl();
                 $accessControl->updateRoutes('Hr');
+                $accessControl->updateRoutes('');
 
                 session(['success'=>'Routes updated successfully!']);
                 return redirect('hr/access/routes');
@@ -173,7 +176,7 @@ class AdminAccessController extends Controller {
 
             $this->data['routes'] = Route::paginate($this->page_count);
 
-            return view('access.hr_routes')->with($this->data);
+            return view('access.routes')->with($this->data);
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -329,16 +332,8 @@ class AdminAccessController extends Controller {
     {
         $this->data['title'] = "Audit Log";
 
-//        $db_models = getModels(app_path().'/Models', 'App\Models');
 
         $this->data['audits'] = Audits::orderBy('id','desc')->paginate($this->page_count);
-//
-//        if(is_array($db_models)){
-//            foreach ($db_models as $key){
-//                $log_count = Audits::where('auditable_type', $key)->count();
-//
-//                $splitted = explode('\\', $key);
-//                $new_model = $splitted[2];
 //
 //                array_push($data['audits'], array('model'=>$new_model,'count'=>$log_count));
 //            }

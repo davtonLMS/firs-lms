@@ -649,7 +649,7 @@ class CourseController extends Controller
             $path = Learning_path::find($request->input('id'));
             $path->name     = $request->input('name');
             $path->slug     = Str::slug($request->input('name'));
-            $path->level    = $request->input('level');
+//            $path->level    = $request->input('level');
             $path->save();
 
             return redirect('learningpath/setup/' . $path->id)->with('success','Learning Path edited');

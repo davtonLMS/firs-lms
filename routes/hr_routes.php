@@ -22,9 +22,11 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::get('/hr/dashboard',  [HrDashboardController::class, 'index']);
     Route::any('/hr/staff',  [HrStaffController::class, 'index']);
     Route::post('/hr/staff/add', [HrStaffController::class, 'add'])->middleware('check_subscription');
+    Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff']);
     Route::get('/hr/staff/disable/{id}', [HrStaffController::class, 'disableStaff']);
     Route::get('/hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff']);
 
+    Route::post('hr/learninggroup/edit', [HrStaffController::class, 'editGroup']);
     Route::get('/hr/group/disable/{id}', [HrStaffController::class, 'disableGroup']);
     Route::get('/hr/group/enable/{id}', [HrStaffController::class, 'enableGroup']);
 
@@ -34,7 +36,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
     //DEPARTMENT
     Route::get('/hr/department',  [HrStaffController::class, 'department']);
-    Route::post('/hr/department/save',  [HrStaffController::class, 'saveDepartment'])->middleware('check_subscription');
+    Route::post('hr/department/save',  [HrStaffController::class, 'saveDepartment'])->middleware('check_subscription');
+    Route::post('hr/department/edit',  [HrStaffController::class, 'editDepartment'])->middleware('check_subscription');
     Route::any('/hr/department/staff/{id}',  [HrStaffController::class, 'departmentStaff']);
     Route::any('/hr/department/removestaff/{id}',  [HrStaffController::class, 'removeDepartmentStaff']);
     Route::any('/hr/department/delete/{id}',  [HrStaffController::class, 'deleteDepartment']);
@@ -43,7 +46,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::any('/hr/assign/coursegroup/{id}',  [HrStaffController::class, 'assignCourseToGroup'])->middleware('check_subscription');
     Route::post('/hr/assigncoursegroup',  [HrStaffController::class, 'assignCourseToGroupRaw'])->middleware('check_subscription');
 
-    Route::any('/hr/courses',  [HrCourseController::class, 'index']);
+    Route::any('hr/courses',  [HrCourseController::class, 'index']);
     Route::get('/hr/course/add',  [HrCourseController::class, 'add']);
     Route::post('/hr/course/save',  [HrCourseController::class, 'saveCourse']);
     Route::any('/hr/course/edit/{id}',  [HrCourseController::class, 'edit']);
@@ -64,7 +67,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::any('/hr/course/report/{id}',  [HrCourseController::class, 'report']);
     Route::any('/hr/course/quizzes/{id}',  [HrCourseController::class, 'quizzes']);
     Route::any('/hr/course/addquiz/{id}',  [HrCourseController::class, 'addquiz']);
-    Route::post('/hr/course/addcategory',  [HrCourseController::class, 'addCategory']);
+    Route::post('hr/course/addcategory',  [HrCourseController::class, 'addCategory']);
+    Route::post('hr/coursecategory/edit',  [HrCourseController::class, 'editCategory']);
     Route::any('/hr/course/modules/{id}',  [HrCourseController::class, 'modules']);
     Route::any('/hr/course/modules/topics/{id}',  [HrCourseController::class, 'topics']);
     Route::any('/hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
@@ -85,10 +89,13 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
     //assign course to all staff
     Route::get('/hr/course/allstaffassign/{id}',  [HrCourseController::class, 'assignCourseToAllStaff']);
-    Route::post('/hr/learningpath/add',   [HrCourseController::class, 'addLearningPath']);
-    Route::any('/hr/learningpath/setup/{id}', [HrCourseController::class, 'setupLearningPath']);
-    Route::any('/hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
-    Route::any('/hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
+    Route::post('hr/learningpath/add',   [HrCourseController::class, 'addLearningPath']);
+    Route::post('hr/learningpath/edit',   [HrCourseController::class, 'editLearningPath']);
+    Route::any('hr/learningpath/staff/{id}', [HrCourseController::class, 'learningPathStaff']);
+    Route::any('hr/learningpath/assignstaff/{id}', [HrCourseController::class, 'assignStaffToLearningPath']);
+    Route::any('hr/learningpath/setup/{id}', [HrCourseController::class, 'setupLearningPath']);
+    Route::any('hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
+    Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
 
     //REPORTS
     Route::any('/hr/reports',  [HrReportController::class, 'index']);

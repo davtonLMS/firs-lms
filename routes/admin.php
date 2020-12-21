@@ -187,6 +187,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('role/access/{id}', [AdminAccessController::class,'roleAccess']);
 
 
+
     Route::any('community',                 [CommunityController::class,'index']);
     Route::any('community/images/{id}',     [CommunityController::class,'images']);
     Route::any('community/replies/{id}',    [CommunityController::class,'replies']);
@@ -197,7 +198,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('forum/edittopic/{any}',     [CommunityController::class,'edittopic']);
 
 //        Route::any('permissions', 'AccessController@permission');
-//    Route::any('routes', 'AccessController@routes');
+    Route::any('routes', [AdminAccessController::class,'routes']);
 //    Route::any('permission/assign/{id}', 'AccessController@assign');
 //    Route::any('permission/edit/{id}', 'AccessController@editpermission');
 //    Route::any('roles', 'AccessController@role');

@@ -13,6 +13,7 @@ use App\Models\Course_user;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
 use App\Models\Learning_path_level;
+use App\Models\Learning_path_staff;
 use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Role;
@@ -58,6 +59,7 @@ class HrCourseController extends Controller
                 ->groupBy('course_id')
                 ->paginate($this->page_count);
 
+            $this->data['course_page'] = 'yes';
             $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
             $this->data['categories'] = Category::where('company_id',$company->id)
                 ->where('group','course')
@@ -657,6 +659,24 @@ class HrCourseController extends Controller
         }
     }
 
+    public function editCategory(Request $request)
+    {
+        try
+        {
+            $this->data['company'] = $company = $request->tenant;
+
+            $category = Category::find($request->input('id'));
+            $category->name = $request->input('name');
+            $category->slug = Str::slug($request->input('name'));
+            $category->group = 'course';
+            $category->save();
+
+            return back()->with('success','Category saved!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     public function staff(Request $request, $domain, $course_id)
     {
         try {
@@ -723,6 +743,7 @@ class HrCourseController extends Controller
     public function assignStaffCourseRaw(Request $request, $domain)
     {
         try {
+//            dd($request->all());
             $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
@@ -734,8 +755,7 @@ class HrCourseController extends Controller
                 ->first();
 
             if(is_object($is_exist)){
-                session(['error'=>'Staff already attached to course!']);
-                return back();
+                return back()->with('error','Staff already attached to course!');
             }
 
             $staff = User::find($user_id);
@@ -748,11 +768,7 @@ class HrCourseController extends Controller
             $course_user->department_id = $staff->department_id;
             $course_user->save();
 
-            if($course_user){
-                session(['success'=>'Staff attached to course']);
-            }
-
-            return back();
+            return back()->with('success','Staff attached to course');
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -834,6 +850,28 @@ class HrCourseController extends Controller
             }
 
             return redirect('hr/learningpath/setup/' . $path->id);
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function editLearningPath(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            //check if user is assigned
+            $name = $request->input('name');
+            $level_count = $request->input('level');
+
+            $path = Learning_path::find($request->input('id'));
+            $path->name = $name;
+//            $path->level = $level_count;
+            $path->save();
+
+
+            return redirect('hr/learningpath/setup/' . $path->id)->with('success','Learning Path edited');
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -946,4 +984,67 @@ class HrCourseController extends Controller
             throw new PageException($e);
         }
     }
+
+    public function learningPathStaff(Request $request, $domain, $learning_path_id){
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['title'] = 'Manage Learning Path Staffs';
+            $this->data['learning_path_id'] = $learning_path_id;
+
+            $this->data['staffs'] = User::where('role_id',Role::getId('staff'))
+                ->where('company_id', $company->id)
+                ->orderBy('id','desc')
+                ->get();
+
+            $this->data['learning_staffs'] = Learning_path_staff::where('learning_path_id',$learning_path_id)
+                ->with('user')
+                ->paginate($this->page_count);
+
+
+            return view('hr.course.hr_learningpath_staff')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function assignStaffToLearningPath(Request $request, $domain, $learning_path_id){
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+            //check if user is assigned
+            $user_id = $request->input('user_id');
+
+            $is_exist = Learning_path_staff::where('user_id',$user_id)
+                ->where('learning_path_id',$learning_path_id)
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Staff already attached to learning path!']);
+                return back();
+            }
+
+
+            $group_staff = new Learning_path_staff();
+            $group_staff->company_id = $company->id;
+            $group_staff->learning_path_id = $learning_path_id;
+            $group_staff->user_id = $user_id;
+            $group_staff->save();
+
+            if($group_staff){
+                //re-assign all courses assigned group to user
+                session(['success'=>'Staff added to learning path']);
+            } else {
+                session(['error'=>'Unable to add staff to learning path!']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
 }

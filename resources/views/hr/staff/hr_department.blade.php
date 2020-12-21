@@ -80,7 +80,7 @@
                                 </td>
                                 <td class="text-dark">{{ date('Y-m-d', strtotime($dep->created_at)) }}</td>
                                 <td class="text-dark" style="min-width: 100px">
-                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#edit-department">Edit Detail</button>
+                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline editDept" data-toggle="modal" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit Detail</button>
                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <i class="fa fa-caret-down"></i>
                                     </a>
@@ -104,20 +104,6 @@
         </div>
     </div>
 
-
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="acc_details" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content text-center">
-                <button aria-label="Close" class="close text-right pr-2" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-                <div class="onboarding-content with-radient px-3">
-
-                    <ul class="list-unstyled">
-                        <li class="font-weight-bold text-left text-green my-2"><a href="#">Sign Out</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Department Modal -->
     <div class="modal fade" id="dept-modal" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
@@ -160,16 +146,18 @@
                     <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form action="{{ url('hr/department/edit') }}" method="post">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="" type="text" placeholder="" class="form-control font-14" value="Department">
+                                <input id="edit_dept_name" type="text" name="name" placeholder="Department" class="form-control font-14" value="">
+                                <input id="edit_dept_id" type="hidden" name="id">
                             </div>
                         </div>
 
                         <div class="row">
                             <div class="col-lg-3 ml-auto mx-0">
-                                <button type="button" class="btn btn-success font-14 btn-block">Submit</button>
+                                <button type="submit" class="btn btn-success font-14 btn-block">Save</button>
                             </div>
                         </div>
                     </form>
@@ -178,43 +166,4 @@
         </div>
     </div>
     <!-- Department Modal End -->
-
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection

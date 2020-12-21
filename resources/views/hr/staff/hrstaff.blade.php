@@ -102,10 +102,29 @@
                                                 </td>
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($sta->created_at)) }}</td>
                                                 <td class="text-dark" style="min-width: 100px">
-                                                    <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>
+{{--                                                    <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>--}}
+                                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline editSingleStaff"
+                                                            data-fname="{{ $sta->firstname }}"
+                                                            data-lname="{{ $sta->lastname }}"
+                                                            data-email="{{ $sta->email }}"
+                                                            data-staff_id="{{ $sta->staffid }}"
+                                                            data-staff_level="{{ $sta->stafflevel }}"
+                                                            data-department_id="{{ $sta->department_id }}"
+                                                            data-gender_id="{{ $sta->gender_id }}"
+                                                            data-phone="{{ $sta->phone }}"
+                                                            data-id="{{ $sta->id }}"
+                                                            >View Detail</button>
+
                                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                         <i class="fa fa-caret-down"></i>
                                                     </a>
+
+
+                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                        <i class="fa fa-caret-down"></i>
+                                                    </a>
+
+
                                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/report/'.$sta->id) }}">View report</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/course/'.$sta->id) }}">View Courses</a>
@@ -201,7 +220,7 @@
                                                 </td>
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($gro->created_at)) }}</td>
                                                 <td class="text-dark" style="min-width: 100px">
-                                                    <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-staff-group">Edit Detail</a>
+                                                    <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editLearningGroup" data-toggle="modal" data-name="{{ $gro->name }}" data-id="{{ $gro->id }}">Edit Detail</button>
                                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                         <i class="fa fa-caret-down"></i>
                                                     </a>
@@ -423,66 +442,62 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Staff Detail</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
+                        </span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form action="#" method="post">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-4">
-                                <input type="text" class="form-control rounded-0 view" placeholder="First Name" >
+                                <input type="hidden" id="ess_id" name="user_id"  >
+                                <input type="text" id="ess_fname" name="firstname" class="form-control rounded-0 view" placeholder="First Name" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" class="form-control rounded-0 view" placeholder="Last Name" >
+                                <input type="text" id="ess_lname" name="lastname"  class="form-control rounded-0 view" placeholder="Last Name" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" class="form-control rounded-0 view" placeholder="Email" >
+                                <input type="text" id="ess_email" name="email"  class="form-control rounded-0 view" placeholder="Email" >
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group col-lg-4">
-                                <input type="text" class="form-control rounded-0 view" placeholder="Staff ID" >
+                                <input type="text" id="ess_sid" name="staff_id"   class="form-control rounded-0 view" placeholder="Staff ID" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" class="form-control rounded-0 view" placeholder="Staff Tel No." >
+                                <input type="text" id="ess_phone" name="staff_phone"  class="form-control rounded-0 view" placeholder="Staff Tel No." >
                             </div>
                             <div class="form-group col-lg-4">
-                                <select type="text" class="custom-select dim view">
+                                <select name="department_id" type="text" id="ess_did" class="custom-select dim view">
                                     <option>Staff Department</option>
-                                    <option>Department 1</option>
-                                    <option>Department 2</option>
-                                    <option>Department 3</option>
-                                    <option>Department 4</option>
+                                    @foreach($department as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group col-lg-6">
-                                <input type="text" class="form-control rounded-0 view" placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c" >
+                                <input type="text" id="ess_stafflevel" name="staff_level" class="form-control rounded-0 view" placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c" >
                             </div>
 
                             <div class="form-group col-lg-6">
-                                <select type="text" class="custom-select dim view">
+                                <select type="text" name="gender_id" id="ess_gid" class="custom-select dim view">
                                     <option>Select Gender</option>
-                                    <option>Male</option>
-                                    <option>Female</option>
+                                    @foreach($gender as $gen)
+                                        <option value="{{ $gen->id }}">{{ $gen->name }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                         </div>
-
-                        <!-- <div class="custom-file">
-                            <input type="file" class="custom-file-input" id="customFile">
-                            <div class="dummy-label">
-
-                            </div>
-                            <label class="custom-file-label" for="customFile">Choose Profile Photo</label>
-                        </div> -->
 
                         <div class="row mt-5">
-                            <div class="col-lg-3 ml-auto mx-0" id="edit">
-                                <button type="button" class="btn btn-success font-14 btn-block">Edit</button>
-                            </div>
+{{--                            <div class="col-lg-3 ml-auto mx-0" id="edit">--}}
+{{--                                <button type="button" class="btn btn-success font-14 btn-block">Edit</button>--}}
+{{--                            </div>--}}
                             <div class="col-lg-4 ml-auto mx-0" id="submit" style="display: none;">
                                 <button class="btn btn-success font-14 btn-block">Submit</button>
                             </div>

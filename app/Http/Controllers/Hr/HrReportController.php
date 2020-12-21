@@ -104,7 +104,6 @@ class HrReportController extends Controller
 
     }
 
-
     public function staff(Request $request, $domain, $user_id)
     {
         try {

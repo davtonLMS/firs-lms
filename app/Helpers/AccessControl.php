@@ -64,8 +64,6 @@ class AccessControl
         $permission_ids = []; // an empty array of stored permission IDs
         // iterate though all routes
 
-
-
         foreach (Route::getRoutes()->getRoutes() as $key => $route)
         {
 

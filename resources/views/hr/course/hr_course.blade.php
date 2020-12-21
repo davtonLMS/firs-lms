@@ -198,15 +198,14 @@
 {{--                                        <td class="text-">Stage</td>--}}
                                         <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>
                                         <td class="text-" style="min-width: 100px">
-                                            <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-target="#edit-path-Modal" data-toggle="modal">Edit Detail</a>
+                                            <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editPathModal" data-id="{{ $lea->id }}" data-name="{{ $lea->name }}" data-level="{{ $lea->level }}" data-toggle="modal">Edit Detail</button>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                 <a class="dropdown-item font-12" href="{{ url('hr/learningpath/levels/'.$lea->id) }}">Manage Levels</a>
-                                                <a class="dropdown-item font-12" href="c_assign_staff.html">Assign Staff</a>
-                                                <a class="dropdown-item font-12 d-lg-none" href="#" data-target="#edit-path-Modal" data-toggle="modal">Edit</a>
-                                                <a class="dropdown-item font-12" href="#">Delete</a>
+                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/staff/'.$lea->id) }}">Assign Staff</a>
+                                                <a class="dropdown-item font-12" href="{{ url('delete/learning_path/'.$lea->id) }}" onclick="return confirm('Are you sure? Deleting this record will delete all attached levels, courses and staffs')">Delete</a>
                                             </div>
                                         </td>
                                     </tr>
@@ -277,7 +276,7 @@
                                             <td class="">{{ $cat->name }}</td>
                                             <td class="">{{ date('Y-m-d', strtotime($cat->created_at)) }}</td>
                                             <td class="" style="min-width: 100px">
-                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent" data-toggle="modal" data-target="#edit-category-modal">Edit Detail</a>
+                                                <button class="btn btn-outline--green py-1 font-11 bg-transparent editCategory" data-toggle="modal" data-name="{{ $cat->name }}" data-id="{{ $cat->id }}">Edit Detail</button>
                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                     <i class="fa fa-caret-down"></i>
                                                 </a>
@@ -351,17 +350,19 @@
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form method="get" action="c_course_stage_selected.html">
+                    <form method="post" action="{{ url('hr/learningpath/edit') }}">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control">
+                                <input required id="path_name" name="name" type="text" placeholder="Enter Path Title i.e PMP  Learning path" class="form-control">
+                                <input id="path_id" name="id" type="hidden" >
                             </div>
                         </div>
-                        <input class="form-control w-100" type="number" name="" placeholder="Enter the No. of levels" min="1" max="5" title="Maximum number of stages allowed is 5" data-toggle="tooltip" data-placement="right" required>
+                        <input id="path_level" name="level" class="form-control w-100" type="number" placeholder="Enter the No. of levels"  title="Maximum number of stages allowed is 5" data-toggle="tooltip" data-placement="right" required>
 
                         <div class="row">
                             <div class="col-lg-3 ml-auto mx-0 mt-5">
-                                <button  class="btn btn-success btn-sm btn-block mt-5">Proceed</button>
+                                <button type="submit" class="btn btn-success btn-sm btn-block mt-5">Edit</button>
                             </div>
                         </div>
                     </form>
@@ -411,15 +412,17 @@
                     <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form action="{{ url('hr/coursecategory/edit') }}" method="post">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="" type="text" placeholder="Enter a Category name" class="form-control">
+                                <input id="cat_name" type="text" name="name" placeholder="Enter a Category name" class="form-control">
+                                <input id="cat_id" type="hidden" name="id">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-lg-3 ml-auto mx-0">
-                                <button type="button" class="btn font-13 btn-success btn-block">Submit</button>
+                                <button type="submit" class="btn font-13 btn-success btn-block">Submit</button>
                             </div>
                         </div>
                     </form>

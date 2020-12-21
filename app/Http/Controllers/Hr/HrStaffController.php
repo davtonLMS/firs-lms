@@ -58,6 +58,8 @@ class HrStaffController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
+            $this->data['staff_page'] = 'yes';
+
             $staff_role_id = Role::getId('staff');
 
             $this->data['staffs'] = User::where('company_id',$company->id)
@@ -216,6 +218,64 @@ class HrStaffController extends Controller
 
     }
 
+    public function editStaff(Request $request, $domain)
+    {
+        try {
+
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'firstname' => 'required',
+                'lastname' => 'required',
+                'phone' => 'required',
+                'gender_id' => 'required',
+                'department_id' => 'required',
+                'user_id' => 'required|integer|exists:users,id',
+            ]);
+            if ($validator->fails()) {
+
+                $errorString = implode(" | ",$validator->messages()->all());
+                session(['error'=>$errorString]);
+                return back();
+            }
+
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $user = User::find($request->input('user_id'));
+
+            $email = $request->input('email');
+            $firstname = $request->input('firstname');
+            $lastname = $request->input('lastname');
+            $gender_id = $request->input('gender_id');
+            $department_id = $request->input('department_id') ?? '';
+            $staff_id = $request->input('staff_id') ?? '';
+            $staff_phone = $request->input('staff_phone');
+            $staff_level = $request->input('staff_level') ?? '';
+
+            $phone_exist = User::where('phone',$staff_phone)->first();
+
+            if(is_object($phone_exist))
+            {
+                return redirect('hr/staff')->with('error','phone number exists, please use another!');
+            }
+
+            $user->department_id = $department_id;
+            $user->firstname = $firstname;
+            $user->lastname = $lastname;
+            $user->email = $email;
+            $user->gender_id = $gender_id;
+            $user->phone = $staff_phone;
+            $user->staffid = $staff_id;
+            $user->stafflevel = $staff_level;
+            $user->save();
+
+            return redirect('hr/staff')->with('success','Staff added!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function upload(Request $request, $domain)
     {
         try {
@@ -323,6 +383,7 @@ class HrStaffController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+            $this->data['department_page'] = 'yes';
 
             $this->data['department'] = Department::where('company_id', $company->id)
                 ->orderBy('id','desc')
@@ -365,29 +426,45 @@ class HrStaffController extends Controller
     public function saveDepartment(Request $request)
     {
         try {
-                $company = $request->tenant;
+            $company = $request->tenant;
 
-                $slug = Str::slug($request->input('name'));
+            $slug = Str::slug($request->input('name'));
 
-                $is_exist = Department::where('slug', $slug)
-                    ->where('company_id',$company->id)
-                    ->first();
+            $is_exist = Department::where('slug', $slug)
+                ->where('company_id',$company->id)
+                ->first();
 
-                if(!is_object($is_exist)){
-                    $department = new Department();
-                    $department->company_id = $company->id;
-                    $department->name = $request->input('name');
-                    $department->slug = $slug;
-                    $department->save();
+            if(!is_object($is_exist)){
+                $department = new Department();
+                $department->company_id = $company->id;
+                $department->name = $request->input('name');
+                $department->slug = $slug;
+                $department->save();
 
-                    if($department){
-                        session(['success'=>'Department created!']);
-                    }
-                } else {
-                    session(['error'=>'Department already exists!']);
+                if($department){
+                    session(['success'=>'Department created!']);
                 }
+            } else {
+                session(['error'=>'Department already exists!']);
+            }
 
             return redirect('hr/department');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function editDepartment(Request $request)
+    {
+        try {
+
+            $department = Department::find($request->input('id'));
+            $department->name = $request->input('name');
+            $department->slug = Str::slug($request->input('name'));
+            $department->save();
+
+            return redirect('hr/department')->with('success','Department edited!');
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -470,6 +547,27 @@ class HrStaffController extends Controller
 
             session(['success'=>'Department deleted successfully!']);
             return back();
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function editGroup(Request $request)
+    {
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+
+            $group = Group::find($request->input('group_id'));
+            $group->name = $request->input('group_name');
+            $group->slug = Str::slug($request->input('group_name'));
+            $group->save();
+
+            return redirect('hr/staff')->with('success','Learning Group edited!');
+
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
