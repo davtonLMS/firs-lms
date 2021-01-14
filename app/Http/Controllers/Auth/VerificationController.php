@@ -58,11 +58,11 @@ class VerificationController extends Controller
     public function verify(Request $request, $token)
     {
 
-        $logo = "images/AFWd7TqhriGObI2vxJs5fRSTD5hjsPAMbhJEWbAA.jpeg";
+//        $logo = "images/AFWd7TqhriGObI2vxJs5fRSTD5hjsPAMbhJEWbAA.jpeg";
 
-        $upload_file = $request->file('logo');
-        $height = Image::make($logo)->height();
-        $width = Image::make($logo)->width();
+//        $upload_file = $request->file('logo');
+//        $height = Image::make($logo)->height();
+//        $width = Image::make($logo)->width();
 
 //        dd($width);
 
@@ -142,6 +142,8 @@ class VerificationController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
+
+                dd($request->all());
                 $company->color = $request->input('company_color');
                 $company->design = $request->input('page_design');
                 $company->headline = $request->input('headline');
@@ -214,7 +216,6 @@ class VerificationController extends Controller
 
                     return redirect('payment/addcard');
                 }
-
 
             }
 
