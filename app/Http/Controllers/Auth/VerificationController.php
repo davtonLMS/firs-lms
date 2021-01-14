@@ -58,30 +58,6 @@ class VerificationController extends Controller
     public function verify(Request $request, $token)
     {
 
-//        $logo = "images/AFWd7TqhriGObI2vxJs5fRSTD5hjsPAMbhJEWbAA.jpeg";
-
-//        $upload_file = $request->file('logo');
-//        $height = Image::make($logo)->height();
-//        $width = Image::make($logo)->width();
-
-//        dd($width);
-
-
-//        $logos = "images/AFWd7TqhriGObI2vxJs5fRSTD5hjsPAMbhJEWb.jpeg";
-//
-////        dd(public_path($logos));
-//
-//        $img = Image::make(asset($logo));
-//        // now you are able to resize the instance
-//        $img->resize(250, 40);
-//        // finally we save the image as a new file
-//        $img->save(public_path($logo));
-
-//        dd($img);
-
-
-
-
         try {
             $data['title'] = 'Setup Company';
 
