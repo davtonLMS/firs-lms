@@ -854,7 +854,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Models\\Resource' => __DIR__ . '/../..' . '/app/Models/Resource.php',
         'App\\Models\\Role' => __DIR__ . '/../..' . '/app/Models/Role.php',
         'App\\Models\\Route' => __DIR__ . '/../..' . '/app/Models/Route.php',
-        'App\\Models\\ScormLog' => __DIR__ . '/../..' . '/app/Models/ScormLog.php',
+        'App\\Models\\Scorm_log' => __DIR__ . '/../..' . '/app/Models/Scorm_log.php',
         'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
         'App\\Models\\State' => __DIR__ . '/../..' . '/app/Models/State.php',
         'App\\Models\\Status' => __DIR__ . '/../..' . '/app/Models/Status.php',

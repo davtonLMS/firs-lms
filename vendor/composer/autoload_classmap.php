@@ -142,7 +142,7 @@ return array(
     'App\\Models\\Resource' => $baseDir . '/app/Models/Resource.php',
     'App\\Models\\Role' => $baseDir . '/app/Models/Role.php',
     'App\\Models\\Route' => $baseDir . '/app/Models/Route.php',
-    'App\\Models\\ScormLog' => $baseDir . '/app/Models/ScormLog.php',
+    'App\\Models\\Scorm_log' => $baseDir . '/app/Models/Scorm_log.php',
     'App\\Models\\Setting' => $baseDir . '/app/Models/Setting.php',
     'App\\Models\\State' => $baseDir . '/app/Models/State.php',
     'App\\Models\\Status' => $baseDir . '/app/Models/Status.php',

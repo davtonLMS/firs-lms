@@ -63,7 +63,7 @@ Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
 Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);
 Route::get('email/verify/{id}', [VerificationController::class, 'verify']);
-Route::post('email/verify/{id}', [VerificationController::class, 'verifySave']);
+Route::post('onboarding/save', [VerificationController::class, 'verifySave']);
 Route::get('logs', [LogViewerController::class, 'index']);
 
 Route::any('community/individual', [CommunityController::class,'individual']);

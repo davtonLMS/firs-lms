@@ -135,7 +135,7 @@
         <div class="container mt-4">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <form action="" method="post" enctype="multipart/form-data" id="myForm">
+                    <form action="{{ url('onboarding/save') }}" method="post" enctype="multipart/form-data" id="myForm">
                         @csrf
 
                     <div class="init_setup_card">
@@ -193,6 +193,8 @@
                                         <div class="form-group row">
                                             <div class="col-sm-9">
                                                 <input type="text" name="domain" value="{{ $company->domain }}" class="form-control" >
+                                                <input type="hidden" name="company_id" value="{{ $company_id }}"  >
+                                                <input type="hidden" name="user_id" value="{{ $user->id }}"  >
                                             </div>
                                             <label for="domain_url" class="col-sm-2 col-form-label">.davtonlms.com</label>
                                         </div>
