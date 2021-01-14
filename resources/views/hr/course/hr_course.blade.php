@@ -122,8 +122,8 @@
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/report/'.$cou->course_id) }}">View Report</a>
 
-                                                    @if(is_object($cou->type))
-                                                        @if($cou->type->slug == 'non-scorm')
+                                                    @if(is_object($cou->course->type))
+                                                        @if($cou->course->type->slug == 'non-scorm')
                                                             <a class="dropdown-item font-12" href="{{ url('hr/course/modules/'.$cou->course_id) }}">View Modules</a>
                                                             <a class="dropdown-item font-12" href="{{ url('hr/course/quizzes/'.$cou->course_id) }}">View Quizzes</a>
                                                         @endif

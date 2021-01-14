@@ -646,6 +646,7 @@ class HrCourseController extends Controller
             $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
             $this->data['module'] = $module = Module::find($module_id);
             $this->data['module_id'] = $module_id;
+            $this->data['topic_page'] = 'yes';
 
             if(isset($_POST) && !empty($_POST)){
                 $topic = new Topic();
@@ -669,21 +670,39 @@ class HrCourseController extends Controller
 
     }
 
+    public function editTopic(Request $request, $domain)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+
+            $topic = Topic::find($request->input('id'));
+            $topic->name = $request->input('name');
+            $topic->slug = Str::slug($request->input('name'));
+            $topic->save();
+
+            return back()->with('success','update successful');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function resources(Request $request, $domain, $topic_id)
     {
         try {
+
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
                 ->has('category')
                 ->paginate($this->page_count);
+
             $this->data['topic'] = $topic = Topic::find($topic_id);
             $this->data['topic_id'] = $topic_id;
             $this->data['module_id'] = $topic->module_id;
             $this->data['videotype'] = Videotype::all();
             $this->data['add_resource'] = 'yes';
-
-
 
             if(isset($_POST) && !empty($_POST)){
 

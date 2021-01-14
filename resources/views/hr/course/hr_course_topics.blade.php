@@ -84,7 +84,7 @@
                                 <tr>
                                     <th class="text-dark text-center">#</th>
                                     <th class="text-dark select-filter">Topic Name</th>
-                                    <th class="text-dark select-filter">SCORM Resource</th>
+{{--                                    <th class="text-dark select-filter">SCORM Resource</th>--}}
                                     <th class="text-dark select-filter">PDF Resource</th>
                                     <th class="text-dark select-filter">Video Resource</th>
                                     <th class="text-dark">Created On</th>
@@ -96,19 +96,25 @@
                             <tr>
                                 <td class="text-dark text-center">{{ $i }}</td>
                                 <td class="text-dark select-filter">{{ $top->name }}</td>
-                                <td class="text-dark select-filter">SCORM Resource</td>
+{{--                                <td class="text-dark select-filter">SCORM Resource</td>--}}
                                 <td class="text-dark select-filter">PDF Resource</td>
                                 <td class="text-dark select-filter">Video Resource</td>
                                 <td class="text-dark">Created On</td>
                                 <td class="text-dark" style="min-width: 100px">
-                                    <a href="#" data-toggle="modal" data-target="#edit_topic" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>
+{{--                                    <a href="#" data-toggle="modal" data-target="#edit_topic" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>--}}
+{{--                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
+{{--                                        <i class="fa fa-caret-down"></i>--}}
+{{--                                    </a>--}}
+
+
+                                    <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editTopicModal" data-id="{{ $top->id }}" data-name="{{ $top->name }}" data-toggle="modal">Edit Detail</button>
                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <i class="fa fa-caret-down"></i>
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12" href="{{ url('hr/topic/resources/'.$top->id) }}">View Resources</a>
                                         <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_topic">Edit</a>
-                                        <a class="dropdown-item font-12" href="#">Delete</a>
+                                        <a class="dropdown-item font-12" href="{{ url('delete/topic/'.$top->id) }}">Delete</a>
                                     </div>
                                 </td>
                             </tr>
@@ -173,20 +179,17 @@
                     <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
-                    <form>
+                    <form action="{{ url('hr/topic/edit') }}" method="post">
+                        @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-12">
-                                <input id="departmentModalInput" type="text" placeholder="Edit a Topic Name" class="form-control">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group col-lg-12">
-                                <input name="no_topics" type="hidden" value="0" class="form-control">
+                                <input id="topic_name" name="name" type="text" class="form-control">
+                                <input id="topic_id" name="id" type="hidden" >
                             </div>
                         </div>
                         <div class="row mt-5">
                             <div class="col-lg-3 ml-auto mx-0">
-                                <button type="button" class="btn btn-success btn-block mt-5">Submit</button>
+                                <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>
                             </div>
                         </div>
                     </form>
@@ -197,91 +200,3 @@
     <!-- Edit Topic End -->
 @endsection
 
-        </div>
-
-
-
-
-        <!-- jQuery CDN - Slim version (=without AJAX) -->
-        <script src="js/jquery.min.js"></script>
-        <!-- Popper.JS -->
-        <script src="js/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
-        <!-- Bootstrap JS -->
-        <script src="js/bootstrap.min.js"></script>
-        <script type="text/javascript" src="js/jquery.dataTables.min.js"></script>
-        <script type="text/javascript" src="js/dataTables.select.min.js"></script>
-        <script type="text/javascript" src="js/dataTables.bootstrap4.min.js"></script>
-        <script type="text/javascript" src="js/bootstrap-datepicker.js"></script>
-        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
-        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-        <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
-        <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
-        <script src="js/select2.min.js"></script>
-        <script src="js/utility.js"></script>
-
-        <script>
-            $(document).ready( function () {
-                var table = $('#quiz').DataTable({
-                    initComplete: function () {
-                        this.api().columns('.select-filter').every( function () {
-                            var column = this;
-                            var colTitle = this.header().innerHTML
-                            var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-                                .prependTo( $('#filters-area') )
-                                .on( 'change', function () {
-                                    var val = $.fn.dataTable.util.escapeRegex(
-                                        $(this).val()
-                                    );
-
-                                    column
-                                        .search( val ? '^'+val+'$' : '', true, false )
-                                        .draw();
-                                } );
-
-                            column.data().unique().sort().each( function ( d, j ) {
-                                // select.append( '<option>'+d+'</option>' )
-                            } );
-                        } );
-                    },
-                    // processing: true,
-                    // serverSide: true,
-                    ajax: 'https://reqres.in/api/users',
-                    columns: [
-                        { data: 'id' },
-                        { data: 'first_name' },
-                        { data: 'id', render: function (dataField) { return '1'+dataField; } },
-                        { data: 'id', render: function (dataField) { return '2'+dataField; } },
-                        { data: 'id', render: function (dataField) { return '4'+dataField; } },
-                        { data: 'id', render: function (dataField) { return '2020/04/0'+dataField; } },
-                        {
-                          "data": null,
-                          "defaultContent": `
-
-                                            `
-                        }
-                    ]
-                });
-                $('#searchbox').on( 'keyup', function () {
-                   table.search( this.value ).draw();
-                } );
-
-
-                $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-                $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
-                // Event listener to the two range filtering inputs to redraw on input
-                $('#min, #max').change(function () {
-                    table.draw();
-                });
-
-
-
-            });
-        </script>
-
-    </body>
-
-</html>

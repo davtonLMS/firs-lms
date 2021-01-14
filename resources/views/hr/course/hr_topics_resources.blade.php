@@ -64,7 +64,7 @@
                                     </div>
 
                                     <div class="text-right my-3">
-                                        <a href="#" data-toggle="modal" data-target="#add_scorm" class="btn font-13 btn-green py-1 text-white ml-2">Add SCORM</a>
+{{--                                        <a href="#" data-toggle="modal" data-target="#add_scorm" class="btn font-13 btn-green py-1 text-white ml-2">Add SCORM</a>--}}
                                         <a href="#" data-toggle="modal" data-target="#add_video" class="btn font-13 btn-green py-1 text-white ml-2">Add Video</a>
                                         <a href="#" data-toggle="modal" data-target="#add_pdf" class="btn font-13 btn-green py-1 text-white ml-2">Add PDF</a>
                                     </div>
@@ -80,8 +80,8 @@
                                     <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>
-                                            <th class="text-dark select-filter">Resource Name</th>
-                                            <th class="text-dark select-filter">Resource Type</th>
+                                            <th class="text-dark select-filter">Name</th>
+                                            <th class="text-dark select-filter">Type</th>
                                             <th class="text-dark select-filter">Primary Content</th>
                                             <th class="text-dark">Created On</th>
                                             <th class="text-dark" style="min-width: 100px">Action</th>
@@ -102,7 +102,7 @@
                                         </td>
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($res->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-                                            <a href="#" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Delete</a>
+                                            <a href="{{ url('delete/resource/'.$res->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Delete</a>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>

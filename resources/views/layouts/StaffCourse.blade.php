@@ -157,7 +157,7 @@
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 
 <script type="text/javascript">
-    @if(isset($coursse_page) && $coursse_page =='yes')
+    @if(isset($course_page) && $course_page =='yes')
     $(function() {
         $('#comments-container').comments({
             <?php

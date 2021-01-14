@@ -324,6 +324,43 @@
     });
 </script>
 
+@if(isset($topic_page) && $topic_page == 'yes')
+    <script>
+        $(document).ready(function (){
+
+            $('.editTopicModal').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#topic_name').val(name);
+                $('#topic_id').val(id);
+
+                $('#edit_topic').modal('show');
+            });
+
+            // $('.editCategory').click(function() {
+            //     var name = $(this).attr("data-name");
+            //     var id = $(this).attr("data-id");
+            //
+            //     $('#cat_name').val(name);
+            //     $('#cat_id').val(id);
+            //
+            //     $('#edit-category-modal').modal('show');
+            // });
+            //
+            //
+            // $('.editLearningGroup').click(function() {
+            //     var name = $(this).attr("data-name");
+            //     var id = $(this).attr("data-id");
+            //
+            //     $('#groupName').val(name);
+            //     $('#groupId').val(id);
+            //
+            //     $('#edit-staff-group').modal('show');
+            // });
+        });
+    </script>
+@endif
 @if(isset($course_page) && $course_page == 'yes')
     <script>
         $(document).ready(function (){

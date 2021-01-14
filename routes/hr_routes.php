@@ -73,6 +73,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::post('hr/coursecategory/edit',  [HrCourseController::class, 'editCategory']);
     Route::any('/hr/course/modules/{id}',  [HrCourseController::class, 'modules']);
     Route::any('/hr/course/modules/topics/{id}',  [HrCourseController::class, 'topics']);
+    Route::any('/hr/topic/edit',  [HrCourseController::class, 'editTopic']);
     Route::any('/hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
     Route::any('/hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 

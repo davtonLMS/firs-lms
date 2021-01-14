@@ -116,6 +116,7 @@ class SfCourseController extends Controller
 
             $this->data['modules'] = $course->modules;
 
+            $this->data['course_page'] = 'yes';
             $this->data['preview_page'] = 'yes';
 
             //get view count
