@@ -192,7 +192,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-sm-9">
-                                                <input type="url" name="domain" value="{{ $company->domain }}" class="form-control" id="domain_url" placeholder="Adeyemi Inc">
+                                                <input type="text" name="domain" value="{{ $company->domain }}" class="form-control" >
                                             </div>
                                             <label for="domain_url" class="col-sm-2 col-form-label">.davtonlms.com</label>
                                         </div>
