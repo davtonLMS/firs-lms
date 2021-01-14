@@ -200,4 +200,94 @@ class VerificationController extends Controller
             throw new PageException($e);
         }
     }
+
+    public function verifySave(Request $request, $token)
+    {
+
+        try {
+
+             $otp = Otp::where('value', $token)->first();
+             $staff = User::find($otp->user->id);
+             $company = $staff->company;
+
+
+                dd($request->all());
+                $company->color = $request->input('company_color');
+                $company->design = $request->input('page_design');
+                $company->headline = $request->input('headline');
+                $company->body = $request->input('body');
+                $company->certificate = $request->input('certificate_type');
+                $company->employee_count = '';
+
+                if ($request->hasFile('logo')) {
+                    if ($request->file('logo')->isValid()) {
+                        $path = $request->file('logo')->store('');
+                        $company->logo = 'images/'.$path;
+
+                        $height = Image::make(public_path($company->logo))->height();
+                        $width = Image::make(public_path($company->logo))->width();
+
+                        if(($height == 250) && ($width == 40))
+                        {
+
+                        } else {
+                            $img = Image::make(asset($company->logo));
+                            // now you are able to resize the instance
+                            $img->resize(250, 40);
+                            // finally we save the image as a new file
+                            $img->save(public_path($company->logo));
+                        }
+                    }
+                }
+
+                $company->save();
+
+                if($company){
+
+                    //verify email
+                    $user = $otp->user;
+                    $user->email_verified_at = date('Y-m-d');
+                    $user->save();
+
+                    //add 14days free trial period to company
+                    $subscription = new Subscription();
+                    $startdate = date('Y-m-d');
+                    $enddate = date('Y-m-d', strtotime(CarbonImmutable::now()->add(14, 'day')));
+
+                    $subscription->company_id = $company->id;
+                    $subscription->plan_id = $request->input('plan_id');
+                    $subscription->staff_count = $request->input('staff_count');
+                    $subscription->frequency = $request->input('frequency');
+                    $subscription->cost = 0;
+                    $subscription->startdate = $startdate;
+                    $subscription->enddate = $enddate;
+                    $subscription->save();
+
+
+                    $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
+
+                    session([
+                        'success'=>'Onboarding complete, you can setup your courses here...',
+                        'free_subscription'=>'yes',
+                        'url'=>$url,
+                        'user_id'=>$user->id,
+                        'user_email'=>$user->email,
+                        'company_id'=>$company->id,
+                        'subscription_id'=>$subscription->id,
+                        'plan_cost'=>$request->input('plan_cost'),
+                        'frequency'=>$request->input('frequency'),
+                        'staff_count'=>$request->input('staff_count'),
+                        'plan_id'=>$request->input('plan_id'),
+                        'currency'=>$request->input('currency')]);
+
+
+
+                    return redirect('payment/addcard');
+                }
+
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
 }
