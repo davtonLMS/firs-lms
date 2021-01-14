@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\DataController;
+use App\Http\Controllers\Api\ScormController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,6 +19,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('company/userdepartment/{id}', [DataController::class,'getUserDepartment']);
 Route::get('company/getgroup/{id}', [DataController::class,'getGroupDetails']);
 Route::get('get/gender', [DataController::class,'getGender']);
+Route::any('getlms', [DataController::class,'getGender']);
+Route::post('savescormlms', [ScormController::class,'saveLog']);
 
 
 //Route::middleware('auth:api')->get('/user', function (Request $request) {

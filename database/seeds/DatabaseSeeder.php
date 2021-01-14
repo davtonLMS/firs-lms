@@ -1,5 +1,6 @@
 <?php
 
+use Database\Seeders\CourseTypeSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -24,5 +25,6 @@ class DatabaseSeeder extends Seeder
         $this->call(AccessSeeder::class);
         $this->call(CountrySeeder::class);
         $this->call(StateSeeder::class);
+        $this->call(CourseTypeSeeder::class);
     }
 }

@@ -33,7 +33,7 @@
 
                     <div class="row mt-3 px-lg-4 px-1">
                         <div class="col-lg-12 mb-5">
-                            <form action="{{ url('hr/course/save') }}" method="post" enctype="multipart/form-data">
+                            <form action="{{ url($save_url) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row">
                                     <div class="col-lg-6 my-2 border-right">

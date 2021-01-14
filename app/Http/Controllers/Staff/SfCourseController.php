@@ -7,11 +7,15 @@ use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
 use App\Jobs\SendEmail;
 use App\Models\Course;
+use App\Models\Course_assignment_type;
 use App\Models\Course_company;
 use App\Models\Course_request;
 use App\Models\Course_user;
+use App\Models\Course_view;
 use App\Models\Department;
 use App\Models\Emailcontent;
+use App\Models\Learning_path;
+use App\Models\Learning_path_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\User;
@@ -46,7 +50,28 @@ class SfCourseController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)->has('course')->get();
+            $this->data['requested_course'] = Course_request::where('user_id',$user_id)
+                ->whereNull('status_id')
+                ->with('course')
+                ->get();
+
+            $this->data['assigned_paths'] = Learning_path_staff::where('user_id',$user_id)
+//                ->where('company_id',$company->id)
+                ->with('learningPath')
+                ->get();
+
+            $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
+
+            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('course_assignment_type_id','!=',$self_enrolled_id)
+                ->get();
+
+            $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('course_assignment_type_id',$self_enrolled_id)
+                ->get();
+
 
             return view('staff.course.staff_course')->with($this->data);
         } catch (\Exception $e){
@@ -63,15 +88,38 @@ class SfCourseController extends Controller
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['course'] = $course = Course::where('slug',$slug)->first();
+            $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
+
             if(!is_object($course)){
-                session(['error'=>'Course does not exist!']);
-                return back();
+                return back()->with('error','Course does not exist!');
             }
+
+
+            //determine course type
+            if(!is_object($course->type)) {
+                return back()->with('error','Invalid Course type');
+            }
+
+            if($course->type->slug == "scorm"){
+                return redirect("sf/course/playscorm/".$course->slug);
+            }
+
+            $this->data['course_id'] = $course->id;
+
+
+            //log course view
+            $course_view = new Course_view();
+            $course_view->user_id = Auth::id();
+            $course_view->course_id = $course->id;
+            $course_view->save();
+
 
             $this->data['modules'] = $course->modules;
 
             $this->data['preview_page'] = 'yes';
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
             //get first course module
             $module = $course->modules()->orderBy('position','asc')->first();
@@ -81,13 +129,16 @@ class SfCourseController extends Controller
                     //get first module's topic
                     $topic = $module->topics()->first();
 
-                    //get topic's primary content
-                    $primary_content = $topic->pryResource;
+                    if(is_object($topic))
+                    {
+                        //get topic's primary content
+                        $primary_content = $topic->pryResource;
 
-                    if (is_object($primary_content)) {
-                        $this->data['primary_content'] = $primary_content;
-                    } else {
-                        $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                        if (is_object($primary_content)) {
+                            $this->data['primary_content'] = $primary_content;
+                        } else {
+                            $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                        }
                     }
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
@@ -98,6 +149,60 @@ class SfCourseController extends Controller
             }
 
             return view('staff.course.take_course')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function takeScormCourse(Request $request, $slug)
+    {
+        try {
+
+
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
+            $this->data['session'] = 'uc_'.Auth::id().time();
+            $this->data['scormlog_url'] = url('api/savescormlms');
+
+            if(!is_object($course)){
+                return back()->with('error','Course does not exist!');
+            }
+
+            //determine course type
+            if(!is_object($course->type)) {
+                return back()->with('error','Invalid Course type');
+            }
+
+            if($course->type->slug != "scorm"){
+                return redirect("sf/course/play/".$course->slug);
+            }
+
+            $this->data['course_id'] = $course->id;
+
+            $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR;
+            $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+//            $this->data['scorm_link'] = $zip_file.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+
+//            dd($this->data['scorm_link']);
+
+            //log course view
+            $course_view = new Course_view();
+            $course_view->user_id = Auth::id();
+            $course_view->course_id = $course->id;
+            $course_view->save();
+
+
+            $this->data['preview_page'] = 'yes';
+            $this->data['scorm_page'] = 'yes';
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+
+            return view('staff.course.take_scorm_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -182,6 +287,89 @@ class SfCourseController extends Controller
                 session(['success'=>'Request sent to Company Admin']);
                 return back();
             }
+
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function enrollCourse(Request $request, $domain, $course_id)
+    {
+        try {
+
+            $company = $request->tenant;
+            $user_id = Auth::id();
+
+            $course = Course::find($course_id);
+
+            if(!is_object($course)){
+                return redirect('sf/course/library')->with('error','course is not valid');
+            }
+
+            $course_user = new Course_user();
+            $course_user->course_id = $course_id;
+            $course_user->user_id = $user_id;
+            $course_user->company_id = $company->id;
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
+            $course_user->save();
+
+
+            return redirect('sf/course/library')->with('success','course enrolled successfully!');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function detailCourse(Request $request, $slug)
+    {
+        try {
+
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::where('slug',$slug)->first();
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return back();
+            }
+
+            $this->data['modules'] = $course->modules;
+
+            $this->data['preview_page'] = 'yes';
+
+            //get first course module
+            $module = $course->modules()->orderBy('position','asc')->first();
+
+            if(is_object($module)) {
+                if (is_object($module->topics)) {
+                    //get first module's topic
+                    $topic = $module->topics()->first();
+
+                    if(is_object($topic))
+                    {
+                        //get topic's primary content
+                        $primary_content = $topic->pryResource;
+
+                        if (is_object($primary_content)) {
+                            $this->data['primary_content'] = $primary_content;
+                        } else {
+                            $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                        }
+                    }
+
+                } else {
+                    $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                }
+            } else {
+                session(['error'=>'Course has no modules yet']);
+                return back();
+            }
+
+            return view('staff.course.course_detail')->with($this->data);
 
 
         } catch (\Exception $e){

@@ -49,6 +49,12 @@ return [
             'root' => public_path('images'),
         ],
 
+        'scorm' => [
+            'driver' => 'local',
+//            'root' => storage_path('app'),
+            'root' => public_path('scorm_zip'),
+        ],
+
         'public' => [
             'driver' => 'local',
 //            'root' => storage_path('app/public'),

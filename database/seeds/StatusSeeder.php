@@ -80,5 +80,23 @@ class StatusSeeder extends Seeder
             ]);
         }
 
+        $exist = Status::where('slug','approved')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Approved',
+                'slug' => 'approved',
+                'group' => 'course'
+            ]);
+        }
+
+        $exist = Status::where('slug','denied')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Denied',
+                'slug' => 'denied',
+                'group' => 'course'
+            ]);
+        }
+
     }
 }

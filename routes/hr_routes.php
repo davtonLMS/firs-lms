@@ -48,6 +48,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
     Route::any('hr/courses',  [HrCourseController::class, 'index']);
     Route::get('/hr/course/add',  [HrCourseController::class, 'add']);
+    Route::get('/hr/course/addscorm',  [HrCourseController::class, 'addscormView']);
+    Route::post('/hr/course/addscorm',  [HrCourseController::class, 'addscorm']);
     Route::post('/hr/course/save',  [HrCourseController::class, 'saveCourse']);
     Route::any('/hr/course/edit/{id}',  [HrCourseController::class, 'edit']);
     Route::any('/hr/course/detail/{id}',  [HrCourseController::class, 'detail']);

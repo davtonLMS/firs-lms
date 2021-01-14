@@ -13,6 +13,7 @@ use App\Models\CompanyStaff;
 use App\Models\Content;
 use App\Models\Course;
 use App\Models\Course_company;
+use App\Models\Course_type;
 use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Learning_path;
@@ -30,6 +31,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use ZipArchive;
 
 class CourseController extends Controller
 {
@@ -58,11 +60,12 @@ class CourseController extends Controller
         {
             $this->data['title'] = 'Manage Courses';
 
-            $this->data['courses'] = Course::orderBy('id','desc')->has('category')->paginate($this->page_count);
+            $this->data['courses'] = Course::orderBy('id','desc')
+                ->with('category')
+                ->with('type')
+                ->paginate($this->page_count);
 
             $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
-
-
 
 
             $this->data['categories'] = Category::whereNull('company_id')
@@ -103,6 +106,7 @@ class CourseController extends Controller
                     $course = new Course();
                     $course->name = $request->input('name');
                     $course->slug = $slug;
+                    $course->course_type_id = Course_type::getId('non-scorm');
                     $course->category_id = $request->input('category_id');
                     $course->synopsis = $request->input('synopsis');
                     $course->description = $request->input('description');
@@ -143,6 +147,118 @@ class CourseController extends Controller
             }
 
             return view('admin.course.add_course')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function addScormView(Request $request)
+    {
+        try
+        {
+
+//            echo public_path();exit;
+            $this->data['title'] = 'Add Course';
+
+            $this->data['courses'] = Course::orderBy('id','desc')->paginate($this->page_count);
+            $this->data['category'] = Category::where('group','course')->get();
+
+
+            $this->data['addcoursepage'] = 'yes';
+
+            return view('admin.course.add_scorm')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    //post method
+    public function addScorm(Request $request)
+    {
+        try
+        {
+
+            $slug = Str::slug($request->input('name'));
+            $is_exist = Course::where('slug',$slug)->first();
+
+//            if(is_object($is_exist)) {
+//                return back()->with('error','Course already exists');
+//            }
+
+
+            $course = new Course();
+
+            if ($request->hasFile('zipfile')) {
+
+                    if ($request->file('zipfile')->isValid()) {
+                        $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
+                        $course->zippath = 'scorm_zip/'.$zippath;
+
+                        $zip = new ZipArchive;
+                        $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                        $zip->open($zip_file);
+
+                        $xml_exist = false;
+                        for( $i = 0; $i < $zip->numFiles; $i++ ){
+                             $stat = $zip->statIndex( $i );
+                             if(basename( $stat['name']) == 'imsmanifest.xml')
+                             {
+                                 $xml_exist = true;
+                             }
+                        }
+
+
+                        if ($xml_exist == false) {
+                            //delete zip folder
+                            unlink($zippath);
+                            return back()->with('error','zip file is not a valid scorm package');
+                        }
+                    }
+
+                }
+
+            $cost = $request->input('course_cost');
+
+            $course->name = $request->input('name');
+            $course->slug = $slug;
+            $course->course_type_id = Course_type::getId('scorm');
+            $course->category_id = $request->input('category_id');
+            $course->synopsis = $request->input('synopsis');
+            $course->description = $request->input('description');
+            $course->retake = $request->input('retake');
+            $course->quiz_attempt = $request->input('quiz_attempt');
+            $course->passmark = $request->input('passmark');
+            $course->cost = $cost;
+
+            $course->minimum_order = $request->input('minimum_order');
+
+
+            if ($request->hasFile('image')) {
+                if ($request->file('image')->isValid()) {
+                    $path = $request->file('image')->store('');
+                    $course->image = 'images/'.$path;
+                }
+            }
+
+                $course->save();
+
+                if($course){
+
+                    $zip = new ZipArchive;
+                    $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                    if ($zip->open($zip_file) === TRUE) {
+                        $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
+                        $zip->extractTo($unzip_path);
+                        $zip->close();
+                    }
+
+
+
+                    return redirect('courses')->with('success','course added successfully!');
+                } else {
+                    return redirect('course/addscorm')->with('error','Unable to add course');
+                }
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -198,12 +314,6 @@ class CourseController extends Controller
                     session(['error'=>'Unable to add course']);
                     return redirect('course/add');
                 }
-
-
-//                } else {
-//                    session(['error'=>'Course already exists']);
-//                    return back();
-//                }
 
             }
 
@@ -483,6 +593,7 @@ class CourseController extends Controller
     public function topics(Request $request, $module_id)
     {
         try {
+            $this->data['title'] = "Manage Module Topics";
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
@@ -514,6 +625,7 @@ class CourseController extends Controller
     public function resources(Request $request, $topic_id)
     {
         try {
+            $this->data['title'] ='Manage Topic Assets';
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
@@ -569,7 +681,7 @@ class CourseController extends Controller
 
                 if(!is_null($video_content)){
                     $cat_id = Category::getId('video');
-                    $videotype = Videotype::where('slug',$request->input('videotype_slug'))->first();
+                    $videotype = Videotype::where('slug',$video_content)->first();
 
                     $category_id = is_int($cat_id) ? $cat_id : 0;
                     $videotype_id = is_object($videotype) ? $videotype->id : 0;

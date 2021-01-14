@@ -1,19 +1,31 @@
 <?php
 
+use App\Http\Controllers\ForumController;
 use App\Http\Controllers\Staff\SfCourseController;
 use App\Http\Controllers\Staff\SfDashboardController;
+use App\Http\Controllers\Staff\SfReportController;
 use App\Http\Controllers\Staff\SfWebinarController;
 use Illuminate\Support\Facades\Route;
+
+
+Route::any('postcomment', [ForumController::class,'postcomment']);
+Route::any('fetchcomment', [ForumController::class,'fetchcomment']);
+Route::any('fetchcomments', [ForumController::class,'fetchcomment']);
+Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
 
 //HR ROUTES
 Route::middleware(['staff_route'])->group(function () {
     Route::get('/sf', [SfDashboardController::class,'index']);
     Route::get('/sf/dashboard', [SfDashboardController::class,'index']);
-    Route::get('/sf/course', [SfCourseController::class,'index']);
-    Route::get('/sf/course/play/{slug}', [SfCourseController::class,'takeCourse']);
-    Route::get('/sf/course/library', [SfCourseController::class,'library']);
-    Route::get('/sf/course/request/{id}', [SfCourseController::class,'requestCourse']);
+    Route::get('sf/course', [SfCourseController::class,'index']);
+    Route::get('sf/course/playscorm/{slug}', [SfCourseController::class,'takeScormCourse']);
+    Route::get('sf/course/play/{slug}', [SfCourseController::class,'takeCourse']);
+    Route::get('sf/course/library', [SfCourseController::class,'library']);
+    Route::get('sf/course/request/{id}', [SfCourseController::class,'requestCourse']);
+    Route::get('sf/course/detail/{slug}', [SfCourseController::class,'detailCourse']);
+    Route::get('sf/course/enroll/{id}', [SfCourseController::class,'enrollCourse']);
 
+    Route::get('/sf/report', [SfReportController::class,'index']);
     Route::get('/sf/webinar', [SfWebinarController::class,'index']);
 
     Route::get('/sf/setting', [SfDashboardController::class,'setting']);

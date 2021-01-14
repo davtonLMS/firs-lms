@@ -64,7 +64,7 @@
                                     </div>
 
                                     <div class="text-right my-3">
-                                        <a href="#" data-toggle="modal" data-target="#add_scorm" class="btn font-13 btn-green py-1 text-white ml-2">Add SCORM</a>
+{{--                                        <a href="#" data-toggle="modal" data-target="#add_scorm" class="btn font-13 btn-green py-1 text-white ml-2">Add SCORM</a>--}}
                                         <a href="#" data-toggle="modal" data-target="#add_video" class="btn font-13 btn-green py-1 text-white ml-2">Add Video</a>
                                         <a href="#" data-toggle="modal" data-target="#add_pdf" class="btn font-13 btn-green py-1 text-white ml-2">Add PDF</a>
                                     </div>
@@ -234,6 +234,11 @@
                             <div class="form-group col-lg-12">
                                 <input id="departmentModalInput" type="text" name="name" placeholder="Enter a Resource Title" class="form-control" required="">
                             </div>
+{{--                            <div class="form-group">--}}
+                                <div class="form-group col-lg-12">
+                                    <input name="content" style="display: nones;" id="input" type="text" placeholder="Content" class="form-control group font-16">
+                                </div>
+{{--                            </div>--}}
                             <div class="form-group col-lg-12">
                                 <div class="mt-2">
                                     <input type="checkbox" name="primary_content" value="1" class="custom-control-inputs form-check" id="check1">
@@ -250,11 +255,7 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-row">
-                                <div class="form-group col-lg-12">
-                                    <input name="content" style="display: none;" id="input" type="text" placeholder="" class="form-control group font-16">
-                                </div>
-                            </div>
+
                             <div class="row mt-5">
                                 <div class="col-lg-3 ml-auto mx-0">
                                     <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>

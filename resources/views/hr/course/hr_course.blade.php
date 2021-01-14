@@ -56,7 +56,8 @@
                                     <div class="col-lg-3 my-4 text-right dropleft ml-auto">
                                         <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add New Course </button>
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                            <a href="{{ url('hr/course/add') }}" class="btn dropdown-item font-12">Add Customized Course</a>
+                                            <a href="{{ url('hr/course/add') }}" class="btn dropdown-item font-12">Add Regular Course</a>
+                                            <a href="{{ url('hr/course/addscorm') }}" class="btn dropdown-item font-12">Add Scorm Course</a>
                                             <hr class="p-0 m-0">
                                             <a href="{{ url('hr/librarycourse') }}" class="btn dropdown-item font-12" >Add Courses From Library</a>
                                         </div>
@@ -120,8 +121,16 @@
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/report/'.$cou->course_id) }}">View Report</a>
-                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/modules/'.$cou->course_id) }}">View Modules</a>
-                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/quizzes/'.$cou->course_id) }}">View Quizzes</a>
+
+                                                    @if(is_object($cou->type))
+                                                        @if($cou->type->slug == 'non-scorm')
+                                                            <a class="dropdown-item font-12" href="{{ url('hr/course/modules/'.$cou->course_id) }}">View Modules</a>
+                                                            <a class="dropdown-item font-12" href="{{ url('hr/course/quizzes/'.$cou->course_id) }}">View Quizzes</a>
+                                                        @endif
+                                                    @endif
+
+{{--                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/modules/'.$cou->course_id) }}">View Modules</a>--}}
+{{--                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/quizzes/'.$cou->course_id) }}">View Quizzes</a>--}}
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/staff/'.$cou->course_id) }}">Manage Staff</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/allstaffassign/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Assign To All Staff</a>
                                                 </div>

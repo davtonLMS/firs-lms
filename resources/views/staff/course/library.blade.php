@@ -64,7 +64,7 @@
                                     <p class="mb-1">{{ $cou->name }}</p>
                                     <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($cou->updated_at)) }}</p>
                                     <div class="mb-2">
-                                        <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
+{{--                                        <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
                                         <img src="{{ asset('staff/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
                                     </div>
                                     <p class="font-12">{{ $cou->synopsis }}</p>
@@ -75,11 +75,20 @@
                                     <div class="show_button mt-4 mx-lg-3">
                                         <div class="mb-3">
                                             @if(!in_array($cou->id, $course_pool))
-                                            <a href="{{ url('sf/course/request/'.$cou->id) }}"
-                                               onclick="return confirm('Are you sure')"
-                                               class="btn btn-green font-12 px-4 btn-block">
-                                                Request This Course
-                                            </a>
+                                                {{--check if course is self-enrolled or not--}}
+                                            @if($cou->staff_enrollment == 1)
+                                                    <a href="{{ url('sf/course/enroll/'.$cou->id) }}"
+                                                       onclick="return confirm('This course will be enrolled for you, do you like to continue?')"
+                                                       class="btn btn-green font-12 px-4 btn-block">
+                                                        Enroll
+                                                    </a>
+                                                @else
+                                                    <a href="{{ url('sf/course/request/'.$cou->id) }}"
+                                                       onclick="return confirm('Are you sure?')"
+                                                       class="btn btn-green font-12 px-4 btn-block">
+                                                        Request This Course
+                                                    </a>
+                                                @endif
                                             @endif
                                         </div>
                                         <div class="mb-2">

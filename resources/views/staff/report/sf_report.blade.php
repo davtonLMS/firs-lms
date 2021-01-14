@@ -1,0 +1,146 @@
+@extends('layouts.StaffCourse')
+@section('content')
+    <!-- Page Content  -->
+    <div id="content">
+
+
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+            <div class="container-fluid">
+                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                    <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="row mx-md-2 my-5">
+            <div class="col-md-12">
+                <div class="d-flex flex-column flex-lg-row mb-5">
+                    <div class="col-lg-2 px-0">
+                        <p class="text-green text-uppercase mb-0 mt-2">
+                            REPORTS</p>
+                    </div>
+                </div>
+
+                <div class="card--dashboard">
+                    <div class="d-flex border-bottom px-2">
+                        <div class="col-lg-3">
+                            <h6 class="text-green my-3 weight-semi-bold text-uppercase">Staff Report</h6>
+                        </div>
+
+                        <div class="col-lg-9 mt-2">
+                            <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
+                            <form id="filters-area" class="row justify-content-end">
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                </div>
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                </div>
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="row p-3">
+                        <div class="col-lg-8 my-3">
+                            <div class="report-card py-3 h-100">
+                                <h6 class="mb-4 font-18">Overall</h6>
+                                <div class="el-chart-w">
+                                    <div class="el-chart-w">
+                                        <canvas height="183" id="overall_data" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2 mt-5 captions">
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 green ml-3">Course Completion</p>
+                                    </div>
+
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 grey ml-3">Uncompleted Course</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 my-3">
+                            <div class="report-card py-3 h-100">
+                                <h6 class="mb-4 font-18">Progress overview</h6>
+
+                                <div class="el-chart-w">
+                                    <canvas height="160" id="progress_data" width="160"></canvas>
+                                    <div class="inside-donut-chart-label">
+                                        <strong>142</strong><span>Total Orders</span>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2 mt-4 captions">
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 green ml-3">Correct Answers</p>
+                                    </div>
+
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 grey ml-3">Wrong Answers</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="row mt-3">
+                        <div class="col-lg-7 my-3">
+                            <div class="row h-100">
+                                <div class="col-lg-6 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Most Active Day</h6>
+                                        <h1 class="font-weight-900 font-60 text_primary">Thurs</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            This place would contain explaination of the what this card shows.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
+                                        <h1 class="font-weight-900 font-60 text_primary">54Hrs</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            This place would contain explaination of the what this card shows.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-5 my-3 py-2">
+                            <div class="row h-100">
+                                <div class="col-lg-12">
+                                    <div class="px-3 report-card h-100">
+                                        <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>
+
+                                        <div class="el-chart-w">
+                                            <div class="el-chart-w">
+                                                <canvas height="183" id="procastination" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
+                                            </div>
+                                        </div>
+
+                                        <h6 class="mt-4 font-25 text_primary font-weight-600">Average 21 days</h6>
+                                        <p class="text-dim font-13 font-weight-light mb-0">This place would contain explaination of the what this card shows Bla bla bla.</p>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+

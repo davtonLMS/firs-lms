@@ -17,8 +17,6 @@ class VerifyCsrfToken extends Middleware
         'fetchcomment',
         'fetchcomments',
         'likecomment',
-
-
         'savepostmedia',
         'saveimage',
         'savereply',
@@ -33,7 +31,8 @@ class VerifyCsrfToken extends Middleware
         'getmessages',
         'deleteuser',
         'deletechat',
-        'getuser'.
-        'gethrs'
+        'getuser',
+        'gethrs',
+
     ];
 }

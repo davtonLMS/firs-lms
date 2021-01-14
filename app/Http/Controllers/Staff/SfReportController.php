@@ -38,7 +38,7 @@ class SfReportController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)->has('course')->get();
 
-            return view('staff.report.staff_course')->with($this->data);
+            return view('staff.report.sf_report')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

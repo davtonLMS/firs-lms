@@ -9,6 +9,7 @@ use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
 use App\Models\Course_request;
+use App\Models\Course_type;
 use App\Models\Course_user;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
@@ -26,6 +27,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use ZipArchive;
 
 class HrCourseController extends Controller
 {
@@ -150,6 +152,8 @@ class HrCourseController extends Controller
 
             $this->data['add_course'] = 'yes';
 
+            $this->data['save_url'] = 'hr/course/save';
+
             $this->data['category'] = Category::where('group','course')
                 ->where('company_id',$company->id)
                 ->get();
@@ -188,7 +192,6 @@ class HrCourseController extends Controller
 
                     if($course){
                         //add to course company
-
                         $course_company = new Course_company();
                         $course_company->company_id = $company->id;
                         $course_company->course_id = $course->id;
@@ -214,6 +217,118 @@ class HrCourseController extends Controller
             throw new PageException($e);
         }
 
+    }
+
+    public function addScormView(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['add_course'] = 'yes';
+
+            $this->data['save_url'] = 'hr/course/addscorm';
+
+            $this->data['category'] = Category::where('group','course')
+                ->where('company_id',$company->id)
+                ->get();
+
+            return view('hr.course.hr_course_addscorm')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    //post method
+    public function addScorm(Request $request)
+    {
+        try
+        {
+            $this->data['company'] = $company = $request->tenant;
+            $slug = Str::slug($request->input('name'));
+            $is_exist = Course::where('slug',$slug)->first();
+
+            $course = new Course();
+
+            $zippath = '';
+
+
+            if ($request->hasFile('zipfile')) {
+
+                if ($request->file('zipfile')->isValid()) {
+                    $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
+                    $course->zippath = 'scorm_zip/'.$zippath;
+
+                    $zip = new ZipArchive;
+                    $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                    $zip->open($zip_file);
+
+                    $xml_exist = false;
+                    for( $i = 0; $i < $zip->numFiles; $i++ ){
+                        $stat = $zip->statIndex( $i );
+                        if(basename( $stat['name']) == 'imsmanifest.xml')
+                        {
+                            $xml_exist = true;
+                        }
+                    }
+
+
+                    if ($xml_exist == false) {
+                        //delete zip folder
+                        unlink($zippath);
+                        return back()->with('error','zip file is not a valid scorm package');
+                    }
+                }
+
+            }
+
+            $course->name = $request->input('name');
+            $course->slug = $slug;
+            $course->course_type_id = Course_type::getId('scorm');
+            $course->company_id = $company->id;
+            $course->category_id = $request->input('category_id');
+            $course->synopsis = $request->input('synopsis');
+            $course->description = $request->input('description');
+            $course->retake = $request->input('retake');
+            $course->quiz_attempt = $request->input('quiz_attempt');
+            $course->passmark = $request->input('passmark');
+            $course->staff_enrollment = $request->input('staff_enrollment');
+            $course->video_hours = $request->input('course_length');
+
+
+            if ($request->hasFile('image')) {
+                if ($request->file('image')->isValid()) {
+                    $path = $request->file('image')->store('');
+                    $course->image = 'images/'.$path;
+                }
+            }
+
+            $course->save();
+
+            if($course){
+
+                $zip = new ZipArchive;
+                $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                if ($zip->open($zip_file) === TRUE) {
+                    $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
+                    $zip->extractTo($unzip_path);
+                    $zip->close();
+                }
+
+                //add to course company
+                $course_company = new Course_company();
+                $course_company->company_id = $company->id;
+                $course_company->course_id = $course->id;
+                $course_company->save();
+
+                return redirect('hr/courses')->with('success','course added successfully!');
+            } else {
+                return redirect('hr/course/addscorm')->with('error','Unable to add course');
+            }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
     }
 
     public function saveCourse(Request $request)
@@ -689,8 +804,10 @@ class HrCourseController extends Controller
 
 
             $this->data['all_staffs'] = User::where('company_id',$company->id)
-                ->where('role_id',Role::getId('hr'))
+                ->where('role_id',Role::getId('staff'))
                 ->get();
+
+//            dd( $this->data['all_staffs']);exit;
 
             $this->data['course_id'] = $course_id;
 

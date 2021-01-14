@@ -54,9 +54,21 @@
                                                 </div>
                                             </div>
 
-                                            <div class="col-lg-2 my-4 text-right ml-auto">
-                                                <a href="{{ url('course/add') }}" class="text-white btn btn-green btn-sm font-13 btn-block"> Add New Course </a>
+{{--                                            <div class="col-lg-2 my-4 text-right ml-auto">--}}
+{{--                                                <a href="{{ url('course/add') }}" class="text-white btn btn-green btn-sm font-13 btn-block"> Add New Course </a>--}}
+{{--                                            </div>--}}
+
+
+                                            <div class="col-lg-2 my-4 text-right ml-auto dropleft">
+                                                <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add New Course </button>
+                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                    <a href="{{ url('course/add') }}" class="btn dropdown-item font-12" >Add Regular Course</a>
+                                                    <hr class="p-0 m-0">
+                                                    <a href="{{ url('course/addscorm') }}" class="btn dropdown-item font-12" >Add SCORM Course</a>
+                                                </div>
                                             </div>
+
+
 
                                         </div>
 
@@ -115,8 +127,12 @@
                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                                 <a class="dropdown-item font-12" href="{{ url('course/detail/'.$cou->id) }}">Course Preview</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('course/report/'.$cou->id) }}">View Report</a>
+                                                                @if(is_object($cou->type))
+                                                                    @if($cou->type->slug == 'non-scorm')
                                                                 <a class="dropdown-item font-12" href="{{ url('course/modules/'.$cou->id) }}">View Modules</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('course/quiz/'.$cou->id) }}">View Quizzes</a>
+                                                                    @endif
+                                                                @endif
                                                                 <a class="dropdown-item font-12" href="view_staff.html {{ url('course/staff/'.$cou->id) }}">View Staff</a>
                                                                 <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>
                                                                 <a class="dropdown-item font-12 d-lg-none" href="{{ url('course/edit/'.$cou->id) }}">Edit</a>
@@ -390,7 +406,6 @@
             </div>
             <!-- Learning path End -->
 
-
             <!--Edit Category Modal -->
             <div class="modal fade" id="edit-category-modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
@@ -482,6 +497,5 @@
                 </div>
             </div>
             <!-- Assign Staff Modal End -->
-
 @endsection
 

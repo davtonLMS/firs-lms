@@ -34,13 +34,25 @@ return [
     */
 
     'mailers' => [
+//        'smtp' => [
+//            'transport' => 'smtp',
+//            'host' => env('MAIL_HOST', 'smtp.eu.mailgun.org'),
+//            'port' => env('MAIL_PORT', 587),
+//            'encryption' => env('MAIL_ENCRYPTION', 'tls'),
+//            'username' => env('MAIL_USERNAME','postmaster@mails.davtonlms.com'),
+//            'password' => env('MAIL_PASSWORD','d0e6c9b9080c269dc5a35df87c2f347d-d5e69b0b-c353dab4'),
+//            'timeout' => null,
+//            'auth_mode' => null,
+//        ],
+
+
         'smtp' => [
             'transport' => 'smtp',
-            'host' => env('MAIL_HOST', 'smtp.eu.mailgun.org'),
+            'host' => env('MAIL_HOST', 'smtp.sendgrid.net'),
             'port' => env('MAIL_PORT', 587),
             'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('MAIL_USERNAME','postmaster@mails.davtonlms.com'),
-            'password' => env('MAIL_PASSWORD','d0e6c9b9080c269dc5a35df87c2f347d-d5e69b0b-c353dab4'),
+            'username' => env('MAIL_USERNAME','apikey'),
+            'password' => env('MAIL_PASSWORD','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'),
             'timeout' => null,
             'auth_mode' => null,
         ],

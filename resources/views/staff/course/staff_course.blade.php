@@ -57,10 +57,12 @@
 
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
-                                            <div data-filter-item data-filter-name="apple">
+                                            @foreach($requested_course as $req)
+                                                @if(is_object($req->course))
+                                                    <div data-filter-item data-filter-name="apple">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
+                                                        <div style="background-image: url({{ asset($req->course->image) }});
                                                                             height: 150px;
                                                                             width: 100%;
                                                                             background-size: cover;
@@ -69,151 +71,27 @@
                                                     </div>
 
                                                     <div class="col-lg-6">
-                                                        <p class="mb-1">Project Management Professional (PMP) Advanced</p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
+                                                        <p class="mb-1">{{ $req->course->name }}</p>
+                                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($req->course->updated_at)) }}</p>
                                                         <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
+{{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
+                                                            <img src="{{ asset('img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
                                                         </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
+                                                        <p class="font-12">{{ $req->course->synopsis }}</p>
                                                     </div>
 
                                                     <div class="col-lg-3">
                                                         <div class="show_button mt-lg-4">
                                                             <div class="mb-3">
-                                                                <a href="staff_course_detail.html" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
+                                                                <a href="{{ url('sf/course/detail/'.$req->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
                                                             </div>
                                                         </div>
                                                     </div>
 
                                                 </div>
                                             </div>
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6">
-                                                        <p class="mb-1">Project Management Professional (PMP) </p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
-                                                        <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="staff_course_detail.html" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info" >
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6">
-                                                        <p class="mb-1">Project Management Professional (PMP) </p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
-                                                        <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="staff_course_detail.html" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info" >
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6">
-                                                        <p class="mb-1">Project Management Professional (PMP) </p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
-                                                        <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="staff_course_detail.html" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info" >
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6">
-                                                        <p class="mb-1">Project Management Professional (PMP) </p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
-                                                        <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="staff_course_detail.html" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-
-
+                                                @endif
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>
@@ -223,7 +101,51 @@
                                 <div class="">
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
+                                            @foreach($assigned_paths as $pat)
+                                                @if(is_object($pat->learningPath))
+                                                    <div data-filter-item data-filter-name="project management">
+                                                        <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
+                                                            <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
+                                                                <div style="background-image: url({{ asset('images/LuRasqqzqkWMWnTfbyw6Rxcj3B2xWFjgVX6zbPPS.jpeg') }});
+                                                                    height: 150px;
+                                                                    width: 100%;
+                                                                    background-size: cover;
+                                                                    background-repeat: no-repeat">
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
+                                                                <p class="mb-1">{{ $pat->learningPath->name }}</p>
+                                                                <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                                <div class="mb-2 row ">
+                                                                    <div class="col-lg-4 pt-1">
+                                                                        <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
+                                                                    </div>
+
+                                                                    <div class="col-lg-7 pt-1">
+                                                                        <div class="progress">
+                                                                            <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0% Completed</div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+{{--                                                                <p class="font-12">{{ $ass->course->synopsis }}</p>--}}
+                                                            </div>
+
+                                                            <div class="col-lg-3">
+                                                                <div class="show_button mt-lg-4">
+                                                                    <div class="mb-3">
+                                                                        <a href="{{ url('sf/learningpath/courses/'.$pat->id) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Courses</a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+
                                             @foreach($assigned_course as $ass)
+                                                @if(is_object($ass->course))
                                             <div data-filter-item data-filter-name="project management">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
@@ -239,15 +161,15 @@
                                                         <p class="mb-1">{{ $ass->course->name }}</p>
                                                         <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p>
                                                         <div class="mb-2 row ">
-                                                            <div class="col-lg-4 pt-1">
-                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
-                                                            </div>
+{{--                                                            <div class="col-lg-4 pt-1">--}}
+{{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}
+{{--                                                            </div>--}}
 
-                                                            <div class="col-lg-7 pt-1">
-                                                                <div class="progress">
-                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>
-                                                                </div>
-                                                            </div>
+{{--                                                            <div class="col-lg-7 pt-1">--}}
+{{--                                                                <div class="progress">--}}
+{{--                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>--}}
+{{--                                                                </div>--}}
+{{--                                                            </div>--}}
                                                         </div>
                                                         <p class="font-12">{{ $ass->course->synopsis }}</p>
                                                     </div>
@@ -262,46 +184,8 @@
 
                                                 </div>
                                             </div>
+                                                @endif
                                             @endforeach
-{{--                                            <div data-filter-item data-filter-name="project management">--}}
-
-{{--                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">--}}
-{{--                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">--}}
-{{--                                                        <div style="background-image: url(img/course_placeholder.jpg);--}}
-{{--                                                                            height: 150px;--}}
-{{--                                                                            width: 100%;--}}
-{{--                                                                            background-size: cover;--}}
-{{--                                                                            background-repeat: no-repeat">--}}
-{{--                                                        </div>--}}
-{{--                                                    </div>--}}
-
-{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">--}}
-{{--                                                        <p class="mb-1">Project Management</p>--}}
-{{--                                                        <p class="text-muted small mb-1">Assigned April 2019</p>--}}
-{{--                                                        <div class="mb-2 row ">--}}
-{{--                                                            <div class="col-lg-4 pt-1">--}}
-{{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}
-{{--                                                            </div>--}}
-
-{{--                                                            <div class="col-lg-7 pt-1">--}}
-{{--                                                                <div class="progress">--}}
-{{--                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0% Completed</div>--}}
-{{--                                                                </div>--}}
-{{--                                                            </div>--}}
-{{--                                                        </div>--}}
-{{--                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>--}}
-{{--                                                    </div>--}}
-
-{{--                                                    <div class="col-lg-3">--}}
-{{--                                                        <div class="show_button mt-lg-4">--}}
-{{--                                                            <div class="mb-3">--}}
-{{--                                                                <button class="btn btn-green font-12 width-150 md-btn-block" type="button">Start Course</button>--}}
-{{--                                                            </div>--}}
-{{--                                                        </div>--}}
-{{--                                                    </div>--}}
-
-{{--                                                </div>--}}
-{{--                                            </div>--}}
                                         </div>
                                     </div>
                                 </div>
@@ -311,10 +195,12 @@
                                 <div class="">
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
+                                            @foreach($self_enrolled_courses as $sec)
+                                                @if(is_object($sec->course))
                                             <div data-filter-item data-filter-name="project management">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
+                                                        <div style="background-image: url({{ asset($sec->course->image) }});
                                                                             height: 150px;
                                                                             width: 100%;
                                                                             background-size: cover;
@@ -323,71 +209,34 @@
                                                     </div>
 
                                                     <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
-                                                        <p class="mb-1">Project Management</p>
-                                                        <p class="text-muted small mb-1">Assigned April 2019</p>
+                                                        <p class="mb-1">{{ $sec->course->name }}</p>
+                                                        <p class="text-muted small mb-1">Assigned {{ date('M Y',strtotime($sec->created_at)) }}</p>
                                                         <div class="mb-2 row ">
-                                                            <div class="col-lg-4 pt-1">
-                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
-                                                            </div>
+{{--                                                            <div class="col-lg-4 pt-1">--}}
+{{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}
+{{--                                                            </div>--}}
 
-                                                            <div class="col-lg-7 pt-1">
-                                                                <div class="progress">
-                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>
-                                                                </div>
-                                                            </div>
+{{--                                                            <div class="col-lg-7 pt-1">--}}
+{{--                                                                <div class="progress">--}}
+{{--                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>--}}
+{{--                                                                </div>--}}
+{{--                                                            </div>--}}
                                                         </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
+                                                        <p class="font-12">{{ $sec->course->synopsis }}</p>
                                                     </div>
 
                                                     <div class="col-lg-3">
                                                         <div class="show_button mt-lg-4">
                                                             <div class="mb-3">
-                                                                <a href="staff_course_preview.html" class="btn btn-green font-12 width-150 md-btn-block" type="button">Continue Course</a>
+                                                                <a href="{{ url('sf/course/play/'.$sec->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">Continue Course</a>
                                                             </div>
                                                         </div>
                                                     </div>
 
                                                 </div>
                                             </div>
-                                            <div data-filter-item data-filter-name="project management">
-
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
-                                                        <p class="mb-1">Project Management</p>
-                                                        <p class="text-muted small mb-1">Assigned April 2019</p>
-                                                        <div class="mb-2 row ">
-                                                            <div class="col-lg-4 pt-1">
-                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
-                                                            </div>
-
-                                                            <div class="col-lg-7 pt-1">
-                                                                <div class="progress">
-                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0% Completed</div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <button class="btn btn-green font-12 width-150 md-btn-block" type="button">Start Course</button>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
+                                                @endif
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>

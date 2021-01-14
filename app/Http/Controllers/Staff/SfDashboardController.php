@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
+use App\Models\Course_assignment_type;
 use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Role;
@@ -40,10 +41,16 @@ class SfDashboardController extends Controller
 
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
+            $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
             $this->data['staff_count'] = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->count();
             $this->data['course_count'] = Course_user::where('company_id',$company->id)->count();
-            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)->count();
+
+            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
+                ->where('course_assignment_type_id','!=',$self_enrolled_id)
+                ->with('course')
+                ->count();
+
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
             return view('staff.dashboard.staff_dashboard')->with($this->data);
