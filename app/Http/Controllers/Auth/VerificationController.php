@@ -211,7 +211,6 @@ class VerificationController extends Controller
              $company = $staff->company;
 
 
-                dd($request->all());
                 $company->color = $request->input('company_color');
                 $company->design = $request->input('page_design');
                 $company->headline = $request->input('headline');
