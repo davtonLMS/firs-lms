@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\Staff\SfCourseController;
 use App\Http\Controllers\Staff\SfDashboardController;
@@ -27,6 +28,7 @@ Route::middleware(['staff_route'])->group(function () {
 
     Route::get('/sf/report', [SfReportController::class,'index']);
     Route::get('/sf/webinar', [SfWebinarController::class,'index']);
+    Route::get('/sf/community', [CommunityController::class, 'index']);
 
     Route::get('/sf/setting', [SfDashboardController::class,'setting']);
     Route::get('/sf/profile', [SfDashboardController::class,'profile']);

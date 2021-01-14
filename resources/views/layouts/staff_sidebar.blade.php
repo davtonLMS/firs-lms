@@ -39,7 +39,7 @@
 
         <li>
             <a href="{{ url('sf/community') }}">
-                <img src="{{ asset('staff/img/blog.png') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Blog
+                <img src="{{ asset('staff/img/blog.png') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Community
             </a>
         </li>
 

@@ -79,8 +79,6 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
     Route::any('/hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
     Route::any('/hr/report',  [HrCourseController::class, 'report']);
-    Route::get('/hr/webinar',  [HrWebinarController::class, 'index']);
-    Route::post('/hr/webinar/save',  [HrWebinarController::class, 'save'])->middleware('check_subscription');
 
 
     Route::any('/hr/staff/report/{id}',  [HrReportController::class, 'staff']);
@@ -131,6 +129,21 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::post('/hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->middleware('check_subscription');
     Route::get('/hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
     Route::post('/hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
+
+
+    //WEBINAR
+    Route::get('hr/webinar', [HrWebinarController::class,'index']);
+    Route::get('hr/webinar/registrants/{any}', [HrWebinarController::class,'registrants']);
+    Route::get('hr/webinar/getregistrants/{any}', [HrWebinarController::class,'getRegistrants']);
+
+    Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class,'attendees']);
+    Route::get('hr/webinar/getattendees/{any}', [HrWebinarController::class,'getAttendees']);
+
+    Route::any('hr/getconsent',  [HrWebinarController::class,'getconsent']);
+    Route::post('hr/webinar/add',  [HrWebinarController::class,'add']);
+
+//    Route::get('/hr/webinar',  [HrWebinarController::class, 'index']);
+//    Route::post('/hr/webinar/save',  [HrWebinarController::class, 'save'])->middleware('check_subscription');
 });
 
 

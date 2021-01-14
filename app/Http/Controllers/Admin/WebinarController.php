@@ -255,9 +255,6 @@ class WebinarController extends Controller
 
     public function graphcallback(Request $request)
     {
-//        dd($request->cookie('webinar_id'));
-
-
         return redirect('webinar');
     }
 
