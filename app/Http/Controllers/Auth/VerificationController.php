@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Jobs\ResizeLogo;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 //use App\Models\CompanyStaff;
@@ -220,24 +221,13 @@ class VerificationController extends Controller
                     if ($request->file('logo')->isValid()) {
                         $path = $request->file('logo')->store('');
                         $company->logo = 'images/'.$path;
-
-//                        $height = Image::make(public_path($company->logo))->height();
-//                        $width = Image::make(public_path($company->logo))->width();
-
-//                        if(($height == 250) && ($width == 40))
-//                        {
-//
-//                        } else {
-//                            $img = Image::make(asset($company->logo));
-//                            // now you are able to resize the instance
-//                            $img->resize(250, 40);
-//                            // finally we save the image as a new file
-//                            $img->save(public_path($company->logo));
-//                        }
                     }
                 }
 
                 $company->save();
+
+                //resize logo in the background
+                ResizeLogo::dispatch($company);
 
                 if($company){
 
