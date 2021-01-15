@@ -83,6 +83,7 @@ return array(
     'App\\Jobs\\DisableAssignedUserDepartmentCourses' => $baseDir . '/app/Jobs/DisableAssignedUserDepartmentCourses.php',
     'App\\Jobs\\DisableAssignedUserGroupCourses' => $baseDir . '/app/Jobs/DisableAssignedUserGroupCourses.php',
     'App\\Jobs\\EnableAssignedGroupCourses' => $baseDir . '/app/Jobs/EnableAssignedGroupCourses.php',
+    'App\\Jobs\\ResizeLogo' => $baseDir . '/app/Jobs/ResizeLogo.php',
     'App\\Jobs\\SendAttachment' => $baseDir . '/app/Jobs/SendAttachment.php',
     'App\\Jobs\\SendEmail' => $baseDir . '/app/Jobs/SendEmail.php',
     'App\\Mail\\GeneralMail' => $baseDir . '/app/Mail/GeneralMail.php',

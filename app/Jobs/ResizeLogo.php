@@ -38,9 +38,7 @@ class ResizeLogo implements ShouldQueue
     {
         $company = $this->company;
 
-        $logo_path = $company->logo;
-        $default_logo = 'https://davtonlms.com/site/assets/img/davtonn.png';
-
+        $logo_path = $company->temp_logo;
 
         try {
             $height = Image::make(public_path($logo_path))->height();
@@ -48,6 +46,8 @@ class ResizeLogo implements ShouldQueue
 
             if(($height == 250) && ($width == 40))
             {
+                $company->logo = $logo_path;
+                $company->save();
                 exit();
             }
 
@@ -56,9 +56,11 @@ class ResizeLogo implements ShouldQueue
             $img->resize(250, 40);
             // finally we save the image as a new file
             $img->save(public_path($logo_path));
-        } catch (\Intervention\Image\Exception\NotReadableException $e){
-            $company->logo = $default_logo;
+
+            $company->logo = $logo_path;
             $company->save();
+        } catch (\Intervention\Image\Exception\NotReadableException $e){
+            //do nothing
         }
 
     }

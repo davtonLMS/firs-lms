@@ -795,6 +795,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Jobs\\DisableAssignedUserDepartmentCourses' => __DIR__ . '/../..' . '/app/Jobs/DisableAssignedUserDepartmentCourses.php',
         'App\\Jobs\\DisableAssignedUserGroupCourses' => __DIR__ . '/../..' . '/app/Jobs/DisableAssignedUserGroupCourses.php',
         'App\\Jobs\\EnableAssignedGroupCourses' => __DIR__ . '/../..' . '/app/Jobs/EnableAssignedGroupCourses.php',
+        'App\\Jobs\\ResizeLogo' => __DIR__ . '/../..' . '/app/Jobs/ResizeLogo.php',
         'App\\Jobs\\SendAttachment' => __DIR__ . '/../..' . '/app/Jobs/SendAttachment.php',
         'App\\Jobs\\SendEmail' => __DIR__ . '/../..' . '/app/Jobs/SendEmail.php',
         'App\\Mail\\GeneralMail' => __DIR__ . '/../..' . '/app/Mail/GeneralMail.php',

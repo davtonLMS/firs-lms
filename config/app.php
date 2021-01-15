@@ -58,6 +58,8 @@ return [
 
     'asset_url' => env('ASSET_URL', 'https://davtonlms.com'),
 
+    'logo' => 'site/assets/img/davtonn.png',
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
