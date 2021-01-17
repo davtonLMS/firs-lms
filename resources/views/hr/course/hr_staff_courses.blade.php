@@ -74,7 +74,7 @@
                                                         <p class="mb-1">{{ $req->course->name }}</p>
                                                         <p class="text-muted small mb-1">Last Updated {{ date('F Y', strtotime($req->course->updated_at)) }}</p>
                                                         <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
+{{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
                                                             <img src="{{ asset('hr/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
                                                         </div>
                                                         <p class="font-12">{{ $req->course->synopsis }}</p>
@@ -83,7 +83,7 @@
                                                     <div class="col-lg-3">
                                                         <div class="show_button mt-lg-4">
                                                             <div class="mb-3">
-                                                                <a href="#" class="btn btn-green font-12 width-150 md-btn-block" type="button">Assign Course</a>
+                                                                <a href="{{ url('hr/course/approverequest/'.$req->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-green font-12 width-150 md-btn-block">Assign Course</a>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -120,11 +120,11 @@
 {{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}
 {{--                                                            </div>--}}
 
-                                                            <div class="col-lg-7 pt-1">
-                                                                <div class="progress">
-                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>
-                                                                </div>
-                                                            </div>
+{{--                                                            <div class="col-lg-7 pt-1">--}}
+{{--                                                                <div class="progress">--}}
+{{--                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">Status</div>--}}
+{{--                                                                </div>--}}
+{{--                                                            </div>--}}
                                                         </div>
                                                         <p class="font-12">{{ $ass->course->synopsis }}</p>
                                                     </div>
@@ -157,15 +157,15 @@
                                                         <p class="mb-1">{{ $self->course->name }}</p>
                                                         <p class="text-muted small mb-1">Assigned {{ date('F Y', strtotime($self->created_at)) }}</p>
                                                         <div class="mb-2 row ">
-                                                            <div class="col-lg-4 pt-1">
-                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
-                                                            </div>
+{{--                                                            <div class="col-lg-4 pt-1">--}}
+{{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}
+{{--                                                            </div>--}}
 
-                                                            <div class="col-lg-7 pt-1">
-                                                                <div class="progress">
-                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>
-                                                                </div>
-                                                            </div>
+{{--                                                            <div class="col-lg-7 pt-1">--}}
+{{--                                                                <div class="progress">--}}
+{{--                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>--}}
+{{--                                                                </div>--}}
+{{--                                                            </div>--}}
                                                         </div>
                                                         <p class="font-12">{{ $self->course->synopsis }}</p>
                                                     </div>
@@ -183,11 +183,12 @@
 
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
-
+                                            @foreach($completed_course as $com)
+                                                @if(is_object($com->course))
                                             <div data-filter-item data-filter-name="project management">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
+                                                        <div style="background-image: url({{ asset($com->course->image) }});
                                                                             height: 150px;
                                                                             width: 100%;
                                                                             background-size: cover;
@@ -196,13 +197,12 @@
                                                     </div>
 
                                                     <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1">Project Management</p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
+                                                        <p class="mb-1">{{ $com->course->name }}</p>
+                                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y',strtotime($com->course->updated_at)) }}</p>
                                                         <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
                                                             <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
                                                         </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
+                                                        <p class="font-12">{{ $com->course->synopsis }}</p>
                                                     </div>
 
                                                     <div class="col-lg-3">
@@ -216,37 +216,8 @@
                                                 </div>
 
                                             </div>
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1">Project Management</p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
-                                                        <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="#" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Certificate</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
+                                                @endif
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>

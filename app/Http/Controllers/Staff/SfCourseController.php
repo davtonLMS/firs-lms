@@ -17,11 +17,13 @@ use App\Models\Emailcontent;
 use App\Models\Learning_path;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
+use App\Models\Module;
 use App\Models\Role;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use PhpParser\Node\Expr\AssignOp\Mod;
 
 class SfCourseController extends Controller
 {
@@ -168,6 +170,10 @@ class SfCourseController extends Controller
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
 
+            //get retake count
+
+
+
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');
             }
@@ -181,13 +187,38 @@ class SfCourseController extends Controller
                 return redirect("sf/course/play/".$course->slug);
             }
 
+
+            if(!is_object($course->scorm_type)){
+                return redirect("sf/course")->with('error','unknown scorm type');
+            }
+
+            //get course modules
+            $this->data['module_page'] = false;
+            if($course->scorm_type->slug == "module"){
+                $this->data['module_page'] = true;
+            }
+
+            $this->data['modules'] = Module::where('course_id',$course->id)->get();
+
             $this->data['course_id'] = $course->id;
 
-            $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR;
-            $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
-//            $this->data['scorm_link'] = $zip_file.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+            if(isset($_GET['m'])){
+                $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
 
-//            dd($this->data['scorm_link']);
+                if(!is_object($module)){
+                    return redirect('sf/course/playscorm/'.$course->slug)->with('error','Module not found');
+                }
+
+                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$module->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['course_name'] = $module->name;
+                $this->data['created_at'] = $module->created_at;
+            } else {
+
+                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['course_name'] = $course->name;
+                $this->data['created_at'] = $course->created_at;
+            }
+
 
             //log course view
             $course_view = new Course_view();
@@ -198,6 +229,8 @@ class SfCourseController extends Controller
 
             $this->data['preview_page'] = 'yes';
             $this->data['scorm_page'] = 'yes';
+
+//            dd($this->data['module_page']);
 
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();

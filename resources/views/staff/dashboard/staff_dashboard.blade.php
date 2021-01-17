@@ -35,9 +35,9 @@
                         <a href="{{ url('sf/course') }}">
                             <div class="step-card--blue">
                                 <div class="px-3 pt-2 pb-2 position-relative">
-                                    <h2 class="text-white font-weight-bold">##</h2>
+                                    <h2 class="text-white font-weight-bold">{{ $requested_course }}</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Requested Courses</p>
-                                    <p class="mb-0 text-white--dim">No Course requested yet.</p>
+                                    <p class="mb-0 text-white--dim">You have {{ $requested_course }} course(s) requested.</p>
                                     <img src="{{ asset('staff/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
                                     <button class="btn btn-white mt-1 font-12 py-1">Manage Courses</button>
                                 </div>
@@ -146,27 +146,6 @@
                     </div>
                 </div>
 
-                <div class="col-md-5 d-none">
-                    <div style="box-shadow: -5.04622px 5.04622px 10.8133px rgba(0, 0, 0, 0.13);">
-                        <div class="table-top px-2 py-3 d-flex flex-column flex-lg-row">
-                            <div class="col">
-                                <p class="mt-1 mb-0">Learning Chart</p>
-                            </div>
-                            <div class="col-lg-4 text-md-right">
-                                <a href="reports.html" class="btn font-12 py-1 mt-4 mt-lg-0" style="border: 2px solid #4F4F4F !important;background-color: #fff0;">View Report</a>
-                            </div>
-                        </div>
-                        <div class="card rounded-0 height-260">
-                            <div class="el-chart-w"><div class="el-chart-w">
-
-                                    <canvas height="183" id="barChart" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
-
-                                    <p id="caption" class="small text-center">The chart is displaying Income & Expense</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
 
             </div>

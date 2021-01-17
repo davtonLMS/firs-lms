@@ -38,6 +38,8 @@ class CreateWebinarZoom implements ShouldQueue
         $zoom = new Zoom();
         $response = $zoom->createWebinar($webinar);
 
+        dd($response);
+
         $webinar->link = $response->join_url;
         $webinar->join_url = $response->join_url;
         $webinar->registration_url = $response->registration_url;

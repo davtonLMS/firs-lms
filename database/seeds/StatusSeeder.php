@@ -98,5 +98,23 @@ class StatusSeeder extends Seeder
             ]);
         }
 
+        $exist = Status::where('slug','complete')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Complete',
+                'slug' => 'complete',
+                'group' => 'course'
+            ]);
+        }
+
+        $exist = Status::where('slug','incomplete')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Incomplete',
+                'slug' => 'incomplete',
+                'group' => 'course'
+            ]);
+        }
+
     }
 }

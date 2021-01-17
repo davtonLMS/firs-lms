@@ -306,6 +306,70 @@
 
     @if(isset($webinarpage) && $webinarpage == 'yes')
         <script>
+            $(document).ready(function (){
+                $('.adminEditWebinar').click(function() {
+                    var id = $(this).attr("data-id");
+                    var name = $(this).attr("data-name");
+                    var link = $(this).attr("data-link");
+                    var date = $(this).attr("data-date");
+                    var start_time = $(this).attr("data-start_time");
+                    var end_time = $(this).attr("data-end_time");
+                    var cost = $(this).attr("data-cost");
+                    var participants = $(this).attr("data-participants");
+                    var speaker = $(this).attr("data-speaker");
+                    var speaker_bio = $(this).attr("data-speaker_bio");
+                    var description = $(this).attr("data-description");
+
+
+
+                    $('#web_id').val(id);
+                    $('#web_name').val(name);
+                    $('#web_link').val(link);
+                    $('#web_date').val(date);
+                    $('#web_start_time').val(start_time);
+                    $('#web_end_time').val(end_time);
+                    $('#web_cost').val(cost);
+                    $('#web_participants').val(participants);
+                    $('#web_speaker').val(speaker);
+                    $('#web_speaker_bio').val(speaker_bio);
+                    $('#web_description').val(description);
+                    $('#editWebinar').modal('show');
+                });
+
+                $('.adminEditPath').click(function() {
+                    var level = $(this).attr("data-level");
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#path_id').val(id);
+                    $('#path_name').val(name);
+                    $('#path_level').val(level);
+
+                    $('#edit-path-Modal').modal('show');
+                });
+
+                $('.adminGroupAssignCourse').click(function() {
+                    var group_id = $(this).attr("data-id");
+                    var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
+
+                    //get courses
+                    $.get( url, function( data ) {
+                        // console.log(data)
+                        var toAppend = '';
+                        $.each(data.data, function(i,o){
+                            toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
+                        });
+
+                        $('#adminAssignCourse').append(toAppend);
+
+                        $('#groupIdCourse').val(group_id);
+                    }, "json" );
+
+
+                    $('#assign_course_to_staff_group').modal('show');
+                });
+            });
+
             $(document).ready(function(){
                 $('.chat-conversation').hide();
 
@@ -422,7 +486,6 @@
                 })
             })
 
-
             $(document).ready( function () {
                 $(".view").attr('disabled','disabled');
                 $('#edit').on('click', function () {
@@ -490,6 +553,14 @@
                 }
             })
 
+            var myUpload2 = new FileUploadWithPreview('myUploader2',{
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
             $('input.cost').keyup(function(event) {
 
                 // skip for arrow keys
@@ -506,6 +577,13 @@
 
 
             var myUpload = new FileUploadWithPreview('myUploaderUpdate',{
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+            var myUpload2 = new FileUploadWithPreview('myUploaderUpdate',{
                 text: {
                     chooseFile: 'Upload Webinar Cover',
                     browse: 'Upload',
@@ -726,7 +804,6 @@
                 });
             </script>
     @endif
-
 
     @if(isset($course_page) && $course_page == 'yes')
         <script>

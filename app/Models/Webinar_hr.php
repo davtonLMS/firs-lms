@@ -22,5 +22,10 @@ class Webinar_hr extends Model implements Auditable {
         return $this->belongsTo('App\Models\Webinar','webinar_id');
     }
 
+    public function user()
+    {
+        return $this->belongsTo('App\User','user_id');
+    }
+
 
 }

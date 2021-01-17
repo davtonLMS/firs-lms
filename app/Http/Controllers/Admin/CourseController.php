@@ -22,6 +22,7 @@ use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
 use App\Models\Module;
+use App\Models\Quiz;
 use App\Models\Resource;
 use App\Models\Role;
 use App\Models\Topic;
@@ -181,11 +182,6 @@ class CourseController extends Controller
             $slug = Str::slug($request->input('name'));
             $is_exist = Course::where('slug',$slug)->first();
 
-//            if(is_object($is_exist)) {
-//                return back()->with('error','Course already exists');
-//            }
-
-
             $course = new Course();
 
             if ($request->hasFile('zipfile')) {
@@ -251,6 +247,12 @@ class CourseController extends Controller
                         $zip->extractTo($unzip_path);
                         $zip->close();
                     }
+
+                    //add quiz record
+                    $quiz = new Quiz();
+                    $quiz->course_id = $course->id;
+                    $quiz->name = 'Quiz: '.$course->name;
+                    $quiz->save();
 
 
 

@@ -46,6 +46,11 @@ class ScormController extends Controller
         $user_id = $request->input('userId');
         $course_id = $request->input('courseId');
         $session = $request->input('session');
+        $status = $request->input('status');
+
+        if($status == 'end'){
+            //log quiz_result
+        }
 
         foreach ($log as $key => $value){
 

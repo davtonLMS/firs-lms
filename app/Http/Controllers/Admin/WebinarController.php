@@ -253,6 +253,65 @@ class WebinarController extends Controller
         }
     }
 
+    public function edit(Request $request)
+    {
+        try
+        {
+
+            $slug = Str::slug($request->input('name'));
+            $webinar_id = $request->input('webinar_id');
+
+            $date = date('Y-m-d', strtotime($request->input('date')));
+            $start_time = date('H:i:s', strtotime($request->input('start_time')));
+            $end_time = date('H:i:s', strtotime($request->input('end_time')));
+            $period = $start_time.' - '.$end_time;
+
+
+                if($request->input('free_webinar') == 'yes')
+                {
+                    //get all hrs
+                    $cost = 0;
+                } else {
+                    $cost = $request->input('cost');
+                }
+
+
+
+                $webinar = Webinar::find($webinar_id);
+                $webinar->name = $request->input('name');
+                $webinar->slug = $slug;
+                $webinar->user_id = Auth::id();
+//                $webinar->category_id = $category_id;
+                $webinar->link = $request->input('link');
+                $webinar->tags = $request->input('tag');
+                $webinar->date = $date;
+                $webinar->start_time = $start_time;
+                $webinar->end_time = $end_time;
+                $webinar->participants = $request->input('participants');
+                $webinar->cost = $cost;
+                $webinar->description = $request->input('description');
+                $webinar->speaker = $request->input('speaker');
+                $webinar->speaker_bio = $request->input('speaker_bio');
+
+                if ($request->hasFile('image')) {
+                    if ($request->file('image')->isValid()) {
+                        $path = $request->file('image')->store('');
+                        $webinar->image = 'images/'.$path;
+                    }
+                }
+
+                $webinar->save();
+
+                if($webinar)
+                {
+                    return redirect('webinar')->with('success','Webinar saved!');
+                }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     public function graphcallback(Request $request)
     {
         return redirect('webinar');

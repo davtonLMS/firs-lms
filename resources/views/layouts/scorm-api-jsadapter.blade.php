@@ -27,8 +27,8 @@ function LMSInitialize() {
 function LMSGetValue(key) {
 //...do your SCORM-compatible stuff
 
-    console.log("get key")
-    console.log(key)
+    // console.log("get key")
+    // console.log(key)
 
 
     if (!_isInitialized()) {
@@ -72,9 +72,8 @@ function LMSGetDiagnostic(errorCode) {
 }
 
 function LMSSetValue(key, value) {
-
-    console.log("Set Key: " + key);
-
+    console.log("Set Key: " + key + " Value: " + value);
+    console.log('\n')
     if (!_isInitialized()) {
         _setError(301);
         return false;
@@ -89,13 +88,15 @@ function LMSFinish() {
         _setError(301);
         return false;
     }
-    let _return = LMSCommit();
+    console.log('course is finished')
+    let status = 'end'
+    let _return = LMSCommit(status);
     setItem('Initialized', false);
     clearAll();
     return _return;
 }
 
-function LMSCommit() {
+function LMSCommit(status = '') {
 //...do your SCORM-compatible stuff
 
     let data = getAll();
@@ -113,7 +114,7 @@ function LMSCommit() {
     $.post({
       url: apiURL,
       async: false,
-      data: { data, userId: userId, courseId: courseId, session:session },
+      data: { data, userId: userId, courseId: courseId, session:session, status: status },
       success: res => {
         response = res;
       },

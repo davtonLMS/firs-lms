@@ -28,11 +28,13 @@
                                     </div>
 
                                     <div class="row mt-3 px-lg-4 px-2">
+
+                                        @foreach($webinars as $web)
                                         <div class="col-lg-6">
                                             <div data-filter-item data-filter-name="project management">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
+                                                        <div style="background-image: url({{ asset($web->webinar->image) }});
                                                                             height: 150px;
                                                                             width: 100%;
                                                                             background-size: cover;
@@ -41,85 +43,86 @@
                                                     </div>
 
                                                     <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1 font-weight-bold">Think Smart, Work Hard </p>
-                                                        <p class="text-muted small mb-1">22 Jul 2020</p>
+                                                        <p class="mb-1 font-weight-bold">{{ $web->webinar->name }} </p>
+                                                        <p class="text-muted small mb-1">{{ date('d M Y', strtotime($web->webinar->created_at)) }}</p>
 
                                                         <div class="mt-4">
-                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>
+                                                            <a href="{{ url('webinar/details/'.$web->webinar->slug) }}" class="btn btn-green font-12 px-3">View Details</a>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="col-lg-6">
-                                            <div data-filter-item data-filter-name="project management">
+                                        @endforeach
+{{--                                        <div class="col-lg-6">--}}
+{{--                                            <div data-filter-item data-filter-name="project management">--}}
 
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
+{{--                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">--}}
+{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">--}}
+{{--                                                        <div style="background-image: url(img/course_placeholder.jpg);--}}
+{{--                                                                            height: 150px;--}}
+{{--                                                                            width: 100%;--}}
+{{--                                                                            background-size: cover;--}}
+{{--                                                                            background-repeat: no-repeat">--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
 
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1 font-weight-bold">Maximizing Profits in 2020 </p>
-                                                        <p class="text-muted small mb-1">22 Jul 2020</p>
-                                                        <div class="mt-4">
-                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
+{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">--}}
+{{--                                                        <p class="mb-1 font-weight-bold">Maximizing Profits in 2020 </p>--}}
+{{--                                                        <p class="text-muted small mb-1">22 Jul 2020</p>--}}
+{{--                                                        <div class="mt-4">--}}
+{{--                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="col-lg-6">--}}
+{{--                                            <div data-filter-item data-filter-name="project management">--}}
+{{--                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">--}}
+{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">--}}
+{{--                                                        <div style="background-image: url(img/course_placeholder.jpg);--}}
+{{--                                                                            height: 150px;--}}
+{{--                                                                            width: 100%;--}}
+{{--                                                                            background-size: cover;--}}
+{{--                                                                            background-repeat: no-repeat">--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
 
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1 font-weight-bold">Think Smart, Work Hard </p>
-                                                        <p class="text-muted small mb-1">22 Jul 2020</p>
+{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">--}}
+{{--                                                        <p class="mb-1 font-weight-bold">Think Smart, Work Hard </p>--}}
+{{--                                                        <p class="text-muted small mb-1">22 Jul 2020</p>--}}
 
-                                                        <div class="mt-4">
-                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-lg-6">
-                                            <div data-filter-item data-filter-name="project management">
+{{--                                                        <div class="mt-4">--}}
+{{--                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                        <div class="col-lg-6">--}}
+{{--                                            <div data-filter-item data-filter-name="project management">--}}
 
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
+{{--                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">--}}
+{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">--}}
+{{--                                                        <div style="background-image: url(img/course_placeholder.jpg);--}}
+{{--                                                                            height: 150px;--}}
+{{--                                                                            width: 100%;--}}
+{{--                                                                            background-size: cover;--}}
+{{--                                                                            background-repeat: no-repeat">--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
 
-                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1 font-weight-bold">Maximizing Profits in 2020 </p>
-                                                        <p class="text-muted small mb-1">22 Jul 2020</p>
-                                                        <div class="mt-4">
-                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
+{{--                                                    <div class="col-lg-6" data-toggle="modal" data-target="#rate_course">--}}
+{{--                                                        <p class="mb-1 font-weight-bold">Maximizing Profits in 2020 </p>--}}
+{{--                                                        <p class="text-muted small mb-1">22 Jul 2020</p>--}}
+{{--                                                        <div class="mt-4">--}}
+{{--                                                            <a href="staff_webinar_detail.html" class="btn btn-green font-12 px-3">View Details</a>--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
                                     </div>
                                 </div>
                             </div>

@@ -216,7 +216,7 @@ class VerificationController extends Controller
                 $company->certificate = $request->input('certificate_type');
                 $company->employee_count = '';
                 $company->random = time().uniqid();
-                $company->logo = config('app.logo');
+                $company->logo = config('app.inlogo');
 
                 if ($request->hasFile('logo')) {
                     if ($request->file('logo')->isValid()) {

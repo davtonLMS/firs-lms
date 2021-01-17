@@ -851,6 +851,37 @@
 @if(isset($webinarpage) && $webinarpage == 'yes')
     <script>
         $(document).ready(function(){
+
+            $('.adminEditWebinar').click(function() {
+                var id = $(this).attr("data-id");
+                var name = $(this).attr("data-name");
+                var link = $(this).attr("data-link");
+                var date = $(this).attr("data-date");
+                var start_time = $(this).attr("data-start_time");
+                var end_time = $(this).attr("data-end_time");
+                var cost = $(this).attr("data-cost");
+                var participants = $(this).attr("data-participants");
+                var speaker = $(this).attr("data-speaker");
+                var speaker_bio = $(this).attr("data-speaker_bio");
+                var description = $(this).attr("data-description");
+
+
+
+                $('#web_id').val(id);
+                $('#web_name').val(name);
+                $('#web_link').val(link);
+                $('#web_date').val(date);
+                $('#web_start_time').val(start_time);
+                $('#web_end_time').val(end_time);
+                $('#web_cost').val(cost);
+                $('#web_participants').val(participants);
+                $('#web_speaker').val(speaker);
+                $('#web_speaker_bio').val(speaker_bio);
+                $('#web_description').val(description);
+                $('#editWebinar').modal('show');
+            });
+
+
             $('.chat-conversation').hide();
 
             function formatRepo (repo) {
@@ -1034,6 +1065,14 @@
             }
         })
 
+        var myUpload2 = new FileUploadWithPreview('myUploader2',{
+            text: {
+                chooseFile: 'Upload Webinar Cover',
+                browse: 'Upload',
+                selectedCount: 'files selected'
+            }
+        })
+
         $('input.cost').keyup(function(event) {
 
             // skip for arrow keys
@@ -1070,6 +1109,7 @@
                     ;
             });
         });
+
     </script>
 @endif
 

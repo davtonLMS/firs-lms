@@ -117,7 +117,9 @@ class Zoom
     {
 
         try {
-            $url = 'users/tobi@davtonlearn.com/webinars';
+            $user_email = 'tobi@davtonlearn.com';
+//            $user_email = 'oluwafemikorede@gmail.com';
+            $url = 'users/'.$user_email.'/webinars';
 
             $raw_startdatetime =  $webinar->date.' '.$webinar->start_time;
             $raw_enddatetime =  $webinar->date.' '.$webinar->end_time;

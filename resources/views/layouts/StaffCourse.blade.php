@@ -296,63 +296,81 @@
         })
     })
 </script>
-<script>
-    var barChartData = {
-        labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
-        datasets: [{
-            label: 'Course Completion',
-            backgroundColor: "#20A354",
-            borderColor: "#20A354",
-            borderWidth: 1,
-            data: [30, 19, 80, 50, 95]
-        }, {
-            label: 'Uncompleted Course ',
-            backgroundColor: "#E5E5E5",
-            borderColor: "#E5E5E5",
-            borderWidth: 1,
-            data: [
-                57, 79, 20, 47, 60,
-            ]
-        }]
 
-    };
+<script>
+    new Chart(document.getElementById("chartjs-2"), {
+        "type": "horizontalBar",
+        "data": {
+            "labels": ["January", "February", "March", "April", "May", "June", "July"],
+            "datasets": [{
+                "label": "My First Dataset",
+                "data": [65, 59, 80, 81, 56, 55, 40],
+                "fill": false,
+                "backgroundColor": ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)", "rgba(255, 205, 86, 0.2)", "rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(153, 102, 255, 0.2)", "rgba(201, 203, 207, 0.2)"],
+                "borderColor": ["rgb(255, 99, 132)", "rgb(255, 159, 64)", "rgb(255, 205, 86)", "rgb(75, 192, 192)", "rgb(54, 162, 235)", "rgb(153, 102, 255)", "rgb(201, 203, 207)"],
+                "borderWidth": 1
+            }]
+        },
+        "options": {
+            "scales": {
+                "xAxes": [{
+                    "ticks": {
+                        "beginAtZero": true
+                    }
+                }]
+            }
+        }
+    });
+</script>
+<script>
+    // var barChartData = {
+    //     // labels: ['Completed', 'Incomplete'],
+    //     datasets: [{
+    //         label: 'Completed Courses',
+    //         backgroundColor: "#20A354",
+    //         borderColor: "#20A354",
+    //         borderWidth: 5,
+    //         data: [3]
+    //     }, {
+    //         label: 'Incomplete Courses',
+    //         backgroundColor: "#E5E5E5",
+    //         borderColor: "#E5E5E5",
+    //         borderWidth: 5,
+    //         data: [7]
+    //     }]
+    //
+    // };
 
     var ctx = document.getElementById('overall_data');
 
     new Chart(ctx, {
-        type: 'bar',
-        data: barChartData,
+        type: 'horizontalBar',
+        data: {
+            labels: ["Complete", "Incomplete"],
+            datasets: [{
+                label: "",
+                data: [65, 59],
+                fill: false,
+                backgroundColor: ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)"],
+                borderColor: ["rgb(255, 99, 132)", "rgb(255, 159, 64)"],
+                borderWidth: 1
+            }]
+        },
         options: {
             scales: {
                 xAxes: [{
                     ticks: {
-                        fontSize: '11',
-                        fontColor: '#969da5'
-                    },
-                    gridLines: {
-                        color: 'rgba(0,0,0,0.05)',
-                        zeroLineColor: 'rgba(0,0,0,0.05)'
-                    },
-                    barThickness: 5,
-                    categoryPercentage: 0.2
-                }],
-                yAxes: [{
-                    ticks: {
                         beginAtZero: true
-                    },
-                    gridLines: {
-                        color: 'rgba(0,0,0,0.05)',
-                        zeroLineColor: '#6896f9'
                     }
-                }]
+                }],
+                // yAxes: [{
+                //     stacked: false
+                // }]
             },
             legend: {
-                display: false
-            },
-            animation: {
-                animateScale: true
-            }
-        }
+                        display: false
+                    },
+        },
     });
 
 </script>

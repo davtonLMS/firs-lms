@@ -151,6 +151,7 @@ Route::middleware(['auth','role'])->group(function () {
 
     Route::any('getconsent',  [WebinarController::class,'getconsent']);
     Route::post('webinar/add',  [WebinarController::class,'add']);
+    Route::post('webinar/edit',  [WebinarController::class,'edit']);
 
 
     //SETTINGS

@@ -52,6 +52,17 @@
                                             </div>
 
                                             <div class="form-row">
+                                                <div class="form-group col-sm-7">
+                                                    <label>Scorm Type</label>
+                                                    <select name="scorm_type_id" class="custom-select select2 font-14 w-100">
+                                                        @foreach($scorm_type as $sct)
+                                                            <option value="{{ $sct->id }}">{{ $sct->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-row">
                                                 <div class="form-group col-lg-11">
                                                     <input type="text" name="name" placeholder="Enter Course Title" class="form-control" value="{{ $course->name ?? '' }}" />
                                                 </div>
@@ -117,25 +128,25 @@
                                                 </div>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-12">
-                                                    <input type="number" value="{{ $course->quiz_attempt ?? '' }}" class="form-control" placeholder="Set Quiz Attempt e.g 3" name="quiz_attempt" min="1" max="3">
-                                                </div>
-                                            </div>
+{{--                                            <div class="form-group row">--}}
+{{--                                                <div class="col-sm-12">--}}
+{{--                                                    <input type="number" value="{{ $course->quiz_attempt ?? '' }}" class="form-control" placeholder="Set Quiz Attempt e.g 3" name="quiz_attempt" min="1" max="3">--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
                                             <div class="form-check mt-1">
-                                              <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free">
                                               <label class="form-check-labels weight-semi-bold font-16" for="sendall">
-                                                Enable Staff Self Enrollment
+                                                  <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free">
+                                                  Enable Staff Self Enrollment
                                               </label>
                                             </div>
 
-                                            <p class="weight-semi-bold mt-4">Set Course Features</p>
+{{--                                            <p class="weight-semi-bold mt-4">Set Course Features</p>--}}
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Enter total length of course videos in hours e.g 22" name="course_length" value="{{ $course->video_hours ?? '' }}" min="">
-                                                </div>
-                                            </div>
+{{--                                            <div class="form-group row">--}}
+{{--                                                <div class="col-sm-12">--}}
+{{--                                                    <input type="number" class="form-control" placeholder="Enter total length of course videos in hours e.g 22" name="course_length" value="{{ $course->video_hours ?? '' }}" min="">--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
 
                                             <div class="form-group ">
                                                 <label for="file-upload" class="custom-file-upload font-13">

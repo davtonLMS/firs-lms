@@ -215,26 +215,85 @@ class HrWebinarController extends Controller
                     }
 
 
-                    if(is_object($category)){
-                        switch ($medium){
-                            case 'zoom':
-                                CreateWebinarZoom::dispatch($webinar);
-                                session(['success'=>'Webinar Created']);
-                                return redirect('webinar');
-                                break;
-
-                            case 'microsoft-team':
-                                setcookie("webinar_id", $webinar->id, time() + 5);
-                                $team = new Microsoft();
-                                $team->authorizeToken();
-                                break;
-                        }
-                    }
+//                    if(is_object($category)){
+//                        switch ($medium){
+//                            case 'zoom':
+//                                CreateWebinarZoom::dispatch($webinar);
+//                                session(['success'=>'Webinar Created']);
+//                                return redirect('webinar');
+//                                break;
+//
+//                            case 'microsoft-team':
+//                                setcookie("webinar_id", $webinar->id, time() + 5);
+//                                $team = new Microsoft();
+//                                $team->authorizeToken();
+//                                break;
+//                        }
+//                    }
                 }
 
             } else {
                 session(['success'=>'Webinar Exists!']);
                 return redirect('hr/webinar');
+            }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function edit(Request $request)
+    {
+        try
+        {
+
+            $slug = Str::slug($request->input('name'));
+            $webinar_id = $request->input('webinar_id');
+
+            $date = date('Y-m-d', strtotime($request->input('date')));
+            $start_time = date('H:i:s', strtotime($request->input('start_time')));
+            $end_time = date('H:i:s', strtotime($request->input('end_time')));
+            $period = $start_time.' - '.$end_time;
+
+
+            if($request->input('free_webinar') == 'yes')
+            {
+                //get all hrs
+                $cost = 0;
+            } else {
+                $cost = $request->input('cost');
+            }
+
+
+
+            $webinar = Webinar::find($webinar_id);
+            $webinar->name = $request->input('name');
+            $webinar->slug = $slug;
+            $webinar->user_id = Auth::id();
+//                $webinar->category_id = $category_id;
+            $webinar->link = $request->input('link');
+            $webinar->tags = $request->input('tag');
+            $webinar->date = $date;
+            $webinar->start_time = $start_time;
+            $webinar->end_time = $end_time;
+            $webinar->participants = $request->input('participants');
+            $webinar->cost = $cost;
+            $webinar->description = $request->input('description');
+            $webinar->speaker = $request->input('speaker');
+            $webinar->speaker_bio = $request->input('speaker_bio');
+
+            if ($request->hasFile('image')) {
+                if ($request->file('image')->isValid()) {
+                    $path = $request->file('image')->store('');
+                    $webinar->image = 'images/'.$path;
+                }
+            }
+
+            $webinar->save();
+
+            if($webinar)
+            {
+                return redirect('hr/webinar')->with('success','Webinar saved!');
             }
 
         } catch (\Exception $e){
@@ -258,6 +317,38 @@ class HrWebinarController extends Controller
             $data['data'] = $users;
 
             return response()->json($data, 200);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function invitees(Request $request,$domain, string $webinar_slug)
+    {
+        try
+        {
+            $validator = Validator::make(['webinar_slug' => $webinar_slug], [
+                'webinar_slug' => 'required|string|exists:webinar,slug'
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",",$validator->messages()->all());
+                return redirect('hr/webinar')->with('error', $error_msg);
+            }
+
+            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+
+            if(!is_object($webinar))
+            {
+                return redirect('hr/webinar')->with('error','Medium record not found!');
+            }
+
+            $this->data['slug'] = $webinar_slug;
+            $this->data['regs'] = Webinar_hr::where('webinar_id',$webinar->id)
+                ->with('user')
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            return view('hr.webinar.hr_webinar_invitees')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -473,43 +564,4 @@ class HrWebinarController extends Controller
         }
     }
 
-//    public function index(Request $request)
-//    {
-//        try {
-//            $this->data['company'] = $company = $request->tenant;
-//
-//            $this->data['webinars'] = Webinar::where('company_id',$company->id)
-//                ->paginate($this->page_count);
-//
-//            $this->data['webinar_page'] = 'yes';
-//            return view('hr.webinar.webinar')->with($this->data);
-//        } catch (\Exception $e){
-//            throw new PageException($e);
-//        }
-//
-//    }
-//
-//    public function save(Request $request)
-//    {
-//        try {
-//
-//
-//
-//        } catch (\Exception $e){
-//            throw new PageException($e);
-//        }
-//
-//    }
-//
-//    public function report(Request $request)
-//    {
-//        try {
-//            $this->data['company'] = $company = $request->tenant;
-//
-//            return view('hr.dashboard.hrdashboard')->with($this->data);
-//        } catch (\Exception $e){
-//            throw new PageException($e);
-//        }
-//
-//    }
 }

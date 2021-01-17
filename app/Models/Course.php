@@ -39,6 +39,11 @@ class Course extends Model implements Auditable{
         return $this->belongsTo('App\Models\Course_type', 'course_type_id');
     }
 
+    public function scorm_type()
+    {
+        return $this->belongsTo('App\Models\Scorm_type', 'scorm_type_id');
+    }
+
     protected static function boot()
     {
         parent::boot();

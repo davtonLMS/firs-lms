@@ -59,6 +59,7 @@ return [
     'asset_url' => env('ASSET_URL', 'https://davtonlms.com'),
 
     'logo' => 'site/assets/img/davtonn.png',
+    'inlogo' => 'admin/img/logo.svg',
 
     /*
     |--------------------------------------------------------------------------

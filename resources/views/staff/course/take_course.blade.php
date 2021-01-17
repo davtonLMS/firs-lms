@@ -1,4 +1,4 @@
-@extends('layouts.StaffCourse')
+`@extends('layouts.StaffCourse')
 @section('content')
     <!-- Page Content  -->
     <div id="content">

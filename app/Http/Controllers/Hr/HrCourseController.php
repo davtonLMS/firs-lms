@@ -18,10 +18,14 @@ use App\Models\Learning_path_staff;
 use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Role;
+use App\Models\Scorm_type;
+use App\Models\Status;
 use App\Models\Topic;
 use App\Models\Resource;
 use App\Models\Videotype;
 use App\User;
+
+use Validator;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -59,6 +63,7 @@ class HrCourseController extends Controller
                 ->has('course')
                 ->has('company')
                 ->groupBy('course_id')
+                ->orderBy('id','desc')
                 ->paginate($this->page_count);
 
             $this->data['course_page'] = 'yes';
@@ -109,7 +114,7 @@ class HrCourseController extends Controller
 
             $this->data['course_staff'] = 'yes';
 
-            $type_self_id = Course_assignment_type::getId('self-enrolled');
+            $type_self_id = Course_assignment_type::getId('self-enrollment');
             $type_department_id = Course_assignment_type::getId('department');
             $type_group_id = Course_assignment_type::getId('group');
             $type_allstaff_id = Course_assignment_type::getId('all-staff');
@@ -117,8 +122,8 @@ class HrCourseController extends Controller
 
             $this->data['requested_course'] = Course_request::where('user_id',$user_id)
                 ->where('company_id',$company->id)
-                ->whereNull('status')
-                ->paginate($this->page_count);
+                ->whereNull('status_id')
+                ->get();
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->has('course')
@@ -134,8 +139,20 @@ class HrCourseController extends Controller
                 ->where('course_assignment_type_id',$type_self_id)
                 ->paginate($this->page_count);
 
+
+//            $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
+//                ->with('course')
+//                ->where('course_assignment_type_id',$type_self_id)
+//                ->dd();
+
+//            dd($this->data['self_enrolled_courses']);
+
+
+
             $this->data['completed_course'] = Course_user::where('user_id',$user_id)
+                ->with('course')
                 ->where('company_id',$company->id)
+                ->where('status_id',Status::getId('complete','course'))
                 ->paginate($this->page_count);
 
             return view('hr.course.hr_staff_courses')->with($this->data);
@@ -228,6 +245,7 @@ class HrCourseController extends Controller
 
             $this->data['save_url'] = 'hr/course/addscorm';
 
+            $this->data['scorm_type'] = Scorm_type::all();
             $this->data['category'] = Category::where('group','course')
                 ->where('company_id',$company->id)
                 ->get();
@@ -285,12 +303,13 @@ class HrCourseController extends Controller
             $course->name = $request->input('name');
             $course->slug = $slug;
             $course->course_type_id = Course_type::getId('scorm');
+            $course->scorm_type_id = $request->input('scorm_type_id');
             $course->company_id = $company->id;
             $course->category_id = $request->input('category_id');
             $course->synopsis = $request->input('synopsis');
             $course->description = $request->input('description');
             $course->retake = $request->input('retake');
-            $course->quiz_attempt = $request->input('quiz_attempt');
+//            $course->quiz_attempt = $request->input('quiz_attempt');
             $course->passmark = $request->input('passmark');
             $course->staff_enrollment = $request->input('staff_enrollment');
             $course->video_hours = $request->input('course_length');
@@ -617,21 +636,92 @@ class HrCourseController extends Controller
             $this->data['modules'] = Module::where('course_id',$course_id)->paginate($this->page_count);
             $this->data['course'] = $course = Course::find($course_id);
 
-            if(isset($_POST) && !empty($_POST)){
+            $this->data['course_id'] = $course->id;
+
+            $this->data['scorm_module'] = false;
+
+            if(is_object($course->scorm_type)){
+                if($course->scorm_type->slug =='module') {
+                    $this->data['scorm_module'] = true;
+                }
+            }
+
+            return view('hr.course.hr_course_modules')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function addModule(Request $request, $domain, $course_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            $course = Course::find($course_id);
+
+
+            $slug = Str::slug($request->input('name')).time();
+
+            $scorm_zip = '';
+
+                if(is_object($course->scorm_type)){
+                    if($course->scorm_type->slug =='module') {
+                        if ($request->hasFile('zipfile')) {
+
+                            if ($request->file('zipfile')->isValid()) {
+                                $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
+                                $scorm_zip = 'scorm_zip/'.$zippath;
+
+                                $zip = new ZipArchive;
+                                $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                                $zip->open($zip_file);
+
+                                $xml_exist = false;
+                                for( $i = 0; $i < $zip->numFiles; $i++ ){
+                                    $stat = $zip->statIndex( $i );
+                                    if(basename( $stat['name']) == 'imsmanifest.xml')
+                                    {
+                                        $xml_exist = true;
+                                    }
+                                }
+
+                                if ($xml_exist == false) {
+                                    //delete zip folder
+                                    unlink($zippath);
+                                    return back()->with('error','zip file is not a valid scorm package');
+                                }
+
+                                $zip = new ZipArchive;
+                                $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                                if ($zip->open($zip_file) === TRUE) {
+                                    $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
+                                    $zip->extractTo($unzip_path);
+                                    $zip->close();
+                                }
+
+                            }
+
+                        }
+
+                    }
+                }
+
                 $module = new Module();
                 $module->course_id = $course_id;
                 $module->name = $request->input('name');
-                $module->slug = Str::slug($request->input('name'));
+                $module->slug = $slug;
                 $module->position = $request->input('position');
+                $module->zippath = $scorm_zip;
                 $module->save();
 
                 if($module){
                     session(['success'=>'Module added']);
                     return back();
                 }
-            }
+//            }
 
-            return view('hr.course.hr_course_modules')->with($this->data);
+//            return view('hr.course.hr_course_modules')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -869,6 +959,53 @@ class HrCourseController extends Controller
             }
 
             return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function approveStaffCourseRequest(Request $request, $domain, $course_request_id)
+    {
+        try {
+            $validator = Validator::make(['course_request_id' => $course_request_id], [
+                'course_request_id' => 'required|integer|exists:course_request,id'
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",",$validator->messages()->all());
+                return redirect('hr/staff')->with('error', $error_msg);
+            }
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $course_request = Course_request::find($course_request_id);
+
+            //update $course_request
+            $course_request->status_id = Status::getId('approved','course');
+            $course_request->save();
+
+            $is_exist = Course_user::where('user_id',$course_request->user_id)
+                ->where('course_id',$course_request->course_id)
+                ->where('company_id',$company->id)
+                ->first();
+
+            if(is_object($is_exist)){
+                return back()->with('error','Staff already attached to course!');
+            }
+
+            $staff = User::find($course_request->user_id);
+
+            $course_user = new Course_user();
+            $course_user->user_id = $course_request->user_id;
+            $course_user->course_id = $course_request->course_id;
+            $course_user->company_id = $company->id;
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+            $course_user->department_id = $staff->department_id;
+            $course_user->save();
+
+            return back()->with('success','Staff attached to course');
 
         } catch (\Exception $e){
             throw new PageException($e);

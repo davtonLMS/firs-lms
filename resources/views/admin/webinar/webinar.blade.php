@@ -88,10 +88,24 @@
                                     <td >{{ $web->participants }}</td>
                                     <td >{{ date('Y-m-d', strtotime($web->created_at)) }}</td>
                                     <td style="min-width: 100px">
-                                        <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline" data-toggle="modal" data-target="#webinar">Edit Detail</button>
+                                        <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline adminEditWebinar"
+                                                data-id="{{ $web->id }}"
+                                                data-name="{{ $web->name }}"
+                                                data-link="{{ $web->link }}"
+                                                data-date="{{ $web->date }}"
+                                                data-start_time="{{ $web->start_time }}"
+                                                data-end_time="{{ $web->end_time }}"
+                                                data-cost="{{ $web->cost }}"
+                                                data-participants="{{ $web->participants }}"
+                                                data-speaker="{{ $web->speaker }}"
+                                                data-speaker_bio="{{ $web->speaker_bio }}"
+                                                data-description="{{ $web->description }}"
+                                        >Edit Detail</button>
                                         <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             <i class="fa fa-caret-down"></i>
                                         </a>
+
+
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                             <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#webinar">Edit</a>
                                             <a class="dropdown-item font-12" href="{{ url('webinar/registrants/'.$web->slug) }}">View Registrants</a>
@@ -121,220 +135,202 @@
         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                 <form action="{{ url('webinar/add') }}" method="post" class="modal-content" enctype="multipart/form-data">
                     @csrf
-                <div class="modal-header">
+                    <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Create Webinar</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
-                <div class="modal-body">
-                    <div class="form-row">
-                        <div class="form-group col-lg-9 select2-webinar">
-                            <select class="create-webinars w-100 contact check1" name="hr[]" id="select-contact" multiple="multiple">
-                                @foreach($hr as $item)
-                                    <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-group col-lg-3">
-                            <div class="custom-control custom-checkbox mt-2">
-                                <input type="checkbox" name="send_to_all" value="yes" class="custom-control-input" id="check1">
-                                <label class="custom-control-label" for="check1">Send to all HRs</label><br >
-                            </div>
-                        </div>
-                        <div class="form-group col-lg-9 select2-cat">
-                            <input name="tag" type="text" placeholder="Tag" class="form-control">
-                        </div>
-                        <div class="form-group col-lg-5">
-                            <input name="name" id="departmentModalInput" type="text" placeholder="Webinar Title" class="form-control">
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <input id="departmentModalInput" type="text" name="link" placeholder="Webinar Link" class="form-control">
-                        </div>
-                        <div class="form-group col-lg-3">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="medium" id="exampleRadios1" value="zoom" checked>
-                                <label class="form-check-label" for="exampleRadios1">
-                                    Zoom
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="medium" id="exampleRadios2" value="microsoft-team">
-                                <label class="form-check-label" for="exampleRadios2">
-                                    Microsoft Teams
-                                </label>
-                            </div>
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <input id="departmentModalInput" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <input id="departmentModalInput" type="time" name="start_time" placeholder="Webinar Start Time" class="form-control" required>
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <input id="departmentModalInput" type="time" name="end_time" placeholder="Webinar End Time" class="form-control" required>
-                        </div>
-                        <div class="form-group col-lg-6">
-                            <div class="input-group mb-3 col-sm-12 px-0">
-                                <input id="departmentModalInput" type="number" name="participants" placeholder="Maximum Number of Participant" class="form-control w-100 mb-3">
-
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text">&#x20A6;</span>
-                                </div>
-                                <input type="text" class="form-control cost check2" name="cost" placeholder="Price per user" aria-label="Amount (to the nearest naira)">
-                                <div class="input-group-append">
-                                    <span class="input-group-text">.00</span>
-                                </div>
-
-                                <div class="custom-control custom-checkbox mt-2 ml-2">
-                                    <input type="checkbox" name="free_webinar" value="yes" class="custom-control-input" id="check2">
-                                    <label class="custom-control-label" for="check2">Free Webinar</label><br >
-                                </div>
-                            </div>
-                            <textarea name="description" id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control" rows="5" required></textarea>
-                        </div>
-                        <div class="form-group col-lg-6">
-                            <div class="custom-file-container" data-upload-id="myUploader">
-
-                                <label class="custom-file-container__custom-file" >
-                                    <input type="hidden" name="MAX_FILE_SIZE" value="10485760" />
-                                    <input type="file" name="image" class="custom-file-container__custom-file__custom-file-input" accept="*" required>
-                                    <span class="custom-file-container__custom-file__custom-file-control"></span>
-                                </label>
-
-                                <div class="col--5 custom-file-container__image-preview">
-                                    <label>
-                                        <a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image">
-                                            <img src="{{ asset('admin/img/close-button.svg') }}" class="img-fluid" style="width: 22px;" />
-                                        </a>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-group col-lg-6">
-                            <div class="input-group mb-3 col-sm-12 px-0">
-                                <input id="departmentModalInput" name="speaker" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
-                            </div>
-                        </div>
-                        <div class="form-group col-lg-6">
-                            <textarea name="speaker_bio" id="departmentModalInput" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-3 ml-auto mx-0">
-                            <button type="submit" class="btn btn-success btn-block">Create</button>
-                        </div>
-                    </div>
-            </form>
-        </div>
-    </div>
-    </div>
-
-    <!-- Edit Webinar Modal -->
-    <div class="modal fade" id="webinar" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Webinar Detail</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
-                </div>
-                <div class="modal-body">
-                    <form>
+                    <div class="modal-body">
                         <div class="form-row">
                             <div class="form-group col-lg-9 select2-webinar">
-                                <label>Invite List</label>
-                                <select class="webinar w-100 view contact2 check3" name="state" id="select-contact" multiple="multiple" style="height: 100px">
-                                    <option></option>
+                                <select class="create-webinars w-100 contact check1" name="hr[]" id="select-contact" multiple="multiple">
+                                    @foreach($hr as $item)
+                                        <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
+                                    @endforeach
                                 </select>
                             </div>
                             <div class="form-group col-lg-3">
-                                <div class="custom-control custom-checkbox mt-4 pt-3">
-                                    <input type="checkbox" class="custom-control-input view" id="check3">
-                                    <label class="custom-control-label" for="check3">Send to all HRs</label><br >
+                                <div class="custom-control custom-checkbox mt-2">
+                                    <input type="checkbox" name="send_to_all" value="yes" class="custom-control-input" id="check1">
+                                    <label class="custom-control-label" for="check1">Send to all HRs</label><br >
                                 </div>
                             </div>
+                            <div class="form-group col-lg-9 select2-cat">
+                                <input name="tag" type="text" placeholder="Tag" class="form-control">
+                            </div>
                             <div class="form-group col-lg-5">
-                                <label>Webinar Title</label>
-                                <input id="departmentModalInput" type="text" placeholder="Webinar Title" class="form-control view">
+                                <input name="name" id="departmentModalInput" type="text" placeholder="Webinar Title" class="form-control">
                             </div>
                             <div class="form-group col-lg-4">
-                                <label>Webinar Link</label>
-                                <input id="departmentModalInput" type="text" placeholder="Webinar Link" class="form-control view">
+                                <input id="departmentModalInput" type="text" name="link" placeholder="Webinar Link" class="form-control">
                             </div>
                             <div class="form-group col-lg-3">
-                                <label>Webinar Channel</label>
                                 <div class="form-check">
-                                    <input class="form-check-input view" type="radio" name="exampleRadios" id="exampleRadios1" value="option1" checked>
+                                    <input class="form-check-input" type="radio" name="medium" id="exampleRadios1" value="zoom" checked>
                                     <label class="form-check-label" for="exampleRadios1">
                                         Zoom
                                     </label>
                                 </div>
                                 <div class="form-check">
-                                    <input class="form-check-input view" type="radio" name="exampleRadios" id="exampleRadios2" value="option2">
+                                    <input class="form-check-input" type="radio" name="medium" id="exampleRadios2" value="microsoft-team">
                                     <label class="form-check-label" for="exampleRadios2">
                                         Microsoft Teams
                                     </label>
                                 </div>
                             </div>
-                            <div class="form-group col-lg-6">
-                                <label>Webinar Date</label>
-                                <input id="departmentModalInput" type="text" placeholder="Webinar Date" class="form-control view">
+                            <div class="form-group col-lg-4">
+                                <input id="departmentModalInput" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
+                            </div>
+                            <div class="form-group col-lg-4">
+                                <input id="departmentModalInput" type="time" name="start_time" placeholder="Webinar Start Time" class="form-control" required>
+                            </div>
+                            <div class="form-group col-lg-4">
+                                <input id="departmentModalInput" type="time" name="end_time" placeholder="Webinar End Time" class="form-control" required>
                             </div>
                             <div class="form-group col-lg-6">
-                                <label>Webinar Time</label>
-                                <input id="departmentModalInput" type="text" placeholder="Webinar Time" class="form-control view">
-                            </div>
-                            <div class="form-group col-lg-6">
-
-                                <label>Maximum Number of Participant</label>
-                                <input id="departmentModalInput" type="text" placeholder="Maximum Number of Participant" class="form-control w-100 mb-3 view">
-
-                                <label>Price per User</label>
                                 <div class="input-group mb-3 col-sm-12 px-0">
+                                    <input id="departmentModalInput" type="number" name="participants" placeholder="Maximum Number of Participant" class="form-control w-100 mb-3">
+
                                     <div class="input-group-prepend">
                                         <span class="input-group-text">&#x20A6;</span>
                                     </div>
-                                    <input type="text" class="form-control cost2 view check4" placeholder="Price per user" aria-label="Amount (to the nearest naira)">
+                                    <input type="text" class="form-control cost check2" name="cost" placeholder="Price per user" aria-label="Amount (to the nearest naira)">
                                     <div class="input-group-append">
                                         <span class="input-group-text">.00</span>
                                     </div>
 
-                                    <div class="custom-control custom-checkbox  mt-2 ml-2">
-                                        <input type="checkbox" class="custom-control-input view" id="check4">
-                                        <label class="custom-control-label" for="check4">Free Webinar</label><br >
+                                    <div class="custom-control custom-checkbox mt-2 ml-2">
+                                        <input type="checkbox" name="free_webinar" value="yes" class="custom-control-input" id="check2">
+                                        <label class="custom-control-label" for="check2">Free Webinar</label><br >
                                     </div>
                                 </div>
-
-                                <label>Webinar Description</label>
-                                <textarea name="description" id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control view" rows="6"></textarea>
+                                <textarea name="description" id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control" rows="5" required></textarea>
                             </div>
                             <div class="form-group col-lg-6">
-                                <label>Cover Image</label>
-                                <div class="custom-file-container" data-upload-id="myUploaderUpdate">
+                                <div class="custom-file-container" data-upload-id="myUploader">
 
                                     <label class="custom-file-container__custom-file" >
                                         <input type="hidden" name="MAX_FILE_SIZE" value="10485760" />
-                                        <input type="file" class="view custom-file-container__custom-file__custom-file-input" accept="*">
+                                        <input type="file" name="image" class="custom-file-container__custom-file__custom-file-input" accept="*" required>
                                         <span class="custom-file-container__custom-file__custom-file-control"></span>
                                     </label>
 
                                     <div class="col--5 custom-file-container__image-preview">
-                                        <label><a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image"><img src="img/close-button.svg" class="img-fluid" style="width: 22px;" /></a></label>
+                                        <label>
+                                            <a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image">
+                                                <img src="{{ asset('admin/img/close-button.svg') }}" class="img-fluid" style="width: 22px;" />
+                                            </a>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
+                            <div class="form-group col-lg-6">
+                                <div class="input-group mb-3 col-sm-12 px-0">
+                                    <input id="departmentModalInput" name="speaker" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
+                                </div>
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <textarea name="speaker_bio" id="departmentModalInput" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
+                            </div>
                         </div>
                         <div class="row">
-                            <div class="col-lg-3 ml-auto mx-0" id="edit">
-                                <button type="button" class="btn btn-success btn-block">Edit</button>
+                            <div class="col-lg-3 ml-auto mx-0">
+                                <button type="submit" class="btn btn-success btn-block">Create</button>
                             </div>
-                            <div class="col-lg-3 ml-auto mx-0" id="submit" style="display: none;">
-                                <button type="button" class="btn btn-success btn-block">Submit</button>
+                        </div>
+                    </div>
+                </form>
+        </div>
+    </div>
+{{--    </div>--}}
+
+    <!-- Edit Webinar Modal -->
+    <div class="modal fade" id="editWebinar" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+            <form action="{{ url('webinar/edit') }}" method="post" class="modal-content" enctype="multipart/form-data">
+                        @csrf
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Edit Webinar</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-row">
+                                <div class="form-group col-lg-6 select2-cat">
+                                    <input name="tag" type="text" placeholder="Tag" class="form-control" id="web_tag">
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <input name="webinar_id" id="web_id" type="hidden"  >
+                                    <input name="name" id="web_name" type="text" placeholder="Webinar Title" class="form-control">
+                                </div>
+                                <div class="form-group col-lg-12">
+                                    <input id="departmentModalInput" type="text" id="web_link" name="link" placeholder="Webinar Link" class="form-control">
+                                </div>
+
+                                <div class="form-group col-lg-4">
+                                    <input id="web_date" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <input id="web_start_time" type="time" name="start_time" placeholder="Webinar Start Time" class="form-control" required>
+                                </div>
+                                <div class="form-group col-lg-4">
+                                    <input id="web_end_time" type="time" name="end_time" placeholder="Webinar End Time" class="form-control" required>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <div class="input-group mb-3 col-sm-12 px-0">
+                                        <input id="web_participants" type="number" name="participants" placeholder="Maximum Number of Participant" class="form-control w-100 mb-3">
+
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text">&#x20A6;</span>
+                                        </div>
+                                        <input type="text" id="web_cost" class="form-control cost check2" name="cost" placeholder="Price per user" aria-label="Amount (to the nearest naira)">
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">.00</span>
+                                        </div>
+
+                                        <div class="custom-control custom-checkbox mt-2 ml-2">
+                                            <input type="checkbox" name="free_webinar" value="yes" class="custom-control-input" id="check2">
+                                            <label class="custom-control-label" for="check2">Free Webinar</label><br >
+                                        </div>
+                                    </div>
+                                    <textarea name="description" id="web_description" type="text" placeholder="Description about webinar" class="form-control" rows="5" required></textarea>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <div class="custom-file-container" data-upload-id="myUploader2">
+
+                                        <label class="custom-file-container__custom-file" >
+                                            <input type="hidden" name="MAX_FILE_SIZE" value="10485760" />
+                                            <input type="file" name="image" class="custom-file-container__custom-file__custom-file-input" accept="*" required>
+                                            <span class="custom-file-container__custom-file__custom-file-control"></span>
+                                        </label>
+
+                                        <div class="col--5 custom-file-container__image-preview">
+                                            <label>
+                                                <a href="javascript:void(0)" class="custom-file-container__image-clear" title="Clear Image">
+                                                    <img src="{{ asset('admin/img/close-button.svg') }}" class="img-fluid" style="width: 22px;" />
+                                                </a>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <div class="input-group mb-3 col-sm-12 px-0">
+                                        <input id="web_speaker" name="speaker" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
+                                    </div>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <textarea name="speaker_bio" id="web_speaker_bio" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-3 ml-auto mx-0">
+                                    <button type="submit" class="btn btn-success btn-block">Save</button>
+                                </div>
                             </div>
                         </div>
                     </form>
-                </div>
-            </div>
         </div>
     </div>
     <!-- Webinar Modal End -->

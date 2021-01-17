@@ -35,17 +35,37 @@
 
 {{--                        </div>--}}
 
-                        <div class="col-md-12">
+                        @if(isset($module_page) && $module_page == true)
+                        <div class="col-lg-3 mx-auto">
+                            <div id="accordionExample" class="accordion shadow">
+
+                                        <div class="card">
+                                                <ul class="list-unstyled px-4 py-2">
+                                                    @foreach($modules as $mod)
+                                                    <li class="py-2 border-bottom">
+                                                        <a href="{{ url('sf/course/playscorm/'.$course->slug.'?m='.$mod->slug) }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                            <i class="fa fa-play mr-3"></i>
+                                                            <span>{{ $mod->name }}</span>
+                                                        </a>
+                                                    </li>
+                                                    @endforeach
+                                                </ul>
+                                        </div>
+
+                            </div>
+                        </div>
+                        @endif
+
+                        <div class="@if(isset($module_page) && $module_page == true) col-md-9 @else col-md-12 @endif">
                             <div class="px-1 mt-3">
                                 <div>
                                     <div class="">
-{{--                                        <iframe class="vid-player" src="https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>--}}
-                                        <iframe src="{{ $scorm_link }}"  width="100%" height="400" title="W3Schools Free Online Web Tutorials"></iframe>
+                                        <iframe src="{{ $scorm_link }}"  width="100%" height="400"></iframe>
                                     </div>
 
-                                    <h6 class="mt-4 text-dark">{{ $course->name }} </h6>
+                                    <h6 class="mt-4 text-dark">{{ $course_name }} </h6>
 
-                                    <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($course->created_at)) }}</p>
+                                    <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($created_at)) }}</p>
                                     <div class="d-flex flex-column flex-lg-row mt-4">
                                         <div class="col-lg-2">
                                             <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />
@@ -56,15 +76,9 @@
                                                 <div class="form-group col-lg-12 mb-0">
                                                     <div class="form-group">
                                                         <div id="comments-container"></div>
-{{--                                                        <input type="text" class="form-control rounded-0 comment_input" id="" placeholder="Add pubilc comment...">--}}
                                                     </div>
                                                 </div>
                                             </div>
-
-{{--                                            <div class="mb-4 text-right">--}}
-{{--                                                <button class="btn btn-outline--green font-12 my-2 md-btn-block px-5 text-uppercase ">Cancel</button>--}}
-{{--                                                <button class="btn btn-green font-12 px-4 text-uppercase ml-lg-3 my-2 md-btn-block">Comment</button>--}}
-{{--                                            </div>--}}
                                         </div>
                                     </div>
 

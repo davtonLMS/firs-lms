@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
 use App\Models\Course_assignment_type;
+use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Role;
@@ -48,6 +49,11 @@ class SfDashboardController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
+                ->with('course')
+                ->count();
+
+
+            $this->data['requested_course'] = Course_request::where('user_id',$user_id)
                 ->with('course')
                 ->count();
 

@@ -85,7 +85,9 @@
                                             <th class="text-dark text-center">#</th>
                                             <th class="text-dark select-filter">Module name</th>
                                             <th class="text-dark">Position</th>
+                                            @if(!$scorm_module)
                                             <th class="text-dark select-filter">No. of Topics</th>
+                                            @endif
                                             <th class="text-dark">Created On</th>
                                             <th class="text-dark" style="min-width: 100px">Action</th>
                                         </tr>
@@ -96,11 +98,13 @@
                                         <td class="text-dark text-center">{{ $i }}</td>
                                         <td class="text-dark ">{{ $mod->name }}</td>
                                         <td class="text-dark ">{{ $mod->position }}</td>
+                                        @if(!$scorm_module)
                                         <td class="text-dark ">
                                             @if(is_object($mod->topics))
                                                 {{ $mod->topics->count() }}
                                             @endif
                                         </td>
+                                        @endif
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($mod->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
                                             <a href="#" data-toggle="modal" data-target="#edit_module" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>
@@ -108,9 +112,11 @@
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12" href="{{ url('hr/course/modules/topics/'.$mod->id) }}">View Topics</a>
+                                                @if(!$scorm_module)
+                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/modules/topics/'.$mod->id) }}">View Topics</a>
+                                                @endif
                                                 <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_module">Edit</a>
-                                                <a class="dropdown-item font-12" href="">Delete</a>
+                                                <a class="dropdown-item font-12" href="{{ url('delete/module/'.$mod->id) }}" onclick="return confirm('Are you sure?')">Delete</a>
                                             </div>
                                         </td>
                                     </tr>
@@ -139,7 +145,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="" method="post">
+                            <form action="{{ url('hr/course/addmodule/'.$course_id) }}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
@@ -149,6 +155,14 @@
                                         <label><small>Enter order number</small></label>
                                         <input name="position" type="number" value="0" min="1" class="form-control" placeholder="">
                                     </div>
+
+                                    @if($scorm_module)
+                                        <div class="form-group col-lg-12">
+                                            <label><small>Upload Scorm Zip</small></label>
+                                            <input name="zipfile" type="file" class="form-control" >
+                                        </div>
+                                    @endif
+
                                 </div>
                                 <div class="row mt-5">
                                     <div class="col-lg-3 ml-auto mx-0">
