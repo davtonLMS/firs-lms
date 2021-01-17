@@ -1,6 +1,6 @@
 @extends('layouts.StaffCourse')
 @section('content')
-    <!-- Page Content  1-->
+    <!-- Page Content 1 1-->
     <div id="content">
 
 
