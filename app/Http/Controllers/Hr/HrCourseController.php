@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Import\ExcelImport;
+use App\Jobs\SendEmail;
 use App\Models\Category;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
@@ -11,12 +13,17 @@ use App\Models\Course_company;
 use App\Models\Course_request;
 use App\Models\Course_type;
 use App\Models\Course_user;
+use App\Models\Emailcontent;
+use App\Models\Gender;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
 use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
+use App\Models\Mail;
 use App\Models\Module;
 use App\Models\Quiz;
+use App\Models\Option;
+use App\Models\Question;
 use App\Models\Role;
 use App\Models\Scorm_type;
 use App\Models\Status;
@@ -25,6 +32,8 @@ use App\Models\Resource;
 use App\Models\Videotype;
 use App\User;
 
+use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 use Validator;
 
 use Carbon\CarbonImmutable;
@@ -40,7 +49,7 @@ class HrCourseController extends Controller
      *
      * @return void
      */
-    protected $page_count = 30;
+    protected $page_count = 20;
     protected $data = array();
     public function __construct()
     {
@@ -189,6 +198,7 @@ class HrCourseController extends Controller
                     $course->name = $request->input('name');
                     $course->company_id = $company->id;
                     $course->slug = $slug;
+                    $course->course_type_id = Course_type::getId('non-scorm');
                     $course->category_id = $request->input('category_id');
                     $course->synopsis = $request->input('synopsis');
                     $course->description = $request->input('description');
@@ -333,6 +343,13 @@ class HrCourseController extends Controller
                     $zip->extractTo($unzip_path);
                     $zip->close();
                 }
+
+
+                //add quiz record
+                $quiz = new Quiz();
+                $quiz->course_id = $course->id;
+                $quiz->name = 'Quiz: '.$course->name;
+                $quiz->save();
 
                 //add to course company
                 $course_company = new Course_company();
@@ -595,7 +612,9 @@ class HrCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['course_id'] = $course_id;
-            $this->data['quiz'] = Quiz::where('course_id', $course_id)->paginate($this->page_count);
+            $this->data['quiz'] = Quiz::where('course_id', $course_id)
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
             if(!is_object($this->data['quiz'])){
                 session(['error'=>'Course does not exist!']);
                 return redirect('hr/courses');
@@ -617,12 +636,243 @@ class HrCourseController extends Controller
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['modules'] = $course->modules;
 
-//            if(!is_object($this->data['quiz'])){
-//                session(['error'=>'Course does not exist!']);
-//                return redirect('hr/courses');
-//            }
-
             return view('hr.course.hr_course_addquiz')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function addBatchQuiz(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Quizzes';
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::find($course_id);
+            $this->data['modules'] = $course->modules;
+
+            return view('hr.course.hr_course_addBatchQuiz')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function uploadBatchQuiz(Request $request, $domain, $course_id)
+    {
+        try {
+
+            $company = $request->tenant;
+//            $course = Course::find($course_id);
+
+            $quiz = new Quiz();
+            $quiz->course_id = $course_id;
+
+            if($request->input('section') =='course')
+            {
+                $course = Course::find($course_id);
+                $quiz->name = "Quiz: ".$course->name;
+            } else {
+                //quiz is a module
+                $module = Module::find($request->input('section'));
+                $quiz->module_id = $request->input('section');
+                $quiz->name = "Module Quiz: ".$module->name;
+            }
+
+            $quiz->duration = $request->input('duration') ?? 0;
+            $quiz->save();
+            $quiz_id = $quiz->id;
+
+
+            if($request->hasFile('excel')){
+
+                $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
+
+                if(is_array($rows[0])){
+                    $i=0; foreach ($rows[0] as $item) {
+                        # code...
+                        if($i > 0){
+
+                            $questionString = $item[1];
+                            $option_a = $item[2];
+                            $option_b  = $item[3];
+                            $option_c = $item[4];
+                            $option_d = $item[5];
+                            $answer = $item[6];
+
+                            if(!is_null($questionString))
+                            {
+                                //add question
+                                $question = new Question();
+                                $question->quiz_id = $quiz_id;
+                                $question->question = $questionString;
+                                $question->save();
+
+                                //save the options
+                                $inputdata = [
+                                    [
+                                        'question_id'=>$question->id,
+                                        'key'=> 'option_a',
+                                        'value'=>$option_a,
+                                        'created_at'=>date('Y-m-d h:i:s'),
+                                        'updated_at'=>date('Y-m-d h:i:s'),
+                                    ],
+
+                                    [
+                                        'question_id'=>$question->id,
+                                        'key'=> 'option_b',
+                                        'value'=>$option_b,
+                                        'created_at'=>date('Y-m-d h:i:s'),
+                                        'updated_at'=>date('Y-m-d h:i:s'),
+                                    ],
+
+                                    [
+                                        'question_id'=>$question->id,
+                                        'key'=> 'option_c',
+                                        'value'=>$option_c,
+                                        'created_at'=>date('Y-m-d h:i:s'),
+                                        'updated_at'=>date('Y-m-d h:i:s'),
+                                    ],
+
+                                    [
+                                        'question_id'=>$question->id,
+                                        'key'=> 'option_d',
+                                        'value'=>$option_d,
+                                        'created_at'=>date('Y-m-d h:i:s'),
+                                        'updated_at'=>date('Y-m-d h:i:s'),
+                                    ],
+
+                                ];
+
+                                Option::insert($inputdata);
+
+                                switch (strtolower($answer)){
+                                    case "a":
+                                        $correct_option = Option::where('question_id',$question->id)
+                                            ->where('key','option_a')->first();
+                                        break;
+
+                                    case "b":
+                                        $correct_option = Option::where('question_id',$question->id)
+                                            ->where('key','option_b')->first();
+                                        break;
+
+                                    case "c":
+                                        $correct_option = Option::where('question_id',$question->id)
+                                            ->where('key','option_c')->first();
+                                        break;
+
+                                    case "d":
+                                        $correct_option = Option::where('question_id',$question->id)
+                                            ->where('key','option_a')->first();
+                                        break;
+                                }
+
+                                if(is_object($correct_option)){
+                                    $question->option_id = $correct_option->id;
+                                    $question->save();
+                                }
+                            }
+                        }
+                $i++;}
+
+                    return redirect('hr/course/quizzes/'.$course_id)->with('success','quiz saved');
+                }
+            }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function saveQuiz(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $company = $request->tenant;
+
+            $course = Course::find($course_id);
+            $course->modules;
+
+            if(isset($_GET['qid'])){
+                $quiz_id = $_GET['qid'];
+            } else {
+
+                $quiz = new Quiz();
+                $quiz->course_id = $course_id;
+
+                if($request->input('section') =='course')
+                {
+                    $quiz->name = "Quiz: ".$course->name;
+                } else {
+                    //quiz is a module
+                    $module = Module::find($request->input('section'));
+                    $quiz->module_id = $request->input('section');
+                    $quiz->name = "Module Quiz: ".$module->name;
+                }
+
+                    $quiz->duration = $request->input('duration') ?? 0;
+                    $quiz->save();
+                    $quiz_id = $quiz->id;
+            }
+
+                //add question
+                $question = new Question();
+                $question->quiz_id = $quiz_id;
+                $question->question = $request->input('question');
+                $question->save();
+
+                //save the options
+                $inputdata = [
+                    [
+                        'question_id'=>$question->id,
+                        'key'=> 'option_a',
+                        'value'=>$request->input('option_a'),
+                        'created_at'=>date('Y-m-d h:i:s'),
+                        'updated_at'=>date('Y-m-d h:i:s'),
+                    ],
+
+                    [
+                        'question_id'=>$question->id,
+                        'key'=> 'option_b',
+                        'value'=>$request->input('option_b'),
+                        'created_at'=>date('Y-m-d h:i:s'),
+                        'updated_at'=>date('Y-m-d h:i:s'),
+                    ],
+
+                    [
+                        'question_id'=>$question->id,
+                        'key'=> 'option_c',
+                        'value'=>$request->input('option_c'),
+                        'created_at'=>date('Y-m-d h:i:s'),
+                        'updated_at'=>date('Y-m-d h:i:s'),
+                    ],
+
+                    [
+                        'question_id'=>$question->id,
+                        'key'=> 'option_d',
+                        'value'=>$request->input('option_d'),
+                        'created_at'=>date('Y-m-d h:i:s'),
+                        'updated_at'=>date('Y-m-d h:i:s'),
+                    ],
+
+                ];
+
+                Option::insert($inputdata);
+
+                //update question with correct option
+                $correct_option = Option::where('question_id',$question->id)
+                    ->where('key',$request->input('correct_option'))
+                    ->first();
+
+                if(is_object($correct_option)){
+                    $question->option_id = $correct_option->id;
+                    $question->save();
+                }
+
+        return redirect('hr/course/addquiz/'.$course_id.'?qid='.$quiz_id)->with('success','question saved, add more or exit');
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -656,7 +906,7 @@ class HrCourseController extends Controller
     public function addModule(Request $request, $domain, $course_id)
     {
         try {
-            $company = $request->tenant;
+//            $company = $request->tenant;
 
             $course = Course::find($course_id);
 
@@ -703,7 +953,6 @@ class HrCourseController extends Controller
                             }
 
                         }
-
                     }
                 }
 
@@ -716,6 +965,18 @@ class HrCourseController extends Controller
                 $module->save();
 
                 if($module){
+
+                    if(is_object($course->scorm_type)) {
+                        if ($course->scorm_type->slug == 'module') {
+                            //add quiz record
+                            $quiz = new Quiz();
+                            $quiz->course_id = $course->id;
+                            $quiz->module_id = $course->id;
+                            $quiz->name = 'Module Quiz: '.$course->name;
+                            $quiz->save();
+                        }
+                    }
+
                     session(['success'=>'Module added']);
                     return back();
                 }
@@ -796,13 +1057,29 @@ class HrCourseController extends Controller
 
             if(isset($_POST) && !empty($_POST)){
 
+                //check if there is an existing resource
+                $existResource = Resource::where('course_id',$topic->course_id)
+                    ->where('module_id',$topic->module_id)
+                    ->where('topic_id',$topic->id)
+                    ->first();
+
+                if(is_object($existResource)){
+                    $primary_content = $request->input('primary_content');
+                } else {
+                    if($request->input('primary_content') == 1){
+                        $primary_content = $request->input('primary_content');
+                    } else {
+                        $primary_content = 1;
+                    }
+                }
+
                 $resource = new Resource();
                 $resource->user_id = Auth::id();
                 $resource->company_id = $company->id;
                 $resource->course_id = $topic->course_id;
                 $resource->module_id = $topic->module_id;
                 $resource->topic_id = $topic->id;
-                $resource->primary = $request->input('primary_content');
+                $resource->primary = $primary_content;
                 $resource->name = $request->input('name');
                 $resource->slug = Str::slug($request->input('name'));
 

@@ -32,7 +32,7 @@
                            <div class="row">
 
                                 <div class="col-lg-12 px-3 my-4">
-                                    <span class="text-green text-uppercase">Topics</span>
+                                    <span class="text-green text-uppercase">{{ $module->name }} Topics</span>
                                 </div>
 
                                 <div class="col-lg-2 my-2">
@@ -85,8 +85,9 @@
                                     <th class="text-dark text-center">#</th>
                                     <th class="text-dark select-filter">Topic Name</th>
 {{--                                    <th class="text-dark select-filter">SCORM Resource</th>--}}
-                                    <th class="text-dark select-filter">PDF Resource</th>
-                                    <th class="text-dark select-filter">Video Resource</th>
+                                    <th class="text-dark select-filter">Resource</th>
+{{--                                    <th class="text-dark select-filter">PDF Resource</th>--}}
+{{--                                    <th class="text-dark select-filter">Video Resource</th>--}}
                                     <th class="text-dark">Created On</th>
                                     <th class="text-dark" style="min-width: 100px">Action</th>
                                 </tr>
@@ -97,9 +98,13 @@
                                 <td class="text-dark text-center">{{ $i }}</td>
                                 <td class="text-dark select-filter">{{ $top->name }}</td>
 {{--                                <td class="text-dark select-filter">SCORM Resource</td>--}}
-                                <td class="text-dark select-filter">PDF Resource</td>
-                                <td class="text-dark select-filter">Video Resource</td>
-                                <td class="text-dark">Created On</td>
+                                <td class="text-dark select-filter">
+                                    @if(is_object($top->resources))
+                                        {{ $top->resources->count() }}
+                                    @endif
+                                </td>
+{{--                                <td class="text-dark select-filter">Video Resource</td>--}}
+                                <td class="text-dark">{{ date('Y-m-d',strtotime($top->created_at)) }}</td>
                                 <td class="text-dark" style="min-width: 100px">
 {{--                                    <a href="#" data-toggle="modal" data-target="#edit_topic" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>--}}
 {{--                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}

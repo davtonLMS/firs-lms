@@ -18,12 +18,17 @@ use App\Models\Learning_path;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
 use App\Models\Module;
+use App\Models\Quiz;
+use App\Models\Quiz_result;
 use App\Models\Role;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use PhpParser\Node\Expr\AssignOp\Mod;
+
+//use Validator;
 
 class SfCourseController extends Controller
 {
@@ -201,6 +206,7 @@ class SfCourseController extends Controller
             $this->data['modules'] = Module::where('course_id',$course->id)->get();
 
             $this->data['course_id'] = $course->id;
+            $this->data['module_id'] = null;
 
             if(isset($_GET['m'])){
                 $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
@@ -211,6 +217,7 @@ class SfCourseController extends Controller
 
                 $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$module->slug.DIRECTORY_SEPARATOR.'index_lms.html';
                 $this->data['course_name'] = $module->name;
+                $this->data['module_id'] =  $module->id;
                 $this->data['created_at'] = $module->created_at;
             } else {
 
@@ -235,12 +242,113 @@ class SfCourseController extends Controller
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
-
             return view('staff.course.take_scorm_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
 
+    }
+
+    public function takeQuiz(Request $request, $slug, $quiz_id )
+    {
+        try {
+
+            $validator = Validator::make(['quiz_id' => $quiz_id,'slug' => $slug], [
+                'quiz_id' => 'required|exists:quiz,id',
+                'slug' => 'required'
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['quiz'] = $quiz = Quiz::find($quiz_id);
+            $course = Course::find($quiz->course_id);
+
+            //get quiz attempt for user
+            $quiz_attempt = Quiz_result::where('user_id',Auth::id())
+                ->where('course_id',$quiz->course_id)
+                ->count();
+
+            if($quiz_attempt == $course->quiz_attempt){
+                return redirect('sf/course/play/'.$course->slug)->with('success','Quiz attempt reached');
+            }
+            //get quiz
+            $this->data['quiz_id'] = $quiz->id;
+            $this->data['course_id'] = $quiz->course_id;
+            $this->data['module_id'] = $quiz->module_id;
+            $this->data['topic_id'] = $quiz->topic_id;
+
+            $questions = $quiz->questions;
+
+            if(!is_object($questions)){
+                return back()->with('error','quiz has no questions attached');
+            }
+
+            $questionArray = array();
+
+            $this->data['duration'] = $quiz->duration;
+
+            foreach ($questions as $item){
+                $holdArray["question"] = dtrim($item->question);
+                $holdArray["choices"] = array();
+
+                if(is_object($item->option('option_a'))){
+                    array_push($holdArray["choices"], dtrim($item->option('option_a')->value) );
+                }
+
+                if(is_object($item->option('option_b'))){
+                    array_push($holdArray["choices"], dtrim($item->option('option_b')->value) );
+                }
+
+                if(is_object($item->option('option_c'))){
+                    array_push($holdArray["choices"], dtrim($item->option('option_c')->value) );
+                }
+
+                if(is_object($item->option('option_d'))){
+                    array_push($holdArray["choices"], dtrim($item->option('option_d')->value) );
+                }
+
+                if(is_object($item->answer)){
+                    $holdArray["correctAnswer"] = dtrim($item->answer->value);
+                } else {
+                    $holdArray["correctAnswer"] = '';
+                }
+
+
+                array_push($questionArray, $holdArray);
+            }
+
+            $this->data['script'] = $questionArray;
+
+            return view('staff.course.take_quiz')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function saveQuiz(Request $request)
+    {
+        try {
+
+            $result = new Quiz_result();
+
+            $result->quiz_id = $request->input('quiz_id');
+            $result->course_id = $request->input('course_id');
+            $result->module_id = $request->input('module_id');
+            $result->topic_id = $request->input('topic_id');
+            $result->user_id = Auth::id();
+            $result->correct = $request->input('score');
+            $result->wrong = $request->input('wrong');
+            $result->score = $request->input('score');
+            $result->total = $request->input('score');
+            $result->save();
+
+            return response()->json(array('status'=>true), 201);
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
     }
 
     public function library(Request $request)

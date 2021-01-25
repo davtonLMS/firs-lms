@@ -39,7 +39,7 @@
                                    <div class="row">
 
                                         <div class="col-lg-12 px-3 my-4">
-                                            <span class="text-green text-uppercase">Resources</span>
+                                            <span class="text-green text-uppercase">{{ $topic->name }} Resources</span>
                                         </div>
 
                                         <div class="col-lg-2 my-2">

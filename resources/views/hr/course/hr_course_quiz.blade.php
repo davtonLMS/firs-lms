@@ -56,9 +56,21 @@
                                 </div>
                             </div>
 
-                            <div class="text-right mt-2 mb-4">
-                                <a href="{{ url('hr/course/addquiz/'.$course_id) }}" class="btn btn-green font-13 py-1">Add Quiz</a>
+{{--                            <div class="text-right mt-2 mb-4">--}}
+{{--                                <a href="{{ url('hr/course/addquiz/'.$course_id) }}" class="btn btn-green font-13 py-1">Add Quiz</a>--}}
+{{--                            </div>--}}
+
+
+                            <div class="text-right">
+                                <div class="col-lg-3 my-4 text-right dropleft ml-auto">
+                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add Quiz </button>
+                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                        <a href="{{ url('hr/course/addquiz/'.$course_id) }}" class="btn dropdown-item font-12">Add Quiz</a>
+                                        <a href="{{ url('hr/course/addquiz/batch/'.$course_id) }}" class="btn dropdown-item font-12">Add Quiz(Batch Format)</a>
+                                    </div>
+                                </div>
                             </div>
+
                         </div>
 
                     </div>
@@ -82,8 +94,8 @@
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
-                                <th class="text-dark">Course Name</th>
-                                <th class="text-dark">No. of Quizes</th>
+                                <th class="text-dark">Name</th>
+                                <th class="text-dark">No. of Questions</th>
                                 <th class="text-dark">Created On</th>
                                 <th class="text-dark">Action</th>
                             </tr>
@@ -91,21 +103,27 @@
                             <tbody>
                             @foreach($quiz as $qui)
                             <tr>
-                                <td class="text-dark text-center">#</td>
-                                <td class="text-dark">Course Name</td>
-                                <td class="text-dark">No. of Quizes</td>
-                                <td class="text-dark">Created On</td>
+                                <td class="text-dark text-center">{{ $i }}</td>
+                                <td class="text-dark">{{ $qui->name }}</td>
                                 <td class="text-dark">
-                                    <a href="c_view_quiz.html" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Edit Detail</a>
+                                    @if(is_object($qui->questions))
+                                        {{ $qui->questions->count() }}
+                                        @endif
+                                </td>
+                                <td class="text-dark">{{ date('Y-m-d', strtotime($qui->created_at)) }}</td>
+                                <td class="text-dark">
+{{--                                    <a href="" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Edit Detail</a>--}}
                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <i class="fa fa-caret-down"></i>
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item font-12 d-lg-none" href="c_view_quiz.html">Edit</a>
-                                        <a class="dropdown-item font-12" href="#">Delete</a>
+                                        <a class="dropdown-item font-12 d-lg-none" href="">Edit</a>
+                                        <a onclick="return confirm('Are you sure?')"
+                                            class="dropdown-item font-12" href="{{ url('delete/quiz/'.$qui->id) }}">Delete</a>
                                     </div>
                                 </td>
                             </tr>
+                                @php $i++ @endphp
                             @endforeach
                             </tbody>
                         </table>

@@ -1,6 +1,7 @@
 <script>
     var userId = "<?php echo Auth::id(); ?>";
     var courseId = "<?php echo $course_id; ?>";
+    var moduleId = "<?php echo $module_id; ?>";
     var session = "<?php echo $session; ?>";
 var storeName = 'scormData_' + userId
 window.API.uri = "<?php echo $scormlog_url; ?>";
@@ -21,6 +22,7 @@ API.LMSGetDiagnostic  = LMSGetDiagnostic;
 // console.log(API)
 function LMSInitialize() {
 //...do your SCORM-compatible stuff
+//     clearAll()
     setItem('Initialized', true);
 }
 
@@ -72,8 +74,8 @@ function LMSGetDiagnostic(errorCode) {
 }
 
 function LMSSetValue(key, value) {
-    console.log("Set Key: " + key + " Value: " + value);
-    console.log('\n')
+    // console.log("Set Key: " + key + " Value: " + value);
+    // console.log('\n')
     if (!_isInitialized()) {
         _setError(301);
         return false;
@@ -105,24 +107,38 @@ function LMSCommit(status = '') {
     delete data['Initialized'];
     data = JSON.stringify(data);
 
-    console.log(data)
+    console.log("moduleId: " + moduleId)
+
+    let append = { data,
+        userId: userId,
+        courseId: courseId,
+        moduleId: moduleId,
+        session:session,
+        status: status }
+
+    console.log(append)
 
     // data = Base64.encode(data);
     // let response;
     let _return = true;
     let apiURL = window.API.uri;
-    $.post({
-      url: apiURL,
-      async: false,
-      data: { data, userId: userId, courseId: courseId, session:session, status: status },
-      success: res => {
-        response = res;
-      },
-      error: () => {
-        _setError(101);
-        _return = false;
-      }
-    });
+
+    // if (moduleId != null ){
+    // if (moduleId != null ){
+        $.post({
+            url: apiURL,
+            async: false,
+            data: append,
+            success: res => {
+                response = res;
+            },
+            error: () => {
+                _setError(101);
+                _return = false;
+            }
+        });
+    // }
+
     if (!response.success) {
       _setError(101);
       return false;

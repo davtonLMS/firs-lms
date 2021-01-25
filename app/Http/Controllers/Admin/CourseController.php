@@ -571,21 +571,98 @@ class CourseController extends Controller
             $this->data['modules'] = Module::where('course_id',$course_id)->paginate($this->page_count);
             $this->data['course'] = $course = Course::find($course_id);
 
-            if(isset($_POST) && !empty($_POST)){
-                $module = new Module();
-                $module->course_id = $course_id;
-                $module->name = $request->input('name');
-                $module->slug = Str::slug($request->input('name'));
-                $module->position = $request->input('position');
-                $module->save();
+            $this->data['scorm_module'] = false;
 
-                if($module){
-                    session(['success'=>'Module added']);
-                    return back();
+            if(is_object($course->scorm_type)){
+                if($course->scorm_type->slug =='module') {
+                    $this->data['scorm_module'] = true;
                 }
             }
 
             return view('admin.course.course_modules')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function addModule(Request $request, $course_id)
+    {
+        try {
+            $course = Course::find($course_id);
+
+            $slug = Str::slug($request->input('name')).time();
+
+            $scorm_zip = '';
+
+            if(is_object($course->scorm_type)){
+                if($course->scorm_type->slug =='module') {
+                    if ($request->hasFile('zipfile')) {
+
+                        if ($request->file('zipfile')->isValid()) {
+                            $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
+                            $scorm_zip = 'scorm_zip/'.$zippath;
+
+                            $zip = new ZipArchive;
+                            $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                            $zip->open($zip_file);
+
+                            $xml_exist = false;
+                            for( $i = 0; $i < $zip->numFiles; $i++ ){
+                                $stat = $zip->statIndex( $i );
+                                if(basename( $stat['name']) == 'imsmanifest.xml')
+                                {
+                                    $xml_exist = true;
+                                }
+                            }
+
+                            if ($xml_exist == false) {
+                                //delete zip folder
+                                unlink($zippath);
+                                return back()->with('error','zip file is not a valid scorm package');
+                            }
+
+                            $zip = new ZipArchive;
+                            $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                            if ($zip->open($zip_file) === TRUE) {
+                                $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
+                                $zip->extractTo($unzip_path);
+                                $zip->close();
+                            }
+
+                        }
+
+                    }
+                }
+            }
+
+            $module = new Module();
+            $module->course_id = $course_id;
+            $module->name = $request->input('name');
+            $module->slug = $slug;
+            $module->position = $request->input('position');
+            $module->zippath = $scorm_zip;
+            $module->save();
+
+            if($module){
+
+                if(is_object($course->scorm_type)) {
+                    if ($course->scorm_type->slug == 'module') {
+                        //add quiz record
+                        $quiz = new Quiz();
+                        $quiz->course_id = $course->id;
+                        $quiz->module_id = $course->id;
+                        $quiz->name = 'Module Quiz: '.$course->name;
+                        $quiz->save();
+                    }
+                }
+
+                session(['success'=>'Module added']);
+                return back();
+            }
+//            }
+
+//            return view('hr.course.hr_course_modules')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

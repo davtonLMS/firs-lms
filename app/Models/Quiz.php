@@ -15,6 +15,10 @@ class Quiz extends Model implements Auditable {
         parent::__construct();
     }
 
+    public function questions(){
+        return $this->hasMany("App\Models\Question","quiz_id");
+    }
+
 
     public static function getValue($key){
         return DB::table('setting')->where('key',$key)->pluck('value')->first();

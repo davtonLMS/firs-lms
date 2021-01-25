@@ -66,26 +66,31 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
 
 
-    Route::any('/hr/course/report/{id}',  [HrCourseController::class, 'report']);
-    Route::any('/hr/course/quizzes/{id}',  [HrCourseController::class, 'quizzes']);
-    Route::any('/hr/course/addquiz/{id}',  [HrCourseController::class, 'addquiz']);
+    Route::any('hr/course/report/{id}',  [HrCourseController::class, 'report']);
+    Route::any('hr/course/quizzes/{id}',  [HrCourseController::class, 'quizzes']);
+    Route::get('hr/course/addquiz/{id}',  [HrCourseController::class, 'addquiz']);
+    Route::post('hr/course/addquiz/{id}',  [HrCourseController::class, 'saveQuiz']);
+
+    Route::get('hr/course/addquiz/batch/{id}',  [HrCourseController::class, 'addBatchQuiz']);
+    Route::post('hr/course/addquiz/batch/{id}',  [HrCourseController::class, 'uploadBatchQuiz']);
+
     Route::post('hr/course/addcategory',  [HrCourseController::class, 'addCategory']);
     Route::post('hr/coursecategory/edit',  [HrCourseController::class, 'editCategory']);
-    Route::get('/hr/course/modules/{id}',  [HrCourseController::class, 'modules']);
-    Route::post('/hr/course/addmodule/{id}',  [HrCourseController::class, 'addModule']);
-    Route::any('/hr/course/modules/topics/{id}',  [HrCourseController::class, 'topics']);
-    Route::any('/hr/topic/edit',  [HrCourseController::class, 'editTopic']);
-    Route::any('/hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
-    Route::any('/hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
+    Route::get('hr/course/modules/{id}',  [HrCourseController::class, 'modules']);
+    Route::post('hr/course/addmodule/{id}',  [HrCourseController::class, 'addModule']);
+    Route::any('hr/course/modules/topics/{id}',  [HrCourseController::class, 'topics']);
+    Route::any('hr/topic/edit',  [HrCourseController::class, 'editTopic']);
+    Route::any('hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
+    Route::any('hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 
-    Route::any('/hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
-    Route::any('/hr/report',  [HrCourseController::class, 'report']);
+    Route::any('hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
+    Route::any('hr/report',  [HrCourseController::class, 'report']);
 
 
-    Route::any('/hr/staff/report/{id}',  [HrReportController::class, 'staff']);
-    Route::any('/hr/staff/course/{id}',  [HrCourseController::class, 'staffCourses']);
-    Route::post('/hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
-    Route::get('/hr/course/approverequest/{id}',  [HrCourseController::class, 'approveStaffCourseRequest']);
+    Route::any('hr/staff/report/{id}',  [HrReportController::class, 'staff']);
+    Route::any('hr/staff/course/{id}',  [HrCourseController::class, 'staffCourses']);
+    Route::post('hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
+    Route::get('hr/course/approverequest/{id}',  [HrCourseController::class, 'approveStaffCourseRequest']);
 
     Route::post('/hr/assignstafftocourse',  [HrCourseController::class, 'assignStaffCourseRaw']);
     Route::post('/hr/assignstafftogroup',  [HrStaffController::class, 'assignStaffGroupRaw']);

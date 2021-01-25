@@ -352,3 +352,9 @@ if(! function_exists('index')){
         $i++;
     }
 }
+
+if(! function_exists('dtrim')){
+    function dtrim($string){
+        return trim(preg_replace('/\s\s+/', ' ', $string));
+    }
+}

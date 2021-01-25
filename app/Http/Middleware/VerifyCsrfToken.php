@@ -33,6 +33,7 @@ class VerifyCsrfToken extends Middleware
         'deletechat',
         'getuser',
         'gethrs',
+        'sf/savequiz'
 
     ];
 }

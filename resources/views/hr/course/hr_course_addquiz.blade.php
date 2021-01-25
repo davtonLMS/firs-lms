@@ -58,7 +58,7 @@
 
                                 <div class="form-group px-3 mt-4">
                                     <label>Total Quiz Duration(in seconds)</label>
-                                    <input type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
+                                    <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
                                 </div>
 
                             </div>
@@ -72,9 +72,10 @@
 {{--                                            <option value="Boolean">True or False</option>--}}
 {{--                                        </select>--}}
 {{--                                    </div>--}}
-
-                                    <div class="d-flex border-bottom mb-3">
-                                        <select class="custom-select select2">
+                                    <form action="" method="post" >
+                                        @csrf
+                                        <div class="d-flex border-bottom mb-3">
+                                        <select name="section" class="custom-select select2">
                                             <option>Select Section</option>
                                             @foreach($modules as $mod)
                                                 <option value="{{ $mod->id }}">{{ $mod->name }}</option>
@@ -82,33 +83,29 @@
                                             <option value="course">Course</option>
                                         </select>
                                     </div>
-
-                                    <p>Question 1</p>
-
-                                    <form action="" method="post" >
-
+                                        <p>Question 1</p>
                                         <div id="multi_choice" class="">
                                             <div class="form-row">
                                                 <div class="form-group col-lg-7 mb-0">
                                                     <div class="form-group">
-                                                        <textarea class="form-control rounded-0" id="" rows="3"></textarea>
+                                                        <textarea name="question" class="form-control rounded-0" id="" rows="3"></textarea>
                                                     </div>
 
 
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control rounded-0" id="" placeholder="Enter Option A">
+                                                        <input name="option_a" type="text" class="form-control rounded-0" id="" placeholder="Enter Option A">
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control rounded-0" id="" placeholder="Enter Option B">
+                                                        <input name="option_b" type="text" class="form-control rounded-0" id="" placeholder="Enter Option B">
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control rounded-0" id="" placeholder="Enter Option C">
+                                                        <input name="option_c" type="text" class="form-control rounded-0" id="" placeholder="Enter Option C">
                                                     </div>
 
                                                     <div class="form-group">
-                                                        <input type="text" class="form-control rounded-0" id="" placeholder="Enter Option D">
+                                                        <input name="option_d" type="text" class="form-control rounded-0" id="" placeholder="Enter Option D">
                                                     </div>
                                                 </div>
                                             </div>
@@ -121,23 +118,23 @@
                                                 <div class="form-group col-lg-8">
 
                                                     <div class="custom-control custom-radio custom-control-inline">
-                                                        <input type="radio" id="a" name="correct_option" class="custom-control-input">
+                                                        <input type="radio" id="a" name="correct_option" value="option_a" class="custom-control-input">
                                                         <label class="custom-control-label mt-1" for="a">A</label>
                                                     </div>
 
 
                                                     <div class="custom-control custom-radio custom-control-inline">
-                                                        <input type="radio" id="b" name="correct_option" class="custom-control-input">
+                                                        <input type="radio" id="b" name="correct_option" value="option_b" class="custom-control-input">
                                                         <label class="custom-control-label mt-1" for="b">B</label>
                                                     </div>
 
                                                     <div class="custom-control custom-radio custom-control-inline">
-                                                        <input type="radio" id="c" name="correct_option" class="custom-control-input">
+                                                        <input type="radio" id="c" name="correct_option" value="option_c" class="custom-control-input">
                                                         <label class="custom-control-label mt-1" for="c">C</label>
                                                     </div>
 
                                                     <div class="custom-control custom-radio custom-control-inline">
-                                                        <input type="radio" id="d" name="correct_option" class="custom-control-input">
+                                                        <input type="radio" id="d" name="correct_option" value="option_d" class="custom-control-input">
                                                         <label class="custom-control-label mt-1" for="d">D</label>
                                                     </div>
                                                 </div>
@@ -147,44 +144,10 @@
                                         </div>
 
 
-                                        <div id="true_false" class="none">
-                                            <div class="form-row">
-                                                <div class="form-group col-lg-7 mb-0">
-                                                    <div class="form-group">
-                                                        <textarea class="form-control rounded-0" id="" rows="3"></textarea>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <div class="form-row">
-                                                <div class="form-group col-lg-3">
-                                                    <p class="small mt-1">Select Correct Option</p>
-                                                </div>
-
-                                                <div class="form-group col-lg-8">
-
-                                                    <div class="custom-control custom-radio custom-control-inline">
-                                                        <input type="radio" id="true" name="correct_option" class="custom-control-input">
-                                                        <label class="custom-control-label mt-1" for="true">True</label>
-                                                    </div>
-
-
-                                                    <div class="custom-control custom-radio custom-control-inline">
-                                                        <input type="radio" id="false" name="correct_option" class="custom-control-input">
-                                                        <label class="custom-control-label mt-1" for="false">False</label>
-                                                    </div>
-                                                </div>
-
-                                            </div>
-
-                                        </div>
-
                                         <div class="mb-4">
                                             <button class="btn btn-outline--green font-12  px-5 text-uppercase my-2 md-btn-block">Back</button>
-                                            <button class="btn btn-green font-12 px-4 text-uppercase ml-md-5 md-btn-block">Add Next Question</button>
+                                            <button type="submit" class="btn btn-green font-12 px-4 text-uppercase ml-md-5 md-btn-block">Add Next Question</button>
                                         </div>
-
-
                                     </form>
                                 </div>
                             </div>

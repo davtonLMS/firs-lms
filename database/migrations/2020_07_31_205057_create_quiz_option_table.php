@@ -13,9 +13,9 @@ class CreateQuizOptionTable extends Migration
      */
     public function up()
     {
-        Schema::create('quiz_option', function (Blueprint $table) {
+        Schema::create('option', function (Blueprint $table) {
             $table->id();
-            $table->integer('quiz_id');
+            $table->integer('question_id');
             $table->integer('key');
             $table->integer('value');
             $table->timestamps();

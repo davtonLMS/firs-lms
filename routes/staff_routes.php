@@ -21,6 +21,8 @@ Route::middleware(['staff_route'])->group(function () {
     Route::get('sf/course', [SfCourseController::class,'index']);
     Route::get('sf/course/playscorm/{slug}', [SfCourseController::class,'takeScormCourse']);
     Route::get('sf/course/play/{slug}', [SfCourseController::class,'takeCourse']);
+    Route::get('sf/quiz/{id}/{slug}', [SfCourseController::class,'takeQuiz']);
+    Route::post('sf/savequiz', [SfCourseController::class,'saveQuiz']);
     Route::get('sf/course/library', [SfCourseController::class,'library']);
     Route::get('sf/course/request/{id}', [SfCourseController::class,'requestCourse']);
     Route::get('sf/course/detail/{slug}', [SfCourseController::class,'detailCourse']);

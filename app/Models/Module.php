@@ -22,4 +22,8 @@ class Module extends Model implements Auditable {
     public function topics(){
         return $this->hasMany('App\Models\Topic')->orderBy('position','asc');
     }
+
+    public function quiz(){
+        return $this->hasMany('App\Models\Quiz','module_id');
+    }
 }

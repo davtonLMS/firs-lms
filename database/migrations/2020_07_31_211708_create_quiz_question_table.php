@@ -13,11 +13,11 @@ class CreateQuizQuestionTable extends Migration
      */
     public function up()
     {
-        Schema::create('quiz_question', function (Blueprint $table) {
+        Schema::create('question', function (Blueprint $table) {
             $table->id();
             $table->integer('quiz_id');
             $table->string('question');
-            $table->string('quiz_option_id');
+            $table->string('option_id');
             $table->timestamps();
         });
     }

@@ -40,11 +40,10 @@ class ScormController extends Controller
     public function saveLog(Request $request)
     {
 
-
-
         $log = json_decode($request->input('data'));
         $user_id = $request->input('userId');
         $course_id = $request->input('courseId');
+        $module_id = $request->input('moduleId');
         $session = $request->input('session');
         $status = $request->input('status');
 
@@ -66,6 +65,7 @@ class ScormController extends Controller
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
                     $scorm_log->session = $session;
@@ -86,6 +86,7 @@ class ScormController extends Controller
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
                     $scorm_log->session = $session;
@@ -106,6 +107,7 @@ class ScormController extends Controller
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
                     $scorm_log->session = $session;
@@ -125,6 +127,7 @@ class ScormController extends Controller
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
                     $scorm_log->session = $session;
@@ -136,6 +139,7 @@ class ScormController extends Controller
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
                     $scorm_log->session = $session;
@@ -146,6 +150,7 @@ class ScormController extends Controller
                 $scorm_log = new Scorm_log();
                 $scorm_log->user_id = $user_id;
                 $scorm_log->course_id = $course_id;
+                $scorm_log->module_id = $module_id;
                 $scorm_log->session = $session;
                 $scorm_log->key = $key;
                 $scorm_log->value = $value;

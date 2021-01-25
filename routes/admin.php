@@ -102,7 +102,8 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('course/addscorm', [CourseController::class,'addScorm']);
     Route::any('course/library', [CourseController::class,'library']);
     Route::get('course/addcontent/{id}', [CourseController::class,'addcontent']);
-    Route::any('course/modules/{id}', [CourseController::class,'modules']);
+    Route::get('course/modules/{id}', [CourseController::class,'modules']);
+    Route::get('course/addmodule/{id}', [CourseController::class,'addModule']);
     Route::any('course/modules/topics/{id}', [CourseController::class,'topics']);
     Route::any('topic/resources/{id}', [CourseController::class,'resources']);
     Route::post('course/savetopic/{id}', [CourseController::class, 'saveTopic']);
