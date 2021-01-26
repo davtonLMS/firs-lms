@@ -67,13 +67,13 @@
 
                                 @if(isset($courses) && $courses->count() == 0)
                                 <div class="card--dashboard">
-                                    <div class="px-4 py-5 mt-5 text-center d-nones">
+                                    <div class="px-4 py-5 mt-5 text-center">
                                         <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                                         <p class="mb-0 mt-3 font-weight-light font-13">You currently have no course added at the moment.</p>
                                         <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
 
-                                        <a href="{{ url('hr/course/add') }}" class="btn btn-green my-4 md-btn-block font-12">Add Customized Course</a> or
-                                        <a href="{{ url('hr/librarycourse') }}" class="btn btn-outline--green my-4 font-12 md-btn-block">Add Course From Library</a>
+{{--                                        <a href="{{ url('hr/course/add') }}" class="btn btn-green my-4 md-btn-block font-12">Add Customized Course</a> or--}}
+{{--                                        <a href="{{ url('hr/librarycourse') }}" class="btn btn-outline--green my-4 font-12 md-btn-block">Add Course From Library</a>--}}
                                     </div>
                                 </div>
                                 @else

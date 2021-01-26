@@ -160,6 +160,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 Route::get('hr/payment/course/callback',  [PaymentController::class, 'hrCourseCallBack']);
 Route::get('/hr/payment/callback',  [PaymentController::class, 'hrCallBack']);
 Route::get('/hr/payment/cardcallback',  [PaymentController::class, 'hrCardCallBack']);
+Route::get('hr/info',  [HrCourseController::class, 'info']);
 
 
 ?>

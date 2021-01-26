@@ -58,6 +58,12 @@ class HrCourseController extends Controller
         $this->data['n'] = setRow($this->page_count);
     }
 
+    public function info()
+    {
+        phpinfo();
+        exit;
+    }
+
     /**
      * Show the application dashboard.
      *
