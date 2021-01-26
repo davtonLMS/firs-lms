@@ -128,13 +128,12 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-{{--                                                                <p class="font-12">{{ $ass->course->synopsis }}</p>--}}
                                                             </div>
 
                                                             <div class="col-lg-3">
                                                                 <div class="show_button mt-lg-4">
                                                                     <div class="mb-3">
-                                                                        <a href="{{ url('sf/learningpath/courses/'.$pat->id) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Courses</a>
+                                                                        <a href="{{ url('sf/learningpath/courses/'.$pat->learningPath->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Courses</a>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -247,11 +246,12 @@
 
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
-
-                                            <div data-filter-item data-filter-name="project management">
+                                            @foreach($completed_courses as $cco)
+                                                @if(is_object($cco->course))
+                                                    <div data-filter-item data-filter-name="project management">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-3 rate" id="1" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
+                                                        <div style="background-image: url({{ asset($cco->course->image) }});
                                                                             height: 150px;
                                                                             width: 100%;
                                                                             background-size: cover;
@@ -260,13 +260,13 @@
                                                     </div>
 
                                                     <div class="col-lg-6 rate" id="1" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1">Project Management</p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
+                                                        <p class="mb-1">{{ $cco->course->name }}</p>
+                                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y',strtotime($cco->course->updated_at)) }}</p>
                                                         <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
+{{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
+                                                            <img src="{{ asset('hr/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
                                                         </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
+                                                        <p class="font-12">{{ $cco->course->synopsis }}</p>
                                                     </div>
 
                                                     <div class="col-lg-3">
@@ -280,37 +280,8 @@
                                                 </div>
 
                                             </div>
-                                            <div data-filter-item data-filter-name="project management">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-3 rate" id="2" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url(img/course_placeholder.jpg);
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
-
-                                                    <div class="col-lg-6 rate" id="2" data-toggle="modal" data-target="#rate_course">
-                                                        <p class="mb-1">Project Management</p>
-                                                        <p class="text-muted small mb-1">Last Updated April 2019</p>
-                                                        <div class="mb-2">
-                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                                            <img src="img/star.png"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">Understand your audience, envision a creative solution, and test your prototype by Cooper Professional Education | By Cooper Professional Education</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="#" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Certificate</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
+                                                @endif
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>

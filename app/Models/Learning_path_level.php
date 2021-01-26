@@ -15,6 +15,10 @@ class Learning_path_level extends Model implements Auditable {
         parent::__construct();
     }
 
+    public function courses(){
+        return $this->hasMany('App\Models\Learning_path_course','learning_path_level_id');
+    }
+
 
 
 }

@@ -14,6 +14,7 @@
 
         <div class="row mx-md-2 my-5">
             <div class="col-md-12">
+
                 <div class="d-flex">
                     <div class="col px-0">
                         <p class="text-dark text-uppercase font-13">
@@ -23,10 +24,13 @@
                 </div>
 
                 <div class="card--dashboard">
-                    <div class="d-flex border-bottom">
-                        <div class="col">
+                    <div class="d-flex border-bottom justify-content-between px-3">
+                        <div>
                             <h6 class="text-green my-2 font-weight-light">{{ $course->name }} </h6>
                         </div>
+{{--                        <div>--}}
+{{--                            <a class="btn btn-green" href="staff_quiz.html"><h6 class="my-0 font-weight-light font-14">Save Quiz</h6></a>--}}
+{{--                        </div>--}}
                     </div>
                     <div class="row">
 

@@ -15,12 +15,15 @@ use App\Models\Course_view;
 use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Learning_path;
+use App\Models\Learning_path_course;
+use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
 use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Quiz_result;
 use App\Models\Role;
+use App\Models\Status;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -63,7 +66,6 @@ class SfCourseController extends Controller
                 ->get();
 
             $this->data['assigned_paths'] = Learning_path_staff::where('user_id',$user_id)
-//                ->where('company_id',$company->id)
                 ->with('learningPath')
                 ->get();
 
@@ -80,11 +82,41 @@ class SfCourseController extends Controller
                 ->get();
 
 
+            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('status_id',Status::getId('complete','course'))
+                ->get();
+
+
             return view('staff.course.staff_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
 
+    public function learningPathCourses(Request $request, $slug)
+    {
+        try {
+
+            $validator = Validator::make(['slug'=>$slug], [
+                'slug' => 'required|exists:learning_path,slug',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(" | ",$validator->messages()->all()));
+            }
+
+            $this->data['learning_path'] = $learning_path = Learning_path::where('slug',$slug)->first();
+
+            $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
+                ->orderBy('name','asc')
+                ->get();
+
+            $this->data['company'] = $company = $request->tenant;
+
+            return view('staff.course.learningpath_courses')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
     }
 
     public function takeCourse(Request $request, $slug)
@@ -267,7 +299,7 @@ class SfCourseController extends Controller
 
             //get quiz attempt for user
             $quiz_attempt = Quiz_result::where('user_id',Auth::id())
-                ->where('course_id',$quiz->course_id)
+                ->where('quiz_id',$quiz->id)
                 ->count();
 
             if($quiz_attempt == $course->quiz_attempt){
@@ -341,8 +373,41 @@ class SfCourseController extends Controller
             $result->correct = $request->input('score');
             $result->wrong = $request->input('wrong');
             $result->score = $request->input('score');
-            $result->total = $request->input('score');
+            $result->total = $request->input('score') + $request->input('wrong');
             $result->save();
+
+            //get all course quizes
+            $course = Course::find($result->course_id);
+            $quizzes = Quiz::where('course_id',$result->course_id)
+                ->get();
+
+            $courseStatus = false;
+            $totalResultArray = array();
+            foreach ($quizzes as $item){
+                //get each quiz_attempt
+                $quiz_attempt = Quiz_result::where('user_id',Auth::id())
+                    ->where('quiz_id',$item->id)->count();
+
+                if($quiz_attempt > 0){
+                    $courseStatus = true;
+                    $quizResult = Quiz_result::where('user_id',Auth::id())
+                        ->where('quiz_id',$item->id)
+                        ->orderBy('correct','desc')
+                        ->first();
+                    $singleArrayRes['score'] = $quizResult->score;
+                    $singleArrayRes['score'] = $quizResult->score;
+
+                    array_push($totalResultArray, $singleArrayRes);
+                } else {
+                    $courseStatus = false;
+                    break;
+                }
+
+            }
+
+            if($courseStatus == true){
+                //save user's complete status
+            }
 
             return response()->json(array('status'=>true), 201);
 
