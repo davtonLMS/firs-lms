@@ -76,17 +76,17 @@
                 <a href="{{ url('hr/c_leaderboard') }}">
                     <div class="step-cards step-card--green">
                         <div class="px-3 pt-4 pb-2 position-relative">
-                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Leaderborad</p>
-                            <p class="mb-0 text-white--dim">View your Staff Leaderborad</p>
+                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Leaderboard</p>
+                            <p class="mb-0 text-white--dim">View your Staff Leaderboard</p>
                             <img src="{{ asset('hr/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
-                            <button class="btn btn-white mt-1 font-12 py-1">View Leaderborad</button>
+                            <button class="btn btn-white mt-1 font-12 py-1">View Leaderboard</button>
                         </div>
                     </div>
                 </a>
             </div>
 
             <div class="col-md-4 px-md-2 my-3">
-                <a href="settings.html">
+                <a href="{{ url('hr/setting') }}">
                     <div class="step-card step-cards step-card--white">
                         <div class="px-3 pt-4 pb-2 position-relative">
                             <p class="weight-semi-bold font-35 text-dark mb-0 mt-1">Manage Account</p>
@@ -99,49 +99,6 @@
             </div>
         </div>
 
-
-        <!--Notification Modal-->
-        <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-            <div class="modal-dialog modal-right" role="document">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h6 class="modal-title text-left text-green">Notifications</h6>
-                        <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">
-                                <img src="{{ asset('hr/img/modal_cancel.svg')}}" alt="close modal" />
-                            </span>
-                        </button>
-                    </div>
-
-                    <div class="onboarding-content with-radient px-3 pt-3">
-
-                        <div class="row">
-                            <div class="col-lg-2">
-                                <img src="{{ asset('hr/img/notify.png') }}" alt="notify" />
-                            </div>
-
-                            <div class="col-lg-9">
-                                <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                <p class="font-12"><img class="img-fluid mr-2" src="{{ asset('hr/img/notification_time.png') }}" alt="Time received 20 mins ago"/>20 mins ago</p>
-                            </div>
-                        </div>
-                        <hr class="mb-3 mt-0" />
-                        <div class="row">
-                            <div class="col-lg-2">
-                                <img src="{{ asset('hr/img/notify.png') }}" alt="notify" />
-                            </div>
-
-                            <div class="col-lg-9">
-                                <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                                <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                                <p class="font-12"><img class="img-fluid mr-2" src="{{ asset('hr/img/notification_time.png') }}" alt="Time received 20 mins ago"/>20 mins ago</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
 
     </div>
 @endsection

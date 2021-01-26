@@ -395,7 +395,7 @@
                                         </div>
                                     </div>
 
-                                    <p class="font-13 mt-3">Download this xlsx document to upload your employees. <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" download="" class="text-primary">Download</a></p>
+{{--                                    <p class="font-13 mt-3">Download this xlsx document to upload your employees. <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" download="" class="text-primary">Download</a></p>--}}
 
                                 </div>
                             </div>

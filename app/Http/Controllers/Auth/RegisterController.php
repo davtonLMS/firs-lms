@@ -185,7 +185,7 @@ class RegisterController extends Controller
             $company->name = $company_name;
             $company->slug = $slug;
             $company->phone = $data['phone'];
-            $company->domain = $data['domain'];
+            $company->domain = strtolower($data['domain']);
             $company->save();
 
 
