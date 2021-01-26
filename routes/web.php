@@ -82,6 +82,7 @@ Route::post('deletechat', [CommunityController::class,'deletechat'])->middleware
 //payment
 Route::get('payment/addcard',  [PaymentController::class, 'addCard']);
 Route::get('payment/callback',  [PaymentController::class, 'callback']);
+Route::get('hr/info',  [ContentController::class, 'info']);
 
 
 Addchat::routes();

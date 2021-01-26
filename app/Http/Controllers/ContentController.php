@@ -23,6 +23,13 @@ class ContentController extends Controller
         $this->data['title'] = 'Davton LMS';
     }
 
+
+    public function info()
+    {
+        phpinfo();
+        exit;
+    }
+
     /**
      * Show the application dashboard.
      *
