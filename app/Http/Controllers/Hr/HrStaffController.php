@@ -21,7 +21,7 @@ use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Group;
-use App\Models\Group_Staff;
+use App\Models\Group_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
