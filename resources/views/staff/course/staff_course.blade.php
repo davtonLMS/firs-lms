@@ -114,7 +114,7 @@
                                                                 </div>
                                                             </div>
 
-                                                            <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
+                                                            <div class="col-lg-6" >
                                                                 <p class="mb-1">{{ $pat->learningPath->name }}</p>
                                                                 <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
                                                                 <div class="mb-2 row ">
