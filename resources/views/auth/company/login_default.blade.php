@@ -63,7 +63,7 @@
             <div class="col-lg-5" id="forgot-part" style="display: none;">
                 <div class="row mx-auto">
                     <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>
-                    <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="" method="post">
+                    <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="{{ url('password/email') }}" method="post">
                         @csrf
                         <div class="form-group input--indent position-relative">
                             <img src="{{ asset('hr/img/email.svg') }}" style="width: 16px" class="field--img" alt="email field" />

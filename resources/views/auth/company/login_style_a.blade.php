@@ -80,7 +80,7 @@
                     <img src="{{ asset('hr/img/davtonlogo.svg') }}"  class="img-fluid mb-5" alt="davton learn" />
                 </div>
                 <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>
-                <form class="p-md-5 p-4 col-md-12" id="admin_wrappers" action="" method="post">
+                <form class="p-md-5 p-4 col-md-12" id="admin_wrappers" action="{{ url('password/email') }}" method="post">
                     @csrf
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/email.svg') }}"  style="width: 16px" class="field--img" alt="email field" />
