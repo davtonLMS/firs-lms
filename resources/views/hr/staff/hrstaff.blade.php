@@ -115,9 +115,9 @@
                                                             data-id="{{ $sta->id }}"
                                                             >View Detail</button>
 
-                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="fa fa-caret-down"></i>
-                                                    </a>
+{{--                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
+{{--                                                        <i class="fa fa-caret-down"></i>--}}
+{{--                                                    </a>--}}
 
 
                                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -352,11 +352,11 @@
 
 
                         <div class="row mt-5">
-                            <div class="col-lg-9 ml-auto mx-0">
-                                <p class="font-13 mt-2">Download our xlsx document.
-                                    <a class="text-blue ml-3" href="{{ asset('template/davton_staff_onboard_template.xlsx') }}">Download</a>
-                                </p>
-                            </div>
+{{--                            <div class="col-lg-9 ml-auto mx-0">--}}
+{{--                                <p class="font-13 mt-2">Download our xlsx document.--}}
+{{--                                    <a class="text-blue ml-3" href="{{ asset('template/davton_staff_onboard_template.xlsx') }}">Download</a>--}}
+{{--                                </p>--}}
+{{--                            </div>--}}
 
                             <div class="col-lg-3 ml-auto mx-0">
                                 <button type="submit" class="btn btn-success btn-block">Submit</button>
