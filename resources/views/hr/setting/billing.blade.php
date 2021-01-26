@@ -131,7 +131,7 @@
                                 <div class="col">
                                     <p class="text-grey mt-3 mb-1 font-13">Expires on:
                                         <span class="text-green font-weight-bold">
-                                            {{ date('ds, M Y', strtotime($enddate)) }}
+                                            {{ date('d, M Y', strtotime($enddate)) }}
                                         </span>
                                     </p>
                                 </div>
