@@ -83,7 +83,7 @@
                                                             @endif
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-star"></i> Full-time access</li>
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-tv"></i> Access on Mobile and Desktop</li>
-                                                            <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clipboard-check"></i> Assignments</li>
+                                                            <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clipboard-check"></i> Assessments</li>
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-user-graduate"></i> Certificate of completion</li>
                                                         </ul>
                                                     </div>
