@@ -29,7 +29,7 @@
 
             <div class="row mx-auto">
                 <div class="text-center col-md-12">
-                    <img src="{{ asset('hr/img/davtonlogo.svg') }}" class="img-fluid" alt="davton learn" />
+                    <img src="{{ asset($company->logo) }}" class="img-fluid" alt="davton learn" />
                     <h3 class="py-4" style="color:#202020; font-weight:600">{{ $company->headline }}</h3>
                 </div>
                 <h6 class="text-center col-md-12" style="color:#484747">Please enter your login details.</h6>
@@ -58,7 +58,7 @@
         <div class="col-lg-5 mx-auto" id="forgot-part" style="display: none;">
             <div class="row mx-auto">
                 <div class="text-center col-md-12">
-                    <img src="{{ asset('hr/img/davtonlogo.svg') }}" class="img-fluid" alt="davton learn" />
+                    <img src="{{ asset($company->logo) }}" class="img-fluid" alt="davton learn" />
                 </div>
                 <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>
                 <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="{{ url('password/email') }}" method="post">

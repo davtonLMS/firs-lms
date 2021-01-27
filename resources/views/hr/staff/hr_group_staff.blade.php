@@ -19,11 +19,22 @@
                         </p>
                     </div>
                 </div>
+{{--                <div class="d-flex flex-column flex-lg-row mb-5">--}}
+{{--                    <div class="col-lg-2 px-0">--}}
+{{--                        <p class="text-green text-uppercase mb-0 mt-2">--}}
+{{--                            Group Staffs</p>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
 
                 <div class="tab-pane fade px-4 show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="row">
+                                <div class="col-lg-2 px-0">
+                                    <p class="text-green  mb-0 mt-2">
+                                        {{ $group->name }} Staffs
+                                    </p>
+                                </div>
                                 <div class="col-lg-2 my-2">
                                     <input type="text" id="searchbox" placeholder="Search Staff" class="form-control form-control-sm font-13 form-border-default bg-trans" />
                                 </div>
@@ -75,7 +86,8 @@
                             </thead>
                             <tbody>
                             @foreach($staff as $sta)
-                            <tr>
+                                @if(is_object($sta->user))
+                                    <tr>
                                 <td class="text-dark text-center">{{ $i }}</td>
                                 <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
                                 <td class="text-dark select-filter">
@@ -92,6 +104,7 @@
                                     onclick="return confirm('are you sure?')">Delete</a>
                                 </td>
                             </tr>
+                                    @endif
                                 <?php $i++; ?>
                             @endforeach
                             </tbody>
@@ -121,8 +134,8 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
-                                <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important">
-                                    <option  disabled>Select Staff</option>
+                                <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important" required>
+                                    <option value="">Select Staff</option>
                                     @foreach($allstaff as $all)
                                     <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname }}</option>
                                     @endforeach

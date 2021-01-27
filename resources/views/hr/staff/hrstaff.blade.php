@@ -113,7 +113,7 @@
                                                             data-gender_id="{{ $sta->gender_id }}"
                                                             data-phone="{{ $sta->phone }}"
                                                             data-id="{{ $sta->id }}"
-                                                            >View Detail</button>
+                                                            >Edit Detail</button>
 
 {{--                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
 {{--                                                        <i class="fa fa-caret-down"></i>--}}
@@ -374,7 +374,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Add a Single Staff Member</h6>
+                    <h6 class="modal-title text-center mx-auto">Add a Staff</h6>
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/></span> </button>
                 </div>
                 <div class="modal-body">
@@ -441,36 +441,36 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Staff Detail</h6>
+                    <h6 class="modal-title text-center mx-auto">Edit Staff Detail</h6>
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
                             <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal"/>
                         </span> </button>
                 </div>
                 <div class="modal-body">
-                    <form action="#" method="post">
+                    <form action="{{ url('hr/staff/edit') }}" method="post">
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-4">
                                 <input type="hidden" id="ess_id" name="user_id"  >
-                                <input type="text" id="ess_fname" name="firstname" class="form-control rounded-0 view" placeholder="First Name" >
+                                <input type="text" id="ess_fname" name="firstname" class="form-control " placeholder="First Name" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" id="ess_lname" name="lastname"  class="form-control rounded-0 view" placeholder="Last Name" >
+                                <input type="text" id="ess_lname" name="lastname"  class="form-control " placeholder="Last Name" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" id="ess_email" name="email"  class="form-control rounded-0 view" placeholder="Email" >
+                                <input type="text" id="ess_email" name="email"  class="form-control" placeholder="Email" >
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group col-lg-4">
-                                <input type="text" id="ess_sid" name="staff_id"   class="form-control rounded-0 view" placeholder="Staff ID" >
+                                <input type="text" id="ess_sid" name="staff_id"   class="form-control " placeholder="Staff ID" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" id="ess_phone" name="staff_phone"  class="form-control rounded-0 view" placeholder="Staff Tel No." >
+                                <input type="text" id="ess_phone" name="staff_phone"  class="form-control " placeholder="Staff Tel No." >
                             </div>
                             <div class="form-group col-lg-4">
-                                <select name="department_id" type="text" id="ess_did" class="custom-select dim view">
+                                <select name="department_id" type="text" id="ess_did" class="custom-select">
                                     <option>Staff Department</option>
                                     @foreach($department as $dep)
                                         <option value="{{ $dep->id }}">{{ $dep->name }}</option>
@@ -481,11 +481,11 @@
 
                         <div class="form-row">
                             <div class="form-group col-lg-6">
-                                <input type="text" id="ess_stafflevel" name="staff_level" class="form-control rounded-0 view" placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c" >
+                                <input type="text" id="ess_stafflevel" name="staff_level" class="form-control" placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c" >
                             </div>
 
                             <div class="form-group col-lg-6">
-                                <select type="text" name="gender_id" id="ess_gid" class="custom-select dim view">
+                                <select type="text" name="gender_id" id="ess_gid" class="custom-select" required>
                                     <option>Select Gender</option>
                                     @foreach($gender as $gen)
                                         <option value="{{ $gen->id }}">{{ $gen->name }}</option>
@@ -495,11 +495,9 @@
                         </div>
 
                         <div class="row mt-5">
-{{--                            <div class="col-lg-3 ml-auto mx-0" id="edit">--}}
-{{--                                <button type="button" class="btn btn-success font-14 btn-block">Edit</button>--}}
 {{--                            </div>--}}
-                            <div class="col-lg-4 ml-auto mx-0" id="submit" style="display: none;">
-                                <button class="btn btn-success font-14 btn-block">Submit</button>
+                            <div class="col-lg-4 ml-auto mx-0" id="submit">
+                                <button type="submit" class="btn btn-success font-14 btn-block">Save</button>
                             </div>
                         </div>
                     </form>

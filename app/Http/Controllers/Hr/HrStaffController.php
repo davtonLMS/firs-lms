@@ -78,7 +78,6 @@ class HrStaffController extends Controller
 
             $this->data['gender'] = Gender::all();
 
-
             $this->data['groups'] = Group::where('company_id',$company->id)
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
@@ -104,12 +103,10 @@ class HrStaffController extends Controller
                     $group->save();
 
                     if($group){
-                        session(['success'=>'Learning Group Created!']);
-                        return redirect('hr/staff');
+                        return redirect('hr/staff')->with('success','Learning Group Created!');
                     }
                 } else {
-                    session(['error'=>'Learning Group already exists!']);
-                    return redirect('hr/staff');
+                    return redirect('hr/staff')->with('error','Learning Group already exists!');
                 }
             }
 
@@ -226,20 +223,17 @@ class HrStaffController extends Controller
                 'email' => 'required|email',
                 'firstname' => 'required',
                 'lastname' => 'required',
-                'phone' => 'required',
+                'staff_phone' => 'required',
                 'gender_id' => 'required',
                 'department_id' => 'required',
                 'user_id' => 'required|integer|exists:users,id',
             ]);
             if ($validator->fails()) {
-
-                $errorString = implode(" | ",$validator->messages()->all());
-                session(['error'=>$errorString]);
-                return back();
+                return back()->with('error',implode(" | ",$validator->messages()->all()));
             }
 
 
-            $this->data['company'] = $company = $request->tenant;
+           $company = $request->tenant;
 
             $user = User::find($request->input('user_id'));
 
@@ -252,7 +246,7 @@ class HrStaffController extends Controller
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
 
-            $phone_exist = User::where('phone',$staff_phone)->first();
+            $phone_exist = User::where('phone',$staff_phone)->where('id','!=',$user->id)->first();
 
             if(is_object($phone_exist))
             {
@@ -269,7 +263,7 @@ class HrStaffController extends Controller
             $user->stafflevel = $staff_level;
             $user->save();
 
-            return redirect('hr/staff')->with('success','Staff added!');
+            return redirect('hr/staff')->with('success','Staff record edited!');
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -279,7 +273,7 @@ class HrStaffController extends Controller
     public function upload(Request $request, $domain)
     {
         try {
-            $this->data['company'] = $company = $request->tenant;
+            $company = $request->tenant;
 
             $gender_male = Gender::where('name','Male')->first();
             $gender_female = Gender::where('name','Female')->first();
@@ -306,6 +300,21 @@ class HrStaffController extends Controller
                                 $staff_phone = $item[4];
                                 $staff_level = $item[5];
                                 $gender_name = $item[6];
+                                $departmentName = $item[7];
+
+                                $departmentSlug = Str::slug($departmentName);
+
+                                //check if department exist
+                                $department = Department::where('slug',$departmentSlug)->first();
+
+                                if(!is_object($department)){
+                                    //department does not exist, create a new one
+                                    $department = new Department();
+                                    $department->company_id = $company->id;
+                                    $department->name = $departmentName;
+                                    $department->slug = $departmentSlug;
+                                    $department->save();
+                                }
 
                                 $gender_id = ($gender_name == 'Male') ? $gender_male->id : $gender_female->id;
 
@@ -325,6 +334,7 @@ class HrStaffController extends Controller
                                             $password = uniqid();
                                             $user = new User();
                                             $user->company_id = $company->id;
+                                            $user->department_id = $department->id;
                                             $user->staffid = $staff_id;
                                             $user->stafflevel = $staff_level;
                                             $user->firstname = $firstname;
@@ -368,8 +378,8 @@ class HrStaffController extends Controller
                             }
                             $i++;}
 
-                        session(['success'=> $m . ' staff onboarded successfully!']);
-                        return redirect('hr/staff');
+
+                        return redirect('hr/staff')->with('success', $m . ' staff onboarded successfully!');
                     }
             }
 
@@ -579,8 +589,14 @@ class HrStaffController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
+            $this->data['group'] = Group::find($group_id);
+            if(!is_object($this->data['group'])){
+                return back()->with('error','group is invalid');
+            }
+
             $this->data['allstaff'] = User::where('company_id', $company->id)->get();
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
+                ->with('user')
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
 

@@ -16,53 +16,53 @@ use Illuminate\Support\Facades\Route;
 Route::get('/',  [LoginController::class, 'login']);
 //HR ROUTES
 Route::middleware(['hr_route','company_role'])->group(function () {
-    Route::get('/home',  [HrDashboardController::class, 'index']);
+    Route::get('home',  [HrDashboardController::class, 'index']);
 
-    Route::get('/hr',  [HrDashboardController::class, 'index']);
-    Route::get('/hr/dashboard',  [HrDashboardController::class, 'index']);
-    Route::any('/hr/staff',  [HrStaffController::class, 'index']);
-    Route::post('/hr/staff/add', [HrStaffController::class, 'add'])->middleware('check_subscription');
+    Route::get('hr',  [HrDashboardController::class, 'index']);
+    Route::get('hr/dashboard',  [HrDashboardController::class, 'index']);
+    Route::any('hr/staff',  [HrStaffController::class, 'index']);
+    Route::post('hr/staff/add', [HrStaffController::class, 'add'])->middleware('check_subscription');
     Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff']);
-    Route::get('/hr/staff/disable/{id}', [HrStaffController::class, 'disableStaff']);
-    Route::get('/hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff']);
+    Route::get('hr/staff/disable/{id}', [HrStaffController::class, 'disableStaff']);
+    Route::get('hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff']);
 
     Route::post('hr/learninggroup/edit', [HrStaffController::class, 'editGroup']);
-    Route::get('/hr/group/disable/{id}', [HrStaffController::class, 'disableGroup']);
-    Route::get('/hr/group/enable/{id}', [HrStaffController::class, 'enableGroup']);
+    Route::get('hr/group/disable/{id}', [HrStaffController::class, 'disableGroup']);
+    Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup']);
 
-    Route::post('/hr/staff/uploadbatch', [HrStaffController::class, 'upload'])->middleware('check_subscription');
-    Route::any('/hr/group/report/{id}', [HrReportController::class, 'groupReport'] );
-    Route::any('/hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff']);
+    Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload'])->middleware('check_subscription');
+    Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport'] );
+    Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff']);
 
     //DEPARTMENT
-    Route::get('/hr/department',  [HrStaffController::class, 'department']);
+    Route::get('hr/department',  [HrStaffController::class, 'department']);
     Route::post('hr/department/save',  [HrStaffController::class, 'saveDepartment'])->middleware('check_subscription');
     Route::post('hr/department/edit',  [HrStaffController::class, 'editDepartment'])->middleware('check_subscription');
-    Route::any('/hr/department/staff/{id}',  [HrStaffController::class, 'departmentStaff']);
-    Route::any('/hr/department/removestaff/{id}',  [HrStaffController::class, 'removeDepartmentStaff']);
-    Route::any('/hr/department/delete/{id}',  [HrStaffController::class, 'deleteDepartment']);
+    Route::any('hr/department/staff/{id}',  [HrStaffController::class, 'departmentStaff']);
+    Route::any('hr/department/removestaff/{id}',  [HrStaffController::class, 'removeDepartmentStaff']);
+    Route::any('hr/department/delete/{id}',  [HrStaffController::class, 'deleteDepartment']);
 
-    Route::any('/hr/certificate',  [HrCertificateController::class, 'index']);
-    Route::any('/hr/assign/coursegroup/{id}',  [HrStaffController::class, 'assignCourseToGroup'])->middleware('check_subscription');
-    Route::post('/hr/assigncoursegroup',  [HrStaffController::class, 'assignCourseToGroupRaw'])->middleware('check_subscription');
+    Route::any('hr/certificate',  [HrCertificateController::class, 'index']);
+    Route::any('hr/assign/coursegroup/{id}',  [HrStaffController::class, 'assignCourseToGroup'])->middleware('check_subscription');
+    Route::post('hr/assigncoursegroup',  [HrStaffController::class, 'assignCourseToGroupRaw'])->middleware('check_subscription');
 
     Route::any('hr/courses',  [HrCourseController::class, 'index']);
-    Route::get('/hr/course/add',  [HrCourseController::class, 'add']);
-    Route::get('/hr/course/addscorm',  [HrCourseController::class, 'addscormView']);
-    Route::post('/hr/course/addscorm',  [HrCourseController::class, 'addscorm']);
-    Route::post('/hr/course/save',  [HrCourseController::class, 'saveCourse']);
-    Route::any('/hr/course/edit/{id}',  [HrCourseController::class, 'edit']);
-    Route::any('/hr/course/detail/{id}',  [HrCourseController::class, 'detail']);
-    Route::any('/hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
-    Route::any('/hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
-    Route::any('/hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
+    Route::get('hr/course/add',  [HrCourseController::class, 'add']);
+    Route::get('hr/course/addscorm',  [HrCourseController::class, 'addscormView']);
+    Route::post('hr/course/addscorm',  [HrCourseController::class, 'addscorm']);
+    Route::post('hr/course/save',  [HrCourseController::class, 'saveCourse']);
+    Route::any('hr/course/edit/{id}',  [HrCourseController::class, 'edit']);
+    Route::any('hr/course/detail/{id}',  [HrCourseController::class, 'detail']);
+    Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
+    Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
+    Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
 
 
     //payment route
-    Route::any('/hr/course/addcard/{id}',  [PaymentController::class, 'hrCourseAddCard']);
-    Route::any('/hr/course/buy/{cid}/{coid}',  [PaymentController::class, 'hrCourseChargeCard']);
-    Route::get('/hr/payment/addcard',  [PaymentController::class, 'hrAddCard']);
-    Route::get('/hr/payment/chargecard/{id}',  [PaymentController::class, 'hrSubscriptionChargeCard']);
+    Route::any('hr/course/addcard/{id}',  [PaymentController::class, 'hrCourseAddCard']);
+    Route::any('hr/course/buy/{cid}/{coid}',  [PaymentController::class, 'hrCourseChargeCard']);
+    Route::get('hr/payment/addcard',  [PaymentController::class, 'hrAddCard']);
+    Route::get('hr/payment/chargecard/{id}',  [PaymentController::class, 'hrSubscriptionChargeCard']);
 
 
 
@@ -92,11 +92,11 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::post('hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
     Route::get('hr/course/approverequest/{id}',  [HrCourseController::class, 'approveStaffCourseRequest']);
 
-    Route::post('/hr/assignstafftocourse',  [HrCourseController::class, 'assignStaffCourseRaw']);
-    Route::post('/hr/assignstafftogroup',  [HrStaffController::class, 'assignStaffGroupRaw']);
+    Route::post('hr/assignstafftocourse',  [HrCourseController::class, 'assignStaffCourseRaw']);
+    Route::post('hr/assignstafftogroup',  [HrStaffController::class, 'assignStaffGroupRaw']);
 
     //assign course to all staff
-    Route::get('/hr/course/allstaffassign/{id}',  [HrCourseController::class, 'assignCourseToAllStaff']);
+    Route::get('hr/course/allstaffassign/{id}',  [HrCourseController::class, 'assignCourseToAllStaff']);
     Route::post('hr/learningpath/add',   [HrCourseController::class, 'addLearningPath']);
     Route::post('hr/learningpath/edit',   [HrCourseController::class, 'editLearningPath']);
     Route::any('hr/learningpath/staff/{id}', [HrCourseController::class, 'learningPathStaff']);
@@ -106,36 +106,36 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
 
     //REPORTS
-    Route::any('/hr/reports',  [HrReportController::class, 'index']);
+    Route::any('hr/reports',  [HrReportController::class, 'index']);
 
     //COMMUNITY
-    Route::any('/hr/community',  [CommunityController::class, 'index']);
+    Route::any('hr/community',  [CommunityController::class, 'index']);
 
 
     //SETTINGS
-    Route::get('/hr/admins',  [HrSettingController::class, 'admins']);
-    Route::get('/hr/admin/profile',  [HrSettingController::class, 'adminProfile']);
-    Route::post('/hr/admin/profile',  [HrSettingController::class, 'adminProfileSave']);
-    Route::get('/hr/admins/add',  [HrSettingController::class, 'adminsAdd']);
-    Route::post('/hr/admins/add',  [HrSettingController::class, 'adminsSave']);
+    Route::get('hr/admins',  [HrSettingController::class, 'admins']);
+    Route::get('hr/admin/profile',  [HrSettingController::class, 'adminProfile']);
+    Route::post('hr/admin/profile',  [HrSettingController::class, 'adminProfileSave']);
+    Route::get('hr/admins/add',  [HrSettingController::class, 'adminsAdd']);
+    Route::post('hr/admins/add',  [HrSettingController::class, 'adminsSave']);
 
-    Route::get('/hr/access',  [HrAccessController::class, 'index']);
-    Route::get('/hr/access/updateroute',  [HrAccessController::class, 'routes']);
-    Route::get('/hr/access/routes',  [HrAccessController::class, 'routes']);
-    Route::post('/hr/access/add',  [HrAccessController::class, 'addAccess']);
+    Route::get('hr/access',  [HrAccessController::class, 'index']);
+    Route::get('hr/access/updateroute',  [HrAccessController::class, 'routes']);
+    Route::get('hr/access/routes',  [HrAccessController::class, 'routes']);
+    Route::post('hr/access/add',  [HrAccessController::class, 'addAccess']);
 
-    Route::get('/hr/development',  [HrSettingController::class, 'development']);
-    Route::post('/hr/development',  [HrSettingController::class, 'developmentSave']);
-    Route::get('/hr/billing',  [HrSettingController::class, 'billing']);
-    Route::post('/hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling']);
-    Route::get('/hr/billing/cards',  [HrSettingController::class, 'cards']);
-    Route::any('/hr/setting',  [HrSettingController::class, 'setting']);
-    Route::get('/hr/company/profile',  [HrSettingController::class, 'companyProfileView']);
-    Route::post('/hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->middleware('check_subscription');
-    Route::get('/hr/changepassword',  [HrSettingController::class, 'changePasswordView']);
-    Route::post('/hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->middleware('check_subscription');
-    Route::get('/hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
-    Route::post('/hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
+    Route::get('hr/development',  [HrSettingController::class, 'development']);
+    Route::post('hr/development',  [HrSettingController::class, 'developmentSave']);
+    Route::get('hr/billing',  [HrSettingController::class, 'billing']);
+    Route::post('hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling']);
+    Route::get('hr/billing/cards',  [HrSettingController::class, 'cards']);
+    Route::any('hr/setting',  [HrSettingController::class, 'setting']);
+    Route::get('hr/company/profile',  [HrSettingController::class, 'companyProfileView']);
+    Route::post('hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->middleware('check_subscription');
+    Route::get('hr/changepassword',  [HrSettingController::class, 'changePasswordView']);
+    Route::post('hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->middleware('check_subscription');
+    Route::get('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
+    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
 
 
     //WEBINAR
@@ -158,8 +158,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
 //payment routes 2
 Route::get('hr/payment/course/callback',  [PaymentController::class, 'hrCourseCallBack']);
-Route::get('/hr/payment/callback',  [PaymentController::class, 'hrCallBack']);
-Route::get('/hr/payment/cardcallback',  [PaymentController::class, 'hrCardCallBack']);
+Route::get('hr/payment/callback',  [PaymentController::class, 'hrCallBack']);
+Route::get('hr/payment/cardcallback',  [PaymentController::class, 'hrCardCallBack']);
 
 //
 

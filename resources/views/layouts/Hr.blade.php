@@ -123,6 +123,7 @@
 
 </div>
 
+@if(23==222)
 <footer style="position: fixed;top: 94vh;right: 5%">
     <div class="btn-group dropup help">
         <button type="button" class="btn" style="
@@ -209,6 +210,7 @@
         </div>
     </div>
 </footer>
+@endif
 
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
