@@ -73,11 +73,13 @@
                                                     <div>
                                                         <p class="mb-2">This course includes: </p>
                                                         <ul class="list-unstyled">
-                                                            <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clock"></i>
-                                                                {{ $course->video_hours ?? '2' }} hours on-demand video</li>
-                                                            @if(is_object($course->resource))
-                                                            <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-cloud-download-alt"></i>
-                                                                {{ $course->resource->count() }} Downloadable resourse(s)</li>
+                                                            @if(233==3)
+                                                                <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clock"></i>
+                                                                    {{ $course->video_hours ?? '2' }} hours on-demand video</li>
+                                                                @if(is_object($course->resource))
+                                                                <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-cloud-download-alt"></i>
+                                                                    {{ $course->resource->count() }} Downloadable resourse(s)</li>
+                                                                @endif
                                                             @endif
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-star"></i> Full-time access</li>
                                                             <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-tv"></i> Access on Mobile and Desktop</li>

@@ -25,8 +25,10 @@
 
     <!-- 1. Addchat css -->
     <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
 
-    @if(isset($course_staff) && $course_staff =='yes')
+
+@if(isset($course_staff) && $course_staff =='yes')
         <style>
             .form-control {
                 font-size: 1rem;
@@ -253,6 +255,8 @@
 <script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
 <script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
 <script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
+<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
+
 
 <script type="text/javascript">
     $(document).on('click', '.help .dropdown-menu', function (e) {
@@ -1265,6 +1269,136 @@
 
     @include('auth.init_setup_js')
 @endif
+
+
+
+    @if(isset($comment_page) && $comment_page =='yes')
+        <script type="text/javascript">
+            $(function() {
+        $('#comments-container').comments({
+            <?php
+
+                $user_id = Auth::id();
+
+
+                    $chat_image =  asset('hr/img/user.png');
+
+                ?>
+
+            profilePictureURL: "<?php echo $chat_image; ?>",
+            currentUserId: "<?php echo $user_id; ?>",
+            roundProfilePictures: true,
+            enablePinging: false,
+            enableAttachments: false,
+
+
+            getComments: function(success, error) {
+                var course_id = "<?php echo $course_id; ?>";
+                var post_url = "<?php echo url('fetchcomments'); ?>";
+                setTimeout(function() {
+
+                    $.ajaxSetup({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        }
+                    });
+                    $.post( post_url, {'id': course_id}, function(data){
+                        console.log(data);
+                        success(data);
+                    }, "json");
+                }, 500);
+
+
+
+            },
+
+            postComment: function(data, success, error) {
+
+                console.log(data['created']);
+                // console.log(data['content']);
+                if(isNaN(data['id']) && isNaN(data['parent'])){
+                    var url =  "<?php echo url('postcomment?jqcid=yes'); ?>";
+                }else{
+                    var url =  "<?php echo url('postcomment'); ?>";
+
+                }
+
+                setTimeout(function() {
+                    $.ajaxSetup({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        }
+                    });
+
+                    $.post( url, {
+                            'course_id': "<?php echo $course_id; ?>",
+                            'content':data['content'],
+                            // 'content_pings':ping_data,
+                            'parent':data['parent'],
+                            'jqcid': data['id'],
+                            'parent_jqcid': data['parent'],
+                            'raw_created': data['created']},
+
+                        success(data)
+                    );
+                }, 500);
+
+
+            },
+
+            upvoteComment: function(commentJSON, success, error) {
+                console.log(commentJSON);
+                if(isNaN(commentJSON.id)){
+                    console.log('not a number');
+
+                    var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id?>";
+
+                    var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+
+                }else{
+
+                    console.log('a number');
+                    var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id;
+                    var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
+                    console.log(downvotesURL);
+                }
+
+
+                console.log(commentJSON.user_has_upvoted);
+
+                if(commentJSON.user_has_upvoted) {
+                    $.ajax({
+                        type: 'post',
+                        url: upvotesURL,
+                        data: {
+                            comment: commentJSON.id
+                        },
+
+                        success: function() {
+                            success(commentJSON)
+                        },
+
+                        error: error
+                    });
+
+                } else {
+
+                    $.ajax({
+                        type: 'post',
+                        url: downvotesURL,
+                        success: function() {
+                            success(commentJSON)
+                        },
+
+                        error: error
+                    });
+                }
+            },
+
+        });
+    });
+        </script>
+    @endif
 
 
 <!-- 3. AddChat JS -->

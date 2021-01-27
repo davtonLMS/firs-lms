@@ -13,6 +13,7 @@ use App\Models\Course_company;
 use App\Models\Course_request;
 use App\Models\Course_type;
 use App\Models\Course_user;
+use App\Models\Course_view;
 use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Learning_path;
@@ -542,6 +543,7 @@ class HrCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['course'] = $course = Course::find($course_id);
+            $this->data['course_id'] = $course->id;
             if(!is_object($course)){
                 session(['error'=>'Course does not exist!']);
                 return redirect('hr/courses');
@@ -550,6 +552,11 @@ class HrCourseController extends Controller
             $this->data['modules'] = $course->modules;
 
             $this->data['preview_page'] = 'yes';
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+            $this->data['comment_page'] = 'yes';
 
             //get first course module
             $module = $course->modules()->orderBy('position','asc')->first();
@@ -577,7 +584,7 @@ class HrCourseController extends Controller
 
 
 
-            return view('hr.course.hr_course_preview')->with($this->data);
+            return view('hr.course.hrCoursePreview')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

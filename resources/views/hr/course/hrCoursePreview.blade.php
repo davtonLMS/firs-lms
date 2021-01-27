@@ -1,0 +1,138 @@
+@extends('layouts.Hr')
+@section('content')
+    <!-- Page Content  -->
+    <div id="content">
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+            <div class="container-fluid">
+                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                    <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                </button>
+            </div>
+        </nav>
+
+
+
+        <div class="row mx-md-2 my-5">
+            <div class="col-md-12">
+
+                <div class="d-flex">
+                    <div class="col px-0">
+                        <p class="text-dark text-uppercase font-13">
+                            <a href="{{ url('sf/course') }}">
+                                <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back</a></p>
+                    </div>
+                </div>
+
+                <div class="card--dashboard">
+                    <div class="d-flex border-bottom justify-content-between px-3">
+                        <div>
+                            <h6 class="text-green my-2 font-weight-light">{{ $course->name }} </h6>
+                        </div>
+                        {{--                        <div>--}}
+                        {{--                            <a class="btn btn-green" href="staff_quiz.html"><h6 class="my-0 font-weight-light font-14">Save Quiz</h6></a>--}}
+                        {{--                        </div>--}}
+                    </div>
+                    <div class="row">
+
+
+                        <div class="col-lg-4 mx-auto">
+                            <!-- Accordion -->
+                            <div id="accordionExample" class="accordion shadow">
+
+                            @for($i=0; $i<count($modules); $i++)
+                                <?php $mod = $modules[$i]; ?>
+                                <!-- Accordion item 1 -->
+                                    <div class="card">
+                                        <div id="heading{{ $mod->id }}" class="card-header bg-white shadow-sm border-0">
+                                            <h6 class="mb-0">
+                                                <a href="#" data-toggle="collapse"
+                                                   data-target="#collapse{{ $mod->id }}"
+                                                   aria-expanded="true"
+                                                   aria-controls="collapse{{ $mod->id }}"
+                                                   class="d-block position-relative text-dark text-uppercase collapsible-link py-2 font-16">{{ $mod->name }}</a>
+                                            </h6>
+                                        </div>
+                                        <div id="collapse{{ $mod->id }}" aria-labelledby="heading{{ $mod->id }}" data-parent="#accordionExample" class="collapse @if($i == 0) show @endif">
+
+                                            <ul class="list-unstyled px-4 py-2">
+                                                @if(is_object($mod->topics))
+                                                    @foreach($mod->topics as $topic)
+                                                        <li class="py-2 border-bottom">
+                                                            <a id="{{ $topic->pryResource->content }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                                <i class="fa fa-play mr-3"></i>
+                                                                <span>{{ $topic->name }}</span>
+                                                            </a>
+                                                            @if(is_object($topic->resources))
+                                                                <div class="text-right py-2">
+                                                                    <div class="btn-group ml-auto">
+                                                                        <button type="button" class="btn btn-outline-dark py-1 font-13">Resources</button>
+                                                                        <button type="button" class="btn btn-outline-dark py-1 font-13 dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                                            <span class="sr-only">Toggle Dropdown</span>
+                                                                        </button>
+                                                                        <div class="dropdown-menu dropdown-menu-right" style="min-width: 250px!important">
+                                                                            @foreach($topic->resources as $res)
+                                                                                <a id="{{ $res->content }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
+                                                                                    <span>{{ $res->name }}</span>
+                                                                                </a>
+                                                                            @endforeach
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            @endif
+                                                        </li>
+                                                    @endforeach
+                                                @endif
+
+
+                                                @if(is_object($mod->quiz))
+                                                    @foreach($mod->quiz as $quiz)
+                                                        <li class="py-2 border-bottom">
+                                                            <a href="{{ url('sf/quiz/'.(int) $quiz->id.'/'.$course->slug) }}" class="d-flex justify-contents-between align-items-center cursor">
+                                                                <i class="fa fa-clock mr-3"></i>
+                                                                <span>{{ $quiz->name }}</span>
+                                                            </a>
+                                                        </li>
+                                                    @endforeach
+                                                @endif
+                                            </ul>
+                                        </div>
+                                    </div>
+                                @endfor
+
+                            </div>
+                        </div>
+
+                        <div class="col-md-8">
+                            <div class="px-1 mt-3">
+                                <div>
+                                    <div class="">
+                                        <iframe class="vid-player" src="https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
+                                    </div>
+
+{{--                                    <h6 class="mt-4 text-dark">{{ $course->name }} </h6>--}}
+
+                                    <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($course->created_at)) }}</p>
+                                    <div class="d-flex flex-column flex-lg-row mt-4">
+                                        <div class="col-lg-12">
+                                            <div class="form-row">
+                                                <div class="form-group col-lg-12 mb-0">
+                                                    <div class="form-group">
+                                                        <div id="comments-container"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
