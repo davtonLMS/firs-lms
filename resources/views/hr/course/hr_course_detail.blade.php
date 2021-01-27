@@ -31,9 +31,9 @@
                                                 <h5>{{ $course->name }}</h5>
                                                 <p class="text-muted small mb-1">Last Updated {{ date('F Y', strtotime($course->updated_at)) }}</p>
                                                 <div class="mb-2">
-                                                    <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
+{{--                                                    <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
                                                     <img src="{{ asset('hr/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
-                                                    <span class="text-muted small">(12048 views)</span>
+                                                    <span class="text-muted small">({{ $view_count }} views)</span>
                                                 </div>
                                                 <p class="font-12">{{ $course->synopsis }}</p>
                                             </div>

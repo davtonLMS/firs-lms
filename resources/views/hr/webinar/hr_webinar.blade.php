@@ -152,7 +152,7 @@
                         <div class="form-group col-lg-3">
                             <div class="custom-control custom-checkbox mt-2">
                                 <input type="checkbox" name="send_to_all" value="yes" class="custom-control-input" id="check1">
-                                <label class="custom-control-label" for="check1">Send to all Staffs</label><br >
+                                <label class="custom-control-label" for="check1">Send to all Staff</label><br >
                             </div>
                         </div>
                         <div class="form-group col-lg-9 select2-cat">

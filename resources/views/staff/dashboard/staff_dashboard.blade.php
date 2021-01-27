@@ -99,7 +99,7 @@
                     <div class="step-card--orange">
                         <div class="px-3 pt-4 pb-2 position-relative">
                             <p class="weight-semi-bold font-35 text-white mb-0 mt-1">My Learning Group</p>
-                            <p class="mb-0 text-white small line-height--14">Use the button below to <br /> create new groups and add <br /> staffs to
+                            <p class="mb-0 text-white small line-height--14">Use the button below to <br /> create new groups and add <br /> staff to
                                 each group.</p>
                             <img src="{{ asset('staff/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />
                             <button class="btn btn-card--green mt-2 font-12 py-1">Manage Group</button>

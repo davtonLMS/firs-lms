@@ -226,7 +226,7 @@
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                 <a class="dropdown-item font-12" href="{{ url('hr/learningpath/levels/'.$lea->id) }}">Manage Levels</a>
                                                 <a class="dropdown-item font-12" href="{{ url('hr/learningpath/staff/'.$lea->id) }}">Assign Staff</a>
-                                                <a class="dropdown-item font-12" href="{{ url('delete/learning_path/'.$lea->id) }}" onclick="return confirm('Are you sure? Deleting this record will delete all attached levels, courses and staffs')">Delete</a>
+                                                <a class="dropdown-item font-12" href="{{ url('delete/learning_path/'.$lea->id) }}" onclick="return confirm('Are you sure? Deleting this record will delete all attached levels, courses and staff')">Delete</a>
                                             </div>
                                         </td>
                                     </tr>
