@@ -18,7 +18,7 @@
                 <div class="d-flex">
                     <div class="col px-0">
                         <p class="text-dark text-uppercase font-13">
-                            <a href="{{ url('sf/course') }}">
+                            <a href="{{ url('hr/course') }}">
                                 <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back</a></p>
                     </div>
                 </div>
@@ -28,13 +28,8 @@
                         <div>
                             <h6 class="text-green my-2 font-weight-light">{{ $course->name }} </h6>
                         </div>
-                        {{--                        <div>--}}
-                        {{--                            <a class="btn btn-green" href="staff_quiz.html"><h6 class="my-0 font-weight-light font-14">Save Quiz</h6></a>--}}
-                        {{--                        </div>--}}
                     </div>
                     <div class="row">
-
-
                         <div class="col-lg-4 mx-auto">
                             <!-- Accordion -->
                             <div id="accordionExample" class="accordion shadow">
