@@ -28,7 +28,7 @@
         <div class="col-lg-7 mx-auto" id="login-part">
 
             <div class="row mx-auto">
-                <div class="text-center col-md-12">
+                <div class="text-center col-md-12 ">
                     <img src="{{ asset($company->logo) }}" class="img-fluid" alt="davton learn" />
                     <h3 class="py-4" style="color:#202020; font-weight:600">{{ $company->headline }}</h3>
                 </div>
