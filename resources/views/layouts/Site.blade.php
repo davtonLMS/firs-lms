@@ -95,7 +95,7 @@
                 <div class="menu-container mx-0 px-0 px-lg-5">
                     <div class="menu">
                         <a class="logo py-1 logo" href="{{ url('home') }}" style="width: 224px;">
-                            <img src="{{ asset('site/assets/img/davtonn.png') }}" class="w-100" alt="Logo"></a>
+                            <img src="{{ asset('img/davtonn.png') }}" class="w-100" alt="Logo"></a>
                         <ul class="clearfix d-menu">
                             <li><a href="{{ url('partner') }}">Become a Partner</a></li>
                             <li class="menu-dropdown-icon"><a href="#">For Companies</a>
