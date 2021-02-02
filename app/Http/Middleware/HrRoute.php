@@ -20,7 +20,13 @@ class HrRoute
         if(is_object(Auth::user()->role)){
             $role = Auth()->user()->role->slug;
             if($role == 'hr') {
-                return $next($request);
+                $response = $next($request);
+
+                $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+                $response->header('Pragma', 'no-cache');
+                $response->header('Expires', ' 0 ');
+
+                return $response;
             }
         }
 
