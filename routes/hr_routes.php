@@ -27,6 +27,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::get('hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff']);
 
     Route::post('hr/learninggroup/edit', [HrStaffController::class, 'editGroup']);
+    Route::get('hr/group/delete/{id}', [HrStaffController::class, 'deleteGroup']);
     Route::get('hr/group/disable/{id}', [HrStaffController::class, 'disableGroup']);
     Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup']);
 

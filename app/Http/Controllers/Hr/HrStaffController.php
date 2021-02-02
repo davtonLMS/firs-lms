@@ -86,6 +86,28 @@ class HrStaffController extends Controller
                 ->orderBy('id','desc')
                 ->get();
 
+            $active_tab = session()->pull('active_tab');
+
+            $this->data['staff_tab'] = false;
+            $this->data['group_tab'] = false;
+            if(!is_null($active_tab)){
+                switch ($active_tab){
+                    case "group":
+                        $this->data['group_tab'] = true;
+                        break;
+
+                    case "staff":
+                        $this->data['staff_tab'] = true;
+                        break;
+
+                    default:
+                        $this->data['staff_tab'] = true;
+                        break;
+                }
+            } else {
+                $this->data['staff_tab'] = true;
+            }
+
 
             if(isset($_POST) && !empty($_POST)){
 
@@ -103,9 +125,11 @@ class HrStaffController extends Controller
                     $group->save();
 
                     if($group){
+                        session(['active_tab'=>'group']);
                         return redirect('hr/staff')->with('success','Learning Group Created!');
                     }
                 } else {
+                    session(['active_tab'=>'group']);
                     return redirect('hr/staff')->with('error','Learning Group already exists!');
                 }
             }
@@ -575,6 +599,7 @@ class HrStaffController extends Controller
             $group->slug = Str::slug($request->input('group_name'));
             $group->save();
 
+            session(['active_tab'=>'group']);
             return redirect('hr/staff')->with('success','Learning Group edited!');
 
 
@@ -786,6 +811,34 @@ class HrStaffController extends Controller
             }
 
             return back();
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function deleteGroup(Request $request, $domain, $group_id)
+    {
+        try {
+            //check if user is assigned
+            $group = Group::find($group_id);
+
+            if(is_object($group)){
+//                $group->status_id = Status::getId('inactive');
+//                $group->save();
+
+                DisableAssignedGroupCourses::dispatch($group);
+
+                //delete
+                $group->delete();
+
+                session(['success'=>'Group Deleted!']);
+            } else {
+                session(['error'=>'Record does not exist!']);
+            }
+
+            return back();
+
         } catch (\Exception $e){
             throw new PageException($e);
         }

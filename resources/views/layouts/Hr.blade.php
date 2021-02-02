@@ -10,6 +10,7 @@
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/drop.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
 

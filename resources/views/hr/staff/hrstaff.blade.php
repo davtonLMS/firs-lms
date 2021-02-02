@@ -21,8 +21,8 @@
                         <section id="tabs" class="project-tab">
                             <nav>
                                 <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
-                                    <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Staff</a>
-                                    <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Learning Group</a> </div>
+                                    <a class="nav-dash nav-item nav-link @if($staff_tab == true) active @endif text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Staff</a>
+                                    <a class="nav-item nav-link text-uppercase @if($group_tab == true) active @endif weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Learning Group</a> </div>
                             </nav>
                             <div class="tab-content my-3" id="nav-tabContent">
                                 <div class="tab-pane fade px-4 show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
@@ -237,7 +237,7 @@
                                                             <a class="dropdown-item font-12" href="{{ url('hr/group/disable/'.$gro->id) }}" onclick="return confirm('Are you sure')">Disable </a>
                                                         @endif
 
-                                                        <a class="dropdown-item font-12" href="#">Delete </a>
+                                                        <a class="dropdown-item font-12" href="{{ url('hr/group/delete/'.$gro->id) }}" onclick="return confirm('Are you sure')">Delete </a>
                                                     </div>
                                                 </td>
                                             </tr>
@@ -558,7 +558,7 @@
                         <div class="form-row">
                             <div class="form-group col-lg-9">
                                 <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
-                                    <option  disabled>Select Course</option>
+                                    <option value="">Select Course</option>
                                     @foreach($company_courses as $coc)
                                         <option value="{{ $coc->course_id }}">{{ $coc->course->name }}</option>
                                     @endforeach
@@ -590,7 +590,7 @@
                         <div class="form-row">
                             <div class="form-group col-lg-9">
                                 <select class="custom-select select2" name="group_id" style="width: 100%; height: 40px !important">
-                                    <option  disabled>Select Learning Group</option>
+                                    <option value="">Select Learning Group</option>
                                     @foreach($company_groups as $cog)
                                         <option value="{{ $cog->id }}">{{ $cog->name }}</option>
                                     @endforeach
