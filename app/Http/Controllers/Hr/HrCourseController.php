@@ -603,8 +603,7 @@ class HrCourseController extends Controller
 
             $this->data['course'] = $course = Course::find($course_id);
             if(!is_object($course)){
-                session(['error'=>'Course does not exist!']);
-                return redirect('hr/courses');
+                return redirect('hr/courses')->with('error','Course does not exist!');
             }
 
             $this->data['modules'] = $course->modules;
