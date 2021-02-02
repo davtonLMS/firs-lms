@@ -1001,13 +1001,15 @@ class HrCourseController extends Controller
     {
         try {
 
-            dd($topic_id);
-
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
                 ->has('category')
                 ->paginate($this->page_count);
+
+
+
+            dd($this->data['resources']);
 
             $this->data['topic'] = $topic = Topic::find($topic_id);
             $this->data['topic_id'] = $topic_id;
