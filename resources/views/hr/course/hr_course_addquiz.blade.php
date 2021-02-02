@@ -50,16 +50,19 @@
 
                                 <div class="px-3 mt-4">
                                     <p class="font-1 text-uppercase text-green weight-semi-bold">
-                                        <a href="multiple_quiz.html">Click Here for Batch upload
+                                        <a href="{{ url('hr/course/addquiz/batch/'.$course->id) }}">Click Here for Batch upload
                                             <img src="{{ asset('hr/img/plus.png') }}" class="img-fluid mb-1" alt="click for batch upload" />
                                         </a>
                                     </p>
                                 </div>
 
-                                <div class="form-group px-3 mt-4">
-                                    <label>Total Quiz Duration(in seconds)</label>
-                                    <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
-                                </div>
+
+                                @if(!isset($_GET['qid']))
+                                    <div class="form-group px-3 mt-4">
+                                        <label>Total Quiz Duration(in seconds)</label>
+                                        <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
+                                    </div>
+                                @endif
 
                             </div>
 

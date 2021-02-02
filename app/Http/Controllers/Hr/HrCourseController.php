@@ -829,7 +829,7 @@ class HrCourseController extends Controller
                     $question->save();
                 }
 
-        return redirect('hr/course/addquiz/'.$course_id.'?qid='.$quiz_id)->with('success','question saved, add more or exit');
+        return redirect('hr/course/addquiz/'.$course_id.'?qid='.$quiz_id)->with('success','Question saved, add more');
 
         } catch (\Exception $e){
             throw new PageException($e);
