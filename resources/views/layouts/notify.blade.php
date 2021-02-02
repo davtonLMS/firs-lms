@@ -50,6 +50,8 @@
     $error = session()->pull('error');
     $warning = session()->pull('warning');
 
+    dd($success);
+
     if((isset($success) && !empty($success) && !is_bool($success)) || (isset($error) && !empty($error) && !is_bool($error)) || (isset($warning) && !empty($warning) && !is_bool($warning))){
     if($success != ''){
         $name = 'Success!';

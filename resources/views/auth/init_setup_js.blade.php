@@ -195,15 +195,15 @@
                 }
             }
 
-            if (currency === 'usd') {
+            if (currency === 'USD') {
                 sign = '&#x24;'
                 ex = 0.0026
             }
-            if (currency === 'cad'){
+            if (currency === 'CAD'){
                 sign = 'C&#x24;'
                 ex = 0.0034
             }
-            if (currency === 'ngn'){
+            if (currency === 'NGN'){
                 sign = '&#x20A6;'
                 ex = 1
             }
@@ -228,10 +228,16 @@
             cal_price();
         })
 
+        // $(".curr .current").on('DOMSubtreeModified', function () {
+        //     $(this).addClass($(this).html())
+        //     // if ($(this).html() == 'USD')
+        //     //   (alert('uy'))
+        // });
+
+
         $(".curr .current").on('DOMSubtreeModified', function () {
-            $(this).addClass($(this).html())
-            // if ($(this).html() == 'USD')
-            //   (alert('uy'))
+            flag = "current " + $(this).html()
+            $(this).attr('class', flag)
         });
 
 

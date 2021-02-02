@@ -1398,7 +1398,7 @@ $("body").delegate("#send-message", "click", function(e){
 //Newly Added
 
 $(document).ready(function() {
-    $(".example1").emojioneArea();
+    // $(".example1").emojioneArea();
 });
 
 $("body").delegate(".show-drop", "click", function(e){

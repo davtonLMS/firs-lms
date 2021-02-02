@@ -21,6 +21,9 @@
         <!-- Font Awesome JS -->
         <script defer src="{{ asset('hr/js/solid.js') }}"></script>
         <script defer src="{{ asset('hr/js/fontawesome.js') }}"></script>
+
+
+
         <style>
             .form-control {
                 font-size: 1rem;
@@ -71,7 +74,7 @@
 
             li[data-value="1"]::before, .curr .current.USD::before {
                 content: "";
-                background-image:url(asset('img/United-States-Flag-icon.png'));
+                background-image:url({{ asset('img/United-States-Flag-icon.png') }});
                 background-size: 100% 100%;
                 display: inline-block;
                 height: 25px;
@@ -83,7 +86,7 @@
 
             li[data-value="2"]::before, .curr .current.CAD::before {
                 content: "";
-                background-image:url(asset('img/Canada-Flag-icon.png'));
+                background-image:url({{ asset('img/Canada-Flag-icon.png') }});
                 background-size: 100% 100%;
                 display: inline-block;
                 height: 25px;
@@ -95,7 +98,7 @@
 
             li[data-value="3"]::before, .curr .current.NGN::before, .curr .current::before {
                 content: "";
-                background-image:url(asset('img/Nigeria-Flag-icon.png'));
+                background-image:url({{ asset('img/Nigeria-Flag-icon.png') }});
                 background-size: 100% 100%;
                 display: inline-block;
                 height: 25px;
@@ -117,6 +120,8 @@
             }
 
         </style>
+
+
     </head>
 
     <body class="dashboard-body">
@@ -148,7 +153,7 @@
                             <div class="px-3 pt-3 border-bottom" style="background: rgba(20, 90, 155, 0.05);">
                                 <div class="row position-relative">
                                     <div class="col-7">
-                                        <h3 class="mb-3">Welcome to Davtonlms!</h3>
+                                        <h3 class="mb-3">Welcome to DavtonLMS!</h3>
                                         <p class="font-weight-light mb-4">We take the work out of developing people for business growth.</p>
                                     </div>
                                     <img src="{{ asset('hr/img/Welcome_Illustration.png') }}" class="img-fluid position-absolute welcome_illustration" />
@@ -325,41 +330,7 @@
                             </div>
 
 
-                            @if(38383==3)
-                            <div class="row p-4">
-                                <div class="col-lg-7">
-{{--                                    <p class="font-14 mb-2 weight-semi-bold text-left">Customize Login</p>--}}
 
-                                    <div class="form-row mt-3">
-                                        <div class="form-group col-lg-8">
-                                            <label class="small">How many employees would you love to manage?</label>
-                                            <input value="1" type="number" name="employee_count" class="form-control form-control-sm input-staff" name="">
-                                        </div>
-                                    </div>
-
-                                    <p class="font-13">Download this xlsx document to upload your employees. <a href="#" class="text-primary">Download</a></p>
-
-                                    <div class="form-row">
-                                        <div class="form-group col-lg-8">
-                                            <label for="upload_employees" class="small">Upload your xlsx file here to onboard multiple employees</label>
-                                            <input type="file" class="form-control form-control-sm font-14" id="upload_employees" placeholder="Start your free 14-day trial and access all davtonlms.." style="padding-bottom: 32px;" />
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-lg-5">
-                                    <div class="card bg-success">
-                                      <div class="card-body">
-                                        <p class="font-14 text-white">Based on your staff size of
-                                            <span class="staff-val">1</span>,
-                                            your minimum subscription will be &#8358;
-                                            <span class="sub-val">0</span>/Annum.</p>
-
-                                        <p class="font-13 text-white">However, you will receive 14-day trial period.</p>
-                                      </div>
-                                    </div>
-                                </div>
-                            </div>
-                            @endif
 
                             <div class="row p-4">
                                 <div class="col-lg-10 mx-auto">
@@ -383,9 +354,9 @@
                                                     <option selected value="annual">Annually</option>
                                                 </select>
                                                 <select name="currency" class="form-control pricing-select curr border-left font-16 font-weight-500 pt-0" id="currency">
-                                                    <option value="usd">USD</option>
-{{--                                                    <option value="2">CAD</option>--}}
-                                                    <option selected value="ngn">NGN</option>
+                                                    <option value="USD">USD</option>
+                                                    <option value="CAD">CAD</option>
+                                                    <option selected value="NGN">NGN</option>
                                                 </select>
                                                 <input type="hidden" class="paying" name="paying" value="">
                                                 <input type="hidden" id="plan_id" name="plan_id" value="">
@@ -452,47 +423,6 @@
         <script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
-
-        <script>
-            // $(document).ready(function () {
-            //     var next_btn = '<button class="btn btn-green font-13 ml-5" type="button">Next</button>';
-            //     var finish_btn = '<button class="btn btn-green font-13 ml-5" type="submit">Finish</button>';
-            //     $('#choose_template').html(next_btn);
-            //
-            //     $('#choose_template').click(function () {
-            //         console.log('clea')
-            //
-            //         if ($('#card_one').is(":visible")) {
-            //             console.log($('#card_one').is(":visible"))
-            //             $('#card_one').hide('slow');
-            //             $('#card_two').show('slow');
-            //             $('#choose_template').html(next_btn);
-            //         }
-            //
-            //
-            //         else if ($('#card_two').is(":visible")) {
-            //             $('#card_two').hide('slow');
-            //             $('#card_three').show('slow');
-            //             $('#choose_template').html(finish_btn);
-            //         }
-            //         else if ($('#card_three').is(":visible")) {
-            //             $("#myForm").submit();
-            //             // window.location.href = `/dashboard/index.html`;
-            //         }
-            //     })
-            // });
-            function addCommas(nStr) {
-                nStr += '';
-                var x = nStr.split('.');
-                var x1 = x[0];
-                var x2 = x.length > 1 ? '.' + x[1] : '';
-                var rgx = /(\d+)(\d{3})/;
-                while (rgx.test(x1)) {
-                    x1 = x1.replace(rgx, '$1' + ',' + '$2');
-                }
-                return x1 + x2;
-            }
-        </script>
 
         <script>
             $(document).ready( function() {
