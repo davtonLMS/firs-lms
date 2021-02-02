@@ -304,22 +304,22 @@ class HrStaffController extends Controller
 
                                 $departmentSlug = Str::slug($departmentName);
 
-                                //check if department exist
-                                $department = Department::where('slug',$departmentSlug)->first();
-
-                                if(!is_object($department)){
-                                    //department does not exist, create a new one
-                                    $department = new Department();
-                                    $department->company_id = $company->id;
-                                    $department->name = $departmentName;
-                                    $department->slug = $departmentSlug;
-                                    $department->save();
-                                }
-
-                                $gender_id = ($gender_name == 'Male') ? $gender_male->id : $gender_female->id;
-
-
                                 if(isset($firstname) && isset($lastname) && isset($email)){
+
+                                    //check if department exist
+                                    $department = Department::where('slug',$departmentSlug)->first();
+
+                                    if(!is_object($department)){
+                                        //department does not exist, create a new one
+                                        $department = new Department();
+                                        $department->company_id = $company->id;
+                                        $department->name = $departmentName;
+                                        $department->slug = $departmentSlug;
+                                        $department->save();
+                                    }
+
+                                    $gender_id = ($gender_name == 'Male') ? $gender_male->id : $gender_female->id;
+
                                     //check if email exists in database
                                     $user_exist = User::where('email',$email)->first();
 
