@@ -78,7 +78,7 @@ class InstallCommand extends Command
         // ---- Check if everything good so far ----
         $this->info('---- Dumping the autoloaded files and reloading all new files ----');
         $composer = $this->findComposer();
-        $process = new Process([$composer.' dump-autoload']);
+        $process = new Process($composer.' dump-autoload');
         // Setting timeout to null to prevent installation from stopping at a certain point in time
         $process->setTimeout(null);
         $process->setWorkingDirectory(base_path())->run();

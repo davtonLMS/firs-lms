@@ -3,10 +3,15 @@
             <table cellpadding="0" cellspacing="0" style="border-radius:4px;border:1px #dceaf5 solid" border="0" align="center">
 
                 <tbody>
-                <tr><td colspan="3" height="6"></td></tr>
+{{--                <tr><td colspan="3" height="6"></td></tr>--}}
                 <tr style="line-height:0px">
                     <td width="100%" style="font-size:0px" align="center" height="1">
-                        <img alt="" src="{{ asset(config('app.logo')) }}" class="CToWUd" style="width: 150px">
+                        <img alt="" src="https://davtonlearn.github.io/email/em.png" class="CToWUd" style="height: 295px">
+                    </td>
+                </tr>
+                <tr style="line-height:0px">
+                    <td width="100%" style="font-size:0px" align="center" height="1">
+                        <img alt="" src="{{ asset(config('app.emaillogo')) }}" class="CToWUd" style="width: 150px">
                     </td>
                 </tr>
                 <tr>
