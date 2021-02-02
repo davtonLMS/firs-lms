@@ -74,13 +74,13 @@ class InstallCommand extends Command
         // 2. Run Addchat migrations
         $this->info('2. Migrating the Addchat database tables into your application');
         $this->call('migrate', ['--force' => $this->option('force')]);
-        
+
         // ---- Check if everything good so far ----
         $this->info('---- Dumping the autoloaded files and reloading all new files ----');
         $composer = $this->findComposer();
-        $process = new Process($composer.' dump-autoload');
+        $process = new Process([$composer.' dump-autoload']);
         // Setting timeout to null to prevent installation from stopping at a certain point in time
-        $process->setTimeout(null); 
+        $process->setTimeout(null);
         $process->setWorkingDirectory(base_path())->run();
 
         // 3. Add Addchat Route
@@ -100,7 +100,7 @@ class InstallCommand extends Command
         // 5. Add storage symlink
         $this->info('6. Adding the storage symlink to your public folder');
         $this->call('storage:link');
-        
+
         // Finish
         $this->info('Congrats!!! Addchat installed successfully! Wish you all the best :)');
     }
