@@ -1005,7 +1005,7 @@ class HrCourseController extends Controller
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
                 ->has('category')
-                ->get();
+                ->dd();
 
 
 
