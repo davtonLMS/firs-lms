@@ -192,7 +192,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-sm-9">
-                                                <input type="text" name="domain" value="{{ $company->domain }}" class="form-control" >
+                                                <input type="text" name="domain" disabled value="{{ $company->domain }}" class="form-control" >
                                                 <input type="hidden" name="company_id" value="{{ $company_id }}"  >
                                                 <input type="hidden" name="user_id" value="{{ $user->id }}"  >
                                             </div>
@@ -227,7 +227,7 @@
                                     <div class="d-flex">
                                         <div class="col">
                                             <div class="custom-control custom-radio">
-                                                <input type="radio" id="home_default" name="page_design" value="default" class="custom-control-input">
+                                                <input type="radio" id="home_default" name="page_design" checked value="default" class="custom-control-input">
                                                 <label class="custom-control-label small" for="home_default">Default</label>
                                             </div>
                                             <img src="{{ asset('hr/img/login1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
