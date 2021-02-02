@@ -76,10 +76,10 @@
 
 
 
-                                        <div class="mb-4">
-                                            <button class="btn btn-outline--green font-12  px-5 text-uppercase my-2 md-btn-block">Back</button>
-                                            <button type="submit" class="btn btn-green font-12 px-4 text-uppercase ml-md-5 md-btn-block">Add Next Question</button>
-                                        </div>
+{{--                                        <div class="mb-4">--}}
+{{--                                            <button class="btn btn-outline--green font-12  px-5 text-uppercase my-2 md-btn-block">Back</button>--}}
+{{--                                            <button type="submit" class="btn btn-green font-12 px-4 text-uppercase ml-md-5 md-btn-block">Add Next Question</button>--}}
+{{--                                        </div>--}}
                                     </form>
                                 </div>
                             </div>
