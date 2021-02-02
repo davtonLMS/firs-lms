@@ -594,7 +594,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function report(Request $request, $domain, $course_id)
+    public function report(Request $request, $course_id)
     {
         try
         {
