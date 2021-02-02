@@ -12,6 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
 
 class LoginController extends Controller
@@ -157,8 +158,11 @@ class LoginController extends Controller
                         if($status->slug == 'inactive'){
                             $this->guard()->logout();
                             $request->session()->invalidate();
+
+                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+//                            $url = '/sf/dashboard';
 //                            $this->loggedOut($request);
-                            return redirect('/')->with('error','You do not have access to LMS portal. Please contact the HR');
+                            return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
                         }
                     }
 
