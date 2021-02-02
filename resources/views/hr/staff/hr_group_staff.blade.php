@@ -92,7 +92,7 @@
                                 <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
                                 <td class="text-dark select-filter">
                                         @if(is_object($sta->user->department))
-                                         {{ $sta->user->company_staff->department->name }}
+                                         {{ $sta->user->department->name }}
                                         @endif
                                 </td>
                                 <td class="text-dark">{{ $sta->user->email }}</td>
