@@ -1062,7 +1062,7 @@ class HrCourseController extends Controller
                     if ($request->file('document_file')->isValid()) {
                         $path = $request->file('document_file')->store('');
 
-                        $cat_id = Category::getId('document');
+                        $cat_id = Category::getId('text');
 
                         $category_id = is_null($cat_id) ? 0 : $cat_id;
 
