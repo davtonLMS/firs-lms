@@ -32,7 +32,7 @@
                             <div class="row">
                                 <div class="col-lg-2 px-0">
                                     <p class="text-green  mb-0 mt-2">
-                                        {{ $group->name }} Staffs
+                                        {{ $group->name }} Staff
                                     </p>
                                 </div>
                                 <div class="col-lg-2 my-2">
@@ -91,11 +91,9 @@
                                 <td class="text-dark text-center">{{ $i }}</td>
                                 <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
                                 <td class="text-dark select-filter">
-                                    @if(is_object($sta->user->company_staff))
-                                        @if(is_object($sta->user->company_staff->department))
-                                        {{ $sta->user->company_staff->department->name }}
+                                        @if(is_object($sta->user->department))
+                                         {{ $sta->user->company_staff->department->name }}
                                         @endif
-                                    @endif
                                 </td>
                                 <td class="text-dark">{{ $sta->user->email }}</td>
                                 <td class="text-dark" style="min-width: 100px">
