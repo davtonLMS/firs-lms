@@ -62,14 +62,15 @@
 {{--                                            </div>--}}
                                             <div class="px-4 py-5 mt-5 text-center">
                                                 <img src="{{ asset('admin/img/xls.svg') }}" class="img-fluid mt-5" alt="Upload Multiple quiz" />
-                                                <p class="mb-0 mt-3 font-weight-light font-13"><a href="#" class="text-blue" download>Download</a> and Upload edited xlsx file here to add multiple quiz at once.</p>
+                                                <p class="mb-0 mt-3 font-weight-light font-13">
+                                                    <a href="{{ asset('template/davton_quiz_template.xlsx') }}" class="text-blue" download>Download</a> and Upload edited xlsx file here to add multiple quiz at once.</p>
 
 
                                                 <input type="file" name="excel" required="required" >
                                                 <button type="submit" class="btn btn-green my-4">Upload</button>
 
 
-                                                <p class="mb-0 mt-3 font-weight-light text-muted font-13">Download our xlsx document.<a href="{{ asset('template/davton_quiz_template.xlsx') }}" class="text-blue" download>Download</a> </p>
+{{--                                                <p class="mb-0 mt-3 font-weight-light text-muted font-13">Download our xlsx document.<a href="" class="text-blue" download>Download</a> </p>--}}
                                             </div>
                                         </div>
 
