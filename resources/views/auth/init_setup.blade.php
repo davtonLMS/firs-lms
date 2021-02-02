@@ -283,7 +283,7 @@
                                     <div class="d-flex">
                                         <div class="col">
                                             <div class="custom-control custom-radio">
-                                                <input type="radio" id="default" value="default" name="certificate_type" class="custom-control-input">
+                                                <input type="radio" id="default" value="default" checked name="certificate_type" class="custom-control-input">
                                                 <label class="custom-control-label small" for="default">Default</label>
                                             </div>
                                             <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
