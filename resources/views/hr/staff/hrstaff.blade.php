@@ -185,7 +185,7 @@
                                     @if(isset($groups) && $groups->count() == 0)
                                     <div class="px-4 py-5 mt-5 text-center position-relative d-nones">
                                         <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
-                                        <p class="mb-0 mt-3 font-weight-light font-13">You currently haveno Learning Group at the moment</p>
+                                        <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Group at the moment</p>
                                         <p class="mb-0 font-weight-light font-13">Click “+ New Group” to create new Group.</p> <img src="{{ asset('hr/img/Arrow.png') }}" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
                                     </div>
                                     @else
@@ -522,7 +522,7 @@
                         <div class="form-row">
                             <div class="form-group col-lg-9">
                                 <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
-                                    <option  disabled>Select Course</option>
+                                    <option value="">Select Course</option>
                                     @foreach($company_courses as $coc)
                                         <option value="{{ $coc->course->id }}">{{ $coc->course->name }}</option>
                                     @endforeach
