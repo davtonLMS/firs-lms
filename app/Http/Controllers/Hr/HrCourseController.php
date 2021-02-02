@@ -1004,7 +1004,7 @@ class HrCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
-                ->has('category')
+                ->with('category')
                 ->get();
 
 

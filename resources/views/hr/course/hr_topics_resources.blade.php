@@ -92,7 +92,11 @@
                                     <tr>
                                         <td class="text-dark">{{ $i }}</td>
                                         <td class="text-dark ">{{ $res->name }}</td>
-                                        <td class="text-dark ">{{ $res->category->name }}</td>
+                                        <td class="text-dark ">
+                                            @if(is_object($res->category))
+                                                {{ $res->category->name }}
+                                            @endif
+                                        </td>
                                         <td class="text-dark ">
                                             @if(is_null($res->primary))
                                                 {{ 'No' }}
