@@ -187,61 +187,6 @@ class HrCourseController extends Controller
                 ->where('company_id',$company->id)
                 ->get();
 
-            if(isset($_POST) && !empty($_POST))
-            {
-
-                //add company
-                $slug = Str::slug($request->input('name'));
-                $is_exist = Course::where('slug',$slug)->first();
-
-                if(!is_object($is_exist))
-                {
-
-                    $course = new Course();
-                    $course->name = $request->input('name');
-                    $course->company_id = $company->id;
-                    $course->slug = $slug;
-                    $course->course_type_id = Course_type::getId('non-scorm');
-                    $course->category_id = $request->input('category_id');
-                    $course->synopsis = $request->input('synopsis');
-                    $course->description = $request->input('description');
-                    $course->retake = $request->input('retake');
-                    $course->quiz_attempt = $request->input('quiz_attempt');
-                    $course->passmark = $request->input('passmark');
-                    $course->staff_enrollment = $request->input('staff_enrollment');
-                    $course->video_hours = $request->input('course_length');
-
-                    if ($request->hasFile('image')) {
-                        if ($request->file('image')->isValid()) {
-                            $path = $request->file('image')->store('');
-                            $course->image = 'images/'.$path;
-                        }
-                    }
-
-                    $course->save();
-
-                    if($course){
-                        //add to course company
-                        $course_company = new Course_company();
-                        $course_company->company_id = $company->id;
-                        $course_company->course_id = $course->id;
-                        $course_company->save();
-
-                        session(['success'=>'Add Course Modules']);
-                        return redirect('hr/course/modules/'.$course->id);
-                    } else {
-                        session(['error'=>'Unable to add course']);
-                        return redirect('course/add');
-                    }
-
-
-                } else {
-                    session(['error'=>'Course already exists']);
-                    return back();
-                }
-
-            }
-
             return view('hr.course.hr_course_add')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -386,6 +331,7 @@ class HrCourseController extends Controller
                     $course->name = $request->input('name');
                     $course->company_id = $company->id;
                     $course->slug = $slug;
+                    $course->course_type_id = Course_type::getId('non-scorm');
                     $course->category_id = $request->input('category_id');
                     $course->synopsis = $request->input('synopsis');
                     $course->description = $request->input('description');
@@ -1054,6 +1000,8 @@ class HrCourseController extends Controller
     public function resources(Request $request, $domain, $topic_id)
     {
         try {
+
+            dd($topic_id);
 
             $this->data['company'] = $company = $request->tenant;
 
