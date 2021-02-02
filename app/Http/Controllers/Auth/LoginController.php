@@ -145,16 +145,20 @@ class LoginController extends Controller
                     if(is_object($company)){
                         if(is_object($company->status)){
                             if($company->status->slug == 'inactive'){
-                                session(['error'=>'Access denied. Please contact your HR for further details.']);
-                                return redirect('/logout');
+                                $this->guard()->logout();
+                                $request->session()->invalidate();
+                                $this->loggedOut($request);
+                                return redirect('/')->with('error','Access denied. Please contact your HR for further details');
                             }
                         }
                     }
 
                     if(is_object($status)){
                         if($status->slug == 'inactive'){
-                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-                            return redirect('/logout');
+                            $this->guard()->logout();
+                            $request->session()->invalidate();
+                            $this->loggedOut($request);
+                            return redirect('/')->with('error','You do not have access to LMS portal. Please contact the HR');
                         }
                     }
 
