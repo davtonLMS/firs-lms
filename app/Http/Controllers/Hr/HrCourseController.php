@@ -237,6 +237,7 @@ class HrCourseController extends Controller
 
                     $zip = new ZipArchive;
                     $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                    chmod($zip_file,0777);
                     $zip->open($zip_file);
 
                     $xml_exist = false;
@@ -881,8 +882,11 @@ class HrCourseController extends Controller
                                 $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
                                 $scorm_zip = 'scorm_zip/'.$zippath;
 
+
+
                                 $zip = new ZipArchive;
                                 $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                                chmod($zip_file,0777);
                                 $zip->open($zip_file);
 
                                 $xml_exist = false;
@@ -1007,9 +1011,6 @@ class HrCourseController extends Controller
                 ->with('category')
                 ->get();
 
-
-
-//            dd($this->data['resources']);
 
             $this->data['topic'] = $topic = Topic::find($topic_id);
             $this->data['topic_id'] = $topic_id;
