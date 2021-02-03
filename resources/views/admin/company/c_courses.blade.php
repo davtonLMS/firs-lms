@@ -397,7 +397,7 @@
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
                                         <select class="custom-select select2" name="course_name" style="width: 100%; height: 50px !important">
-                                            <option  disabled>Select Staff</option>
+                                            <option value="">Select Staff</option>
                                             <option value="1">One</option>
                                             <option value="2">Two</option>
                                             <option value="3">Three</option>

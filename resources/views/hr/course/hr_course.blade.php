@@ -468,7 +468,7 @@
                         <div class="form-row">
                             <div class="form-group col-lg-12">
                                 <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
-                                    <option  disabled>Select Staff</option>
+                                    <option value="">Select Staff</option>
                                     @foreach($all_staffs as $all)
                                         <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname }}</option>
                                     @endforeach

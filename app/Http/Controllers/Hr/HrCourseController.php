@@ -1156,8 +1156,6 @@ class HrCourseController extends Controller
                 ->where('role_id',Role::getId('staff'))
                 ->get();
 
-//            dd( $this->data['all_staffs']);exit;
-
             $this->data['course_id'] = $course_id;
 
             return view('hr.course.hr_course_staff')->with($this->data);

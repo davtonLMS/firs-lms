@@ -405,7 +405,7 @@
                                     <div class="form-group col-lg-9">
                                         <input type="hidden" id="groupIdCourse" name="group_id" value="">
                                         <select id="adminAssignCourse" class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
-                                            <option  disabled>Select Course</option>
+                                            <option value="">Select Course</option>
                                         </select>
                                     </div>
                                     <div class="form-group col-lg-3">
