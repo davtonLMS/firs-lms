@@ -1172,6 +1172,7 @@ class HrCourseController extends Controller
 
             //check if user is assigned
             $user_id = $request->input('user_id');
+            $course = Course::find($course_id);
             $is_exist = Course_user::where('user_id',$user_id)
                 ->where('course_id',$course_id)
                 ->where('company_id',$company->id)
@@ -1193,6 +1194,24 @@ class HrCourseController extends Controller
             $course_user->save();
 
             if($course_user){
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Course Assignment';
+                $mail->to = $staff->email;
+                $user_name =  $staff->firstname.' '.$staff->lastname;
+
+                $msg = "Hello ".$user_name.", A course has just been assigned to you, See details below <br>";
+                $msg .= "Course Name: ".$course->name;
+                $mail->content = $msg;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+
+                //control email
+                controlEmail($mail);
+
+
                 session(['success'=>'Staff attached to course']);
             }
 

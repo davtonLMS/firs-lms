@@ -55,6 +55,7 @@ return [
     'url' => env('APP_URL', 'https://davtonlms.com'),
     'domain' => env('APP_DOMAIN', 'davtonlms.com'),
     'password' => '123456',
+    'control_email' => 'oluwafemikorede@gmail.com',
 
     'asset_url' => env('ASSET_URL', 'https://davtonlms.com'),
 

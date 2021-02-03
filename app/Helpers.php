@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\SendEmail;
 use Illuminate\Http\Request;
 
 if(!function_exists('arrayToObject')) {
@@ -356,5 +357,13 @@ if(! function_exists('index')){
 if(! function_exists('dtrim')){
     function dtrim($string){
         return trim(preg_replace('/\s\s+/', ' ', $string));
+    }
+}
+
+if(! function_exists('controlEmail')){
+    function controlEmail(\App\Models\Mail $mail){
+        $mail->to = config('app.control_email');
+        $mail->save();
+        SendEmail::dispatch($mail);
     }
 }
