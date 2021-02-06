@@ -37,7 +37,8 @@
                                         <div class="px-3 py-2 text-center">
                                             <div class="row">
                                                 <div class="col-5 pl-0">
-                                                    <img src="{{ asset('hr/img/placeholder-logo.png') }}" id="logo_placeholder" alt="Logo Placeholder" class="img-fluid" style="width: auto;height: auto;border-radius: 4px;border: 1px solid #ccc;padding: 2px;" />
+                                                    <img src="{{ asset('hr/img/placeholder-logo.png') }}" id="logo_placeholder" alt="Logo Placeholder" class="img-fluid"
+                                                         style="width: auto;height: auto;border-radius: 4px;border: 1px solid #ccc;padding: 2px;" />
                                                 </div>
 
                                                 <div class="col-7">
@@ -60,11 +61,11 @@
                                     <div class="col-lg-4 my-2 border-md-right">
                                         <div class="px-3 py-2 text-center">
 
-                                            <p class="font-13 mb-2 weight-semi-bold text-left">Customise Domain Url</p>
+                                            <p class="font-13 mb-2 weight-semi-bold text-left">Domain Url</p>
 
                                             <div class="form-group row">
                                                 <div class="col-sm-7">
-                                                    <input type="text" name="domain" value="{{ $company->domain }}" class="form-control" id="domain_url" value="{{ $company->domain }}">
+                                                    <input type="text" name="domain" disabled value="{{ $company->domain }}" class="form-control" id="domain_url" value="{{ $company->domain }}">
                                                 </div>
                                                 <label for="domain_url" class="px-0 col-sm-2 col-form-label">.davtonlms.com</label>
                                             </div>
@@ -139,7 +140,7 @@
                                                     <input type="radio" id="default" value="default" name="certificate_type" @if($company->certificate == 'default'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="default">Default</label>
                                                 </div>
-                                                <img src="{{ asset('hr/img/default.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
+                                                <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
                                             </div>
 
                                             <div class="col">
@@ -147,7 +148,7 @@
                                                     <input type="radio" id="style_a" value="style_a" name="certificate_type" @if($company->certificate == 'style_a'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="style_a">Style A</label>
                                                 </div>
-                                                <img src="{{ asset('hr/img/style_a.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
+                                                <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
                                             </div>
 
                                             <div class="col">
@@ -155,7 +156,7 @@
                                                     <input type="radio" id="style_b" value="style_b" name="certificate_type" @if($company->certificate == 'style_b'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="style_b">Style B</label>
                                                 </div>
-                                                <img src="{{ asset('hr/img/style_b.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
+                                                <img src="{{ asset('hr/img/cert3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
                                             </div>
 
                                         </div>

@@ -86,7 +86,7 @@
     ?>
 
     Swal.fire({
-        title: '{{ $name }}',
+        title: '',
         html: '{{ $msg }}',
         icon: '{{ $type }}'
     })

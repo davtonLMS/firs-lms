@@ -848,6 +848,7 @@ class HrCourseController extends Controller
             $this->data['course_id'] = $course->id;
 
             $this->data['scorm_module'] = false;
+            $this->data['module_page'] = 'yes';
 
             if(is_object($course->scorm_type)){
                 if($course->scorm_type->slug =='module') {
@@ -874,77 +875,94 @@ class HrCourseController extends Controller
 
             $scorm_zip = '';
 
-                if(is_object($course->scorm_type)){
-                    if($course->scorm_type->slug =='module') {
-                        if ($request->hasFile('zipfile')) {
+            if(is_object($course->scorm_type)){
+                if($course->scorm_type->slug =='module') {
+                    if ($request->hasFile('zipfile')) {
 
-                            if ($request->file('zipfile')->isValid()) {
-                                $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
-                                $scorm_zip = 'scorm_zip/'.$zippath;
+                        if ($request->file('zipfile')->isValid()) {
+                            $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
+                            $scorm_zip = 'scorm_zip/'.$zippath;
 
 
 
-                                $zip = new ZipArchive;
-                                $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
-                                chmod($zip_file,0777);
-                                $zip->open($zip_file);
+                            $zip = new ZipArchive;
+                            $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                            chmod($zip_file,0777);
+                            $zip->open($zip_file);
 
-                                $xml_exist = false;
-                                for( $i = 0; $i < $zip->numFiles; $i++ ){
-                                    $stat = $zip->statIndex( $i );
-                                    if(basename( $stat['name']) == 'imsmanifest.xml')
-                                    {
-                                        $xml_exist = true;
-                                    }
+                            $xml_exist = false;
+                            for( $i = 0; $i < $zip->numFiles; $i++ ){
+                                $stat = $zip->statIndex( $i );
+                                if(basename( $stat['name']) == 'imsmanifest.xml')
+                                {
+                                    $xml_exist = true;
                                 }
+                            }
 
-                                if ($xml_exist == false) {
-                                    //delete zip folder
-                                    unlink($zippath);
-                                    return back()->with('error','zip file is not a valid scorm package');
-                                }
+                            if ($xml_exist == false) {
+                                //delete zip folder
+                                unlink($zippath);
+                                return back()->with('error','zip file is not a valid scorm package');
+                            }
 
-                                $zip = new ZipArchive;
-                                $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
-                                if ($zip->open($zip_file) === TRUE) {
-                                    $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
-                                    $zip->extractTo($unzip_path);
-                                    $zip->close();
-                                }
-
+                            $zip = new ZipArchive;
+                            $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                            if ($zip->open($zip_file) === TRUE) {
+                                $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
+                                $zip->extractTo($unzip_path);
+                                $zip->close();
                             }
 
                         }
+
+                    }
+                }
+            }
+
+            $module = new Module();
+            $module->course_id = $course_id;
+            $module->name = $request->input('name');
+            $module->slug = $slug;
+            $module->position = $request->input('position');
+            $module->zippath = $scorm_zip;
+            $module->save();
+
+            if($module){
+
+                if(is_object($course->scorm_type)) {
+                    if ($course->scorm_type->slug == 'module') {
+                        //add quiz record
+                        $quiz = new Quiz();
+                        $quiz->course_id = $course->id;
+                        $quiz->module_id = $course->id;
+                        $quiz->name = 'Module Quiz: '.$course->name;
+                        $quiz->save();
                     }
                 }
 
-                $module = new Module();
-                $module->course_id = $course_id;
-                $module->name = $request->input('name');
-                $module->slug = $slug;
-                $module->position = $request->input('position');
-                $module->zippath = $scorm_zip;
-                $module->save();
-
-                if($module){
-
-                    if(is_object($course->scorm_type)) {
-                        if ($course->scorm_type->slug == 'module') {
-                            //add quiz record
-                            $quiz = new Quiz();
-                            $quiz->course_id = $course->id;
-                            $quiz->module_id = $course->id;
-                            $quiz->name = 'Module Quiz: '.$course->name;
-                            $quiz->save();
-                        }
-                    }
-
-                    session(['success'=>'Module added']);
-                    return back();
-                }
+                session(['success'=>'Module added']);
+                return back();
+            }
 //            }
 
 //            return view('hr.course.hr_course_modules')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function editModule(Request $request, $domain)
+    {
+        try {
+
+            $module = Module::find($request->input('id'));
+
+            $module->name = $request->input('name');
+            $module->save();
+
+            return back()->with('success','Module edited');
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -958,6 +976,7 @@ class HrCourseController extends Controller
 
             $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
             $this->data['module'] = $module = Module::find($module_id);
+            $this->data['course_id'] = $module->course_id;
             $this->data['module_id'] = $module_id;
             $this->data['topic_page'] = 'yes';
 
@@ -1316,6 +1335,8 @@ class HrCourseController extends Controller
                 ->where('role_id',Role::getId('staff'))
                 ->get();
 
+            $course = Course::find($course_id);
+
             foreach ($staff as $item){
                 //check if user is assigned
                 $user_id = $item->id;
@@ -1330,6 +1351,28 @@ class HrCourseController extends Controller
                     $course_user->company_id = $company->id;
                     $course_user->department_id = $item->department_id;
                     $course_user->save();
+
+
+                    if(is_object($course_user))
+                    {
+                        //send email
+                        $mail = new Mail;
+                        $mail->subject = 'Course Assignment';
+                        $mail->to = $staff->email;
+                        $user_name =  $staff->firstname.' '.$staff->lastname;
+
+                        $msg = "Hello ".$user_name.", A course has just been assigned to you, See details below <br>";
+                        $msg .= "Course Name: ".$course->name;
+                        $mail->content = $msg;
+                        $mail->save();
+
+                        SendEmail::dispatch($mail);
+
+                        //control email
+                        controlEmail($mail);
+                    }
+
+
                 }
             }
 

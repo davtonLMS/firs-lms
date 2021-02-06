@@ -7,9 +7,6 @@
 
 
     <ul class="list-unstyled components">
-{{--        <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>--}}
-{{--        <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Hr247@asanta.com</p>--}}
-
         <li class="active">
             <a href="{{ url('hr/dashboard') }}">
                 <img src="{{ asset('hr/img/dashboard.svg') }}" alt="Dashboard" class="mb-1 mr-3 img-fluid" width="15" /> Dashboard
@@ -94,18 +91,18 @@
         </li>
 
 
-        <button type="button"
-                class="btn px-4 position-relative support_button"
-                style="
-                    color: #fff; background-color: {{ $company->color ?? '' }};
-                    border-color: {{ $company->color ?? '' }};
-                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
-                    ">
-            <img src="{{ asset('hr/img/question.png') }}" class="img-fluid">
-            Support
-        </button>
+{{--        <button type="button"--}}
+{{--                class="btn px-4 position-relative support_button"--}}
+{{--                style="--}}
+{{--                    color: #fff; background-color: {{ $company->color ?? '' }};--}}
+{{--                    border-color: {{ $company->color ?? '' }};--}}
+{{--                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);--}}
+{{--                    ">--}}
+{{--            <img src="{{ asset('hr/img/question.png') }}" class="img-fluid">--}}
+{{--            Support--}}
+{{--        </button>--}}
 
-        <div class="support-links pt-4 none">
+{{--        <div class="support-links pt-4 none">--}}
 
             <!-- <li class="font-weight-light">
                 <a href="#">
@@ -124,6 +121,6 @@
                     Course Development
                 </a>
             </li> -->
-        </div>
+{{--        </div>--}}
     </ul>
 </nav>

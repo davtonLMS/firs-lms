@@ -38,11 +38,9 @@
             .custom-select {
                 color: #4F4F4F;
             }
-
             #learning_path_draft .modal-dialog {
                 max-width: 440px !important;
             }
-
         </style>
     @endif
 
@@ -62,9 +60,7 @@
 
 <body class="dashboard-body">
 <!-- 2. AddChat widget -->
-<div id="addchat_app"
-     data-baseurl="<?php echo url('') ?>"
-     data-csrfname="<?php echo 'X-CSRF-Token' ?>"
+<div id="addchat_app" data-baseurl="<?php echo url('') ?>" data-csrfname="<?php echo 'X-CSRF-Token' ?>"
      data-csrftoken="<?php echo csrf_token() ?>"
 ></div>
 
@@ -249,16 +245,11 @@
 <script src="{{ asset('hr/js/select2.min.js') }}"></script>
 <script src="{{ asset('hr/js/typeahead.js') }}"></script>
 <script src="{{ asset('hr/js/modal.js') }}"></script>
-
-
 <script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
-
 <script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
 <script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
 <script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
-
-
 <script type="text/javascript">
     $(document).on('click', '.help .dropdown-menu', function (e) {
         e.stopPropagation();
@@ -354,26 +345,6 @@
                 $('#edit_topic').modal('show');
             });
 
-            // $('.editCategory').click(function() {
-            //     var name = $(this).attr("data-name");
-            //     var id = $(this).attr("data-id");
-            //
-            //     $('#cat_name').val(name);
-            //     $('#cat_id').val(id);
-            //
-            //     $('#edit-category-modal').modal('show');
-            // });
-            //
-            //
-            // $('.editLearningGroup').click(function() {
-            //     var name = $(this).attr("data-name");
-            //     var id = $(this).attr("data-id");
-            //
-            //     $('#groupName').val(name);
-            //     $('#groupId').val(id);
-            //
-            //     $('#edit-staff-group').modal('show');
-            // });
         });
     </script>
 @endif
@@ -417,17 +388,47 @@
     </script>
 @endif
 
+@if(isset($module_page) && $module_page == 'yes')
+    <script>
+        $(document).ready(function (){
+
+            $('.editModule').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#mod_name').val(name);
+                $('#mod_id').val(id);
+
+                $('#edit_Module').modal('show');
+            });
+
+            $('.editCategory').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#cat_name').val(name);
+                $('#cat_id').val(id);
+
+                $('#edit-category-modal').modal('show');
+            });
+
+
+            $('.editLearningGroup').click(function() {
+                var name = $(this).attr("data-name");
+                var id = $(this).attr("data-id");
+
+                $('#groupName').val(name);
+                $('#groupId').val(id);
+
+                $('#edit-staff-group').modal('show');
+            });
+        });
+    </script>
+@endif
+
 @if(isset($staff_page) && $staff_page == 'yes')
     <script>
         $(document).ready(function (){
-            // $('.adminEditCategory').click(function() {
-            //     var id = $(this).attr("data-id");
-            //     var name = $(this).attr("data-name");
-            //
-            //     $('#cat_id').val(id);
-            //     $('#cat_name').val(name);
-            //     $('#edit-category-modal').modal('show');
-            // });
 
             $('.editSingleStaff').click(function() {
                 var firstname = $(this).attr("data-fname");
@@ -1266,14 +1267,51 @@
             });
 
         });
-    </script>
 
-    @include('auth.init_setup_js')
+        $(document).ready(function () {
+
+            $('[data-toggle="tooltip"]').tooltip()
+        });
+
+
+        var fileInput = document.getElementById("logo_image");
+        // listening on when someone selects a file
+        fileInput .onchange = function(e) {
+            e.preventDefault();
+
+            // get the file someone selected
+            var file = fileInput.files && fileInput.files[0];
+
+            // create an image element with that selected file
+            var img = new Image();
+            img.src = window.URL.createObjectURL(file);
+
+            // as soon as the image has been loaded
+            img.onload = function() {
+                var width = img.naturalWidth,
+                    height = img.naturalHeight;
+
+                // unload it
+                window.URL.revokeObjectURL(img.src);
+
+                // check its dimensions
+                if (width <= 250 && height <= 40) {
+                //     // it fits
+                } else {
+                //     // it doesn't fit, unset the value
+                //     // post an error
+                //     fileInput.value = ""
+                    srcc = "{{ asset('hr/img/placeholder-logo.png') }}"
+                    $('#logo_placeholder').attr('src',srcc)
+                //     alert("Logo dimensions must not exceed 250px x 40px")
+                }
+            };
+
+        };
+    </script>
 @endif
 
-
-
-    @if(isset($comment_page) && $comment_page =='yes')
+@if(isset($comment_page) && $comment_page =='yes')
         <script type="text/javascript">
             $(function() {
         $('#comments-container').comments({

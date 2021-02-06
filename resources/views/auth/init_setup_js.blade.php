@@ -141,8 +141,12 @@
         }
     })
 
+    @if(isset($dashboard_view) && $dashboard_view == 'yes')
 
-    $('.pricing-select').niceSelect();
+    @else
+        $('.pricing-select').niceSelect();
+    @endif
+
 
 
     $(document).ready(function() {

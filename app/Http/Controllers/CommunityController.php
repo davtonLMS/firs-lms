@@ -35,62 +35,26 @@ class CommunityController extends Controller
     public function index(Request $request, $domain)
     {
         try {
-            $company = $request->tenant;
+            $this->data['company'] = $request->tenant;
 
-            $data['title'] = 'Community';
+            $this->data['title'] = 'Community';
 
-            $data['community_page'] = 'yes';
-            $data['allcourses'] = Course::all();
-
-
-//            $type = Type::where('slug','discount')->first();
-//        $data['cat'] = Dat::all();
-//            $data['discounted_services'] = Service::where('type_id', $type->id)
-//                ->orderBy('id','desc')->paginate(4);
-
-//            $data['blog'] = Blog::orderBy('id','desc')->paginate(2);
-//            $data['event'] = Event::orderBy('startdate','desc')->first();
-//            $data['courses'] = Course::where('featured','1')->paginate(2);
-//        $data['blog'] = Blog::orderBy('id','desc')->paginate(2);
+            $this->data['community_page'] = 'yes';
+            $this->data['allcourses'] = Course::all();
 
 
+            $this->data['community'] = true;
 
-            $data['community'] = true;
-
-            $data['user'] = Auth::user();
-            $data['community_asset'] = true;
-
-//            $data['interests'] = User_interest::where('user_id', Auth::id())->get();
-
-//            if(is_null($slug))
-//            {
-//                $data['current_url'] = url('community');
-//                $data['interest_id'] = 0;
-//
-//                $data['posts'] = Community::where('interest_id', 0)
-//                    ->orderBy('id','desc')->paginate(10);
-//
-//                $data['pagename'] = 'Community';
-//            } else {
-//                $interest = $data['interest'] = Interest::where('slug',$slug)->first();
-//                $data['interest_id'] = $interest->id;
-//                $data['current_url'] = url('community/'.$slug);
-//
-//                $data['posts'] = Community::where('interest_id',$interest->id)
-//                    ->orderBy('id','desc')
-//                    ->paginate(10);
-//
-//                $data['pagename'] = $interest->name.' Community';
-//            }
-
-
-                $this->data['current_url'] = url('community');
-            $this->data['interest_id'] = 0;
             $this->data['user'] = Auth::user();
+            $this->data['community_asset'] = true;
 
-                $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
 
-                $this->data['pagename'] = 'Community';
+            $this->data['current_url'] = url('community');
+            $this->data['interest_id'] = 0;
+
+            $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
+
+            $this->data['pagename'] = 'Community';
 
             return view('community.community')->with($this->data);
 
@@ -104,12 +68,12 @@ class CommunityController extends Controller
     public function individual()
     {
 
-        $data['title'] = 'Community for Individuals';
+        $this->data['title'] = 'Community for Individuals';
 
-        $data['cat'] = Cat::all();
-        $data['allcourses'] = Course::all();
+        $this->data['cat'] = Cat::all();
+        $this->data['allcourses'] = Course::all();
 
-        return view('community.community_ind')->with($data);
+        return view('community.community_ind')->with($this->data);
     }
 
     public function savepost(Request $request)

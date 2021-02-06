@@ -79,6 +79,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::post('hr/coursecategory/edit',  [HrCourseController::class, 'editCategory']);
     Route::get('hr/course/modules/{id}',  [HrCourseController::class, 'modules']);
     Route::post('hr/course/addmodule/{id}',  [HrCourseController::class, 'addModule']);
+    Route::post('hr/course/editmodule',  [HrCourseController::class, 'editModule']);
     Route::any('hr/course/modules/topics/{id}',  [HrCourseController::class, 'topics']);
     Route::any('hr/topic/edit',  [HrCourseController::class, 'editTopic']);
     Route::any('hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
@@ -136,7 +137,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::get('hr/changepassword',  [HrSettingController::class, 'changePasswordView']);
     Route::post('hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->middleware('check_subscription');
     Route::get('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
-    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
+    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave']);
+//    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
 
 
     //WEBINAR

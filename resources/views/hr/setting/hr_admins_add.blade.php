@@ -62,7 +62,7 @@
                                     <div class="form-row">
                                         <div class="form-group col-lg-10">
                                             <label for="firstname" class="small">Name</label>
-                                            <input type="text" class="form-control form-control-sm" placeholder="Ireoluwa" name="firstname">
+                                            <input type="text" class="form-control form-control-sm" placeholder="Name" name="firstname">
                                         </div>
 
                                         <div class="form-group col-lg-10">
@@ -88,8 +88,8 @@
 
                                     <div class="form-row mt-4">
                                         <div class="form-group col-lg-10 text-md-left text-center">
-                                            <button class="btn btn-success px-4 mt-2 md-btn-block">Approve Admin</button>
-                                            <button class="btn btn-outline-success px-4 ml-md-4 mt-2 md-btn-block" id="close" type="button">Save & Cancel</button>
+{{--                                            <button class="btn btn-success px-4 mt-2 md-btn-block">Approve Admin</button>--}}
+                                            <button class="btn btn-success px-4 mt-2 md-btn-block" id="close" type="button">Save</button>
                                         </div>
                                     </div>
                                 </form>

@@ -244,15 +244,9 @@ class HrSettingController extends Controller
 
                      SendEmail::dispatch($mail);
                  }
-
-
-
              }
 
-
-                session(['success'=>'Admin added successfully']);
-                return redirect('hr/admins');
-
+             return redirect('hr/admins')->with('success','Admin added successfully');
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -301,6 +295,8 @@ class HrSettingController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+
+            $this->data['state'] = State::all();
 
             return view('hr.setting.company_profile')->with($this->data);
         } catch (\Exception $e){
@@ -379,6 +375,34 @@ class HrSettingController extends Controller
 
             $this->data['dashboard_view'] = 'yes';
 
+            $plan = Plan::all();
+            $plan_array = [];
+
+            foreach ($plan as $item)
+            {
+                if( $item->annual_cost == 0)
+                {
+                    $annual_cost = $item->annual_cost;
+                    $biannual_cost = $item->annual_cost;
+                    $quarter_cost = $item->annual_cost;
+                } else {
+                    $annual_cost = $item->annual_cost;
+                    $biannual_cost = $item->annual_cost / 2;
+                    $quarter_cost = $item->annual_cost / 4;
+                }
+
+                $array['id'] = $item->id;
+                $array['min'] = $item->min_staff;
+                $array['max'] = $item->max_staff;
+                $array['annual'] = $annual_cost;
+                $array['biannual'] = $biannual_cost;
+                $array['quarter'] = $quarter_cost;
+
+                array_push($plan_array, $array);
+            }
+
+            $this->data['plan'] = json_encode($plan_array);
+
             return view('hr.setting.customize_dashboard')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -408,12 +432,12 @@ class HrSettingController extends Controller
                 $company->save();
 
                 if($company){
-                    session(['success'=>'Update saved...']);
+                    $msg = 'Update saved';
                 } else {
-                    session(['success'=>'No changes were saved...']);
+                    $msg = 'No changes were saved...';
                 }
 
-            return redirect('hr/setting');
+            return redirect('hr/setting')->with('success',$msg);
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -473,8 +497,7 @@ class HrSettingController extends Controller
 
                     SendEmail::dispatch($mail);
 
-                    session(['success'=>'Request sent successfully']);
-                    return back();
+                    return back()->with('success','Request sent successfully and DavtonLMS Admin notified');
                 }
 
         } catch (\Exception $e){

@@ -179,30 +179,33 @@
                             </div>
                         </div>
                         <div class="form-group col-lg-4">
+                            <label>Webinar Date</label>
                             <input id="departmentModalInput" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
                         </div>
                         <div class="form-group col-lg-4">
-                            <input id="departmentModalInput" type="time" name="start_time" placeholder="Webinar Start Time" class="form-control" required>
+                            <label>Webinar Start Time</label>
+                            <input type="time" name="start_time" placeholder="Webinar Start Time" class="form-control" required>
                         </div>
                         <div class="form-group col-lg-4">
-                            <input id="departmentModalInput" type="time" name="end_time" placeholder="Webinar End Time" class="form-control" required>
+                            <label>Webinar End Time</label>
+                            <input type="time" name="end_time" placeholder="Webinar End Time" class="form-control" required>
                         </div>
                         <div class="form-group col-lg-6">
                             <div class="input-group mb-3 col-sm-12 px-0">
                                 <input id="departmentModalInput" type="number" name="participants" placeholder="Maximum Number of Participant" class="form-control w-100 mb-3">
 
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text">&#x20A6;</span>
-                                </div>
-                                <input type="text" class="form-control cost check2" name="cost" placeholder="Price per user" aria-label="Amount (to the nearest naira)">
-                                <div class="input-group-append">
-                                    <span class="input-group-text">.00</span>
-                                </div>
+{{--                                <div class="input-group-prepend">--}}
+{{--                                    <span class="input-group-text">&#x20A6;</span>--}}
+{{--                                </div>--}}
+{{--                                <input type="text" class="form-control cost check2" name="cost" placeholder="Price per user" aria-label="Amount (to the nearest naira)">--}}
+{{--                                <div class="input-group-append">--}}
+{{--                                    <span class="input-group-text">.00</span>--}}
+{{--                                </div>--}}
 
-                                <div class="custom-control custom-checkbox mt-2 ml-2">
-                                    <input type="checkbox" name="free_webinar" value="yes" class="custom-control-input" id="check2">
-                                    <label class="custom-control-label" for="check2">Free Webinar</label><br >
-                                </div>
+{{--                                <div class="custom-control custom-checkbox mt-2 ml-2">--}}
+{{--                                    <input type="checkbox" name="free_webinar" value="yes" class="custom-control-input" id="check2">--}}
+{{--                                    <label class="custom-control-label" for="check2">Free Webinar</label><br >--}}
+{{--                                </div>--}}
                             </div>
                             <textarea name="description" id="departmentModalInput" type="text" placeholder="Description about webinar" class="form-control" rows="5" required></textarea>
                         </div>

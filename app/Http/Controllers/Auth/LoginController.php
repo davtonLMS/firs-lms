@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
 use App\Providers\RouteServiceProvider;
+use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -100,6 +101,14 @@ class LoginController extends Controller
             $this->fireLockoutEvent($request);
 
             return $this->sendLockoutResponse($request);
+        }
+
+        $emailExist = User::where('email',$request->input('email'))->first();
+
+        if(!is_object($emailExist)){
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            return redirect('login')->with('error','account does not exist!');
         }
 
 

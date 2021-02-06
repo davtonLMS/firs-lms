@@ -135,12 +135,12 @@ class HrWebinarController extends Controller
 
             if(!is_object($is_exist)){
 
-                if($request->input('free_webinar') == 'yes')
-                {
-                    $cost = 0;
-                } else {
-                    $cost = $request->input('cost');
-                }
+//                if($request->input('free_webinar') == 'yes')
+//                {
+//                    $cost = 0;
+//                } else {
+//                    $cost = $request->input('cost');
+//                }
 
 
                 $webinar = new Webinar();
@@ -155,7 +155,7 @@ class HrWebinarController extends Controller
                 $webinar->start_time = $start_time;
                 $webinar->end_time = $end_time;
                 $webinar->participants = $request->input('participants');
-                $webinar->cost = $cost;
+//                $webinar->cost = $cost;
                 $webinar->description = $request->input('description');
                 $webinar->speaker = $request->input('speaker');
                 $webinar->speaker_bio = $request->input('speaker_bio');
@@ -214,22 +214,7 @@ class HrWebinarController extends Controller
                         SendEmail::dispatch($mail);
                     }
 
-
-//                    if(is_object($category)){
-//                        switch ($medium){
-//                            case 'zoom':
-//                                CreateWebinarZoom::dispatch($webinar);
-//                                session(['success'=>'Webinar Created']);
-//                                return redirect('webinar');
-//                                break;
-//
-//                            case 'microsoft-team':
-//                                setcookie("webinar_id", $webinar->id, time() + 5);
-//                                $team = new Microsoft();
-//                                $team->authorizeToken();
-//                                break;
-//                        }
-//                    }
+                    return redirect('hr/webinar')->with('success','Webinar created successfully!');
                 }
 
             } else {

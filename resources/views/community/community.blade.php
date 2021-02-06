@@ -1,4 +1,4 @@
-@extends('layouts.Community')
+@extends('layouts.HrCommunity')
 @section('content')
 
     <div class="dasboard-top-wrapper"></div>

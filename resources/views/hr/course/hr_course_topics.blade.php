@@ -20,7 +20,7 @@
                     <div class="d-flex">
                         <div class="col px-0">
                             <p class="text-grey text-uppercase font-13">
-                                <a href="{{ url('hr/course/modules/'.$module_id ?? '') }}">
+                                <a href="{{ url('hr/course/modules/'.$course_id ?? '') }}">
                                     <img src="{{ asset('hr/img/back_button.png') }}" alt="go back to create course" /> Back
                                 </a>
                             </p>
