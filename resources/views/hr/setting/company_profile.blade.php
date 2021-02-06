@@ -37,25 +37,38 @@
                                     <div class="form-group col-md-6">
                                         <label for="company_name" class="text-grey small">Admin Name</label>
 
-                                        <input type="text" class="form-control mb-2" disabled id="company_name" name="company_name" value="{{ $company->name }}">
-                                        <label for="company_name" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your first name until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
+                                        <input type="text" class="form-control mb-2" id="company_name" disabled name="name" value="{{ $company->name }}">
+                                        <label for="company_name" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your name until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="email" class="text-grey small">Email</label>
                                         <input type="text" class="form-control mb-2" disabled id="email" name="email" value="{{ $company->email }}">
 
-                                        <label for="email" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your first name until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
+                                        <label for="email" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your email until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="mobile_no" class="text-grey small">Phone Number</label>
-                                        <input name="phone" type="tel" class="phone form-control element-block pl-5"  required value="{{ trim($company->phone) }}">
+                                        <input name="phone" type="tel" class="form-control mb-2"  required value="{{ trim($company->phone) }}">
                                     </div>
 
                                     <div class="form-group col-md-6">
                                         <label for="country_selector" class="text-grey small w-100">Location</label>
-                                        <input name="location" class="form-control font-13" id="country_selector" type="text">
+{{--                                        <input name="location" class="form-control font-13" id="country_selector" type="text">--}}
+                                        <select
+                                            onchange="toggleLGA(this);"
+                                            name="country_id"
+                                            id="state"
+                                            class="form-control custom-select select2 font-12"
+                                            style="height: 39px"
+                                        >
+                                            <option value="" selected="selected">- Select -</option>
+
+                                            @foreach($country as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
 
                                     <div class="form-group col-md-6" id="show-state">
@@ -86,7 +99,7 @@
 {{--                                        </select>--}}
 {{--                                    </div>--}}
 
-                                    <div class="form-group col-md-12">
+                                    <div class="form-group col-md-6">
                                         <label for="address" class="text-grey small">Address</label>
                                         <input type="text" class="form-control mb-2" id="address" name="address" placeholder="Address">
                                     </div>

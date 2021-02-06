@@ -297,6 +297,7 @@ class HrSettingController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['state'] = State::all();
+            $this->data['country'] = Country::all();
 
             return view('hr.setting.company_profile')->with($this->data);
         } catch (\Exception $e){
@@ -308,6 +309,17 @@ class HrSettingController extends Controller
     public function companyProfileSave(Request $request)
     {
         try {
+
+            $company = $request->tenant;
+
+            $company->country_id = $request->input('country_id');
+            $company->state_id = $request->input('state_id');
+            $company->phone = $request->input('phone');
+            $company->address = $request->input('address');
+            $company->save();
+
+
+            return redirect('hr/settings')->with('success','profile updated');
 
         } catch (\Exception $e){
             throw new PageException($e);
