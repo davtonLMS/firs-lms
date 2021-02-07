@@ -108,7 +108,7 @@
                                                         <img src="{{ asset('site/assets/img/online-learning.svg') }}" width="50">
                                                     </div>
                                                     <div class="d-block">
-                                                        <div class="font-14 text-pink">Davtonlms</div>
+                                                        <div class="font-14 text-pink">DavtonLMS</div>
                                                         <div class="font-12 text-dark">Take your learning online</div>
                                                     </div>
                                                 </a>
@@ -155,7 +155,7 @@
                                     <li><a href="#" class="d-none">Content 3</a>
                                         <ul class="px-4">
                                             <img src="{{ asset('site/assets/img/nav-image.jpg') }}">
-                                            <div class="font-16 my-2">Davtonlms gives you more than you can imagine</div>
+                                            <div class="font-16 my-2">DavtonLMS gives you more than you can imagine</div>
                                         </ul>
                                     </li>
                                 </ul>

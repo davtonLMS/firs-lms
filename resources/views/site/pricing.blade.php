@@ -16,7 +16,7 @@
 {{--                        <small class="text-primary">Explore Davtonlms today</small>--}}
                         <h1 class="mb-3 font-weight-bold font-30">Simple, Affordable Pricing</h1>
                         <p class="mb-3">
-                            Launch your digital training portal in just few minutes with davtonlms. Onboard, promote employee growth, and orchestrate learning across all departments.
+                            Launch your digital training portal in just few minutes with DavtonLMS. Onboard, promote employee growth, and orchestrate learning across all departments.
                         </p>
                         <div class="form-group">
                             <a href="{{ url('signup') }}" class="btn btn-primary">Get started for free</a>
@@ -133,7 +133,7 @@
                                 </div>
                                 <div class="col text-left px-3">
                                     <p class="text-pink mb-2 font-18 font-weight-bold"> Community & Forums </p>
-                                    <p class="font-weight-100 line-height-20 font-16"> Get your organisation social. Davtonlms comes with a community & forum to engage your staff. </p>
+                                    <p class="font-weight-100 line-height-20 font-16"> Get your organisation social. DavtonLMS comes with a community & forum to engage your staff. </p>
                                 </div>
                             </div>
                         </div>
@@ -143,7 +143,7 @@
                     <div class="card">
                         <div class="card-header bg-dark py-4 text-center">
                             <h2 class="text-center text-white">Do the math</h2>
-                            <span class="font-16 text-white">See how much it costs to use Davtonlms. Enter your no of staff into the calculator to see our charges.</span>
+                            <span class="font-16 text-white">See how much it costs to use DavtonLMS. Enter your no of staff into the calculator to see our charges.</span>
                         </div>
                         <div class="card-body">
                             <div class="input-group pricing-calculator"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-people mt-2"></span></span>

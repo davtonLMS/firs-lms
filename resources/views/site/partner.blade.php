@@ -11,7 +11,7 @@
                     <div class="banner-split"></div>
                 </div>
                 <div class="col-md flex-bottom order-md-1">
-                    <div class="flex-content"><small class="text-primary">Explore Davtonlms today</small>
+                    <div class="flex-content"><small class="text-primary">Explore DavtonLMS today</small>
                         <h4 class="mb-3">Become a partner and start earning for referal</h4>
                         <p class="mb-3">
                             As an HR Professional or Executive, earn money by referring your company and other companies to use Davton LMS. We are committed to working with you to improve learning while also getting extra revenue.
@@ -27,7 +27,7 @@
 
     <div class="section" style="background-color: #F0F3F6">
         <div class="container">
-            <div class="section-title">How to become a partner on davtonlms</div>
+            <div class="section-title">How to become a partner on DavtonLMS</div>
             <div class="row justify-content-around">
                 <div class="col-md-3">
                     <div class="text-center">

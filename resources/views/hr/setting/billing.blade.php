@@ -21,7 +21,7 @@
                         <div class="card">
                             <div class="card-header bg-success py-4 text-center">
                                 <h2 class="text-center text-white">Do the math</h2>
-                                <span class="font-16 text-white">See how much it costs to use Davtonlms. Enter your no of staff into the calculator to see our charges.</span>
+                                <span class="font-16 text-white">See how much it costs to use DavtonLMS. Enter your no of staff into the calculator to see our charges.</span>
                             </div>
                             <div class="card-body">
                                 <form action="{{ url('hr/billing/getplan') }}" method="post" >

@@ -12,7 +12,7 @@
                 <div class="col-md flex-bottom order-md-1">
                     <div class="flex-content">
 {{--                        <small class="text-primary">Explore Davtonlms today</small>--}}
-                        <h4 class="mb-3">Customize and Scale up your employee development with Davtonlms</h4>
+                        <h4 class="mb-3">Customize and Scale up your employee development with DavtonLMS</h4>
                         <p class="mb-3">
                             Online digital training for employees has never been easier! Set up in a few minutes and get started on a journey of learning and development for all your employees.
                         </p>

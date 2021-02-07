@@ -13,7 +13,7 @@
                 <div class="row">
                     <div class="col-md-8 col-lg-5 col-xl-5 mx-auto">
                         <p>
-                            Start your free 14-day trial and access all davtonlms features without spending a cent.
+                            Start your free 14-day trial and access all DavtonLMS features without spending a cent.
                         </p>
                         <form action="{{ route('register') }}" method="post" >
                             @csrf

@@ -65,7 +65,7 @@
 						<h3 class="" style="color:#202020; font-weight:600">Learn. Onboard. Promote</h3>
 
 						<div class="width-25">
-							<p>Launch your digital training portal in just few minutes with davtonlms.  Onboard, promote employee growth, and orchestrate learning across all departments.</p>
+							<p>Launch your digital training portal in just few minutes with DavtonLMS.  Onboard, promote employee growth, and orchestrate learning across all departments.</p>
 						</div>
 					</div>
 

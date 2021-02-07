@@ -81,7 +81,7 @@
                                 <li><a href="#" class="d-none">Content 3</a>
                                     <ul class="px-4">
                                         <img src="assets/img/nav-image.jpg">
-                                        <div class="font-16 my-2">Davtonlms gives you more than you can imagine</div>
+                                        <div class="font-16 my-2">DavtonLMS gives you more than you can imagine</div>
                                     </ul>
                                 </li>
                             </ul>
@@ -108,7 +108,7 @@
                     <div class="flex-content"><small class="text-primary">Explore Davtonlearn for individual today</small>
                         <h4 class="mb-3">Buy &amp; Explore our courses for Individuals growth</h4>
                         <p class="mb-5">
-                            Launch your digital training portal in just few minutes with davtonlms. Onboard, promote employee growth, and orchestrate learning across all departments.
+                            Launch your digital training portal in just few minutes with DavtonLMS. Onboard, promote employee growth, and orchestrate learning across all departments.
                         </p>
                         <div class="form-group">
                             <div class="input-group active">
@@ -355,38 +355,38 @@
                   <ul>
                     <li><a href="about.html">About us</a></li>
                     <li><a href="team.html">Our team</a></li>
-                  </ul> 
+                  </ul>
                 </div>
                 <div class="col-6 col-sm-6 col-lg-3 links">
                   <h5>Work with us</h5>
                   <ul>
                     <li><a href="become.html">Become an instructor</a></li>
-                  </ul> 
+                  </ul>
                 </div>
                 <div class="col-6 col-sm-6 col-lg-2 links">
                   <h5>For Businesses</h5>
                   <ul>
                     <li><a href="corporate.html">Corporate training</a></li>
-                  </ul>     
+                  </ul>
                 </div>
                 <div class="col-6 col-sm-6 col-lg-2 links">
                   <h5>Our Partner</h5>
-                  <img src="assets/img/aep-logo.png">   
+                  <img src="assets/img/aep-logo.png">
                 </div>
             </div>
 
             <div class="row pb-3">
                 <div class="col-6 col-lg-2 offset-lg-2 terms">
-                  <a href="terms.html">Terms of Use</a> 
+                  <a href="terms.html">Terms of Use</a>
                 </div>
                 <div class="col-6 col-lg-2 terms">
-                  <a href="terms.html"> Privacy Policy </a> 
+                  <a href="terms.html"> Privacy Policy </a>
                 </div>
                 <div class="col-6 col-lg-2 terms">
-                  <a href="terms.html"> Refund Policy </a>  
+                  <a href="terms.html"> Refund Policy </a>
                 </div>
                 <div class="col-6 col-lg-2 terms last">
-                  <a href="terms.html"> Reschedule Policy</a>   
+                  <a href="terms.html"> Reschedule Policy</a>
                 </div>
             </div>
         </div>
