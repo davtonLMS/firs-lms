@@ -40,6 +40,7 @@ Route::middleware(['staff_route'])->group(function () {
     Route::get('sf/community', [CommunityController::class, 'index']);
 
     Route::get('sf/setting', [SfDashboardController::class,'setting']);
+    Route::any('sf/emailnotification', [SfDashboardController::class,'emailnotification']);
     Route::any('sf/profile', [SfDashboardController::class,'profile']);
 
     Route::get('sf/changepassword',  [HrSettingController::class, 'changePasswordView']);

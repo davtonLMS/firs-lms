@@ -29,5 +29,6 @@ class DatabaseSeeder extends Seeder
         $this->call(CourseTypeSeeder::class);
         $this->call(ScormTypeSeeder::class);
         $this->call(CertificateSeeder::class);
+        $this->call(EmailNotificationSeeder::class);
     }
 }

@@ -9,6 +9,8 @@ use App\Models\Course_assignment_type;
 use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Department;
+use App\Models\Email_notification;
+use App\Models\Email_notification_user;
 use App\Models\Gender;
 use App\Models\Role;
 use App\Models\Status;
@@ -163,6 +165,46 @@ class SfDashboardController extends Controller
             throw new PageException($e);
         }
 
+    }
+
+    public function emailnotification(Request $request)
+    {
+        $this->data['title'] = 'Email Notifications';
+
+        $this->data['company'] = $company = $request->tenant;
+
+        $this->data['emails'] = Email_notification::all();
+        $em_toArray = Email_notification::get()->pluck('id')->toArray();
+        $this->data['user_emails'] = Email_notification_user::where('user_id',Auth::id())->get()->pluck('email_notification_id')->toArray();
+
+        if(isset($_POST) && !empty($_POST))
+        {
+
+            //delete the existing records
+            Email_notification_user::where('user_id',Auth::id())->delete();
+
+
+
+            $email_notification_ids = $request->input('email_notification_ids');
+
+            //get array difference
+            $array_diff= array_diff($em_toArray, $email_notification_ids);
+
+//            dd($array_diff);
+            foreach ($array_diff as $id)
+            {
+                    //save to db
+                    $email_notification_user = new Email_notification_user();
+                    $email_notification_user->user_id = Auth::id();
+                    $email_notification_user->email_notification_id = $id;
+                    $email_notification_user->save();
+            }
+
+            return redirect('sf/emailnotification')->with('success','email settings saved');
+
+        }
+
+        return view('staff.dashboard.email_notification')->with($this->data);
     }
 
 }

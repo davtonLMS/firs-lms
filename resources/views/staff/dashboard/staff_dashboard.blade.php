@@ -95,20 +95,21 @@
             </div>
 
             <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                <a href="#">
+                <a href="{{ url('sf/webinar') }}">
                     <div class="step-card--orange">
                         <div class="px-3 pt-4 pb-2 position-relative">
-                            <p class="weight-semi-bold font-35 text-white mb-0 mt-1">My Learning Group</p>
-                            <p class="mb-0 text-white small line-height--14">Use the button below to <br /> create new groups and add <br /> staff to
-                                each group.</p>
+                            <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Webinars</p>
+                            <p class="mb-0 text-white small line-height--14">Use the button below to <br /> manage webinars.</p>
                             <img src="{{ asset('staff/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />
-                            <button class="btn btn-card--green mt-2 font-12 py-1">Manage Group</button>
+                            <button class="btn btn-card--green mt-2 font-12 py-1">Manage Webinars</button>
                         </div>
                     </div>
                 </a>
             </div>
         </div>
 
+
+        @if(233==3)
         <div class="dasboard-bottom-wrapper">
             <div class="row mx-md-1 py-5">
                 <div class="col-md-12">
@@ -145,12 +146,9 @@
                         </div>
                     </div>
                 </div>
-
-
-
             </div>
-
         </div>
+            @endif
 
     </div>
 @endsection

@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
 use App\Jobs\SendEmail;
+use App\Models\Certificate;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
@@ -358,6 +359,12 @@ class SfCourseController extends Controller
             //check
             //generate certificate
             //get certificate type
+            if(is_object($company->certificate)){
+                $certificate_type = $company->certificate;
+            } else {
+                $certificate_type = Certificate::where('slug','default')->first();
+            }
+
 
 
             return redirect('sf/course')->with('success','course submitted successfully!');

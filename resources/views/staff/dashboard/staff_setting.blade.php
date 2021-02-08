@@ -40,7 +40,7 @@
                         </div>
 
                         <div class="col-lg-4 my-3">
-                            <a href="{{ url('sf/email') }}">
+                            <a href="{{ url('sf/emailnotification') }}">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
                                         <img src="{{ asset('staff/img/settings_notifications.svg') }}" alt="Notifications" class="img-fluid mt-4" />
