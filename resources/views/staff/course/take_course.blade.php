@@ -31,6 +31,12 @@
 {{--                        <div>--}}
 {{--                            <a class="btn btn-green" href="staff_quiz.html"><h6 class="my-0 font-weight-light font-14">Save Quiz</h6></a>--}}
 {{--                        </div>--}}
+                        <div>
+                            <a class="btn btn-green"
+                               onclick="return confirm('Clicking this button means you have completed this course')" href="{{ url('sf/course/complete/'.$course->slug) }}">
+                                <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
+                            </a>
+                        </div>
                     </div>
                     <div class="row">
 
@@ -128,11 +134,11 @@
 
                                     <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($course->created_at)) }}</p>
                                     <div class="d-flex flex-column flex-lg-row mt-4">
-                                        <div class="col-lg-2">
-                                            <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />
-                                        </div>
+{{--                                        <div class="col-lg-2">--}}
+{{--                                            <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />--}}
+{{--                                        </div>--}}
 
-                                        <div class="col-lg-10">
+                                        <div class="col-lg-12">
                                             <div class="form-row">
                                                 <div class="form-group col-lg-12 mb-0">
                                                     <div class="form-group">

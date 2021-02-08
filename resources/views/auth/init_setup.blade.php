@@ -288,7 +288,7 @@
                                     <div class="d-flex">
                                         <div class="col">
                                             <div class="custom-control custom-radio">
-                                                <input type="radio" id="default" value="default" checked name="certificate_type" class="custom-control-input">
+                                                <input type="radio" id="default" value="{{ $cert1_id }}" checked name="certificate_id" class="custom-control-input">
                                                 <label class="custom-control-label small" for="default">Default</label>
                                             </div>
                                             <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
@@ -296,7 +296,7 @@
 
                                         <div class="col">
                                             <div class="custom-control custom-radio">
-                                                <input type="radio" id="style_a" value="style_a" name="certificate_type" class="custom-control-input">
+                                                <input type="radio" id="style_a" value="{{ $cert2_id }}" name="certificate_id" class="custom-control-input">
                                                 <label class="custom-control-label small" for="style_a">Style A</label>
                                             </div>
                                             <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
@@ -304,7 +304,7 @@
 
                                         <div class="col">
                                             <div class="custom-control custom-radio">
-                                                <input type="radio" id="style_b" value="style_b" name="certificate_type" class="custom-control-input">
+                                                <input type="radio" id="style_b" value="{{ $cert3_id }}" name="certificate_id" class="custom-control-input">
                                                 <label class="custom-control-label small" for="style_b">Style B</label>
                                             </div>
                                             <img src="{{ asset('hr/img/cert3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />

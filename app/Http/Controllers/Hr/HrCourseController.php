@@ -1458,8 +1458,7 @@ class HrCourseController extends Controller
 
             $this->data['learning_path'] = $path = Learning_path::find($learning_path_id);
             $this->data['learning_path_level'] = $path->levels;
-            $this->data['learning_courses'] =
-                Learning_path_course::where('learning_path_id',$learning_path_id)
+            $this->data['learning_courses'] = Learning_path_course::where('learning_path_id',$learning_path_id)
                     ->has('learningPath')
                     ->has('learningPathLevel')
                     ->has('course')
@@ -1471,6 +1470,7 @@ class HrCourseController extends Controller
             }
 
             $this->data['courses'] = Course_company::where('company_id',$company->id)
+                ->has('course')
                 ->get();
 
             if(isset($_POST) && !empty($_POST))

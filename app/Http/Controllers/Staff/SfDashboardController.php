@@ -9,7 +9,9 @@ use App\Models\Course_assignment_type;
 use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Department;
+use App\Models\Gender;
 use App\Models\Role;
+use App\Models\Status;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -53,6 +55,18 @@ class SfDashboardController extends Controller
                 ->count();
 
 
+            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('status_id',Status::getId('complete'))
+                ->count();
+
+
+            $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('status_id',Status::getId('incomplete'))
+                ->count();
+
+
             $this->data['requested_course'] = Course_request::where('user_id',$user_id)
                 ->with('course')
                 ->count();
@@ -91,15 +105,58 @@ class SfDashboardController extends Controller
     {
         try {
 
-            $user_id = Auth::id();
+            $this->data['user'] = $user = User::find(Auth::id());
 
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['staff_count'] = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->count();
-            $this->data['course_count'] = Course_user::where('company_id',$company->id)->count();
-            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)->count();
-            $this->data['department_count'] = Department::where('company_id',$company->id)->count();
+            $this->data['gender'] = Gender::all();
+
+            if(is_file(public_path($user->image))){
+                $this->data['image'] = asset($user->image);
+            } else {
+                $this->data['image'] = asset('staff/img/upload.png');
+            }
+
+            $this->data['status'] = '';
+            $this->data['department'] = '';
+            if(is_object($user->status)){
+                $this->data['status'] = $user->status->name;
+            }
+
+            if(is_object($user->department)){
+                $this->data['department'] = $user->department->name;
+            }
+
+
+            if(isset($_POST) && !empty($_POST)){
+
+
+                $user->firstname = $request->input('firstname');
+                $user->lastname = $request->input('lastname');
+                $user->email = $request->input('email');
+                $user->phone = $request->input('phone');
+                $user->gender_id = $request->input('gender_id');
+
+
+
+                if ($request->hasFile('image')) {
+                    if ($request->file('image')->isValid()) {
+                        $path = $request->file('image')->store('');
+                        $user->image = 'images/'.$path;
+                    }
+                }
+
+                $user->save();
+
+                if($user){
+                    return redirect('sf/profile')->with('success','Profile updated successfully!');
+                }
+
+            }
+
+
+            $this->data['assigned_course'] = Course_user::where('user_id',$user->id)->count();
 
             return view('staff.dashboard.staff_profile')->with($this->data);
         } catch (\Exception $e){
@@ -107,4 +164,5 @@ class SfDashboardController extends Controller
         }
 
     }
+
 }

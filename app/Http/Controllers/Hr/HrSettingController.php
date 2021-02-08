@@ -331,6 +331,14 @@ class HrSettingController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+            $user = Auth::user();
+            if(is_object($user->role)){
+                if($user->role->slug == 'staff'){
+                    $this->data['layout_path'] = 'layouts.Staff';
+                } else {
+                    $this->data['layout_path'] = 'layouts.Hr';
+                }
+            }
 
             return view('hr.setting.change_password')->with($this->data);
         } catch (\Exception $e){

@@ -49,7 +49,7 @@
                         <a href="{{ url('sf/course') }}">
                             <div class="step-card--green">
                                 <div class="px-3 pt-2 pb-2 position-relative">
-                                    <h2 class="text-white font-weight-bold">##</h2>
+                                    <h2 class="text-white font-weight-bold">{{ $completed_courses }}</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Completed Courses</p>
                                     <p class="mb-0 text-white--dim">No Course assigned yet.</p>
                                     <img src="{{ asset('staff/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
@@ -71,7 +71,7 @@
                 <a href="{{ url('sf/course') }}">
                     <div class="step-card--purple">
                         <div class="px-3 pt-2 pb-2 position-relative">
-                            <h2 class="text-white font-weight-bold">##</h2>
+                            <h2 class="text-white font-weight-bold">{{ $incomplete_courses }}</h2>
                             <p class="weight-semi-bold font-35 text-white mb-0">Uncompleted Courses</p>
                             <p class="mb-0 text-white--dim">You have 0 uncompleted courses.</p>
                             <img src="{{ asset('staff/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />

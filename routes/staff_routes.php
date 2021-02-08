@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ForumController;
+use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Staff\SfCourseController;
 use App\Http\Controllers\Staff\SfDashboardController;
 use App\Http\Controllers\Staff\SfReportController;
@@ -21,6 +22,7 @@ Route::middleware(['staff_route'])->group(function () {
     Route::get('sf/course', [SfCourseController::class,'index']);
     Route::get('sf/course/playscorm/{slug}', [SfCourseController::class,'takeScormCourse']);
     Route::get('sf/course/play/{slug}', [SfCourseController::class,'takeCourse']);
+    Route::get('sf/course/complete/{slug}', [SfCourseController::class,'completeCourse']);
     Route::get('sf/quiz/{id}/{slug}', [SfCourseController::class,'takeQuiz']);
     Route::post('sf/savequiz', [SfCourseController::class,'saveQuiz']);
     Route::get('sf/course/library', [SfCourseController::class,'library']);
@@ -38,7 +40,11 @@ Route::middleware(['staff_route'])->group(function () {
     Route::get('sf/community', [CommunityController::class, 'index']);
 
     Route::get('sf/setting', [SfDashboardController::class,'setting']);
-    Route::get('sf/profile', [SfDashboardController::class,'profile']);
+    Route::any('sf/profile', [SfDashboardController::class,'profile']);
+
+    Route::get('sf/changepassword',  [HrSettingController::class, 'changePasswordView']);
+    Route::post('sf/changepassword',  [HrSettingController::class, 'changePasswordSave']);
+
 
 
 });

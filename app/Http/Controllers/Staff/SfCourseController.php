@@ -16,6 +16,7 @@ use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
+use App\Models\Learning_path_course_user;
 use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
@@ -281,6 +282,90 @@ class SfCourseController extends Controller
 
     }
 
+    public function completeCourse(Request $request, $slug )
+    {
+        try {
+
+            $validator = Validator::make(['slug' => $slug], [
+                'slug' => 'required|exists:course,slug',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['course'] = $course = Course::where('slug',$slug)->first();
+
+            //check if course has already been saved
+            $course_user = Course_user::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->first();
+
+            //check if course is mapped to a learning path
+            $learning_path_course = Learning_path_course::where('company_id', $company->id)
+                ->where('course_id',$course->id)
+                ->first();
+
+            if(is_object($learning_path_course)){
+                //check if user is mapped to this learning path
+                $learning_path_staff = Learning_path_staff::where('user_id',Auth::id())
+                    ->where('learning_path_id',$learning_path_course->learning_path_id)
+                    ->first();
+
+                if(is_object($learning_path_staff)){
+                    //save result into course_user
+
+                    if(!is_object($course_user)){
+                        $course_user = new Course_user();
+                        $course_user->company_id = $company->id;
+                        $course_user->course_id = $course->id;
+                        $course_user->user_id = Auth::id();
+                        $course_user->course_assignment_type_id = Course_assignment_type::getId('learning-path');
+                    }
+
+
+                    $course_user->learning_path_id = $learning_path_course->learning_path_id;
+                    $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
+                    $course_user->status_id = Status::getId('complete');
+                    $course_user->save();
+
+                } else {
+
+                    if(!is_object($course_user)){
+                        $course_user = new Course_user();
+                        $course_user->company_id = $company->id;
+                        $course_user->course_id = $course->id;
+                        $course_user->user_id = Auth::id();
+                    }
+
+                    $course_user->status_id = Status::getId('complete');
+                    $course_user->save();
+                }
+            } else {
+
+                if(!is_object($course_user)){
+                    $course_user = new Course_user();
+                    $course_user->company_id = $company->id;
+                    $course_user->course_id = $course->id;
+                    $course_user->user_id = Auth::id();
+                }
+
+                $course_user->status_id = Status::getId('complete');
+                $course_user->save();
+
+            }
+
+            //check
+            //generate certificate
+            //get certificate type
+
+
+            return redirect('sf/course')->with('success','course submitted successfully!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     public function takeQuiz(Request $request, $slug, $quiz_id )
     {
         try {
@@ -289,6 +374,7 @@ class SfCourseController extends Controller
                 'quiz_id' => 'required|exists:quiz,id',
                 'slug' => 'required'
             ]);
+
             if ($validator->fails()) {
                 return back()->with('error',implode(",",$validator->messages()->all()));
             }

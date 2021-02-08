@@ -1,4 +1,4 @@
-@extends('layouts.Hr')
+@extends($layout_path)
 @section('content')
 
     <div id="content">
@@ -19,7 +19,7 @@
                     <div class="col px-0">
                         <p class="text-grey text-uppercase">
                             <a href="{{ url('hr/setting') }}" class="font-13">
-                                <img src="img/back_button.svg" alt="back button" class="img-fluid" /> Back</a></p>
+                                <img src="{{ asset('hr/img/back_button.svg') }}" alt="back" class="img-fluid" /> Back</a></p>
                     </div>
                 </div>
 

@@ -103,6 +103,9 @@
                                         <div class="col-lg-12 mb-5">
                                             @foreach($assigned_paths as $pat)
                                                 @if(is_object($pat->learningPath))
+                                                    <?php
+                                                            $completion = is_null($pat->completion_percentage) ? 0 : $pat->completion_percentage;
+                                                    ?>
                                                     <div data-filter-item data-filter-name="project management">
                                                         <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                             <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
@@ -124,7 +127,7 @@
 
                                                                     <div class="col-lg-7 pt-1">
                                                                         <div class="progress">
-                                                                            <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0% Completed</div>
+                                                                            <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $completion }}%;" aria-valuenow="{{ $completion }}" aria-valuemin="0" aria-valuemax="100">{{ $completion }}% Completed</div>
                                                                         </div>
                                                                     </div>
                                                                 </div>

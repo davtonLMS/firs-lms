@@ -34,6 +34,15 @@ class CourseAssignmentTypeSeeder extends Seeder
             ]);
         }
 
+        $exist = Course_assignment_type::where('slug','learning-path')->first();
+        if(!is_object($exist)){
+            DB::table('course_assignment_type')->insert([
+                'name' => 'Learning Path',
+                'slug' => 'learning-path',
+                'description' => 'Assigned To Learning Path'
+            ]);
+        }
+
         $exist = Course_assignment_type::where('slug','all-staff')->first();
         if(!is_object($exist)){
             DB::table('course_assignment_type')->insert([

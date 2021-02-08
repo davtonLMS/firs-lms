@@ -71,11 +71,13 @@
 
                                                         <div class="col-lg-9">
                                                             <p class="mb-1">{{ $cou->course->name }}</p>
-                                                            <p class="text-muted small mb-1">Last Updated April 2019</p>
+                                                            <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($cou->course->created_at)) }}</p>
                                                             <div class="mb-2">
 {{--                                                                <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
 {{--                                                                <img src="img/star4.png" alt="rating" class="img-fluid mx-2">--}}
-                                                                <span class="text-muted small">(12048 views)</span>
+                                                                @if(is_object($cou->course->views))
+                                                                    <span class="text-muted small">({{ $cou->course->count() }} views)</span>
+                                                                @endif
                                                             </div>
                                                         </div>
                                                     </a>

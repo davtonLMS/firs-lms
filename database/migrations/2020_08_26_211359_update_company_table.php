@@ -19,7 +19,7 @@ class UpdateCompanyTable extends Migration
             $table->string('design')->after('logo');
             $table->string('headline')->after('design');
             $table->string('body')->after('headline');
-            $table->string('certificate')->after('body');
+            $table->integer('certificate')->after('body');
             $table->integer('employee_count')->after('certificate');
         });
     }

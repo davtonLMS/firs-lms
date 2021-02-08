@@ -54,7 +54,7 @@
                         </div>
 
                         <div class="col-lg-4 my-3">
-                            <a href="{{ url('sf/password') }}">
+                            <a href="{{ url('sf/changepassword') }}">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
                                         <img src="{{ asset('staff/img/manage_password.svg') }}" alt="Manage Password" class="img-fluid mt-4" />

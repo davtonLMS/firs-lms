@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Jobs\ResizeLogo;
 use App\Jobs\SendEmail;
+use App\Models\Certificate;
 use App\Models\Company;
 //use App\Models\CompanyStaff;
 use App\Models\Emailcontent;
@@ -86,6 +87,12 @@ class VerificationController extends Controller
             $data['company_staff'] = User::find($otp->user->id);
             $data['company'] = $company = $data['company_staff']->company;
             $data['company_id'] = $company->id;
+            $certificate = Certificate::all()->toArray();
+
+            $data['cert1_id'] = $certificate[0]['id'];
+            $data['cert2_id'] = $certificate[1]['id'];
+            $data['cert3_id'] = $certificate[2]['id'];
+
             $data['user'] = $user = $otp->user;
 
 
@@ -213,7 +220,7 @@ class VerificationController extends Controller
                 $company->design = $request->input('page_design');
                 $company->headline = $request->input('headline');
                 $company->body = $request->input('body');
-                $company->certificate = $request->input('certificate_type');
+                $company->certificate_id = $request->input('certificate_id');
                 $company->employee_count = '';
                 $company->random = time().uniqid();
                 $company->logo = config('app.inlogo');
