@@ -91,13 +91,18 @@
 
                                                                     @foreach($topic->resources as $res)
                                                                         <?php
-                                                                            if(is_object($res->category))
+                                                                        $resContent = '';
+                                                                        if(is_object($res->category))
                                                                                 {
-                                                                                    if($res->category->slug == 'text')
+                                                                                    if($res->category->slug == 'text'){
                                                                                         $resContent = asset($res->content);
+                                                                                    } else {
+                                                                                        $resContent = $res->content;
+                                                                                    }
+
                                                                                 } else {
-                                                                                $resContent = $res->content;
-                                                                            }
+                                                                                            $resContent = $res->content;
+                                                                                }
                                                                         ?>
                                                                     <a id="{{ $resContent }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
                                                                         <span>{{ $res->name }}</span>
