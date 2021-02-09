@@ -64,10 +64,12 @@
                                             @if(is_object($mod->topics))
                                                 @foreach($mod->topics as $topic)
                                                 <li class="py-2 border-bottom">
+                                                    @if(is_object($topic->pryResource))
                                                     <a id="{{ $topic->pryResource->content }}" class="play-item d-flex justify-contents-between align-items-center cursor">
                                                         <i class="fa fa-play mr-3"></i>
                                                         <span>{{ $topic->name }}</span>
                                                     </a>
+                                                    @endif
                                                     @if(is_object($topic->resources))
                                                     <div class="text-right py-2">
                                                         <div class="btn-group ml-auto">
