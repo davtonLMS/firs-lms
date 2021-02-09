@@ -69,7 +69,7 @@
 
                                                             if(is_object($topic->pryResource))
                                                                 {
-                                                                    $pryResource = $topic->pryResource;
+                                                                    $pryResource = $topic->pryResource->content;
                                                                 } else {
                                                                     $pryResource = '';
                                                                 }
@@ -88,8 +88,18 @@
                                                                     <span class="sr-only">Toggle Dropdown</span>
                                                                 </button>
                                                                 <div class="dropdown-menu dropdown-menu-right" style="min-width: 250px!important">
+
                                                                     @foreach($topic->resources as $res)
-                                                                    <a id="{{ $res->content }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
+                                                                        <?php
+                                                                            if(is_object($res->category))
+                                                                                {
+                                                                                    if($res->category->slug == 'text')
+                                                                                        $resContent = asset($res->content);
+                                                                                } else {
+                                                                                $resContent = $res->content;
+                                                                            }
+                                                                        ?>
+                                                                    <a id="{{ $resContent }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
                                                                         <span>{{ $res->name }}</span>
                                                                     </a>
                                                                     @endforeach
