@@ -614,7 +614,7 @@ class HrStaffController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['group'] = Group::find($group_id);
+            $this->data['group'] = $group = Group::find($group_id);
             if(!is_object($this->data['group'])){
                 return back()->with('error','group is invalid');
             }
@@ -629,6 +629,7 @@ class HrStaffController extends Controller
             //add staff to group
             if(isset($_POST) && !empty($_POST)){
                 $user_id = $request->input('user_id');
+                $staff = User::find($user_id);
                 $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
 
                 if(!is_object($is_exist))
@@ -639,6 +640,22 @@ class HrStaffController extends Controller
                     $groupStaff->save();
 
                     if($groupStaff){
+
+                        //send email
+                        $mail = new Mail;
+                        $mail->subject = 'Course Assignment';
+                        $mail->to = $staff->email;
+                        $user_name =  $staff->firstname.' '.$staff->lastname;
+
+
+                        $msg = Emailcontent::getContent('add-group');
+                        $msg = str_replace('{{group}}', $group->name, $msg);
+                        $msg = str_replace('{{name}}', $user_name, $msg);
+                        $mail->content = $msg;
+                        $mail->save();
+
+                        SendEmail::dispatch($mail);
+
                         session(['success'=>'Staff added to group']);
                         return back();
                     }

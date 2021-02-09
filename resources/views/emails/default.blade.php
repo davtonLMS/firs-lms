@@ -49,7 +49,7 @@
                             <tbody>
                             <tr style="color:#a8b9c6;font-size:11px;font-family:proxima_nova,'Open Sans','Lucida Grande','Segoe UI',Arial,Verdana,'Lucida Sans Unicode',Tahoma,'Sans Serif'">
                                 <td width="400" align="left"></td>
-                                <td width="128" align="right">&copy; {{ date('Y') }} <span class="il">{{ config('app.name') }}</span></td>
+                                <td width="128" align="right">&copy; {{ date('Y') }} <span class="il"> Davtonlearn </span></td>
                             </tr>
                             </tbody>
                         </table>

@@ -160,6 +160,45 @@ class EmailSeeder extends Seeder
         }
 
 
+        $content = 'Hello {{name}},<br><br>';
+        $content .= "You have just been added to a learning group on " . config('app.name') . ", see details below...<br><br>";
+        $content .= 'Learning Group: <b>{{group}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','add-group')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Add To A Learning Group',
+                'slug' => 'add-group',
+                'content'=>$content,
+            ]);
+        }
+
+        $content = 'Hello {{name}},<br><br>';
+        $content .= "You have just been assigned a course on " . config('app.name') . ", see details below...<br><br>";
+        $content .= 'Course: <b>{{course}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','add-course')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Assign Course To Staff',
+                'slug' => 'add-course',
+                'content'=>$content,
+            ]);
+        }
+
+
+        $content = 'Hello {{name}},<br><br>';
+        $content .= "You have just been added to a Learning Path on " . config('app.name') . ", see details below...<br><br>";
+        $content .= 'Learning Path: <b>{{path}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','add-path')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Add To A Learning Path',
+                'slug' => 'add-path',
+                'content'=>$content,
+            ]);
+        }
 
     }
 }

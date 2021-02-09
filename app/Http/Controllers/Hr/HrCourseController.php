@@ -1371,16 +1371,17 @@ class HrCourseController extends Controller
                 $mail->to = $staff->email;
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
-                $msg = "Hello ".$user_name.", A course has just been assigned to you, See details below <br>";
-                $msg .= "Course Name: ".$course->name;
+
+                $msg = Emailcontent::getContent('add-course');
+                $msg = str_replace('{{course}}', $course->name, $msg);
+                $msg = str_replace('{{name}}', $user_name, $msg);
                 $mail->content = $msg;
                 $mail->save();
 
                 SendEmail::dispatch($mail);
 
                 //control email
-                controlEmail($mail);
-
+//                controlEmail($mail);
 
                 session(['success'=>'Staff attached to course']);
             }
@@ -1512,15 +1513,17 @@ class HrCourseController extends Controller
                         $mail->to = $staff->email;
                         $user_name =  $staff->firstname.' '.$staff->lastname;
 
-                        $msg = "Hello ".$user_name.", A course has just been assigned to you, See details below <br>";
-                        $msg .= "Course Name: ".$course->name;
+
+                        $msg = Emailcontent::getContent('add-course');
+                        $msg = str_replace('{{course}}', $course->name, $msg);
+                        $msg = str_replace('{{name}}', $user_name, $msg);
                         $mail->content = $msg;
                         $mail->save();
 
                         SendEmail::dispatch($mail);
 
                         //control email
-                        controlEmail($mail);
+//                        controlEmail($mail);
                     }
 
 
@@ -1741,6 +1744,9 @@ class HrCourseController extends Controller
             //check if user is assigned
             $user_id = $request->input('user_id');
 
+            $staff = User::find($user_id);
+            $learning_path = Learning_path::find($learning_path_id);
+
             $is_exist = Learning_path_staff::where('user_id',$user_id)
                 ->where('learning_path_id',$learning_path_id)
                 ->first();
@@ -1759,6 +1765,24 @@ class HrCourseController extends Controller
 
             if($group_staff){
                 //re-assign all courses assigned group to user
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Learning Path Assignment';
+                $mail->to = $staff->email;
+                $user_name =  $staff->firstname.' '.$staff->lastname;
+
+                $msg = Emailcontent::getContent('add-path');
+                $msg = str_replace('{{path}}', $learning_path->name, $msg);
+                $msg = str_replace('{{name}}', $user_name, $msg);
+                $mail->content = $msg;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+
+                //control email
+                controlEmail($mail);
+
                 session(['success'=>'Staff added to learning path']);
             } else {
                 session(['error'=>'Unable to add staff to learning path!']);

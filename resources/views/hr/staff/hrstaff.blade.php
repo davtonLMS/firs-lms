@@ -25,7 +25,7 @@
                                     <a class="nav-item nav-link text-uppercase @if($group_tab == true) active @endif weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Learning Group</a> </div>
                             </nav>
                             <div class="tab-content my-3" id="nav-tabContent">
-                                <div class="tab-pane fade px-4 show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                <div class="tab-pane fade px-4 @if($staff_tab == true) show active @endif " id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
                                     <div class="row">
                                         <div class="col-sm-12">
                                             <div class="row">
@@ -149,7 +149,7 @@
                                     </div>
 
                                 </div>
-                                <div class="tab-pane fade px-4" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
+                                <div class="tab-pane fade px-4 @if($group_tab == true) show active @endif" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
                                     <div class="row">
                                         <div class="col-sm-12">
                                             <div class="row">

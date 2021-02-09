@@ -40,7 +40,8 @@
                                         <div class="px-3 py-2">
                                             <div class="form-row">
                                                 <div class="form-group col-sm-7">
-                                                    <select name="category_id" class="custom-select select2 font-14 w-100">
+                                                    <select name="category_id" class="custom-select select2 font-14 w-100" required>
+                                                        <option value="">Select Category</option>
                                                         @foreach($category as $cat)
                                                             <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                                                         @endforeach
