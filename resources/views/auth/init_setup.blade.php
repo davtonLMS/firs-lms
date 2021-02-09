@@ -197,7 +197,7 @@
 
                                         <div class="form-group row">
                                             <div class="col-sm-9">
-                                                <input type="text" name="domain" disabled value="{{ $company->domain }}" class="form-control" >
+                                                <input type="text" name="domain" value="{{ $company->domain }}" class="form-control" >
                                                 <input type="hidden" name="company_id" value="{{ $company_id }}"  >
                                                 <input type="hidden" name="user_id" value="{{ $user->id }}"  >
                                             </div>

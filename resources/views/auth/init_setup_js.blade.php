@@ -70,7 +70,7 @@
             }
         }
         else if ($('#card_two').is(":visible")) {
-            if (!$("input[name='page_design']:checked").val() || $('#headline').val()== "" || $('#body_text').val()== "" || !$("input[name='certificate_type']:checked").val()) {
+            if (!$("input[name='page_design']:checked").val() || $('#headline').val()== "" || $('#body_text').val()== "" || !$("input[name='certificate_id']:checked").val()) {
                 $(".error").slideDown(500)
                     .delay(3000)
                     .slideUp(500);
