@@ -376,7 +376,7 @@ class SfCourseController extends Controller
 
             //generate pdf
             $path = base_path('public/certs/');
-            $url = url('certview/'.$course_user->id);
+            $url = "https://davtonlms.com/certview/".$course_user->id;
             $reference = $course_user->id.strtotime($course_user->created_at);
             $file_name = $path.$reference.'.pdf';
             $certificate_path = 'certs/'.$reference.'.pdf';
