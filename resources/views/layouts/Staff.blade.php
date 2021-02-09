@@ -14,6 +14,8 @@
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
     <!-- Our Custom CSS -->
     <link rel="stylesheet" href="{{ asset('staff/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('staff/css/star.css') }}">
+    <link rel="stylesheet" href="{{ asset('staff/css/tracking.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/dataTables.bootstrap4.min.css') }}">
 
     <!-- Font Awesome JS -->
@@ -84,79 +86,7 @@
     @yield('content')
     <!-- Page Content  -->
 
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('staff/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="{{ asset('staff/img/notify.png') }}" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="{{ asset('staff/img/notification_time.png') }}" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="{{ asset('staff/img/notify.png') }}" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="{{ asset('staff/img/notification_time.png') }}" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
 </div>
-
-<!-- Modal -->
-<div class="modal fade" id="refresher_quiz" tabindex="-1" role="dialog" aria-labelledby="refresher_quiz_title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="mt-4 text-center">
-                <img src="{{ asset('staff/img/modal_quiz_icon.png') }}" class="img-fluid" alt="Refresher Quiz" />
-            </div>
-            <div class="modal-body text-center">
-                <h1 class="modal-title text_primary font-weight-bold text_primary" style="font-weight: 900;" id="refresher_quiz_title">Up for the Challenge ?</h1>
-
-                <div class="px-lg-5 mt-3">
-                    <p class="weight-semi-bold">We have a random 5mins quiz for you from you courses</p>
-                </div>
-
-                <p class="font-13">This quiz result wouldn’t reflect on you report....Just have fun!!! </p>
-
-                <div class="row">
-                    <div class="col-lg-6">
-                        <button class="text-uppercase btn btn-outline--green btn-sm px-4 py-2 mt-5 mb-3" data-dismiss="modal" data-toggle="modal" data-target="#learning_path_draft">Chicken Out</button>
-                    </div>
-
-                    <div class="col-lg-6">
-                        <a href="staff_quiz.html" class="btn btn-green text-uppercase btn-sm my-3 mt-lg-5 px-4 py-2">Get Started</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-<!-- Modal -->
-
 
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
@@ -240,6 +170,24 @@
 
     });
 </script>
+
+
+
+@if(isset($staff_course_page) && $staff_course_page == 'yes')
+    <script>
+        $(document).ready(function (){
+
+            $('.rateCourseModal').click(function() {
+                var url = $(this).attr("data-url");
+
+                $('#rateForm').get(0).setAttribute('action', url); //this works
+
+                $('#rateCourseModal').modal('show');
+            });
+
+        });
+    </script>
+@endif
 
 </body>
 @include('layouts.notify')

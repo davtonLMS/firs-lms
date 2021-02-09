@@ -14,6 +14,7 @@ use App\Jobs\EnableAssignedGroupCourses;
 use App\Jobs\SendEmail;
 
 //use App\Models\Company_staff;
+use App\Models\Certificate_user;
 use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Course_group;
@@ -55,6 +56,13 @@ class HrCertificateController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+
+            $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                ->has('user')
+                ->has('course')
+                ->with('user')
+                ->with('course')
+                ->paginate($this->page_count);
 
             return view('hr.certificate.hr_certificate')->with($this->data);
         } catch (\Exception $e){

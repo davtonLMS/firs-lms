@@ -19,6 +19,7 @@ class CreateCertificateUserTable extends Migration
             $table->integer('certificate_id');
             $table->integer('course_id');
             $table->integer('user_id');
+            $table->string('path');
             $table->timestamps();
         });
     }

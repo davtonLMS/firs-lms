@@ -183,14 +183,11 @@ class SfDashboardController extends Controller
             //delete the existing records
             Email_notification_user::where('user_id',Auth::id())->delete();
 
-
-
             $email_notification_ids = $request->input('email_notification_ids');
 
             //get array difference
             $array_diff= array_diff($em_toArray, $email_notification_ids);
 
-//            dd($array_diff);
             foreach ($array_diff as $id)
             {
                     //save to db

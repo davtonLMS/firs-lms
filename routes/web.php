@@ -10,6 +10,7 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\Staff\SfCourseController;
 use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -83,6 +84,8 @@ Route::post('deletechat', [CommunityController::class,'deletechat'])->middleware
 Route::get('payment/addcard',  [PaymentController::class, 'addCard']);
 Route::get('payment/callback',  [PaymentController::class, 'callback']);
 Route::get('hr/info',  [ContentController::class, 'info']);
+Route::get('certview/{id}', [SfCourseController::class,'certview']);
+Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
 
 Addchat::routes();

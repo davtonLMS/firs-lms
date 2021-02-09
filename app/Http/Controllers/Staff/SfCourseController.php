@@ -7,9 +7,11 @@ use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
 use App\Jobs\SendEmail;
 use App\Models\Certificate;
+use App\Models\Certificate_user;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
+use App\Models\Course_rating;
 use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Course_view;
@@ -27,6 +29,7 @@ use App\Models\Quiz_result;
 use App\Models\Role;
 use App\Models\Status;
 use App\User;
+use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -88,6 +91,10 @@ class SfCourseController extends Controller
                 ->with('course')
                 ->where('status_id',Status::getId('complete','course'))
                 ->get();
+
+
+
+            $this->data['staff_course_page'] = 'yes';
 
 
             return view('staff.course.staff_course')->with($this->data);
@@ -365,9 +372,157 @@ class SfCourseController extends Controller
                 $certificate_type = Certificate::where('slug','default')->first();
             }
 
+            //load certificate
+
+            //generate pdf
+            $path = base_path('public/certs/');
+            $url = url('certview/'.$course_user->id);
+            $reference = $course_user->id.strtotime($course_user->created_at);
+            $file_name = $path.$reference.'.pdf';
+            $certificate_path = 'certs/'.$reference.'.pdf';
+            PDF::loadFile($url)->save($file_name);
+
+            //save pdf path in model
+            $certificate_user = new Certificate_user();
+
+            $certificate_user->company_id = $company->id;
+            $certificate_user->certificate_id = $certificate_type->id;
+            $certificate_user->course_id = $course->id;
+            $certificate_user->user_id = $course_user->user_id;
+            $certificate_user->path = $certificate_path;
+            $certificate_user->save();
+
+
 
 
             return redirect('sf/course')->with('success','course submitted successfully!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function rateCourse(Request $request, $domain, $course_id )
+    {
+        try {
+
+            $validator = Validator::make(['course_id' => $course_id], [
+                'course_id' => 'required|exists:course,id',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['course'] = $course = Course::find($course_id);
+
+            //check if course has already been rated by user
+            $course_rating = Course_rating::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->first();
+
+            if(is_object($course_rating)){
+                //update rating
+                $course_rating->rate = $request->input('star');
+            } else {
+                $course_rating = new Course_rating();
+                $course_rating->course_id = $course->id;
+                $course_rating->user_id = Auth::id();
+                $course_rating->rate = $request->input('star');
+
+            }
+
+            $course_rating->save();
+
+            return redirect('sf/course')->with('success','course rated successfully!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function certview(Request $request, $course_user_id)
+    {
+        try {
+
+
+            $validator = Validator::make(['id' => $course_user_id], [
+                'id' => 'required|exists:course_user,id',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+//             $company = $request->tenant;
+            $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
+
+            $this->data['user'] = $user = $course_user->user;
+
+            //check if course has already been saved
+            $this->data['course'] =  $course = $course_user->course;
+
+            $this->data['company'] = $company = $course_user->company;
+
+//            dd($company);
+
+            if(is_object($company->certificate)){
+                $certificate_type = $company->certificate;
+            } else {
+                $certificate_type = Certificate::where('slug','default')->first();
+            }
+
+//            dd($certificate_type);
+
+            //load certificate
+
+            //generate pdf
+//            $path = base_path('public/certs/');
+//            $url = url('sf/course/certview/'.$course_user->id);
+//            $reference = $course_user->id.strtotime($course_user->created_at);
+//            $file_name = $path.$reference.'.pdf';
+//            PDF::loadFile($url)->save($file_name);
+
+
+
+
+//            return view('certificate.cert1.blade.php')->with($this->data);
+            return view($certificate_type->path)->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function certhrview(Request $request, $certificate_user_id)
+    {
+        try {
+
+
+            $validator = Validator::make(['id' => $certificate_user_id], [
+                'id' => 'required|exists:certificate_user,id',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+//             $company = $request->tenant;
+            $certificate_user = Certificate_user::find($certificate_user_id);
+
+            $course_user = Course_user::where('course_id',$certificate_user->course_id)
+                ->where('user_id',$certificate_user->user_id)
+                ->first();
+
+            $this->data['user'] = $user = $course_user->user;
+
+            //check if course has already been saved
+            $this->data['course'] =  $course = $course_user->course;
+
+            $this->data['company'] = $company = $course_user->company;
+
+            if(is_object($company->certificate)){
+                $certificate_type = $company->certificate;
+            } else {
+                $certificate_type = Certificate::where('slug','default')->first();
+            }
+
+            return view($certificate_type->path)->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

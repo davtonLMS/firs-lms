@@ -20,7 +20,7 @@ class Course_user extends Model implements Auditable {
     }
 
     public function course(){
-        return $this->belongsTo('App\Models\Course');
+        return $this->belongsTo('App\Models\Course', 'course_id');
     }
 
     public function company(){

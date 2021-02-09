@@ -141,13 +141,13 @@ $(document).ready(function () {
                 , backgroundColor: "rgba(0, 0, 0, 0)"
                 , borderWidth: 1
             }
-                         , {
-                             label: "Completed Courses"
-                             , data: [70, 19, 13, 57, 79, 20, 47, 14, 50, 10, 50, 80]
-                             , borderColor: "#238AC5"
-                             , backgroundColor: "rgba(0, 0, 0, 0)"
-                             , borderWidth: 1
-                         }]
+                , {
+                    label: "Completed Courses"
+                    , data: [70, 19, 13, 57, 79, 20, 47, 14, 50, 10, 50, 80]
+                    , borderColor: "#238AC5"
+                    , backgroundColor: "rgba(0, 0, 0, 0)"
+                    , borderWidth: 1
+                }]
         };
         var myChart = new Chart(barChart1, {
             type: 'line'
@@ -211,13 +211,13 @@ $(document).ready(function () {
                 , backgroundColor: "rgba(0, 0, 0, 0)",
                 borderWidth: 1
             }
-                         , {
-                             label: "Completed Courses"
-                             , data: [70, 19, 13, 57, 79, 20, 47, 14, 50, 10, 50, 80]
-                             , borderColor: "#238AC5"
-                             , backgroundColor: "rgba(0, 0, 0, 0)",
-                             borderWidth: 1
-                         }]
+                , {
+                    label: "Completed Courses"
+                    , data: [70, 19, 13, 57, 79, 20, 47, 14, 50, 10, 50, 80]
+                    , borderColor: "#238AC5"
+                    , backgroundColor: "rgba(0, 0, 0, 0)",
+                    borderWidth: 1
+                }]
         };
 
 
@@ -469,7 +469,7 @@ $(document).ready(function () {
                 , selectedCount: 'files selected'
             }
         })
-        }
+    }
 
 });
 
@@ -483,10 +483,10 @@ if ($('.dropzone').length) {
             }),
 
                 $("#btnRemoveAll").click(function () {
-                $(".img-caption").hide('slow');
-                $(".dropzone").css("border", "2px #28a745");
-                myDropZone.removeAllFiles();
-            });
+                    $(".img-caption").hide('slow');
+                    $(".dropzone").css("border", "2px #28a745");
+                    myDropZone.removeAllFiles();
+                });
         }
     };
 }
@@ -515,26 +515,26 @@ var substringMatcher = function(strs) {
 };
 
 var states = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California',
-              'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii',
-              'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana',
-              'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota',
-              'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire',
-              'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
-              'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island',
-              'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont',
-              'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'
-             ];
+    'Colorado', 'Connecticut', 'Delaware', 'Florida', 'Georgia', 'Hawaii',
+    'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana',
+    'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota',
+    'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire',
+    'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota',
+    'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island',
+    'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont',
+    'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming'
+];
 
 if($('.typeahead').length){
     $('.typeahead').typeahead({
-        hint: true,
-        highlight: true,
-        minLength: 1
-    },
-                              {
-        name: 'states',
-        source: substringMatcher(states)
-    });
+            hint: true,
+            highlight: true,
+            minLength: 1
+        },
+        {
+            name: 'states',
+            source: substringMatcher(states)
+        });
 }
 
 
@@ -607,8 +607,8 @@ $(document).ready(function() {
     });
 
     $('.play-item').click(function(){
-       var idToSRC = this.id;
-       $('#vid1').attr('src', idToSRC);
+        var idToSRC = this.id;
+        $('#vid1').attr('src', idToSRC);
     });
 });
 
@@ -617,8 +617,7 @@ if($('.chat-sidebar').length && localStorage.getItem('sent')){
     name = localStorage.getItem('name');
     status = localStorage.getItem('status');
     img = localStorage.getItem('img');
-    lastSeen = localStorage.getItem('lastSeen');
-    job = localStorage.getItem('job');
+    dept = localStorage.getItem('dept');
     homePageOnly();
     $('.new_message').hide();
     $('#nomessage').hide();
@@ -627,28 +626,27 @@ if($('.chat-sidebar').length && localStorage.getItem('sent')){
     localStorage.removeItem('name')
     localStorage.removeItem('status')
     localStorage.removeItem('img')
-    localStorage.removeItem('lastSeen')
-    localStorage.removeItem('job')
+    localStorage.removeItem('dept')
 }
 
 function homePageOnly(){
-        chat = ""
+    chat = ""
 
-        //set current chat time
-        var unique_time = $.now();
-        var currentdate = new Date(); 
-        var hours = currentdate.getHours();
-        var minutes = currentdate.getMinutes();
-        var ampm = hours >= 12 ? 'pm' : 'am';
-        hours = hours % 12;
-        hours = hours ? hours : 12; // the hour '0' should be '12'
-        minutes = minutes < 10 ? '0'+minutes : minutes;
-        var datetime = hours + ":"  
-                    + minutes + " " + ampm
+    //set current chat time
+    var unique_time = $.now();
+    var currentdate = new Date();
+    var hours = currentdate.getHours();
+    var minutes = currentdate.getMinutes();
+    var ampm = hours >= 12 ? 'pm' : 'am';
+    hours = hours % 12;
+    hours = hours ? hours : 12; // the hour '0' should be '12'
+    minutes = minutes < 10 ? '0'+minutes : minutes;
+    var datetime = hours + ":"
+        + minutes + " " + ampm
 
-                    $(".chat-sidebar").prepend('\
+    $(".chat-sidebar").prepend('\
                                                 <div class="backgrond-muted message_detail cursor active_message" id="'+id+'" >\
-                                                    <div class="px-3 position-relative message_detail_click"  id="'+id+'" data-full-name="'+name+'" data-status="'+status+'" data-demo-src="'+img+'" data-id="'+id+'" data-job="'+job+'" data-last-seen="'+lastSeen+'">\
+                                                    <div class="px-3 position-relative message_detail_click"  id="'+id+'" data-full-name="'+name+'" data-status="'+status+'" data-demo-src="'+img+'" data-id="'+id+'" data-dept="'+dept+'">\
                                                         <div class="row py-2 border-bottom">\
                                                             <div class="col-lg-3 col-3 text-center ">\
                                                                 <img src="img/'+img+'" class="img-fluid" alt="user name" />\
@@ -671,18 +669,12 @@ function homePageOnly(){
                                                 </div>');
 
 
-        //Check if chat has already been itialized with a selected user
+    //Check if chat has already been itialized with a selected user
 
-        if($('#'+id).length == 0 && !localStorage.getItem('sent')){
+    if($('#'+id).length == 0 && !localStorage.getItem('sent')){
 
-                $(".chat_history").append('\
+        $(".chat_history").append('\
                                         <div id="convo'+id+'" class="chat-conversation" style="min-height:40vh;">\
-                                            <div class="d-flex border-bottom height--50p">\
-                                                <div class="col">\
-                                                    <p class="mb-0 text-dark">Louis <img src="img/'+status+'.svg" /></p>\
-                                                    <p class="small mb-0 text-grey font-weight-light">'+lastSeen+'</p>\
-                                                </div>\
-                                            </div>\
                                             <div class="px-3 mt-2">\
                                                 <div class="row py-2 border-bottom">\
                                                     <div class="col-2 text-md-center">\
@@ -694,7 +686,7 @@ function homePageOnly(){
                                                                 <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
                                                             </div>\
                                                         </div>\
-                                                        <p class="text-muted font-13 mb-1">'+job+'</p>\
+                                                        <p class="text-muted font-13 mb-1">'+dept+'</p>\
                                                     </div>\
                                                 </div>\
                                                 <div class="chat-wrapper"></div>\
@@ -702,25 +694,19 @@ function homePageOnly(){
                                         </div>');
 
 
-        }else{
-            $('.message_detail#'+id).addClass('active_message');
-            $('.timeline-wrapper').show();
-            $.ajax({
-                url: 'https://reqres.in/api/users',
-                dataType: 'json',
-                type: 'get',
-                contentType: 'application/json',
-                param: '{}',
-                async: true,
-                success: function( data, textStatus, jQxhr ){
-                    $(".chat_history").html('\
+    }else{
+        $('.message_detail#'+id).addClass('active_message');
+        $('.timeline-wrapper').show();
+        $.ajax({
+            url: 'https://reqres.in/api/users',
+            dataType: 'json',
+            type: 'get',
+            contentType: 'application/json',
+            param: '{}',
+            async: true,
+            success: function( data, textStatus, jQxhr ){
+                $(".chat_history").html('\
                                                 <div id="convo'+id+'" class="chat-conversation" style="min-height:40vh;">\
-                                                    <div class="d-flex border-bottom height--50p">\
-                                                        <div class="col">\
-                                                            <p class="mb-0 text-dark">Louis <img src="img/'+status+'.svg" /></p>\
-                                                            <p class="small mb-0 text-grey font-weight-light">'+lastSeen+'</p>\
-                                                        </div>\
-                                                    </div>\
                                                     <div class="px-3 mt-2">\
                                                         <div class="row py-2 border-bottom">\
                                                             <div class="col-2 text-md-center">\
@@ -732,14 +718,14 @@ function homePageOnly(){
                                                                         <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
                                                                     </div>\
                                                                 </div>\
-                                                                <p class="text-muted font-13 mb-1">'+job+'</p>\
+                                                                <p class="text-muted font-13 mb-1">'+dept+'</p>\
                                                             </div>\
                                                         </div>\
                                                     </div>\
                                                     <div class="chat-wrapper"></div>\
                                                 </div>');
-                                                $.each(data.data, function(index, item) {
-                                                    $(".chat-wrapper").append('\
+                $.each(data.data, function(index, item) {
+                    $(".chat-wrapper").append('\
                                                                 <div class="row py-2 sent" id="delete'+unique_time+'">\
                                                                     <div class="col-lg-12 pl-lg-2">\
                                                                         <div class="row chat-time">\
@@ -754,153 +740,382 @@ function homePageOnly(){
                                                                     </div>\
                                                                 </div>\
                                                         ');
-                                                });
-                    $('#convo'+id).show();
-                    $('.timeline-wrapper').hide();
-                },
-                error: function( jqXhr, textStatus, errorThrown ){
-                    console.log( errorThrown );
-                }
-            });
+                });
+                $('#convo'+id).show();
+                $('.timeline-wrapper').hide();
+            },
+            error: function( jqXhr, textStatus, errorThrown ){
+                console.log( errorThrown );
+            }
+        });
 
-            // $('#convo'+id).show();
-        }
+        // $('#convo'+id).show();
+    }
 }
+
+var send_id = 0;
 
 $(document).ready(function() {
     $('.chat-conversation').hide();
 
 
     function formatRepo (repo) {
-      if (repo.loading) {
-        return repo.text;
-      }
+        if (repo.loading) {
+            return repo.text;
+        }
 
-      var $container = $(
-        "<div class='select2-result-repository clearfix'>" +
+        var $container = $(
+            "<div class='select2-result-repository clearfix'>" +
             "<div class='select2-result-repository__title'></div>" +
             "</div>" +
-          "</div>" +
-        "</div>"
-      );
+            "</div>" +
+            "</div>"
+        );
 
-      $container.find(".select2-result-repository__title").text(repo.first_name);
+        $container.find(".select2-result-repository__title").text(repo.first_name);
 
-      return $container;
+        return $container;
     }
 
     function formatRepoSelection (repo) {
-      return repo.first_name || repo.text;
+        return repo.first_name || repo.text;
     }
 
-    $('.webinar').select2({
-        placeholder: "Select a contact",
-        dropdownParent: $("#webinar"),
-          ajax: {
-            url: "https://reqres.in/api/users",
-            dataType: 'json',
-            delay: 250,
-            data: function (params) {
-              return {
-                q: params.term, // search term
-                page: params.page
-              };
-            },
-            processResults: function (data, params) {
-              params.page = params.page || 1;
-              return {
-                results: data.data,
-                pagination: {
-                  more: (params.page * 30) < data.total_count
-                }
-              };
-            },
-            cache: true
-          },
-          minimumInputLength: 1,
-          templateResult: formatRepo,
-          templateSelection: formatRepoSelection
+    // $('.webinar').select2({
+    //     placeholder: "Select a contact",
+    //     dropdownParent: $("#webinar"),
+    //     ajax: {
+    //         url: "https://reqres.in/api/users",
+    //         dataType: 'json',
+    //         delay: 250,
+    //         data: function (params) {
+    //             return {
+    //                 q: params.term, // search term
+    //                 page: params.page
+    //             };
+    //         },
+    //         processResults: function (data, params) {
+    //             params.page = params.page || 1;
+    //             return {
+    //                 results: data.data,
+    //                 pagination: {
+    //                     more: (params.page * 30) < data.total_count
+    //                 }
+    //             };
+    //         },
+    //         cache: true
+    //     },
+    //     minimumInputLength: 1,
+    //     templateResult: formatRepo,
+    //     templateSelection: formatRepoSelection
+    //
+    // })
 
+    $(document).on('click', '.help .dropdown-menu', function (e) {
+        e.stopPropagation();
+    });
+
+    $(document).on('click', '.message-popup', function (e) {
+        e.stopPropagation();
+    });
+
+    $('.close-msg').on('click', function(){
+        $('.btn-message-popup').show()
+        $('.blog-popup').removeClass('show')
+    })
+    $('.btn-message-popup').on('click', function(){
+        // $('.btn-message-popup').addClass('bg-transparent')
+        // $('.btn-message-popup span').addClass('text-transparent')
+        // $('.btn-message-popup').addClass('border-0')
+        // $('.btn-message-popup').addClass('pointer-none')
     })
 
-    $('.js-example-basic-single').select2({
-        placeholder: "Select a contact",
-        dropdownParent: $("#compose"),
-          ajax: {
-            url: "https://reqres.in/api/users",
-            dataType: 'json',
-            delay: 250,
-            data: function (params) {
-              return {
-                q: params.term, // search term
-                page: params.page
-              };
-            },
-            processResults: function (data, params) {
-              params.page = params.page || 1;
-              return {
-                results: data.data,
-                pagination: {
-                  more: (params.page * 30) < data.total_count
-                }
-              };
-            },
-            cache: true
-          },
-          minimumInputLength: 1,
-          templateResult: formatRepo,
-          templateSelection: formatRepoSelection
+    $('.close-single').on('click', function(){
+        $('.single-message-popup').removeClass('show')
+    })
+    $("body").delegate(".btn-single-popup", "click", function(){
+        $('.single-message-container').show();
+        $('.single-message-popup').addClass('show')
+        // $('.btn-message-popup').addClass('bg-transparent')
+        // $('.btn-message-popup span').addClass('text-transparent')
+        // $('.btn-message-popup').addClass('border-0')
+        // $('.btn-message-popup').addClass('pointer-none')
+    })
+    $('.message-container').on('hide.bs.dropdown', function (e) {
+        if (e.clickEvent) {
+            e.preventDefault();
+        }
+    })
 
-    }).on("change", function(e) {
-        //Initialize variables
-        name = $("#select-contact").select2('data')[0].element.dataset['fullName'];
-        status = $("#select-contact").select2('data')[0].element.dataset['status'];
-        img = $("#select-contact").select2('data')[0].element.dataset['demoSrc'];
-        id = $("#select-contact").select2('data')[0].element.dataset['id'];
-        lastSeen = $("#select-contact").select2('data')[0].element.dataset['lastSeen'];        
-        job = $("#select-contact").select2('data')[0].element.dataset['job'];
+    $("body").delegate(".message_detail_click", "click", function(){
+        name = $(this).attr('data-full-name');
+        $('.chat_name').text(name);
+        $('.single-message-container').show();
+        $('.single-message-popup').addClass('show')
+    })
+    $("body").delegate("#blog-message", "click", function(e){
+        e.preventDefault();
+        id = $(this).closest('.widget-body').find('#staffid').text();
+        name = $(this).closest('.widget-body').find('#fullname').text();
 
-        //Set cursor to text area
-        $('#chat-text').focus();
-        var chat = $('#chat-text').val()
-        $('#nomessage').hide();
-        $('.new_message').hide();
-        $('.chat-conversation').hide();
-        $('.message_detail').removeClass('active_message');
+        dept = $(this).closest('.widget-body').find('#department').text();
+        img = $(this).closest('.widget-body').find('#img').text();
+        $('.chat_name').text(name);
 
-        homePageOnly();
-
-    });
-
-    //Press Enter to send
-    $('#chat-text').keypress(function (e) {
-      if (e.keyCode == 13 && !e.shiftKey) {
-        $(this).blur();
-        $('#chat-send').focus().click();
-        return false;    //<---- Add this line
-      }
-    });
-    
-    //When user sends a message
-    $('#chat-send').on('click', function () {
+        //set current chat time
         var unique_time = $.now();
-        var chat = $('#chat-text').val()
-        var currentdate = new Date(); 
+        var currentdate = new Date();
         var hours = currentdate.getHours();
         var minutes = currentdate.getMinutes();
         var ampm = hours >= 12 ? 'pm' : 'am';
         hours = hours % 12;
         hours = hours ? hours : 12; // the hour '0' should be '12'
         minutes = minutes < 10 ? '0'+minutes : minutes;
-        var datetime = hours + ":"  
-                    + minutes + " " + ampm
+        var datetime = hours + ":"
+            + minutes + " " + ampm
+
+        $("#info .close").click();
+        $('.message-container').show()
+        $('.single-message-container').show()
+        $('.single-message-popup').addClass('show')
+
+        $('.timeline-wrapper').show();
+        $.ajax({
+            url: 'https://reqres.in/api/users',
+            dataType: 'json',
+            type: 'get',
+            contentType: 'application/json',
+            param: '{}',
+            async: true,
+            success: function( data, textStatus, jQxhr ){
+                $(".chat_history").html('\
+                    <div id="convo'+id+'" class="chat-conversation" style="min-height:40vh;">\
+                        <div class="px-3 mt-2">\
+                            <div class="row py-2 border-bottom">\
+                                <div class="col-2 text-md-center">\
+                                    <img class="img-avatar" src="img/'+img+'" class="img-fluid" alt="user name" />\
+                                </div>\
+                                <div class="col-9 pl-lg-0">\
+                                    <div class="row">\
+                                        <div class="col">\
+                                            <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
+                                        </div>\
+                                    </div>\
+                                    <p class="text-muted font-13 mb-1">'+dept+'</p>\
+                                </div>\
+                            </div>\
+                        </div>\
+                        <div class="chat-wrapper" style="position: relative;z-index: 999;width: 100%;height: 40vh;overflow-y: scroll;"></div>\
+                    </div>');
+                $.each(data.data, function(index, item) {
+                    $(".chat-wrapper").append('\
+                                    <div class="row py-2 sent" id="delete'+unique_time+'">\
+                                        <div class="col-lg-12 pl-lg-2">\
+                                            <div class="row chat-time">\
+                                                <div class="text-right">\
+                                                    <div class="text-dim font-weight-light mb-0 message_time chat-time">'+item.id+' pm</div>\
+                                                </div>\
+                                            </div>\
+                                            <div class="wrappers">\
+                                                <p class="text-muted font-13 mb-1">'+item.email+'</p>\
+                                                <i id="delete_chat" class="fa fa-trash-alt cursor font-13" data-id="'+unique_time+'"></i>\
+                                            </div>\
+                                        </div>\
+                                    </div>\
+                            ');
+                });
+                $('#convo'+id).show();
+                $('.chat_history').show();
+                $('.timeline-wrapper').hide();
+            },
+            error: function( jqXhr, textStatus, errorThrown ){
+                console.log( errorThrown );
+            }
+        });
+    })
+
+    // $('.js-example-basic-single').select2({
+    //     placeholder: "Select a contact",
+    // }).on("change", function(e) {
+    //     //Initialize variables
+    //     name = $("#select-contact").select2('data')[0].element.dataset['fullName'];
+    //     status = $("#select-contact").select2('data')[0].element.dataset['status'];
+    //     img = $("#select-contact").select2('data')[0].element.dataset['demoSrc'];
+    //     id = $("#select-contact").select2('data')[0].element.dataset['id'];
+    //     dept = $("#select-contact").select2('data')[0].element.dataset['dept'];
+    //     //Set cursor to text area
+    //     $('#chat-text').focus();
+    //     $('.chat_name').text(name);
+    //     var chat = $('#chat-text').val()
+    //     $('#nomessage').hide();
+    //     $('.new_message').hide();
+    //     $('.chat-conversation').hide();
+    //     $('.message_detail').removeClass('active_message');
+    //
+    //     chat = ""
+    //
+    //     //set current chat time
+    //     var unique_time = $.now();
+    //     var currentdate = new Date();
+    //     var hours = currentdate.getHours();
+    //     var minutes = currentdate.getMinutes();
+    //     var ampm = hours >= 12 ? 'pm' : 'am';
+    //     hours = hours % 12;
+    //     hours = hours ? hours : 12; // the hour '0' should be '12'
+    //     minutes = minutes < 10 ? '0'+minutes : minutes;
+    //     var datetime = hours + ":"
+    //         + minutes + " " + ampm
+    //
+    //
+    //     //Check if chat has already been itialized with a selected user
+    //
+    //     if($('.message_detail#'+id).length == 0){
+    //
+    //         $(".chat-sidebar").prepend('\
+    //                                     <div class="backgrond-muted message_detail cursor active_message" id="'+id+'" >\
+    //                                         <div class="px-3 position-relative message_detail_click"  id="'+id+'" data-full-name="'+name+'" data-status="'+status+'" data-demo-src="'+img+'" data-id="'+id+'" data-dept="'+dept+'">\
+    //                                             <div class="row py-2 border-bottom">\
+    //                                                 <div class="col-lg-3 col-3 text-center ">\
+    //                                                     <img src="img/'+img+'" class="img-fluid" alt="user name" />\
+    //                                                 </div>\
+    //                                                 <div class="col-lg-9 col-9">\
+    //                                                     <div class="row">\
+    //                                                         <div class="col">\
+    //                                                             <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
+    //                                                         </div>\
+    //                                                         <div class="text-right col-5">\
+    //                                                         </div>\
+    //                                                     </div>\
+    //                                                     <p class="text-muted font-13 mb-1">'+chat+'</p>\
+    //                                                 </div>\
+    //                                             </div>\
+    //                                         </div>\
+    //                                         <div class="question_info_1 cursor" id="delete_user" data-id="'+id+'">\
+    //                                             <img src="img/delete_dark.svg" class="position-absolute" style="right: 5px; bottom: 40px;" />\
+    //                                         </div> \
+    //                                     </div>');
+    //
+    //         $(".chat_history").append('\
+    //                                 <div id="convo'+id+'" class="chat-conversation" style="min-height:40vh;">\
+    //                                     <div class="px-3 mt-2">\
+    //                                         <div class="row py-2 border-bottom">\
+    //                                             <div class="col-2 text-md-center">\
+    //                                                 <img class="img-avatar" src="img/'+img+'" class="img-fluid" alt="user name" />\
+    //                                             </div>\
+    //                                             <div class="col-9 pl-lg-0">\
+    //                                                 <div class="row">\
+    //                                                     <div class="col">\
+    //                                                         <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
+    //                                                     </div>\
+    //                                                 </div>\
+    //                                                 <p class="text-muted font-13 mb-1">'+dept+'</p>\
+    //                                             </div>\
+    //                                         </div>\
+    //                                         <div class="chat-wrapper"></div>\
+    //                                     </div>\
+    //                                 </div>');
+    //
+    //         $('#convo'+id).show();
+    //         $('.chat_history').show();
+    //
+    //
+    //     }else{
+    //         // alert(id)
+    //         $('.message_detail#'+id).addClass('active_message');
+    //         $('.timeline-wrapper').show();
+    //         $.ajax({
+    //             url: 'https://reqres.in/api/users',
+    //             dataType: 'json',
+    //             type: 'get',
+    //             contentType: 'application/json',
+    //             param: '{}',
+    //             async: true,
+    //             success: function( data, textStatus, jQxhr ){
+    //                 $(".chat_history").html('\
+    //                                             <div id="convo'+id+'" class="chat-conversation" style="min-height:40vh;">\
+    //                                                 <div class="px-3 mt-2">\
+    //                                                     <div class="row py-2 border-bottom">\
+    //                                                         <div class="col-2 text-md-center">\
+    //                                                             <img class="img-avatar" src="img/'+img+'" class="img-fluid" alt="user name" />\
+    //                                                         </div>\
+    //                                                         <div class="col-9 pl-lg-0">\
+    //                                                             <div class="row">\
+    //                                                                 <div class="col">\
+    //                                                                     <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
+    //                                                                 </div>\
+    //                                                             </div>\
+    //                                                             <p class="text-muted font-13 mb-1">'+dept+'</p>\
+    //                                                         </div>\
+    //                                                     </div>\
+    //                                                 </div>\
+    //                                                 <div class="chat-wrapper"></div>\
+    //                                             </div>');
+    //                 $.each(data.data, function(index, item) {
+    //                     $(".chat-wrapper").append('\
+    //                                                             <div class="row py-2 sent" id="delete'+unique_time+'">\
+    //                                                                 <div class="col-lg-12 pl-lg-2">\
+    //                                                                     <div class="row chat-time">\
+    //                                                                         <div class="text-right">\
+    //                                                                             <div class="text-dim font-weight-light mb-0 message_time chat-time">'+item.id+' pm</div>\
+    //                                                                         </div>\
+    //                                                                     </div>\
+    //                                                                     <div class="wrappers">\
+    //                                                                         <p class="text-muted font-13 mb-1">'+item.email+'</p>\
+    //                                                                         <i id="delete_chat" class="fa fa-trash-alt cursor" data-id="'+unique_time+'"></i>\
+    //                                                                     </div>\
+    //                                                                 </div>\
+    //                                                             </div>\
+    //                                                     ');
+    //                 });
+    //                 $('#convo'+id).show();
+    //                 $('.chat_history').show();
+    //                 $('.timeline-wrapper').hide();
+    //             },
+    //             error: function( jqXhr, textStatus, errorThrown ){
+    //                 console.log( errorThrown );
+    //             }
+    //         });
+    //
+    //         // $('#convo'+id).show();
+    //     }
+    //
+    // });
+
+    //Press Enter to send
+    $('#chat-text').keypress(function (e) {
+        if (e.keyCode == 13 && !e.shiftKey) {
+            $(this).blur();
+            $('#chat-send').focus().click();
+            return false;    //<---- Add this line
+        }
+    });
+
+    //When user sends a message
+    $('#chat-send').on('click', function () {
+        var unique_time = $.now();
+        var chat = $('#chat-text').val()
+        var currentdate = new Date();
+        var hours = currentdate.getHours();
+        var minutes = currentdate.getMinutes();
+        var ampm = hours >= 12 ? 'pm' : 'am';
+        hours = hours % 12;
+        hours = hours ? hours : 12; // the hour '0' should be '12'
+        minutes = minutes < 10 ? '0'+minutes : minutes;
+        var datetime = hours + ":"
+            + minutes + " " + ampm
+        if($('.active_message').attr('id')){
+            id = $('.active_message').attr('id')
+        }
+        else{
+            id = $('#staffid').text();
+        }
 
         //Check if the textarea is empty
         if (chat != "") {
             $('#chat-text').focus();
 
-                     $('#'+id).html('\
-                            <div class="px-3 position-relative message_detail_click"  id="'+id+'" data-full-name="'+name+'" data-status="'+status+'" data-demo-src="'+img+'" data-id="'+id+'" data-job="'+job+'" data-last-seen="'+lastSeen+'">\
+            $('#'+id).html('\
+                            <div class="px-3 position-relative message_detail_click"  id="'+id+'" data-full-name="'+name+'" data-status="'+status+'" data-demo-src="'+img+'" data-id="'+id+'" data-dept="'+dept+'">\
                                 <div class="row py-2 border-bottom">\
                                     <div class="col-lg-3 col-3 text-center ">\
                                         <img src="img/'+img+'" class="img-fluid" alt="user name" />\
@@ -936,6 +1151,7 @@ $(document).ready(function() {
                                             </div>\
                                         </div>\
                                     </div>');
+            // $(".row #delete"+id).show();
 
             $.ajax({
                 url: 'https://reqres.in/api/users',
@@ -952,9 +1168,9 @@ $(document).ready(function() {
                 }
             });
             $('#chat-text').val('');
-                    $('.chat-wrapper').animate({
-                        scrollTop: $(this).offset().top
-                    }, 1500);
+            $('.chat-wrapper').animate({
+                scrollTop: $(this).offset().top
+            }, 1500);
         }
     });
 
@@ -973,8 +1189,7 @@ $(document).ready(function() {
         name = $(this).data('fullName');
         status = $(this).data('status');
         img = $(this).data('demoSrc');
-        lastSeen = $(this).data('lastSeen');
-        job = $(this).data('job');
+        dept = $(this).data('dept');
         id = $(this).data('id');
         var unique_time = $.now();
         $('.new_message').hide();
@@ -995,12 +1210,6 @@ $(document).ready(function() {
                 $('.chat-conversation').hide();
                 $(".chat_history").html('\
                                                 <div id="convo'+id+'" class="chat-conversation" style="min-height:40vh;">\
-                                                    <div class="d-flex border-bottom height--50p">\
-                                                        <div class="col">\
-                                                            <p class="mb-0 text-dark">Louis <img src="img/'+status+'.svg" /></p>\
-                                                            <p class="small mb-0 text-grey font-weight-light">'+lastSeen+'</p>\
-                                                        </div>\
-                                                    </div>\
                                                     <div class="px-3 mt-2">\
                                                         <div class="row py-2 border-bottom">\
                                                             <div class="col-2 text-md-center">\
@@ -1012,14 +1221,14 @@ $(document).ready(function() {
                                                                         <p class="text-dark mb-0 weight-semi-bold">'+name+'</p>\
                                                                     </div>\
                                                                 </div>\
-                                                                <p class="text-muted font-13 mb-1">'+job+'</p>\
+                                                                <p class="text-muted font-13 mb-1">'+dept+'</p>\
                                                             </div>\
                                                         </div>\
                                                     </div>\
                                                     <div class="chat-wrapper"></div>\
                                                 </div>');
-                                                $.each(data.data, function(index, item) {
-                                                    $(".chat-wrapper").append('\
+                $.each(data.data, function(index, item) {
+                    $(".chat-wrapper").append('\
                                                                 <div class="row py-2 sent" id="delete'+unique_time+'">\
                                                                     <div class="col-lg-12 pl-lg-2">\
                                                                         <div class="row chat-time">\
@@ -1034,7 +1243,7 @@ $(document).ready(function() {
                                                                     </div>\
                                                                 </div>\
                                                         ');
-                                                });
+                });
 
                 $('#convo'+id).show();
                 $('.timeline-wrapper').hide();
@@ -1060,7 +1269,7 @@ $(document).on('click','#delete_chat',function(e){
         param: '{}',
         async: true,
         success: function( data, textStatus, jQxhr ){
-            $(".row #delete"+id).remove();
+            $("#delete"+id).remove();
         }
     })
 });
@@ -1086,7 +1295,7 @@ $(document).on('click','#delete_user',function(e){
 
 // For Community
 $(function () {
-    
+
     $('.loadMore').hide();
     postlen = $('.card--dashboard').length
     for (i = 1; i <= postlen; i++) {
@@ -1136,6 +1345,12 @@ $(function () {
     };
 });
 $(function () {
+    gallen = $('.col-gallery .col-6').length
+    for (i = 1; i <= gallen; i++) {
+        $(".img-gallery").slice(0, 4).show();
+    };
+});
+$(function () {
     $(".card--dashboard").slice(0, 12).show();
     if($('.card--dashboard').length < 3){
         $(".loadPost").hide();
@@ -1159,9 +1374,9 @@ $("body").delegate(".comment-send", "click", function(){
     var img = $('.comment-text').data('img');
     var name = $('.comment-text').data('name');
     comment_id = $(".comment_reply#"+post_id).find("#comment-reply-comment-id").text();
-    var time = $.now(); 
+    var time = $.now();
     user_id = $(".comment_reply div div").data('user')
-    
+
     //Check if the textarea is empty
     if (comment != "") {
         if($('.comment_reply').is(':visible')){
@@ -1173,12 +1388,12 @@ $("body").delegate(".comment-send", "click", function(){
                         </div>
                         <div class="p-2 position-relative info cursor" data-user=`+user_id+`>
                             <p class="weight-semi-bold mb-1" id="reply-name">`+name+`</p>
-                            <p class="font-13 font-weight-light mb-1" id="reply-text">`+comment+`</p>
+                            <p class="font-14 font-weight-light mb-1" id="reply-text">`+comment+`</p>
                         </div>
                     </div>
                 </div>`);
             $('.comment_reply').slideUp("slow");
-            
+
             $.ajax({
                 url: 'https://jsonplaceholder.typicode.com/todos/',
                 dataType: 'json',
@@ -1203,7 +1418,7 @@ $("body").delegate(".comment-send", "click", function(){
                                     </div>
                                     <div class="p-2 position-relative info cursor" data-user=`+user_id+`>\
                                         <p class="weight-semi-bold mb-1" id="comment-name">`+name+` </p>
-                                        <p class="font-13 font-weight-light mb-1" id="comment-text">`+comment+`</p>
+                                        <p class="font-14 font-weight-light mb-1" id="comment-text">`+comment+`</p>
                                     </div>
                                     <div class="ml-auto">
                                         <a href="#" class="show-comment">Reply</a>
@@ -1237,6 +1452,7 @@ $("body").delegate(".comment-send", "click", function(){
     plural();
 
     $('#input-'+id).val('');
+    $('.emojionearea-editor').text('');
 })
 
 $("body").delegate(".hide-comment", "click", function(e){
@@ -1357,14 +1573,14 @@ $("body").delegate(".info", "click", function(){
             $('#info').find('#avatar').attr('src',avatar);
         },
         error: function( jqXhr, textStatus, errorThrown ){
-            
+
         }
     });
     $('#info').modal('show');
 })
 
 $("body").delegate("#about-business", "click", function(e){
-        $(this).popover('show'); 
+    $(this).popover('show');
 });
 
 
@@ -1387,6 +1603,61 @@ $("body").delegate("#send-message", "click", function(e){
     // $.redirect('message.html', {'arg1': 'value1', 'arg2': 'value2'});
 })
 
+//Newly Added
+
+$(document).ready(function() {
+    // $(".example1").emojioneArea();
+});
+$(document).ready(function() {
+    // $(".example2").emojioneArea({
+    //     pickerPosition: "bottom",
+    // });
+});
 
 
+$("body").delegate(".show-drop", "click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    id = $(this).attr('id')
+    $('.post#'+id).slideDown("slow");
+    $(this).text('Hide Comment');
+    $(this).removeClass('show-drop');
+    $(this).addClass('hide-drop');
+});
+$("body").delegate(".hide-drop", "click", function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    id = $(this).attr('id')
+    $('.post#'+id).slideUp("slow");
+    $(this).text('Show Comment');
+    $(this).removeClass('hide-drop');
+    $(this).addClass('show-drop');
+});
 
+$(function () {
+    $(".openDir").click(function () {
+        var desc = $(this).data('desc');
+        var title = $(this).data('title');
+        var ig = $(this).data('ig');
+        var web = $(this).data('web');
+        var email = $(this).data('email');
+        var cat = $(this).data('cat');
+        var phone = $(this).data('phone');
+        var email = $(this).data('email');
+        $(".modal-body .cat").html(cat);
+        $(".modal-body .web").html(`<a href="`+web+`" class="text-primary">`+web+`</a>`);
+        $(".modal-body .ig").html(`<a href="`+ig+`" class="text-primary">`+ig+`</a>`);
+        $(".modal-body .email").html(`<a href="mailto:/`+email+`" class="text-primary">`+email+`</a>`);
+        $(".modal-body .phone").html(`<a href="tel:/`+phone+`" class="text-primary">`+phone+`</a>`);
+        $(".modal-body .desc").html(desc);
+        $(".modal-body .title").html(title);
+        $(".modal-title").html(title);
+    })
+});
+
+$(document).ready(function(){
+    $("body").delegate(".rate", "click", function(){
+        id = $(this).attr('id');
+        $('#rate_course').find('.rate_id').val(id)
+    })
+})

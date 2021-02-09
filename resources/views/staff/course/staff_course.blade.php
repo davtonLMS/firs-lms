@@ -262,12 +262,23 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-lg-6 rate" id="1" data-toggle="modal" data-target="#rate_course">
+                                                    <div class="col-lg-6 rate rateCourseModal" data-url="{{ url('course/rate/'.$cco->course_id) }}" >
                                                         <p class="mb-1">{{ $cco->course->name }}</p>
                                                         <p class="text-muted small mb-1">Last Updated {{ date('M Y',strtotime($cco->course->updated_at)) }}</p>
                                                         <div class="mb-2">
 {{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
-                                                            <img src="{{ asset('hr/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
+                                                            <?php
+                                                            if(is_object($cco->course->course_rating))
+                                                                {
+                                                                    $rating = $cco->course->course_rating->avg('rate');
+                                                                    $ratingImg = 'img/star'.$rating.'.png';
+                                                                } else {
+                                                                $ratingImg = '';
+                                                            }
+                                                            ?>
+                                                            @if($ratingImg != '')
+                                                                <img src="{{ asset($ratingImg) }}"  alt="rating" class="img-fluid mx-2"/>
+                                                                @endif
                                                         </div>
                                                         <p class="font-12">{{ $cco->course->synopsis }}</p>
                                                     </div>
@@ -297,22 +308,6 @@
             </div>
         </div>
     </div>
-
-
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="acc_details" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content text-center">
-                <button aria-label="Close" class="close text-right pr-2" data-dismiss="modal"><span aria-hidden="true">&times;</span></button>
-                <div class="onboarding-content with-radient px-3">
-
-                    <ul class="list-unstyled">
-                        <li class="font-weight-bold text-left text-green my-2"><a href="#">Sign Out</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
-
 
 
     <!-- Learning path Modal -->
@@ -352,45 +347,6 @@
     <!-- Learning path End -->
 
 
-
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Modal -->
     <div class="modal fade" id="learning_path_draft" tabindex="-1" role="dialog" aria-labelledby="learning_path_draft_title" aria-hidden="true">
@@ -439,38 +395,39 @@
     </div>
 
     <!-- Modal -->
-    <div class="modal fade" id="rate_course" tabindex="-1" role="dialog" aria-labelledby="rate_course_title" aria-hidden="true">
+    <div class="modal fade" id="rateCourseModal" tabindex="-1" role="dialog" aria-labelledby="rate_course_title" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
 
                 <div class="modal-body text-center">
-                    <form action="">
+                    <form action="" method="post"  id="rateForm">
+                        @csrf
                         <h1 class="modal-title text_primary font-weight-bold text_primary my-4" style="font-weight: 900;" id="rate_course_title">Rate This Course</h1>
 
 
                         <div class="stars mr-2">
-                            <input class="star star-1" id="star-1" type="radio" name="star" value="1" />
+                            <input class="star star-1" id="star-1" type="radio" name="star" value="5" />
                             <label class="star star-1" for="star-1"></label>
 
-                            <input class="star star-2" id="star-2" type="radio" name="star" value="2" />
+                            <input class="star star-2" id="star-2" type="radio" name="star" value="4" />
                             <label class="star star-2" for="star-2"></label>
 
                             <input class="star star-3" id="star-3" type="radio" name="star" value="3" />
                             <label class="star star-3" for="star-3"></label>
 
-                            <input class="star star-4" id="star-4" type="radio" name="star" value="4" />
+                            <input class="star star-4" id="star-4" type="radio" name="star" value="2" />
                             <label class="star star-4" for="star-4"></label>
 
-                            <input class="star star-5" id="star-5" type="radio" name="star" value="5" />
+                            <input class="star star-5" id="star-5" type="radio" name="star" value="1" />
                             <label class="star star-5" for="star-5"></label>
                         </div>
 
 
-                        <div class="px-lg-5 mt-3">
-                            <p class="weight-semi-bold mb-0">Level 1 completed, Proceed to Level 2</p>
-                        </div>
+{{--                        <div class="px-lg-5 mt-3">--}}
+{{--                            <p class="weight-semi-bold mb-0">Level 1 completed, Proceed to Level 2</p>--}}
+{{--                        </div>--}}
 
-                        <p class="font-13">Download your report or click view report to view score.</p>
+{{--                        <p class="font-13">Download your report or click view report to view score.</p>--}}
 
                         <div class="row justify-content-center">
                             <div class="col-lg-6">

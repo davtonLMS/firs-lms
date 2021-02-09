@@ -29,6 +29,11 @@ class Course extends Model implements Auditable{
         return $this->hasMany('App\Models\Module');
     }
 
+    public function course_rating()
+    {
+        return $this->hasMany('App\Models\Course_rating','course_id');
+    }
+
     public function views()
     {
         return $this->hasMany('App\Models\Course_view','course_id');
@@ -37,7 +42,7 @@ class Course extends Model implements Auditable{
 
     public function company()
     {
-        return $this->belongsTo('App\Models\Company');
+        return $this->belongsTo('App\Models\Company','company_id');
     }
 
     public function type()
