@@ -212,7 +212,7 @@ class HrStaffController extends Controller
                 $mail->to = $email;
                 $user_name =  $user->firstname.' '.$user->lastname;
 
-                $url = 'http://' . $domain . '.' .config('app.domain');
+                $url = 'https://' . $domain . '.' .config('app.domain');
 
                 $msg = Emailcontent::getContent('welcome-staff');
                 $msg = str_replace('{{name}}', $user_name, $msg);

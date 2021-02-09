@@ -55,6 +55,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::any('hr/course/edit/{id}',  [HrCourseController::class, 'edit']);
     Route::any('hr/course/detail/{id}',  [HrCourseController::class, 'detail']);
     Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
+    Route::any('hr/scormcourse/preview/{id}',  [HrCourseController::class, 'scormPreview']);
     Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
     Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
 

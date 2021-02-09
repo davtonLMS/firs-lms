@@ -378,6 +378,64 @@ class HrCourseController extends Controller
 
     }
 
+    public function editScorm(Request $request, $domain, $course_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['add_course'] = 'yes';
+            $this->data['course'] = $course = Course::find($course_id);
+
+            if(!is_object($course)){
+                session(['error'=>'Course does not exist!']);
+                return redirect('hr/courses');
+            }
+
+            $this->data['category'] = Category::where('group','course')
+                ->where('company_id',$company->id)
+                ->get();
+
+            if(isset($_POST) && !empty($_POST))
+            {
+
+                //add company
+                $course->name = $request->input('name');
+                $course->category_id = $request->input('category_id');
+                $course->synopsis = $request->input('synopsis');
+                $course->description = $request->input('description');
+                $course->retake = $request->input('retake');
+                $course->quiz_attempt = $request->input('quiz_attempt');
+                $course->passmark = $request->input('passmark');
+                $course->staff_enrollment = $request->input('staff_enrollment');
+                $course->video_hours = $request->input('course_length');
+
+                if ($request->hasFile('image')) {
+                    if ($request->file('image')->isValid()) {
+                        $path = $request->file('image')->store('');
+                        $course->image = 'images/'.$path;
+                    }
+                }
+
+                $course->save();
+
+                if($course){
+                    session(['success'=>'Course editted successfully!']);
+                    return redirect('hr/courses');
+                } else {
+                    session(['error'=>'Unable to edit course']);
+                    return redirect('hr/course/edit/'.$course_id);
+                }
+
+
+            }
+
+            return view('hr.course.hr_course_edit')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function edit(Request $request, $domain, $course_id)
     {
         try {
@@ -399,32 +457,32 @@ class HrCourseController extends Controller
             {
 
                 //add company
-                    $course->name = $request->input('name');
-                    $course->category_id = $request->input('category_id');
-                    $course->synopsis = $request->input('synopsis');
-                    $course->description = $request->input('description');
-                    $course->retake = $request->input('retake');
-                    $course->quiz_attempt = $request->input('quiz_attempt');
-                    $course->passmark = $request->input('passmark');
-                    $course->staff_enrollment = $request->input('staff_enrollment');
-                    $course->video_hours = $request->input('course_length');
+                $course->name = $request->input('name');
+                $course->category_id = $request->input('category_id');
+                $course->synopsis = $request->input('synopsis');
+                $course->description = $request->input('description');
+                $course->retake = $request->input('retake');
+                $course->quiz_attempt = $request->input('quiz_attempt');
+                $course->passmark = $request->input('passmark');
+                $course->staff_enrollment = $request->input('staff_enrollment');
+                $course->video_hours = $request->input('course_length');
 
-                    if ($request->hasFile('image')) {
-                        if ($request->file('image')->isValid()) {
-                            $path = $request->file('image')->store('');
-                            $course->image = 'images/'.$path;
-                        }
+                if ($request->hasFile('image')) {
+                    if ($request->file('image')->isValid()) {
+                        $path = $request->file('image')->store('');
+                        $course->image = 'images/'.$path;
                     }
+                }
 
-                    $course->save();
+                $course->save();
 
-                    if($course){
-                        session(['success'=>'Course editted successfully!']);
-                        return redirect('hr/courses');
-                    } else {
-                        session(['error'=>'Unable to edit course']);
-                        return redirect('hr/course/edit/'.$course_id);
-                    }
+                if($course){
+                    session(['success'=>'Course editted successfully!']);
+                    return redirect('hr/courses');
+                } else {
+                    session(['error'=>'Unable to edit course']);
+                    return redirect('hr/course/edit/'.$course_id);
+                }
 
 
             }
@@ -509,6 +567,15 @@ class HrCourseController extends Controller
 
             $this->data['comment_page'] = 'yes';
 
+            //check for course type
+            $course_type = $course->course_type;
+
+            if(is_object($course_type)){
+                if($course_type->slug == 'scorm'){
+                    return redirect('hr/scormcourse/preview/'.$course->slug);
+                }
+            }
+
             //get first course module
             $module = $course->modules()->orderBy('position','asc')->first();
 
@@ -539,6 +606,90 @@ class HrCourseController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+    public function scormPreview(Request $request, $domain, $slug)
+    {
+        try {
+
+
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
+            $this->data['session'] = 'uc_'.Auth::id().time();
+            $this->data['scormlog_url'] = url('api/savescormlms');
+
+            //get retake count
+
+            if(!is_object($course)){
+                return back()->with('error','Course does not exist!');
+            }
+
+            //determine course type
+            if(!is_object($course->type)) {
+                return back()->with('error','Invalid Course type');
+            }
+
+            if($course->type->slug != "scorm"){
+                return redirect("hr/course");
+            }
+
+
+            if(!is_object($course->scorm_type)){
+                return redirect("hr/course")->with('error','unknown scorm type');
+            }
+
+            //get course modules
+            $this->data['module_page'] = false;
+            if($course->scorm_type->slug == "module"){
+                $this->data['module_page'] = true;
+            }
+
+            $this->data['modules'] = Module::where('course_id',$course->id)->get();
+
+            $this->data['course_id'] = $course->id;
+            $this->data['module_id'] = null;
+
+            if(isset($_GET['m'])){
+                $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
+
+//                if(!is_object($module)){
+//                    return redirect('sf/course/playscorm/'.$course->slug)->with('error','Module not found');
+//                }
+
+                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$module->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['course_name'] = $module->name;
+                $this->data['module_id'] =  $module->id;
+                $this->data['created_at'] = $module->created_at;
+            } else {
+
+                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['course_name'] = $course->name;
+                $this->data['created_at'] = $course->created_at;
+            }
+
+
+            //log course view
+//            $course_view = new Course_view();
+//            $course_view->user_id = Auth::id();
+//            $course_view->course_id = $course->id;
+//            $course_view->save();
+
+
+            $this->data['preview_page'] = 'yes';
+            $this->data['scorm_page'] = 'yes';
+
+//            dd($this->data['module_page']);
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+            return view('staff.course.take_scorm_course')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
     }
 
     public function report(Request $request, $course_id)
