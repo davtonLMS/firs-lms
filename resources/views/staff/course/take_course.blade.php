@@ -64,12 +64,22 @@
                                             @if(is_object($mod->topics))
                                                 @foreach($mod->topics as $topic)
                                                 <li class="py-2 border-bottom">
-                                                    @if(is_object($topic->pryResource))
-                                                    <a id="{{ $topic->pryResource->content }}" class="play-item d-flex justify-contents-between align-items-center cursor">
-                                                        <i class="fa fa-play mr-3"></i>
-                                                        <span>{{ $topic->name }}</span>
-                                                    </a>
-                                                    @endif
+
+                                                        <?php
+
+                                                            if(is_object($topic->pryResource))
+                                                                {
+                                                                    $pryResource = $topic->pryResource;
+                                                                } else {
+                                                                    $pryResource = '';
+                                                                }
+                                                        ?>
+
+                                                        <a id="{{ $pryResource }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                            <i class="fa fa-play mr-3"></i>
+                                                            <span>{{ $topic->name }}</span>
+                                                        </a>
+
                                                     @if(is_object($topic->resources))
                                                     <div class="text-right py-2">
                                                         <div class="btn-group ml-auto">
@@ -120,7 +130,7 @@
                             <div class="px-1 mt-3">
                                 <div>
                                     <div class="">
-                                        <iframe class="vid-player" src="https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
+                                        <iframe class="vid-player" src="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
                                     </div>
                                     <!-- <video
                                            id="vid1"
