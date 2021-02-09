@@ -210,7 +210,7 @@
                         </div>
 
                         <!--second card starts here-->
-                        <div class="nones" id="card_two">
+                        <div class="none" id="card_two">
 
                             <div class="p-3 border-bottom" style="background: rgba(20, 90, 155, 0.05);">
                                 <div class="row position-relative">
