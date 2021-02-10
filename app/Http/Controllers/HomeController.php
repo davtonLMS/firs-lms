@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
 
 class HomeController extends Controller
 {
@@ -24,5 +27,24 @@ class HomeController extends Controller
     public function index()
     {
         return view('home');
+    }
+
+    public function dashboard(Request $request)
+    {
+        $user = Auth::user();
+
+        $company = Company::find($user->company_id);
+
+        if(is_object($user->role)){
+            $role = $user->role;
+
+            if($role->slug == 'staff'){
+                $url = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/dashboard';
+            } elseif ($role->slug == 'hr'){
+                $url = 'https://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
+            }
+            return Redirect::to($url);
+
+        }
     }
 }

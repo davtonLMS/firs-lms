@@ -95,7 +95,9 @@ class RegisterController extends Controller
         $validator = Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:6'],
+            'password' => ['required', 'string', 'min:6','confirmed'],
+            'domain' => ['required','single_word'],
+
         ], $messages);
 
 
@@ -112,6 +114,10 @@ class RegisterController extends Controller
 
             if($errors->has('email') == true){
                 $error_msg = $errors->first('email');
+            }
+
+            if($errors->has('domain') == true){
+                $error_msg = 'Sub domains only allows the use of a single word';
             }
 
             if($errors->has('password') == true){

@@ -67,6 +67,16 @@
                                     <div class="input-group">
                                         <span class="input-group-prepend">
                                             <span class="input-group-text">
+                                                <span class="icon ion-md-lock"></span>
+                                            </span>
+                                        </span>
+                                        <input class="form-control" name="password_confirmation" minlength="6" type="password" placeholder="Confirm Password" />
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="input-group">
+                                        <span class="input-group-prepend">
+                                            <span class="input-group-text">
                                                 <span class="icon ion-md-globe"></span>
                                             </span>
                                         </span>
