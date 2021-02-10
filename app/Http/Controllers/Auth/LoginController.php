@@ -161,6 +161,15 @@ class LoginController extends Controller
                                 return redirect('/')->with('error','Access denied. Please contact your HR for further details');
                             }
                         }
+
+
+                        if($role->slug == 'staff'){
+                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/dashboard';
+                        } elseif ($role->slug == 'hr'){
+                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
+                        }
+                        return Redirect::to($url)->with('success','Login successful');
+
                     }
 
                     if(is_object($status)){

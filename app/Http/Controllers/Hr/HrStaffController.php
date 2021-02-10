@@ -643,7 +643,7 @@ class HrStaffController extends Controller
 
                         //send email
                         $mail = new Mail;
-                        $mail->subject = 'Course Assignment';
+                        $mail->subject = 'Learning Group';
                         $mail->to = $staff->email;
                         $user_name =  $staff->firstname.' '.$staff->lastname;
 

@@ -161,9 +161,15 @@
                                 </ul>
                             </li>
                             <li><a href="{{ url('pricing') }}">Pricing</a></li>
-                            <li><a href="{{ url('login') }}">Sign In</a></li>
-                            <li class="align-self-center"><a href="{{ url('signup') }}" class="btn btn-primary text-white btn-block py-2">Sign Up</a>
-                            </li>
+                            @if(Auth::check())
+                                <li class="align-self-center"><a href="{{ url('dashboard') }}" class="btn btn-primary text-white btn-block py-2">My Acount</a>
+
+                            @else
+                                <li><a href="{{ url('login') }}">Sign In</a></li>
+                                <li class="align-self-center"><a href="{{ url('signup') }}" class="btn btn-primary text-white btn-block py-2">Sign Up</a>
+
+                                    @endif
+                                </li>
                         </ul>
                     </div>
                 </div>

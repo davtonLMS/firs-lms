@@ -21,7 +21,7 @@
 
 <div class="top_nav">
     <img src="{{ asset('staff/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav py-0">
+    <div class="container-fluid dashboard_nav py-0" style="background-color: {{ $company->color ?? '' }};">
         <nav class="navbar navbar-expand-lg navbar-dark">
             <a class="navbar-brand py-0" href="#">
                 <img src="{{ asset( $company->logo ?? '' ) }}" class="mt-2" alt="Davton logo" width="" />
