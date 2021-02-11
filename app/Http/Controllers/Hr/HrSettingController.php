@@ -439,7 +439,7 @@ class HrSettingController extends Controller
             $company->design = $request->input('page_design');
 //            $company->headline = $request->input('headline');
 //            $company->body = $request->input('body');
-            $company->certificate = $request->input('certificate_type');
+            $company->certificate_id = $request->input('certificate_type');
 //            $company->employee_count = $request->input('employee_count');
 
                 if ($request->hasFile('logo')) {
