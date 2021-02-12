@@ -319,7 +319,7 @@ class HrSettingController extends Controller
             $company->save();
 
 
-            return redirect('hr/settings')->with('success','profile updated');
+            return redirect('hr/setting')->with('success','profile updated');
 
         } catch (\Exception $e){
             throw new PageException($e);
