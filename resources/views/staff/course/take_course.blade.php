@@ -65,15 +65,23 @@
                                                 @foreach($mod->topics as $topic)
                                                 <li class="py-2 border-bottom">
 
-                                                        <?php
+                                                    <?php
 
-                                                            if(is_object($topic->pryResource))
-                                                                {
-                                                                    $pryResource = $topic->pryResource->content;
-                                                                } else {
-                                                                    $pryResource = '';
-                                                                }
-                                                        ?>
+                                                    if(is_object($topic->pryResource))
+                                                    {
+                                                        $pryResource = $topic->pryResource->content;
+
+                                                        if(is_object($topic->pryResource->category)){
+                                                            if($topic->pryResource->category->slug == 'text'){
+                                                                $pryResource = asset($topic->pryResource->content);
+                                                            } else {
+                                                                $pryResource = $topic->pryResource->content;
+                                                            }
+                                                        }
+                                                    } else {
+                                                        $pryResource = '';
+                                                    }
+                                                    ?>
 
                                                         <a id="{{ $pryResource }}" class="play-item d-flex justify-contents-between align-items-center cursor">
                                                             <i class="fa fa-play mr-3"></i>

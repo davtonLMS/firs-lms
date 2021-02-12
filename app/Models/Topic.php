@@ -42,4 +42,6 @@ class Topic extends Model implements Auditable {
     public function pryResource(){
         return $this->hasOne('App\Models\Resource')->where('primary',1);
     }
+
+
 }
