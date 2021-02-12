@@ -89,7 +89,7 @@
                                     <div class="form-row mt-4">
                                         <div class="form-group col-lg-10 text-md-left text-center">
 {{--                                            <button class="btn btn-success px-4 mt-2 md-btn-block">Approve Admin</button>--}}
-                                            <button class="btn btn-success px-4 mt-2 md-btn-block" id="close" type="button">Save</button>
+                                            <button class="btn btn-success px-4 mt-2 md-btn-block" id="close" type="submit">Save</button>
                                         </div>
                                     </div>
                                 </form>
