@@ -18,7 +18,7 @@
                 <div class="d-flex">
                     <div class="col px-0">
                         <p class="text-dark text-uppercase font-13">
-                            <a href="{{ url('hr/course') }}">
+                            <a href="{{ url('hr/courses') }}">
                                 <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back</a></p>
                     </div>
                 </div>
