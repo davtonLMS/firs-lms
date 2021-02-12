@@ -282,8 +282,7 @@ class HrSettingController extends Controller
             $user->address = $request->input('address');
             $user->save();
 
-            session(['success'=>'Profile edited!']);
-            return back();
+            return back()->with('success','Profile edited!');
 
 
         } catch (\Exception $e){
