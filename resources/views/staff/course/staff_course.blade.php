@@ -271,6 +271,7 @@
                                                             if(is_object($cco->course->course_rating))
                                                                 {
                                                                     $rating = $cco->course->course_rating->avg('rate');
+                                                                    $rating = is_null($rating) ? 0 : $rating;
                                                                     $ratingImg = 'img/star'.$rating.'.png';
                                                                 } else {
                                                                 $ratingImg = '';

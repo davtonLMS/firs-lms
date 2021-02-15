@@ -506,8 +506,6 @@ class HrCourseController extends Controller
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
-
-
             if(!is_object($course)){
                 session(['error'=>'Course does not exist!']);
                 return redirect('hr/courses');

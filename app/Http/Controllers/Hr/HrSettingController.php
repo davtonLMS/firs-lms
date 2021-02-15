@@ -356,8 +356,7 @@ class HrSettingController extends Controller
 
             if ($validator->fails()) {
                 $errorString = implode(",",$validator->messages()->all());
-                session(['error'=>$errorString]);
-                return back();
+                return back()->with('error',$errorString);
             }
 
             $user = Auth::user();
