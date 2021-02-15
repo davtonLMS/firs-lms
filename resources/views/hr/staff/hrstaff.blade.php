@@ -7,7 +7,9 @@
 
             <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
                 <div class="container-fluid">
-                    <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto"  > <i alt="menu" class="fas fa-align-justify text-consolidated"></i> </button>
+                    <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto"  >
+                        <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                    </button>
                 </div>
             </nav>
             <div class="row mx-md-2 my-5">
@@ -514,7 +516,9 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
+                        </span> </button>
                 </div>
                 <div class="modal-body">
                     <form action="{{ url('/hr/assignstafftocourse') }}" method="post">

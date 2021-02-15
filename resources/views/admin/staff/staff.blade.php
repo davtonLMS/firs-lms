@@ -51,18 +51,6 @@
                                                 </div>
                                             </div>
 
-{{--                                            <div class="text-right">--}}
-{{--                                                <div class="col-lg-2 my-4 text-right dropleft ml-auto">--}}
-{{--                                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Upload Staff </button>--}}
-{{--                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
-{{--                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>--}}
-{{--                                                        <hr class="p-0 m-0">--}}
-{{--                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#single-modal">Single Upload</button>--}}
-{{--                                                    </div>--}}
-{{--                                                </div>--}}
-{{--                                            </div>--}}
-
-
                                             @if(isset($staffs) && $staffs->count() == 0)
                                             <div class="px-4 py-5 mt-5 text-center position-relative d-nones">
                                                 <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
@@ -82,11 +70,11 @@
                                                             <th class="text-dark text-center">#</th>
                                                             <th class="text-dark">Full Name</th>
                                                             <th class="text-dark">Email</th>
-                                                            <th class="text-dark select-filter">Gender</th>
+{{--                                                            <th class="text-dark select-filter">Gender</th>--}}
                                                             <th class="text-dark select-filter">Company</th>
                                                             <th class="text-dark select-filter">Department</th>
                                                             <th class="text-dark select-filter">Status</th>
-                                                            <th class="text-dark">Registered On</th>
+                                                            <th class="text-dark">Registered</th>
                                                             <th class="text-dark" style="min-width: 100px">ACTION</th>
                                                         </tr>
                                                     </thead>
@@ -96,11 +84,11 @@
                                                             <td class="text-dark text-center">{{ $i }}</td>
                                                             <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }}</td>
                                                             <td class="text-dark">{{ $sta->email }}</td>
-                                                            <td class="text-dark ">
-                                                                @if(is_object($sta->gender))
-                                                                    {{ $sta->gender->name }}
-                                                                @endif
-                                                            </td>
+{{--                                                            <td class="text-dark ">--}}
+{{--                                                                @if(is_object($sta->gender))--}}
+{{--                                                                    {{ $sta->gender->name }}--}}
+{{--                                                                @endif--}}
+{{--                                                            </td>--}}
 
                                                             <td class="text-dark ">
                                                                 @if(is_object($sta->company))
@@ -121,7 +109,7 @@
 
                                                             <td class="text-dark">{{ date('Y-m-d', strtotime( $sta->created_at)) }}</td>
                                                             <td class="text-dark" style="min-width: 100px">
-                                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline adminEditStaff"  data-uid="{{ $sta->id }}" data-cid="{{ $sta->company_id }}" data-gid="{{ $sta->gender_id }}">View/Edit Detail</a>
+                                                                <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline adminEditStaff"  data-uid="{{ $sta->id }}" data-cid="{{ $sta->company_id }}" data-gid="{{ $sta->gender_id }}">View Detail</a>
                                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                                     <i class="fa fa-caret-down"></i>
                                                                 </a>

@@ -235,14 +235,13 @@ class LearningGroupController extends Controller
         try {
 
             $course_id = $request->input('course_id');
-            $group_id = $request->input('group_id');
+            $group_id = $request->input('assign_course_to_staff_group_id');
 
             $group = Group::where('id',$group_id)->has('company')->first();
             $company = $group->company;
             if(!is_object($group))
             {
-                session(['error'=>'group record invalid']);
-                return back();
+                return back()->with('error','group record invalid');
             }
 
             $is_exist = Course_group::where('group_id',$group_id)

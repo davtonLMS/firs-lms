@@ -94,8 +94,8 @@
                                                         <th class="text-dark select-filter">Category</th>
                                                         <th class="text-dark select-filter">Company</th>
                                                         <th class="text-dark select-filter">Type</th>
-                                                        <th class="text-dark select-filter">Ratings</th>
-                                                        <th class="text-dark">Created On</th>
+                                                        <th class="text-dark select-filter">Rating</th>
+                                                        <th class="text-dark">Created</th>
                                                         <th class="text-dark" style="min-width:100px;">Action</th>
                                                     </tr>
                                                 </thead>
@@ -117,7 +117,18 @@
                                                                 {{ 'Davton Course' }}
                                                             @endif
                                                         </td>
-                                                        <td class="text-dark">Ratings</td>
+                                                        <td class="text-dark">
+                                                            <?php
+                                                            if(is_object($cou->course_rating))
+                                                                {
+                                                                    $rating = $cou->course_rating->avg('rate');
+                                                                    $rating = is_null($rating) ? 0 : $rating;
+                                                                    echo $rating;
+                                                                } else {
+                                                                echo 0;
+                                                            }
+                                                            ?>
+                                                        </td>
                                                         <td class="text-dark">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                                         <td class="text-dark" style="min-width:100px;">
                                                             <a href="{{ url('course/edit/'.$cou->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>

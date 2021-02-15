@@ -14,6 +14,7 @@ use App\Models\Content;
 use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Course_type;
+use App\Models\Course_view;
 use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Learning_path;
@@ -495,6 +496,10 @@ class CourseController extends Controller
 
             $this->data['course'] = Course::find($course_id);
 
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course_id)->count();
+
+
             return view('admin.course.course_detail')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -508,7 +513,9 @@ class CourseController extends Controller
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
 
+
             $this->data['course'] = $course = Course::find($course_id);
+            $this->data['course_id'] = $course->id;
             if(!is_object($course)){
                 session(['error'=>'Course does not exist!']);
                 return redirect('courses');
@@ -517,6 +524,21 @@ class CourseController extends Controller
             $this->data['modules'] = $course->modules;
 
             $this->data['preview_page'] = 'yes';
+            $this->data['comment_page'] = 'yes';
+
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+
+            //check for course type
+            $course_type = $course->course_type;
+
+            if(is_object($course_type)){
+                if($course_type->slug == 'scorm'){
+                    return redirect('scormcourse/preview/'.$course->slug);
+                }
+            }
 
             //get first course module
             $module = $course->modules()->orderBy('position','asc')->first();
@@ -541,7 +563,6 @@ class CourseController extends Controller
                 session(['error'=>'Course has no modules yet']);
                 return redirect('course/detail/'.$course_id);
             }
-
 
 
             return view('admin.course.course_preview')->with($this->data);
@@ -572,6 +593,7 @@ class CourseController extends Controller
             $this->data['course'] = $course = Course::find($course_id);
 
             $this->data['scorm_module'] = false;
+            $this->data['module_page'] = 'yes';
 
             if(is_object($course->scorm_type)){
                 if($course->scorm_type->slug =='module') {
@@ -660,9 +682,24 @@ class CourseController extends Controller
                 session(['success'=>'Module added']);
                 return back();
             }
-//            }
 
-//            return view('hr.course.hr_course_modules')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function editModule(Request $request)
+    {
+        try {
+
+            $module = Module::find($request->input('id'));
+
+            $module->name = $request->input('name');
+            $module->save();
+
+            return back()->with('success','Module edited');
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -676,6 +713,7 @@ class CourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
+            $this->data['topic_page'] = 'yes';
             $this->data['module'] = $module = Module::find($module_id);
             $this->data['module_id'] = $module_id;
 
@@ -695,6 +733,22 @@ class CourseController extends Controller
             }
 
             return view('admin.course.course_topics')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function editTopic(Request $request)
+    {
+        try {
+
+            $topic = Topic::find($request->input('id'));
+            $topic->name = $request->input('name');
+            $topic->slug = Str::slug($request->input('name'));
+            $topic->save();
+
+            return back()->with('success','update successful');
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -783,8 +837,6 @@ class CourseController extends Controller
         }
 
     }
-
-
 
     //LEARNING PATH
     public function addLearningPath(Request $request)

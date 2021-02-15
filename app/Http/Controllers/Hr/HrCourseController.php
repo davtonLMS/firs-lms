@@ -549,6 +549,7 @@ class HrCourseController extends Controller
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
 
+
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['course_id'] = $course->id;
             if(!is_object($course)){

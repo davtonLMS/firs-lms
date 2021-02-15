@@ -82,7 +82,7 @@
                                                     </div>
                                                     @endif
                                                     <div class="mb-2">
-                                                        <a href="{{ url('hr/course/preview/'.$course->id) }}" class="btn btn-outline--green font-12 px-3 btn-block" type="button">Watch Preview</a>
+                                                        <a href="{{ url('course/preview/'.$course->id) }}" class="btn btn-outline--green font-12 px-3 btn-block" type="button">Watch Preview</a>
                                                     </div>
                                                     <div>
                                                         <p class="mb-2">This course includes: </p>

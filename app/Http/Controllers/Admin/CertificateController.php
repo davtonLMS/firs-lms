@@ -8,6 +8,7 @@ use App\Jobs\SendEmail;
 use App\Models\Blog;
 use App\Models\Blogvideo;
 use App\Models\Category;
+use App\Models\Certificate_user;
 use App\Models\Company;
 use App\Models\CompanyStaff;
 use App\Models\Content;
@@ -47,7 +48,12 @@ class CertificateController extends Controller
         {
             $this->data['title'] = 'Manage Certificates';
 
-            $this->data['courses'] = Course::orderBy('id','desc')->paginate($this->page_count);
+            $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                ->has('user')
+                ->has('course')
+                ->with('user')
+                ->with('course')
+                ->paginate($this->page_count);
 
             return view('admin.certificate.certificate')->with($this->data);
         } catch (\Exception $e){

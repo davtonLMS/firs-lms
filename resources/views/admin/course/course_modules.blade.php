@@ -108,7 +108,14 @@
 
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($mod->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-                                            <a href="#" data-toggle="modal" data-target="#edit_module" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>
+{{--                                            <a href="#" data-toggle="modal" data-target="#edit_module" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>--}}
+
+                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline editModule"
+                                                    data-name="{{ $mod->name }}"
+                                                    data-id="{{ $mod->id }}"
+                                            >Edit Detail</button>
+
+
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
@@ -178,7 +185,40 @@
             <!-- Add New Module End -->
 
             <!-- Edit Module -->
-            <div class="modal fade" id="edit_module" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+{{--            <div class="modal fade" id="edit_module" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">--}}
+{{--                <div class="modal-dialog modal-dialog-centered" role="document">--}}
+{{--                    <div class="modal-content">--}}
+{{--                        <div class="modal-header">--}}
+{{--                            <h6 class="modal-title text-center mx-auto">Edit Module</h6>--}}
+{{--                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>--}}
+{{--                        </div>--}}
+{{--                        <div class="modal-body">--}}
+{{--                            <form>--}}
+{{--                                <div class="form-row">--}}
+{{--                                    <div class="form-group col-lg-12">--}}
+{{--                                        <input id="departmentModalInput" type="text" placeholder="Edit a Module Name" class="form-control">--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="form-row">--}}
+{{--                                    <div class="form-group col-lg-12">--}}
+{{--                                        <input name="no_topics" type="hidden" value="0" class="form-control">--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                                <div class="row mt-5">--}}
+{{--                                    <div class="col-lg-3 ml-auto mx-0">--}}
+{{--                                        <button type="button" class="btn btn-success btn-block mt-5">Submit</button>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </form>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+            <!-- Edit Module End -->
+
+
+            <!-- Edit Module -->
+            <div class="modal fade" id="edit_Module" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -186,20 +226,17 @@
                             <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                         </div>
                         <div class="modal-body">
-                            <form>
+                            <form action="{{ url('course/editmodule') }}" method="post">
+                                @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
-                                        <input id="departmentModalInput" type="text" placeholder="Edit a Module Name" class="form-control">
+                                        <input id="mod_name" type="text" name="name" placeholder="" class="form-control">
+                                        <input id="mod_id" type="hidden" name="id" >
                                     </div>
                                 </div>
-                                <div class="form-row">
-                                    <div class="form-group col-lg-12">
-                                        <input name="no_topics" type="hidden" value="0" class="form-control">
-                                    </div>
-                                </div>
-                                <div class="row mt-5">
+                                <div class="row">
                                     <div class="col-lg-3 ml-auto mx-0">
-                                        <button type="button" class="btn btn-success btn-block mt-5">Submit</button>
+                                        <button type="submit" class="btn btn-success btn-block mt-5">Save</button>
                                     </div>
                                 </div>
                             </form>

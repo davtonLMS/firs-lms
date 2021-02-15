@@ -21,10 +21,12 @@
     <link rel="stylesheet" href="{{ asset('admin/css/file-upload-with-preview.min.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/custom.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jquery.datepick.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
 
 
 
-        <!-- Font Awesome JS -->
+
+    <!-- Font Awesome JS -->
         <script defer src="{{ asset('admin/js/solid.js') }}"></script>
         <script defer src="{{ asset('admin/js/fontawesome.js') }}"></script>
 
@@ -109,8 +111,10 @@
         <script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
         <script src="{{ asset('admin/js/select2.min.js') }}"></script>
         <script src="{{ asset('admin/js/utility.js') }}"></script>
+        <script src="{{ asset('hr/js/modal.js') }}"></script>
 {{--        <script src="{{ asset('admin/js/speaker.js') }}"></script>--}}
         <script src="{{ asset('admin/js/file-upload-with-preview.min.js') }}"></script>
+        <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 
         <script>
             $(document).ready(function () {
@@ -732,7 +736,7 @@
 
                     $('.adminEditGroup').click(function() {
                         var group_id = $(this).attr("data-id");
-                        var groupname = $(this).attr("data-groupname");
+                        var groupname = $(this).attr("data-name");
 
                         $('#groupId').val(group_id);
                         $('#groupName').val(groupname);
@@ -852,6 +856,190 @@
             });
         </script>
     @endif
+
+        @if(isset($comment_page) && $comment_page =='yes')
+            <script type="text/javascript">
+                $(function() {
+                    $('#comments-container').comments({
+                        <?php
+
+                            $user_id = Auth::id();
+
+
+                            $chat_image =  asset('hr/img/user.png');
+
+                            ?>
+
+                        profilePictureURL: "<?php echo $chat_image; ?>",
+                        currentUserId: "<?php echo $user_id; ?>",
+                        roundProfilePictures: true,
+                        enablePinging: false,
+                        enableAttachments: false,
+
+
+                        getComments: function(success, error) {
+                            var course_id = "<?php echo $course_id; ?>";
+                            var post_url = "<?php echo url('fetchcomments'); ?>";
+                            setTimeout(function() {
+
+                                $.ajaxSetup({
+                                    headers: {
+                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                    }
+                                });
+                                $.post( post_url, {'id': course_id}, function(data){
+                                    console.log(data);
+                                    success(data);
+                                }, "json");
+                            }, 500);
+
+
+
+                        },
+
+                        postComment: function(data, success, error) {
+
+                            console.log(data['created']);
+                            // console.log(data['content']);
+                            if(isNaN(data['id']) && isNaN(data['parent'])){
+                                var url =  "<?php echo url('postcomment?jqcid=yes'); ?>";
+                            }else{
+                                var url =  "<?php echo url('postcomment'); ?>";
+
+                            }
+
+                            setTimeout(function() {
+                                $.ajaxSetup({
+                                    headers: {
+                                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                    }
+                                });
+
+                                $.post( url, {
+                                        'course_id': "<?php echo $course_id; ?>",
+                                        'content':data['content'],
+                                        // 'content_pings':ping_data,
+                                        'parent':data['parent'],
+                                        'jqcid': data['id'],
+                                        'parent_jqcid': data['parent'],
+                                        'raw_created': data['created']},
+
+                                    success(data)
+                                );
+                            }, 500);
+
+
+                        },
+
+                        upvoteComment: function(commentJSON, success, error) {
+                            console.log(commentJSON);
+                            if(isNaN(commentJSON.id)){
+                                console.log('not a number');
+
+                                var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id?>";
+
+                                var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+
+                            }else{
+
+                                console.log('a number');
+                                var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id;
+                                var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
+                                console.log(downvotesURL);
+                            }
+
+
+                            console.log(commentJSON.user_has_upvoted);
+
+                            if(commentJSON.user_has_upvoted) {
+                                $.ajax({
+                                    type: 'post',
+                                    url: upvotesURL,
+                                    data: {
+                                        comment: commentJSON.id
+                                    },
+
+                                    success: function() {
+                                        success(commentJSON)
+                                    },
+
+                                    error: error
+                                });
+
+                            } else {
+
+                                $.ajax({
+                                    type: 'post',
+                                    url: downvotesURL,
+                                    success: function() {
+                                        success(commentJSON)
+                                    },
+
+                                    error: error
+                                });
+                            }
+                        },
+
+                    });
+                });
+            </script>
+        @endif
+
+        @if(isset($module_page) && $module_page == 'yes')
+            <script>
+                $(document).ready(function (){
+
+                    $('.editModule').click(function() {
+                        var name = $(this).attr("data-name");
+                        var id = $(this).attr("data-id");
+
+                        $('#mod_name').val(name);
+                        $('#mod_id').val(id);
+
+                        $('#edit_Module').modal('show');
+                    });
+
+                    $('.editCategory').click(function() {
+                        var name = $(this).attr("data-name");
+                        var id = $(this).attr("data-id");
+
+                        $('#cat_name').val(name);
+                        $('#cat_id').val(id);
+
+                        $('#edit-category-modal').modal('show');
+                    });
+
+
+                    $('.editLearningGroup').click(function() {
+                        var name = $(this).attr("data-name");
+                        var id = $(this).attr("data-id");
+
+                        $('#groupName').val(name);
+                        $('#groupId').val(id);
+
+                        $('#edit-staff-group').modal('show');
+                    });
+                });
+            </script>
+        @endif
+
+        @if(isset($topic_page) && $topic_page == 'yes')
+            <script>
+                $(document).ready(function (){
+
+                    $('.editTopicModal').click(function() {
+                        var name = $(this).attr("data-name");
+                        var id = $(this).attr("data-id");
+
+                        $('#topic_name').val(name);
+                        $('#topic_id').val(id);
+
+                        $('#edit_topic').modal('show');
+                    });
+
+                });
+            </script>
+        @endif
 
     </body>
 @include('layouts.notify')

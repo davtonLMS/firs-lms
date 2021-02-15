@@ -29,9 +29,23 @@
                                         <h5>{{ $course->name }} </h5>
                                         <p class="text-muted small mb-1">Last Updated {{ date('f Y', strtotime($course->updated_at)) }}</p>
                                         <div class="mb-2">
-                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>
-                                            <img src="{{ asset('admin/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
-                                            <span class="text-muted small">(12048 views)</span>
+                                            <?php
+                                            if(is_object($course->course_rating))
+                                            {
+                                                $rating = $course->course_rating->avg('rate');
+                                                $rating = is_null($rating) ? 0 : $rating;
+                                                $ratingImg = 'img/star'.$rating.'.png';
+                                            } else {
+                                                $ratingImg = '';
+                                            }
+                                            ?>
+                                            @if($ratingImg != '')
+                                                <img src="{{ asset($ratingImg) }}"  alt="rating" class="img-fluid mx-2"/>
+                                            @endif
+
+{{--                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
+{{--                                            <img src="{{ asset('admin/img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>--}}
+                                            <span class="text-muted small">({{$view_count}} views)</span>
                                         </div>
                                         <p class="font-12">{{ $course->synopsis }}</p>
                                     </div>
@@ -71,15 +85,17 @@
                                             <div>
                                                 <p class="mb-2">This course includes: </p>
                                                 <ul class="list-unstyled">
+                                                    @if(233==3)
                                                     <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clock"></i>
                                                         {{ $course->video_hours ?? '2' }} hours on-demand video</li>
                                                     @if(is_object($course->resource))
                                                         <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-cloud-download-alt"></i>
                                                             {{ $course->resource->count() }} Downloadable resourse(s)</li>
                                                     @endif
+                                                    @endif
                                                     <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-star"></i> Full-time access</li>
                                                     <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-tv"></i> Access on Mobile and Desktop</li>
-                                                    <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clipboard-check"></i> Assignments</li>
+                                                    <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-clipboard-check"></i> Assessments</li>
                                                     <li class="d-flex mb-2"><i class="mt-1 mr-2 fa fa-user-graduate"></i> Certificate of completion</li>
                                                 </ul>
                                             </div>

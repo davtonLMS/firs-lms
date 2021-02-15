@@ -15,6 +15,7 @@ use App\Http\Controllers\Admin\StaffController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\WebinarController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\Hr\HrCourseController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -84,6 +85,11 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('staff/edit', [StaffController::class,'editStaff']);
 
 
+    Route::post('assignstafftocourse/{id}',  [CompanyController::class, 'assignStaffCourseRaw']);
+    Route::post('assignstafftogroup',  [CompanyController::class, 'assignStaffGroupRaw']);
+
+
+
     //learning group
     Route::post('learninggroup/add', [LearningGroupController::class,'addLearningGroup']);
     Route::post('learninggroup/edit', [LearningGroupController::class,'editLearningGroup']);
@@ -103,13 +109,16 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/library', [CourseController::class,'library']);
     Route::get('course/addcontent/{id}', [CourseController::class,'addcontent']);
     Route::get('course/modules/{id}', [CourseController::class,'modules']);
-    Route::get('course/addmodule/{id}', [CourseController::class,'addModule']);
+    Route::post('course/addmodule/{id}', [CourseController::class,'addModule']);
+    Route::post('course/editmodule', [CourseController::class,'editModule']);
     Route::any('course/modules/topics/{id}', [CourseController::class,'topics']);
     Route::any('topic/resources/{id}', [CourseController::class,'resources']);
     Route::post('course/savetopic/{id}', [CourseController::class, 'saveTopic']);
+    Route::post('course/topic/edit', [CourseController::class, 'editTopic']);
     Route::post('course/savecontent/{id}', [CourseController::class, 'saveContent']);
     Route::any('course/detail/{id}', [CourseController::class,'detail']);
     Route::any('course/preview/{id}',  [CourseController::class, 'preview']);
+//    Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
     Route::any('course/report/{id}', [CourseController::class,'report']);
     Route::any('course/topics/{id}', [CourseController::class,'topics']);
     Route::any('course/quiz/{id}', [QuizController::class,'index']);

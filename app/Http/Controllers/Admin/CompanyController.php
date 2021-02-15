@@ -8,11 +8,15 @@ use App\Import\ExcelImport;
 use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Course;
+use App\Models\Course_assignment_type;
 use App\Models\Course_company;
+use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\Emailcontent;
 use App\Models\Gender;
+use App\Models\Group;
+use App\Models\Group_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
@@ -36,6 +40,7 @@ class CompanyController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['t'] = setRow($this->page_count);
     }
 
     /**
@@ -269,6 +274,8 @@ class CompanyController extends Controller
             $this->data['title'] = 'Manage Company Staffs';
             $this->data['department'] = Department::where('company_id',$company_id)->get();
             $this->data['gender'] = Gender::all();
+            $this->data['company_id'] = $company_id;
+            $this->data['company'] = Company::all();
             $role_id = Role::getId('staff');
             $this->data['staffs'] = User::where('company_id',$company_id)
                 ->where('role_id',$role_id)
@@ -277,10 +284,103 @@ class CompanyController extends Controller
             $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
             $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
 
+            $this->data['groups'] = Group::where('company_id',$company_id)
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            $this->data['company_groups'] = Group::where('company_id',$company_id)
+                ->orderBy('id','desc')
+                ->get();
+
+
+            $this->data['company_courses'] = Course_company::where('company_id',$company_id)
+                ->has('course')
+                ->has('company')
+                ->get();
+
+
+            $this->data['staffpage'] = 'yes';
+
+//            return view('admin.staff.staff')->with($this->data);
             return view('admin.company.c_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+    public function assignStaffGroupRaw(Request $request)
+    {
+        try {
+//            $this->data['company'] = $company = $request->tenant;
+
+            //check if user is assigned
+            $group_id = $request->input('group_id');
+            $user_id = $request->input('assign_staff_to_group_id');
+            $is_exist = Group_staff::where('user_id',$user_id)
+                ->where('group_id',$group_id)
+                ->first();
+
+            if(is_object($is_exist)){
+                session(['error'=>'Staff already attached to group!']);
+                return back();
+            }
+
+
+            $group_staff = new Group_staff();
+            $group_staff->group_id = $group_id;
+            $group_staff->user_id = $user_id;
+            $group_staff->save();
+
+            if($group_staff){
+                //re-assign all courses assigned group to user
+                session(['success'=>'Staff added to group']);
+            } else {
+                session(['error'=>'Unable to add staff to group!']);
+            }
+
+            return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function assignStaffCourseRaw(Request $request)
+    {
+        try {
+//            dd($request->all());
+//            $this->data['company'] = $company = $request->tenant;
+
+            //check if user is assigned
+            $company_id = $request->input('company_id');
+            $course_id = $request->input('course_id');
+            $user_id = $request->input('assign_course_to_staff_id');
+            $is_exist = Course_user::where('user_id',$user_id)
+                ->where('company_id',$company_id)
+                ->where('course_id',$course_id)
+                ->first();
+
+            if(is_object($is_exist)){
+                return back()->with('error','Staff already attached to course!');
+            }
+
+            $staff = User::find($user_id);
+
+            $course_user = new Course_user();
+            $course_user->user_id = $user_id;
+            $course_user->course_id = $course_id;
+            $course_user->company_id = $company_id;
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+            $course_user->department_id = $staff->department_id;
+            $course_user->save();
+
+            return back()->with('success','Staff attached to course');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
     }
 
     public function departmentStaffs(Request $request, $department_id)
@@ -294,9 +394,6 @@ class CompanyController extends Controller
             $this->data['staffs'] = User::where('department_id',$department_id)
                 ->where('role_id',$role_id)
                 ->paginate($this->page_count);
-
-//            $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
-//            $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
 
             return view('admin.company.c_staff')->with($this->data);
         } catch (\Exception $e){
