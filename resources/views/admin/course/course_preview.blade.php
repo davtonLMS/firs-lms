@@ -132,7 +132,7 @@
                             <div class="px-1 mt-3">
                                 <div>
                                     <div class="">
-                                        <iframe class="vid-player" src="https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
+                                        <iframe class="vid-player" src="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
                                     </div>
 
                                     {{--                                    <h6 class="mt-4 text-dark">{{ $course->name }} </h6>--}}
