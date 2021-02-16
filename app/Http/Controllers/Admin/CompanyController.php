@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Import\ExcelImport;
 use App\Jobs\SendEmail;
+use App\Models\Category;
 use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
@@ -17,6 +18,7 @@ use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Group;
 use App\Models\Group_staff;
+use App\Models\Learning_path;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
@@ -41,6 +43,7 @@ class CompanyController extends Controller
     {
         $this->data['i'] = setRow($this->page_count);
         $this->data['t'] = setRow($this->page_count);
+        $this->data['n'] = setRow($this->page_count);
     }
 
     /**
@@ -636,6 +639,20 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Company Courses';
+
+            $this->data['courses'] = Course::orderBy('id','desc')
+                ->where('company_id',$company_id)
+                ->with('category')
+                ->with('type')
+                ->paginate($this->page_count);
+
+            $this->data['learning_paths'] = Learning_path::where('company_id',$company_id)
+                ->paginate($this->page_count);
+
+
+            $this->data['categories'] = Category::whereNull('company_id')
+                ->where('group','course')
+                ->paginate($this->page_count);
 
             return view('admin.company.c_courses')->with($this->data);
         } catch (\Exception $e){
