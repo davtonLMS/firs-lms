@@ -384,16 +384,12 @@ class SfCourseController extends Controller
 
             //save pdf path in model
             $certificate_user = new Certificate_user();
-
             $certificate_user->company_id = $company->id;
             $certificate_user->certificate_id = $certificate_type->id;
             $certificate_user->course_id = $course->id;
             $certificate_user->user_id = $course_user->user_id;
             $certificate_user->path = $certificate_path;
             $certificate_user->save();
-
-
-
 
             return redirect('sf/course')->with('success','course submitted successfully!');
         } catch (\Exception $e){

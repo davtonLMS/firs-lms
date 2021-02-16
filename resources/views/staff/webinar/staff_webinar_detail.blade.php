@@ -47,14 +47,15 @@
 
                                     <p class="font-14">{{ $webinar->description }}</p>
 
-{{--                                    <div class="mb-3">--}}
-{{--                                        <button class="btn btn-green font-12 px-4 btn-block" type="button" data-toggle="modal" data-target="#compose">Join Now</button>--}}
-{{--                                    </div>--}}
+                                    @if($webinar->date == date('Y-m-d'))
+                                    <div class="mb-3">
+                                        <a class="btn btn-green font-12 px-4 btn-block" href="{{ $webinar->link }}" target="_blank" >Join Now</a>
+                                    </div>
+                                        @endif
                                 </div>
                                 <div class="col-lg-4 d-none d-md-block mt-2">
 
                                     <div class="course_detail_right">
-
                                         <div class="course_detail_img" style="background-image: url({{ asset($webinar->image) }}); border-radius: 10px; height: 180px">
                                         </div>
                                     </div>
