@@ -388,14 +388,34 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Department Staffs';
-            $this->data['department'] = Department::find($department_id);
+            $this->data['department'] = $department = Department::find($department_id);
+            $this->data['company_id'] = $department->company_id;
             $this->data['gender'] = Gender::all();
             $role_id = Role::getId('staff');
             $this->data['staffs'] = User::where('department_id',$department_id)
                 ->where('role_id',$role_id)
                 ->paginate($this->page_count);
 
-            return view('admin.company.c_staff')->with($this->data);
+            $this->data['groups'] = Group::where('company_id',$department->company_id)
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+            $this->data['company_groups'] = Group::where('company_id',$department->company_id)
+                ->orderBy('id','desc')
+                ->get();
+
+
+            $this->data['add_staff_url'] = url('company/addstaff/' . $department->company_id);
+            $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $department->company_id);
+
+
+
+            $this->data['company_courses'] = Course_company::where('company_id',$department->company_id)
+                ->has('course')
+                ->has('company')
+                ->get();
+
+            return view('admin.company.department_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

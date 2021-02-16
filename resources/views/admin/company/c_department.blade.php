@@ -94,7 +94,7 @@
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                 <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit-department">Edit</a>
-                                                <a class="dropdown-item font-12" href="{{ url('department/staffs/' . $dep->id) }}c_view_staff.html">View Staff</a>
+                                                <a class="dropdown-item font-12" href="{{ url('department/staffs/' . $dep->id) }}">View Staff</a>
 {{--                                                <a class="dropdown-item font-12" href="#">Delete</a>--}}
                                             </div>
                                         </td>
