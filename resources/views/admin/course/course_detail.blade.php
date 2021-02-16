@@ -27,7 +27,7 @@
                                 <div class="col-lg-9">
                                     <div class="p-4">
                                         <h5>{{ $course->name }} </h5>
-                                        <p class="text-muted small mb-1">Last Updated {{ date('f Y', strtotime($course->updated_at)) }}</p>
+                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($course->updated_at)) }}</p>
                                         <div class="mb-2">
                                             <?php
                                             if(is_object($course->course_rating))
@@ -72,7 +72,7 @@
 
                                     <div class="course_detail_right">
 
-                                        <div class="course_detail_img" style="background-image: url({{ asset('admin/img/course_placeholder.jpg') }});">
+                                        <div class="course_detail_img" style="background-image: url({{ asset($course->image) }});">
                                         </div>
 
                                         <div class="px-4 my-4">

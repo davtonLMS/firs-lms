@@ -91,10 +91,12 @@
                                                     @if(is_object($topic->resources))
                                                     <div class="text-right py-2">
                                                         <div class="btn-group ml-auto">
+
                                                                 <button type="button" class="btn btn-outline-dark py-1 font-13">Resources</button>
                                                                 <button type="button" class="btn btn-outline-dark py-1 font-13 dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                                     <span class="sr-only">Toggle Dropdown</span>
                                                                 </button>
+
                                                                 <div class="dropdown-menu dropdown-menu-right" style="min-width: 250px!important">
 
                                                                     @foreach($topic->resources as $res)
@@ -109,7 +111,7 @@
                                                                                     }
 
                                                                                 } else {
-                                                                                            $resContent = $res->content;
+                                                                                    $resContent = $res->content;
                                                                                 }
                                                                         ?>
                                                                     <a id="{{ $resContent }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
@@ -155,52 +157,24 @@
                                     <div class="">
                                         <iframe class="vid-player" src="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
                                     </div>
-                                    <!-- <video
-                                           id="vid1"
-                                           class="video-js vjs-default-skin"
-                                           controls
-                                           autoplay
-                                           width="640" height="350"
-                                           data-setup='{ "techOrder": ["youtube"], "sources": [{ "type": "video/youtube", "src": "https://www.youtube.com/watch?v=xjS6SftYQaQ"}] }'
-                                           >
-                                    </video> -->
+
 
                                     <h6 class="mt-4 text-dark">{{ $course->name }} </h6>
 
                                     <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($course->created_at)) }}</p>
                                     <div class="d-flex flex-column flex-lg-row mt-4">
-{{--                                        <div class="col-lg-2">--}}
-{{--                                            <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />--}}
-{{--                                        </div>--}}
-
                                         <div class="col-lg-12">
                                             <div class="form-row">
                                                 <div class="form-group col-lg-12 mb-0">
                                                     <div class="form-group">
                                                         <div id="comments-container"></div>
-{{--                                                        <input type="text" class="form-control rounded-0 comment_input" id="" placeholder="Add pubilc comment...">--}}
                                                     </div>
                                                 </div>
                                             </div>
 
-{{--                                            <div class="mb-4 text-right">--}}
-{{--                                                <button class="btn btn-outline--green font-12 my-2 md-btn-block px-5 text-uppercase ">Cancel</button>--}}
-{{--                                                <button class="btn btn-green font-12 px-4 text-uppercase ml-lg-3 my-2 md-btn-block">Comment</button>--}}
-{{--                                            </div>--}}
                                         </div>
                                     </div>
 
-{{--                                    <h6 class="mt-4 text-dark">670 Comments</h6>--}}
-{{--                                    <div class="d-flex flex-column flex-lg-row my-4">--}}
-{{--                                        <div class="col-lg-2">--}}
-{{--                                            <img src="img/user.png" class="img-fluid" alt="user name" />--}}
-{{--                                        </div>--}}
-
-{{--                                        <div class="col-lg-10">--}}
-{{--                                            <h6 class="text-dark">Bella Henz <span class="font-12">2 hrs Ago</span> </h6>--}}
-{{--                                            <p class="text-muted font-13">Can’t wait, I’ve been using the visualizer 😂😂❤️🇳🇦</p>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
                                 </div>
 
                             </div>
