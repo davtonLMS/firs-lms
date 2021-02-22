@@ -327,7 +327,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Add Multiple Member of Staff</h6>
+                    <h6 class="modal-title text-center mx-auto">Add Multiple Members of Staff</h6>
                     <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">
                             <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal"/>

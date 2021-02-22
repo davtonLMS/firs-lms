@@ -156,7 +156,7 @@
                                 </select>
                                 <select class="form-control pricing-select curr border-left font-18 font-weight-bold" id="currency">
                                     <option value="usd">USD</option>
-{{--                                    <option value="2">CAD</option>--}}
+                                    <option value="cad">CAD</option>
                                     <option selected value="ngn">NGN</option>
                                 </select>
                             </div>
@@ -206,9 +206,7 @@
                                     <div class="testimony-user-name">{{ $tes->name }}</div>
                                     <div class="testimony-user-title">{{ $tes->link }}</div>
                                 </div>
-                                <a class="testimony-user-link" href="javascript:">
-                                    <img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/>
-                                </a>
+
                             </div>
                         </div>
                     @endforeach

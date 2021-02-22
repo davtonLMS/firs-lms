@@ -25,7 +25,7 @@
                 <div class="col-md-6 col-lg-4 d-flex">
                     <div class="pt-5 pb-3 px-3 reason flex-1 card text-center">
                         <div class="reason-img"><img width="120" src="{{ asset('site/assets/img/digitize.jpg') }}" alt="Mobile learning" /></div>
-                        <div class="reason-title text-dark">Lms deployment and content digitization</div>
+                        <div class="reason-title text-dark">LMS deployment and content digitization</div>
                         <div class="text-dark font-18">We offer a wide range of opportunities to organasation would love to my there content available online.</div>
                     </div>
                 </div>

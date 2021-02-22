@@ -3,11 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Exceptions\PageException;
+use App\Jobs\SendEmail;
 use App\Models\Blog;
+use App\Models\Blog_view;
 use App\Models\Category;
 use App\Models\Content;
+use App\Models\Mail;
 use App\Models\Plan;
+use App\Models\Setting;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ContentController extends Controller
 {
@@ -165,22 +170,109 @@ class ContentController extends Controller
 
     }
 
-    public function contact()
+    public function contact(Request $request)
     {
         try
         {
+
+            if(isset($_POST) && !empty($_POST))
+            {
+                $admin = Setting::getValue('admin_email');
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Contact Us';
+                $mail->to = $admin;
+
+                $message = "Hello Admin,<br>";
+                $message .= "You have a new contact request, see details below...<br><br>";
+                $message .= "Subject: ".$request->input('subject')." <br>";
+                $message .= "Name: " . $request->input('name') . " <br>";
+                $message .= "Email: " . $request->input('email') . " <br>";
+                $message .= "Phone: " . $request->input('phone') . " <br>";
+                $message .= "Message: ".$request->input('message')." <br>";
+
+
+                $mail->content = $message;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+
+                return back()->with('success','request sent successfully!');
+            }
+
             return view('site.contact')->with($this->data);
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
 
     }
 
-    public function content()
+    public function callbackrequest(Request $request)
+    {
+        try
+        {
+
+                $admin = Setting::getValue('admin_email');
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Callback Request';
+                $mail->to = $admin;
+
+                $message = "Hello Admin,<br>";
+                $message .= "You have a new callback request, see details below...<br><br>";
+                $message .= "Subject: ".$request->input('subject')." <br>";
+                $message .= "Name: " . $request->input('name') . " <br>";
+                $message .= "Email: " . $request->input('email') . " <br>";
+                $message .= "Phone: " . $request->input('phone') . " <br>";
+
+                $mail->content = $message;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+
+                return back()->with('success','request sent successfully!');
+
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function content(Request $request)
     {
         try
         {
             $this->data['contentpage'] = 'yes';
+
+            if(isset($_POST) && !empty($_POST))
+            {
+                $admin = Setting::getValue('admin_email');
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Course Development Request';
+                $mail->to = $admin;
+
+                $message = "Hello Admin,<br>";
+                $message .= "A company has just requested for course development, see details below...<br><br>";
+                $message .= "Company: ".$request->input('company_name')." <br>";
+                $message .= "Contact Name: " . $request->input('fullname') . " <br>";
+                $message .= "Contact Email: " . $request->input('email') . " <br>";
+                $message .= "Contact Phone: " . $request->input('phone') . " <br>";
+                $message .= "Nature of Content: ".ucfirst($request->input('type'))." <br>";
+
+
+                $mail->content = $message;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+
+                return back()->with('success','request sent successfully!');
+            }
 
             return view('site.content')->with($this->data);
         } catch (\Exception $e){
@@ -206,8 +298,8 @@ class ContentController extends Controller
     {
         try
         {
-            $this->data['blogs'] = Blog::orderBy('id','desc')->has('category')->paginate($this->page_count);
-            $this->data['featured'] = Blog::where('featured','1')->has('category')->first();
+            $this->data['blogs'] = Blog::orderBy('id','desc')->with('views')->has('category')->paginate($this->page_count);
+            $this->data['featured'] = Blog::where('featured','1')->with('views')->has('category')->first();
             $this->data['category'] = Category::where('group','blog')->get();
 
             return view('site.blog')->with($this->data);
@@ -220,7 +312,7 @@ class ContentController extends Controller
     {
         try
         {
-            $this->data['blog'] = $blog = Blog::where('slug',$slug)->has('category')->first();
+            $this->data['blog'] = $blog = Blog::where('slug',$slug)->with('views')->has('category')->first();
 
             if(is_object($this->data['blog'] ))
             {
@@ -234,6 +326,13 @@ class ContentController extends Controller
             }
 
             $this->data['blogpage'] = 'yes';
+
+            //log view
+            $blogview = new Blog_view();
+            $blogview->blog_id = $blog->id;
+            if(Auth::check())
+                $blogview->user_id = Auth::id();
+            $blogview->save();
 
 
             return view('site.blogdetail')->with($this->data);

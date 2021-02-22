@@ -25,4 +25,9 @@ class Blog extends Model implements Auditable {
         return $this->hasMany('App\Models\Blogvideo');
     }
 
+    public function views()
+    {
+        return $this->hasMany('App\Models\Blog_view', 'blog_id');
+    }
+
 }

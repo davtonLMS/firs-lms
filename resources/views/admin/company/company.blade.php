@@ -207,7 +207,7 @@
 
                                 <div class="row mt-5">
                                     <div class="col-lg-3 ml-auto mx-0" id="edit">
-                                        <button type="submit" class="btn btn-success btn-block">Edit</button>
+                                        <button type="submit" class="btn btn-success btn-block">Save</button>
                                     </div>
                                 </div>
                             </form>

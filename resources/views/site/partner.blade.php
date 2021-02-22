@@ -14,7 +14,7 @@
                     <div class="flex-content"><small class="text-primary">Explore DavtonLMS today</small>
                         <h4 class="mb-3">Become a partner and start earning for referal</h4>
                         <p class="mb-3">
-                            As an HR Professional or Executive, earn money by referring your company and other companies to use Davton LMS. We are committed to working with you to improve learning while also getting extra revenue.
+                            As an HR Professional or Executive, earn money by referring your company and other companies to use DavtonLMS. We are committed to working with you to improve learning while also getting extra revenue.
                         </p>
                         <div class="form-group">
                             <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#partnerModal">Get started for free</button>
@@ -38,7 +38,7 @@
                 <div class="col-md-3">
                     <div class="text-center">
                         <h6 class="mb-5">Refer a company</h6><img class="img-fluid mb-4" src="{{ asset('site/assets/svg/refer.svg') }}" alt="Refer a company" style="max-height: 120px" />
-                        <p>As an HR Professional/Executive, refer your organization and other organizations to use Davton Learn LMS.</p>
+                        <p>As an HR Professional/Executive, refer your organization and other organizations to use DavtonLMS.</p>
                     </div>
                 </div>
                 <div class="col-md-3">
@@ -70,8 +70,7 @@
                                 <div class="testimony-user-details">
                                     <div class="testimony-user-name">{{ $tes->name }}</div>
                                     <div class="testimony-user-title">{{ $tes->link }}</div>
-                                </div><a class="testimony-user-link" href="javascript:">
-                                    <img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
+                                </div>
                             </div>
                         </div>
                     @endforeach

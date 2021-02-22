@@ -57,7 +57,7 @@
                         <div class="reason-img"><img width="110" src="{{ asset('site/assets/img/screens/step-3.png') }}" alt="Mobile learning" /></div>
                         <div class="reason-title text-dark">Onboard Your Employees</div>
                         <div class="text-dark font-18">
-                            Get to work immediately by onboarding your employees to the LMS. Use Excel template for manual bulk upload or automate by integrating your active directory with Davton lms. You can do this by checking ‘Support’ on your dashboard or contacting us.
+                            Get to work immediately by onboarding your employees to the LMS. Use Excel template for manual bulk upload or automate by integrating your active directory with DavtonLMS. You can do this by checking ‘Support’ on your dashboard or contacting us.
                         </div>
                     </div>
                 </div>
@@ -80,8 +80,7 @@
                                 <div class="testimony-user-details">
                                     <div class="testimony-user-name">{{ $tes->name }}</div>
                                     <div class="testimony-user-title">{{ $tes->link }}</div>
-                                </div><a class="testimony-user-link" href="javascript:">
-                                    <img src="{{ asset('site/assets/svg/social/linkedin-in.svg') }}" alt=""/></a>
+                                </div>
                             </div>
                         </div>
                     @endforeach

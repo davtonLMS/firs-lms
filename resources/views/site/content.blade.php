@@ -9,7 +9,7 @@
             <div class="col-md-6 px-5 py-5">
                 <!-- <h4 class="font-45 font-weight-bold">Start creating courses</h4> -->
                 <div class="font-45 font-weight-bold d-flex text-primary" id="text"></div>
-                <p class="font-25 mt-4">Davton LMS is an expert content creator. We develop courses ranging from scorm format to videos with illustrative graphics and voice-overs, explainer training videos as well as instructor-led videos.</p>
+                <p class="font-25 mt-4">DavtonLMS is an expert content creator. We develop courses ranging from scorm format to videos with illustrative graphics and voice-overs, explainer training videos as well as instructor-led videos.</p>
                 <a href="#" data-toggle="modal" data-target="#contentModal" class="btn btn-primary mt-4 p-3 px-5 font-20" style="border-radius: 50px;">Request Now</a>
                 <!-- Modal -->
                 <div class="modal" id="contentModal" role="dialog" aria-labelledby="contentModal" aria-hidden="true">
@@ -23,41 +23,48 @@
                             </div>
                             <div class="modal-body">
                                 <div class="modal-body">
-                                    <form>
+                                    <form action="" method="post">
+                                        @csrf
                                         <div id="partner_form">
                                             <div class="form-group">
-                                                <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-person"></span></span>
+                                                <div class="input-group">
+                                                    <span class="input-group-prepend">
+                                                        <span class="input-group-text">
+                                                            <span class="icon ion-md-person">
+
+                                                            </span>
                                                         </span>
-                                                    <input class="form-control" id="partner_fullname" type="text" placeholder="Fullname" required="" />
+                                                    </span>
+                                                    <input class="form-control" name="fullname" type="text" placeholder="Fullname" required="" />
                                                 </div>
                                             </div>
                                             <div class="form-group">
                                                 <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-at"></span></span>
                                                         </span>
-                                                    <input class="form-control" id="partner_email" type="text" placeholder="Email" required="" />
+                                                    <input class="form-control" name="email" id="partner_email" type="text" placeholder="Email" required="" />
                                                 </div>
                                             </div>
                                             <div class="form-group">
                                                 <div class="input-group">
-                                                    <input type="tel" id="partner_phone" name="phone_number" class="form-control phone w-100" style="background:#fff" placeholder="Contact No." required="">
+                                                    <input type="tel" id="partner_phone" name="phone" class="form-control phone w-100" style="background:#fff" placeholder="Contact No." required="">
                                                 </div>
                                             </div>
                                             <div class="form-group">
                                                 <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-person"></span></span>
                                                         </span>
-                                                    <input class="form-control" id="partner_company" type="text" placeholder="Company Name" required="" />
+                                                    <input class="form-control" name="company_name" id="partner_company" type="text" placeholder="Company Name" required="" />
                                                 </div>
                                             </div>
 
-                                            <select class="custom-select" id="account-type" name="">
+                                            <select class="custom-select" id="account-type" name="type">
                                                 <option value="">Select nature of content</option>
-                                                <option value="">SCORM</option>
-                                                <option value="">Video course with illustrative graphics & voice over</option>
-                                                <option value="">Explainer Video</option>
+                                                <option value="SCORM">SCORM</option>
+                                                <option value="Video course with illustrative graphics & voice over">Video course with illustrative graphics & voice over</option>
+                                                <option value="Explainer Video">Explainer Video</option>
                                             </select>
 
                                             <div class="form-group pt-4">
-                                                <button id="partner_register" class="btn btn-primary btn-block" type="submit" disabled="">Register</button>
+                                                <button class="btn btn-primary btn-block" type="submit" >Request</button>
                                             </div>
                                     </form>
                                 </div>

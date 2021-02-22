@@ -274,26 +274,27 @@
                                 <h4 class="modal-title pr-4"> REQUEST A CALLBACK</h4>
                             </header>
                             <p class="px-4 pt-2 text-center">Leave your details and Our training consultant will get back to you</p>
-                            <form class="px-4 py-3">
+                            <form class="px-4 py-3" action="{{ url('callbackrequest') }}" method="post">
+                                @csrf
                                 <div class="form-group">
-                                    <input type="text" class="form-control" id="name3" placeholder="Name">
+                                    <input type="text" class="form-control" name="name" placeholder="Name">
                                   </div>
                                   <div class="form-group">
-                                    <input type="email" class="form-control" id="email3" aria-describedby="emailHelp" placeholder="Email">
+                                    <input type="email" class="form-control" name="email" aria-describedby="emailHelp" placeholder="Email">
                                   </div>
                                 <div class="form-group">
-                                    <input id="phone3" type="tel" name = "phone_number" class="form-control phone w-100" style="background:#fff" >
+                                    <input id="phone3" type="tel" name = "phone" class="form-control phone w-100" style="background:#fff" >
                                   </div>
                                   <div class="form-group">
                                     <label for="reason">Reason for contact</label>
-                                    <select class="form-control" id="reason">
-                                        <option value="services">Services</option>
-                                        <option value="in-house">In house training</option>
-                                        <option value="lms-deployment">Lms deployment content digitization</option>
-                                        <option value="partnership">Partnership</option>
-                                        <option value="payment">Payment options</option>
-                                        <option value="certification">Certification</option>
-                                        <option value="become_trainer">Become a Trainer</option>
+                                    <select class="form-control" name="subject">
+                                        <option value="Services">Services</option>
+                                        <option value="In house training">In house training</option>
+                                        <option value="LMS deployment content digitization">LMS deployment content digitization</option>
+                                        <option value="Partnership">Partnership</option>
+                                        <option value="Payment options">Payment options</option>
+                                        <option value="Certification">Certification</option>
+                                        <option value="Become a Trainer">Become a Trainer</option>
                                     </select>
                                   </div>
                                   <button type="submit" class="btn btn-primary">Submit</button>

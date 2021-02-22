@@ -10,9 +10,11 @@
                         <span class="seprator blog"></span>
                         <small class="text-muted font-18">{{ date('M d, Y', strtotime($blog->created_at)) }} </small>
                         <span class="seprator blog"></span>
-                        <small class="text-muted font-18"><i class="ion-md-eye mr-1"></i> 200 </small>
-                        <span class="seprator blog"></span>
-                        <small class="text-muted font-18"><i class="ion-md-share mr-1"></i> 20 </small>
+                        <small class="text-muted font-18"><i class="ion-md-eye mr-1"></i>
+                            @if(is_object($blog->views)) {{ $blog->views->count() }} @endif
+                        </small>
+{{--                        <span class="seprator blog"></span>--}}
+{{--                        <small class="text-muted font-18"><i class="ion-md-share mr-1"></i> 20 </small>--}}
                     </p>
 
                     <img src="{{ showImg($blog->thumbnail) }}" class="card-img w-100" alt="Tobi Obasa">
@@ -38,84 +40,42 @@
                         </div>
                     @endforeach
                 @endif
-{{--                <div class="col-sm-4 font-20 mx-auto">--}}
-{{--                    <a href="#" class="d-block video-btn vid js-video-button con" data-video-id="OfmIZujnRFc" data-fancybox="gallery" data-caption="Make">--}}
-{{--                        <img src="{{ asset('site/assets/img/tobi_turks.jpg') }}" class="img-fluid mt-2 comm-img" />--}}
-{{--                        <div class="middle">--}}
-{{--                            <div class="text"><i class="ion-ios-play font-35"></i></div>--}}
-{{--                          </div>--}}
-{{--                    </a>--}}
-{{--                </div>--}}
-
-{{--                <div class="col-sm-4 font-20 mx-auto">--}}
-{{--                    <a href="#" class="d-block video-btn vid js-video-button con" data-video-id="OfmIZujnRFc" data-fancybox="gallery" data-caption="Make">--}}
-{{--                        <img src="{{ asset('site/assets/img/tobi_turks.jpg') }}" class="img-fluid mt-2 comm-img" />--}}
-{{--                        <div class="middle">--}}
-{{--                            <div class="text"><i class="ion-ios-play font-35"></i></div>--}}
-{{--                          </div>--}}
-{{--                    </a>--}}
-{{--                </div>--}}
-
-{{--                <div class="col-sm-4 font-20 mx-auto">--}}
-{{--                    <a href="#" class="d-block video-btn vid js-video-button con" data-video-id="OfmIZujnRFc" data-fancybox="gallery" data-caption="Make">--}}
-{{--                        <img src="{{ asset('site/assets/img/tobi_turks.jpg') }}" class="img-fluid mt-2 comm-img" />--}}
-{{--                        <div class="middle">--}}
-{{--                            <div class="text"><i class="ion-ios-play font-35"></i></div>--}}
-{{--                          </div>--}}
-{{--                    </a>--}}
-{{--                </div>--}}
             </div>
 
 
             <div id="comments-container" class="mb-5"></div>
 
             <div class="row">
+
+                @if(count($allblogs) > 0)
                 <h1 class="text-dark pt-3 mb-2 text-left font-35 w-100 mx-3">More amazing articles for you</h1>
+                @endif
 
+                @foreach($allblogs as $blo)
                 <div class="col-sm-6">
                     <div class="card  mb-3">
-                        <img src="https://expansetechnology.ng/turks/wp-content/uploads/2019/12/Capture15.png" class="card-img-top" alt="Tobi Obasa">
+                        <img src="{{ showImg($blo->thumbnail) }}" class="card-img-top" alt="">
                         <div class="card-body text-left">
                             <div class="d-flex justify-content-between">
                                 <p class="card-text d-flex mb-3">
-                                    <small class="text-muted font-14">Product Updates </small>
+                                    <small class="text-muted font-14">{{ $blo->category->name }}</small>
                                     <span class="seprator blog"></span>
-                                    <small class="text-muted font-14">Jul 07, 2020 </small>
+                                    <small class="text-muted font-14">{{ date('M d, Y', strtotime($blo->created_at)) }} </small>
                                     <span class="seprator blog"></span>
-                                    <small class="text-muted font-14"><i class="ion-md-eye mr-1"></i> 200 </small>
-                                    <span class="seprator blog d-none d-lg-block"></span>
-                                    <small class="text-muted font-14 d-none d-lg-block"><i class="ion-md-share mr-1"></i> 20 </small>
+                                    <small class="text-muted font-14">
+                                        <i class="ion-md-eye mr-1"></i>
+                                        @if(is_object($blo->views)) {{ $blo->views->count() }} @endif
+                                    </small>
                                 </p>
                             </div>
-                            <a href="blog-detail.html"><h5 class="card-title font-25">TECH TURKS | DAVTON LEARN</h5></a>
-                            <p class="card-text font-16">Tobi Obasa from Davton Learn talks about his E-learning business. Davton offers Project Management Certifications, H.R. Certifications, etc for Working Professionals. On B2B side, there is a strong focus on SMEs and can also do bespoke content</p>
-                            <a href="blog-detail.html" class="btn btn-outline-primary">Read More</a>
+                            <a href="{{ url('blog/'.$blo->slug) }}"><h5 class="card-title font-25">{{ $blo->name }}</h5></a>
+                            <p class="card-text font-16">{!! $blo->excerpt !!}</p>
+                            <a href="{{ url('blog/'.$blo->slug) }}" class="btn btn-outline-primary">Read More</a>
                         </div>
                     </div>
                 </div>
-
-                <div class="col-sm-6">
-                    <div class="card  mb-3">
-                        <img src="https://expansetechnology.ng/turks/wp-content/uploads/2019/12/Capture15.png" class="card-img-top" alt="Tobi Obasa">
-                        <div class="card-body text-left">
-                            <div class="d-flex justify-content-between">
-                                <p class="card-text d-flex mb-3">
-                                    <small class="text-muted font-14">TECH TURKS </small>
-                                    <span class="seprator blog"></span>
-                                    <small class="text-muted font-14">Jul 07, 2020 </small>
-                                    <span class="seprator blog"></span>
-                                    <small class="text-muted font-14"><i class="ion-md-eye mr-1"></i> 200 </small>
-                                    <span class="seprator blog d-none d-lg-block"></span>
-                                    <small class="text-muted font-14 d-none d-lg-block"><i class="ion-md-share mr-1"></i> 20 </small>
-                                </p>
-                            </div>
-                            <a href="blog-detail.html"><h5 class="card-title font-25">TECH TURKS | DAVTON LEARN</h5></a>
-                            <p class="card-text font-16">Tobi Obasa from Davton Learn talks about his E-learning business. Davton offers Project Management Certifications, H.R. Certifications, etc for Working Professionals. On B2B side, there is a strong focus on SMEs and can also do bespoke content</p>
-                            <a href="blog-detail.html" class="btn btn-outline-primary">Read More</a>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
-    </section><!--banner intro-->
+    </section>
 @endsection

@@ -8,11 +8,11 @@
                     <img class="img-fluid mx-auto banner-img d-lg-none" src="{{ asset('site/assets/img/banner_laptop.png') }}" alt="Davton Learn" />
                 </div>
 
-                <img class="img-fluid mx-auto baner-img d-none d-lg-block" style="position: absolute; right: 0;top: 100px" src="{{ asset('site/assets/img/banner_laptop.png') }}" alt="Davton Learn" />
+                <img class="img-fluid mx-auto baner-img d-none d-lg-block" style="position: absolute; right: 0;top: 100px" src="{{ asset('site/assets/img/banner_laptop.png') }}" alt="DavtonLMS" />
 
                 <div class="col-md-5 order-md-1">
                     <h1 class="mb-3 font-weight-bold font-40">Powering Modern LMS <br> and e-learning solutions <br>for Africa</h1>
-                    <small class="text-primary">Explore Davton Lms today</small>
+                    <small class="text-primary">Explore DavtonLMS today</small>
                     <p class="mb-3">
                         Create active online learning communities for your employees and effective learning programs in just a few minutes.
                     </p>
