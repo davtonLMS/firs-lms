@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.Hr')
 @section('content')
 <div id="content">
     <div class="position-relative">
@@ -51,8 +51,8 @@
 
                                 <table id="table_id" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                    <a href="{{ url('webinar/getregistrants/'.$slug) }}" class="btn btn-primary float-right font-14 mb-3 text-white" onclick="return confirm('This will pull registrants from the api, do you want to continue?')" >
-                                        <i class="fa fa-file-code mr-1"></i> Pull Registrants(Zoom/Microsoft)</a>
+{{--                                    <a href="{{ url('webinar/getregistrants/'.$slug) }}" class="btn btn-primary float-right font-14 mb-3 text-white" onclick="return confirm('This will pull registrants from the api, do you want to continue?')" >--}}
+{{--                                        <i class="fa fa-file-code mr-1"></i> Pull Registrants(Zoom/Microsoft)</a>--}}
 {{--                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>--}}
                                     <thead class="border-top--0">
                                         <tr>

@@ -32,11 +32,11 @@
                             <a href="{{ url('hr/company/profile') }}">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
-                                        <img src="img/company_profile.svg" alt="company profile" class="img-fluid mt-4" />
+                                        <img src="{{ asset('hr/img/company_profile.svg') }}" alt="company profile" class="img-fluid mt-4" />
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Company’s  Profile</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This place would contain a description of your organization at a glance  </p>
                                     </div>
                                 </div>
                             </a>
@@ -46,11 +46,11 @@
                             <a href="{{ url('hr/changepassword') }}">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
-                                        <img src="img/manage_password.svg" alt="Manage Password" class="img-fluid mt-4" />
+                                        <img src="{{ asset('hr/img/manage_password.svg') }}" alt="Manage Password" class="img-fluid mt-4" />
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Manage Password</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This allows you to save, recall and enter password if forgotten   </p>
                                     </div>
                                 </div>
                             </a>
@@ -60,39 +60,39 @@
                             <a href="{{ url('hr/dashboard/customize') }}">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
-                                        <img src="img/customize_dashboard.svg" alt="Customize Dashboard" class="img-fluid mt-4" />
+                                        <img src="{{ asset('hr/img/customize_dashboard.svg') }}" alt="Customize Dashboard" class="img-fluid mt-4" />
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Customize Dashboard</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">Here you can change your dashboard layout, brand colour & widgets.</p>
                                     </div>
                                 </div>
                             </a>
                         </div>
 
                         <div class="col-lg-4 my-3">
-                            <a href="email_preferences.html">
+                            <a href="#">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
-                                        <img src="img/settings_notifications.svg" alt="Notifications" class="img-fluid mt-4" />
+                                        <img src="{{ asset('hr/img/settings_notifications.svg') }}" alt="Notifications" class="img-fluid mt-4" />
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Notifications</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This gives you access to official information of all activities on the HR & Staff dashboard. </p>
                                     </div>
                                 </div>
                             </a>
                         </div>
 
                         <div class="col-lg-4 my-3">
-                            <a href="email_preferences.html">
+                            <a href="#">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
-                                        <img src="img/settings_notifications.svg" alt="Notifications" class="img-fluid mt-4" />
+                                        <img src="{{ asset('hr/img/settings_notifications.svg') }}" alt="Notifications" class="img-fluid mt-4" />
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Office 365 Integration</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This gives you access to integrate with your organisation's active directory and automate/pull staff information into the LMS. </p>
                                     </div>
                                 </div>
                             </a>

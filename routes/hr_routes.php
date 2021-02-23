@@ -31,7 +31,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::get('hr/group/disable/{id}', [HrStaffController::class, 'disableGroup']);
     Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup']);
 
-    Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload'])->middleware('check_subscription');
+    Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload']);
+//    Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload'])->middleware('check_subscription');
     Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport'] );
     Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff']);
 
@@ -87,6 +88,7 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::any('hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 
     Route::any('hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
+    Route::any('topic/setprimary/{id}',  [HrCourseController::class, 'setPrimary']);
     Route::any('hr/report',  [HrCourseController::class, 'report']);
 
 
@@ -146,10 +148,10 @@ Route::middleware(['hr_route','company_role'])->group(function () {
     Route::get('hr/webinar', [HrWebinarController::class,'index']);
     Route::get('hr/webinar/invitees/{any}', [HrWebinarController::class,'invitees']);
     Route::get('hr/webinar/registrants/{any}', [HrWebinarController::class,'registrants']);
-    Route::get('hr/webinar/getregistrants/{any}', [HrWebinarController::class,'getRegistrants']);
+//    Route::get('hr/webinar/getregistrants/{any}', [HrWebinarController::class,'getRegistrants']);
 
     Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class,'attendees']);
-    Route::get('hr/webinar/getattendees/{any}', [HrWebinarController::class,'getAttendees']);
+//    Route::get('hr/webinar/getattendees/{any}', [HrWebinarController::class,'getAttendees']);
 
     Route::any('hr/getconsent',  [HrWebinarController::class,'getconsent']);
     Route::post('hr/webinar/add',  [HrWebinarController::class,'add']);

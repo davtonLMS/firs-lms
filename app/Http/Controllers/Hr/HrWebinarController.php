@@ -20,9 +20,8 @@ use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-
-use Validator;
 
 class HrWebinarController extends Controller
 {
@@ -319,6 +318,7 @@ class HrWebinarController extends Controller
                 $error_msg = implode(",",$validator->messages()->all());
                 return redirect('hr/webinar')->with('error', $error_msg);
             }
+            $this->data['company'] = $request->tenant;
 
             $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
 
@@ -339,12 +339,12 @@ class HrWebinarController extends Controller
         }
     }
 
-    public function registrants(Request $request,string $webinar_slug)
+    public function registrants(Request $request, $domain, string $webinar_slug)
     {
         try
         {
-            $validator = Validator::make(['webinar_slug' => $webinar_slug], [
-                'webinar_slug' => 'required|string|exists:webinar,slug'
+            $validator = Validator::make(['slug' => $webinar_slug], [
+                'slug' => 'required|string|exists:webinar,slug'
             ]);
 
             if ($validator->fails()) {
@@ -352,14 +352,16 @@ class HrWebinarController extends Controller
                 $error_data['status'] = false;
                 $error_data['msg'] = $errorString;
 
-                return redirect('webinar')->with('error', $errorString);
+                return redirect('hr/webinar')->with('error', $errorString);
             }
+
+            $this->data['company'] = $request->tenant;
 
             $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
 
             if(!is_object($webinar))
             {
-                return redirect('webinar')->with('error','Medium record not found!');
+                return redirect('hr/webinar')->with('error','Medium record not found!');
             }
 
             $this->data['slug'] = $webinar_slug;
@@ -367,7 +369,7 @@ class HrWebinarController extends Controller
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
 
-            return view('admin.webinar.webinar_registrants')->with($this->data);
+            return view('hr.webinar.hr_webinar_registrants')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -378,50 +380,16 @@ class HrWebinarController extends Controller
         try
         {
 
+            dd($webinar_slug);
             $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
 
             if(!is_object($webinar))
             {
-                return redirect('webinar')->with('success','Record not found!');
+                return redirect('hr/webinar')->with('success','Record not found!');
             }
 
 
-            if($webinar->medium->slug == 'zoom')
-            {
-                $zoom = new Zoom();
-                $response = $zoom->registrants($webinar);
 
-                if(is_object($response))
-                {
-                    if(is_array($response->registrants))
-                    {
-                        foreach ($response->registrants as $item)
-                        {
-                            $is_exist = Webinar_register::where('email',$item->email)
-                                ->where('webinar_id',$webinar->id)
-                                ->first();
-
-                            if(!is_object($is_exist))
-                            {
-                                //record does not exist, save
-                                $user_exist = User::where('email',$item->email)->first();
-
-                                $webinar_register = new Webinar_register();
-                                $webinar_register->webinar_id = $webinar->id;
-                                $webinar_register->user_id = is_object($user_exist) ? $user_exist->id : '';
-                                $webinar_register->firstname = $item->first_name;
-                                $webinar_register->lastname = $item->last_name;
-                                $webinar_register->email = $item->email;
-                                $webinar_register->registered_date = $item->create_time;
-                                $webinar_register->save();
-                            }
-//                        if()
-                        }
-                    }
-                }
-            } else {
-                //get registrants for microsoft team
-            }
 
             return redirect('webinar/registrants/'.$webinar_slug);
         } catch (\Exception $e){
@@ -429,7 +397,7 @@ class HrWebinarController extends Controller
         }
     }
 
-    public function attendees(Request $request,string $webinar_slug)
+    public function attendees(Request $request,$domain, string $webinar_slug)
     {
         try
         {
@@ -442,14 +410,16 @@ class HrWebinarController extends Controller
                 $error_data['status'] = false;
                 $error_data['msg'] = $errorString;
 
-                return redirect('webinar')->with('error', $errorString);
+                return redirect('hr/webinar')->with('error', $errorString);
             }
+
+            $this->data['company'] = $request->tenant;
 
             $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
 
             if(!is_object($webinar))
             {
-                return redirect('webinar')->with('error','Medium record not found!');
+                return redirect('hr/webinar')->with('error','Medium record not found!');
             }
 
             $this->data['slug'] = $webinar_slug;
@@ -457,7 +427,7 @@ class HrWebinarController extends Controller
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
 
-            return view('admin.webinar.webinar_attendees')->with($this->data);
+            return view('hr.webinar.hr_webinar_attendees')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

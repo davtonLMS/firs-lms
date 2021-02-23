@@ -34,8 +34,8 @@ use App\Models\Videotype;
 use App\User;
 
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
-use Validator;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -1197,12 +1197,22 @@ class HrCourseController extends Controller
 
                 if(is_object($existResource)){
                     $primary_content = $request->input('primary_content');
-                } else {
-                    if($request->input('primary_content') == 1){
-                        $primary_content = $request->input('primary_content');
-                    } else {
-                        $primary_content = 1;
+
+                    //check if primary content exists
+                    $pryExist = Resource::where('course_id',$topic->course_id)
+                        ->where('module_id',$topic->module_id)
+                        ->where('topic_id',$topic->id)
+                        ->where('primary',1)
+                        ->first();
+
+                    if(is_object($pryExist))
+                    {
+                        $primary_content = null;
                     }
+                } else {
+
+                    $primary_content = 1;
+
                 }
 
                 $resource = new Resource();
@@ -1270,6 +1280,33 @@ class HrCourseController extends Controller
 
     }
 
+    public function setPrimary(Request $request, $domain, $resource_id)
+    {
+        try {
+
+            $company = $request->tenant;
+
+            $resource = Resource::find($resource_id);
+
+            $resource->primary = 1;
+            $resource->save();
+
+
+            //update other resources under topic to be primary null
+            Resource::where('course_id',$resource->course_id)
+                ->where('module_id',$resource->module_id)
+                ->where('topic_id',$resource->topic_id)
+                ->where('id','!=',$resource->id)
+                ->update(['primary' => null]);
+
+            return back()->with('success','content set to primary');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function addCategory(Request $request)
     {
         try
@@ -1326,6 +1363,7 @@ class HrCourseController extends Controller
                 ->get();
 
             $this->data['course_id'] = $course_id;
+            $this->data['course'] = Course::find($course_id);
 
             return view('hr.course.hr_course_staff')->with($this->data);
         } catch (\Exception $e){

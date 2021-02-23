@@ -110,9 +110,16 @@
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
-                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12" href="#">Set as primary content</a>
-                                            </div>
+
+                                                @if(is_null($res->primary))
+                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                    <a class="dropdown-item font-12"
+                                                       onclick="return confirm('Are you sure?')"
+                                                       href="{{ url('topic/setprimary/'.$res->id) }}">Set as primary content</a>
+                                                </div>
+                                                @endif
+{{--                                                <a class="dropdown-item font-12" href="#">Set as primary content</a>--}}
+
                                         </td>
                                     </tr>
                                         <?php $i++; ?>

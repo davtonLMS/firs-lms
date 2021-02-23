@@ -5,7 +5,9 @@
 
         <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
             <div class="container-fluid">
-                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button"> <i alt="menu" class="fas fa-align-justify text-consolidated"></i> </button>
+                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                    <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                </button>
             </div>
         </nav>
         <div class="row mx-md-2 my-5">
@@ -24,6 +26,11 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="row">
+
+                                <div class="col-lg-12 px-3 my-4">
+                                    <span class="text-green text-uppercases">{{ $course->name }} Staff</span>
+                                </div>
+
                                 <div class="col-lg-2 my-2">
                                     <input type="text" id="searchbox" placeholder="Search Staff" class="form-control form-control-sm font-13 form-border-default bg-trans" />
                                 </div>

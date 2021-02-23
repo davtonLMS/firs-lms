@@ -225,7 +225,7 @@ class RegisterController extends Controller
 
         }
 
-        session(['success'=>'Great to have you on board, An email has been sent to you for verification.']);
+        session(['success'=>'Great to have you on board. An email has been sent to you for verification.']);
 
         return $insert;
     }

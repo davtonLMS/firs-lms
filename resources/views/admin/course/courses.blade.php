@@ -131,7 +131,12 @@
                                                         </td>
                                                         <td class="text-dark">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                                         <td class="text-dark" style="min-width:100px;">
-                                                            <a href="{{ url('course/edit/'.$cou->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>
+                                                            @if(is_object($cou->company))
+                                                                <a class="btn btn-outline--green py-1 font-11 bg-transparent d-lg-inline" href="{{ url('course/detail/'.$cou->id) }}"> Preview</a>
+                                                            @else
+                                                                <a href="{{ url('course/edit/'.$cou->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-lg-inline">Edit Detail</a>
+                                                            @endif
+
                                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                                 <i class="fa fa-caret-down"></i>
                                                             </a>
