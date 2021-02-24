@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
+use App\Jobs\SendAttachment;
 use App\Jobs\SendEmail;
 use App\Models\Certificate;
 use App\Models\Certificate_user;
@@ -300,7 +301,6 @@ class SfCourseController extends Controller
             }
 
 
-
             $company = $request->tenant;
             $course = Course::where('slug',$slug)->first();
             $complete_id = Status::getId('complete');
@@ -408,7 +408,23 @@ class SfCourseController extends Controller
 
 
             //send certificate pdf to user email
+            $user = Auth::user();
+            //send email
+            $mail = new Mail;
+            $mail->subject = 'Certificate of Completion';
+            $mail->to = $user->email;
+            $mail->to = config('app.control_email');
 
+            $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
+            $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
+            $message .= "Course: ".$course->name." <br>";
+
+
+            $mail->content = $message;
+            $mail->template = asset('certs/'.$reference.'.pdf');
+            $mail->save();
+
+            SendAttachment::dispatch($mail);
 
             return redirect('sf/course')->with('success','course submitted successfully!');
         } catch (\Exception $e){
