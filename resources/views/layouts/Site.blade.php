@@ -211,9 +211,9 @@
                                 </ul>
                             </div>
                             <a href="" class="col-lg-4 col-md-5 col-3 pl-0"><i class="btn btn-dark ion-logo-facebook social facebook"></i></a>
-                            <a href="" class="col-lg-8 col-md-7 col-3 pl-0"><i class="btn btn-dark ion-logo-twitter social twitter"></i></a>
-                            <a href="" class="col-lg-4 col-md-5 col-3 pl-0"><i class="btn btn-dark ion-logo-youtube social youtube"></i></a>
-                            <a href="" class="col-lg-8 col-md-7 col-3 pl-0"><i class="btn btn-dark ion-logo-linkedin social linkedin"></i></a>
+                            <a href="https://twitter.com/DavtonLearn" class="col-lg-8 col-md-7 col-3 pl-0"><i class="btn btn-dark ion-logo-twitter social twitter"></i></a>
+                            <a href="https://www.instagram.com/davtonlearn_" class="col-lg-4 col-md-5 col-3 pl-0"><i class="btn btn-dark ion-logo-instagram social instagram"></i></a>
+                            <a href="https://www.linkedin.com/company/davtonlms" class="col-lg-8 col-md-7 col-3 pl-0"><i class="btn btn-dark ion-logo-linkedin social linkedin"></i></a>
                         </div>
                     </div>
                 </div>
