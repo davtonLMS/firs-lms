@@ -202,7 +202,7 @@ class HrAccessController extends Controller{
 
     }
 
-    public function accessRoutes(Request $request, $access_id)
+    public function accessRoutes(Request $request, $domain, $access_id)
     {
 
         try {
