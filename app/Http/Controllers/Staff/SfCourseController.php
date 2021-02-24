@@ -300,7 +300,6 @@ class SfCourseController extends Controller
                 return back()->with('error',implode(",",$validator->messages()->all()));
             }
 
-
             $company = $request->tenant;
             $course = Course::where('slug',$slug)->first();
             $complete_id = Status::getId('complete');
@@ -392,6 +391,7 @@ class SfCourseController extends Controller
             $url = "https://davtonlms.com/certview/".$course_user->id;
             $certificate_path = 'certs/'.$reference.'.pdf';
             if(!is_file($file_name)){
+                chmod($file_name,0777);
                 PDF::loadFile($url)->save($file_name);
             }
             //generate pdf
@@ -421,7 +421,7 @@ class SfCourseController extends Controller
 
 
             $mail->content = $message;
-            $mail->template = asset('certs/'.$reference.'.pdf');
+            $mail->template = $file_name;
             $mail->save();
 
             SendAttachment::dispatch($mail);
@@ -474,7 +474,6 @@ class SfCourseController extends Controller
     {
         try {
 
-
             $validator = Validator::make(['id' => $course_user_id], [
                 'id' => 'required|exists:course_user,id',
             ]);
@@ -482,7 +481,6 @@ class SfCourseController extends Controller
                 return back()->with('error',implode(",",$validator->messages()->all()));
             }
 
-//             $company = $request->tenant;
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
 
             $this->data['user'] = $user = $course_user->user;
@@ -492,29 +490,12 @@ class SfCourseController extends Controller
 
             $this->data['company'] = $company = $course_user->company;
 
-//            dd($company);
-
             if(is_object($company->certificate)){
                 $certificate_type = $company->certificate;
             } else {
                 $certificate_type = Certificate::where('slug','default')->first();
             }
 
-//            dd($certificate_type);
-
-            //load certificate
-
-            //generate pdf
-//            $path = base_path('public/certs/');
-//            $url = url('sf/course/certview/'.$course_user->id);
-//            $reference = $course_user->id.strtotime($course_user->created_at);
-//            $file_name = $path.$reference.'.pdf';
-//            PDF::loadFile($url)->save($file_name);
-
-
-
-
-//            return view('certificate.cert1.blade.php')->with($this->data);
             return view($certificate_type->path)->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -525,7 +506,6 @@ class SfCourseController extends Controller
     {
         try {
 
-
             $validator = Validator::make(['id' => $certificate_user_id], [
                 'id' => 'required|exists:certificate_user,id',
             ]);
@@ -533,7 +513,6 @@ class SfCourseController extends Controller
                 return back()->with('error',implode(",",$validator->messages()->all()));
             }
 
-//             $company = $request->tenant;
             $certificate_user = Certificate_user::find($certificate_user_id);
 
             $course_user = Course_user::where('course_id',$certificate_user->course_id)

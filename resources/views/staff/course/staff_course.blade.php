@@ -3,7 +3,6 @@
     <!-- Page Content  -->
     <div id="content">
 
-
         <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
             <div class="container-fluid">
                 <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
@@ -266,7 +265,7 @@
                                                         <p class="mb-1">{{ $cco->course->name }}</p>
                                                         <p class="text-muted small mb-1">Last Updated {{ date('M Y',strtotime($cco->course->updated_at)) }}</p>
                                                         <div class="mb-2">
-{{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
+
                                                             <?php
                                                             if(is_object($cco->course->course_rating))
                                                                 {
@@ -287,7 +286,7 @@
                                                     <div class="col-lg-3">
                                                         <div class="show_button mt-lg-4">
                                                             <div class="mb-3">
-                                                                <a href="#" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Certificate</a>
+                                                                <a href="{{ url('certview/'.$cco->id) }}" class="btn btn-green font-12 width-150 md-btn-block" >View Certificate</a>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -346,8 +345,6 @@
         </div>
     </div>
     <!-- Learning path End -->
-
-
 
     <!-- Modal -->
     <div class="modal fade" id="learning_path_draft" tabindex="-1" role="dialog" aria-labelledby="learning_path_draft_title" aria-hidden="true">
@@ -442,5 +439,4 @@
             </div>
         </div>
     </div>
-
 @endsection
