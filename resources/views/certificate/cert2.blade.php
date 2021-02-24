@@ -28,7 +28,7 @@
 			}
 			.w1 span {
 			  	display: inline-block;
-			  	position: relative;  
+			  	position: relative;
 			  	color: #1E1A32;
 				font-family: 'Roboto', sans-serif;
 				font-size: 20px
@@ -110,14 +110,14 @@
 			<p class="w0">CERTIFICATE</p>
 			<p class="w1"><span>OF ACHIEVEMENT</span></p>
 			<p class="w2">THE CERTIFICATE IS PROUDLY PRESENTED TO</p>
-			<p class="w3">Name Surname</p>
-			<p class="w4">Lorem ipsum dolor sit amet, viris sanctus partiendo ex sit, eum eu postulant iudicabit incorrupte. Eos ubique assueverit comprehensam ad. Erat nihil ut vix, cu possit repudiare scriptorem pri, mea an convenire molestiae.</p>
-			<p class="w5">Tutor Name</p>
+            <p class="w3">{{ $user->firstname.' '.$user->lastname }}</p>
+            <p class="w4">This is to Certify that the above named has completed the {{ $course->name }} training/course.</p>
+            <p class="w5">{{ $company->name }}</p>
 			<p class="sep"></p>
 			<p class="w6">&</p>
 			<div style="display: flex;justify-content: center;align-items: center;">
-				<img src="dav.png" class="logo1">	
-				<img src="https://www.naijatechguide.com/wp-content/uploads/2018/08/paystack.png" class="logo2">
+				<img src="{{ asset('certs/dav.png') }}" class="logo1">
+				<img src="{{ asset($company->logo) }}" class="logo2">
 			</div>
 		</div>
 	</body>

@@ -508,7 +508,7 @@ class SfCourseController extends Controller
             $this->data['user'] = $user = $course_user->user;
 
             //check if course has already been saved
-            $this->data['course'] =  $course = $course_user->course;
+            $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
 

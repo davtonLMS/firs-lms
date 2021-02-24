@@ -112,7 +112,7 @@
 			<p class="w2">THE CERTIFICATE IS PROUDLY PRESENTED TO</p>
 			<p class="w3">{{ $user->firstname.' '.$user->lastname }}</p>
 			<p class="w4">This is to Certify that the above named has completed the {{ $course->name }} training/course.</p>
-			<p class="w5"></p>
+            <p class="w5">{{ $company->name }}</p>
 			<p class="sep"></p>
 			<p class="w6"></p>
 			<div style="display: flex;justify-content: center;align-items: center;">
