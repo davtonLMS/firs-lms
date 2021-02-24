@@ -62,6 +62,6 @@ class User extends Authenticatable
 
     public function accessPaths()
     {
-        return $this->hasMany('App\Models\Access_user');
+        return $this->hasMany('App\Models\Access_user','user_id');
     }
 }
