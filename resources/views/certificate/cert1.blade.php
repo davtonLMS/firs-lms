@@ -117,7 +117,7 @@
 			<p class="w6"></p>
 			<div style="display: flex;justify-content: center;align-items: center;">
 				<img src="{{ asset('certs/dav.png') }}" class="logo1">
-				<img src="https://cdn.freelogovectors.net/wp-content/uploads/2019/02/gtbank-logo.png" class="logo2">
+				<img src="{{ asset($company->logo) }}" class="logo2">
 			</div>
 		</div>
 	</body>
