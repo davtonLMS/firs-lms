@@ -41,6 +41,7 @@ class AccessControl
         $permission_array = array();
         $access_modules = $user->accessPaths;
 
+        dd($user->accessPaths);
         if(is_object($access_modules)){
             foreach ($access_modules as $item)
             {
