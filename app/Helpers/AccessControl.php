@@ -57,7 +57,7 @@ class AccessControl
 
         session(['user_permissions'=>$permission_array]);
 
-        dd(session()->get('user_permissions'));
+        dd($permission_array);
     }
 
     public function updateRoutes($routepath = '')
