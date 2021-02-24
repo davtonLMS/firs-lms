@@ -23,17 +23,7 @@
                 </div>
 
                 <div class="card--dashboard">
-{{--                    <div class="d-flex border-bottom">--}}
-{{--                        <div class="col">--}}
-{{--                            <h6 class="text-green my-2 font-weight-light">{{ $course->name }} </h6>--}}
-{{--                        </div>--}}
-{{--                    </div>--}}
                     <div class="row">
-
-
-{{--                        <div class="col-lg-4 mx-auto">--}}
-
-{{--                        </div>--}}
 
                         @if(isset($module_page) && $module_page == true)
                         <div class="col-lg-3 mx-auto">
@@ -67,11 +57,11 @@
 
                                     <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($created_at)) }}</p>
                                     <div class="d-flex flex-column flex-lg-row mt-4">
-                                        <div class="col-lg-2">
-                                            <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />
-                                        </div>
+{{--                                        <div class="col-lg-2">--}}
+{{--                                            <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />--}}
+{{--                                        </div>--}}
 
-                                        <div class="col-lg-10">
+                                        <div class="col-lg-12">
                                             <div class="form-row">
                                                 <div class="form-group col-lg-12 mb-0">
                                                     <div class="form-group">

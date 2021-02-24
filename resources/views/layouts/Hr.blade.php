@@ -29,7 +29,7 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
 
 
-@if(isset($course_staff) && $course_staff =='yes')
+    @if(isset($course_staff) && $course_staff =='yes')
         <style>
             .form-control {
                 font-size: 1rem;

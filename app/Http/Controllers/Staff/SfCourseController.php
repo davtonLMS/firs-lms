@@ -278,8 +278,6 @@ class SfCourseController extends Controller
             $this->data['preview_page'] = 'yes';
             $this->data['scorm_page'] = 'yes';
 
-//            dd($this->data['module_page']);
-
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
@@ -301,10 +299,23 @@ class SfCourseController extends Controller
                 return back()->with('error',implode(",",$validator->messages()->all()));
             }
 
-            $this->data['company'] = $company = $request->tenant;
-            $this->data['course'] = $course = Course::where('slug',$slug)->first();
+
+
+            $company = $request->tenant;
+            $course = Course::where('slug',$slug)->first();
+            $complete_id = Status::getId('complete');
 
             //check if course has already been saved
+            $complete_status = Course_user::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->where('status_id',$complete_id)
+                ->first();
+
+            if(is_object($complete_status)){
+                return redirect('sf/course')->with('success','course submitted earlier!');
+            }
+
+
             $course_user = Course_user::where('course_id', $course->id)
                 ->where('user_id',Auth::id())
                 ->first();
@@ -374,13 +385,17 @@ class SfCourseController extends Controller
 
             //load certificate
 
-            //generate pdf
+            //check if file exists
             $path = base_path('public/certs/');
-            $url = "https://davtonlms.com/certview/".$course_user->id;
             $reference = $course_user->id.strtotime($course_user->created_at);
             $file_name = $path.$reference.'.pdf';
+            $url = "https://davtonlms.com/certview/".$course_user->id;
             $certificate_path = 'certs/'.$reference.'.pdf';
-            PDF::loadFile($url)->save($file_name);
+            if(!is_file($file_name)){
+                PDF::loadFile($url)->save($file_name);
+            }
+            //generate pdf
+
 
             //save pdf path in model
             $certificate_user = new Certificate_user();
@@ -689,9 +704,6 @@ class SfCourseController extends Controller
                 ->toArray();
 
             $this->data['course_pool'] = array_merge($course_user, $course_request);
-
-
-//            dd($this->data['course_pool']);
 
 
             return view('staff.course.library')->with($this->data);

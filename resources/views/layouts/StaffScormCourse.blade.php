@@ -170,7 +170,7 @@
                     {
                         $chat_image =  asset(Auth::user()->user_image);
                     } else {
-                        $chat_image =  asset('img/avatar.jpg');
+                        $chat_image =  asset('hr/img/user.png');
                     }
                 ?>
 <!---->

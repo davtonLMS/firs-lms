@@ -88,8 +88,8 @@
             <div class="row">
                 <div class="col-md-9 mx-auto">
                     <div class="nav flex-row text-center text-uppercase justify-content-center">
-                        <li class="nav-item"><a class="nav-link text-white" href="javascript:">Terms Of Use</a></li>
-                        <li class="nav-item"><a class="nav-link text-white" href="javascript:">Privacy Policy</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{{ url('terms') }}">Terms Of Use</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{{ url('terms') }}">Privacy Policy</a></li>
                         <li class="nav-item"><a class="nav-link text-white" href="javascript:">© {{ date('Y').' '.config('app.name') }} ALL RIGHTS RESERVED</a></li>
                     </div>
                 </div>
