@@ -48,16 +48,15 @@ class AccessControl
 
                 if(is_object($routes)){
                     foreach ($routes as $key) {
-                        if(is_object($key->route))
+                        if(is_object($key->route)){
                             array_push($permission_array, $key->route->name.'@'.$key->route->method);
+                        }
                     }
                 }
             }
         }
 
         session(['user_permissions'=>$permission_array]);
-
-        dd($permission_array);
     }
 
     public function updateRoutes($routepath = '')
