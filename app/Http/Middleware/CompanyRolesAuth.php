@@ -22,13 +22,15 @@ class CompanyRolesAuth
         // get requested action
         $actionName = class_basename($request->route()->getActionname());
 
+        var_dump($permissions);
+        var_dump($actionName);
+        exit;
+
         //check if actionName is in permissions stored in session
         //if it exists, run through auth, if not allow user access
         if(is_array($permissions) && count($permissions) > 0){
 
-            var_dump($permissions);
-            var_dump($actionName);
-            exit;
+
 
             //route exists in system's permission
             //check if role has access
