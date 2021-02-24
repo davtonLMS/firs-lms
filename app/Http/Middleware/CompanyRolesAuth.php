@@ -17,7 +17,7 @@ class CompanyRolesAuth
     public function handle($request, Closure $next)
     {
         // get user role permissions
-        $permissions = session('user_permissions');
+        $permissions = session()->get('user_permissions');
 
         // get requested action
         $actionName = class_basename($request->route()->getActionname());
