@@ -89,7 +89,7 @@
 
                                     <div class="form-group col-md-5">
                                         <label for="last_name" class="text-grey small">Last Name</label>
-                                        <input type="text" class="form-control mb-2" id="last_name" name="lastname" value="{{ $user->firstname }}" >
+                                        <input type="text" class="form-control mb-2" id="last_name" name="lastname" value="{{ $user->lastname }}" >
                                     </div>
                                 </div>
 
