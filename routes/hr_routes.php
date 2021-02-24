@@ -126,7 +126,8 @@ Route::middleware(['hr_route','company_role'])->group(function () {
 
     Route::get('hr/access',  [HrAccessController::class, 'index']);
     Route::get('hr/access/updateroute',  [HrAccessController::class, 'routes']);
-    Route::get('hr/access/routes',  [HrAccessController::class, 'routes']);
+    Route::get('hr/access/routes/{id}',  [HrAccessController::class, 'accessRoutes']);
+    Route::any('hr/access/assignroute/{id}',  [HrAccessController::class, 'assignRoute']);
     Route::post('hr/access/add',  [HrAccessController::class, 'addAccess']);
 
     Route::get('hr/development',  [HrSettingController::class, 'development']);

@@ -107,7 +107,7 @@ class HrAccessController extends Controller{
         }
     }
 
-    public function assignRoute(Request $request, $access_id)
+    public function assignRoutes(Request $request, $access_id)
     {
 
         try {
@@ -144,18 +144,74 @@ class HrAccessController extends Controller{
 
     }
 
-    public function accessRoutes($access_id)
+//    public function accessRoutes($access_id)
+//    {
+//
+//        try {
+//
+//            $data['title'] = 'Module Routes';
+//            $page_count = 30;
+//            $data['i'] = setRow($page_count);
+//            $data['routes'] = AccessRoutes::where('access_id',$access_id)->paginate($page_count);
+//            $data['access'] = Access::find($access_id);
+//
+//            return view('admin.access.accessroutes')->with($data);
+//        } catch (\Exception $e){
+//            throw new PageException($e);
+//        }
+//    }
+
+
+    public function assignRoute(Request $request, $domain, $access_id)
     {
 
         try {
 
-            $data['title'] = 'Module Routes';
-            $page_count = 30;
-            $data['i'] = setRow($page_count);
-            $data['routes'] = AccessRoutes::where('access_id',$access_id)->paginate($page_count);
-            $data['access'] = Access::find($access_id);
+            $this->data['title'] = 'Assign Access to Routes';
 
-            return view('admin.access.accessroutes')->with($data);
+            $this->data['routes'] = Route::all();
+            $this->data['access'] = Access::find($access_id);
+
+            $this->data['access_routes'] = Access_routes::where('access_id',$access_id)->paginate($this->page_count);
+//            $this->data['access'] = Access::find($access_id);
+
+
+            if(isset($_POST) && !empty($_POST)){
+
+
+                if(is_array($request->input('route_id'))){
+                    foreach($request->input('route_id') as $pid){
+                        $permission_check = Access_routes::where(['access_id'=>$access_id,'route_id'=>$pid])->first();
+                        if(!$permission_check){
+                            $permission = new Access_routes;
+                            $permission->access_id = $access_id;
+                            $permission->route_id = $pid;
+                            $permission->save();
+                        }
+                    }
+                }
+
+                session(['success'=>'Role assigned successfully']);
+                return redirect('hr/access/routes/'.$access_id);
+            }
+
+            return view('access.admin.assignRoute')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function accessRoutes(Request $request, $access_id)
+    {
+
+        try {
+
+            $this->data['title'] = 'Module Routes';
+            $this->data['routes'] = Access_routes::where('access_id',$access_id)->paginate($this->page_count);
+            $this->data['access'] = Access::find($access_id);
+
+            return view('access.admin.accessroutes')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

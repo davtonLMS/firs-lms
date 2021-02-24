@@ -83,13 +83,13 @@
                                 <span class="dropdown">
                                       <button type="button" class="btn btn-secondary dropdown-toggle" id="btnGroupVerticalDrop3" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Manage</button>
                                     <ul class="dropdown-menu  dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink1">
-                                        <a class="dropdown-item" href="{{ url('access/edit/'.$item->id) }}">
+                                        <a class="dropdown-item" href="{{ url('hr/access/edit/'.$item->id) }}">
                                             <i class="fa fa-fw fa-bell"></i>Edit
                                         </a>
-                                        <a class="dropdown-item" href="{{ url('access/assignroute/'.$item->id) }}">
+                                        <a class="dropdown-item" href="{{ url('hr/access/assignroute/'.$item->id) }}">
                                             <i class="fa fa-fw fa-envelope"></i>Map To Routes
                                         </a>
-                                        <a class="dropdown-item" href="{{ url('access/routes/'.$item->id) }}">
+                                        <a class="dropdown-item" href="{{ url('hr/access/routes/'.$item->id) }}">
                                             <i class="fa fa-fw fa-envelope"></i>View Routes
                                         </a>
                                         <a class="dropdown-item" onclick="return confirm('Are you sure?');" href="{{ url('delete/access/'.$item->id) }}">
