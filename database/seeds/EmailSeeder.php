@@ -160,6 +160,22 @@ class EmailSeeder extends Seeder
         }
 
 
+        $content = "<p>Hello {{username}},<br><br>";
+        $content .= "A webinar has been created, see details below.</p> ";
+        $content .= 'Name: <b>{{name}}</b><br>';
+        $content .= 'Date: <b>{{date}}</b><br>';
+        $content .= 'Time: <b>{{time}}</b><br>';
+
+        $exist = Emailcontent::where('slug','webinar-to-staff')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Webinar To Staff',
+                'slug' => 'webinar-to-staff',
+                'content'=>$content,
+            ]);
+        }
+
+
         $content = 'Hello {{name}},<br><br>';
         $content .= "You have just been added to a learning group on " . config('app.name') . ", see details below...<br><br>";
         $content .= 'Learning Group: <b>{{group}}</b><br>';

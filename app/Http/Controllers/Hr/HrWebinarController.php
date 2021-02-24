@@ -134,14 +134,6 @@ class HrWebinarController extends Controller
 
             if(!is_object($is_exist)){
 
-//                if($request->input('free_webinar') == 'yes')
-//                {
-//                    $cost = 0;
-//                } else {
-//                    $cost = $request->input('cost');
-//                }
-
-
                 $webinar = new Webinar();
                 $webinar->name = $request->input('name');
                 $webinar->slug = $slug;
@@ -154,7 +146,6 @@ class HrWebinarController extends Controller
                 $webinar->start_time = $start_time;
                 $webinar->end_time = $end_time;
                 $webinar->participants = $request->input('participants');
-//                $webinar->cost = $cost;
                 $webinar->description = $request->input('description');
                 $webinar->speaker = $request->input('speaker');
                 $webinar->speaker_bio = $request->input('speaker_bio');
@@ -195,14 +186,11 @@ class HrWebinarController extends Controller
                         $webinar_hr->user_id = $staff->id;
                         $webinar_hr->save();
 
-//                        $user = User::find($staff->id)
-
-                        $msg = Emailcontent::getContent('webinar-to-hr');
-                        $msg = str_replace('{{user}}', $staff->firstname.' '.$staff->lastname, $msg);
+                        $msg = Emailcontent::getContent('webinar-to-staff');
+                        $msg = str_replace('{{username}}', $staff->firstname.' '.$staff->lastname, $msg);
                         $msg = str_replace('{{name}}', $webinar->name, $msg);
                         $msg = str_replace('{{date}}', $webinar->date, $msg);
                         $msg = str_replace('{{time}}', $period, $msg);
-                        $msg = str_replace('{{participants}}', $webinar->participants, $msg);
 
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';
