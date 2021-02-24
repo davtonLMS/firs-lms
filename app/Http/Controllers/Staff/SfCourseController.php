@@ -413,7 +413,6 @@ class SfCourseController extends Controller
             $mail = new Mail;
             $mail->subject = 'Certificate of Completion';
             $mail->to = $user->email;
-            $mail->to = config('app.control_email');
 
             $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
             $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
