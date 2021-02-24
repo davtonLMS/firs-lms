@@ -391,8 +391,8 @@ class SfCourseController extends Controller
             $url = "https://davtonlms.com/certview/".$course_user->id;
             $certificate_path = 'certs/'.$reference.'.pdf';
             if(!is_file($file_name)){
-                chmod($file_name,0777);
                 PDF::loadFile($url)->save($file_name);
+                chmod($file_name,0777);
             }
             //generate pdf
 
