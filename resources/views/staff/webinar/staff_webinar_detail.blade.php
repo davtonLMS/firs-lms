@@ -49,7 +49,7 @@
 
                                     @if($webinar->date == date('Y-m-d'))
                                     <div class="mb-3">
-                                        <a class="btn btn-green font-12 px-4 btn-block" href="{{ $webinar->link }}" target="_blank" >Join Now</a>
+                                        <a class="btn btn-green font-12 px-4 btn-block" href="{{ url('webinar/register/'.$webinar->slug) }}" >Join Now</a>
                                     </div>
                                         @endif
                                 </div>

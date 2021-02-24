@@ -40,6 +40,7 @@ Route::middleware(['staff_route'])->group(function () {
     Route::get('sf/report', [SfReportController::class,'index']);
     Route::get('sf/webinar', [SfWebinarController::class,'index']);
     Route::get('webinar/details/{slug}', [SfWebinarController::class,'details']);
+    Route::get('webinar/register/{slug}', [SfWebinarController::class,'registerUser']);
     Route::get('sf/community', [CommunityController::class, 'index']);
 
     Route::get('sf/setting', [SfDashboardController::class,'setting']);

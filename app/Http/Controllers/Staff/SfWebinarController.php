@@ -4,23 +4,14 @@ namespace App\Http\Controllers\Staff;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
-//use App\Models\Company_staff;
-use App\Jobs\SendEmail;
-use App\Models\Course;
-use App\Models\Course_company;
-use App\Models\Course_request;
-use App\Models\Course_user;
-use App\Models\Department;
-use App\Models\Emailcontent;
-use App\Models\Mail;
-use App\Models\Role;
 use App\Models\Webinar;
+use App\Models\Webinar_attendee;
 use App\Models\Webinar_hr;
-use App\User;
-use Carbon\CarbonImmutable;
+use App\Models\Webinar_register;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Validator;
+use Illuminate\Support\Facades\Validator;
+
 class SfWebinarController extends Controller
 {
     /**
@@ -73,13 +64,51 @@ class SfWebinarController extends Controller
                 return redirect('sf/webinar')->with('error', $error_msg);
             }
 
-            $user_id = Auth::id();
-
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['webinar'] = Webinar::where('slug',$slug)->first();
 
             return view('staff.webinar.staff_webinar_detail')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function registerUser(Request $request, $slug)
+    {
+        try {
+
+            $validator = Validator::make(['webinar_slug' => $slug], [
+                'webinar_slug' => 'required|string|exists:webinar,slug'
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",",$validator->messages()->all());
+                return redirect('sf/webinar')->with('error', $error_msg);
+            }
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $webinar = Webinar::where('slug',$slug)->first();
+
+            $attendee = new  Webinar_attendee();
+            $attendee->company_id = $company->id;
+            $attendee->webinar_id = $webinar->id;
+            $attendee->user_id = Auth::id();
+            $attendee->save();
+
+            $reg = new  Webinar_register();
+            $reg->company_id = $company->id;
+            $reg->webinar_id = $webinar->id;
+            $reg->user_id = Auth::id();
+            $reg->registered_date = date('Y-m-d H:i:s');
+            $reg->save();
+
+
+            //redirect users
+            return redirect()->to($webinar->link);
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
