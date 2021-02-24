@@ -406,6 +406,10 @@ class SfCourseController extends Controller
             $certificate_user->path = $certificate_path;
             $certificate_user->save();
 
+
+            //send certificate pdf to user email
+
+
             return redirect('sf/course')->with('success','course submitted successfully!');
         } catch (\Exception $e){
             throw new PageException($e);

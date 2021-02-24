@@ -36,7 +36,7 @@
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Company’s  Profile</p>
-                                        <p class="font-13">This place would contain a description of your organization at a glance  </p>
+                                        <p class="font-13">This place would contain a description of your organization at a glance.</p>
                                     </div>
                                 </div>
                             </a>

@@ -33,7 +33,7 @@
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">My Profile</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This place would contain a description of your organization at a glance.</p>
                                     </div>
                                 </div>
                             </a>
@@ -47,7 +47,7 @@
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Notifications</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This gives you access to official information of all activities on the HR & Staff dashboard. </p>
                                     </div>
                                 </div>
                             </a>
@@ -61,7 +61,7 @@
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Manage Password</p>
-                                        <p class="font-13">Fermentum, et amet lectus non ultrices fringilla justo, volutpat. </p>
+                                        <p class="font-13">This allows you to save, recall and enter password if forgotten.</p>
                                     </div>
                                 </div>
                             </a>
