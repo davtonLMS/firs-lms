@@ -28,12 +28,17 @@ use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Quiz_result;
 use App\Models\Role;
+use App\Models\Scorm_log;
 use App\Models\Status;
 use App\User;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
+use Carbon\Carbon;
 use Carbon\CarbonImmutable;
+use DateTime;
+use DateTimeZone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use PhpParser\Node\Expr\AssignOp\Mod;
 
@@ -218,9 +223,6 @@ class SfCourseController extends Controller
             $this->data['scormlog_url'] = url('api/savescormlms');
 
             //get retake count
-
-
-
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');
             }
@@ -313,6 +315,204 @@ class SfCourseController extends Controller
             if(is_object($complete_status)){
                 return redirect('sf/course')->with('success','course submitted earlier!');
             }
+
+
+            $course_user = Course_user::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->first();
+
+            //check if course is mapped to a learning path
+            $learning_path_course = Learning_path_course::where('company_id', $company->id)
+                ->where('course_id',$course->id)
+                ->first();
+
+            if(is_object($learning_path_course)){
+                //check if user is mapped to this learning path
+                $learning_path_staff = Learning_path_staff::where('user_id',Auth::id())
+                    ->where('learning_path_id',$learning_path_course->learning_path_id)
+                    ->first();
+
+                if(is_object($learning_path_staff)){
+                    //save result into course_user
+
+                    if(!is_object($course_user)){
+                        $course_user = new Course_user();
+                        $course_user->company_id = $company->id;
+                        $course_user->course_id = $course->id;
+                        $course_user->user_id = Auth::id();
+                        $course_user->course_assignment_type_id = Course_assignment_type::getId('learning-path');
+                    }
+
+
+                    $course_user->learning_path_id = $learning_path_course->learning_path_id;
+                    $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
+                    $course_user->status_id = Status::getId('complete');
+                    $course_user->save();
+
+                } else {
+
+                    if(!is_object($course_user)){
+                        $course_user = new Course_user();
+                        $course_user->company_id = $company->id;
+                        $course_user->course_id = $course->id;
+                        $course_user->user_id = Auth::id();
+                    }
+
+                    $course_user->status_id = Status::getId('complete');
+                    $course_user->save();
+                }
+            } else {
+
+                if(!is_object($course_user)){
+                    $course_user = new Course_user();
+                    $course_user->company_id = $company->id;
+                    $course_user->course_id = $course->id;
+                    $course_user->user_id = Auth::id();
+                }
+
+                $course_user->status_id = Status::getId('complete');
+                $course_user->save();
+
+            }
+
+            //check
+            //generate certificate
+            //get certificate type
+            if(is_object($company->certificate)){
+                $certificate_type = $company->certificate;
+            } else {
+                $certificate_type = Certificate::where('slug','default')->first();
+            }
+
+            //load certificate
+
+            //check if file exists
+            $path = base_path('public/certs/');
+            $reference = $course_user->id.strtotime($course_user->created_at);
+            $file_name = $path.$reference.'.pdf';
+            $url = "https://davtonlms.com/certview/".$course_user->id;
+            $certificate_path = 'certs/'.$reference.'.pdf';
+            if(!is_file($file_name)){
+                PDF::loadFile($url)->save($file_name);
+                chmod($file_name,0777);
+            }
+            //generate pdf
+
+
+            //save pdf path in model
+            $certificate_user = new Certificate_user();
+            $certificate_user->company_id = $company->id;
+            $certificate_user->certificate_id = $certificate_type->id;
+            $certificate_user->course_id = $course->id;
+            $certificate_user->user_id = $course_user->user_id;
+            $certificate_user->path = $certificate_path;
+            $certificate_user->save();
+
+
+            //send certificate pdf to user email
+            $user = Auth::user();
+            //send email
+            $mail = new Mail;
+            $mail->subject = 'Certificate of Completion';
+            $mail->to = $user->email;
+
+            $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
+            $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
+            $message .= "Course: ".$course->name." <br>";
+
+
+            $mail->content = $message;
+            $mail->template = $file_name;
+            $mail->save();
+
+            SendAttachment::dispatch($mail);
+
+            return redirect('sf/course')->with('success','course submitted successfully!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+
+
+    public function completeScormCourse(Request $request, $slug )
+    {
+        try {
+
+            $validator = Validator::make(['slug' => $slug], [
+                'slug' => 'required|exists:course,slug',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+            $company = $request->tenant;
+            $course = Course::where('slug',$slug)->first();
+            $complete_id = Status::getId('complete');
+
+            //check if course has already been saved
+            $complete_status = Course_user::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->where('status_id',$complete_id)
+                ->first();
+
+            if(is_object($complete_status)){
+                return redirect('sf/course')->with('success','course submitted earlier!');
+            }
+
+            //get max score
+            $max_score_model = Scorm_log::where('course_id',$course->id)
+                ->where('user_id',Auth::id())
+                ->where('key','cmi.core.score.max')
+                ->orderBy('id','desc')
+                ->first();
+
+
+            if(is_object($max_score_model))
+            {
+                $total_mark_obtainable = $max_score_model->value;
+            }
+
+            //get user score
+            $user_score = Scorm_log::where('course_id',$course->id)
+                ->where('user_id',Auth::id())
+                ->where('key','cmi.core.score.raw')
+                ->max('value');
+
+
+            //get time spent
+            $time_spent = Scorm_log::where('course_id',$course->id)
+                ->where('user_id',Auth::id())
+                ->where('key','cmi.core.session_time')
+                ->get();
+
+            $unix_time = 0;
+            for($i=0; $i<count($time_spent); $i++)
+            {
+                $item = $time_spent[$i];
+
+                $comp_array = explode(':', $item->value);
+
+                $req_time = substr($comp_array[0], -2);
+                $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+
+                $unix_time += strtotime($newtime);
+            }
+
+            $formatted_time =  date('H:i:s', $unix_time);
+
+            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
+            $seconds_spent = (int)$dt->getTimestamp();
+
+
+            $result = new Quiz_result();
+            $result->course_id = $course->course_id;
+            $result->user_id = Auth::id();
+            $result->correct = $user_score;
+            $result->wrong = $total_mark_obtainable - $user_score;
+            $result->score = $user_score;
+            $result->total = $total_mark_obtainable;
+            $result->save();
 
 
             $course_user = Course_user::where('course_id', $course->id)

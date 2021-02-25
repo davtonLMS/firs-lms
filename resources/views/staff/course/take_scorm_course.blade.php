@@ -48,6 +48,12 @@
 
                         <div class="@if(isset($module_page) && $module_page == true) col-md-9 @else col-md-12 @endif">
                             <div class="px-1 mt-3">
+                                <div class="" style="float: right">
+                                    <a class="btn btn-green"
+                                       onclick="return confirm('Clicking this button means you have completed this course')" href="{{ url('sf/course/scormcomplete/'.$course->slug) }}">
+                                        <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
+                                    </a>
+                                </div>
                                 <div>
                                     <div class="">
                                         <iframe src="{{ $scorm_link }}"  width="100%" height="400"></iframe>
