@@ -175,6 +175,7 @@ class SfCourseController extends Controller
 
                 if(is_object($course_user)){
                     $course_user->progress_bar = 25;
+                    $course_user->status_id = Status::getId('incomplete');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
                 }
@@ -289,6 +290,7 @@ class SfCourseController extends Controller
 
                 if(is_object($course_user)){
                     $course_user->progress_bar = 25;
+                    $course_user->status_id = Status::getId('incomplete');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
                 }
@@ -417,6 +419,7 @@ class SfCourseController extends Controller
                     }
 
                     $course_user->completed_date = date('Y-m-d');
+                    $course_user->progress_bar = 100;
                     $course_user->learning_path_id = $learning_path_course->learning_path_id;
                     $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
                     $course_user->status_id = Status::getId('complete');
@@ -446,7 +449,7 @@ class SfCourseController extends Controller
                     $course_user->course_id = $course->id;
                     $course_user->user_id = Auth::id();
                 }
-
+                $course_user->progress_bar = 100;
                 $course_user->completed_date = date('Y-m-d');
                 $course_user->status_id = Status::getId('complete');
                 $course_user->save();
@@ -969,10 +972,32 @@ class SfCourseController extends Controller
     {
         try {
 
+            $course_id = $request->input('course_id');
+            //get number of quizzes attempted
+            $currentQuizAttempt = Quiz_result::where('user_id',Auth::id())
+                ->where('quiz_id',$request->input('quiz_id'))
+                ->count();
+
+            if($currentQuizAttempt == 0)
+            {
+                //this is the first quiz attempt, set progress bar to 75
+
+                $course_user = Course_user::where('course_id',$course_id)
+                    ->where('user_id',Auth::id())
+                    ->first();
+
+                if(is_object($course_user)){
+                    $course_user->progress_bar = 75;
+                    $course_user->status_id = Status::getId('incomplete');
+                    $course_user->save();
+                }
+
+            }
+
             $result = new Quiz_result();
 
             $result->quiz_id = $request->input('quiz_id');
-            $result->course_id = $request->input('course_id');
+            $result->course_id = $course_id;
             $result->module_id = $request->input('module_id');
             $result->topic_id = $request->input('topic_id');
             $result->user_id = Auth::id();
@@ -1020,6 +1045,7 @@ class SfCourseController extends Controller
 
                 if(is_object($course_user)){
                     $course_user->completed_date = date('Y-m-d');
+                    $course_user->progress_bar = 100;
                     $course_user->status_id = Status::getId('complete');
                     $course_user->save();
                 }
