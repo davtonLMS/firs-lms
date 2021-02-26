@@ -161,17 +161,16 @@
                                                     <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
                                                         <p class="mb-1">{{ $ass->course->name }}</p>
                                                         <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p>
-                                                        <div class="mb-2 row ">
-{{--                                                            <div class="col-lg-4 pt-1">--}}
-{{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}
-{{--                                                            </div>--}}
 
-{{--                                                            <div class="col-lg-7 pt-1">--}}
-{{--                                                                <div class="progress">--}}
-{{--                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: 20%;" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;20% Completed</div>--}}
-{{--                                                                </div>--}}
-{{--                                                            </div>--}}
+                                                        @if($ass->progress_bar > 0)
+                                                            <div class="mb-2 row ">
+                                                            <div class="col-lg-7 pt-1">
+                                                                <div class="progress">
+                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $ass->progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                </div>
+                                                            </div>
                                                         </div>
+                                                        @endif
                                                         <p class="font-12">{{ $ass->course->synopsis }}</p>
                                                     </div>
 

@@ -31,12 +31,15 @@
 {{--                        <div>--}}
 {{--                            <a class="btn btn-green" href="staff_quiz.html"><h6 class="my-0 font-weight-light font-14">Save Quiz</h6></a>--}}
 {{--                        </div>--}}
+
+                        @if($showCompleteBtn == true)
                         <div>
                             <a class="btn btn-green"
                                onclick="return confirm('Clicking this button means you have completed this course')" href="{{ url('sf/course/complete/'.$course->slug) }}">
                                 <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
                             </a>
                         </div>
+                        @endif
                     </div>
                     <div class="row">
 

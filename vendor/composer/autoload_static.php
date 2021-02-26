@@ -812,6 +812,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Models\\Access_user' => __DIR__ . '/../..' . '/app/Models/Access_user.php',
         'App\\Models\\Audits' => __DIR__ . '/../..' . '/app/Models/Audits.php',
         'App\\Models\\Blog' => __DIR__ . '/../..' . '/app/Models/Blog.php',
+        'App\\Models\\Blog_view' => __DIR__ . '/../..' . '/app/Models/Blog_view.php',
         'App\\Models\\Blogvideo' => __DIR__ . '/../..' . '/app/Models/Blogvideo.php',
         'App\\Models\\Card' => __DIR__ . '/../..' . '/app/Models/Card.php',
         'App\\Models\\Category' => __DIR__ . '/../..' . '/app/Models/Category.php',

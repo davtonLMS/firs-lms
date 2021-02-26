@@ -160,6 +160,35 @@ class SfCourseController extends Controller
 
             $this->data['course_id'] = $course->id;
 
+            //get number of views
+            $view_count = Course_view::where('user_id',Auth::id())
+                ->where('course_id',$course->id)
+                ->count();
+
+            if($view_count == 0 ){
+                //update course user
+                //this is the first time of taking course
+                //set progress bar to 25
+                $course_user = Course_user::where('course_id',$course->id)
+                    ->where('user_id',Auth::id())
+                    ->first();
+
+                if(is_object($course_user)){
+                    $course_user->progress_bar = 25;
+                    $course_user->start_date = date('Y-m-d');
+                    $course_user->save();
+                }
+            }
+
+            //check if course has any quiz
+            $hasQuiz = Quiz::where('course_id',$course->id)->count();
+
+            if($hasQuiz == 0 ){
+                $this->data['showCompleteBtn'] = true;
+            } else {
+                $this->data['showCompleteBtn'] = false;
+            }
+
 
             //log course view
             $course_view = new Course_view();
@@ -240,6 +269,31 @@ class SfCourseController extends Controller
             if(!is_object($course->scorm_type)){
                 return redirect("sf/course")->with('error','unknown scorm type');
             }
+
+            //
+
+
+
+            //get number of views
+            $view_count = Course_view::where('user_id',Auth::id())
+                ->where('course_id',$course->id)
+                ->count();
+
+            if($view_count == 0 ){
+                //update course user
+                //this is the first time of taking course
+                //set progress bar to 25
+                $course_user = Course_user::where('course_id',$course->id)
+                    ->where('user_id',Auth::id())
+                    ->first();
+
+                if(is_object($course_user)){
+                    $course_user->progress_bar = 25;
+                    $course_user->start_date = date('Y-m-d');
+                    $course_user->save();
+                }
+            }
+
 
             //get course modules
             $this->data['module_page'] = false;
@@ -432,8 +486,6 @@ class SfCourseController extends Controller
             throw new PageException($e);
         }
     }
-
-
 
     public function completeScormCourse(Request $request, $slug )
     {

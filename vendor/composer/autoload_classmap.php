@@ -92,6 +92,7 @@ return array(
     'App\\Models\\Access_user' => $baseDir . '/app/Models/Access_user.php',
     'App\\Models\\Audits' => $baseDir . '/app/Models/Audits.php',
     'App\\Models\\Blog' => $baseDir . '/app/Models/Blog.php',
+    'App\\Models\\Blog_view' => $baseDir . '/app/Models/Blog_view.php',
     'App\\Models\\Blogvideo' => $baseDir . '/app/Models/Blogvideo.php',
     'App\\Models\\Card' => $baseDir . '/app/Models/Card.php',
     'App\\Models\\Category' => $baseDir . '/app/Models/Category.php',

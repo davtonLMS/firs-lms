@@ -304,7 +304,6 @@ class CompanyController extends Controller
 
             $this->data['staffpage'] = 'yes';
 
-//            return view('admin.staff.staff')->with($this->data);
             return view('admin.company.c_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -314,7 +313,6 @@ class CompanyController extends Controller
     public function assignStaffGroupRaw(Request $request)
     {
         try {
-//            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $group_id = $request->input('group_id');
@@ -352,8 +350,6 @@ class CompanyController extends Controller
     public function assignStaffCourseRaw(Request $request)
     {
         try {
-//            dd($request->all());
-//            $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $company_id = $request->input('company_id');
@@ -374,6 +370,7 @@ class CompanyController extends Controller
             $course_user->user_id = $user_id;
             $course_user->course_id = $course_id;
             $course_user->company_id = $company_id;
+            $course_user->assigned_date = date('Y-m-d');
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $staff->department_id;
             $course_user->save();
