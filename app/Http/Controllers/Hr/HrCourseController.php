@@ -1672,6 +1672,13 @@ class HrCourseController extends Controller
                 ->has('course')
                 ->get();
 
+
+            //get staffs
+            $staff = Learning_path_staff::where('learning_path_id',$learning_path_id)
+                ->with('user')
+                ->has('user')
+                ->get();
+
             if(isset($_POST) && !empty($_POST))
             {
 
@@ -1686,11 +1693,37 @@ class HrCourseController extends Controller
                             ->where('learning_path_level_id',$level_id)->first();
 
                         if(!is_object($is_exist)){
+                            $course = Course::find($course_id);
+
+                            $courseName = "";
+                            if(is_object($course)){
+                                $courseName = $course->name;
+                            }
+
                             $level_course = new Learning_path_course();
                             $level_course->course_id = $course_id;
                             $level_course->learning_path_level_id = $level_id;
                             $level_course->learning_path_id = $learning_path_id;
                             $level_course->save();
+
+                            //send emails to all attached staffs attached to level
+                            foreach ($staff as $userStaff)
+                            {
+                                //send email
+                                $mail = new Mail;
+                                $mail->subject = 'Learning Path Course Assignment';
+                                $mail->to = $userStaff->email;
+                                $user_name =  $userStaff->firstname.' '.$userStaff->lastname;
+
+                                $msg = Emailcontent::getContent('add-path-course');
+                                $msg = str_replace('{{learningPath}}', $path->name, $msg);
+                                $msg = str_replace('{{userName}}', $user_name, $msg);
+                                $msg = str_replace('{{courseName}}', $courseName, $msg);
+                                $mail->content = $msg;
+                                $mail->save();
+
+                                SendEmail::dispatch($mail);
+                            }
                         }
 
                     }
@@ -1826,7 +1859,7 @@ class HrCourseController extends Controller
                 SendEmail::dispatch($mail);
 
                 //control email
-                controlEmail($mail);
+//                controlEmail($mail);
 
                 session(['success'=>'Staff added to learning path']);
             } else {

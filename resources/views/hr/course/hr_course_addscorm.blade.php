@@ -115,10 +115,15 @@
                                         <div class="px-3 py-2">
                                             <p class="weight-semi-bold">Set Course Parameters</p>
 
-
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
                                                     <input type="number" value="{{ $course->passmark ?? '' }}" class="form-control" placeholder="Set Passmark e.g 70" name="passmark" min="50" max="100">
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="col-sm-12">
+                                                    <input type="number" value="{{ $course->duration ?? '' }}" class="form-control" placeholder="Set Course Duration in days" name="duration" min="1" >
                                                 </div>
                                             </div>
 

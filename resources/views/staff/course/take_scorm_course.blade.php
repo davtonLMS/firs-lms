@@ -50,7 +50,8 @@
                             <div class="px-1 mt-3">
                                 <div class="" style="float: right">
                                     <a class="btn btn-green"
-                                       onclick="return confirm('Clicking this button means you have completed this course')" href="{{ url('sf/course/scormcomplete/'.$course->slug) }}">
+                                       onclick="return confirm('Clicking this button means you have completed this course')"
+                                       href="{{ url('sf/course/complete/'.$course->slug) }}">
                                         <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
                                     </a>
                                 </div>

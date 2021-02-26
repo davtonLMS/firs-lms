@@ -112,6 +112,7 @@ class CourseController extends Controller
                     $course->category_id = $request->input('category_id');
                     $course->synopsis = $request->input('synopsis');
                     $course->description = $request->input('description');
+                    $course->duration = $request->input('duration');
                     $course->retake = $request->input('retake');
                     $course->quiz_attempt = $request->input('quiz_attempt');
                     $course->passmark = $request->input('passmark');
@@ -222,6 +223,7 @@ class CourseController extends Controller
             $course->category_id = $request->input('category_id');
             $course->synopsis = $request->input('synopsis');
             $course->description = $request->input('description');
+            $course->duration = $request->input('duration');
             $course->retake = $request->input('retake');
             $course->quiz_attempt = $request->input('quiz_attempt');
             $course->passmark = $request->input('passmark');
@@ -293,6 +295,7 @@ class CourseController extends Controller
                 $course->slug = $slug;
                 $course->category_id = $request->input('category_id');
                 $course->description = $request->input('description');
+                $course->duration = $request->input('duration');
                 $course->retake = $request->input('retake');
                 $course->quiz_attempt = $request->input('quiz_attempt');
                 $course->passmark = $request->input('passmark');

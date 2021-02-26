@@ -98,12 +98,6 @@
 
                                             <div class="form-row px-1" id="departmentModalItems"></div>
 
-{{--                                            <div class="form-row mt-3">--}}
-{{--                                                <div class="form-group col-lg-10">--}}
-{{--                                                    <textarea name="description" class="form-control" placeholder="Add a course description (Max 500 characters)" rows="3">{{ $course->description ?? '' }}</textarea>--}}
-{{--                                                </div>--}}
-{{--                                            </div>--}}
-
                                         <div class="form-row mt-3">
                                             <div class="form-group col-lg-12">
                                                 <label>Synopsis</label>
@@ -129,6 +123,12 @@
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
                                                     <input type="number" class="form-control" placeholder="Set Passmark e.g 70" name="passmark" value="{{ $course->passmark ?? '' }}" min="50" max="100" required>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="col-sm-12">
+                                                    <input type="number" class="form-control" placeholder="Set Course Duration" value="{{ $course->duration ?? '' }}" name="duration" min="1" required>
                                                 </div>
                                             </div>
 

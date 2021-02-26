@@ -216,5 +216,20 @@ class EmailSeeder extends Seeder
             ]);
         }
 
+
+        $content = 'Hello {{userName}},<br><br>';
+        $content .= "You have just been added to a Learning Path on " . config('app.name') . ", see details below...<br><br>";
+        $content .= 'Learning Path: <b>{{learningPath}}</b><br>';
+        $content .= 'Course: <b>{{courseName}}</b><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','add-path-course')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Add Course To A Learning Path',
+                'slug' => 'add-path-course',
+                'content'=>$content,
+            ]);
+        }
+
     }
 }

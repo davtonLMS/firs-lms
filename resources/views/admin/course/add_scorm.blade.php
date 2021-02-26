@@ -128,6 +128,12 @@
 
                                             <div class="form-group row">
                                                 <div class="col-sm-12">
+                                                    <input type="number" class="form-control" placeholder="Set Course Duration in days" value="{{ $course->duration ?? '' }}" name="duration" min="1" required>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="col-sm-12">
                                                     <input type="number" class="form-control" placeholder="Set Course Retake e.g 3" value="{{ $course->retake ?? '' }}" name="retake" min="1" max="3" required>
                                                 </div>
                                             </div>
