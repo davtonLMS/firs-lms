@@ -911,9 +911,17 @@ class SfCourseController extends Controller
                 ->where('quiz_id',$quiz->id)
                 ->count();
 
+
+            $this->data['allowed_quiz_attempt'] = $course->quiz_attempt;
+            $this->data['quiz_attempt'] = $quiz_attempt;
+            $this->data['passmark']     = $course->passmark;
+
+            $this->data['url'] = 'sf/course/play/'.$course->slug;
+
             if($quiz_attempt == $course->quiz_attempt){
                 return redirect('sf/course/play/'.$course->slug)->with('success','Quiz attempt reached');
             }
+
             //get quiz
             $this->data['quiz_id'] = $quiz->id;
             $this->data['course_id'] = $quiz->course_id;

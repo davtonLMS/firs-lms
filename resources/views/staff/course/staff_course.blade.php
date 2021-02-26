@@ -211,6 +211,17 @@
                                                     <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
                                                         <p class="mb-1">{{ $sec->course->name }}</p>
                                                         <p class="text-muted small mb-1">Assigned {{ date('M Y',strtotime($sec->created_at)) }}</p>
+
+                                                        @if($sec->progress_bar > 0)
+                                                            <div class="mb-2 row ">
+                                                                <div class="col-lg-7 pt-1">
+                                                                    <div class="progress">
+                                                                        <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $ass->progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        @endif
+
                                                         <div class="mb-2 row ">
 {{--                                                            <div class="col-lg-4 pt-1">--}}
 {{--                                                                <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>--}}

@@ -47,7 +47,8 @@
 
                         <div class="text-center mx-auto">
                             <p class="result-show"></p>
-                            <a href="staff_report.html" class="btn btn-green py-1 font-12 px-4">View Report</a>
+                            <a href="#" id="retake" class="btn btn-dark mx-2 py-1 font-14 px-4"><i class="fa fa-redo mr-2"></i>Retake Quiz</a>
+                            <a href="{{ url($url) }}" class="btn btn-green mx-2 py-1 font-14 px-4"><i class="fa fa-file-alt mr-2"></i> Back To Course</a>
                         </div>
 
                     </div>

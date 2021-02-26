@@ -28,11 +28,24 @@
                                     <div class="p-4">
                                         <h5>{{ $course->name }} </h5>
                                         <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($course->updated_at)) }}</p>
+
                                         <div class="mb-2">
-{{--                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
-                                            <img src="{{ asset('img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
-{{--                                            <span class="text-muted small">(12048 views)</span>--}}
+
+                                            <?php
+                                            if(is_object($course->course_rating))
+                                            {
+                                                $rating = $course->course_rating->avg('rate');
+                                                $rating = is_null($rating) ? 0 : $rating;
+                                                $ratingImg = 'img/star'.$rating.'.png';
+                                            } else {
+                                                $ratingImg = '';
+                                            }
+                                            ?>
+                                            @if($ratingImg != '')
+                                                <img src="{{ asset($ratingImg) }}"  alt="rating" class="img-fluid mx-2"/>
+                                            @endif
                                         </div>
+
                                         <p class="font-12">{{ $course->synopsis }}</p>
                                     </div>
                                 </div>

@@ -73,9 +73,9 @@
                         <div class="px-3 pt-2 pb-2 position-relative">
                             <h2 class="text-white font-weight-bold">{{ $incomplete_courses }}</h2>
                             <p class="weight-semi-bold font-35 text-white mb-0">Uncompleted Courses</p>
-                            <p class="mb-0 text-white--dim">You have 0 uncompleted courses.</p>
+                            <p class="mb-0 text-white--dim">You have {{ $incomplete_courses }} uncompleted courses.</p>
                             <img src="{{ asset('staff/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
-                            <button class="btn btn-white mt-1 font-12 py-1">View Reports</button>
+                            <a href="{{ url('sf/report') }}" class="btn btn-white mt-1 font-12 py-1">View Reports</a>
                         </div>
                     </div>
                 </a>
