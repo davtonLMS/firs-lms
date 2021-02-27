@@ -17,7 +17,9 @@
     <!-- Font Awesome JS -->
     <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/solid.js" integrity="sha384-tzzSw1/Vo+0N5UhStP3bvwWPq+uvzCMfrN1fEFe+xBmv1C/AtVX5K0uZtmcHitFZ" crossorigin="anonymous"></script>
     <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/fontawesome.js" integrity="sha384-6OIrr52G08NpOFSZdxxz1xdNSndlD4vdcf/q2myIUVO0VsqaGHJsB0RaBE01VTOY" crossorigin="anonymous"></script>
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
+{{--    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">--}}
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
+
     <style type="text/css">
         .collapsible-link::before {
             content: '';
@@ -112,9 +114,12 @@
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>
 <script src="{{ asset('staff/js/utility.js') }}"></script>
-<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
+{{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
 {{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
+
+<script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
+<script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
 
 <script>
     new Chart(document.getElementById("chartjs-2"), {
@@ -147,24 +152,6 @@
 
 </script>
 <script>
-    // var barChartData = {
-    //     // labels: ['Completed', 'Incomplete'],
-    //     datasets: [{
-    //         label: 'Completed Courses',
-    //         backgroundColor: "#20A354",
-    //         borderColor: "#20A354",
-    //         borderWidth: 5,
-    //         data: [3]
-    //     }, {
-    //         label: 'Incomplete Courses',
-    //         backgroundColor: "#E5E5E5",
-    //         borderColor: "#E5E5E5",
-    //         borderWidth: 5,
-    //         data: [7]
-    //     }]
-    //
-    // };
-
     var ctx = document.getElementById('overall_data');
 
     new Chart(ctx, {
@@ -196,7 +183,6 @@
                     },
         },
     });
-
 </script>
 
 <script>
@@ -650,13 +636,15 @@
 
     $(document).ready( function () {
 
-        $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-        $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        $('.inputdatepicker').datepick({dateFormat: 'yyyy-mm-dd'});
+
+        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
 
         // Event listener to the two range filtering inputs to redraw on input
-        $('#min, #max').change(function () {
-            table.draw();
-        });
+        // $('#min, #max').change(function () {
+        //     table.draw();
+        // });
 
 
         // if ($("#progress_data").length) {

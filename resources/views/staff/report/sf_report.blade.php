@@ -31,13 +31,13 @@
                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                             <form id="filters-area" class="row justify-content-end">
                                 <div class="col-md-4 col-sm-6 mb-3">
-                                    <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                    <input required name="fromDate" class="inputdatepicker timepicker w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                 </div>
                                 <div class="col-md-4 col-sm-6 mb-3">
-                                    <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                    <input required name="toDate" class="inputdatepicker timepicker datetimepicker w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                 </div>
                                 <div class="col-md-3 col-sm-6 mb-3">
-                                    <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
+                                    <button type="submit" class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
                                 </div>
                             </form>
                         </div>
@@ -82,21 +82,32 @@
 
                 <div>
                     <div class="row mt-3">
-                        <div class="col-lg-7 my-3">
+                        <div class="col-lg-12 my-3">
                             <div class="row h-100">
-                                <div class="col-lg-6 my-2">
+                                <div class="col-lg-4 my-2">
                                     <div class="report-card py-3">
                                         <h6 class="mb-2 font-18">Most Active Day</h6>
-                                        <h1 class="font-weight-900 font-60 text_primary">Thurs</h1>
+                                        @if(is_object($most_active))
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ date('D', strtotime($most_active->created_at)) }}</h1>
+                                        @endif
                                         <p class="font-12 text-dim mb-0 font-weight-light">
                                             This place would contain explaination of the what this card shows.
                                         </p>
                                     </div>
                                 </div>
-                                <div class="col-lg-6 my-2">
+                                <div class="col-lg-4 my-2">
                                     <div class="report-card py-3">
                                         <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
-                                        <h1 class="font-weight-900 font-60 text_primary">54Hrs</h1>
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ $learning_hours  }} Mins</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            This place would contain explaination of the what this card shows.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Average Procrastination</h6>
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
                                             This place would contain explaination of the what this card shows.
                                         </p>
@@ -106,15 +117,20 @@
 
                         </div>
 
+                        @if(234==2)
                         <div class="col-lg-5 my-3 py-2">
                             <div class="row h-100">
                                 <div class="col-lg-12">
                                     <div class="px-3 report-card h-100">
                                         <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>
 
-                                        <div class="el-chart-w">
-                                            <div class="el-chart-w">
-                                                <canvas height="183" id="procastination" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
+                                        <div class="col-lg-6 my-2">
+                                            <div class="report-card py-3">
+                                                <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
+                                                <h1 class="font-weight-900 font-45 text_primary">{{ $learning_hours  }} Mins</h1>
+                                                <p class="font-12 text-dim mb-0 font-weight-light">
+                                                    This place would contain explaination of the what this card shows.
+                                                </p>
                                             </div>
                                         </div>
 
@@ -126,6 +142,7 @@
                             </div>
 
                         </div>
+                            @endif
                     </div>
                 </div>
             </div>

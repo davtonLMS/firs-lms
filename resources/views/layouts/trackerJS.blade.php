@@ -1,15 +1,15 @@
 <script>
     var timer;
     var timerStart;
-    var timeSpentOnSite = getTimeSpentOnSite();
+    // var timeSpentOnSite = getTimeSpentOnSite();
     var timeSpentOnSiteCookie = getTimeSpentOnSiteCookie();
 
-    function getTimeSpentOnSite(){
-        timeSpentOnSite = parseInt(localStorage.getItem('dlms_tspsite'));
-        // timeSpentOnSite = parseInt(getCookie('dlms_tspsite'));
-        timeSpentOnSite = isNaN(timeSpentOnSite) ? 0 : timeSpentOnSite;
-        return timeSpentOnSite;
-    }
+    // function getTimeSpentOnSite(){
+    //     timeSpentOnSite = parseInt(localStorage.getItem('dlms_tspsite'));
+    //     // timeSpentOnSite = parseInt(getCookie('dlms_tspsite'));
+    //     timeSpentOnSite = isNaN(timeSpentOnSite) ? 0 : timeSpentOnSite;
+    //     return timeSpentOnSite;
+    // }
 
     function getTimeSpentOnSiteCookie(){
         // timeSpentOnSite = parseInt(localStorage.getItem('dlms_tspsite'));
@@ -21,19 +21,19 @@
     function startCounting(){
         timerStart = Date.now();
         timer = setInterval(function(){
-            timeSpentOnSite = getTimeSpentOnSite()+(Date.now()-timerStart) / 1000;
+            // timeSpentOnSite = getTimeSpentOnSite()+(Date.now()-timerStart) / 1000;
             timeSpentOnSiteCookie = getTimeSpentOnSiteCookie()+(Date.now()-timerStart) / 1000;
 
-            seconds = parseInt(timeSpentOnSite);
+            // seconds = parseInt(timeSpentOnSite);
             secondsCookie = parseInt(timeSpentOnSiteCookie);
 
-            localStorage.setItem('dlms_tspsite',timeSpentOnSite);
+            // localStorage.setItem('dlms_tspsite',timeSpentOnSite);
             setCookie('dlms_tspsite',timeSpentOnSiteCookie);
 
             timerStart = parseInt(Date.now());
 
-            console.log("Local Storage: " + seconds);
-            console.log("Cookie: " + secondsCookie);
+            // console.log("Local Storage: " + seconds);
+            // console.log("Cookie: " + secondsCookie);
         },1000);
     }
     startCounting();

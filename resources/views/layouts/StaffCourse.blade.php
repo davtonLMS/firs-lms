@@ -354,4 +354,5 @@
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')
+@include('layouts.courseTrackerJS')
 </html>

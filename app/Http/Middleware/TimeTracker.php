@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Course_tracker;
 use App\Models\Time_tracker;
 use Closure;
 use Illuminate\Support\Facades\Auth;
@@ -33,6 +34,25 @@ class TimeTracker
             echo  "<script>
                     function eraseTrackingCookie() {
                             document.cookie = ' dlms_tspsite =; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+                        }
+                        eraseTrackingCookie()
+               </script>";
+
+        }
+
+        if(isset($_COOKIE['cstrck']))
+        {
+            $timespent = $_COOKIE['cstrck'];
+
+            //log cookie
+            $time_tracker = new Course_tracker();
+            $time_tracker->user_id = Auth::id();
+            $time_tracker->timespent = $timespent;
+            $time_tracker->save();
+
+            echo  "<script>
+                    function eraseTrackingCookie() {
+                            document.cookie = ' cstrck =; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
                         }
                         eraseTrackingCookie()
                </script>";
