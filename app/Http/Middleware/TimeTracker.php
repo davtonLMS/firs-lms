@@ -30,9 +30,13 @@ class TimeTracker
             $time_tracker->timespent = $timespent;
             $time_tracker->save();
 
-            $blank = setcookie('dlms_tspsite', '', time() - 3600);
+            echo  "<script>
+                    function eraseTrackingCookie() {
+                            document.cookie = ' dlms_tspsite =; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+                        }
+                        eraseTrackingCookie()
+               </script>";
 
-//            unset($_COOKIE['dlms_tspsite']);
         }
 
 
