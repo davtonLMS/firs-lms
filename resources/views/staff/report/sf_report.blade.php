@@ -1,4 +1,4 @@
-@extends('layouts.StaffCourse')
+@extends('layouts.StaffReport')
 @section('content')
     <!-- Page Content 1 1-->
     <div id="content">
@@ -52,16 +52,6 @@
                                         <canvas height="183" id="overall_data" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
                                     </div>
                                 </div>
-
-{{--                                <div class="row mb-2 mt-5 captions">--}}
-{{--                                    <div class="col-lg-6 text-center position-relative px-lg-1">--}}
-{{--                                        <p class="font-14 mb-0 green ml-3">Completed Courses</p>--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="col-lg-6 text-center position-relative px-lg-1">--}}
-{{--                                        <p class="font-14 mb-0 grey ml-3">Uncompleted Courses</p>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
                             </div>
                         </div>
 
@@ -72,7 +62,7 @@
                                 <div class="el-chart-w">
                                     <canvas height="160" id="progress_data" width="160"></canvas>
                                     <div class="inside-donut-chart-label">
-                                        <strong>142</strong><span>Total Orders</span>
+                                        <strong>{{ $totalQuizQuestion }}</strong><span>Questions</span>
                                     </div>
                                 </div>
 

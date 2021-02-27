@@ -67,6 +67,13 @@ class SfCourseController extends Controller
     {
         try {
 
+
+//            $mm = $request->cookie("dlms_tspsite");
+//            echo $mm;
+//            print_r($_COOKIE);
+//            dd($_COOKIE["dlms_tspsite"]);
+//            exit;
+
             $user_id = Auth::id();
 
             $this->data['company'] = $company = $request->tenant;
@@ -101,6 +108,7 @@ class SfCourseController extends Controller
 
 
             $this->data['staff_course_page'] = 'yes';
+            $this->data['timeSpent'] = 'yes';
 
 
             return view('staff.course.staff_course')->with($this->data);

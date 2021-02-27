@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/',  [LoginController::class, 'login']);
 //HR ROUTES
-Route::middleware(['hr_route','company_role'])->group(function () {
+Route::middleware(['hr_route','company_role','timespent_tracker'])->group(function () {
     Route::get('home',  [HrDashboardController::class, 'index']);
 
     Route::get('hr',  [HrDashboardController::class, 'index']);

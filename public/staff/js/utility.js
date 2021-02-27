@@ -345,67 +345,6 @@ $(document).ready(function () {
 
     }
 
-    //    if ($("#progress_data").length) {
-    //        var ctx = document.getElementById("progress_data");
-    //        var myChart = new Chart(ctx, {
-    //            type: 'doughnut'
-    //            , data: {
-    //                labels: ["Correct Answers", "Wrong Answers"]
-    //                , datasets: [{
-    //                    backgroundColor: [
-    //                        "#20A354"
-    //                        , "#E5E5E5"
-    //                    ]
-    //                    , data: [70, 19]
-    //                }]
-    //            }
-    //            , option: {
-    //                legend: {
-    //                    display: false,
-    //                    position: 'bottom'
-    //                }
-    //                , animation: {
-    //                    animateScale: true
-    //                }
-    //                , cutoutPercentage: 80
-    //            }
-    //        });
-    //    }
-
-
-    if ($("#progress_data").length) {
-        var progress_data = $("#progress_data");
-
-        // donut chart data
-        var data = {
-            labels: ["Correct Answers", "Wrong Answers"],
-            datasets: [{
-                data: [300, 70],
-                backgroundColor: [`#${color}`,"#E5E5E5"],
-                hoverBackgroundColor: [`#${color}`, "#EFEFEF"],
-                borderWidth: 0
-            }]
-        };
-
-        // -----------------
-        // init donut chart
-        // -----------------
-        new Chart(progress_data, {
-            type: 'doughnut',
-            data: data,
-            options: {
-                legend: {
-                    display: false
-                },
-                animation: {
-                    animateScale: true
-                },
-                cutoutPercentage: 80
-            }
-        });
-    }
-
-
     if ($('.popular').length) {
         $('.popular').slick({
             slidesToShow: 5
@@ -491,7 +430,6 @@ if ($('.dropzone').length) {
     };
 }
 
-
 var substringMatcher = function(strs) {
     return function findMatches(q, cb) {
         var matches, substringRegex;
@@ -537,8 +475,6 @@ if($('.typeahead').length){
         });
 }
 
-
-
 if($('.file_name').length){
     $('input[type="file"]').change(function(e){
         var fileName = e.target.files[0].name;
@@ -569,7 +505,6 @@ function setQuestion() {
             $('#multi_choice').show()
     }
 }
-
 
 function readURL(input) {
     if (input.files && input.files[0]) {
@@ -1316,7 +1251,6 @@ $(function () {
         }, 1500);
     });
 });
-
 $(function () {
     $('.loadReply').hide();
     replen = $('.card--dashboard').length

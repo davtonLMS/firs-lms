@@ -67,6 +67,7 @@ return array(
     'App\\Http\\Middleware\\RedirectIfAuthenticated' => $baseDir . '/app/Http/Middleware/RedirectIfAuthenticated.php',
     'App\\Http\\Middleware\\RolesAuth' => $baseDir . '/app/Http/Middleware/RolesAuth.php',
     'App\\Http\\Middleware\\StaffRoute' => $baseDir . '/app/Http/Middleware/StaffRoute.php',
+    'App\\Http\\Middleware\\TimeTracker' => $baseDir . '/app/Http/Middleware/TimeTracker.php',
     'App\\Http\\Middleware\\TrimStrings' => $baseDir . '/app/Http/Middleware/TrimStrings.php',
     'App\\Http\\Middleware\\TrustHosts' => $baseDir . '/app/Http/Middleware/TrustHosts.php',
     'App\\Http\\Middleware\\TrustProxies' => $baseDir . '/app/Http/Middleware/TrustProxies.php',

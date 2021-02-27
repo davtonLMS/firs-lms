@@ -70,6 +70,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role' => \App\Http\Middleware\RolesAuth::class,
         'company_role' => \App\Http\Middleware\CompanyRolesAuth::class,
+        'timespent_tracker' => \App\Http\Middleware\TimeTracker::class,
         'hr_route' => \App\Http\Middleware\HrRoute::class,
         'staff_route' => \App\Http\Middleware\StaffRoute::class,
         'check_subscription' => \App\Http\Middleware\CheckSubscription::class,

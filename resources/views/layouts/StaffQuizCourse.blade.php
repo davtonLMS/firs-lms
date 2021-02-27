@@ -109,4 +109,5 @@
 
 </body>
 @include('layouts.notify')
+@include('layouts.trackerJS')
 </html>

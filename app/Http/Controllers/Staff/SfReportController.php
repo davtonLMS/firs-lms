@@ -6,6 +6,9 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Course_user;
+use App\Models\Quiz;
+use App\Models\Quiz_result;
+use App\Models\Status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -37,6 +40,41 @@ class SfReportController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)->has('course')->get();
+
+
+            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('status_id',Status::getId('complete'))
+                ->count();
+
+
+            $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('status_id',Status::getId('incomplete'))
+                ->count();
+
+
+            //get total quiz questions
+            $quiz_questions = Quiz_result::where('user_id',$user_id)
+                ->whereNotNull('quiz_id')
+                ->groupBy(['quiz_id','user_id'])
+                ->orderBy('id','desc')
+                ->get();
+
+            $totalQuizQuestion = 0;
+            $totalCorrectQuizQuestion = 0;
+            $totalWrongQuizQuestion = 0;
+            if(is_object($quiz_questions)){
+                foreach ($quiz_questions as $qq){
+                    $totalQuizQuestion += $qq->total;
+                    $totalCorrectQuizQuestion += $qq->correct;
+                    $totalWrongQuizQuestion += $qq->wrong;
+                }
+            }
+
+            $this->data['totalQuizQuestion'] = $totalQuizQuestion;
+            $this->data['totalCorrectQuizQuestion'] = $totalCorrectQuizQuestion;
+            $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
 
             return view('staff.report.sf_report')->with($this->data);
         } catch (\Exception $e){

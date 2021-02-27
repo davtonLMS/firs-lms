@@ -787,6 +787,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Http\\Middleware\\RedirectIfAuthenticated' => __DIR__ . '/../..' . '/app/Http/Middleware/RedirectIfAuthenticated.php',
         'App\\Http\\Middleware\\RolesAuth' => __DIR__ . '/../..' . '/app/Http/Middleware/RolesAuth.php',
         'App\\Http\\Middleware\\StaffRoute' => __DIR__ . '/../..' . '/app/Http/Middleware/StaffRoute.php',
+        'App\\Http\\Middleware\\TimeTracker' => __DIR__ . '/../..' . '/app/Http/Middleware/TimeTracker.php',
         'App\\Http\\Middleware\\TrimStrings' => __DIR__ . '/../..' . '/app/Http/Middleware/TrimStrings.php',
         'App\\Http\\Middleware\\TrustHosts' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustHosts.php',
         'App\\Http\\Middleware\\TrustProxies' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustProxies.php',
