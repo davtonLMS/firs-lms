@@ -16,6 +16,7 @@ class CreateTimeTrackerTable extends Migration
         Schema::create('time_tracker', function (Blueprint $table) {
             $table->id();
             $table->integer('company_id')->nullable();
+            $table->integer('department_id')->nullable();
             $table->integer('user_id');
             $table->integer('timespent');
             $table->timestamps();

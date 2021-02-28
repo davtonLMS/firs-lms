@@ -16,6 +16,8 @@ class CreateQuizResultsTable extends Migration
         Schema::create('quiz_result', function (Blueprint $table) {
             $table->id();
             $table->integer('quiz_id');
+            $table->integer('company_id')->nullable();
+            $table->integer('department_id')->nullable();
             $table->integer('course_id')->nullable();
             $table->integer('user_id');
             $table->integer('correct')->nullable();

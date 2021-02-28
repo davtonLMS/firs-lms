@@ -145,12 +145,8 @@
             }
         }
     });
-
-
-
-
-
 </script>
+
 <script>
     var ctx = document.getElementById('overall_data');
 
@@ -186,7 +182,6 @@
 </script>
 
 <script>
-
     $(document).ready(function () {
         var color = "20A354"
         document.documentElement.style.setProperty('--theme-color', `#${color}`);
@@ -637,51 +632,6 @@
     $(document).ready( function () {
 
         $('.inputdatepicker').datepick({dateFormat: 'yyyy-mm-dd'});
-
-        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
-        // Event listener to the two range filtering inputs to redraw on input
-        // $('#min, #max').change(function () {
-        //     table.draw();
-        // });
-
-
-        // if ($("#progress_data").length) {
-        //     var progress_data = $("#progress_data");
-        //     var progress_data = document.getElementById('progress_data');
-        //
-        //     // donut chart data
-        //     var data = {
-        //         labels: ["Correct Answerlos", "Wrong Answerlos"],
-        //         datasets: [{
-        //             data: [24, 70],
-        //             backgroundColor: [`#${color}`,"#E5E5E5"],
-        //             hoverBackgroundColor: [`#${color}`, "#EFEFEF"],
-        //             borderWidth: 0
-        //         }]
-        //     };
-
-            // -----------------
-            // init donut chart
-            // -----------------
-            // new Chart(progress_data, {
-            //     type: 'doughnut',
-            //     data: data,
-            //     options: {
-            //         legend: {
-            //             display: false
-            //         },
-            //         animation: {
-            //             animateScale: true
-            //         },
-            //         cutoutPercentage: 80
-            //     }
-            // });
-            //
-            //
-            // console.log()
-        // }
 
     });
 </script>

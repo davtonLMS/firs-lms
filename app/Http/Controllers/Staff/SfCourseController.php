@@ -1016,6 +1016,8 @@ class SfCourseController extends Controller
             $result->course_id = $course_id;
             $result->module_id = $request->input('module_id');
             $result->topic_id = $request->input('topic_id');
+            $result->company_id = Auth::user()->company_id;
+            $result->department_id = Auth::user()->department_id;
             $result->user_id = Auth::id();
             $result->correct = $request->input('score');
             $result->wrong = $request->input('wrong');

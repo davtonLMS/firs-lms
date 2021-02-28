@@ -86,19 +86,9 @@ class SfReportController extends Controller
                 $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
 
 
-                //get most active day
-//                $currentDateTime = Carbon::now();
-//                $newDateTime = Carbon::now()->subDays(7);
-//                $monthAgo = Carbon::now()->subDays(30);
-//
-//                $endDate = $currentDateTime->format('Y-m-d');
-//                $startDate = $newDateTime->format('Y-m-d');
-//                $monthAgoDate = $monthAgo->format('Y-m-d');
-
                 $active_log = DB::table('time_tracker')
                     ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
                     ->where('user_id',Auth::id())
-//                    ->whereBetween('created_at',[$startDate, $endDate])
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->groupByRaw(DB::raw("DAY(`created_at`)"))
                     ->orderBy('user_timespent','desc')

@@ -46,6 +46,9 @@ class TimeTracker
 
             //log cookie
             $time_tracker = new Course_tracker();
+            $time_tracker->company_id = Auth::user()->company_id;
+            $time_tracker->department_id = Auth::user()->department_id;
+//            $time_tracker->course_id = Auth::user()->department_id;
             $time_tracker->user_id = Auth::id();
             $time_tracker->timespent = $timespent;
             $time_tracker->save();

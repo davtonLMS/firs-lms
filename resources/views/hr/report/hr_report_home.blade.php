@@ -1,4 +1,4 @@
-@extends('layouts.Hr')
+@extends('layouts.HrReport')
 @section('content')
     <!-- Page Content  -->
     <div id="content">
@@ -21,22 +21,17 @@
                             REPORTS</p>
                     </div>
 
-                    <div class="col-lg-3 px-0 my-">
-                        <input type="text" class="typeahead form-control form-border-default bg-trans" placeholder="Search Course, department, learning group and staff name" />
-                    </div>
+{{--                    <div class="col-lg-3 px-0 my-">--}}
+{{--                        <input type="text" class="typeahead form-control form-border-default bg-trans" placeholder="Search Course, department, learning group and staff name" />--}}
+{{--                    </div>--}}
 
                     <div class="col px-0 text-right">
-                        <select class="col-lg-3 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
-                            <option disabled selected>All Courses</option>
-                            <option value="Filter">Filter</option>
-                            <option value="WY">Wyoming</option>
-                            <optgroup label="Pacific Time Zone">
-                                <option value="CA">California</option>
-                                <option value="NV">Nevada</option>
-                                <option value="OR">Oregon</option>
-                                <option value="WA">Washington</option>
-                            </optgroup>
-                        </select>
+{{--                        <select class="col-lg-3 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">--}}
+{{--                            <option disabled selected>All Courses</option>--}}
+{{--                            @foreach($company_courses as $cco)--}}
+{{--                            <option value="{{ $cco->course_id }}">{{ $cco->course->name }}</option>--}}
+{{--                            @endforeach--}}
+{{--                        </select>--}}
 
                         <button class="btn btn-green px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Excel</button>
                         <button class="btn btn-red px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">PDF</button>
@@ -46,21 +41,41 @@
 
                 <div class="card--dashboard">
                     <div class="d-flex border-bottom px-2">
-                        <div class="col-lg-3">
-                            <h6 class="text-green my-3 weight-semi-bold text-uppercase">Company Report</h6>
-                        </div>
+{{--                        <div class="col-lg-3">--}}
+{{--                            <h6 class="text-green my-3 weight-semi-bold text-uppercase">Company Report</h6>--}}
+{{--                        </div>--}}
 
-                        <div class="col-lg-9 mt-2">
+                        <div class="col-lg-12 mt-2">
                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                             <form id="filters-area" class="row justify-content-end">
-                                <div class="col-md-4 col-sm-6 mb-3">
-                                    <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                <div class="col-md-2 col-sm-6 mb-3">
+                                    <input name="fromDate" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
                                 </div>
-                                <div class="col-md-4 col-sm-6 mb-3">
-                                    <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                <div class="col-md-2 col-sm-6 mb-3">
+                                    <input name="toDate" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
                                 </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <select name="cid" class="custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
+                                        <option disabled selected>All Courses</option>
+                                        @foreach($company_courses as $cco)
+                                            <option value="{{ $cco->course_id }}">{{ $cco->course->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <select name="did" class="custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
+                                        <option disabled selected>All Departments</option>
+                                        @foreach($departments as $dept)
+                                            <option value="{{ $dept->id }}">{{ $dept->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+
                                 <div class="col-md-3 col-sm-6 mb-3">
-                                    <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
+                                    <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px">
+                                        <i class="fa fa-search mr-1"></i> Filter</button>
                                 </div>
                             </form>
                         </div>
@@ -95,7 +110,7 @@
                                 <div class="el-chart-w">
                                     <canvas height="160" id="progress_data" width="160"></canvas>
                                     <div class="inside-donut-chart-label">
-                                        <strong>142</strong><span>Total Orders</span>
+                                        <strong>{{ $totalQuizQuestion }}</strong><span>Total Questions</span>
                                     </div>
                                 </div>
 
@@ -152,9 +167,9 @@
 
                 <div>
                     <div class="row mt-3">
-                        <div class="col-lg-8 my-3">
+                        <div class="col-lg-12 my-3">
                             <div class="row h-100">
-                                <div class="col-lg-4 col-md-6 my-2">
+                                <div class="col-lg-3 col-md-6 my-2">
                                     <div class="report-card py-3 h-100">
                                         <h6 class="mb-2 font-18">Status</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">
@@ -169,7 +184,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <div class="col-lg-4 col-md-6 my-2">
+                                <div class="col-lg-3 col-md-6 my-2">
                                     <div class="report-card py-3 h-100">
                                         <h6 class="mb-2 font-18">Subscription Plan</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">
@@ -182,7 +197,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                <div class="col-lg-4 col-md-6 my-2">
+                                <div class="col-lg-3 col-md-6 my-2">
                                     <div class="report-card py-3 h-100">
                                         <h6 class="mb-2 font-18">Due Date</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">
@@ -195,6 +210,16 @@
                                         </p>
                                     </div>
                                 </div>
+                                <div class="col-lg-3 col-md-6 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Average Procrastination</h6>
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            This place would contain explaination of the what this card shows.
+                                        </p>
+                                    </div>
+                                </div>
+
                                 <div class="col-lg-4 col-md-6 my-2">
                                     <div class="report-card py-3 h-100">
                                         <h6 class="mb-2 font-18">Active Users</h6>
@@ -228,21 +253,26 @@
 
                         <div class="col-lg-4 my-3 py-2">
                             <div class="row h-100">
-                                <div class="col-lg-12">
-                                    <div class="px-3 report-card h-100">
-                                        <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>
+{{--                                <div class="col-lg-12">--}}
+{{--                                    <div class="px-3 report-card h-100">--}}
+{{--                                        <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>--}}
 
-                                        <div class="el-chart-w">
-                                            <div class="el-chart-w">
-                                                <canvas height="183" id="procastination" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
-                                            </div>
-                                        </div>
+{{--                                        <div class="el-chart-w">--}}
+{{--                                            <div class="el-chart-w">--}}
+{{--                                                <canvas height="183" id="procastination" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
 
-                                        <h6 class="mt-4 font-25 text_primary font-weight-600">Average 21 days</h6>
-                                        <p class="text-dim font-13 font-weight-light mb-0">This place would contain explaination of the what this card shows Bla bla bla.</p>
+{{--                                        <h6 class="mt-4 font-25 text_primary font-weight-600">Average 21 days</h6>--}}
+{{--                                        <p class="text-dim font-13 font-weight-light mb-0">This place would contain explaination of the what this card shows Bla bla bla.</p>--}}
 
-                                    </div>
-                                </div>
+{{--                                    </div>--}}
+{{--                                </div>--}}
+
+
+
+
+
                             </div>
 
                         </div>
