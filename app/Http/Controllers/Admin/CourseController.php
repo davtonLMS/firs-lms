@@ -574,19 +574,7 @@ class CourseController extends Controller
         }
     }
 
-    public function report(Request $request, $course_id)
-    {
-        try
-        {
-            $this->data['title'] = 'Course Preview';
 
-            $this->data['course_report_page'] = 'yes';
-
-            return view('admin.course.course_report')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
-    }
 
     public function modules(Request $request, $course_id)
     {

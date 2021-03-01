@@ -373,37 +373,37 @@ $(document).ready(function () {
     //    }
 
 
-    if ($("#progress_data").length) {
-        var progress_data = $("#progress_data");
-
-        // donut chart data
-        var data = {
-            labels: ["Correct Answers", "Wrong Answers"],
-            datasets: [{
-                data: [300, 70],
-                backgroundColor: [`#${color}`,"#E5E5E5"],
-                hoverBackgroundColor: [`#${color}`, "#EFEFEF"],
-                borderWidth: 0
-            }]
-        };
-
-        // -----------------
-        // init donut chart
-        // -----------------
-        new Chart(progress_data, {
-            type: 'doughnut',
-            data: data,
-            options: {
-                legend: {
-                    display: false
-                },
-                animation: {
-                    animateScale: true
-                },
-                cutoutPercentage: 80
-            }
-        });
-    }
+    // if ($("#progress_data").length) {
+    //     var progress_data = $("#progress_data");
+    //
+    //     // donut chart data
+    //     var data = {
+    //         labels: ["Correct Answers", "Wrong Answers"],
+    //         datasets: [{
+    //             data: [300, 70],
+    //             backgroundColor: [`#${color}`,"#E5E5E5"],
+    //             hoverBackgroundColor: [`#${color}`, "#EFEFEF"],
+    //             borderWidth: 0
+    //         }]
+    //     };
+    //
+    //     // -----------------
+    //     // init donut chart
+    //     // -----------------
+    //     new Chart(progress_data, {
+    //         type: 'doughnut',
+    //         data: data,
+    //         options: {
+    //             legend: {
+    //                 display: false
+    //             },
+    //             animation: {
+    //                 animateScale: true
+    //             },
+    //             cutoutPercentage: 80
+    //         }
+    //     });
+    // }
 
 
     if ($('.popular').length) {
@@ -636,14 +636,14 @@ function homePageOnly(){
 
         //set current chat time
         var unique_time = $.now();
-        var currentdate = new Date(); 
+        var currentdate = new Date();
         var hours = currentdate.getHours();
         var minutes = currentdate.getMinutes();
         var ampm = hours >= 12 ? 'pm' : 'am';
         hours = hours % 12;
         hours = hours ? hours : 12; // the hour '0' should be '12'
         minutes = minutes < 10 ? '0'+minutes : minutes;
-        var datetime = hours + ":"  
+        var datetime = hours + ":"
                     + minutes + " " + ampm
 
                     $(".chat-sidebar").prepend('\
@@ -857,7 +857,7 @@ $(document).ready(function() {
         status = $("#select-contact").select2('data')[0].element.dataset['status'];
         img = $("#select-contact").select2('data')[0].element.dataset['demoSrc'];
         id = $("#select-contact").select2('data')[0].element.dataset['id'];
-        lastSeen = $("#select-contact").select2('data')[0].element.dataset['lastSeen'];        
+        lastSeen = $("#select-contact").select2('data')[0].element.dataset['lastSeen'];
         job = $("#select-contact").select2('data')[0].element.dataset['job'];
 
         //Set cursor to text area
@@ -880,19 +880,19 @@ $(document).ready(function() {
         return false;    //<---- Add this line
       }
     });
-    
+
     //When user sends a message
     $('#chat-send').on('click', function () {
         var unique_time = $.now();
         var chat = $('#chat-text').val()
-        var currentdate = new Date(); 
+        var currentdate = new Date();
         var hours = currentdate.getHours();
         var minutes = currentdate.getMinutes();
         var ampm = hours >= 12 ? 'pm' : 'am';
         hours = hours % 12;
         hours = hours ? hours : 12; // the hour '0' should be '12'
         minutes = minutes < 10 ? '0'+minutes : minutes;
-        var datetime = hours + ":"  
+        var datetime = hours + ":"
                     + minutes + " " + ampm
 
         //Check if the textarea is empty
@@ -1086,7 +1086,7 @@ $(document).on('click','#delete_user',function(e){
 
 // For Community
 $(function () {
-    
+
     $('.loadMore').hide();
     postlen = $('.card--dashboard').length
     for (i = 1; i <= postlen; i++) {
@@ -1159,9 +1159,9 @@ $("body").delegate(".comment-send", "click", function(){
     var img = $('.comment-text').data('img');
     var name = $('.comment-text').data('name');
     comment_id = $(".comment_reply#"+post_id).find("#comment-reply-comment-id").text();
-    var time = $.now(); 
+    var time = $.now();
     user_id = $(".comment_reply div div").data('user')
-    
+
     //Check if the textarea is empty
     if (comment != "") {
         if($('.comment_reply').is(':visible')){
@@ -1178,7 +1178,7 @@ $("body").delegate(".comment-send", "click", function(){
                     </div>
                 </div>`);
             $('.comment_reply').slideUp("slow");
-            
+
             $.ajax({
                 url: 'https://jsonplaceholder.typicode.com/todos/',
                 dataType: 'json',
@@ -1357,11 +1357,11 @@ $("body").delegate(".info", "click", function(){
             $('#info').find('#fullname').text(firstname + ' ' + lastname);
             if (isBusiness == true){
                 $('#info').find('#business').text(business_title + ' at ' + business_name);
-                $('#about-business').attr('data-original-title','About Business')   
-                $('#about-business').attr('data-html',"true" )   
-                $('#about-business').attr('data-content',about)  
-                $('#about-business').attr('data-placement','bottom')  
-                $('#about-business').attr('data-trigger','focus') 
+                $('#about-business').attr('data-original-title','About Business')
+                $('#about-business').attr('data-html',"true" )
+                $('#about-business').attr('data-content',about)
+                $('#about-business').attr('data-placement','bottom')
+                $('#about-business').attr('data-trigger','focus')
                 $('#about-business').show();
             }
             else{
@@ -1373,14 +1373,14 @@ $("body").delegate(".info", "click", function(){
             $('#info').find('#avatar').attr('src',avatar);
         },
         error: function( jqXhr, textStatus, errorThrown ){
-            
+
         }
     });
     $('#info').modal('show');
 })
 
 $("body").delegate("#about-business", "click", function(e){
-        $(this).popover('show'); 
+        $(this).popover('show');
 });
 
 

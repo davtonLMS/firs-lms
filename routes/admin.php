@@ -62,7 +62,7 @@ Route::middleware(['auth','role'])->group(function () {
     //COMPANIES
     Route::any('company',  [CompanyController::class,'index']);
     Route::post('company/edit',  [CompanyController::class,'edit']);
-    Route::any('company/reports/{id}', [CompanyController::class,'reports']);
+
     Route::any('company/leaderboard/{id}', [CompanyController::class,'leaderboard']);
     Route::any('company/staff/{id}', [CompanyController::class,'staff']);
     Route::any('company/addstaff/{id}', [CompanyController::class,'addStaff']);
@@ -119,7 +119,6 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/detail/{id}', [CourseController::class,'detail']);
     Route::any('course/preview/{id}',  [CourseController::class, 'preview']);
 //    Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
-    Route::any('course/report/{id}', [CourseController::class,'report']);
     Route::any('course/topics/{id}', [CourseController::class,'topics']);
     Route::any('course/quiz/{id}', [QuizController::class,'index']);
     Route::any('course/staff/{id}', [CourseController::class,'addcontent']);
@@ -143,6 +142,9 @@ Route::middleware(['auth','role'])->group(function () {
     //CERTFICATES
     Route::any('certificate', [CertificateController::class,'index']);
     Route::any('reports', [ReportController::class,'index']);
+    Route::any('course/report/{id}', [ReportController::class,'course']);
+    Route::any('company/reports/{id}', [ReportController::class,'company']);
+
 
     //QUIZZES
     Route::any('quiz', [QuizController::class,'index']);

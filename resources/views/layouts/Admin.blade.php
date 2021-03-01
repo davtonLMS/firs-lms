@@ -98,8 +98,7 @@
         <script type="text/javascript" src="{{ asset('admin/js/dataTables.select.min.js') }}"></script>
         <script type="text/javascript" src="{{ asset('admin/js/dataTables.bootstrap4.min.js') }}"></script>
         <script type="text/javascript" src="{{ asset('admin/js/bootstrap-datepicker.js') }}"></script>
-        <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
-        <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
+
         <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
         <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
         <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
@@ -112,9 +111,12 @@
         <script src="{{ asset('admin/js/select2.min.js') }}"></script>
         <script src="{{ asset('admin/js/utility.js') }}"></script>
         <script src="{{ asset('hr/js/modal.js') }}"></script>
-{{--        <script src="{{ asset('admin/js/speaker.js') }}"></script>--}}
         <script src="{{ asset('admin/js/file-upload-with-preview.min.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
+
+        <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
+        <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
+
 
         <script>
             $(document).ready(function () {
@@ -135,6 +137,10 @@
                 });
 
                 $(".datepicker").datepick({dateFormat: 'yyyy-mm-dd'});
+
+
+                $('.inputdatepicker').datepick({dateFormat: 'yyyy-mm-dd'});
+
 
             });
 
@@ -266,43 +272,119 @@
 
             };
 
+            // var ctx = document.getElementById('overall_data');
+
+            // new Chart(ctx, {
+            //     type: 'bar',
+            //     data: barChartData,
+            //     options: {
+            //         scales: {
+            //             xAxes: [{
+            //                 ticks: {
+            //                     fontSize: '11',
+            //                     fontColor: '#969da5'
+            //                 },
+            //                 gridLines: {
+            //                     color: 'rgba(0,0,0,0.05)',
+            //                     zeroLineColor: 'rgba(0,0,0,0.05)'
+            //                 },
+            //                 barThickness: 5,
+            //                 categoryPercentage: 0.2
+            //             }],
+            //             yAxes: [{
+            //                 ticks: {
+            //                     beginAtZero: true
+            //                 },
+            //                 gridLines: {
+            //                     color: 'rgba(0,0,0,0.05)',
+            //                     zeroLineColor: '#6896f9'
+            //                 }
+            //             }]
+            //         },
+            //         legend: {
+            //             display: false
+            //         },
+            //         animation: {
+            //             animateScale: true
+            //         }
+            //     }
+            // });
+
+            @if(isset($completed_courses))
+
             var ctx = document.getElementById('overall_data');
 
             new Chart(ctx, {
-                type: 'bar',
-                data: barChartData,
+                type: 'horizontalBar',
+                data: {
+                    labels: ["Complete", "Incomplete"],
+                    datasets: [{
+                        label: "",
+                        data: [{{ $completed_courses }}, {{ $incomplete_courses }}],
+                        fill: false,
+                        backgroundColor: ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)"],
+                        borderColor: ["rgb(255, 99, 132)", "rgb(255, 159, 64)"],
+                        borderWidth: 1
+                    }]
+                },
                 options: {
                     scales: {
                         xAxes: [{
                             ticks: {
-                                fontSize: '11',
-                                fontColor: '#969da5'
-                            },
-                            gridLines: {
-                                color: 'rgba(0,0,0,0.05)',
-                                zeroLineColor: 'rgba(0,0,0,0.05)'
-                            },
-                            barThickness: 5,
-                            categoryPercentage: 0.2
-                        }],
-                        yAxes: [{
-                            ticks: {
                                 beginAtZero: true
-                            },
-                            gridLines: {
-                                color: 'rgba(0,0,0,0.05)',
-                                zeroLineColor: '#6896f9'
                             }
-                        }]
+                        }],
+                        // yAxes: [{
+                        //     stacked: false
+                        // }]
                     },
                     legend: {
                         display: false
                     },
-                    animation: {
-                        animateScale: true
-                    }
-                }
+                },
             });
+            @endif
+
+            @if(isset($totalCorrectQuizQuestion))
+            $(document).ready(function () {
+
+                var color = "20A354"
+
+                if ($("#progress_data").length) {
+                    var progress_data = $("#progress_data");
+
+                    // donut chart data
+                    var data = {
+                        labels: ["Correct Answers", "Wrong Answers"],
+                        datasets: [{
+                            data: [{{ $totalCorrectQuizQuestion }}, {{ $totalWrongQuizQuestion }}],
+                            backgroundColor: [`#${color}`,"#E5E5E5"],
+                            hoverBackgroundColor: [`#${color}`, "#EFEFEF"],
+                            borderWidth: 0
+                        }]
+                    };
+
+                    // -----------------
+                    // init donut chart
+                    // -----------------
+                    new Chart(progress_data, {
+                        type: 'doughnut',
+                        data: data,
+                        options: {
+                            legend: {
+                                display: false
+                            },
+                            animation: {
+                                animateScale: true
+                            },
+                            cutoutPercentage: 80
+                        }
+                    });
+                }
+
+
+            });
+            @endif
 
 
         </script>
@@ -607,72 +689,6 @@
                         .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
                         ;
                 });
-            });
-        </script>
-    @endif
-
-    @if(isset($course_report_page) && $course_report_page == 'yes')
-        <script>
-            var color = "20A354"
-
-            var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
-
-            var barChartData = {
-                labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
-                datasets: [{
-                    label: 'Course Completion',
-                    backgroundColor: `#${color}`,
-                    borderColor: `#${color}`,
-                    borderWidth: 1,
-                    data: [20, 19, 13, 50, 95]
-                }, {
-                    label: 'Uncompleted Course ',
-                    backgroundColor: "#E5E5E5",
-                    borderColor: "#E5E5E5",
-                    borderWidth: 1,
-                    data: [
-                        57, 79, 20, 47, 60,
-                    ]
-                }]
-
-            };
-
-            var ctx = document.getElementById('overall_data');
-
-            new Chart(ctx, {
-                type: 'bar',
-                data: barChartData,
-                options: {
-                    scales: {
-                        xAxes: [{
-                            ticks: {
-                                fontSize: '11',
-                                fontColor: '#969da5'
-                            },
-                            gridLines: {
-                                color: 'rgba(0,0,0,0.05)',
-                                zeroLineColor: 'rgba(0,0,0,0.05)'
-                            },
-                            barThickness: 5,
-                            categoryPercentage: 0.2
-                        }],
-                        yAxes: [{
-                            ticks: {
-                                beginAtZero: true
-                            },
-                            gridLines: {
-                                color: 'rgba(0,0,0,0.05)',
-                                zeroLineColor: '#6896f9'
-                            }
-                        }]
-                    },
-                    legend: {
-                        display: false
-                    },
-                    animation: {
-                        animateScale: true
-                    }
-                }
             });
         </script>
     @endif

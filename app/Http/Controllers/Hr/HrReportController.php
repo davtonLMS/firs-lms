@@ -100,7 +100,7 @@ class HrReportController extends Controller
     function getReportData($company){
 
         $staff_role_id = Role::getId('staff');
-//        $user_id = Auth::id();
+
         $this->data['completed_courses'] = Course_user::where('company_id',$company->id)
             ->with('course')
             ->where('status_id',Status::getId('complete'))
@@ -388,7 +388,7 @@ class HrReportController extends Controller
 
     public function staff(Request $request, $domain, $user_id)
     {
-//        try {
+        try {
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['report_staff_page'] = 'yes';
@@ -407,9 +407,9 @@ class HrReportController extends Controller
 
 
             return view('hr.report.hr_report_staff')->with($this->data);
-//        } catch (\Exception $e){
-//            throw new PageException($e);
-//        }
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
 
     }
 
