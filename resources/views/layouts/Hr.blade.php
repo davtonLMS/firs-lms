@@ -27,6 +27,7 @@
     <!-- 1. Addchat css -->
     <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
 
 
     @if(isset($course_staff) && $course_staff =='yes')
@@ -250,12 +251,18 @@
 <script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
 <script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
+
+<script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
+<script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
+
 <script type="text/javascript">
     $(document).on('click', '.help .dropdown-menu', function (e) {
         e.stopPropagation();
     });
 
     $(document).ready(function () {
+
+        $('.inputdatepicker').datepick({dateFormat: 'yyyy-mm-dd'});
 
         $('.js-example-basic-multiple').select2();
 
@@ -273,47 +280,46 @@
             toolbar1: "bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | insertdatetime nonbreaking spellchecker contextmenu directionality paste textcolor codemirror | image | link unlink anchor | print preview |  forecolor backcolor | hr anchor pagebreak searchreplace wordcount visualblocks visualchars | code | fullscreen |  styleselect | fontselect fontsizeselect | table | cut copy paste",
             image_advtab: true,
         });
-
     });
 
 
     $(document).ready( function () {
 
-        var table = $('.data_table').DataTable({
-            initComplete: function () {
-                this.api().columns('.select-filter').every( function () {
-                    var column = this;
-                    var colTitle = this.header().innerHTML
-                    var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-                        .prependTo( $('#filters-area') )
-                        .on( 'change', function () {
-                            var val = $.fn.dataTable.util.escapeRegex(
-                                $(this).val()
-                            );
-
-                            column
-                                .search( val ? '^'+val+'$' : '', true, false )
-                                .draw();
-                        } );
-
-                    column.data().unique().sort().each( function ( d, j ) {
-                        // select.append( '<option>'+d+'</option>' )
-                    } );
-                } );
-            },
-        });
-
-        $('#searchbox').on( 'keyup', function () {
-            table.search( this.value ).draw();
-        } );
-
-        $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-        $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        // var table = $('.data_table').DataTable({
+        //     initComplete: function () {
+        //         this.api().columns('.select-filter').every( function () {
+        //             var column = this;
+        //             var colTitle = this.header().innerHTML
+        //             var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
+        //                 .prependTo( $('#filters-area') )
+        //                 .on( 'change', function () {
+        //                     var val = $.fn.dataTable.util.escapeRegex(
+        //                         $(this).val()
+        //                     );
+        //
+        //                     column
+        //                         .search( val ? '^'+val+'$' : '', true, false )
+        //                         .draw();
+        //                 } );
+        //
+        //             column.data().unique().sort().each( function ( d, j ) {
+        //                 // select.append( '<option>'+d+'</option>' )
+        //             } );
+        //         } );
+        //     },
+        // });
+        //
+        // $('#searchbox').on( 'keyup', function () {
+        //     table.search( this.value ).draw();
+        // } );
+        //
+        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
 
         // Event listener to the two range filtering inputs to redraw on input
-        $('#min, #max').change(function () {
-            table.draw();
-        });
+        // $('#min, #max').change(function () {
+        //     table.draw();
+        // });
     });
 
     $(document).ready( function () {

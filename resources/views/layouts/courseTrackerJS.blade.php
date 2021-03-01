@@ -1,31 +1,61 @@
 <script>
     var timer;
     var timerStart;
+    var courseID = "@if(isset($course_id)){{ $course_id }}@endif";
     // var timeSpentOnSite = getTimeSpentOnSite();
     var timeSpentOnSite = getTimeSpentOnSite();
 
     function getTimeSpentOnSite(){
         // timeSpentOnSite = parseInt(localStorage.getItem('dlms_tspsite'));
-        timeSpentOnSite = parseInt(getCookie('cstrck'));
+        // timeSpentOnSite = parseInt(getCookie('cstrck'));
+        // timeSpentOnSite = isNaN(timeSpentOnSite) ? 0 : timeSpentOnSite;
+        // return timeSpentOnSite;
+
+
+
+
+        allString = getCookie('cstrck');
+        // console.log(allString + " allstring")
+
+        if (allString === null) {
+            return 0
+        }
+        commaString = allString.split(",");
+        // timeSpent = commaString[0];
+
+        timeSpentOnSite = parseInt(commaString[0]);
         timeSpentOnSite = isNaN(timeSpentOnSite) ? 0 : timeSpentOnSite;
-        return timeSpentOnSite;
+
+        return Math.ceil(timeSpentOnSite);
+
+        // timeSpentOnSite = timeSpent+(Date.now()-timerStart) / 1000;
     }
 
-    function startCounting(){
+    function startCourseCounting(){
         timerStart = Date.now();
+        // console.log(Date.now() + "jrjr")
         timer = setInterval(function(){
+            // allString = getTimeSpentOnSite();
+            // commaString = allString.split(",");
+            // timeSpent = commaString[0];
+            // timeSpentOnSite = timeSpent+(Date.now()-timerStart) / 1000;
+            // console.log(getTimeSpentOnSite())
             timeSpentOnSite = getTimeSpentOnSite()+(Date.now()-timerStart) / 1000;
 
+            // seconds = Math.ceil(timeSpentOnSite)
             seconds = parseInt(timeSpentOnSite);
 
-            setCookie('cstrck',timeSpentOnSiteCookie);
+            // setCookie('cstrck',timeSpentOnSite);
+            // console.log(parseInt(timeSpentOnSite) + " timeSpentOnSite")
+            // console.log(seconds + " seconds")
+            setCookie('cstrck',seconds + "," + courseID);
 
             timerStart = parseInt(Date.now());
 
-            // console.log("Course Cookie: " + secondsCookie);
+            // console.log("Course Cookie: " + seconds);
         },1000);
     }
-    startCounting();
+    startCourseCounting();
 
     /* ---------- Stop the timer when the window/tab is inactive ---------- */
 
@@ -51,7 +81,7 @@
                     clearInterval(timer);
                 }else{
                     // Window is active
-                    startCounting();
+                    startCourseCounting();
                 }
                 documentIsHidden = document[hidden];
             }

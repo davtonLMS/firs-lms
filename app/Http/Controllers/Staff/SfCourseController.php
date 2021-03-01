@@ -17,6 +17,7 @@ use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Course_view;
 use App\Models\Department;
+use App\Models\Device;
 use App\Models\Emailcontent;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
@@ -40,6 +41,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Jenssegers\Agent\Agent;
 use PhpParser\Node\Expr\AssignOp\Mod;
 
 //use Validator;
@@ -155,6 +157,24 @@ class SfCourseController extends Controller
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');
             }
+
+            $user = Auth::user();
+
+            //log user device
+            $agent = new Agent();
+            $device_type = $agent->isMobile() ? 1 : 2;
+            $device = new Device();
+            $device->company_id = $company->id;
+            $device->department_id = $user->department_id;
+            $device->course_id = $course->id;
+            $device->user_id = $user->id;
+            $device->os = $agent->platform();
+            $device->name = $agent->device();
+            $device->browser = $agent->browser();
+            $device->type = $device_type;
+            $device->purpose = 'view_course';
+            $device->save();
+
 
 
             //determine course type

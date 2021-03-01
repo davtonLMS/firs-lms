@@ -71,6 +71,8 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
+//            if(isset($_GET[]))
+
             $this->data['courses'] = Course_company::where('company_id',$company->id)
                 ->has('course')
                 ->has('company')
@@ -693,28 +695,6 @@ class HrCourseController extends Controller
             throw new PageException($e);
         }
 
-    }
-
-    public function report(Request $request, $course_id)
-    {
-        try
-        {
-            $this->data['title'] = 'Course Report';
-            $this->data['company'] = $company = $request->tenant;
-
-            $this->data['course'] = $course = Course::find($course_id);
-            if(!is_object($course)){
-                return redirect('hr/courses')->with('error','Course does not exist!');
-            }
-
-            $this->data['modules'] = $course->modules;
-
-            $this->data['course_report_page'] = 'yes';
-
-            return view('hr.course.hr_course_report')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
     }
 
     public function quizzes(Request $request, $domain, $course_id)

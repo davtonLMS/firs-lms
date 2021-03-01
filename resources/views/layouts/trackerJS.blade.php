@@ -32,7 +32,7 @@
 
             timerStart = parseInt(Date.now());
 
-            // console.log("Local Storage: " + seconds);
+            // console.log("Time Tracker: " + seconds);
             // console.log("Cookie: " + secondsCookie);
         },1000);
     }

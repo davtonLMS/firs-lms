@@ -630,9 +630,7 @@
 
 
     $(document).ready( function () {
-
         $('.inputdatepicker').datepick({dateFormat: 'yyyy-mm-dd'});
-
     });
 </script>
 

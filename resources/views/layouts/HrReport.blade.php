@@ -26,6 +26,7 @@
 
     <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
+
 </head>
 
 <body class="dashboard-body">
@@ -100,12 +101,7 @@
 <!-- Bootstrap JS -->
 <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 
-<script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
@@ -120,7 +116,6 @@
 <script src="{{ asset('hr/js/select2.min.js') }}"></script>
 <script src="{{ asset('hr/js/typeahead.js') }}"></script>
 <script src="{{ asset('hr/js/modal.js') }}"></script>
-<script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
 <script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
 <script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
 <script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
@@ -129,31 +124,6 @@
 <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
 
 
-<script>
-    new Chart(document.getElementById("chartjs-2"), {
-        "type": "horizontalBar",
-        "data": {
-            "labels": ["January", "February", "March", "April", "May", "June", "July"],
-            "datasets": [{
-                "label": "My First Dataset",
-                "data": [65, 59, 80, 81, 56, 55, 40],
-                "fill": false,
-                "backgroundColor": ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)", "rgba(255, 205, 86, 0.2)", "rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(153, 102, 255, 0.2)", "rgba(201, 203, 207, 0.2)"],
-                "borderColor": ["rgb(255, 99, 132)", "rgb(255, 159, 64)", "rgb(255, 205, 86)", "rgb(75, 192, 192)", "rgb(54, 162, 235)", "rgb(153, 102, 255)", "rgb(201, 203, 207)"],
-                "borderWidth": 1
-            }]
-        },
-        "options": {
-            "scales": {
-                "xAxes": [{
-                    "ticks": {
-                        "beginAtZero": true
-                    }
-                }]
-            }
-        }
-    });
-</script>
 <script>
     var ctx = document.getElementById('overall_data');
 

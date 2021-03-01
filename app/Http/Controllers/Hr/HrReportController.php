@@ -8,6 +8,7 @@ use App\Models\Company;
 use App\Models\CompanyStaff;
 use App\Models\Course;
 use App\Models\Course_company;
+use App\Models\Course_rating;
 use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Device;
@@ -387,15 +388,28 @@ class HrReportController extends Controller
 
     public function staff(Request $request, $domain, $user_id)
     {
-        try {
+//        try {
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['report_staff_page'] = 'yes';
 
+            $this->data['courses'] = Course_user::where('user_id',$user_id)
+                ->where('company_id', $company->id)
+                ->has('course')->with('course')
+                ->get();
+
+            if(isset($_GET['fromDate']) && isset($_GET['endDate'])) {
+
+                $this->getStaffFiteredReportData($_GET, $user_id);
+            } else {
+                $this->getStaffReportData($user_id);
+            }
+
+
             return view('hr.report.hr_report_staff')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
+//        } catch (\Exception $e){
+//            throw new PageException($e);
+//        }
 
     }
 
@@ -410,6 +424,661 @@ class HrReportController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+
+    }
+
+    public function courseReport(Request $request, $domain, $course_id)
+    {
+        try
+        {
+            $this->data['title'] = 'Course Report';
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::find($course_id);
+            if(!is_object($course)){
+                return redirect('hr/courses')->with('error','Course does not exist!');
+            }
+
+            $this->data['modules'] = $course->modules;
+
+            $this->data['course_report_page'] = 'yes';
+
+            if(isset($_GET['fromDate']) && isset($_GET['toDate'])) {
+
+                $this->getCourseFiteredReportData($_GET, $course);
+            } else {
+                $this->getCourseReportData($course);
+            }
+
+//            $this->data['nocourse'] = 'yes';
+
+
+            return view('hr.course.hr_course_report')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    function getCourseReportData($course){
+
+        $currentDateTime = Carbon::now();
+        $newDateTime = Carbon::now()->subDays(7);
+        $monthAgo = Carbon::now()->subDays(30);
+
+        $endDate = $currentDateTime->format('Y-m-d');
+        $startDate = $newDateTime->format('Y-m-d');
+        $monthAgoDate = $monthAgo->format('Y-m-d');
+
+
+        $this->data['completed_courses'] = Course_user::where('course_id',$course->id)
+            ->with('course')
+            ->where('status_id',Status::getId('complete'))
+            ->count();
+
+
+
+
+        $this->data['incomplete_courses'] = Course_user::where('course_id',$course->id)
+            ->with('course')
+            ->where('status_id',Status::getId('incomplete'))
+            ->count();
+
+
+
+        //get total quiz questions
+        $quiz_questions = Quiz_result::where('course_id',$course->id)
+            ->whereNotNull('quiz_id')
+            ->groupBy(['quiz_id','user_id'])
+            ->orderBy('id','desc')
+            ->get();
+
+        $totalQuizQuestion = 0;
+        $totalCorrectQuizQuestion = 0;
+        $totalWrongQuizQuestion = 0;
+        if(is_object($quiz_questions)){
+            foreach ($quiz_questions as $qq){
+                $totalQuizQuestion += $qq->total;
+                $totalCorrectQuizQuestion += $qq->correct;
+                $totalWrongQuizQuestion += $qq->wrong;
+            }
+        }
+
+        $this->data['totalQuizQuestion'] = $totalQuizQuestion;
+        $this->data['totalCorrectQuizQuestion'] = $totalCorrectQuizQuestion;
+        $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
+
+
+        //get most active day
+
+        $active_log = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->where('course_id',$course->id)
+            ->where('created_at','>', $monthAgoDate )
+            ->groupByRaw(DB::raw("DAY(`created_at`)"))
+            ->orderBy('user_timespent','desc')
+            ->first();
+
+
+        if(is_object($active_log))
+        {
+            $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+        } else {
+            $this->data['most_active_day'] = "Nil";
+        }
+
+
+        //hours spent on learning in the past one week
+        $learning_hours = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->where('course_id', $course->id)
+            ->where('created_at', '>',$startDate)
+            ->first();
+
+        $this->data['learning_hours'] = $learning_hours->user_timespent / 60;
+        $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+        //get average procrastination
+        $procrastination = DB::table('course_user')
+            ->select(DB::raw('DATEDIFF(start_date, assigned_date) AS days'))
+            ->where('course_id','=', $course->id)
+            ->where('assigned_date','>',$monthAgoDate)
+            ->whereNotNull('assigned_date')
+            ->whereNotNull('start_date')
+            ->groupBy('course_id')
+            ->get();
+
+        $total = count($procrastination);
+        $sumProcrastination = 0;
+        if(is_object($procrastination))
+        {
+            foreach($procrastination as $item){
+                $sumProcrastination += $item->days;
+            }
+        }
+
+        if($sumProcrastination == 0){
+            $this->data['avg_procrastination'] = 0;
+        } else {
+            if($total == 0)
+                $total = 1;
+
+            $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+        }
+
+
+        //course rating
+        $course_rating = Course_rating::where('course_id',$course->id)
+            ->where('created_at','>', $monthAgoDate)
+            ->avg('rate');
+
+        if(is_object($course_rating))
+        {
+            $this->data['course_rating'] = $course_rating;
+        } else {
+            $this->data['course_rating'] = 'Nil';
+        }
+
+
+
+        //get device
+        //get total number of device log for company
+        $device_total = Device::where('course_id',$course->id)->count();
+        $mobile_device_total = Device::where('course_id',$course->id)
+            ->where('type',1)
+            ->count();
+        $desktop_device_total = Device::where('course_id',$course->id)
+            ->where('type',2)
+            ->count();
+
+        if($device_total == 0)
+        {
+            $this->data['mobile_percent'] = 0;
+            $this->data['desktop_percent'] = 0;
+
+        } else {
+            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
+            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+
+        }
+
+
+        //get staff count and active staff count
+//        $this->data['staff_count'] = User::where('company_id',$company->id)
+//            ->where('role_id',$staff_role_id)
+//            ->count();
+
+        //get most active day
+        $monthsAgo = Carbon::now()->subDays(90);
+        $date = $monthsAgo->format('Y-m-d');
+
+        $this->data['active_staff_count'] = Course_user::where('course_id',$course->id)
+            ->where('completed_date','>=',$date)
+            ->whereNotNull('status_id')
+            ->count();
+    }
+
+    function getCourseFiteredReportData($getData, $course){
+
+        $fromDate = $getData['fromDate'];
+        $toDate = $getData['toDate'];
+
+        $this->data['completed_courses'] = Course_user::where('course_id',$course->id)
+            ->with('course')
+            ->whereBetween('assigned_date',[$fromDate, $toDate])
+            ->where('status_id',Status::getId('complete'))
+            ->count();
+
+
+        $this->data['incomplete_courses'] = Course_user::where('course_id',$course->id)
+            ->with('course')
+            ->whereBetween('assigned_date',[$fromDate, $toDate])
+            ->where('status_id',Status::getId('incomplete'))
+            ->count();
+
+
+        //get total quiz questions
+        $quiz_questions = Quiz_result::where('course_id',$course->id)
+            ->whereNotNull('quiz_id')
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->groupBy(['quiz_id','user_id'])
+            ->orderBy('id','desc')
+            ->get();
+
+        $totalQuizQuestion = 0;
+        $totalCorrectQuizQuestion = 0;
+        $totalWrongQuizQuestion = 0;
+        if(is_object($quiz_questions)){
+            foreach ($quiz_questions as $qq){
+                $totalQuizQuestion += $qq->total;
+                $totalCorrectQuizQuestion += $qq->correct;
+                $totalWrongQuizQuestion += $qq->wrong;
+            }
+        }
+
+        $this->data['totalQuizQuestion'] = $totalQuizQuestion;
+        $this->data['totalCorrectQuizQuestion'] = $totalCorrectQuizQuestion;
+        $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
+
+        //get most active day
+        $active_log = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->where('course_id',$course->id)
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->groupByRaw(DB::raw("DAY(`created_at`)"))
+            ->orderBy('user_timespent','desc')
+            ->first();
+
+
+        if(is_object($active_log))
+        {
+            $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+        } else {
+            $this->data['most_active_day'] = "Nil";
+        }
+
+
+        $course_rating = Course_rating::where('course_id',$course->id)
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->avg('rate');
+
+        if(is_object($course_rating))
+        {
+            $this->data['course_rating'] = $course_rating;
+        } else {
+            $this->data['course_rating'] = 'Nil';
+        }
+
+
+        //hours spent on learning in the past one week
+        $learning_hours = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->where('course_id',$course->id)
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->first();
+
+        $this->data['learning_hours'] = $learning_hours->user_timespent / 60 * 60;
+        $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+        //get average procrastination
+        $procrastination = DB::table('course_user')
+            ->select(DB::raw('DATEDIFF(start_date, assigned_date) AS days'))
+            ->where('course_id',$course->id)
+            ->whereBetween('assigned_date',[$fromDate, $toDate])
+            ->whereNotNull('assigned_date')
+            ->whereNotNull('start_date')
+            ->groupBy('course_id')
+            ->get();
+
+        $total = count($procrastination);
+        $sumProcrastination = 0;
+        if(is_object($procrastination))
+        {
+            foreach($procrastination as $item){
+                $sumProcrastination += $item->days;
+            }
+        }
+
+        if($sumProcrastination == 0){
+            $this->data['avg_procrastination'] = 0;
+        } else {
+            if($total == 0)
+                $total = 1;
+
+            $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+        }
+
+
+        //get total number of device log for company
+        $device_total = Device::where('course_id',$course->id)
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->count();
+        $mobile_device_total = Device::where('course_id',$course->id)
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->where('type',1)
+            ->count();
+        $desktop_device_total = Device::where('course_id',$course->id)
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->where('type',2)
+            ->count();
+
+        if($device_total == 0)
+        {
+            $this->data['mobile_percent'] = 0;
+            $this->data['desktop_percent'] = 0;
+
+        } else {
+            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
+            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+
+        }
+
+
+        //get most active day
+//        $monthsAgo = Carbon::now()->subDays(30);
+//        $date = $monthsAgo->format('Y-m-d');
+
+        $this->data['active_staff_count'] = Course_user::where('course_id',$course->id)
+//            ->where('completed_date','>=',$date)
+            ->whereBetween('completed_date',[$fromDate, $toDate])
+            ->whereNotNull('status_id')
+            ->count();
+
+    }
+
+
+    function getStaffReportData($user_id){
+
+        $currentDateTime = Carbon::now();
+        $newDateTime = Carbon::now()->subDays(7);
+        $monthAgo = Carbon::now()->subDays(30);
+
+        $endDate = $currentDateTime->format('Y-m-d');
+        $startDate = $newDateTime->format('Y-m-d');
+        $monthAgoDate = $monthAgo->format('Y-m-d');
+
+
+        $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+            ->with('course')
+            ->where('status_id',Status::getId('complete'))
+            ->count();
+
+
+        $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
+            ->with('course')
+            ->where('status_id',Status::getId('incomplete'))
+            ->count();
+
+
+
+        //get total quiz questions
+        $quiz_questions = Quiz_result::where('user_id',$user_id)
+            ->whereNotNull('quiz_id')
+            ->groupBy(['quiz_id','user_id'])
+            ->orderBy('id','desc')
+            ->get();
+
+        $totalQuizQuestion = 0;
+        $totalCorrectQuizQuestion = 0;
+        $totalWrongQuizQuestion = 0;
+        if(is_object($quiz_questions)){
+            foreach ($quiz_questions as $qq){
+                $totalQuizQuestion += $qq->total;
+                $totalCorrectQuizQuestion += $qq->correct;
+                $totalWrongQuizQuestion += $qq->wrong;
+            }
+        }
+
+        $this->data['totalQuizQuestion'] = $totalQuizQuestion;
+        $this->data['totalCorrectQuizQuestion'] = $totalCorrectQuizQuestion;
+        $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
+
+
+        //get most active day
+        $active_log = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->where('user_id',$user_id)
+            ->where('created_at','>', $monthAgoDate )
+            ->groupByRaw(DB::raw("DAY(`created_at`)"))
+            ->orderBy('user_timespent','desc')
+            ->first();
+
+
+        if(is_object($active_log))
+        {
+            $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+        } else {
+            $this->data['most_active_day'] = "Nil";
+        }
+
+
+        //hours spent on learning in the past one week
+        $learning_hours = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->where('user_id', $user_id)
+            ->where('created_at', '>',$startDate)
+            ->first();
+
+        $this->data['learning_hours'] = $learning_hours->user_timespent / 60;
+        $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+        //get average procrastination
+        $procrastination = DB::table('course_user')
+            ->select(DB::raw('DATEDIFF(start_date, assigned_date) AS days'))
+            ->where('user_id','=', $user_id)
+            ->where('assigned_date','>',$monthAgoDate)
+            ->whereNotNull('assigned_date')
+            ->whereNotNull('start_date')
+            ->groupBy('course_id')
+            ->get();
+
+        $total = count($procrastination);
+        $sumProcrastination = 0;
+        if(is_object($procrastination))
+        {
+            foreach($procrastination as $item){
+                $sumProcrastination += $item->days;
+            }
+        }
+
+        if($sumProcrastination == 0){
+            $this->data['avg_procrastination'] = 0;
+        } else {
+            if($total == 0)
+                $total = 1;
+
+            $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+        }
+    }
+
+    function getStaffFiteredReportData($getData, $user_id){
+
+        $fromDate = $getData['fromDate'];
+        $toDate = $getData['endDate'];
+
+        if(isset($getData['cid'])){
+
+            $course_id = $getData['cid'];
+
+            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('course_id',$course_id)
+                ->whereBetween('assigned_date',[$fromDate, $toDate])
+                ->where('status_id',Status::getId('complete'))
+                ->count();
+
+
+            $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('course_id',$course_id)
+                ->whereBetween('assigned_date',[$fromDate, $toDate])
+                ->where('status_id',Status::getId('incomplete'))
+                ->count();
+
+
+            //get total quiz questions
+            $quiz_questions = Quiz_result::where('user_id',$user_id)
+                ->where('course_id',$course_id)
+                ->whereNotNull('quiz_id')
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->groupBy(['quiz_id','user_id'])
+                ->orderBy('id','desc')
+                ->get();
+
+            $totalQuizQuestion = 0;
+            $totalCorrectQuizQuestion = 0;
+            $totalWrongQuizQuestion = 0;
+            if(is_object($quiz_questions)){
+                foreach ($quiz_questions as $qq){
+                    $totalQuizQuestion += $qq->total;
+                    $totalCorrectQuizQuestion += $qq->correct;
+                    $totalWrongQuizQuestion += $qq->wrong;
+                }
+            }
+
+            $this->data['totalQuizQuestion'] = $totalQuizQuestion;
+            $this->data['totalCorrectQuizQuestion'] = $totalCorrectQuizQuestion;
+            $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
+
+            //get most active day
+            $active_log = DB::table('course_tracker')
+                ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+                ->where('user_id',$user_id)
+                ->where('course_id',$course_id)
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->groupByRaw(DB::raw("DAY(`created_at`)"))
+                ->orderBy('user_timespent','desc')
+                ->first();
+
+
+            if(is_object($active_log))
+            {
+                $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+            } else {
+                $this->data['most_active_day'] = "Nil";
+            }
+
+
+
+            //hours spent on learning in the past one week
+            $learning_hours = DB::table('course_tracker')
+                ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+                ->where('user_id',$user_id)
+                ->where('course_id',$course_id)
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->first();
+
+            $this->data['learning_hours'] = $learning_hours->user_timespent / 60 * 60;
+            $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+            //get average procrastination
+            $procrastination = DB::table('course_user')
+                ->select(DB::raw('DATEDIFF(start_date, assigned_date) AS days'))
+                ->where('user_id',$user_id)
+                ->where('course_id',$course_id)
+                ->whereBetween('assigned_date',[$fromDate, $toDate])
+                ->whereNotNull('assigned_date')
+                ->whereNotNull('start_date')
+                ->groupBy('course_id')
+                ->get();
+
+            $total = count($procrastination);
+            $sumProcrastination = 0;
+            if(is_object($procrastination))
+            {
+                foreach($procrastination as $item){
+                    $sumProcrastination += $item->days;
+                }
+            }
+
+            if($sumProcrastination == 0){
+                $this->data['avg_procrastination'] = 0;
+            } else {
+                if($total == 0)
+                    $total = 1;
+
+                $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+            }
+        } else {
+
+
+
+            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->whereBetween('assigned_date',[$fromDate, $toDate])
+                ->where('status_id',Status::getId('complete'))
+                ->count();
+
+
+            $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->whereBetween('assigned_date',[$fromDate, $toDate])
+                ->where('status_id',Status::getId('incomplete'))
+                ->count();
+
+
+            //get total quiz questions
+            $quiz_questions = Quiz_result::where('user_id',$user_id)
+                ->whereNotNull('quiz_id')
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->groupBy(['quiz_id','user_id'])
+                ->orderBy('id','desc')
+                ->get();
+
+            $totalQuizQuestion = 0;
+            $totalCorrectQuizQuestion = 0;
+            $totalWrongQuizQuestion = 0;
+            if(is_object($quiz_questions)){
+                foreach ($quiz_questions as $qq){
+                    $totalQuizQuestion += $qq->total;
+                    $totalCorrectQuizQuestion += $qq->correct;
+                    $totalWrongQuizQuestion += $qq->wrong;
+                }
+            }
+
+            $this->data['totalQuizQuestion'] = $totalQuizQuestion;
+            $this->data['totalCorrectQuizQuestion'] = $totalCorrectQuizQuestion;
+            $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
+
+            //get most active day
+            $active_log = DB::table('course_tracker')
+                ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+                ->where('user_id',$user_id)
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->groupByRaw(DB::raw("DAY(`created_at`)"))
+                ->orderBy('user_timespent','desc')
+                ->first();
+
+
+            if(is_object($active_log))
+            {
+                $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+            } else {
+                $this->data['most_active_day'] = "Nil";
+            }
+
+
+
+            //hours spent on learning in the past one week
+            $learning_hours = DB::table('course_tracker')
+                ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+                ->where('user_id',$user_id)
+                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->first();
+
+            $this->data['learning_hours'] = $learning_hours->user_timespent / 60 * 60;
+            $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+            //get average procrastination
+            $procrastination = DB::table('course_user')
+                ->select(DB::raw('DATEDIFF(start_date, assigned_date) AS days'))
+                ->where('user_id',$user_id)
+                ->whereBetween('assigned_date',[$fromDate, $toDate])
+                ->whereNotNull('assigned_date')
+                ->whereNotNull('start_date')
+                ->groupBy('course_id')
+                ->get();
+
+            $total = count($procrastination);
+            $sumProcrastination = 0;
+            if(is_object($procrastination))
+            {
+                foreach($procrastination as $item){
+                    $sumProcrastination += $item->days;
+                }
+            }
+
+            if($sumProcrastination == 0){
+                $this->data['avg_procrastination'] = 0;
+            } else {
+                if($total == 0)
+                    $total = 1;
+
+                $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+            }
+
+
+        }
+
 
     }
 

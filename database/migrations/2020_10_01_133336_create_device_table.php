@@ -18,6 +18,7 @@ class CreateDeviceTable extends Migration
             $table->integer('company_id')->nullable();
             $table->integer('department_id')->nullable();
             $table->integer('user_id')->nullable();
+            $table->integer('course_id')->nullable();
             $table->string('os')->nullable();
             $table->string('name')->nullable();
             $table->string('browser')->nullable();

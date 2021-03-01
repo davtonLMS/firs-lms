@@ -42,13 +42,19 @@ class TimeTracker
 
         if(isset($_COOKIE['cstrck']))
         {
-            $timespent = $_COOKIE['cstrck'];
+            $cookie = $_COOKIE['cstrck'];
+
+            //split cookie into two parts
+            $data_array = explode(",", $cookie);
+
+            $timespent = isset($data_array[0]) ? $data_array[0] : 0;
+            $course_id = isset($data_array[1]) ? $data_array[1] : 0;
 
             //log cookie
             $time_tracker = new Course_tracker();
             $time_tracker->company_id = Auth::user()->company_id;
             $time_tracker->department_id = Auth::user()->department_id;
-//            $time_tracker->course_id = Auth::user()->department_id;
+            $time_tracker->course_id = $course_id;
             $time_tracker->user_id = Auth::id();
             $time_tracker->timespent = $timespent;
             $time_tracker->save();

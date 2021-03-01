@@ -37,12 +37,12 @@
 
                                         <div class="col-lg-12">
                                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                                            <form id="filters-area" class="row justify-content-end">
+                                            <form id="filters-aream" class="row justify-content-end">
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                                    <input required name="c_sd" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                                    <input required name="c_ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                     <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -71,9 +71,6 @@
                                         <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                                         <p class="mb-0 mt-3 font-weight-light font-13">You currently have no course added at the moment.</p>
                                         <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
-
-{{--                                        <a href="{{ url('hr/course/add') }}" class="btn btn-green my-4 md-btn-block font-12">Add Customized Course</a> or--}}
-{{--                                        <a href="{{ url('hr/librarycourse') }}" class="btn btn-outline--green my-4 font-12 md-btn-block">Add Course From Library</a>--}}
                                     </div>
                                 </div>
                                 @else
@@ -181,10 +178,10 @@
                                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                 <form id="filters-group" class="row justify-content-end">
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input name="min" class="w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">
+                                                        <input required name="l_sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input name="max" class="w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">
+                                                        <input required name="l_ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                         <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -261,10 +258,10 @@
                                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                 <form id="filters-cat" class="row justify-content-end">
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input name="min" class="w-100 form-control font-13 form-border-default" id="min-cat" type="text" placeholder="From Date:">
+                                                        <input required name="ca_sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-cat" type="text" placeholder="From Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input name="max" class="w-100 form-control font-13 form-border-default" id="max-cat" type="text" placeholder="To Date:">
+                                                        <input required name="ca_ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-cat" type="text" placeholder="To Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                         <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
