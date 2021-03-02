@@ -554,7 +554,7 @@ class SfCourseController extends Controller
                 ->orderBy('id','desc')
                 ->first();
 
-
+            $total_mark_obtainable = 0;
             if(is_object($max_score_model))
             {
                 $total_mark_obtainable = $max_score_model->value;

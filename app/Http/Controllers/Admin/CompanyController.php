@@ -8,6 +8,7 @@ use App\Import\ExcelImport;
 use App\Jobs\SendEmail;
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\Country;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
@@ -57,8 +58,25 @@ class CompanyController extends Controller
         {
             $this->data['title'] = 'Manage Companies';
             $this->data['company_page'] = 'yes';
+            $this->data['country'] = Country::all();
+            $this->data['status'] = Status::all();
 
-            $this->data['companies'] = Company::orderBy('id','desc')->paginate($this->page_count);
+            if(count($_GET) > 0){
+                if(isset($_GET['cid'])){
+                    $this->data['companies'] = Company::where('country_id',$_GET['cid'])->orderBy('id','desc')->paginate($this->page_count);
+                }
+
+                if(isset($_GET['cid']) && isset($_GET['sid'])){
+                    $this->data['companies'] = Company::where('country_id',$_GET['cid'])
+                        ->where('status_id',$_GET['sid'])
+                        ->orderBy('id','desc')
+                        ->paginate($this->page_count);
+                }
+
+            } else {
+                $this->data['companies'] = Company::orderBy('id','desc')->paginate($this->page_count);
+            }
+
 
             if(isset($_POST) && !empty($_POST))
             {

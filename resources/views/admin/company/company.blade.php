@@ -25,12 +25,30 @@
 
                                 <div class="col-lg-12 px-lg-0 my-2 d-md-flex d-block align-items-center ml-auto">
                                     <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                                    <form id="filters-area" class="row ml-auto">
+                                    <form id="filters-areas" class="row ml-auto">
                                         <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                            <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                            <select name="cid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
+                                                <option disabled selected>All Locations</option>
+                                                @foreach($country as $cou)
+                                                <option value="{{ $cou->id }}">{{ $cou->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                            <select name="sid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
+                                                <option disabled selected>Status</option>
+                                                @foreach($status as $st)
+                                                    <option value="{{ $st->id }}">{{ $st->name }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+
+                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                            <input name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                         </div>
                                         <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                            <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                            <input name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                         </div>
                                         <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                             <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px">

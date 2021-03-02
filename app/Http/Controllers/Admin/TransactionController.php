@@ -57,26 +57,56 @@ class TransactionController extends Controller
         {
             $this->data['title'] = 'Manage Courses';
 
-            $this->data['sub_transaction'] = Transaction::orderBy('id','desc')
-                ->has('company')
-                ->has('plan')
-                ->has('subscription')
-                ->where('status_id',Status::getId('success'))
-                ->paginate($this->page_count);
+            if(isset($_GET['sd']) && isset($_GET['ed'])){
+                $startDate = $_GET['sd'];
+                $endDate = $_GET['ed'];
+                $this->data['sub_transaction'] = Transaction::orderBy('id','desc')
+                    ->has('company')
+                    ->has('plan')
+                    ->has('subscription')
+                    ->whereBetween('created_at',[$startDate, $endDate])
+                    ->where('status_id',Status::getId('success'))
+                    ->paginate($this->page_count);
 
 
-            $this->data['course_transaction'] = Transaction::orderBy('id','desc')
-                ->has('course')
-                ->has('company')
-                ->where('status_id',Status::getId('success'))
-                ->paginate($this->page_count);
+                $this->data['course_transaction'] = Transaction::orderBy('id','desc')
+                    ->has('course')
+                    ->has('company')
+                    ->where('status_id',Status::getId('success'))
+                    ->whereBetween('created_at',[$startDate, $endDate])
+                    ->paginate($this->page_count);
 
 
-            $this->data['webinar_transaction'] = Transaction::orderBy('id','desc')
-                ->has('webinar')
-                ->has('company')
-                ->where('status_id',Status::getId('success'))
-                ->paginate($this->page_count);
+                $this->data['webinar_transaction'] = Transaction::orderBy('id','desc')
+                    ->has('webinar')
+                    ->has('company')
+                    ->where('status_id',Status::getId('success'))
+                    ->whereBetween('created_at',[$startDate, $endDate])
+                    ->paginate($this->page_count);
+            } else {
+                $this->data['sub_transaction'] = Transaction::orderBy('id','desc')
+                    ->has('company')
+                    ->has('plan')
+                    ->has('subscription')
+                    ->where('status_id',Status::getId('success'))
+                    ->paginate($this->page_count);
+
+
+                $this->data['course_transaction'] = Transaction::orderBy('id','desc')
+                    ->has('course')
+                    ->has('company')
+                    ->where('status_id',Status::getId('success'))
+                    ->paginate($this->page_count);
+
+
+                $this->data['webinar_transaction'] = Transaction::orderBy('id','desc')
+                    ->has('webinar')
+                    ->has('company')
+                    ->where('status_id',Status::getId('success'))
+                    ->paginate($this->page_count);
+            }
+
+
 
             return view('admin.transaction.transaction')->with($this->data);
         } catch (\Exception $e){
@@ -90,11 +120,23 @@ class TransactionController extends Controller
         {
             $this->data['title'] = 'Manage Courses';
 
-            $this->data['invoice'] = Invoice::orderBy('id','desc')
-                ->has('company')
-                ->has('plan')
-                ->has('status')
-                ->paginate($this->page_count);
+            if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                $startDate = $_GET['sd'];
+                $endDate = $_GET['ed'];
+
+                $this->data['invoice'] = Invoice::orderBy('id', 'desc')
+                    ->has('company')
+                    ->has('plan')
+                    ->has('status')
+                    ->whereBetween('created_at',[$startDate, $endDate])
+                    ->paginate($this->page_count);
+            } else {
+                $this->data['invoice'] = Invoice::orderBy('id', 'desc')
+                    ->has('company')
+                    ->has('plan')
+                    ->has('status')
+                    ->paginate($this->page_count);
+            }
 
             return view('admin.transaction.invoice')->with($this->data);
         } catch (\Exception $e){
