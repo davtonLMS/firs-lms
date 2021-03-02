@@ -139,7 +139,7 @@ class SetInvoice extends Command
 
                     //send email
                     $mailer = new Mail();
-                    $mailer->subject = $subject;
+                    $mailer->subject = 'Invoice Notification';
                     $mailer->to = $company->email;
                     $mailer->content = $msg;
                     $mailer->template = $file_name;
