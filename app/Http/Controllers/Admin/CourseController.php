@@ -26,6 +26,7 @@ use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Resource;
 use App\Models\Role;
+use App\Models\Scorm_type;
 use App\Models\Topic;
 use App\Models\Videotype;
 use App\User;
@@ -159,8 +160,6 @@ class CourseController extends Controller
     {
         try
         {
-
-//            echo public_path();exit;
             $this->data['title'] = 'Add Course';
 
             $this->data['courses'] = Course::orderBy('id','desc')->paginate($this->page_count);
@@ -168,6 +167,7 @@ class CourseController extends Controller
 
 
             $this->data['addcoursepage'] = 'yes';
+            $this->data['scorm_type'] = Scorm_type::all();
 
             return view('admin.course.add_scorm')->with($this->data);
         } catch (\Exception $e){
@@ -222,6 +222,7 @@ class CourseController extends Controller
             $course->course_type_id = Course_type::getId('scorm');
             $course->category_id = $request->input('category_id');
             $course->synopsis = $request->input('synopsis');
+            $course->scorm_type_id = $request->input('scorm_type_id');
             $course->description = $request->input('description');
             $course->duration = $request->input('duration');
             $course->retake = $request->input('retake');
@@ -572,6 +573,76 @@ class CourseController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+
+    public function scormPreview(Request $request, $slug)
+    {
+        try {
+
+
+            $this->data['title'] = 'Course Preview';
+//            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
+            $this->data['session'] = 'uc_'.Auth::id().time();
+            $this->data['scormlog_url'] = url('api/savescormlms');
+
+            //get retake count
+
+            if(!is_object($course)){
+                return back()->with('error','Course does not exist!');
+            }
+
+            //determine course type
+            if(!is_object($course->type)) {
+                return back()->with('error','Invalid Course type');
+            }
+
+            if($course->type->slug != "scorm"){
+                return redirect("course")->with('error','unkown course type');
+            }
+
+            if(!is_object($course->scorm_type)){
+                return redirect("course")->with('error','unknown scorm type');
+            }
+
+            //get course modules
+            $this->data['module_page'] = false;
+            if($course->scorm_type->slug == "module"){
+                $this->data['module_page'] = true;
+            }
+
+            $this->data['modules'] = Module::where('course_id',$course->id)->get();
+
+            $this->data['course_id'] = $course->id;
+            $this->data['module_id'] = null;
+
+            if(isset($_GET['m'])){
+                $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
+
+                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$module->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['course_name'] = $module->name;
+                $this->data['module_id'] =  $module->id;
+                $this->data['created_at'] = $module->created_at;
+            } else {
+
+                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['course_name'] = $course->name;
+                $this->data['created_at'] = $course->created_at;
+            }
+
+            $this->data['preview_page'] = 'yes';
+            $this->data['scorm_page'] = 'yes';
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+            return view('staff.course.take_scorm_course')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
     }
 
 

@@ -118,7 +118,8 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('course/savecontent/{id}', [CourseController::class, 'saveContent']);
     Route::any('course/detail/{id}', [CourseController::class,'detail']);
     Route::any('course/preview/{id}',  [CourseController::class, 'preview']);
-//    Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
+    Route::any('scormcourse/preview/{slug}',  [CourseController::class, 'scormPreview']);
+
     Route::any('course/topics/{id}', [CourseController::class,'topics']);
     Route::any('course/quiz/{id}', [QuizController::class,'index']);
     Route::any('course/staff/{id}', [CourseController::class,'addcontent']);
