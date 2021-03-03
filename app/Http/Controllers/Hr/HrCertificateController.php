@@ -58,6 +58,7 @@ class HrCertificateController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                ->where('company_id',$company->id)
                 ->has('user')
                 ->has('course')
                 ->with('user')
