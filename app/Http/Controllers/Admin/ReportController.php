@@ -643,7 +643,7 @@ class ReportController extends Controller
         $course_id = $getData['cid'];
 
 
-        if(isset($getData['cid'])){
+        if(isset($getData['cid']) && $getData['cid'] != ""){
             $this->data['completed_courses'] = Course_user::where('company_id',$company->id)
                 ->with('course')
                 ->where('course_id',$course_id)
