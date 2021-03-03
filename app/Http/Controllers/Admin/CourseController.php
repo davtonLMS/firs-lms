@@ -638,7 +638,7 @@ class CourseController extends Controller
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
-            return view('staff.course.take_scorm_course')->with($this->data);
+            return view('admin.course.take_scorm_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
