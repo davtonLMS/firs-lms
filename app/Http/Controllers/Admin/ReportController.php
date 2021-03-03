@@ -640,7 +640,7 @@ class ReportController extends Controller
 
         $fromDate = $getData['sd'];
         $toDate = $getData['ed'];
-        $course_id = $getData['cid'];
+        $course_id = isset($getData['cid']) ? $getData['cid'] : "";
 
 
         if(isset($getData['cid']) && $getData['cid'] != ""){
