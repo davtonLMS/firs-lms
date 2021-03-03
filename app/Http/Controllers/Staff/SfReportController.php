@@ -86,15 +86,20 @@ class SfReportController extends Controller
                 $this->data['totalWrongQuizQuestion'] = $totalWrongQuizQuestion;
 
 
-                $active_log = DB::table('time_tracker')
+                $active_log = DB::table('course_tracker')
                     ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
-                    ->where('user_id',Auth::id())
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->groupByRaw(DB::raw("DAY(`created_at`)"))
                     ->orderBy('user_timespent','desc')
                     ->first();
 
-                $this->data['most_active'] = $active_log;
+                if(is_object($active_log))
+                {
+                    $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+                } else {
+                    $this->data['most_active_day'] = "Nil";
+                }
+
 
 
                 //hours spent on learning in the past one week
@@ -188,15 +193,20 @@ class SfReportController extends Controller
                 $startDate = $newDateTime->format('Y-m-d');
                 $monthAgoDate = $monthAgo->format('Y-m-d');
 
-                $active_log = DB::table('time_tracker')
+                //get most active day
+                $active_log = DB::table('course_tracker')
                     ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
-                    ->where('user_id',Auth::id())
-                    ->whereBetween('created_at',[$startDate, $endDate])
+                    ->where('created_at','>', $monthAgoDate )
                     ->groupByRaw(DB::raw("DAY(`created_at`)"))
                     ->orderBy('user_timespent','desc')
                     ->first();
 
-                $this->data['most_active'] = $active_log;
+                if(is_object($active_log))
+                {
+                    $this->data['most_active_day'] = date('D', strtotime($active_log->created_at));
+                } else {
+                    $this->data['most_active_day'] = "Nil";
+                }
 
 
                 //hours spent on learning in the past one week

@@ -203,18 +203,7 @@ class StaffController extends Controller
 
     }
 
-    public function report(Request $request, $staff_id)
-    {
-        try
-        {
-            $this->data['title'] = 'View Staff Report';
-            $this->data['reportpage'] = 'yes';
 
-            return view('admin.staff.staff_report')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
-    }
 
     public function disableStaff(Request $request, $user_id)
     {

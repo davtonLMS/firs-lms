@@ -79,7 +79,7 @@ Route::middleware(['auth','role'])->group(function () {
 
     //STAFF
     Route::any('staffs', [StaffController::class,'index']);
-    Route::any('staff/report/{id}', [StaffController::class,'report']);
+
     Route::any('staff/disable/{id}', [StaffController::class,'disableStaff']);
     Route::any('staff/enable/{id}', [StaffController::class,'enableStaff']);
     Route::post('staff/edit', [StaffController::class,'editStaff']);
@@ -142,9 +142,13 @@ Route::middleware(['auth','role'])->group(function () {
 
     //CERTFICATES
     Route::any('certificate', [CertificateController::class,'index']);
+
+
+    //REPORTS
     Route::any('reports', [ReportController::class,'index']);
     Route::any('course/report/{id}', [ReportController::class,'course']);
     Route::any('company/reports/{id}', [ReportController::class,'company']);
+    Route::any('staff/report/{id}', [ReportController::class,'staff']);
 
 
     //QUIZZES

@@ -87,9 +87,7 @@
                                 <div class="col-lg-4 my-2">
                                     <div class="report-card py-3">
                                         <h6 class="mb-2 font-18">Most Active Day</h6>
-                                        @if(is_object($most_active))
-                                        <h1 class="font-weight-900 font-45 text_primary">{{ date('D', strtotime($most_active->created_at)) }}</h1>
-                                        @endif
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ $most_active_day }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
                                             This place would contain explaination of the what this card shows.
                                         </p>
