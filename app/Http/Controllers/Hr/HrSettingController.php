@@ -468,6 +468,7 @@ class HrSettingController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['requests'] = Coursedev::orderBy('id','desc')
+                ->where('company_id', $company->id)
                 ->paginate($this->page_count);
 
             return view('hr.setting.hr_development')->with($this->data);
