@@ -92,7 +92,7 @@
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Office 365 Integration</p>
-                                        <p class="font-13">This gives you access to integrate with your organisation's active directory and automate/pull staff information into the LMS. </p>
+                                        <p class="font-13">This gives you access to integrate with your organisation's active directory. </p>
                                     </div>
                                 </div>
                             </a>
