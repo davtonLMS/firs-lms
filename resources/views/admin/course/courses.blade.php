@@ -149,7 +149,7 @@
                                                                 <a class="dropdown-item font-12" href="{{ url('course/quiz/'.$cou->id) }}">View Quizzes</a>
                                                                     @endif
                                                                 @endif
-                                                                <a class="dropdown-item font-12" href="view_staff.html {{ url('course/staff/'.$cou->id) }}">View Staff</a>
+                                                                <a class="dropdown-item font-12" href="{{ url('course/staff/'.$cou->id) }}">View Staff</a>
                                                                 <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>
                                                                 <a class="dropdown-item font-12 d-lg-none" href="{{ url('course/edit/'.$cou->id) }}">Edit</a>
                                                                 <a class="dropdown-item font-12" href="#">Disable </a>

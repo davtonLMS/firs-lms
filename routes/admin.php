@@ -122,7 +122,8 @@ Route::middleware(['auth','role'])->group(function () {
 
     Route::any('course/topics/{id}', [CourseController::class,'topics']);
     Route::any('course/quiz/{id}', [QuizController::class,'index']);
-    Route::any('course/staff/{id}', [CourseController::class,'addcontent']);
+
+    Route::any('course/staff/{id}', [CourseController::class,'courseStaff']);
     Route::any('course/edit/{id}', [CourseController::class,'edit']);
     Route::any('course/delete/{id}', [CourseController::class,'delete']);
     Route::post('course/addcategory',  [CourseController::class, 'addCategory']);
@@ -154,6 +155,14 @@ Route::middleware(['auth','role'])->group(function () {
     //QUIZZES
     Route::any('quiz', [QuizController::class,'index']);
     Route::any('quiz/add/{id}', [QuizController::class,'add']);
+    Route::any('quiz/edit/{id}', [QuizController::class,'edit']);
+    Route::any('quiz/questions/{id}',  [QuizController::class, 'questions']);
+    Route::any('question/edit/{id}',  [QuizController::class, 'editQuestion']);
+    Route::get('addquiz/{id}',  [QuizController::class, 'addQuiz']);
+    Route::post('addquiz/{id}',  [QuizController::class, 'saveQuiz']);
+
+    Route::get('addquiz/batch/{id}',  [QuizController::class, 'addBatchQuiz']);
+    Route::post('addquiz/batch/{id}',  [QuizController::class, 'uploadBatchQuiz']);
 
 
     Route::post('category/course/add', 'CategoryController@addCourse');

@@ -80,31 +80,35 @@
                                     <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>
-                                            <th class="text-dark">Course name</th>
-                                            <th class="text-dark">No. of Quizes</th>
-                                            <th class="text-dark select-filter">Company</th>
+                                            <th class="text-dark">Name</th>
+                                            <th class="text-dark">No. of Questions</th>
                                             <th class="text-dark">Created On</th>
                                             <th class="text-dark" style="min-width: 100px">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
+                                    @foreach($quiz as $item)
                                     <tr>
-                                        <th class="text-dark text-center">#</th>
-                                        <th class="text-dark">Course name</th>
-                                        <th class="text-dark">No. of Quizes</th>
-                                        <th class="text-dark select-filter">Company</th>
-                                        <th class="text-dark">Created On</th>
-                                        <th class="text-dark" style="min-width: 100px">
-                                            <a href="view_quiz.html" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Edit Detail</a>
+                                        <td class=" text-center">{{ $i }}</td>
+                                        <td class="text-">{{ $item->name }}</td>
+                                        <td class="text-">
+                                            @if(is_object($item->questions))
+                                                {{ $item->questions->count() }}
+                                            @endif
+                                        </td>
+                                        <td class="text-">{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
+                                        <td class="text-" style="min-width: 100px">
+{{--                                            <a href="#" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Option</a>--}}
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-caret-down"></i>
+                                                Options <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12 d-lg-none" href="view_quiz.html">Edit</a>
-                                                <a class="dropdown-item font-12" href="#">Delete</a>
+                                                <a class="dropdown-item font-12 " href="{{ url('quiz/questions/'.$item->id) }}">Manage Questions</a>
+                                                <a class="dropdown-item font-12" href="{{ url('delete/quiz/'.$item->id) }}">Delete</a>
                                             </div>
-                                        </th>
+                                        </td>
                                     </tr>
+                                    @endforeach
                                     </tbody>
                                 </table>
                             </div>

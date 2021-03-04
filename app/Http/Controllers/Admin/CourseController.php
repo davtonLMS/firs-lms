@@ -14,6 +14,7 @@ use App\Models\Content;
 use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Course_type;
+use App\Models\Course_user;
 use App\Models\Course_view;
 use App\Models\Department;
 use App\Models\Emailcontent;
@@ -575,7 +576,6 @@ class CourseController extends Controller
         }
     }
 
-
     public function scormPreview(Request $request, $slug)
     {
         try {
@@ -644,8 +644,6 @@ class CourseController extends Controller
         }
 
     }
-
-
 
     public function modules(Request $request, $course_id)
     {
@@ -980,6 +978,25 @@ class CourseController extends Controller
 
 
             return view('admin.course.learningpath_staff')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function courseStaff(Request $request, $course_id){
+        try {
+
+            $this->data['title'] = 'Manage Course Users';
+            $this->data['course_id'] = $course_id;
+
+            $this->data['staff'] = Course_user::where('course_id',$course_id)
+                ->orderBy('id','desc')
+                ->has('user')
+                ->with('user')
+                ->paginate($this->page_count);
+
+
+            return view('admin.course.course_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
