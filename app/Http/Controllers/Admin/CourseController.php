@@ -12,6 +12,7 @@ use App\Models\Company;
 use App\Models\CompanyStaff;
 use App\Models\Content;
 use App\Models\Course;
+use App\Models\Course_assignment_type;
 use App\Models\Course_company;
 use App\Models\Course_type;
 use App\Models\Course_user;
@@ -1000,6 +1001,43 @@ class CourseController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+    public function assignStaffCourseRaw(Request $request, $course_id)
+    {
+        try {
+//            dd($request->all());
+            $this->data['company'] = $company = $request->tenant;
+
+            //check if user is assigned
+            $course_id = $request->input('course_id');
+            $user_id = $request->input('assign_course_to_staff_id');
+            $is_exist = Course_user::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->where('course_id',$course_id)
+                ->first();
+
+            if(is_object($is_exist)){
+                return back()->with('error','Staff already attached to course!');
+            }
+
+            $staff = User::find($user_id);
+
+            $course_user = new Course_user();
+            $course_user->user_id = $user_id;
+            $course_user->course_id = $course_id;
+            $course_user->company_id = $company->id;
+            $course_user->assigned_date = date('Y-m-d');
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+            $course_user->department_id = $staff->department_id;
+            $course_user->save();
+
+            return back()->with('success','Staff attached to course');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
     }
 
     public function assignStaffToLearningPath(Request $request, $learning_path_id){

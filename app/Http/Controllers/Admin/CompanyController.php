@@ -201,8 +201,6 @@ class CompanyController extends Controller
         }
     }
 
-
-
     public function leaderboard(Request $request, $company_id)
     {
         try
@@ -299,7 +297,7 @@ class CompanyController extends Controller
             //check if user is assigned
             $company_id = $request->input('company_id');
             $course_id = $request->input('course_id');
-            $user_id = $request->input('assign_course_to_staff_id');
+            $user_id = $request->input('user_id');
             $is_exist = Course_user::where('user_id',$user_id)
                 ->where('company_id',$company_id)
                 ->where('course_id',$course_id)

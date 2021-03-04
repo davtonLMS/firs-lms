@@ -69,15 +69,17 @@
                                                 </div>
                                             </div>
 
-                                            <div class="px-4 py-5 mt-5 text-center position-relative d-none"> <img src="img/sad.png" class="img-fluid mt-5" />
+                                            <div class="px-4 py-5 mt-5 text-center position-relative d-none">
+                                                <img src="{{ asset('img/sad.png') }}" class="img-fluid mt-5" />
                                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no member of staff at the moment.</p>
-                                                <p class="mb-0 font-weight-light font-13">Click Upload Staff to add new members.</p> <img src="img/Arrow.png" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
+                                                <p class="mb-0 font-weight-light font-13">Click Upload Staff to add new members.</p>
+                                                <img src="{{ asset('img/Arrow.png') }}" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
                                             </div>
 
                                             <div class="card--dashboard mt-4 p-3">
                                                 <table id="staff" class="table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+{{--                                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>--}}
                                                     <thead class="border-top--0">
                                                         <tr>
                                                             <th class="text-dark text-center">#</th>
@@ -118,7 +120,7 @@
                                                                 <a class="dropdown-item font-12" href="{{ url('staff/report/'.$sta->id) }}">View report</a>
 
                                                                 <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_staff_to_group" data-id="{{ $sta->id }}">Assign Staff to Group</a>
-                                                                <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff" data-id="{{ $sta->id }}">Assign Course</a>
+                                                                <a class="dropdown-item font-12 get_id adminAssignCourseToStaff" href="#" data-uid="{{ $sta->id }}"  data-id="{{ $sta->id }}">Assign Course</a>
 
 
                                                                 @if(is_object($sta->status))
@@ -300,6 +302,7 @@
                                 <div class="form-row">
                                     <div class="form-group col-lg-9">
                                         <input type="hidden" name="company_id" value="{{ $company_id }}">
+                                        <input type="hidden" id="uid" name="user_id" value="">
                                         <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
                                             <option value="">Select Course</option>
                                             @foreach($company_courses as $coc)

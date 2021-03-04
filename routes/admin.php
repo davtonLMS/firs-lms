@@ -85,7 +85,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('staff/edit', [StaffController::class,'editStaff']);
 
 
-    Route::post('assignstafftocourse/{id}',  [CompanyController::class, 'assignStaffCourseRaw']);
+    Route::post('assignstafftocourse',  [CompanyController::class, 'assignStaffCourseRaw']);
     Route::post('assignstafftogroup',  [CompanyController::class, 'assignStaffGroupRaw']);
 
 

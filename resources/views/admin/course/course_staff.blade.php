@@ -21,13 +21,13 @@
                             <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <div class="col-lg-2 my-2">
-                                            <input type="text" id="searchbox" placeholder="Search Course" class="form-control form-control-sm font-13 form-border-default bg-trans" />
-                                        </div>
+{{--                                        <div class="col-lg-2 my-2">--}}
+{{--                                            <input type="text" id="searchbox" placeholder="Search Course" class="form-control form-control-sm font-13 form-border-default bg-trans" />--}}
+{{--                                        </div>--}}
 
                                         <div class="col-lg-12">
                                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                                            <form id="filters-area" class="row justify-content-end">
+                                            <form id="filters-areas" class="row justify-content-end">
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                     <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                                 </div>
@@ -92,5 +92,38 @@
             </div>
         </div>
     </div>
+
+
+    <!-- Assign Staff Modal -->
+    <div class="modal fade" id="assign_staff" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Assign Staff to Course</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('course/assignstaff') }}" method="post">
+                        @csrf
+                        <div class="form-row">
+                            <input type="hidden" name="path_id" id="path_id">
+                            <div class="form-group col-lg-12">
+                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
+
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row" id="departmentModalItems"></div>
+                        <div class="row mt-5">
+                            <div class="col-lg-3 ml-auto mx-0">
+                                <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Assign Staff Modal End -->
 
 @endsection

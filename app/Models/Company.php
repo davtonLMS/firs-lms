@@ -19,6 +19,10 @@ class Company extends Model implements Auditable {
     }
 
 
+    public function courses(){
+        return $this->hasMany('App\Models\Course_company');
+    }
+
     public function staffs(){
         return $this->hasMany('App\User')->where('role_id', Role::getId('staff'));
     }
@@ -41,7 +45,7 @@ class Company extends Model implements Auditable {
     }
 
     public function location(){
-        return $this->belongsTo('App\Models\Country');
+        return $this->belongsTo('App\Models\Country','country_id');
     }
 
     public function status()

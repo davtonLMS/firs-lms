@@ -783,6 +783,15 @@
 
                         $('#assign_course_to_staff_group').modal('show');
                     });
+
+                    $('.adminAssignCourseToStaff').click(function() {
+                        var uid = $(this).attr("data-uid");
+
+                        $('#uid').val(uid);
+
+                        $('#assign_course_to_staff').modal('show');
+                    });
+
                 });
             </script>
         @endif
