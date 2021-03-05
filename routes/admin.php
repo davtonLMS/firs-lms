@@ -95,7 +95,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('learninggroup/edit', [LearningGroupController::class,'editLearningGroup']);
     Route::get('group/disable/{id}', [LearningGroupController::class, 'disableGroup']);
     Route::get('group/enable/{id}', [LearningGroupController::class, 'enableGroup']);
-    Route::any('group/report/{id}', [LearningGroupController::class, 'groupReport'] );
+
     Route::any('group/staff/{id}',  [LearningGroupController::class, 'groupStaff']);
     Route::post('assigncoursegroup',  [LearningGroupController::class, 'assignCourseToGroupRaw']);
 
@@ -150,6 +150,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/report/{id}', [ReportController::class,'course']);
     Route::any('company/reports/{id}', [ReportController::class,'company']);
     Route::any('staff/report/{id}', [ReportController::class,'staff']);
+    Route::any('group/report/{id}', [ReportController::class, 'group'] );
 
 
     //QUIZZES

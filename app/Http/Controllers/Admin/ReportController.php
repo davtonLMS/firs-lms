@@ -18,6 +18,7 @@ use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\Emailcontent;
+use App\Models\Group;
 use App\Models\Mail;
 use App\Models\Quiz_result;
 use App\Models\Role;
@@ -1004,5 +1005,29 @@ class ReportController extends Controller
             throw new PageException($e);
         }
     }
+
+
+    public function group(Request $request, $group_id)
+    {
+        try {
+            $group = Group::where('id',$group_id)->has('company')->first();
+
+            if(!is_object($group))
+            {
+                session(['error'=>'Group does not exist']);
+                return back();
+            }
+
+            $this->data['company'] = $company = $group->company;
+
+            $this->data['reportpage'] = 'yes';
+
+            return view('admin.report.group_report')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
 
 }

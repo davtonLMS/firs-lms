@@ -111,27 +111,6 @@ class LearningGroupController extends Controller
 
     }
 
-    public function groupReport(Request $request, $group_id)
-    {
-        try {
-            $group = Group::where('id',$group_id)->has('company')->first();
-
-            if(!is_object($group))
-            {
-                session(['error'=>'Group does not exist']);
-                return back();
-            }
-
-            $this->data['company'] = $company = $group->company;
-
-            $this->data['reportpage'] = 'yes';
-
-            return view('admin.report.group_report')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
-
-    }
 
     public function groupStaff(Request $request, $group_id)
     {

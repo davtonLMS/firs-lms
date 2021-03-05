@@ -26,9 +26,9 @@
                             REPORTS</p>
                     </div>
 
-                    <div class="col-lg-3 px-0 my-">
-                        <input type="text" class="typeahead form-control form-border-default bg-trans" placeholder="Search Course, department, learning group and staff name" />
-                    </div>
+{{--                    <div class="col-lg-3 px-0 my-">--}}
+{{--                        <input type="text" class="typeahead form-control form-border-default bg-trans" placeholder="Search Course, department, learning group and staff name" />--}}
+{{--                    </div>--}}
 
                     <div class="col px-0 text-right">
                         <select class="col-lg-3 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
@@ -44,17 +44,10 @@
                             </optgroup>
                         </select>
 
-                        <button class="btn btn-green px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Excel</button>
                         <button class="btn btn-red px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">PDF</button>
-                        <button class="btn btn-blue px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Print</button>
+                        <button onclick="window.print();" class="btn btn-blue px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Print</button>
                     </div>
                 </div>
-                <!-- <div class="d-flex flex-column flex-lg-row mb-5">
-                    <div class="col-lg-2 px-0">
-                        <p class="text-green text-uppercase mb-0 mt-2">
-                            REPORTS</p>
-                    </div>
-                </div> -->
 
                 <div class="card--dashboard container-fluid">
                     <div class="row border-bottom px-2">

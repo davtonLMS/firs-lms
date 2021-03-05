@@ -243,6 +243,8 @@ class HrSettingController extends Controller
                      $mail->save();
 
                      SendEmail::dispatch($mail);
+                 } else {
+                     return redirect('hr/admins')->with('error','Unable to add admin, Email exists!');
                  }
              }
 
