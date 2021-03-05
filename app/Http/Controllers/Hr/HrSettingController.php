@@ -195,7 +195,7 @@ class HrSettingController extends Controller
         try {
              $company = $request->tenant;
 
-             $password = config('app.password');
+             $password = "dvs".time();
 
              $email = $request->input('email');
              $is_exist = User::where('email',$email)->first();
