@@ -54,11 +54,11 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="nav navbar-nav ml-auto">
 
-                    <li class="nav-item px-md-1">
-                        <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
-                            <img src="{{ asset('staff/img/notification.svg') }}" alt="user name" class="">
-                        </a>
-                    </li>
+{{--                    <li class="nav-item px-md-1">--}}
+{{--                        <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">--}}
+{{--                            <img src="{{ asset('staff/img/notification.svg') }}" alt="user name" class="">--}}
+{{--                        </a>--}}
+{{--                    </li>--}}
 
                     <li class="nav-item dropdown pr-md-4 pl-2">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
