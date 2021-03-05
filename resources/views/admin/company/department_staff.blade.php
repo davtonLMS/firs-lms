@@ -14,7 +14,7 @@
                         <div class="col-md-12">
                             <div class="d-flex">
                                 <div class="col px-0 my-3">
-                                    <a href="{{ url('company') }}" class="text-grey" class="fkont-13">
+                                    <a href="{{ url()->previous() }}" class="text-grey" class="fkont-13">
                                         <img src="{{ asset('admin/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back</a>
                                 </div>
                             </div>
@@ -61,16 +61,16 @@
                                                 </div>
                                             </div>
 
-                                            <div class="text-right">
-                                                <div class="col-lg-2 my-4 text-right dropleft ml-auto">
-                                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Upload Staff </button>
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>
-                                                        <hr class="p-0 m-0">
-                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#single-modal">Single Upload</button>
-                                                    </div>
-                                                </div>
-                                            </div>
+{{--                                            <div class="text-right">--}}
+{{--                                                <div class="col-lg-2 my-4 text-right dropleft ml-auto">--}}
+{{--                                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Upload Staff </button>--}}
+{{--                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
+{{--                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>--}}
+{{--                                                        <hr class="p-0 m-0">--}}
+{{--                                                        <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#single-modal">Single Upload</button>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
 
                                             <div class="px-4 py-5 mt-5 text-center position-relative d-none"> <img src="img/sad.png" class="img-fluid mt-5" />
                                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no member of staff at the moment.</p>

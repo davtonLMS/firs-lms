@@ -62,7 +62,6 @@
 
                     <li class="nav-item dropdown pr-md-4 pl-2">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-{{--                            <img src="{{ asset('images/tobi.jpg') }}" style="border-radius: 50%;width: 30px">&nbsp; &nbsp; --}}
                             {{ Auth::user()->email }}&nbsp; &nbsp;
                         </a>
 

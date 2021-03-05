@@ -16,7 +16,7 @@
                         <div class="d-flex">
                             <div class="col px-0">
                                 <p class="text-grey text-uppercase">
-                                    <a href="{{ url('course/add') }}" class="font-13">
+                                    <a href="{{ url()->previous() }}" class="font-13">
                                         <img src="{{ asset('admin/img/back_button.svg') }}" alt="go back to create course" /> Back</a></p>
                             </div>
                         </div>
