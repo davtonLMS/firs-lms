@@ -87,7 +87,7 @@ class QuizController extends Controller
     {
         try
         {
-            $this->data['title'] = 'Manage Reports';
+            $this->data['title'] = 'Manage Quiz';
 
             $this->data['reportpage'] = 'yes';
             $this->data['course'] = $course = Course::find($course_id);

@@ -38,6 +38,8 @@ class HomeController extends Controller
         if(is_object($user->role)){
             $role = $user->role;
 
+            $url = 'https://' . config('app.domain');
+
             if($role->slug == 'staff'){
                 $url = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/dashboard';
             } elseif ($role->slug == 'hr'){
