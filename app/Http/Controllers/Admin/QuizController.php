@@ -83,16 +83,18 @@ class QuizController extends Controller
     }
 
 
-    public function add(Request $request)
+    public function add(Request $request, $course_id)
     {
         try
         {
             $this->data['title'] = 'Manage Reports';
 
             $this->data['reportpage'] = 'yes';
+            $this->data['course'] = $course = Course::find($course_id);
+            $this->data['modules'] = $course->modules;
             $this->data['quiz'] = Quiz::orderBy('id','desc')->paginate($this->page_count);
 
-            return view('admin.quiz.addquiz')->with($this->data);
+            return view('admin.quiz.addQuiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
