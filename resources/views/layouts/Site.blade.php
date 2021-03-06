@@ -99,63 +99,49 @@
                         <ul class="clearfix d-menu">
                             <li><a href="{{ url('partner') }}">Become a Partner</a></li>
                             <li class="menu-dropdown-icon"><a href="#">For Companies</a>
-                                <ul style="display: none;">
-                                    <li><a href="#" class="d-none">Content 1</a>
+                                <ul class="p-0" style="display: none;">
+                                    <li class="bg-grey p-4"><a href="#" class="d-none">Content 3</a>
+                                        <ul class="px-1">
+                                            <img src="assets/img/companies.svg" class="w-100">
+                                            <div class="font-16 my-2">DavtonLMS gives you more than you can imagine</div>
+                                            <a href="#" class="mt-4 text-pink border-0 text-transform-0 font-16">Contact Support <i class="ml-2 ion-md-arrow-forward"></i></a>
+                                        </ul>
+                                    </li>
+                                    <li class="p-4"><a href="#" class="d-none">Content 1</a>
                                         <ul>
                                             <li>
                                                 <a href="{{ url('companies') }}" class="d-flex border-bottom">
                                                     <div class="d-block mr-4">
-                                                        <img src="{{ asset('site/assets/img/online-learning.svg') }}" width="50">
+                                                        <img src="{{ asset('assets/img/davtonlms.svg') }}" width="50">
                                                     </div>
                                                     <div class="d-block">
-                                                        <div class="font-14 text-pink">DavtonLMS</div>
-                                                        <div class="font-12 text-dark">Take your learning online</div>
+                                                        <div class="font-16 text-dark text-transform-0">DavtonLMS</div>
+                                                        <div class="font-12 mb-4 text-dark">Take your learning online</div>
                                                     </div>
                                                 </a>
                                             </li>
-                                            <li>
-                                                <a href="{{ url('blog') }}" class="d-flex border-bottom">
-                                                    <div class="d-block mr-4">
-                                                        <img src="{{ asset('site/assets/img/chat.svg') }}" width="50">
-                                                    </div>
-                                                    <div class="d-block">
-                                                        <div class="font-14 text-pink">Blog</div>
-                                                        <div class="font-12 text-dark">Latest news from us</div>
-                                                    </div>
-                                                </a>
-                                            </li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="#" class="d-none">Content 2</a>
-                                        <ul>
                                             <li>
                                                 <a href="{{ url('content') }}" class="d-flex border-bottom">
                                                     <div class="d-block mr-4">
-                                                        <img src="{{ asset('site/assets/img/gear.svg') }}" width="50">
+                                                        <img src="{{ asset('assets/img/content.svg') }}" width="50">
                                                     </div>
                                                     <div class="d-block">
-                                                        <div class="font-14 text-pink">Content Development</div>
-                                                        <div class="font-12 text-dark">Digitize your courses</div>
+                                                        <div class="font-16 text-dark text-transform-0">Content Development</div>
+                                                        <div class="font-12 mb-4 text-dark">Digitize your courses</div>
                                                     </div>
                                                 </a>
                                             </li>
                                             <li>
-                                                <a href="{{ url('contact') }}" class="d-flex border-bottom">
+                                                <a href="{{ url('blog') }}" class="d-flex">
                                                     <div class="d-block mr-4">
-                                                        <img src="{{ asset('site/assets/img/support.svg') }}" width="50">
+                                                        <img src="{{ asset('assets/img/blog.svg') }}" width="50">
                                                     </div>
                                                     <div class="d-block">
-                                                        <div class="font-14 text-pink">Contact Us</div>
-                                                        <div class="font-12 text-dark">Speak with a support agent</div>
+                                                        <div class="font-16 text-dark text-transform-0">Blog</div>
+                                                        <div class="font-12  text-dark">Latest news from us</div>
                                                     </div>
                                                 </a>
                                             </li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="#" class="d-none">Content 3</a>
-                                        <ul class="px-4">
-                                            <img src="{{ asset('site/assets/img/nav-image.jpg') }}">
-                                            <div class="font-16 my-2">DavtonLMS gives you more than you can imagine</div>
                                         </ul>
                                     </li>
                                 </ul>
@@ -221,13 +207,13 @@
                   <h5>Company</h5>
                   <ul>
                     <li><a href="{{ url('about') }}">About us</a></li>
-                    <li><a href="{{ url('team') }}">Our team</a></li>
+{{--                    <li><a href="{{ url('team') }}">Our team</a></li>--}}
                   </ul>
                 </div>
                 <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
                   <h5>Work with us</h5>
                   <ul>
-                    <li><a href="{{ url('become') }}">Become an instructor</a></li>
+{{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
                   </ul>
                 </div>
                 <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
@@ -565,23 +551,6 @@
             });
         </script>
         <script type="text/javascript" src="{{ asset('site/js/jquery-comments.js') }}"></script>
-{{--        <script type="text/javascript">--}}
-{{--            $('#comments-container').comments({--}}
-{{--                getComments: function(success, error) {--}}
-{{--                    var commentsArray = [{--}}
-{{--                        id: 1,--}}
-{{--                        created: '2015-10-01',--}}
-{{--                        content: 'Lorem ipsum dolort sit amet',--}}
-{{--                        fullname: 'Simon Powell',--}}
-{{--                        upvote_count: 2,--}}
-{{--                        user_has_upvoted: false--}}
-{{--                    }];--}}
-{{--                    success(commentsArray);--}}
-{{--                }--}}
-{{--            });--}}
-{{--        </script>--}}
-
-
 
         <script type="text/javascript">
             $(function() {
@@ -743,38 +712,6 @@
                 $('#forgot-part').hide();
                 $('#login-part').show();
             })
-
-            // $("body").delegate("#submit", "click", function(e){
-            //     e.preventDefault()
-            //     Swal.showLoading({
-            //         title: 'Processing'
-            //     })
-            //     $.ajax({
-            //         url: 'https://reqres.in/api/users',
-            //         dataType: 'json',
-            //         type: 'post',
-            //         contentType: 'application/json',
-            //         data: JSON.stringify({'message':'-1'}),
-            //         processData: false,
-            //         success: function( data, textStatus, jQxhr ){
-            //             Swal.fire({
-            //                 title: 'Success!',
-            //                 text: 'Your Request was successful. An email has been sent to you',
-            //                 icon: 'success'
-            //             })
-            //             $('#forgot-part').hide();
-            //             $('#login-part').show();
-            //         },
-            //         error: function( jqXhr, textStatus, errorThrown ){
-            //             Swal.fire({
-            //                 title: 'Error!',
-            //                 text: 'An error occured while processing request! Please try again',
-            //                 icon: 'error'
-            //             })
-            //             $('#applyModal').modal('hide');
-            //         }
-            //     });
-            // })
         </script>
     @endif
 

@@ -47,7 +47,7 @@ class EmailSeeder extends Seeder
         $content .= "Your company has just onboarded you on " . config('app.name') . ", as a staff, please see details below...<br><br>";
         $content .= 'Portal: <b>{{url}}</b><br>';
         $content .= 'Username: <b>{{email}}</b><br>';
-        $content .= 'Password: <b>{{password}}</b><br>';
+        $content .= 'Temporary Password: <b>{{password}}</b><br>';
 
         $exist = \App\Models\Emailcontent::where('slug','welcome-staff')->first();
         if(!is_object($exist)){

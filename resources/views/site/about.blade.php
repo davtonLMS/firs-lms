@@ -13,17 +13,17 @@
             <div class="row">
                 <div class="col-sm-4 text-center">
                     <!-- <i class="ion-ios-contact about-icon"></i> -->
-                    <h4 class="fw-200 mt-4 mb-3 font-weight-bold font-35 text-uppercase">100,000+</h>
+                    <h4 class="fw-200 mt-4 mb-3 font-weight-bold font-35 text-uppercase">50,000+</h>
                     <h5 class="fw-200 mb-4">Professionals Trained</h5>
                 </div>
                 <div class="col-sm-4 text-center">
                     <!-- <i class="ion-ios-star about-icon"></i> -->
-                    <h4 class="fw-200 mt-4 mb-3 font-weight-bold font-35 text-uppercase">2,000+</h>
+                    <h4 class="fw-200 mt-4 mb-3 font-weight-bold font-35 text-uppercase">100+</h>
                     <h5 class="fw-200 mb-4">Qualified Trainers</h5>
                 </div>
                 <div class="col-sm-4 text-center">
                     <!-- <i class="ion-ios-book about-icon"></i> -->
-                    <h4 class="fw-200 mt-4 mb-3 font-weight-bold font-35 text-uppercase">100+</h>
+                    <h4 class="fw-200 mt-4 mb-3 font-weight-bold font-35 text-uppercase">50+</h>
                     <h5 class="fw-200 mb-4">Courses</h5>
                 </div>
             </div>

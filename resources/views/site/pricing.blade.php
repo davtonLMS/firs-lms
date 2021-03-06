@@ -143,7 +143,7 @@
                     <div class="card">
                         <div class="card-header bg-dark py-4 text-center">
                             <h2 class="text-center text-white">Do the math</h2>
-                            <span class="font-16 text-white">See how much it costs to use DavtonLMS. Enter your no of staff into the calculator to see our charges.</span>
+                            <span class="font-16 text-white">See how much it costs to use DavtonLMS. Enter your number of staff into the calculator to see our charges.</span>
                         </div>
                         <div class="card-body">
                             <div class="input-group pricing-calculator"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-people mt-2"></span></span>
