@@ -76,6 +76,20 @@
                                                 </div>
 
                                                 <div class="px-4 my-4">
+                                                    @if($bought_course == false)
+                                                        <?php
+                                                        $buy_text = "Get Course";
+                                                            if(!is_null($course->cost) && ($course->cost > 0))
+                                                                {
+                                                                    $buy_text = "Pay For Course";
+                                                                }
+
+                                                        ?>
+                                                        <div class="mb-3">
+                                                            <button class="btn btn-green font-12 px-4 btn-block" type="button" data-toggle="modal" data-target="#pay-Modal">{{ $buy_text }}</button>
+                                                        </div>
+                                                    @endif
+
                                                     @if(!is_null($course->cost) && ($course->cost > 0))
                                                     <div class="mb-3">
                                                         <button class="btn btn-green font-12 px-4 btn-block" type="button" data-toggle="modal" data-target="#pay-Modal">Pay for Course</button>

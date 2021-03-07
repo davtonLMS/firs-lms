@@ -509,6 +509,18 @@ class HrCourseController extends Controller
 
             $this->data['course'] = $course = Course::find($course_id);
 
+            //check if course has been bought
+            $courseBought = Course_company::where('course_id',$course_id)
+                ->where('company_id',$company->id)
+                ->first();
+
+            $this->data['bought_course'] = false;
+
+
+            if(is_object($courseBought)){
+                $this->data['bought_course'] = true;
+            }
+
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
@@ -529,9 +541,22 @@ class HrCourseController extends Controller
         {
 
             $course = Course::find($course_id);
+            $company = $request->tenant;
             if(!is_object($course)){
                 session(['error'=>'Course does not exist!']);
                 return redirect('hr/courses');
+            }
+
+            if(is_null($course->cost) || $course->cost == 0 ){
+
+                //assign course to company
+                $assign = new Course_company();
+                $assign->company_id = $company->id;
+                $assign->license_count = $request->input('license_count');
+                $assign->course_id = $course_id;
+                $assign->save();
+
+                return redirect('hr/courses')->with('success','Course added successfully!');
             }
 
             $cost = $course->cost * $request->input('license_count');
