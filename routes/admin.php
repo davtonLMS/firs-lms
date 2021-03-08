@@ -114,6 +114,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('course/editmodule', [CourseController::class,'editModule']);
     Route::any('course/modules/topics/{id}', [CourseController::class,'topics']);
     Route::any('topic/resources/{id}', [CourseController::class,'resources']);
+    Route::any('topic/setprimary/{id}',  [CourseController::class, 'setPrimary']);
     Route::post('course/savetopic/{id}', [CourseController::class, 'saveTopic']);
     Route::post('course/topic/edit', [CourseController::class, 'editTopic']);
     Route::post('course/savecontent/{id}', [CourseController::class, 'saveContent']);

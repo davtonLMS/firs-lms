@@ -106,7 +106,17 @@
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12" href="#">Set as primary content</a>
+{{--                                                <a class="dropdown-item font-12" href="#">Set as primary content</a>--}}
+
+                                                @if(is_null($res->primary) || $res->primary == "")
+{{--                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
+                                                        <a class="dropdown-item font-12"
+                                                           onclick="return confirm('Are you sure?')"
+                                                           href="{{ url('topic/setprimary/'.$res->id) }}">Set as primary content</a>
+{{--                                                    </div>--}}
+                                                @endif
+
+                                            <a onclick="return confirm('Are you sure?')" class="dropdown-item font-12" href="{{ url('delete/resource/'.$res->id) }}">Delete </a>
                                             </div>
                                         </td>
                                     </tr>

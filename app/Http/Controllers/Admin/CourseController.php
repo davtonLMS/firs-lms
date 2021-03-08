@@ -899,6 +899,31 @@ class CourseController extends Controller
 
     }
 
+    public function setPrimary(Request $request, $resource_id)
+    {
+        try {
+
+            $resource = Resource::find($resource_id);
+
+            $resource->primary = 1;
+            $resource->save();
+
+
+            //update other resources under topic to be primary null
+            Resource::where('course_id',$resource->course_id)
+                ->where('module_id',$resource->module_id)
+                ->where('topic_id',$resource->topic_id)
+                ->where('id','!=',$resource->id)
+                ->update(['primary' => null]);
+
+            return back()->with('success','content set to primary');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     //LEARNING PATH
     public function addLearningPath(Request $request)
     {
