@@ -94,3 +94,6 @@
 
 </script>
     @endif
+
+
+@include('layouts.tag')
