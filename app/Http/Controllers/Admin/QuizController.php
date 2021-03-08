@@ -174,6 +174,10 @@ class QuizController extends Controller
                             $option_d = $item[5];
                             $answer = $item[6];
 
+                            if(!in_array(strtolower($answer), array('a','b','c','d'))){
+                                return back()->with('error','the answer must be a,b,c or d');
+                            }
+
                             if(!is_null($questionString))
                             {
                                 //add question
