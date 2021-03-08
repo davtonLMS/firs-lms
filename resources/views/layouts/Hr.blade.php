@@ -67,7 +67,7 @@
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav p-0">
+    <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
         <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
             <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
                 <a class="navbar-brand px-4 mx-auto" href="#">

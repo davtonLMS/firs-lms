@@ -150,9 +150,7 @@
                                                                     @endif
                                                                 @endif
                                                                 <a class="dropdown-item font-12" href="{{ url('course/staff/'.$cou->id) }}">Manage Staff</a>
-{{--                                                                <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>--}}
                                                                 <a class="dropdown-item font-12 d-lg-none" href="{{ url('course/edit/'.$cou->id) }}">Edit</a>
-{{--                                                                <a class="dropdown-item font-12" href="#">Disable </a>--}}
                                                                 <a class="dropdown-item font-12" href="{{ url('delete/course/'.$cou->id) }}">Delete </a>
                                                             </div>
                                                         </td>
