@@ -76,9 +76,6 @@
                 </a>
             </div>
 
-{{--            <a class="navbar-brand py-0" href="#">--}}
-{{--                <img src="{{ asset( $company->logo ?? '' ) }}" class="mt-2" alt="Davton logo" width="" />--}}
-{{--            </a>--}}
             <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
                 <span class="navbar-toggler-icon"></span>
             </button>
