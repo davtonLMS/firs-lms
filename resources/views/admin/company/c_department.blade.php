@@ -88,14 +88,13 @@
                                         </td>
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($dep->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id" data-toggle="modal" data-target="#edit-department">Edit Detail</button>
+                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline editDept" data-toggle="modal" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit Detail</button>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                 <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit-department">Edit</a>
                                                 <a class="dropdown-item font-12" href="{{ url('department/staffs/' . $dep->id) }}">View Staff</a>
-{{--                                                <a class="dropdown-item font-12" href="#">Delete</a>--}}
                                             </div>
                                         </td>
                                     </tr>
@@ -161,7 +160,7 @@
             <!-- Department Modal End -->
 
             <!-- Edit Department Modal -->
-            <div class="modal fade" id="edit-department" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
+            <div class="modal fade" id="editDepartmentModal" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
@@ -173,11 +172,12 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="" method="post">
+                            <form action="{{ url('editdepartment') }}" method="post">
                                 @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-12">
-                                        <input id="" type="text" name="name" placeholder="" class="form-control font-14" value="">
+                                        <input id="deptName" type="text" name="name" class="form-control font-14" value="">
+                                        <input id="deptId" type="hidden" name="id" class="form-control font-14" value="">
                                     </div>
                                 </div>
 

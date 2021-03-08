@@ -550,6 +550,7 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Departments';
+            $this->data['dept_page'] = 'yes';
 
             $this->data['departments'] = Department::where('company_id',$company_id)
                 ->orderBy('id','desc')
@@ -572,6 +573,22 @@ class CompanyController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+    public function editDepartment(Request $request)
+    {
+        try {
+
+            $department = Department::find($request->input('id'));
+            $department->name = $request->input('name');
+            $department->slug = Str::slug($request->input('name'));
+            $department->save();
+
+            return redirect('company/department/'.$department->company_id)->with('success','Department edited!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
     }
 
     public function courses(Request $request, $company_id)

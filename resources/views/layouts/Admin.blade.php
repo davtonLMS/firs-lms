@@ -275,44 +275,6 @@
 
             };
 
-            // var ctx = document.getElementById('overall_data');
-
-            // new Chart(ctx, {
-            //     type: 'bar',
-            //     data: barChartData,
-            //     options: {
-            //         scales: {
-            //             xAxes: [{
-            //                 ticks: {
-            //                     fontSize: '11',
-            //                     fontColor: '#969da5'
-            //                 },
-            //                 gridLines: {
-            //                     color: 'rgba(0,0,0,0.05)',
-            //                     zeroLineColor: 'rgba(0,0,0,0.05)'
-            //                 },
-            //                 barThickness: 5,
-            //                 categoryPercentage: 0.2
-            //             }],
-            //             yAxes: [{
-            //                 ticks: {
-            //                     beginAtZero: true
-            //                 },
-            //                 gridLines: {
-            //                     color: 'rgba(0,0,0,0.05)',
-            //                     zeroLineColor: '#6896f9'
-            //                 }
-            //             }]
-            //         },
-            //         legend: {
-            //             display: false
-            //         },
-            //         animation: {
-            //             animateScale: true
-            //         }
-            //     }
-            // });
-
             @if(isset($completed_courses))
 
             var ctx = document.getElementById('overall_data');
@@ -837,53 +799,80 @@
             </script>
     @endif
 
-    @if(isset($course_page) && $course_page == 'yes')
-        <script>
-            $(document).ready(function (){
-                $('.adminEditCategory').click(function() {
-                    var id = $(this).attr("data-id");
-                    var name = $(this).attr("data-name");
+        @if(isset($course_page) && $course_page == 'yes')
+            <script>
+                $(document).ready(function (){
+                    $('.adminEditCategory').click(function() {
+                        var id = $(this).attr("data-id");
+                        var name = $(this).attr("data-name");
 
-                    $('#cat_id').val(id);
-                    $('#cat_name').val(name);
-                    $('#edit-category-modal').modal('show');
+                        $('#cat_id').val(id);
+                        $('#cat_name').val(name);
+                        $('#edit-category-modal').modal('show');
+                    });
+
+                    $('.adminEditPath').click(function() {
+                        var level = $(this).attr("data-level");
+                        var name = $(this).attr("data-name");
+                        var id = $(this).attr("data-id");
+
+                        $('#path_id').val(id);
+                        $('#path_name').val(name);
+                        $('#path_level').val(level);
+
+                        $('#edit-path-Modal').modal('show');
+                    });
+
+                    $('.adminGroupAssignCourse').click(function() {
+                        var group_id = $(this).attr("data-id");
+                        var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
+
+                        //get courses
+                        $.get( url, function( data ) {
+                            // console.log(data)
+                            var toAppend = '';
+                            $.each(data.data, function(i,o){
+                                toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
+                            });
+
+                            $('#adminAssignCourse').append(toAppend);
+
+                            $('#groupIdCourse').val(group_id);
+                        }, "json" );
+
+
+                        $('#assign_course_to_staff_group').modal('show');
+                    });
                 });
+            </script>
+        @endif
+        @if(isset($dept_page) && $dept_page == 'yes')
+            <script>
+                $(document).ready(function (){
+                    $('.editDept').click(function() {
+                        var id = $(this).attr("data-id");
+                        var name = $(this).attr("data-name");
 
-                $('.adminEditPath').click(function() {
-                    var level = $(this).attr("data-level");
-                    var name = $(this).attr("data-name");
-                    var id = $(this).attr("data-id");
+                        $('#deptId').val(id);
+                        $('#deptName').val(name);
+                        $('#editDepartmentModal').modal('show');
+                    });
 
-                    $('#path_id').val(id);
-                    $('#path_name').val(name);
-                    $('#path_level').val(level);
+                    // $('.adminEditPath').click(function() {
+                    //     var level = $(this).attr("data-level");
+                    //     var name = $(this).attr("data-name");
+                    //     var id = $(this).attr("data-id");
+                    //
+                    //     $('#path_id').val(id);
+                    //     $('#path_name').val(name);
+                    //     $('#path_level').val(level);
+                    //
+                    //     $('#edit-path-Modal').modal('show');
+                    // });
 
-                    $('#edit-path-Modal').modal('show');
                 });
-
-                $('.adminGroupAssignCourse').click(function() {
-                    var group_id = $(this).attr("data-id");
-                    var url = "{{ url('api/company/getgroup') }}" + "/" + group_id
-
-                    //get courses
-                    $.get( url, function( data ) {
-                        // console.log(data)
-                        var toAppend = '';
-                        $.each(data.data, function(i,o){
-                            toAppend += '<option value="'+o.id+'">'+o.name+'</option>';
-                        });
-
-                        $('#adminAssignCourse').append(toAppend);
-
-                        $('#groupIdCourse').val(group_id);
-                    }, "json" );
-
-
-                    $('#assign_course_to_staff_group').modal('show');
-                });
-            });
-        </script>
-    @endif
+            </script>
+        @endif
 
         @if(isset($comment_page) && $comment_page =='yes')
             <script type="text/javascript">
