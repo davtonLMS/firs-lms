@@ -97,7 +97,7 @@
     </div>
 </div>
 <div class="wrapper">
-    <div class="" style="margin-top: 65px;z-index: 99999;width: 100%;">
+{{--    <div class="" style="margin-top: 65px;z-index: 99999;width: 100%;">--}}
         @if(isset($subscription) && is_object($subscription))
             <?php $days_expire = days_between(date('Y-m-d'), $subscription->enddate); ?>
                 @if($days_expire < 15)
@@ -124,7 +124,7 @@
                 @endif
         @endif
 
-    </div>
+{{--    </div>--}}
     <!-- Sidebar  -->
     @include('layouts.hr_sidebar')
     <!-- Page Content  -->
