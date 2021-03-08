@@ -45,6 +45,7 @@ class CompanyController extends Controller
         $this->data['i'] = setRow($this->page_count);
         $this->data['t'] = setRow($this->page_count);
         $this->data['n'] = setRow($this->page_count);
+        $this->data['m'] = setRow($this->page_count);
     }
 
     /**
