@@ -121,7 +121,7 @@
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12" href="{{ url('topic/resources/'.$top->id) }}">View Resources</a>
                                         <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_topic">Edit</a>
-                                        <a class="dropdown-item font-12" href="#" onclick="return confirm('Are you sure')">Delete</a>
+                                        <a class="dropdown-item font-12" href="{{ url('delete/topic/'.$top->id) }}" onclick="return confirm('Are you sure')">Delete</a>
                                     </div>
                                 </td>
                             </tr>

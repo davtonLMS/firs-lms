@@ -125,7 +125,7 @@
                                                 @endif
 
                                                 <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_module">Edit</a>
-                                                <a class="dropdown-item font-12" href="">Delete</a>
+                                                <a onclick="return confirm('Are you sure?')" class="dropdown-item font-12" href="{{ url('delete/module/'.$mod->id) }}">Delete</a>
                                             </div>
                                         </td>
                                     </tr>
