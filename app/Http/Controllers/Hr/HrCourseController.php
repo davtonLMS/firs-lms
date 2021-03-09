@@ -584,8 +584,7 @@ class HrCourseController extends Controller
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['course_id'] = $course->id;
             if(!is_object($course)){
-                session(['error'=>'Course does not exist!']);
-                return redirect('hr/courses');
+                return redirect('hr/courses')->with('error','Course does not exist!');
             }
 
             $this->data['modules'] = $course->modules;
@@ -645,8 +644,7 @@ class HrCourseController extends Controller
 
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
-
-            $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
+            $this->data['course'] = $course = Course::where('slug',$slug)->with('scorm_type')->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
 
@@ -661,13 +659,14 @@ class HrCourseController extends Controller
                 return back()->with('error','Invalid Course type');
             }
 
+
+
             if($course->type->slug != "scorm"){
-                return redirect("hr/course");
+                return redirect("hr/courses")->with('error','unknown scorm type');
             }
 
-
             if(!is_object($course->scorm_type)){
-                return redirect("hr/course")->with('error','unknown scorm type');
+                return redirect("hr/courses")->with('error','unknown scorm type');
             }
 
             //get course modules
@@ -700,17 +699,8 @@ class HrCourseController extends Controller
             }
 
 
-            //log course view
-//            $course_view = new Course_view();
-//            $course_view->user_id = Auth::id();
-//            $course_view->course_id = $course->id;
-//            $course_view->save();
-
-
             $this->data['preview_page'] = 'yes';
             $this->data['scorm_page'] = 'yes';
-
-//            dd($this->data['module_page']);
 
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();

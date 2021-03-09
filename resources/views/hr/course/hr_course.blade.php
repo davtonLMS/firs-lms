@@ -112,21 +112,21 @@
                                             <td class="">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                             <td class="" style="min-width: 100px">
 
-                                                @if(is_object($cou->course))
-                                                    @if(!is_null($cou->course->company_id))
-                                                        <a href="{{ url('hr/course/edit/'.$cou->course_id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>
-                                                    @else
-                                                        <a href="{{ url('hr/course/detail/'.$cou->course_id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Course Preview</a>
-                                                    @endif
 
-                                                @endif
                                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="fa fa-caret-down"></i>
+                                                        Options <i class="fa fa-caret-down"></i>
                                                     </a>
 
 
 
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+
+                                                    @if(is_object($cou->course))
+                                                        @if(!is_null($cou->course->company_id))
+                                                            <a href="{{ url('hr/course/edit/'.$cou->course_id) }}" class="dropdown-item font-12">Edit Detail</a>
+                                                        @endif
+                                                    @endif
+
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/report/'.$cou->course_id) }}">View Report</a>
 
