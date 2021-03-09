@@ -558,7 +558,7 @@ class CourseController extends Controller
                     $primary_content = $topic->pryResource;
 
                     if (is_object($primary_content)) {
-                        $this->data['primary_content'] = $primary_content;
+                        $this->data['primary_content'] = asset($primary_content);
                     } else {
                         $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                     }
