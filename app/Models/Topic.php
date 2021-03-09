@@ -36,7 +36,7 @@ class Topic extends Model implements Auditable {
     }
 
     public function docResources(){
-        return $this->hasMany('App\Models\Resource')->where('category_id',Category::getId('document','topic'));
+        return $this->hasMany('App\Models\Resource')->where('category_id',Category::getId('text','topic'));
     }
 
     public function pryResource(){

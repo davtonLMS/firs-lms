@@ -788,8 +788,7 @@ class CourseController extends Controller
                 $topic->save();
 
                 if($topic){
-                    session(['success'=>'Topic added']);
-                    return back();
+                    return back()->with('success','Topic added');
                 }
             }
 
