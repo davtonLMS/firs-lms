@@ -158,7 +158,7 @@
                             <div class="px-1 mt-3">
                                 <div>
                                     <div class="">
-                                        <iframe class="vid-player" src="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
+                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
                                     </div>
 
 
