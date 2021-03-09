@@ -192,6 +192,18 @@
 
         </script>
 
+
+        <script type="text/javascript">
+            $(document).ready(function(){
+                $('.play-item').on('click', function(){
+                    id = $(this).attr('id');
+                    $('.play-item').css('color','black')
+                    $(this).css('color','#00923a')
+                    $('.vid-player').attr('src',id)
+                })
+            })
+        </script>
+
     @if(isset($addcoursepage) && $addcoursepage == 'yes' )
         <script>
             var myUpload = new FileUploadWithPreview('myUploader',{
