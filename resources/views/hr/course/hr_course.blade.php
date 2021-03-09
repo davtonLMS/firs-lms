@@ -145,11 +145,16 @@
                                                             @endif
                                                     @endif
 
-{{--                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/modules/'.$cou->course_id) }}">View Modules</a>--}}
-{{--                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/quizzes/'.$cou->course_id) }}">View Quizzes</a>--}}
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/staff/'.$cou->course_id) }}">Manage Staff</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/allstaffassign/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Assign To All Staff</a>
-                                                    <a class="dropdown-item font-12" href="{{ url('delete/course/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Delete</a>
+
+                                                        @if(is_object($cou->course))
+                                                            @if(!is_null($cou->course->company_id))
+                                                                <a class="dropdown-item font-12" href="{{ url('delete/course/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Delete</a>
+                                                            @endif
+                                                        @endif
+
+
                                                 </div>
                                             </td>
                                         </tr>
