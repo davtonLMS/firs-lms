@@ -994,6 +994,11 @@ class HrCourseController extends Controller
             $this->data['modules'] = Module::where('course_id',$course_id)->paginate($this->page_count);
             $this->data['course'] = $course = Course::find($course_id);
 
+            $this->data['davtonCourse'] = false;
+            if($course->company_id != $company->id){
+                $this->data['davtonCourse'] = true;
+            }
+
             $this->data['course_id'] = $course->id;
 
             $this->data['scorm_module'] = false;
@@ -1015,7 +1020,6 @@ class HrCourseController extends Controller
     public function addModule(Request $request, $domain, $course_id)
     {
         try {
-//            $company = $request->tenant;
 
             $course = Course::find($course_id);
 
@@ -1123,11 +1127,19 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
+
+
             $this->data['topics'] = Topic::where('module_id',$module_id)->paginate($this->page_count);
             $this->data['module'] = $module = Module::find($module_id);
             $this->data['course_id'] = $module->course_id;
+            $course = Course::find($module->course_id);
             $this->data['module_id'] = $module_id;
             $this->data['topic_page'] = 'yes';
+
+            $this->data['davtonCourse'] = false;
+            if($course->company_id != $company->id){
+                $this->data['davtonCourse'] = true;
+            }
 
             if(isset($_POST) && !empty($_POST)){
                 $topic = new Topic();
@@ -1155,7 +1167,6 @@ class HrCourseController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-
 
             $topic = Topic::find($request->input('id'));
             $topic->name = $request->input('name');
@@ -1185,6 +1196,12 @@ class HrCourseController extends Controller
             $this->data['module_id'] = $topic->module_id;
             $this->data['videotype'] = Videotype::all();
             $this->data['add_resource'] = 'yes';
+
+            $course = $topic->course;
+            $this->data['davtonCourse'] = false;
+            if($course->company_id != $company->id){
+                $this->data['davtonCourse'] = true;
+            }
 
             if(isset($_POST) && !empty($_POST)){
 

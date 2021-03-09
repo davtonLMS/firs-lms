@@ -63,11 +63,12 @@
 
                                     </div>
 
-                                    <div class="text-right my-3">
-{{--                                        <a href="#" data-toggle="modal" data-target="#add_scorm" class="btn font-13 btn-green py-1 text-white ml-2">Add SCORM</a>--}}
-                                        <a href="#" data-toggle="modal" data-target="#add_video" class="btn font-13 btn-green py-1 text-white ml-2">Add Video</a>
-                                        <a href="#" data-toggle="modal" data-target="#add_pdf" class="btn font-13 btn-green py-1 text-white ml-2">Add PDF</a>
-                                    </div>
+                                    @if($davtonCourse == false)
+                                        <div class="text-right my-3">
+                                            <a href="#" data-toggle="modal" data-target="#add_video" class="btn font-13 btn-green py-1 text-white ml-2">Add Video</a>
+                                            <a href="#" data-toggle="modal" data-target="#add_pdf" class="btn font-13 btn-green py-1 text-white ml-2">Add PDF</a>
+                                        </div>
+                                    @endif
                                 </div>
 
                             </div>
@@ -106,18 +107,25 @@
                                         </td>
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($res->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-                                            <a href="{{ url('delete/resource/'.$res->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline">Delete</a>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-caret-down"></i>
+                                                Options <i class="fa fa-caret-down"></i>
                                             </a>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                @if($davtonCourse == false)
+                                                    @if(is_null($res->primary))
+                                                        <a class="dropdown-item font-12"
+                                                           onclick="return confirm('Are you sure?')"
+                                                           href="{{ url('topic/setprimary/'.$res->id) }}">Set as primary content</a>
+                                                    @endif
+                                                @endif
 
-                                                @if(is_null($res->primary))
-                                                <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                @if($davtonCourse == false)
                                                     <a class="dropdown-item font-12"
                                                        onclick="return confirm('Are you sure?')"
-                                                       href="{{ url('topic/setprimary/'.$res->id) }}">Set as primary content</a>
-                                                </div>
+                                                       href="{{ url('delete/resource/'.$res->id) }}">Delete</a>
                                                 @endif
+
+                                            </div>
 {{--                                                <a class="dropdown-item font-12" href="#">Set as primary content</a>--}}
 
                                         </td>

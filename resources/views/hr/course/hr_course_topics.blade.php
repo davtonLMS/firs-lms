@@ -56,9 +56,12 @@
 
                             </div>
 
-                            <div class="text-right my-3">
-                                <a href="#" data-toggle="modal" data-target="#add_topic" class="btn font-13 btn-green py-1 text-white">Add New Topic</a>
-                            </div>
+
+                            @if($davtonCourse == false)
+                                <div class="text-right my-3">
+                                    <a href="#" data-toggle="modal" data-target="#add_topic" class="btn font-13 btn-green py-1 text-white">Add New Topic</a>
+                                </div>
+                            @endif
                         </div>
 
                     </div>
@@ -69,9 +72,11 @@
                         <div class="px-4 py-5 mt-5 text-center d-nones">
                             <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                             <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Topic at the moment.</p>
-                            <p class="mb-0 font-weight-light font-13">Click “Add New Topic” to create new topic.</p>
 
-                            <a href="#" data-toggle="modal" data-target="#add_topic" class="btn font-13 btn-green py-1 text-white">Add New Topic</a>
+                            @if($davtonCourse == false)
+                                <p class="mb-0 font-weight-light font-13">Click “Add New Topic” to create new topic.</p>
+                                <a href="#" data-toggle="modal" data-target="#add_topic" class="btn font-13 btn-green py-1 text-white">Add New Topic</a>
+                            @endif
                         </div>
                     </div>
                     @else
@@ -97,25 +102,29 @@
                             <tr>
                                 <td class="text-dark text-center">{{ $i }}</td>
                                 <td class="text-dark select-filter">{{ $top->name }}</td>
-{{--                                <td class="text-dark select-filter">SCORM Resource</td>--}}
                                 <td class="text-dark select-filter">
                                     @if(is_object($top->resources))
                                         {{ $top->resources->count() }}
                                     @endif
                                 </td>
-{{--                                <td class="text-dark select-filter">Video Resource</td>--}}
                                 <td class="text-dark">{{ date('Y-m-d',strtotime($top->created_at)) }}</td>
                                 <td class="text-dark" style="min-width: 100px">
 
 
-                                    <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editTopicModal" data-id="{{ $top->id }}" data-name="{{ $top->name }}" data-toggle="modal">Edit Detail</button>
+{{--                                    <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editTopicModal" data-id="{{ $top->id }}" data-name="{{ $top->name }}" data-toggle="modal">Edit Detail</button>--}}
                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <i class="fa fa-caret-down"></i>
+                                        Options <i class="fa fa-caret-down"></i>
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                        @if($davtonCourse == false)
+                                            <a class="dropdown-item font-12 editTopicModal" href="#" data-id="{{ $top->id }}" data-name="{{ $top->name }}" data-toggle="modal">Edit Detail</a>
+                                        @endif
                                         <a class="dropdown-item font-12" href="{{ url('hr/topic/resources/'.$top->id) }}">View Resources</a>
                                         <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_topic">Edit</a>
-                                        <a class="dropdown-item font-12" href="{{ url('delete/topic/'.$top->id) }}">Delete</a>
+
+                                        @if($davtonCourse == false)
+                                            <a class="dropdown-item font-12" href="{{ url('delete/topic/'.$top->id) }}">Delete</a>
+                                        @endif
                                     </div>
                                 </td>
                             </tr>

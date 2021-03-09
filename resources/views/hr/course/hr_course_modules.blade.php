@@ -57,24 +57,30 @@
 
                                     </div>
 
+                                    @if($davtonCourse == false)
                                     <div class="text-right my-3">
                                         <a href="#" data-toggle="modal" data-target="#add_module" class="btn font-13 btn-green py-1 text-white">Add New Module</a>
                                     </div>
+                                    @endif
+
                                 </div>
 
                             </div>
 
 
                             @if(isset($modules) && $modules->count() == 0)
-                                <div class="card--dashboard">
-                                <div class="px-4 py-5 mt-5 text-center d-nones">
-                                    <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
-                                    <p class="mb-0 mt-3 font-weight-light font-13">You currently have no modules at the moment.</p>
-                                    <p class="mb-0 font-weight-light font-13">Click “Add New Module” to create new module.</p>
 
-                                    <a href="#" data-toggle="modal" data-target="#add_module" class="btn font-13 btn-green py-1 text-white">Add New Module</a>
-                                </div>
-                            </div>
+                                    <div class="card--dashboard">
+                                        <div class="px-4 py-5 mt-5 text-center d-nones">
+                                            <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
+                                            <p class="mb-0 mt-3 font-weight-light font-13">You currently have no modules at the moment.</p>
+                                            @if($davtonCourse == false)
+                                                <p class="mb-0 font-weight-light font-13">Click “Add New Module” to create new module.</p>
+                                                <a href="#" data-toggle="modal" data-target="#add_module" class="btn font-13 btn-green py-1 text-white">Add New Module</a>
+                                            @endif
+                                        </div>
+                                    </div>
+
                             @else
                                 <div class="card--dashboard mt-4 p-3">
                                 <table id="quiz" class="table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
@@ -107,29 +113,24 @@
                                         @endif
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($mod->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-{{--                                            <a href="#" data-toggle="modal" data-target="#edit_module" class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline edit_id">Edit Detail</a>--}}
-
-                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline editModule"
-                                                    data-name="{{ $mod->name }}"
-                                                    data-id="{{ $mod->id }}"
-                                            >Edit Detail</button>
 
 
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-caret-down"></i>
+                                                Options <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                @if($davtonCourse == false)
+                                                <a class="dropdown-item font-12 editModule" href="#" data-name="{{ $mod->name }}"
+                                                   data-id="{{ $mod->id }}">Edit Module</a>
+                                                @endif
+
                                                 @if(!$scorm_module)
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/modules/topics/'.$mod->id) }}">View Topics</a>
                                                 @endif
-{{--                                                <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_module">Edit</a>--}}
 
-{{--                                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline editModule"--}}
-{{--                                                            data-name="{{ $mod->name }}"--}}
-{{--                                                            data-id="{{ $mod->id }}"--}}
-{{--                                                    >Edit</button>--}}
-
-                                                <a class="dropdown-item font-12" href="{{ url('delete/module/'.$mod->id) }}" onclick="return confirm('Are you sure?')">Delete</a>
+                                                @if($davtonCourse == false)
+                                                    <a class="dropdown-item font-12" href="{{ url('delete/module/'.$mod->id) }}" onclick="return confirm('Are you sure?')">Delete</a>
+                                                @endif
                                             </div>
                                         </td>
                                     </tr>
