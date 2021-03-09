@@ -62,16 +62,28 @@ class CompanyController extends Controller
             $this->data['country'] = Country::all();
             $this->data['status'] = Status::all();
 
-            if(count($_GET) > 0){
-                if(isset($_GET['cid'])){
-                    $this->data['companies'] = Company::where('country_id',$_GET['cid'])->orderBy('id','desc')->paginate($this->page_count);
-                }
+            if(count($_GET) > 0)
+            {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
 
-                if(isset($_GET['cid']) && isset($_GET['sid'])){
-                    $this->data['companies'] = Company::where('country_id',$_GET['cid'])
-                        ->where('status_id',$_GET['sid'])
+                if(isset($_GET['sid']) && $_GET['sid'] != "")
+                {
+
+                    $this->data['companies'] = Company::where('status_id',$_GET['sid'])
+                        ->orderBy('id','desc')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+
+                } else {
+
+                    $this->data['companies'] = Company::whereBetween('created_at',[$fromDate, $toDate])
                         ->orderBy('id','desc')
                         ->paginate($this->page_count);
+                }
+
+                if(isset($_GET['sd']) && isset($_GET['ed'])){
+
                 }
 
             } else {
@@ -224,16 +236,39 @@ class CompanyController extends Controller
             $this->data['company_id'] = $company_id;
             $this->data['company'] = Company::all();
             $role_id = Role::getId('staff');
-            $this->data['staffs'] = User::where('company_id',$company_id)
-                ->where('role_id',$role_id)
-                ->paginate($this->page_count);
+
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['staffs'] = User::where('company_id',$company_id)
+                    ->where('role_id',$role_id)
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+
+                $this->data['groups'] = Group::where('company_id',$company_id)
+                    ->orderBy('id','desc')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+
+            } else {
+                $this->data['staffs'] = User::where('company_id',$company_id)
+                    ->where('role_id',$role_id)
+                    ->paginate($this->page_count);
+
+
+                $this->data['groups'] = Group::where('company_id',$company_id)
+                    ->orderBy('id','desc')
+                    ->paginate($this->page_count);
+            }
+
 
             $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
             $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
 
-            $this->data['groups'] = Group::where('company_id',$company_id)
-                ->orderBy('id','desc')
-                ->paginate($this->page_count);
+
 
             $this->data['company_groups'] = Group::where('company_id',$company_id)
                 ->orderBy('id','desc')
@@ -553,9 +588,19 @@ class CompanyController extends Controller
             $this->data['title'] = 'Manage Departments';
             $this->data['dept_page'] = 'yes';
 
-            $this->data['departments'] = Department::where('company_id',$company_id)
-                ->orderBy('id','desc')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['departments'] = Department::where('company_id', $company_id)
+                    ->orderBy('id', 'desc')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+            } else {
+                $this->data['departments'] = Department::where('company_id', $company_id)
+                    ->orderBy('id', 'desc')
+                    ->paginate($this->page_count);
+            }
 
             if(isset($_POST) && !empty($_POST))
             {

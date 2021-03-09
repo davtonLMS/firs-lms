@@ -26,16 +26,16 @@
                                 <div class="col-lg-12 px-lg-0 my-2 d-md-flex d-block align-items-center ml-auto">
                                     <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                     <form id="filters-areas" class="row ml-auto">
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                            <select name="cid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
-                                                <option disabled selected>All Locations</option>
-                                                @foreach($country as $cou)
-                                                <option value="{{ $cou->id }}">{{ $cou->name }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
+{{--                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">--}}
+{{--                                            <select name="cid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">--}}
+{{--                                                <option disabled selected>All Locations</option>--}}
+{{--                                                @foreach($country as $cou)--}}
+{{--                                                <option value="{{ $cou->id }}">{{ $cou->name }}</option>--}}
+{{--                                                @endforeach--}}
+{{--                                            </select>--}}
+{{--                                        </div>--}}
 
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                                             <select name="sid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
                                                 <option disabled selected>Status</option>
                                                 @foreach($status as $st)
@@ -44,10 +44,10 @@
                                             </select>
                                         </div>
 
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                                             <input name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                         </div>
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                                             <input name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                         </div>
                                         <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
@@ -81,7 +81,7 @@
                                             <th class="text-dark">Departments</th>
                                             <th class="text-dark select-filter">Courses</th>
                                             <th class="text-dark select-filter">Status</th>
-                                            <th class="text-dark select-filter"> Location</th>
+{{--                                            <th class="text-dark select-filter"> Location</th>--}}
                                             <th class="text-dark">Date Joined</th>
                                             <th class="text-dark" style="min-width: 100px">Action</th>
                                         </tr>
@@ -111,11 +111,11 @@
                                                     {{ $com->status->name }}
                                                 @endif
                                             </td>
-                                            <td>
-                                                @if(is_object($com->location))
-                                                    {{ $com->location->name }}
-                                                @endif
-                                            </td>
+{{--                                            <td>--}}
+{{--                                                @if(is_object($com->location))--}}
+{{--                                                    {{ $com->location->name }}--}}
+{{--                                                @endif--}}
+{{--                                            </td>--}}
                                             <td>{{ date('Y-m-d', strtotime($com->created_at)) }}</td>
                                         <td>
                                             <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline adminEditCompany" data-name="{{ $com->name }}" data-id="{{ $com->id }}" data-email="{{ $com->email }}" data-phone="{{ $com->phone }}">View Detail</button>

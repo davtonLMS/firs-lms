@@ -39,7 +39,7 @@
 
                                             <div class="col-lg-12">
                                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                                                <form id="filters-area" class="row justify-content-end">
+                                                <form id="filters-areas" class="row justify-content-end">
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                         <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                                     </div>
@@ -147,7 +147,7 @@
                                                             <a class="dropdown-item font-12" href="{{ url('course/staff/'.$cou->id) }}">View Staff</a>
                                                             <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>
                                                             <a class="dropdown-item font-12 d-lg-none" href="{{ url('course/edit/'.$cou->id) }}">Edit</a>
-                                                            <a class="dropdown-item font-12" href="#">Disable </a>
+{{--                                                            <a class="dropdown-item font-12" href="#">Disable </a>--}}
                                                             <a class="dropdown-item font-12" href="{{ url('course/delete/'.$cou->id) }}">Delete </a>
                                                         </div>
                                                     </td>
