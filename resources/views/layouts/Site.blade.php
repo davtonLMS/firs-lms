@@ -210,12 +210,12 @@
 {{--                    <li><a href="{{ url('team') }}">Our team</a></li>--}}
                   </ul>
                 </div>
-                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
-                  <h5>Work with us</h5>
-                  <ul>
+{{--                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">--}}
+{{--                  <h5>Work with us</h5>--}}
+{{--                  <ul>--}}
 {{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
-                  </ul>
-                </div>
+{{--                  </ul>--}}
+{{--                </div>--}}
                 <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
                   <h5>For Businesses</h5>
                   <ul>
