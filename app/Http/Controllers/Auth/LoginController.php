@@ -152,6 +152,10 @@ class LoginController extends Controller
                     return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
+                var_dump($role->slug);
+                var_dump($status);
+                exit;
+
                 if($role->slug == 'staff' || $role->slug == 'hr'){
                     if(is_object($company)){
                         if(is_object($company->status)){
