@@ -42,7 +42,7 @@ class User extends Authenticatable
 
     public function status()
     {
-        return $this->belongsTo('App\Models\Status');
+        return $this->belongsTo('App\Models\Status', 'status_id');
     }
 
     public function company()
