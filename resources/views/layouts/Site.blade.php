@@ -211,11 +211,16 @@
                   </ul>
                 </div>
 {{--                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">--}}
-{{--                  <h5>Work with us</h5>--}}
-{{--                  <ul>--}}
-{{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
-{{--                  </ul>--}}
-{{--                </div>--}}
+                {{--                  <h5>Work with us</h5>--}}
+                {{--                  <ul>--}}
+                {{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
+                {{--                  </ul>--}}
+                {{--                </div>  <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">--}}
+                {{--                  <h5>Work with us</h5>--}}
+                {{--                  <ul>--}}
+                {{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
+                {{--                  </ul>--}}
+                {{--                </div>--}}
                 <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
                   <h5>For Businesses</h5>
                   <ul>
@@ -251,7 +256,7 @@
     <footer class="sub">
         <div class="container">
             <div class="row sub-links">
-                <div class="col-4 col-md-4 col-lg-2 text-center offset-lg-2">
+                <div class="col-6 col-md-6 col-lg-2 text-center offset-lg-2">
                     <div class="btn-group dropup">
                         <a href="" class="btn dropdown-toggle d-flex text-white" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ion-ios-phone-portrait"></i><span class="d-none d-sm-inline">Request<span class="d-none d-md-inline"> a callback</span></span></a>
                         <div class="callback dropdown-menu">
@@ -288,12 +293,15 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-4 col-md-4 col-lg-4 text-center">
+                <div class="col-6 col-md-6 col-lg-6 text-center">
                     <a href="tel:/+2348073914547" class="btn text-white"><i class="ion-md-call "></i><span class="d-none d-sm-inline">Call us<span class="d-none d-md-inline">: +2348073914547</span></span></a>
                 </div>
-                <div class="col-4 col-md-4 col-lg-2 text-center">
-                    <a href="" class="btn chat"><i class="ion-md-chatboxes pt-1"></i><span class="d-none d-sm-inline">Live Chat</span></a>
-                </div>
+{{--                <div class="col-4 col-md-4 col-lg-2 text-center">--}}
+{{--                    <a href="" class="btn chat">--}}
+{{--                        <i class="ion-md-chatboxes pt-1"></i>--}}
+{{--                        <span class="d-none d-sm-inline">Live Chat</span>--}}
+{{--                    </a>--}}
+{{--                </div>--}}
             </div>
         </div>
 
@@ -729,4 +737,5 @@
 
 </body>
 @include('layouts.notify')
+@include('layouts.drift')
 </html>
