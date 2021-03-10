@@ -37,22 +37,25 @@
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
-        <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
-            <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
-                <a class="navbar-brand px-4 mx-auto" href="#">
-                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-10" alt="Davton logo">
-                </a>
-            </div>
-            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
+    <div class="container-fluid dashboard_nav py-0" style="background-color: {{ $company->color ?? '' }};">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <a class="navbar-brand py-0" href="#">
+                <img src="{{ asset( $company->logo ?? '' ) }}" class="mt-2" alt="Davton logo" width="" /></a>
+            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse p-3" id="navbarNav">
+            <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="nav navbar-nav ml-auto">
 
-                    <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
+                    <li class="nav-item px-md-1">
+                        <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
+                            <img src="{{ asset('hr/img/notification.svg') }}" alt="user name" class="">
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown pr-md-4 pl-2">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            {{ Auth::user()->email }}
+                            {{ Auth::user()->email }}&nbsp;
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
@@ -66,6 +69,7 @@
         </nav>
     </div>
 </div>
+
 <div class="wrapper">
     <div class="" style="margin-top: 65px;z-index: 99999;width: 100%;">
         @if(isset($subscription) && is_object($subscription))
