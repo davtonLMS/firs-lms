@@ -93,7 +93,7 @@
                                                 Options <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12 d-lg-none editDept" href="#" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit</a>
+                                                <a class="dropdown-item font-12 editDept" href="#" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit</a>
                                                 <a class="dropdown-item font-12" href="{{ url('department/staffs/' . $dep->id) }}">View Staff</a>
                                                 <a onclick="return confirm('Are you sure?')" class="dropdown-item font-12" href="{{ url('delete/department/' . $dep->id) }}">Delete</a>
                                             </div>
