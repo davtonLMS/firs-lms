@@ -153,7 +153,7 @@ class LoginController extends Controller
                 }
 
                 var_dump($role->slug);
-                var_dump($status);
+//                var_dump($status);
                 exit;
 
                 if($role->slug == 'staff' || $role->slug == 'hr'){
