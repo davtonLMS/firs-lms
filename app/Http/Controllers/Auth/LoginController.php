@@ -173,10 +173,14 @@ class LoginController extends Controller
 
                     }
 
+                    var_dump($role->slug);
+                    var_dump($status);
+                    exit;
+
                     if(is_object($status)){
                         if($status->slug == 'inactive'){
 
-                            dd($status);
+
                             $this->guard()->logout();
                             $request->session()->invalidate();
 
