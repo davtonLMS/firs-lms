@@ -11,7 +11,7 @@
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
     <!-- Our Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('staff/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
     <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />
 
     <!-- Font Awesome JS -->
