@@ -102,9 +102,9 @@
                                 <ul class="p-0" style="display: none;">
                                     <li class="bg-grey p-4"><a href="#" class="d-none">Content 3</a>
                                         <ul class="px-1">
-                                            <img src="assets/img/companies.svg" class="w-100">
+                                            <img src="{{ asset('assets/img/companies.svg') }}" class="w-100">
                                             <div class="font-16 my-2">DavtonLMS gives you more than you can imagine</div>
-                                            <a href="#" class="mt-4 text-pink border-0 text-transform-0 font-16">Contact Support <i class="ml-2 ion-md-arrow-forward"></i></a>
+                                            <a href="{{ url('contact') }}" class="mt-4 text-pink border-0 text-transform-0 font-16">Contact Support <i class="ml-2 ion-md-arrow-forward"></i></a>
                                         </ul>
                                     </li>
                                     <li class="p-4"><a href="#" class="d-none">Content 1</a>
