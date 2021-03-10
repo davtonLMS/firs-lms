@@ -152,11 +152,9 @@ class LoginController extends Controller
                     return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
-                var_dump($role->slug);
-//                var_dump($status);
-                exit;
 
                 if($role->slug == 'staff' || $role->slug == 'hr'){
+
                     if(is_object($company)){
                         if(is_object($company->status)){
                             if($company->status->slug == 'inactive'){
@@ -166,6 +164,18 @@ class LoginController extends Controller
                                 return redirect('/')->with('error','Access denied. Please contact your HR for further details');
                             }
                         }
+
+                        if(is_object($status)){
+                            if($status->slug == 'inactive'){
+
+                                $this->guard()->logout();
+                                $request->session()->invalidate();
+
+                                $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                                return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
+                            }
+                        }
+
 
 
                         if($role->slug == 'staff'){
@@ -181,35 +191,34 @@ class LoginController extends Controller
 //                    var_dump($status);
 //                    exit;
 
-                    if(is_object($status)){
-                        if($status->slug == 'inactive'){
+//                    if(is_object($status)){
+//                        if($status->slug == 'inactive'){
+//
+//                            $this->guard()->logout();
+//                            $request->session()->invalidate();
+//
+//                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+//                            return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
+//                        }
+//                    }
+
+//                    if($role->slug == 'hr'){
+//                        if(is_object($company)){
+//                            $this->redirectTo = '/hr/dashboard';
+//                        } else {
+//                            return redirect('/logout')->with('error','You do not have access to LMS portal. Please contact the HR');
+//                        }
+//                    }
 
 
-                            $this->guard()->logout();
-                            $request->session()->invalidate();
-
-                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                            return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
-                        }
-                    }
-
-                    if($role->slug == 'hr'){
-                        if(is_object($company)){
-                            $this->redirectTo = '/hr/dashboard';
-                        } else {
-                            return redirect('/logout')->with('error','You do not have access to LMS portal. Please contact the HR');
-                        }
-                    }
-
-
-                    if($role->slug == 'staff'){
-                        if(is_object($company)){
-                            $this->redirectTo = '/sf/dashboard';
-                        } else {
-                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-                            return redirect('/logout');
-                        }
-                    }
+//                    if($role->slug == 'staff'){
+//                        if(is_object($company)){
+//                            $this->redirectTo = '/sf/dashboard';
+//                        } else {
+//                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
+//                            return redirect('/logout');
+//                        }
+//                    }
 
                 }
 
