@@ -43,7 +43,7 @@
 
                                     <div class="form-group col-md-6">
                                         <label for="email" class="text-grey small">Email</label>
-                                        <input type="text" class="form-control mb-2" disabled id="email" name="email" value="{{ $company->email }}">
+                                        <input type="text" class="form-control mb-2" id="email" name="email" value="{{ $company->email }}">
 
                                         <label for="email" class="text-dim small weight-semi-bold text-italics">For your security, you cannot change your email until you contact us on contact@davtonlms.com or 0700 113 911 966</label>
                                     </div>
