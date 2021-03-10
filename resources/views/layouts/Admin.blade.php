@@ -190,6 +190,14 @@
             });
 
 
+
+            const actualBtn = document.getElementById('pdf-upload');
+
+            const fileChosen = document.getElementById('pdf-chosen');
+
+            actualBtn.addEventListener('change', function(){
+                fileChosen.textContent = this.files[0].name
+            })
         </script>
 
 
