@@ -116,7 +116,7 @@ class LoginController extends Controller
 
 
         if($login) {
-            $user = Auth::user();
+            $user = User::find(Auth::id());
 
             if($user->email_verified_at == null) {
                 session(['error'=>'Please verify account first']);
