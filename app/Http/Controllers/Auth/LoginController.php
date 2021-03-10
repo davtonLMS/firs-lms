@@ -146,7 +146,7 @@ class LoginController extends Controller
             $company = $user->company;
             $status = $user->status;
 
-            dd($status);
+            dd($role);
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
