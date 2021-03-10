@@ -218,12 +218,14 @@
                                                                     @if(is_object($gro->status))
                                                                         @if($gro->status->slug == 'inactive')
                                                                             <a class="dropdown-item font-12" href="{{ url('group/enable/'.$gro->id) }}" onclick="return confirm('Are you sure')">Enable Group </a>
+                                                                        @else
+                                                                            <a class="dropdown-item font-12" href="{{ url('group/disable/'.$gro->id) }}" onclick="return confirm('Are you sure')">Disable </a>
                                                                         @endif
                                                                     @else
                                                                         <a class="dropdown-item font-12" href="{{ url('group/disable/'.$gro->id) }}" onclick="return confirm('Are you sure')">Disable </a>
                                                                     @endif
 
-                                                                    <a class="dropdown-item font-12" href="#">Delete </a>
+{{--                                                                    <a class="dropdown-item font-12" href="#">Delete </a>--}}
                                                                 </div>
                                                             </td>
                                                         </tr>

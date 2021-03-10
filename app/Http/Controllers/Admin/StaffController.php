@@ -65,6 +65,7 @@ class StaffController extends Controller
 
             $this->data['groups'] = Group::orderBy('id','desc')
                 ->has('company')
+                ->has('status')
                 ->paginate($this->page_count);
 
             $this->data['staffpage'] = 'yes';

@@ -20,6 +20,11 @@ class Group extends Model implements Auditable {
         return $this->hasMany('App\Models\Group_staff');
     }
 
+    public function status()
+    {
+        return $this->belongsTo('App\Models\Status');
+    }
+
     public function company()
     {
         return $this->belongsTo('App\Models\Company');
