@@ -65,35 +65,29 @@
 
 <body class="dashboard-body">
 
-@if(123==1)
 <div class="top_nav">
-    <img src="{{ asset('staff/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav py-0" style="background-color: {{ $company->color ?? '' }};">
-        <nav class="navbar navbar-expand-lg navbar-dark">
-            <a class="navbar-brand py-0" href="#">
-                <img src="{{ asset( $company->logo ?? '' ) }}" class="mt-2" alt="Davton logo" width="" />
-            </a>
-            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
+    <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
+    <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
+        <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
+            <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
+                <a class="navbar-brand px-4 mx-auto" href="#">
+                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-10" alt="Davton logo">
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="collapse navbar-collapse p-3" id="navbarNav">
                 <ul class="nav navbar-nav ml-auto">
 
-                    <li class="nav-item px-md-1">
-                        <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
-                            <img src="{{ asset('staff/img/notification.svg') }}" alt="user name" class="">
-                        </a>
-                    </li>
-
-                    <li class="nav-item dropdown pr-md-4 pl-2">
+                    <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
                         <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-{{--                            <img src="{{ asset('images/tobi.jpg') }}" style="border-radius: 50%;width: 30px">&nbsp; &nbsp; --}}
-                            {{ Auth::user()->email }}&nbsp; &nbsp;
+                            {{ Auth::user()->email }}
                         </a>
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                             <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-                            <a class="dropdown-item font-12" href="{{ url('sf/setting') }}">Setting</a>
+                            <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
                         </div>
                     </li>
 
@@ -102,7 +96,6 @@
         </nav>
     </div>
 </div>
-@endif
 
 <div class="wrapper">
     @include('layouts.staff_sidebar')
