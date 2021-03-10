@@ -96,6 +96,7 @@
         </nav>
     </div>
 </div>
+
 <div class="wrapper">
         @if(isset($subscription) && is_object($subscription))
             <?php $days_expire = days_between(date('Y-m-d'), $subscription->enddate); ?>

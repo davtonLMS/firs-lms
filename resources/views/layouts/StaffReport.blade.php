@@ -65,6 +65,7 @@
 
 <body class="dashboard-body">
 
+@if(123==1)
 <div class="top_nav">
     <img src="{{ asset('staff/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
     <div class="container-fluid dashboard_nav py-0" style="background-color: {{ $company->color ?? '' }};">
@@ -101,6 +102,7 @@
         </nav>
     </div>
 </div>
+@endif
 
 <div class="wrapper">
     @include('layouts.staff_sidebar')
