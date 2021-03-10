@@ -146,7 +146,6 @@ class LoginController extends Controller
             $company = $user->company;
             $status = $user->status;
 
-            dd($role);
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
@@ -180,29 +179,22 @@ class LoginController extends Controller
                             $request->session()->invalidate();
 
                             $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-//                            $url = '/sf/dashboard';
-//                            $this->loggedOut($request);
                             return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
                         }
                     }
 
                     if($role->slug == 'hr'){
                         if(is_object($company)){
-//                            $url = 'http://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
-                            $url = '/hr/dashboard';
-                            $this->redirectTo = $url;
+                            $this->redirectTo = '/hr/dashboard';
                         } else {
-                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-                            return redirect('/logout');
+                            return redirect('/logout')->with('error','You do not have access to LMS portal. Please contact the HR');
                         }
                     }
 
 
                     if($role->slug == 'staff'){
                         if(is_object($company)){
-//                            $url = 'http://' . $company->domain . '.' . config('app.domain') . '/staff/dashboard';
-                            $url = '/sf/dashboard';
-                            $this->redirectTo = $url;
+                            $this->redirectTo = '/sf/dashboard';
                         } else {
                             session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
                             return redirect('/logout');
