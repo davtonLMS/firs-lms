@@ -88,13 +88,14 @@
                                         </td>
                                         <td class="text-dark">{{ date('Y-m-d', strtotime($dep->created_at)) }}</td>
                                         <td class="text-dark" style="min-width: 100px">
-                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline editDept" data-toggle="modal" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit Detail</button>
+{{--                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline editDept" data-toggle="modal" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit Detail</button>--}}
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-caret-down"></i>
+                                                Options <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit-department">Edit</a>
+                                                <a class="dropdown-item font-12 d-lg-none editDept" href="#" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit</a>
                                                 <a class="dropdown-item font-12" href="{{ url('department/staffs/' . $dep->id) }}">View Staff</a>
+                                                <a onclick="return confirm('Are you sure?')" class="dropdown-item font-12" href="{{ url('delete/department/' . $dep->id) }}">Delete</a>
                                             </div>
                                         </td>
                                     </tr>
