@@ -155,9 +155,9 @@
                                     <option selected value="annual">Annually</option>
                                 </select>
                                 <select class="form-control pricing-select curr border-left font-18 font-weight-bold" id="currency">
-                                    <option value="usd">USD</option>
-                                    <option value="cad">CAD</option>
-                                    <option selected value="ngn">NGN</option>
+                                    <option value="1">USD</option>
+                                    <option value="2">CAD</option>
+                                    <option selected value="3">NGN</option>
                                 </select>
                             </div>
                             <h4 class="mt-4" id="total-cost"></h4>

@@ -359,7 +359,6 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
-
     <script>
         $('input:radio[name="have_promo_code"]').change(
             function(){
@@ -374,7 +373,7 @@
 
 
     @if(isset($contentpage) && $contentpage == 'yes')
-    <script type="text/javascript">
+        <script type="text/javascript">
 
         // List of sentences
         var _CONTENT = [ "converting your content to e-learning format", "digitizing your organization's policies & procedures"];
@@ -486,15 +485,15 @@
                         }
                     }
 
-                    if (currency === 'usd') {
+                    if (currency === '1') {
                         sign = '&#x24;'
                         ex = 0.0026
                     }
-                    if (currency === 'cad'){
+                    if (currency === '2'){
                         sign = 'C&#x24;'
                         ex = 0.0034
                     }
-                    if (currency === 'ngn'){
+                    if (currency === '3'){
                         sign = '&#x20A6;'
                         ex = 1
                     }
