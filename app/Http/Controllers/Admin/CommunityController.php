@@ -21,8 +21,7 @@ class CommunityController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
-//        $this->data['j'] = setRow($this->page_count);
-//        $this->data['k'] = setRow($this->page_count);
+        $this->data['pagename'] = 'community';
     }
 
     public function index()

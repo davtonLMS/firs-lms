@@ -367,3 +367,17 @@ if(! function_exists('controlEmail')){
         SendEmail::dispatch($mail);
     }
 }
+
+if(! function_exists('setActivePage')){
+    function setActivePage($path, $pagename){
+        if(isset($path))
+        {
+            if($path == $pagename)
+            {
+                return 'active';
+            }
+        }
+
+        return '';
+    }
+}

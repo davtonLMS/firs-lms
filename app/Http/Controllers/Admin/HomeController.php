@@ -17,6 +17,7 @@ use App\Models\Subscription;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 
 class HomeController extends Controller
 {
@@ -37,15 +38,15 @@ class HomeController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
         try
         {
-
-
+            // Get the current URL without the query string...
             $this->data['company_count'] = Company::count();
             $this->data['courses_count'] = Course::count();
             $this->data['user_count'] = User::count();
+            $this->data['pagename'] = 'dashboard';
             $role_id = Role::getId('staff');
             $this->data['staff_count'] = User::where('role_id',$role_id)->count();
 

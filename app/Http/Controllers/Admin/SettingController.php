@@ -38,6 +38,7 @@ class SettingController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['pagename'] = 'setting';
     }
 
     /**
@@ -49,7 +50,7 @@ class SettingController extends Controller
     {
         try {
             $this->data['user'] = Auth::user();
-
+            $this->data['pagename'] = 'admins';
             $this->data['admins'] = User::where('role_id', Role::getId('admin'))
                 ->where('id','!=',Auth::id())
                 ->get();
@@ -65,7 +66,7 @@ class SettingController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-
+            $this->data['pagename'] = 'admins';
             $this->data['access'] = Access::where('type','admin')->get();
 
             return view('admin.setting.admins_add')->with($this->data);
@@ -129,13 +130,7 @@ class SettingController extends Controller
                      SendEmail::dispatch($mail);
                  }
 
-
-
-//             }
-
-
-                session(['success'=>'Admin added successfully']);
-                return redirect('admins');
+                return redirect('admins')->with('success','Admin added successfully');
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -147,7 +142,7 @@ class SettingController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-
+            $this->data['pagename'] = 'admins';
             $this->data['user'] = Auth::user();
 
             $this->data['country'] = Country::all();

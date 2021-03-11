@@ -44,6 +44,7 @@ class TransactionController extends Controller
         $this->data['i'] = setRow($this->page_count);
         $this->data['j'] = setRow($this->page_count);
         $this->data['k'] = setRow($this->page_count);
+        $this->data['pagename'] = 'transaction';
     }
 
     /**
@@ -119,7 +120,7 @@ class TransactionController extends Controller
         try
         {
             $this->data['title'] = 'Manage Courses';
-
+            $this->data['pagename'] = 'invoice';
             if(isset($_GET['sd']) && isset($_GET['ed'])) {
                 $startDate = $_GET['sd'];
                 $endDate = $_GET['ed'];

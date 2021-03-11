@@ -37,6 +37,8 @@ class ContentController extends Controller
         {
             $this->data['title'] = 'Manage Clients';
 
+            $this->data['pagename'] = 'clients';
+
             $this->data['clients'] = Content::where('type','client')->get();
 
             return view('admin.content.client')->with($this->data);
@@ -50,7 +52,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Add Clients';
-
+            $this->data['pagename'] = 'clients';
             if(isset($_POST) && !empty($_POST))
             {
                 $client = new Content();
@@ -88,12 +90,11 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Edit Client';
-
+            $this->data['pagename'] = 'clients';
             $this->data['client'] = $client = Content::find($id);
 
             if(isset($_POST) && !empty($_POST))
             {
-//                $client = new Content();
 
                 $client->name = $request->input('name');
                 $client->link = $request->input('link');
@@ -127,7 +128,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Manage Reasons';
-
+            $this->data['pagename'] = 'whydavton';
             $this->data['clients'] = Content::where('type','whydavton')->get();
 
             return view('admin.content.whydavton')->with($this->data);
@@ -141,7 +142,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Add Reason';
-
+            $this->data['pagename'] = 'whydavton';
             if(isset($_POST) && !empty($_POST))
             {
                 $client = new Content();
@@ -183,7 +184,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Edit Reason';
-
+            $this->data['pagename'] = 'whydavton';
             $this->data['record'] = $model = Content::find($id);
 
             if(isset($_POST) && !empty($_POST))
@@ -221,7 +222,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Manage Testimony';
-
+            $this->data['pagename'] = 'testimony';
             $this->data['testimony'] = Content::where('type','testimony')->get();
 
             return view('admin.content.testimony')->with($this->data);
@@ -235,7 +236,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Add Testimony';
-
+            $this->data['pagename'] = 'testimony';
             if(isset($_POST) && !empty($_POST))
             {
                 $client = new Content();
@@ -273,7 +274,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Edit Testimony';
-
+            $this->data['pagename'] = 'testimony';
             $this->data['content'] = $content = Content::find($id);
 
             if(isset($_POST) && !empty($_POST))
@@ -310,7 +311,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Manage Teams';
-
+            $this->data['pagename'] = 'cmsteam';
             $this->data['team'] = Content::where('type','team')->get();
 
             return view('admin.content.team')->with($this->data);
@@ -324,7 +325,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Add Team Member';
-
+            $this->data['pagename'] = 'cmsteam';
             if(isset($_POST) && !empty($_POST))
             {
                 $client = new Content();
@@ -362,7 +363,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Edit Team';
-
+            $this->data['pagename'] = 'cmsteam';
             $this->data['content'] = $content = Content::find($id);
 
             if(isset($_POST) && !empty($_POST))
@@ -399,7 +400,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Manage Blogs';
-
+            $this->data['pagename'] = 'blog';
             $this->data['blog'] = Blog::orderBy('id','desc')->has('category')->paginate($this->page_count);
 
             return view('admin.content.blog')->with($this->data);
@@ -413,7 +414,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Add Blog';
-
+            $this->data['pagename'] = 'blog';
             $this->data['category'] = Category::where('group','blog')->get();
 
             if(isset($_POST) && !empty($_POST))
@@ -460,7 +461,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Edit Blog';
-
+            $this->data['pagename'] = 'blog';
             $this->data['blog'] = $blog = Blog::find($id);
 
             $this->data['category'] = Category::where('group','blog')->get();
@@ -527,7 +528,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Manage Blog Videos';
-
+            $this->data['pagename'] = 'blog';
             $this->data['blog_id'] = $id;
 
             $this->data['videos'] = Blogvideo::has('blog')->where('blog_id',$id)->get();
@@ -543,7 +544,7 @@ class ContentController extends Controller
         try
         {
             $this->data['title'] = 'Add Video';
-
+            $this->data['pagename'] = 'blog';
             $this->data['blog'] = $blog = Blog::find($id);
 
             $this->data['category'] = Category::where('group','blog')->get();

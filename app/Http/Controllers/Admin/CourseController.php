@@ -52,6 +52,7 @@ class CourseController extends Controller
         $this->data['i'] = setRow($this->page_count);
         $this->data['m'] = setRow($this->page_count);
         $this->data['n'] = setRow($this->page_count);
+        $this->data['pagename'] = 'courses';
     }
 
     /**
