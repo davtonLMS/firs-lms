@@ -96,4 +96,3 @@
     @endif
 
 
-@include('layouts.tag')

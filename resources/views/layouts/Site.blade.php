@@ -62,6 +62,7 @@
         </style>
     @endif
 
+@include('layouts.tag')
 </head>
 
 <body>
