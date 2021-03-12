@@ -137,7 +137,7 @@ class CompanyController extends Controller
                     if($company){
 
                         //create hr account on user
-                        $password = config('app.password');
+                        $password = time();
                         $user = new User();
                         $user->email = $email;
                         $user->phone = $phone;
