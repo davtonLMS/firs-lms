@@ -618,6 +618,11 @@ class HrCourseController extends Controller
 
                     if (is_object($primary_content)) {
                         $this->data['primary_content'] = $primary_content;
+                        if(is_object($primary_content->category)) {
+                            if ($primary_content->category->slug == 'text') {
+                                $this->data['primary_content'] = asset($primary_content->content);
+                            }
+                        }
                     } else {
                         $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                     }
