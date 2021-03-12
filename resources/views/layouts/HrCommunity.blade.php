@@ -34,49 +34,6 @@
 
     <body class="dashboard-body">
 
-    @if(3636==34)
-        <div class="top_nav">
-            <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-            <div class="container-fluid dashboard_nav py-0">
-                <nav class="navbar navbar-expand-lg navbar-dark">
-                    <a class="navbar-brand py-0" href="#"><img src="{{ asset('hr/img/logo.svg') }}"  class="mt-2" alt="Davton logo" width="" /></a>
-                    <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="collapse navbar-collapse" id="navbarNav">
-                        <ul class="nav navbar-nav ml-auto">
-
-{{--                            <li class="nav-item px-md-1">--}}
-{{--                                <a class="nav-link text-dark" href="message.html">--}}
-{{--                                    <img src="{{ asset('hr/img/mail.svg') }}"  alt="Messages" class="mt-1">--}}
-{{--                                </a>--}}
-{{--                            </li>--}}
-
-                            <li class="nav-item px-md-1">
-                                <a class="nav-link text-dark" href="#" data-target="#notifications" data-toggle="modal">
-                                    <img src="{{ asset('hr/img/notification.svg') }}"  alt="user name" class="">
-                                </a>
-                            </li>
-
-                            <li class="nav-item dropdown pr-md-4 pl-2">
-                                <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <span class="py-1 px-2" style="border-radius: 3px; background-color: white; color: #14AD51">M</span>&nbsp; &nbsp; Hr247@asanta.com &nbsp;
-                                </a>
-
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                                    <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-{{--                                    <a class="dropdown-item font-12" href="settings.html">Setting</a>--}}
-                                </div>
-                            </li>
-
-                        </ul>
-                    </div>
-                </nav>
-            </div>
-        </div>
-        @endif
-
-
 
 
     <div class="top_nav">
@@ -115,6 +72,7 @@
 
     <div class="wrapper">
         <div class="" style="margin-top: 65px;z-index: 99999;width: 100%;">
+
             @if(isset($subscription) && is_object($subscription))
                 <?php $days_expire = days_between(date('Y-m-d'), $subscription->enddate); ?>
                 @if($days_expire < 15)
@@ -130,6 +88,7 @@
             @endif
 
         </div>
+
             @if(Auth::user()->role->slug == 'hr')
                 @include('layouts.hr_sidebar')
             @else

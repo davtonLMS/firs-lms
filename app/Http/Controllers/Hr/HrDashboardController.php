@@ -36,6 +36,7 @@ class HrDashboardController extends Controller
 
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
+            $this->data['pagename'] = 'dashboard';
 
             $this->data['staff_count'] = User::where('company_id',$company->id)->count();
             $this->data['course_count'] = Course_company::where('company_id',$company->id)->count();

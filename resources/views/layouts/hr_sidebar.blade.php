@@ -5,9 +5,11 @@
         </button>
     </div>
 
+    <?php if(!isset($pagename)){ $pagename = ''; } ?>
+
 
     <ul class="list-unstyled components">
-        <li class="active">
+        <li class="<?php echo setActivePage($pagename,'dashboard'); ?>">
             <a href="{{ url('hr/dashboard') }}">
                 <img src="{{ asset('hr/img/dashboard.svg') }}" alt="Dashboard" class="mb-1 mr-3 img-fluid" width="15" /> Dashboard
             </a>
@@ -15,31 +17,31 @@
 
         <p class="text-dull text-left ml-4 my-2 font-12">Company Management</p>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'staff'); ?>">
             <a href="{{ url('hr/staff') }}">
                 <img src="{{ asset('hr/img/staff.svg') }}" alt="STAFF" class="mb-1 mr-3 img-fluid" width="15" /> Staff
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'department'); ?>">
             <a href="{{ url('hr/department') }}">
                 <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="department" class="mb-1 mr-3 img-fluid" width="15" /> Department
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'courses'); ?>">
             <a href="{{ url('hr/courses') }}">
                 <img src="{{ asset('hr/img/courses.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Courses
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'certificate'); ?>">
             <a href="{{ url('hr/certificate') }}">
                 <img src="{{ asset('hr/img/activity.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Certificates
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'reports'); ?>">
             <a href="{{ url('hr/reports') }}">
                 <img src="{{ asset('hr/img/reports.svg') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Reports
             </a>
@@ -47,25 +49,19 @@
 
         <p class="text-dull text-left ml-4 my-2 font-12">Communications</p>
 
-{{--        <li>--}}
-{{--            <a href="message.html">--}}
-{{--                <img src="{{ asset('hr/img/communication.svg') }}" alt="Message" class="mb-1 mr-3 img-fluid" width="15" /> Message--}}
-{{--            </a>--}}
-{{--        </li>--}}
-
-        <li>
+        <li class="<?php echo setActivePage($pagename,'community'); ?>">
             <a href="{{ url('hr/community') }}">
                 <img src="{{ asset('hr/img/blog.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Community
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'webinar'); ?>">
             <a href="{{ url('hr/webinar') }}">
                 <img src="{{ asset('hr/img/webinar.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Webinar
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'development'); ?>">
             <a href="{{ url('hr/development') }}">
                 <img src="{{ asset('hr/img/courses.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Course Development
             </a>
@@ -73,54 +69,22 @@
 
         <p class="text-dull text-left ml-4 my-2 font-12">Account Management</p>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'admins'); ?>">
             <a href="{{ url('hr/admins') }}">
                 <img src="{{ asset('hr/img/admins.png') }}" alt="Admin" class="mb-1 mr-3 img-fluid" width="15" /> Admins
             </a>
         </li>
-        <li>
+        <li class="<?php echo setActivePage($pagename,'billing'); ?>">
             <a href="{{ url('hr/billing') }}">
                 <img src="{{ asset('hr/img/billing.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Billing & Subcription
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'setting'); ?>">
             <a href="{{ url('hr/setting') }}">
                 <img src="{{ asset('hr/img/Settings.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Settings
             </a>
         </li>
 
-
-{{--        <button type="button"--}}
-{{--                class="btn px-4 position-relative support_button"--}}
-{{--                style="--}}
-{{--                    color: #fff; background-color: {{ $company->color ?? '' }};--}}
-{{--                    border-color: {{ $company->color ?? '' }};--}}
-{{--                    box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);--}}
-{{--                    ">--}}
-{{--            <img src="{{ asset('hr/img/question.png') }}" class="img-fluid">--}}
-{{--            Support--}}
-{{--        </button>--}}
-
-{{--        <div class="support-links pt-4 none">--}}
-
-            <!-- <li class="font-weight-light">
-                <a href="#">
-                    Help Desk
-                </a>
-            </li> -->
-
-            <!-- <li class="font-weight-light">
-                <a href="#">
-                    API Documentation
-                </a>
-            </li>
-
-            <li class="font-weight-light">
-                <a href="development.html">
-                    Course Development
-                </a>
-            </li> -->
-{{--        </div>--}}
     </ul>
 </nav>

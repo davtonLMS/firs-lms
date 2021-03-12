@@ -51,6 +51,8 @@ class HrSettingController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['subscription'] = $request->subscription;
 
+            $this->data['pagename'] = 'billing';
+
             if(is_object($this->data['subscription'])){
                 $this->data['subscription_plan'] = $this->data['subscription']->plan;
                 $this->data['enddate'] = $this->data['subscription']->enddate;
@@ -165,6 +167,8 @@ class HrSettingController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['user'] = Auth::user();
 
+            $this->data['pagename'] = 'admins';
+
             $this->data['admins'] = User::where('company_id',$company->id)
                 ->where('role_id', Role::getId('hr'))
                 ->where('id','!=',Auth::id())
@@ -180,6 +184,7 @@ class HrSettingController extends Controller
     public function adminsAdd(Request $request)
     {
         try {
+            $this->data['pagename'] = 'admins';
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['access'] = Access::where('type','hr')->get();
@@ -472,6 +477,8 @@ class HrSettingController extends Controller
             $this->data['requests'] = Coursedev::orderBy('id','desc')
                 ->where('company_id', $company->id)
                 ->paginate($this->page_count);
+
+            $this->data['pagename'] = 'development';
 
             return view('hr.setting.hr_development')->with($this->data);
         } catch (\Exception $e){

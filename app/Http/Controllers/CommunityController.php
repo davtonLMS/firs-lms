@@ -30,6 +30,7 @@ class CommunityController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['pagename'] = 'community';
     }
 
     public function index(Request $request, $domain)
@@ -54,7 +55,7 @@ class CommunityController extends Controller
 
             $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
 
-            $this->data['pagename'] = 'Community';
+            $this->data['pagename'] = 'community';
 
             return view('community.community')->with($this->data);
 

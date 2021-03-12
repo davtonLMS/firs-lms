@@ -46,6 +46,7 @@ class HrStaffController extends Controller
     {
         $this->data['i'] = setRow($this->page_count);
         $this->data['t'] = setRow($this->page_count);
+        $this->data['pagename'] = 'staff';
     }
     /**
      * Show the application dashboard.
@@ -418,6 +419,7 @@ class HrStaffController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['department_page'] = 'yes';
+            $this->data['pagename'] = 'department';
 
             $this->data['department'] = Department::where('company_id', $company->id)
                 ->orderBy('id','desc')
