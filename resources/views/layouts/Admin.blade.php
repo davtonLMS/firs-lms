@@ -375,6 +375,21 @@
         </script>
     @endif
 
+    @if(isset($company_course_page) && $company_course_page == 'yes')
+        <script>
+            $(document).ready(function (){
+                $('.assignStaffToCoursee').click(function() {
+                    var course_id = $(this).attr("data-cid");
+
+                    $('#staff_course_id').val(course_id);
+                    $('#assignCourseToStaff').modal('show');
+                });
+            });
+
+
+        </script>
+    @endif
+
     @if(isset($webinarpage) && $webinarpage == 'yes')
         <script>
             $(document).ready(function (){

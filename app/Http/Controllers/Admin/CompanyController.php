@@ -643,12 +643,16 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Company Courses';
+            $this->data['company_id'] = $company_id;
 
             $this->data['courses'] = Course::orderBy('id','desc')
                 ->where('company_id',$company_id)
                 ->with('category')
                 ->with('type')
                 ->paginate($this->page_count);
+
+            $this->data['company_course_page'] = 'yes';
+            $this->data['staff'] = User::where('company_id',$company_id)->get();
 
             $this->data['learning_paths'] = Learning_path::where('company_id',$company_id)
                 ->paginate($this->page_count);

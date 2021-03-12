@@ -131,11 +131,11 @@
                                                     </td>
                                                     <td class="text-dark">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                                     <td class="text-dark" style="min-width:100px;">
-                                                        <a href="{{ url('course/edit/'.$cou->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Edit Detail</a>
                                                         <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                            <i class="fa fa-caret-down"></i>
+                                                            Options <i class="fa fa-caret-down"></i>
                                                         </a>
                                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                            <a href="{{ url('course/edit/'.$cou->id) }}" class="dropdown-item font-12">Edit Detail</a>
                                                             <a class="dropdown-item font-12" href="{{ url('course/detail/'.$cou->id) }}">Course Preview</a>
                                                             <a class="dropdown-item font-12" href="{{ url('course/report/'.$cou->id) }}">View Report</a>
                                                             @if(is_object($cou->type))
@@ -145,7 +145,7 @@
                                                                 @endif
                                                             @endif
                                                             <a class="dropdown-item font-12" href="{{ url('course/staff/'.$cou->id) }}">View Staff</a>
-                                                            <a class="dropdown-item font-12" data-toggle="modal" data-target="#assign_staff">Assign Staff</a>
+                                                            <a class="dropdown-item font-12 assignStaffToCoursee" data-cid="{{ $cou->id }}" >Assign Staff</a>
                                                             <a class="dropdown-item font-12 d-lg-none" href="{{ url('course/edit/'.$cou->id) }}">Edit</a>
 {{--                                                            <a class="dropdown-item font-12" href="#">Disable </a>--}}
                                                             <a class="dropdown-item font-12" href="{{ url('course/delete/'.$cou->id) }}">Delete </a>
@@ -497,6 +497,45 @@
                             </div>
                         </div>
                         <div class="form-row" id="departmentModalItems"></div>
+                        <div class="row mt-5">
+                            <div class="col-lg-3 ml-auto mx-0">
+                                <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Assign Staff Modal End -->
+
+    <!-- Assign Course toStaff Modal -->
+    <div class="modal fade" id="assignCourseToStaff" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" /></span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('assignstafftocourse') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="company_id" value="{{ $company_id }}">
+                        <input type="hidden" name="course_id" id="staff_course_id">
+                        <div class="form-row">
+                            <div class="form-group col-lg-12">
+                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
+                                    <option  disabled>Select Staff</option>
+                                    @foreach($staff as $st)
+                                    <option value="{{ $st->id }}">{{ $st->firstname.' '.$st->lastname }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+{{--                        <div class="form-row" id="departmentModalItems"></div>--}}
                         <div class="row mt-5">
                             <div class="col-lg-3 ml-auto mx-0">
                                 <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>
