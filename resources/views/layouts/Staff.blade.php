@@ -21,6 +21,8 @@
     <!-- Font Awesome JS -->
     <script defer src="{{ asset('staff/js/solid.js') }}"></script>
     <script defer src="{{ asset('staff/js/fontawesome.js') }}"></script>
+
+    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/custom.css') }}">
     <style>
