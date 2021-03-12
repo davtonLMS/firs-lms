@@ -18,7 +18,9 @@
 </head>
 
 <body class="dashboard-body">
-
+<div id="addchat_app" data-baseurl="<?php echo url('') ?>" data-csrfname="<?php echo 'X-CSRF-Token' ?>"
+     data-csrftoken="<?php echo csrf_token() ?>"
+></div>
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
@@ -102,6 +104,10 @@
 <script type='text/javascript' src='https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js'></script>
 
 @include('layouts.quizEngineJS')
+
+
+<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
+<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>
 
 </body>
 @include('layouts.notify')

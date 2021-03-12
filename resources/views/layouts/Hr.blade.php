@@ -212,6 +212,7 @@
 
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
+
 <script src="{{ asset('hr/js/jquery.min.js') }}"></script>
 <script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
 <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script> -->
@@ -1447,7 +1448,6 @@
 <!-- 3. AddChat JS -->
 <!-- Modern browsers -->
 <script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
-<!-- Fallback support for Older browsers -->
 <script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>
 </body>
 @include('layouts.notify')
