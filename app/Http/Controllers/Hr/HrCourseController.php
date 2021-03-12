@@ -616,6 +616,9 @@ class HrCourseController extends Controller
                     //get topic's primary content
                     $primary_content = $topic->pryResource;
 
+
+                    dd($primary_content);
+
                     if (is_object($primary_content)) {
                         $this->data['primary_content'] = $primary_content;
                         if(is_object($primary_content->category)) {
