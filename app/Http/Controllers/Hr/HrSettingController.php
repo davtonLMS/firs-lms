@@ -205,8 +205,10 @@ class HrSettingController extends Controller
              $email = $request->input('email');
              $is_exist = User::where('email',$email)->first();
 
-             if(!is_object($is_exist))
-             {
+             if(is_object($is_exist)){
+                 return redirect('hr/admins')->with('error','Unable to add admin, Email exists!');
+             }
+
                  //add hr
                  $user = new User();
                  $user->company_id = $company->id;
@@ -251,7 +253,7 @@ class HrSettingController extends Controller
                  } else {
                      return redirect('hr/admins')->with('error','Unable to add admin, Email exists!');
                  }
-             }
+//             }
 
              return redirect('hr/admins')->with('success','Admin added successfully');
         } catch (\Exception $e){
