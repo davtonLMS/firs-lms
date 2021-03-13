@@ -66,7 +66,7 @@
                                             <option value="" selected="selected">- Select -</option>
 
                                             @foreach($country as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                <option @if($company->country_id == $item->id){{ 'selected="selected"' }} @endif value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -83,7 +83,7 @@
                                             <option value="" selected="selected">- Select -</option>
 
                                             @foreach($state as $item)
-                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                                <option @if($company->state_id == $item->id){{ 'selected="selected"' }} @endif value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -101,7 +101,7 @@
 
                                     <div class="form-group col-md-6">
                                         <label for="address" class="text-grey small">Address</label>
-                                        <input type="text" class="form-control mb-2" id="address" name="address" placeholder="Address">
+                                        <input type="text" class="form-control mb-2" id="address" name="address" value="{{ $company->address }}" placeholder="Address">
                                     </div>
                                 </div>
 
