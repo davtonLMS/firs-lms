@@ -79,7 +79,7 @@ class SettingController extends Controller
     {
         try {
 
-             $password = config('app.password');
+             $password = uniqid();
 
              $email = $request->input('email');
              $is_exist = User::where('email',$email)->first();
