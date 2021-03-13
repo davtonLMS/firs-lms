@@ -2,11 +2,11 @@
 @section('content')
 
     <section class="pt-lg-5 mt-lg-4">
-        <div class="px-0 mx-0">
+        <div class="px-4 mx-4">
 
 
         <div class="row">
-            <div class="col-md-6 px-5 py-5">
+            <div class="col-lg-6 px-5 py-5">
                 <!-- <h4 class="font-45 font-weight-bold">Start creating courses</h4> -->
                 <div class="font-45 font-weight-bold d-flex text-primary" id="text"></div>
                 <p class="font-25 mt-4">DavtonLMS is an expert content creator. We develop courses ranging from scorm format to videos with illustrative graphics and voice-overs, explainer training videos as well as instructor-led videos.</p>
@@ -74,9 +74,9 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-6 px-0">
-            <img class="w-100" src="{{ asset('site/assets/img/content.jpg') }}">
-        </div>
+            <div class="col-md-6 px-0">
+                <img class="w-100" src="{{ asset('site/assets/img/content.jpg') }}">
+            </div>
         </div>
 
 
