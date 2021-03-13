@@ -833,8 +833,13 @@ class ReportController extends Controller
 
             $user_id = $staff_id;
             $user = User::find($staff_id);
+            if(!is_object($user)){
+                return back()->with('error','invalid user');
+            }
             $company = Company::find($user->company_id);
-
+            if(!is_object($company)){
+                return back()->with('error','invalid company');
+            }
 
 
             if(isset($_GET['fromDate']) && isset($_GET['toDate']))
