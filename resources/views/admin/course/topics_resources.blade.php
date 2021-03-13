@@ -243,7 +243,6 @@
                             </div>
                             <div class="form-group col-lg-12">
                                 <div class="custom-control custom-checkbox mt-2">
-{{--                                    <input type="checkbox" class="custom-control-input" id="check2">--}}
                                     <input type="checkbox" name="primary_content" value="1" class="custom-control-input" id="check2">
                                     <label class="custom-control-label" for="check2">Set As Primary Content</label><br >
                                 </div>

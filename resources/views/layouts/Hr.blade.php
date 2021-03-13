@@ -121,95 +121,6 @@
 
 </div>
 
-@if(23==222)
-<footer style="position: fixed;top: 94vh;right: 5%">
-    <div class="btn-group dropup help">
-        <button type="button" class="btn" style="
-                        color: #fff; background-color: {{ $company->color ?? '' }};
-                        border-color: {{ $company->color ?? '' }};
-                        box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.15);
-                    " data-toggle="dropdown" aria-expanded="false">
-            <i class="fa fa-question-circle mr-3"></i>Get Help
-        </button>
-        <div class="dropdown-menu p-0 border-0" style="background: transparent;">
-            <div class="card text-white" style="width: 300px; right: 174px; max-width: 20rem;">
-                <!-- <div class="card-header bg-success">Header</div> -->
-                <div class="card-body p-0">
-                    <section id="tabs" class="project-tab bg-success">
-                        <nav>
-                            <div class="nav nav-tabs nav-fill border-0 p-3" id="nav-tab" role="tablist">
-                                <a
-                                    class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold p-0 font-14 border-0 text-white"
-                                    id="nav-answer-tab"
-                                    data-toggle="tab"
-                                    href="#nav-home"
-                                    role="tab"
-                                    aria-controls="nav-home"
-                                    aria-selected="true"
-                                    style="height: 20px">Answers</a>
-                                <a
-                                    class="nav-item nav-link text-uppercase weight-semi-bold p-0 font-14 border-0 text-white"
-                                    id="nav-ask-tab"
-                                    data-toggle="tab"
-                                    href="#nav-other"
-                                    role="tab"
-                                    aria-controls="nav-other"
-                                    aria-selected="false"
-                                    style="height: 20px">Contact Us</a> </div>
-                        </nav>
-                        <div class="tab-content my-3" id="nav-tabContent">
-                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
-                                <div class="text-center pb-4 font-14">Instant Answers</div>
-                                <div>
-                                    <div class="bg-white" style="height: 300px; overflow-y: scroll;">
-                                        <div class="card m-3">
-                                            <div class="card-body">
-                                                <h6 class="card-subtitle mb-2 text-muted font-14 text-green">Card subtitle</h6>
-                                                <p class="font-13 card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                                                <a href="#" class="card-link">Card link</a>
-                                                <a href="#" class="card-link">Another link</a>
-                                            </div>
-                                        </div>
-
-                                        <div class="card m-3">
-                                            <div class="card-body">
-                                                <h6 class="card-subtitle mb-2 text-muted font-14 text-green">Card subtitle</h6>
-                                                <p class="font-13 card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
-                                                <a href="#" class="card-link">Card link</a>
-                                                <a href="#" class="card-link">Another link</a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
-
-                                <div class="text-center pb-4 font-14">Start a Conversation</div>
-                                <div class="bg-white px-3" style="height: 300px; overflow-y: scroll;">
-                                    <form>
-                                        <div class="form-group">
-                                            <label for="exampleInputEmail1">Email address</label>
-                                            <input type="email" class="form-control" placeholder="Subject">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="exampleInputPassword1">Password</label>
-                                            <textarea class="form-control" rows="3" placeholder="How can i help you?"></textarea>
-                                        </div>
-                                        <div class="text-center">
-                                            <button type="submit" class="btn btn-green font-14 w-100">Send a message</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
-@endif
-
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
 
@@ -279,6 +190,14 @@
             toolbar1: "bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | insertdatetime nonbreaking spellchecker contextmenu directionality paste textcolor codemirror | image | link unlink anchor | print preview |  forecolor backcolor | hr anchor pagebreak searchreplace wordcount visualblocks visualchars | code | fullscreen |  styleselect | fontselect fontsizeselect | table | cut copy paste",
             image_advtab: true,
         });
+
+        const actualBtn = document.getElementById('pdf-upload');
+
+        const fileChosen = document.getElementById('pdf-chosen');
+
+        actualBtn.addEventListener('change', function(){
+            fileChosen.textContent = this.files[0].name
+        })
     });
 
 

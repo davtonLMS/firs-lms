@@ -193,41 +193,77 @@
         <!-- Add SCORM End -->
 
         <!-- Add Document -->
+{{--        <div class="modal fade" id="add_pdf" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">--}}
+{{--            <div class="modal-dialog modal-dialog-centered" role="document">--}}
+{{--                <div class="modal-content">--}}
+{{--                    <div class="modal-header">--}}
+{{--                        <h6 class="modal-title text-center mx-auto">Add Document Resource</h6>--}}
+{{--                        <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">--}}
+{{--                            <span aria-hidden="true">--}}
+{{--                                <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />--}}
+{{--                            </span>--}}
+{{--                        </button>--}}
+{{--                    </div>--}}
+{{--                    <div class="modal-body">--}}
+{{--                        <form  action="" method="post" enctype="multipart/form-data">--}}
+{{--                            @csrf--}}
+{{--                            <div class="form-group col-lg-12">--}}
+{{--                                <input id="departmentModalInput" name="name" type="text" placeholder="Enter a Resource Title" class="form-control" required="">--}}
+{{--                            </div>--}}
+{{--                            <div class="form-group col-lg-12">--}}
+{{--                                <div class="mt-2">--}}
+{{--                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-inputs form-check" id="check1">--}}
+{{--                                    <label class="custom-control-labels" for="check1">Set As Primary Content</label><br >--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="form-group row mt-4">--}}
+{{--                                <div class="col-lg-4 mx-auto col-4 my-2 upload-btn-wrapper">--}}
+{{--                                    <label for="file-upload" class="custom-file-upload btn btn-green btn-upload btn-block font-13">--}}
+{{--                                        Browse File (Documents Only)--}}
+{{--                                    </label>--}}
+{{--                                    <input id="file-upload" name='document_file' type="file"  accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required="">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="row mt-5">--}}
+{{--                                <div class="col-lg-3 ml-auto mx-0">--}}
+{{--                                    <button type="submit" class="btn btn-success btn-block mt-5">Submit</button>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </form>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+        <!-- Add Document End -->
+
+
+        <!-- Add PDF -->
         <div class="modal fade" id="add_pdf" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h6 class="modal-title text-center mx-auto">Add Document Resource</h6>
-                        <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">
-                                <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
-                            </span>
-                        </button>
+                        <h6 class="modal-title text-center mx-auto">Add PDF Resource</h6>
+                        <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
                     </div>
                     <div class="modal-body">
                         <form  action="" method="post" enctype="multipart/form-data">
                             @csrf
                             <div class="form-group col-lg-12">
-                                <input id="departmentModalInput" name="name" type="text" placeholder="Enter a Resource Title" class="form-control" required="">
+                                <input id="departmentModalInput" type="text" placeholder="Enter a Resource Title" name="name" class="form-control" required="">
                             </div>
-{{--                            <div class="form-group col-lg-12">--}}
-{{--                                <div class="custom-control custom-checkbox mt-2">--}}
-{{--                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-input" id="check2">--}}
-{{--                                    <label class="custom-control-label" for="check1">Set As Primary Content</label><br >--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
                             <div class="form-group col-lg-12">
-                                <div class="mt-2">
-                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-inputs form-check" id="check1">
-                                    <label class="custom-control-labels" for="check1">Set As Primary Content</label><br >
+                                <div class="custom-control custom-checkbox mt-2">
+                                    <input type="checkbox" name="primary_content" value="1" class="custom-control-input" id="check2">
+                                    <label class="custom-control-label" for="check2">Set As Primary Content</label><br >
                                 </div>
                             </div>
                             <div class="form-group row mt-4">
-                                <div class="col-lg-4 mx-auto col-4 my-2 upload-btn-wrapper">
-                                    <label for="file-upload" class="custom-file-upload btn btn-green btn-upload btn-block font-13">
-                                        Browse File (Documents Only)
+                                <div class="col-lg-6 mx-auto col-4 my-2 upload-btn-wrapper">
+                                    <label for="pdf-upload" class="custom-file-upload btn btn-green btn-upload btn-block font-13">
+                                        Browse File (PDF Only)
                                     </label>
-                                    <input id="file-upload" name='document_file' type="file"  accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required="">
+                                    <input id="pdf-upload" name='document_file' type="file" accept="application/pdf" required="">
+                                    <span id="pdf-chosen">No file chosen</span>
                                 </div>
                             </div>
                             <div class="row mt-5">
@@ -240,7 +276,7 @@
                 </div>
             </div>
         </div>
-        <!-- Add Document End -->
+        <!-- Add PDF End -->
 
         <!-- Add Video -->
         <div class="modal fade" id="add_video" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
