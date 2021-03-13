@@ -20,7 +20,7 @@
 
                     <div class="col-md-4 px-md-2 my-3">
                         <a href="{{ url('hr/staff') }}">
-                            <div class="step-cards step-card--black">
+                            <div class="step-cards  step-card--green">
                                 <div class="px-3 pt-4 pb-2 position-relative">
                                     <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Staff</p>
                                     <p class="mb-0 text-white--dim">You have {{ $staff_count }} Staff.</p>
@@ -46,7 +46,7 @@
 
                     <div class="col-md-4 px-md-2 my-3">
                         <a href="{{ url('hr/department') }}">
-                            <div class="step-cards step-card--brown">
+                            <div class="step-cards step-card--purple">
                                 <div class="px-3 pt-4 pb-2 position-relative">
                                     <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Department</p>
                                     <p class="mb-0 text-white--dim">You have {{ $department_count }} Department.</p>
@@ -58,6 +58,8 @@
                     </div>
                 </div>
             </div>
+
+{{--            step-card--black--}}
 
             <div class="col-md-4 px-md-2 my-3">
                 <a href="{{ url('hr/report') }}">

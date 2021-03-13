@@ -55,19 +55,47 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Staffs';
 
-            $this->data['staffs'] = User::orderBy('id','desc')
-                ->where('role_id',Role::getId('staff'))
-                ->has('company')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
 
-            $this->data['company'] = Company::orderBy('id','desc')
-                ->where('status_id',Status::getId('active'))
-                ->get();
 
-            $this->data['groups'] = Group::orderBy('id','desc')
-                ->has('company')
-                ->has('status')
-                ->paginate($this->page_count);
+                $this->data['staffs'] = User::orderBy('id','desc')
+                    ->where('role_id',Role::getId('staff'))
+                    ->has('company')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+                $this->data['company'] = Company::orderBy('id','desc')
+                    ->where('status_id',Status::getId('active'))
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->get();
+
+                $this->data['groups'] = Group::orderBy('id','desc')
+                    ->has('company')
+                    ->has('status')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+            } else {
+
+
+                $this->data['staffs'] = User::orderBy('id','desc')
+                    ->where('role_id',Role::getId('staff'))
+                    ->has('company')
+                    ->paginate($this->page_count);
+
+                $this->data['company'] = Company::orderBy('id','desc')
+                    ->where('status_id',Status::getId('active'))
+                    ->get();
+
+                $this->data['groups'] = Group::orderBy('id','desc')
+                    ->has('company')
+                    ->has('status')
+                    ->paginate($this->page_count);
+
+            }
+
 
             $this->data['staffpage'] = 'yes';
 

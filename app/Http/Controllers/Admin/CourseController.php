@@ -72,6 +72,8 @@ class CourseController extends Controller
                 ->paginate($this->page_count);
 
             $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
+            $this->data['all_companies'] = Company::all();
+            $this->data['all_categories'] = Category::where('group','course')->get();
 
 
             $this->data['categories'] = Category::whereNull('company_id')
