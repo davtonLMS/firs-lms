@@ -53,7 +53,7 @@
 
                         <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
                             <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ Auth::user()->email }}
+                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
