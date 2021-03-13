@@ -1,7 +1,4 @@
 <ul class="list-unstyled components">
-{{--    <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>--}}
-{{--    <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Hr247@asanta.com</p>--}}
-
 
     <?php if(!isset($pagename)){ $pagename = ''; } ?>
 
@@ -9,7 +6,6 @@
         <a href="{{ url('dashboard') }}">
             <img src="{{ asset('admin/img/dashboard.svg') }}" alt="Dashboard" class="mb-1 mr-3 img-fluid" width="15" /> Dashboard
         </a>
-
     </li>
 
     <li class="<?php echo setActivePage($pagename,'transaction'); ?>">
