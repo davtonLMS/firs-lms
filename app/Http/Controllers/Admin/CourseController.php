@@ -65,20 +65,86 @@ class CourseController extends Controller
         try
         {
             $this->data['title'] = 'Manage Courses';
-
-            $this->data['courses'] = Course::orderBy('id','desc')
-                ->with('category')
-                ->with('type')
-                ->paginate($this->page_count);
-
-            $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
             $this->data['all_companies'] = Company::all();
             $this->data['all_categories'] = Category::where('group','course')->get();
 
 
-            $this->data['categories'] = Category::whereNull('company_id')
-                ->where('group','course')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+
+
+                if (isset($_GET['comp']) && !empty($_GET['comp'])) {
+                    $this->data['courses'] = Course::orderBy('id', 'desc')
+                        ->with('category')
+                        ->where('company_id', $_GET['comp'])
+                        ->with('type')
+                        ->paginate($this->page_count);
+
+
+                    $this->data['learning_paths'] = Learning_path::where('company_id', $_GET['comp'])->paginate($this->page_count);
+
+                    $this->data['categories'] = Category::where('company_id',$_GET['comp'])
+                        ->where('group','course')
+                        ->paginate($this->page_count);
+
+                }
+
+                if (isset($_GET['cat']) && !empty($_GET['cat'])) {
+                    if ($_GET['cat'] == 'davton') {
+                        $this->data['courses'] = Course::orderBy('id', 'desc')
+                            ->with('category')
+                            ->whereNull('company_id')
+                            ->with('type')
+                            ->paginate($this->page_count);
+                    } else {
+                        $this->data['courses'] = Course::orderBy('id', 'desc')
+                            ->with('category')
+                            ->whereNotNull('company_id')
+                            ->with('type')
+                            ->paginate($this->page_count);
+                    }
+
+                    $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
+
+                    $this->data['categories'] = Category::whereNull('company_id')
+                        ->where('group','course')
+                        ->paginate($this->page_count);
+                }
+
+                if(isset($_GET['sd']) && isset($_GET['ed']))
+                {
+                    $fromDate = $_GET['sd'];
+                    $toDate = $_GET['ed'];
+                    $this->data['courses'] = Course::orderBy('id','desc')
+                        ->with('category')
+                        ->with('type')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+
+                    $this->data['learning_paths'] = Learning_path::whereNull('company_id')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+
+                    $this->data['categories'] = Category::whereNull('company_id')
+                        ->where('group','course')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+
+                }
+
+            } else {
+                $this->data['courses'] = Course::orderBy('id','desc')
+                    ->with('category')
+                    ->with('type')
+                    ->paginate($this->page_count);
+
+                $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
+
+                $this->data['categories'] = Category::whereNull('company_id')
+                    ->where('group','course')
+                    ->paginate($this->page_count);
+            }
+
+
 
             $this->data['course_page'] = 'yes';
 
@@ -1175,12 +1241,25 @@ class CourseController extends Controller
 
             $this->data['title'] = 'Manage Learning Path Levels';
             $this->data['learning_path'] = Learning_path::find($learning_path_id);
-            $this->data['learning_path_level'] = $this->data['learning_path']->levels;
 
-            if($this->data['learning_path_level']->count() == 0){
-                session(['error'=>'Learning path has no levels attached!']);
-                return redirect('courses');
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['learning_path_level'] = Learning_path_level::where('learning_path_id',$learning_path_id)
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->get();
+
+            } else  {
+//                $this->data['learning_path_level'] = $this->data['learning_path']->levels;
+                $this->data['learning_path_level'] = Learning_path_level::where('learning_path_id',$learning_path_id)
+                    ->get();
             }
+
+//            if(count($this->data['learning_path_level']) == 0){
+//                session(['error'=>'Learning path has no levels attached!']);
+//                return redirect('courses');
+//            }
 
             return view('admin.course.learningpath_levels')->with($this->data);
         } catch (\Exception $e){

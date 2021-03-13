@@ -41,13 +41,19 @@
                                                         <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                         <form id="filters-areas" class="row justify-content-end">
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="Rating">
+                                                                <select class=" mr-2 custom-select my-2 font-12 dynamic_select" >
+                                                                    <option disabled selected>Filter Company</option>
+                                                                    @foreach($all_companies as $comp)
+                                                                    <option value="?comp={{$comp->id}}">{{$comp->name}}</option>
+                                                                    @endforeach
+                                                                </select>
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="Company">
-                                                            </div>
-                                                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="Category">
+                                                                <select class=" mr-2 custom-select my-2 font-12 dynamic_select" >
+                                                                    <option disabled selected>Filter Category</option>
+                                                                    <option value="?cat=davton">Davton Course</option>
+                                                                    <option value="?cat=custom">Custom Course</option>
+                                                                </select>
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                                 <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
@@ -56,7 +62,7 @@
                                                                 <input required name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
+                                                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Filter Date</button>
                                                             </div>
                                                         </form>
                                                     </div>
@@ -140,16 +146,18 @@
                                                         </td>
                                                         <td class="text-dark">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
                                                         <td class="text-dark" style="min-width:100px;">
-                                                            @if(is_object($cou->company))
-                                                                <a class="btn btn-outline--green py-1 font-11 bg-transparent d-lg-inline" href="{{ url('course/detail/'.$cou->id) }}"> Preview</a>
-                                                            @else
-                                                                <a href="{{ url('course/edit/'.$cou->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-lg-inline">Edit Detail</a>
-                                                            @endif
+
 
                                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                                <i class="fa fa-caret-down"></i>
+                                                                Options <i class="fa fa-caret-down"></i>
                                                             </a>
                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                @if(is_object($cou->company))
+                                                                    <a class="dropdown-item font-12" href="{{ url('course/detail/'.$cou->id) }}"> Preview</a>
+                                                                @else
+                                                                    <a href="{{ url('course/edit/'.$cou->id) }}" class="dropdown-item font-12">Edit Detail</a>
+                                                                @endif
+
                                                                 <a class="dropdown-item font-12" href="{{ url('course/detail/'.$cou->id) }}">Course Preview</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('course/report/'.$cou->id) }}">View Report</a>
                                                                 @if(is_object($cou->type))
@@ -186,10 +194,10 @@
                                                         <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                         <form id="filters-group" class="row justify-content-end">
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input name="min" class="w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">
+                                                                <input required name="sd" class="datepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input name="max" class="w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">
+                                                                <input required name="ed" class="datepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                                 <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -234,11 +242,11 @@
                                                         <td class="text-">{{ $lea->level }}</td>
                                                         <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>
                                                         <td class="text-" style="min-width: 100px">
-                                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline adminEditPath" data-name="{{ $lea->name }}" data-id="{{ $lea->id }}" data-level="{{ $lea->level }}">Edit</button>
                                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                                <i class="fa fa-caret-down"></i>
+                                                                Options <i class="fa fa-caret-down"></i>
                                                             </a>
                                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                <a class="dropdown-item font-12 adminEditPath" data-name="{{ $lea->name }}" data-id="{{ $lea->id }}" data-level="{{ $lea->level }}">Edit</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('learningpath/levels/'.$lea->id) }}">Manage Levels</a>
                                                                 <a class="dropdown-item font-12" href="{{ url('learningpath/staff/'.$lea->id) }}">Assign Staff</a>
                                                                 <a class="dropdown-item font-12" onclick="return confirm('are you sure?')" href="{{ url('delete/learning_path/'.$lea->id) }}">Delete</a>
@@ -267,10 +275,10 @@
                                                         <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                         <form id="filters-cat" class="row justify-content-end">
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input name="min" class="w-100 form-control font-13 form-border-default" id="min-cat" type="text" placeholder="From Date:">
+                                                                <input required name="sd" class="datepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                                <input name="max" class="w-100 form-control font-13 form-border-default" id="max-cat" type="text" placeholder="To Date:">
+                                                                <input required name="ed" class="datepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="To Date:">
                                                             </div>
                                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                                 <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -315,11 +323,11 @@
                                                             <td class="">{{ $cat->name }}</td>
                                                             <td class="">{{ date('Y-m-d', strtotime($cat->created_at)) }}</td>
                                                             <td class="" style="min-width: 100px">
-                                                                <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline adminEditCategory" data-name="{{ $cat->name }}"  data-id="{{ $cat->id }}">Edit</button>
-                                                                <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                                    <i class="fa fa-caret-down"></i>
+                                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                                    Options <i class="fa fa-caret-down"></i>
                                                                 </a>
                                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                                    <a href="#" class="dropdown-item font-12 adminEditCategory" data-name="{{ $cat->name }}"  data-id="{{ $cat->id }}">Edit</a>
                                                                     <a class="dropdown-item font-12" onclick="return confirm('are you sure')" href="{{ url('delete/category/'.$cat->id) }}">Delete</a>
                                                                 </div>
                                                             </td>

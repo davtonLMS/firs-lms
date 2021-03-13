@@ -118,8 +118,32 @@ class WebinarController extends Controller
 
 
             $this->data['title'] = 'Manage Webinar';
+            $this->data['medium'] = Category::where('group','webinar')->get();
 
-            $this->data['webinar'] = Webinar::orderBy('id','desc')->paginate($this->page_count);
+            if((count($_GET) > 0) && !isset($_GET['code'])) {
+
+
+                if(isset($_GET['med']) && $_GET['med'] != "")
+                {
+
+                    $this->data['webinar'] = Webinar::where('category_id',$_GET['med'])
+                        ->orderBy('id','desc')
+                        ->paginate($this->page_count);
+
+                } elseif(isset($_GET['sd']) && isset($_GET['ed'])) {
+                    $fromDate = $_GET['sd'];
+                    $toDate = $_GET['ed'];
+                    $participants = $_GET['pp'];
+
+                    $this->data['webinar'] = Webinar::whereBetween('created_at',[$fromDate, $toDate])
+                        ->where('participants',$participants)
+                        ->orderBy('id','desc')
+                        ->paginate($this->page_count);
+                }
+
+            } else {
+                $this->data['webinar'] = Webinar::orderBy('id','desc')->paginate($this->page_count);
+            }
 
             $hr_roleid = Role::getId('hr');
             $this->data['hr'] = User::where('role_id',$hr_roleid)->get();

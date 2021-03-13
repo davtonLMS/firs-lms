@@ -334,12 +334,6 @@ class AdminAccessController extends Controller {
         $this->data['pagename'] = 'audits';
 
         $this->data['audits'] = Audits::orderBy('id','desc')->paginate($this->page_count);
-//
-//                array_push($data['audits'], array('model'=>$new_model,'count'=>$log_count));
-//            }
-//        }
-
-//        dd($data['audits']);
 
         return view('admin.setting.auditlog')->with($this->data);
     }

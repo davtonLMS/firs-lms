@@ -29,12 +29,24 @@
 
                         <div class="col-lg-12">
                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                            <form id="filters-area" class="row justify-content-end">
+                            <form id="filters-areas" class="row justify-content-end">
+
                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                    <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                    <select class=" mr-2 custom-select my-2 font-12 dynamic_select" >
+                                        <option disabled selected>Filter Medium</option>
+                                        @foreach($medium as $med)
+                                            <option value="?med={{$med->id}}">{{$med->name}}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                    <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                    <input required name="pp" class="w-100 form-control font-13 form-border-default" type="text" placeholder="Participant">
+                                </div>
+                                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                    <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                </div>
+                                <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                    <input required name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                 </div>
                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                     <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>

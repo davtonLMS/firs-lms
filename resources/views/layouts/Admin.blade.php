@@ -117,8 +117,7 @@
         <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
 
-
-        <script>
+    <script>
             $(document).ready(function () {
 
                 // TinyMCE editor Script
@@ -200,8 +199,9 @@
             })
         </script>
 
+    @include('layouts.dynamic')
 
-        <script type="text/javascript">
+    <script type="text/javascript">
             $(document).ready(function(){
                 $('.play-item').on('click', function(){
                     id = $(this).attr('id');
@@ -210,7 +210,7 @@
                     $('.vid-player').attr('src',id)
                 })
             })
-        </script>
+    </script>
 
     @if(isset($addcoursepage) && $addcoursepage == 'yes' )
         <script>

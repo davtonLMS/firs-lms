@@ -31,10 +31,21 @@ class CommunityController extends Controller
         {
             $this->data['title'] = 'Manage Community';
 
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
 
-            if(isset($_GET['s']) && !empty($_GET['s'])){
-                $tag = '%'.$_GET['s'].'%';
-                $this->data['community'] = Community::where('content','LIKE',$tag)->orderBy('id','desc')->paginate($this->page_count);
+                if(isset($_GET['s']) && !empty($_GET['s'])){
+                    $tag = '%'.$_GET['s'].'%';
+                    $this->data['community'] = Community::where('content','LIKE',$tag)->orderBy('id','desc')->paginate($this->page_count);
+                } elseif(isset($_GET['sd']) && !empty($_GET['ed'])) {
+                    $this->data['community'] = Community::orderBy('id','desc')
+                        ->has('user')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+                }
+
+
             } else {
                 $this->data['community'] = Community::orderBy('id','desc')
                     ->has('user')

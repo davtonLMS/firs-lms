@@ -49,12 +49,28 @@ class CertificateController extends Controller
         {
             $this->data['title'] = 'Manage Certificates';
 
-            $this->data['certs'] = Certificate_user::orderBy('id','desc')
-                ->has('user')
-                ->has('course')
-                ->with('user')
-                ->with('course')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->has('user')
+                    ->has('course')
+                    ->with('user')
+                    ->with('course')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+            } else {
+
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->has('user')
+                    ->has('course')
+                    ->with('user')
+                    ->with('course')
+                    ->paginate($this->page_count);
+            }
+
 
             return view('admin.certificate.certificate')->with($this->data);
         } catch (\Exception $e){
