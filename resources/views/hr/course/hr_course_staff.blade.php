@@ -108,13 +108,14 @@
         </div>
     </div>
 
-    <!-- Assign Staff Modal -->
-    <div class="modal fade" id="assign_staff_to_group" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <!-- Assign Staff to Group Modal -->
+    <div class="modal fade" id="assign_staff_to_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Add Staff to Course</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                    <h6 class="modal-title text-center mx-auto">Assign Staff to Group</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
                             <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
                         </span>
                     </button>
@@ -124,7 +125,7 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
-                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
+                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 40px !important">
                                     <option value="">Select Staff</option>
                                     @foreach($all_staffs as $user)
                                             <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }}</option>
@@ -132,7 +133,7 @@
                                 </select>
                             </div>
                             <div class="form-group col-lg-3">
-                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Add</button>
+                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Assign</button>
                             </div>
                         </div>
                     </form>
@@ -140,7 +141,7 @@
             </div>
         </div>
     </div>
-    <!-- Assign Staff Modal End -->
+    <!-- Assign Staff to Group Modal End -->
 
     @endsection
 
