@@ -21,6 +21,7 @@ use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
@@ -102,6 +103,17 @@ class HrSettingController extends Controller
     {
         try {
             $company = $request->tenant;
+
+            //check if user has an active subscription
+            $today = date('Y-m-d');
+            $subscription = Subscription::where(DB::raw("DATEDIFF(enddate,'".$today."')"),'>','0')
+                ->where('company_id',$company->id)
+                ->first();
+
+            if(is_object($subscription))
+            {
+                return back()->with('error','you have an active subscription in place');
+            }
 
             session([
                 'success'=>'Add or select a card to charge',
