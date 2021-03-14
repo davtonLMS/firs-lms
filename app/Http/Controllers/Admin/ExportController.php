@@ -304,7 +304,6 @@ class ExportController extends Controller
                 $rating = is_null($rating) ? 0 : $rating;
             }
 
-
             fputcsv($output,
                 array(
                     $i,
