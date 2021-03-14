@@ -41,9 +41,9 @@
                                             <option selected value="annual">Annually</option>
                                         </select>
                                         <select name="currency" class="form-control pricing-select curr border-left font-16 font-weight-500 pt-0" id="currency">
-                                            <option value="usd">USD</option>
-{{--                                            <option value="cad">CAD</option>--}}
-                                            <option selected value="ngn">NGN</option>
+                                            <option value="1">USD</option>
+                                            <option value="2">CAD</option>
+                                            <option selected value="3">NGN</option>
                                         </select>
                                         <input type="hidden" id="plan_id" name="plan_id" value="">
                                     </div>
@@ -55,53 +55,6 @@
                             </div>
                         </div>
 
-{{--                        <div class="card--dashboard my-4">--}}
-{{--                            <div class="d-flex">--}}
-{{--                                <div class="col">--}}
-{{--                                    <p class="text-grey mt-3 mb-1 font-13">Recent Transaction: <span class="text-green font-weight-bold">Subcription, Courses & Payments</span></p>--}}
-{{--                                    <img src="img/medium_line.png" alt="short_line" class="img-fluid" />--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-
-{{--                            <div class="row justify-content-center px-4 mb-4">--}}
-{{--                                <div class="col-md-12 my-2">--}}
-{{--                                    <div class="d-flex rounded-5 mt-3 height-100p">--}}
-{{--                                        <div class="col-8">--}}
-{{--                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus euismod vitae nas</p>--}}
-{{--                                        </div>--}}
-
-{{--                                        <div class="col-3 offset-1 text-md-right">--}}
-{{--                                            <p class="font-12 px-1 mb-4">20/07/19</p>--}}
-{{--                                        </div>--}}
-{{--                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="d-flex rounded-5 height-100p">--}}
-{{--                                        <div class="col-8 ">--}}
-{{--                                            <p class="font-12 px-1 mb-4">Suspendisse posuere diam risus</p>--}}
-{{--                                        </div>--}}
-
-{{--                                        <div class="col-3 offset-1 text-md-right">--}}
-{{--                                            <p class="font-12 px-1 mb-4">20/07/19</p>--}}
-{{--                                        </div>--}}
-{{--                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />--}}
-{{--                                    </div>--}}
-
-{{--                                    <div class="d-flex rounded-5 height-100p">--}}
-{{--                                        <div class="col-8">--}}
-{{--                                            <p class="font-12 px-1 mb-4">Susp</p>--}}
-{{--                                        </div>--}}
-
-{{--                                        <div class="col-3 offset-1 text-md-right">--}}
-{{--                                            <p class="font-12 px-1 mb-4">20/07/19</p>--}}
-{{--                                        </div>--}}
-{{--                                        <img src="img/transaction_bar.png" class="position-absolute" style="left: 0" />--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-
-
-{{--                            </div>--}}
-{{--                        </div>--}}
                     </div>
 
 
@@ -120,8 +73,7 @@
                             </div>
 
                             <div class="row px-4">
-                                <img src="img/short_line.png" alt="short_line" class="img-fluid" />
-{{--                                <p class="text-green font-13 text-uppercase mt-2">Benefits:</p>--}}
+                                <img src="{{ asset('hr/img/short_line.png') }}" alt="short_line" class="img-fluid" />
                             </div>
                         </div>
 
@@ -137,18 +89,9 @@
                                 </div>
                             </div>
                             <div class="row px-4">
-                                <img src="img/short_line.png" alt="short_line" class="img-fluid" />
+                                <img src="{{ asset('hr/img/short_line.png') }}" alt="short_line" class="img-fluid" />
                             </div>
                         </div>
-
-
-{{--                        <div class="card--dashboard mt-3 text-center">--}}
-{{--                            <p class="text-grey mt-3 mb-0 font-13 text-center">Epxires on: {{ date('Y-m-d', strtotime($enddate)) }} </p>--}}
-
-{{--                            <div class="px-4 text-center">--}}
-{{--                                <img src="img/short_line.png" alt="short_line" class="img-fluid" />--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
                     </div>
                 </div>
             </div>
