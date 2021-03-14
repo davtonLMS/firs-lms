@@ -319,6 +319,7 @@
     <!-- Learning Group Modal End -->
 
 
+    @if(345==3)
     <!-- Multiple staff upload Modal -->
     <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
@@ -367,6 +368,53 @@
         </div>
     </div>
     <!-- Multiple staff upload Modal End -->
+    @endif
+
+    <!-- Multiple staff upload Modal -->
+    <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Add Multiple Member of Staff</h6>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal"/>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
+                        @csrf
+                        <div class="text-center mt-3">
+                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >
+                            <p class="font-13 text-dark mt-3">
+                                <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff</p>
+                        </div>
+
+                        <div class="form-group row mt-4">
+                            <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
+                                <label for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
+                                    Browse File (XLSX Only)
+                                </label>
+                                <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
+                                <span id="xlsx-chosen">No file chosen</span>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-lg-3 ml-auto mx-0">
+                                <button   class="btn btn-success btn-block">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Multiple staff upload Modal End -->
+
+
+
 
     <!-- single staff upload Modal -->
     <div class="modal fade" id="single-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">

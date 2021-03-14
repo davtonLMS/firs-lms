@@ -173,6 +173,15 @@
 
 
 <script type="text/javascript">
+    const actualBtn = document.getElementById('xlsx-upload');
+
+    const fileChosen = document.getElementById('xlsx-chosen');
+
+    actualBtn.addEventListener('change', function(){
+        fileChosen.textContent = this.files[0].name
+    })
+</script>
+<script type="text/javascript">
     $(document).on('click', '.help .dropdown-menu', function (e) {
         e.stopPropagation();
     });
