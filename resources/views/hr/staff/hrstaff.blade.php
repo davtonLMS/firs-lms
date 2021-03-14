@@ -105,29 +105,26 @@
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($sta->created_at)) }}</td>
                                                 <td class="text-dark" style="min-width: 100px">
 {{--                                                    <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>--}}
-                                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-lg-inline editSingleStaff"
-                                                            data-fname="{{ $sta->firstname }}"
-                                                            data-lname="{{ $sta->lastname }}"
-                                                            data-email="{{ $sta->email }}"
-                                                            data-staff_id="{{ $sta->staffid }}"
-                                                            data-staff_level="{{ $sta->stafflevel }}"
-                                                            data-department_id="{{ $sta->department_id }}"
-                                                            data-gender_id="{{ $sta->gender_id }}"
-                                                            data-phone="{{ $sta->phone }}"
-                                                            data-id="{{ $sta->id }}"
-                                                            >Edit Detail</button>
-
-{{--                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
-{{--                                                        <i class="fa fa-caret-down"></i>--}}
-{{--                                                    </a>--}}
 
 
                                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="fa fa-caret-down"></i>
+                                                        Options <i class="fa fa-caret-down"></i>
                                                     </a>
 
 
                                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                        <a class="dropdown-item font-12 editSingleStaff"
+                                                                data-fname="{{ $sta->firstname }}"
+                                                                data-lname="{{ $sta->lastname }}"
+                                                                data-email="{{ $sta->email }}"
+                                                                data-staff_id="{{ $sta->staffid }}"
+                                                                data-staff_level="{{ $sta->stafflevel }}"
+                                                                data-department_id="{{ $sta->department_id }}"
+                                                                data-gender_id="{{ $sta->gender_id }}"
+                                                                data-phone="{{ $sta->phone }}"
+                                                                data-id="{{ $sta->id }}"
+                                                        >Edit Detail</a>
+
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/report/'.$sta->id) }}">View report</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/course/'.$sta->id) }}">View Courses</a>
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_staff_to_group" data-id="{{ $sta->id }}">Assign Staff to Group</a>
@@ -222,11 +219,11 @@
                                                 </td>
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($gro->created_at)) }}</td>
                                                 <td class="text-dark" style="min-width: 100px">
-                                                    <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editLearningGroup" data-toggle="modal" data-name="{{ $gro->name }}" data-id="{{ $gro->id }}">Edit Detail</button>
                                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                        <i class="fa fa-caret-down"></i>
+                                                        Options <i class="fa fa-caret-down"></i>
                                                     </a>
                                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                        <a class="dropdown-item font-12 editLearningGroup" data-toggle="modal" data-name="{{ $gro->name }}" data-id="{{ $gro->id }}">Edit Detail</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/group/report/'.$gro->id) }}">View report</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/group/staff/'.$gro->id) }}">View Staff</a>
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group" data-id="{{ $gro->id }}">Assign Course</a>

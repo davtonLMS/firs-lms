@@ -8,10 +8,12 @@ use App\Models\Company;
 use App\Models\CompanyStaff;
 use App\Models\Course;
 use App\Models\Course_company;
+use App\Models\Course_group;
 use App\Models\Course_rating;
 use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Device;
+use App\Models\Group_staff;
 use App\Models\Quiz_result;
 use App\Models\Role;
 use App\Models\Status;
@@ -34,6 +36,7 @@ class HrReportController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['j'] = setRow($this->page_count);
         $this->data['pagename'] = 'reports';
     }
 
@@ -418,6 +421,19 @@ class HrReportController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['report_staff_page'] = 'yes';
+
+            $this->data['staff'] = Group_staff::where('group_id', $group_id)
+                ->with('user')
+                ->has('user')
+                ->orderBy('id','desc')
+                ->paginate($this->page_count);
+
+
+            $this->data['course'] = Course_group::where('group_id', $group_id)
+                ->with('course')
+                ->has('course')
+                ->orderBy('id','desc')
+                ->get();
 
             return view('hr.report.hr_group_report')->with($this->data);
         } catch (\Exception $e){

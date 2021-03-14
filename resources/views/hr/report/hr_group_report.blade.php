@@ -2,6 +2,117 @@
 @section('content')
 
     <!-- Page Content  -->
+
+    <div id="content">
+
+        <div class="position-relative">
+
+
+            <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+                <div class="container-fluid">
+                    <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto"  > <i alt="menu" class="fas fa-align-justify text-consolidated"></i> </button>
+                </div>
+            </nav>
+            <div class="row mx-md-2 my-5">
+                <div class="col-md-12">
+                    <div class="d-flex">
+                        <div class="col px-0">
+                            <p class="text-grey text-uppercase font-13">
+                                <a href="{{ url()->previous() }}">
+                                    <img src="{{ asset('hr/img/back_button.png') }}" alt="go back to create course" /> Back</a></p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-3 my-3">
+                            <p class="text-green text-uppercase mb-0">Learning Group Report</p>
+                        </div>
+
+                    </div>
+                    <div class="card--dashboard">
+                        <section id="tabs" class="project-tab">
+                            <nav>
+                                <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+                                    <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Courses</a>
+                                    <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Staff in Group</a> </div>
+                            </nav>
+                            <div class="tab-content my-3" id="nav-tabContent">
+                                <div class="tab-pane fade px-4 show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+
+                                    <div class="card--dashboard mt-4 p-3">
+                                        <table id="staff" class="table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
+
+                                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                            <thead class="border-top--0">
+                                            <tr>
+                                                <th class="text-dark">#</th>
+                                                <th class="text-dark">Course Title</th>
+                                                <th class="text-dark">Date Assigned</th>
+                                                <th class="text-dark" style="min-width: 100px">ACTION</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach($course as $cou)
+                                                @if(is_object($cou->course))
+                                                    <tr>
+                                                        <td class="text-dark">{{ $i }}</td>
+                                                        <td class="text-dark">{{ $cou->course->name }}</td>
+                                                        <td class="text-dark">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
+                                                        <td>
+                                                            <a href="{{ url('hr/course/report/'.$cou->course_id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline edit_id">View report</a>
+                                                        </td>
+                                                    </tr>
+                                                @endif
+                                                <?php $i++; ?>
+                                            @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <div class="tab-pane fade px-4" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
+
+
+                                    <div class="card--dashboard mt-4 p-3">
+                                        <table id="staff_group" class="table-responsive-lg text-center leaders dataTables_wrapper table table-striped" style="width:100%">
+
+                                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                            <thead class="border-top--0">
+                                            <tr>
+                                                <th class="text-dark">#</th>
+                                                <th class="text-dark">Full Name</th>
+                                                <th class="text-dark group-filter">Department</th>
+{{--                                                <th class="text-dark">Average Score (100%)</th>--}}
+                                                <th class="text-dark" style="min-width: 100px">ACTION</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            @foreach($staff as $sta)
+                                                @if(is_object($sta->user))
+                                                <tr>
+                                                    <td class="text-dark">{{ $j }}</td>
+                                                    <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
+                                                    <td class="text-dark group-filter">@if(is_object($sta->user->department)){{ $sta->user->department->name }}@endif</td>
+{{--                                                    <th class="text-dark">Average Score (100%)</th>--}}
+                                                    <td>
+                                                        <a href="{{ url('hr/staff/report/'.$sta->user->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline edit_id">View report</a>
+                                                    </td>
+                                                </tr>
+                                                @endif
+                                            @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if(344==4)
     <div id="content">
 
 
@@ -177,43 +288,6 @@
             </div>
         </div>
     </div>
+    @endif
 
-    <!--Notification Modal-->
-    <div  aria-hidden="true" class="onboarding-modal modal fade animated" id="notifications" role="dialog" tabindex="-1">
-        <div class="modal-dialog modal-right" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-left text-green">Notifications</h6>
-                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                </div>
-
-                <div class="onboarding-content with-radient px-3 pt-3">
-
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                    <hr class="mb-3 mt-0" />
-                    <div class="row">
-                        <div class="col-lg-2">
-                            <img src="img/notify.png" alt="notify" />
-                        </div>
-
-                        <div class="col-lg-9">
-                            <p class="font-weight-500 mb-1">Dui nulla id massa turpis.</p>
-                            <p class="font-13 mb-2">Gravida odio id commodo libero, aliquam. Tempus bibendum vestibulum aliquet morbi amet.</p>
-                            <p class="font-12"><img class="img-fluid mr-2" src="img/notification_time.png" alt="Time received 20 mins ago"/>20 mins ago</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-@endsection
+ @endsection
