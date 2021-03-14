@@ -64,9 +64,9 @@
                                             <div class="card--dashboard mt-4 p-3">
                                                 <table id="staff" class="data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" >
+                                                    <a href="{{ url('export/staff') }}" class="btn btn-primary float-right font-14 mb-3 export-table" >
                                                         <i class="fa fa-file-code mr-1"></i> Export Table
-                                                    </button>
+                                                    </a>
                                                     <thead class="border-top--0">
                                                         <tr>
                                                             <th class="text-dark text-center">#</th>

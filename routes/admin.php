@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CommunityController;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\CourseController;
+use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Admin\HomeController;
 use App\Http\Controllers\Admin\LearningGroupController;
 use App\Http\Controllers\Admin\QuizController;
@@ -154,6 +155,12 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('staff/report/{id}', [ReportController::class,'staff']);
     Route::any('group/report/{id}', [ReportController::class, 'group'] );
 
+    //EXPORTS
+    Route::any('export/company',  [ExportController::class,'company']);
+    Route::any('export/companycourse/{id}',  [ExportController::class,'companyCourse']);
+    Route::any('export/staff',  [ExportController::class,'staff']);
+    Route::any('export/courses',  [ExportController::class,'courses']);
+
 
     //QUIZZES
     Route::any('quiz', [QuizController::class,'index']);
@@ -189,26 +196,6 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('admin/profile',  [SettingController::class, 'adminProfileSave']);
     Route::get('admins/add',  [SettingController::class, 'adminsAdd']);
     Route::post('admins/add',  [SettingController::class, 'adminsSave']);
-
-    //Manage mails
-//    Route::any('mails', 'MailController@index');
-//
-//    TRANSACTIONS
-//    Route::any('transaction/loan/{id}', 'TransactionController@loan');
-//    Route::any('transaction/recovered', 'TransactionController@recovered');
-//    Route::any('transaction', 'TransactionController@index');
-//
-//
-//    SETTINGS
-//    Route::any('setting', 'SettingController@index')->name('adminsetting');
-//    Route::any('emailcontent', 'SettingController@emailcontent');
-//    Route::any('emailcontent/add', 'SettingController@addemailcontent');
-//    Route::any('emailcontent/edit/{any}', 'SettingController@editemailcontent');
-//    Route::any('accounts', 'SettingController@account');
-//    Route::any('addaccount', 'SettingController@addaccount');
-//    Route::any('editaccount/{any}', 'SettingController@editaccount');
-//
-//
 
     //access control
     Route::any('access', [AdminAccessController::class,'index']);

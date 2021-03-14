@@ -19,21 +19,9 @@
                                     <span class="text-green text-uppercase">Companies</span>
                                 </div>
 
-{{--                                <div class="col-lg-2 my-2">--}}
-{{--                                    <input type="text" id="searchbox" placeholder="Search Companies" class="form-control form-control-sm font-13 form-border-default bg-trans" />--}}
-{{--                                </div>--}}
-
                                 <div class="col-lg-12 px-lg-0 my-2 d-md-flex d-block align-items-center ml-auto">
                                     <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                     <form id="filters-areas" class="row ml-auto">
-{{--                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">--}}
-{{--                                            <select name="cid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">--}}
-{{--                                                <option disabled selected>All Locations</option>--}}
-{{--                                                @foreach($country as $cou)--}}
-{{--                                                <option value="{{ $cou->id }}">{{ $cou->name }}</option>--}}
-{{--                                                @endforeach--}}
-{{--                                            </select>--}}
-{{--                                        </div>--}}
 
                                         <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
                                             <select name="sid" class="col-lg-12 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">
@@ -72,7 +60,7 @@
 
                             <div class="card--dashboard mt-4 p-3">
                                 <table id="leaders_" class="table-responsive-lg leaders data_table dataTables_wrapper table table-striped" style="width:100%">
-                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                    <a href="{{ url('export/company') }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                                     <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>
