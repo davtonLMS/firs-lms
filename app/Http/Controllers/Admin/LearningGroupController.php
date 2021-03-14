@@ -67,6 +67,7 @@ class LearningGroupController extends Controller
                 $group->company_id = $company_id;
                 $group->name = $group_name;
                 $group->slug = $slug;
+                $group->status_id = Status::getId('active');
                 $group->save();
 
                 if($group){

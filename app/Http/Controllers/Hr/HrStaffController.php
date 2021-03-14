@@ -157,6 +157,7 @@ class HrStaffController extends Controller
                     $group->company_id = $company->id;
                     $group->name = $request->input('group_name');
                     $group->slug = $slug;
+                    $group->status_id = Status::getId('active');
                     $group->save();
 
                     if($group){
