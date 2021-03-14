@@ -158,7 +158,7 @@
                                         <h6 class="mb-2 font-18">Active Users</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $active_staff_count }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the number of staff currently engaging with DavtonLMS platform for learning purposes.
                                         </p>
                                     </div>
                                 </div>
@@ -167,7 +167,7 @@
                                         <h6 class="mb-2 font-18">Most Active Day</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $most_active_day }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows your most proactive day to learning through DavtonLMS Platform.
                                         </p>
                                     </div>
                                 </div>
@@ -177,7 +177,7 @@
                                         <h6 class="mb-2 font-18">Average Procrastination</h6>
                                         <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the number of days you delayed in your learning process.
                                         </p>
                                     </div>
                                 </div>
@@ -186,7 +186,7 @@
                                         <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $learning_hours }}Hrs</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the time spent on course (s) assigned to you by your HR.
                                         </p>
                                     </div>
                                 </div>
@@ -195,32 +195,12 @@
                                         <h6 class="mb-2 font-18">Average Course Rating</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $course_rating }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the average rating for course.
                                         </p>
                                     </div>
                                 </div>
                             </div>
-
                         </div>
-
-{{--                        <div class="col-lg-5 my-3 py-2">--}}
-{{--                            <div class="row h-100">--}}
-{{--                                <div class="col-lg-12">--}}
-
-
-{{--                                    <div class="px-3 report-card h-100">--}}
-{{--                                        <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>--}}
-
-{{--                                        <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>--}}
-{{--                                        <p class="font-12 text-dim mb-0 font-weight-light">--}}
-{{--                                            This place would contain explaination of the what this card shows.--}}
-{{--                                        </p>--}}
-
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-
-{{--                        </div>--}}
                     </div>
                 </div>
             </div>
