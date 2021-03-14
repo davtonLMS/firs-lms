@@ -126,11 +126,13 @@ class HrWebinarController extends Controller
 
             $category_id = is_object($category) ? $category->id : null;
 
+            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
             $is_exist = Webinar::where('slug',$slug)->first();
 
             $date = date('Y-m-d', strtotime($request->input('date')));
-            $start_time = date('H:i:s', strtotime($request->input('start_time')));
-            $end_time = date('H:i:s', strtotime($request->input('end_time')));
+            $start_time = date('g:i a', strtotime($request->input('start_time')));
+            $end_time = date('g:i a', strtotime($request->input('end_time')));
             $period = $start_time.' - '.$end_time;
 
             if(!is_object($is_exist)){
@@ -192,6 +194,7 @@ class HrWebinarController extends Controller
                         $msg = str_replace('{{name}}', $webinar->name, $msg);
                         $msg = str_replace('{{date}}', $webinar->date, $msg);
                         $msg = str_replace('{{time}}', $period, $msg);
+                        $msg = str_replace('{{link}}', $url, $msg);
 
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';

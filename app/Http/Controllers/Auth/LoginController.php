@@ -63,8 +63,7 @@ class LoginController extends Controller
             {
                 $company = Company::where('domain', $sub)->first();
                 if(!is_object($company)){
-                    session(['error'=>'Company not found']);
-                    return redirect(config('app.url'));
+                    return redirect(config('app.url'))->with('error','Company not found');
                 }
                 $data['company'] = $company;
 
@@ -119,8 +118,7 @@ class LoginController extends Controller
             $user = User::find(Auth::id());
 
             if($user->email_verified_at == null) {
-                session(['error'=>'Please verify account first']);
-                return redirect('/logout');
+                return redirect('/logout')->with('error','Please verify account first');
             }
 
             //check if user records in permission_user
