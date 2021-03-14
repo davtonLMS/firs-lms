@@ -295,6 +295,7 @@ class ExportController extends Controller
             $category = is_object($item->category) ?  $item->category->name : '';
             $company = is_object($item->company) ?  $item->company->name : '';
 
+
             $type = is_object($item->company) ? 'Custom Course' : 'Davton Course' ;
             $rating = 0;
             if(is_object($item->course_rating))
