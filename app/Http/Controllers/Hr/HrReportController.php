@@ -67,8 +67,6 @@ class HrReportController extends Controller
             $inactive_id = Status::getId('inactive');
 
 
-
-
             $this->data['davton_course_count'] = Course_company::where('company_id',$company->id)
                 ->whereNotNull('license_count')
                 ->count();

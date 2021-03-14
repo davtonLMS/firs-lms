@@ -180,7 +180,7 @@
                                             @endif
                                         </h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows you have access to DavtonLMS platform until your subscription expires.
                                         </p>
                                     </div>
                                 </div>
@@ -193,7 +193,7 @@
                                             @endif
                                         </h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the current plan you are subscribed to on DavtonLMS Platform.
                                         </p>
                                     </div>
                                 </div>
@@ -206,7 +206,7 @@
                                             @endif
                                         </h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the date on which your payment falls due.
                                         </p>
                                     </div>
                                 </div>
@@ -215,7 +215,7 @@
                                         <h6 class="mb-2 font-18">Average Procrastination</h6>
                                         <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the number of days staff delayed their learning process.
                                         </p>
                                     </div>
                                 </div>
@@ -225,7 +225,7 @@
                                         <h6 class="mb-2 font-18">Active Users</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $active_staff_count.'/'.$staff_count }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the number of staff currently engaging with DavtonLMS platform for learning purposes.
                                         </p>
                                     </div>
                                 </div>
@@ -234,7 +234,7 @@
                                         <h6 class="mb-2 font-18">Total Courses Bought</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $davton_course_count }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the sum total of course purchased from DavtonLMS library.
                                         </p>
                                     </div>
                                 </div>
@@ -243,7 +243,7 @@
                                         <h6 class="mb-2 font-18">Total Custom Courses</h6>
                                         <h1 class="font-weight-900 font-60 text_primary">{{ $custom_course_count }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the sum total of courses (both regular and scorm) added by your company to foster learning amongst your staff through your dashboard.
                                         </p>
                                     </div>
                                 </div>
