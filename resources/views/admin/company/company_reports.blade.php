@@ -179,7 +179,7 @@
                                                     @endif
                                                 </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows company's access to DavtonLMS platform until subscription expires.
                                                 </p>
                                             </div>
                                         </div>
@@ -192,7 +192,7 @@
                                                     @endif
                                                 </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows company's current plan on DavtonLMS Platform.
                                                 </p>
                                             </div>
                                         </div>
@@ -205,7 +205,7 @@
                                                     @endif
                                                 </h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows the date on which compmany's payment falls due
                                                 </p>
                                             </div>
                                         </div>
@@ -214,7 +214,7 @@
                                                 <h6 class="mb-2 font-18">Active Staff</h6>
                                                 <h1 class="font-weight-900 font-60 text_primary">{{ $active_staff_count.'/'.$staff_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows the number of staff currently engaging with company on DavtonLMS platform for learning purposes.
                                                 </p>
                                             </div>
                                         </div>
@@ -223,7 +223,7 @@
                                                 <h6 class="mb-2 font-18">Total Courses Bought</h6>
                                                 <h1 class="font-weight-900 font-60 text_primary">{{ $davton_course_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explanation of the what this card shows.
+                                                    Shows the sum total of course purchased from DavtonLMS library by company.
                                                 </p>
                                             </div>
                                         </div>
@@ -232,7 +232,7 @@
                                                 <h6 class="mb-2 font-18">Total Custom Courses</h6>
                                                 <h1 class="font-weight-900 font-60 text_primary">{{ $custom_course_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explanation of the what this card shows.
+                                                    Shows the number of courses (both regular and scorm) added by company to foster learning amongst their staff.
                                                 </p>
                                             </div>
                                         </div>
@@ -253,7 +253,7 @@
 {{--                                                </div>--}}
 
                                                 <h6 class="mt-4 font-25 text_primary font-weight-600">Average {{ $avg_procrastination }} days</h6>
-                                                <p class="text-dim font-13 font-weight-light mb-0">This place would contain explaination of the what this card shows Bla bla bla.</p>
+                                                <p class="text-dim font-13 font-weight-light mb-0">Shows the number of days Company's staff delayed their learning process..</p>
 
                                             </div>
                                         </div>

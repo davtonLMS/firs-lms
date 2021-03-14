@@ -103,7 +103,7 @@
 
                                         <div class="row position-relative">
                                             <div class="col-lg-5 position-absolute text-center" style="bottom: -30px;">
-                                                <h6 class="font-weight-600 text_primary" >40%</h6>
+                                                <h6 class="font-weight-600 text_primary" >{{ $mobile_percent }}%</h6>
                                             </div>
 
                                             <div class="col-lg-5 offset-lg-2 text-center position-absolute" style="bottom: -25px; right: 0">
@@ -122,7 +122,9 @@
 
 
                                         <div class="row mb-2">
-                                            <div class="col-lg-5 offset-lg- text-center"><h6 class="font-weight-600 text_primary">60%</h6></div>
+                                            <div class="col-lg-5 offset-lg- text-center">
+                                                <h6 class="font-weight-600 text_primary">{{ $desktop_percent }}%</h6>
+                                            </div>
                                             <div class="col-lg-5 offset-lg-2 text-center">
                                                 <img src="{{ asset('admin/img/pc.png') }}" width="25" alt="Computer" class="img-fluid"/>
                                             </div>
@@ -146,7 +148,7 @@
                                                 <h6 class="mb-2 font-18">Active Users</h6>
                                                 <h1 class="font-weight-200 font-20 text_primary">{{ $active_staff_count }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows the number of staff currently engaging with course.
                                                 </p>
                                             </div>
                                         </div>
@@ -155,7 +157,7 @@
                                                 <h6 class="mb-2 font-18">Most Active Day</h6>
                                                 <h1 class="font-weight-200 font-20 text_primary">{{ $most_active_day }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows most proactive day spent on this course.
                                                 </p>
                                             </div>
                                         </div>
@@ -164,7 +166,7 @@
                                                 <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
                                                 <h1 class="font-weight-200 font-20 text_primary">{{ $learning_hours }}Hrs</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows the time spent on course (s) assigned to staff.
                                                 </p>
                                             </div>
                                         </div>
@@ -173,7 +175,7 @@
                                                 <h6 class="mb-2 font-18">Average Course Rating</h6>
                                                 <h1 class="font-weight-200 font-20 text_primary">{{ $course_rating }}</h1>
                                                 <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    This place would contain explaination of the what this card shows.
+                                                    Shows average rating users achieve on this course.
                                                 </p>
                                             </div>
                                         </div>
@@ -188,7 +190,7 @@
                                                 <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>
 
                                                 <h6 class="mt-4 font-25 text_primary font-weight-600">Average {{ $avg_procrastination }} days</h6>
-                                                <p class="text-dim font-13 font-weight-light mb-0">This place would contain explaination of the what this card shows Bla bla bla.</p>
+                                                <p class="text-dim font-13 font-weight-light mb-0">Shows the number of days staff delayed in starting this course.</p>
 
                                             </div>
                                         </div>
