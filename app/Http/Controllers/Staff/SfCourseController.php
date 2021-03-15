@@ -925,9 +925,14 @@ class SfCourseController extends Controller
         }
     }
 
-    public function takeQuiz(Request $request, $domain, $slug, $quiz_id )
+    public function takeQuiz(Request $request, $domain, $quiz_id, $slug )
     {
         try {
+
+            var_dump($domain);
+            var_dump($quiz_id);
+            var_dump($slug);
+            exit;
 
             $validator = Validator::make(['quiz_id' => $quiz_id,'slug' => $slug], [
                 'quiz_id' => 'required|exists:quiz,id',
