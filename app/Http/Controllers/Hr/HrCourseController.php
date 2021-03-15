@@ -72,22 +72,51 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['courses'] = Course_company::where('company_id',$company->id)
-                ->has('course')
-                ->has('company')
-                ->groupBy('course_id')
-                ->orderBy('id','desc')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
 
-            $this->data['course_page'] = 'yes';
-            $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
-            $this->data['categories'] = Category::where('company_id',$company->id)
-                ->where('group','course')
-                ->paginate($this->page_count);
+                $this->data['courses'] = Course_company::where('company_id',$company->id)
+                    ->has('course')
+                    ->has('company')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->groupBy('course_id')
+                    ->orderBy('id','desc')
+                    ->paginate($this->page_count);
+
+
+                $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+                $this->data['categories'] = Category::where('company_id',$company->id)
+                    ->where('group','course')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+            } else {
+
+                $this->data['courses'] = Course_company::where('company_id',$company->id)
+                    ->has('course')
+                    ->has('company')
+                    ->groupBy('course_id')
+                    ->orderBy('id','desc')
+                    ->paginate($this->page_count);
+
+
+                $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
+
+                $this->data['categories'] = Category::where('company_id',$company->id)
+                    ->where('group','course')
+                    ->paginate($this->page_count);
+
+            }
 
             $this->data['all_staffs'] = User::where('company_id',$company->id)
                 ->where('role_id',Role::getId('hr'))
                 ->get();
+
+            $this->data['course_page'] = 'yes';
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e){

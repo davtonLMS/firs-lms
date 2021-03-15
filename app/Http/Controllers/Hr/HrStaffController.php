@@ -456,9 +456,22 @@ class HrStaffController extends Controller
             $this->data['department_page'] = 'yes';
             $this->data['pagename'] = 'department';
 
-            $this->data['department'] = Department::where('company_id', $company->id)
-                ->orderBy('id','desc')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['department'] = Department::where('company_id', $company->id)
+                    ->orderBy('id','desc')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+
+            } else {
+                $this->data['department'] = Department::where('company_id', $company->id)
+                    ->orderBy('id','desc')
+                    ->paginate($this->page_count);
+            }
+
+
 
             if(isset($_POST) && !empty($_POST)){
 

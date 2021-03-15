@@ -39,10 +39,10 @@
                                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                             <form id="filters-aream" class="row justify-content-end">
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input required name="c_sd" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
+                                                    <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input required name="c_ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
+                                                    <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                     <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -184,10 +184,10 @@
                                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                 <form id="filters-group" class="row justify-content-end">
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="l_sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">
+                                                        <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="l_ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">
+                                                        <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                         <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -264,10 +264,10 @@
                                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                 <form id="filters-cat" class="row justify-content-end">
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="ca_sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-cat" type="text" placeholder="From Date:">
+                                                        <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-cat" type="text" placeholder="From Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="ca_ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-cat" type="text" placeholder="To Date:">
+                                                        <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-cat" type="text" placeholder="To Date:">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                         <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>

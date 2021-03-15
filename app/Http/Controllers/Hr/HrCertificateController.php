@@ -58,13 +58,29 @@ class HrCertificateController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['certs'] = Certificate_user::orderBy('id','desc')
-                ->where('company_id',$company->id)
-                ->has('user')
-                ->has('course')
-                ->with('user')
-                ->with('course')
-                ->paginate($this->page_count);
+            if(count($_GET) > 0) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->where('company_id',$company->id)
+                    ->has('user')
+                    ->has('course')
+                    ->with('user')
+                    ->with('course')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+            } else {
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->where('company_id',$company->id)
+                    ->has('user')
+                    ->has('course')
+                    ->with('user')
+                    ->with('course')
+                    ->paginate($this->page_count);
+            }
+
+
 
             return view('hr.certificate.hr_certificate')->with($this->data);
         } catch (\Exception $e){

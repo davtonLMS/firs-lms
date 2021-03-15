@@ -99,8 +99,20 @@ class HrWebinarController extends Controller
 
             $this->data['title'] = 'Manage Webinar';
 
-            $this->data['webinar'] = Webinar::where('company_id',$company->id)
-                ->orderBy('id','desc')->paginate($this->page_count);
+            if((count($_GET) > 0) && !isset($_GET['code'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+
+                $this->data['webinar'] = Webinar::where('company_id',$company->id)
+                    ->orderBy('id','desc')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+            } else {
+                $this->data['webinar'] = Webinar::where('company_id',$company->id)
+                    ->orderBy('id','desc')
+                    ->paginate($this->page_count);
+            }
+
 
             $staff_role_id = Role::getId('staff');
             $this->data['staffs'] = User::where('company_id',$company->id)
