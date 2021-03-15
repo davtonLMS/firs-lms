@@ -925,7 +925,7 @@ class SfCourseController extends Controller
         }
     }
 
-    public function takeQuiz(Request $request, $quiz_id, $slug )
+    public function takeQuiz(Request $request, $slug, $quiz_id )
     {
         try {
 
