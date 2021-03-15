@@ -11,6 +11,9 @@ use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Department;
+use App\Models\Group;
+use App\Models\Group_staff;
+use App\Models\Learning_path;
 use App\Models\Role;
 use App\Models\Webinar;
 use App\User;
@@ -541,7 +544,7 @@ class ExportController extends Controller
                 'Medium',
                 'Date',
                 'Time',
-                'Status',
+//                'Status',
                 'Participant',
                 'Created',
             ));
@@ -569,7 +572,584 @@ class ExportController extends Controller
         exit;
     }
 
+    public function hrStaff(Request $request)
+    {
+        $company = $request->tenant;
 
+        $records = User::orderBy('id','desc')
+            ->where('company_id',$company->id)
+            ->where('role_id',Role::getId('staff'))
+            ->has('company')
+            ->get();
+
+
+        $filename = 'company_staff.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Email',
+                'Company',
+                'Department',
+                'Status',
+                'Registered',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $company = is_object($item->company) ?  $item->company->name : '';
+            $department = is_object($item->department) ?  $item->department->name : '';
+            $status = is_object($item->status) ?  $item->status->name : '';
+
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->firstname.' '.$item->lastname,
+                    $item->email,
+                    $company,
+                    $department,
+                    $status,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrGroup(Request $request)
+    {
+        $company = $request->tenant;
+
+        $records = Group::orderBy('id','desc')
+            ->where('company_id',$company->id)
+            ->has('company')
+            ->get();
+
+
+        $filename = 'company_learninggroup.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Staff',
+                'Courses',
+                'Created',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $staffCount = is_object($item->staff) ?  $item->staff->count() : '';
+            $courseCount = is_object($item->course) ?  $item->course->count() : '';
+
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->name,
+                    $staffCount,
+                    $courseCount,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrGroupStaff(Request $request, $group_id)
+    {
+
+        $records = Group_staff::where('group_id', $group_id)
+            ->has('user')
+            ->orderBy('id','desc')
+            ->get();
+
+
+        $filename = 'company_learninggroup_staff.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Department',
+                'Email',
+                'Created',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+            if(is_object($item->user))
+            {
+                $department = is_object($item->user->department) ?  $item->user->department->name : '';
+
+                fputcsv($output,
+                    array(
+                        $i,
+                        $item->user->firstname.' '.$item->user->lastname,
+                        $department,
+                        $item->user->email,
+                        date('Y-m-d', strtotime($item->created_at))
+                    ));
+            }
+
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrDepartment(Request $request)
+    {
+        $company = $request->tenant;
+
+        $records = Department::orderBy('id','desc')
+            ->where('company_id',$company->id)
+            ->has('company')
+            ->get();
+
+
+        $filename = 'company_department.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Staff',
+                'Created',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $staffCount = is_object($item->staff) ?  $item->staff->count() : '';
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->name,
+                    $staffCount,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrDepartmentStaff(Request $request, $department_id)
+    {
+
+        $records = User::orderBy('id','desc')
+            ->where('department_id',$department_id)
+            ->where('role_id',Role::getId('staff'))
+            ->has('company')
+            ->get();
+
+
+        $filename = 'company_departmentstaff.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'First Name',
+                'Last Name',
+                'Email',
+                'Status',
+                'Registered',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $status = is_object($item->status) ?  $item->status->name : '';
+
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->firstname,
+                    $item->lastname,
+                    $item->email,
+                    $status,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrCourses(Request $request)
+    {
+        $company = $request->tenant;
+
+        $records =  Course_company::where('company_id',$company->id)
+            ->has('course')
+            ->has('company')
+            ->orderBy('id','desc')
+            ->get();
+
+
+        $filename = 'company_courses.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Category',
+                'Type',
+                'Rating',
+                'Created',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+            if(is_object($item->course))
+            {
+                $category = is_object($item->course->category) ?  $item->course->category->name : '';
+                $type = is_object($item->course->company) ? 'Custom Course' : 'Davton Course' ;
+                $rating = 0;
+                if(is_object($item->course->course_rating))
+                {
+                    $rating = $item->course->course_rating->avg('rate');
+                    $rating = is_null($rating) ? 0 : $rating;
+                }
+
+                fputcsv($output,
+                    array(
+                        $i,
+                        $item->course->name,
+                        $category,
+                        $type,
+                        $rating,
+                        date('Y-m-d', strtotime($item->created_at))
+                    ));
+            }
+
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrLearningPath(Request $request)
+    {
+        $company = $request->tenant;
+
+        $records = Learning_path::where('company_id',$company->id)->get();
+
+
+
+        $filename = 'company_learningpath.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Level',
+                'Created',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+
+                fputcsv($output,
+                    array(
+                        $i,
+                        $item->name,
+                        $item->level,
+                        date('Y-m-d', strtotime($item->created_at))
+                    ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrCertificates(Request $request)
+    {
+        $company = $request->tenant;
+        $records =  Certificate_user::orderBy('id','desc')
+            ->where('company_id',$company->id)
+            ->has('user')
+            ->has('course')
+            ->with('user')
+            ->with('course')
+            ->get();
+
+
+        $filename = 'company_certificates.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Course',
+                'Date',
+            ));
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $user = '';
+            if(is_object($item->user)){
+                $user = $item->user->firstname.' '.$item->user->lastname;
+            }
+
+            $course = is_object($item->course) ?  $item->course->name : '';
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $user,
+                    $course,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrWebinar(Request $request)
+    {
+        $company = $request->tenant;
+        $records =   Webinar::where('company_id',$company->id)->orderBy('id','desc')->get();
+
+
+        $filename = 'company_webinar.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Medium',
+                'Date',
+                'Time',
+//                'Status',
+                'Participants',
+                'Created',
+            ));
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $medium = is_object($item->medium) ? $item->medium->name : '';
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->name,
+                    $medium,
+                    $item->date,
+                    $item->start_time.' - '.$item->end_time,
+                    $item->participants,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
 
 
 }

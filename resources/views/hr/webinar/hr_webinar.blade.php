@@ -61,7 +61,7 @@
                     @else
                         <div class="card--dashboard mt-4 p-3">
                         <table class="data_table table-responsive-xl leaders dataTables_wrapper table table-striped" style="width:100%">
-                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                            <a href="{{ url('hr/export/webinar') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                             <thead class="border-top--0">
                                 <tr>
                                     <th class="text-dark text-center">#</th>
@@ -69,7 +69,7 @@
                                     <th class="text-dark select-filter">Medium</th>
                                     <th class="text-dark">Date</th>
                                     <th class="text-dark">Time</th>
-                                    <th class="text-dark d-none">Status</th>
+{{--                                    <th class="text-dark d-none">Status</th>--}}
                                     <th class="text-dark select-filter">Participant</th>
                                     <th class="text-dark">Date Created</th>
                                     <th class="text-dark" style="min-width: 100px">Action</th>
@@ -84,7 +84,7 @@
                                     <td >{{ $web->medium->name ?? '' }}</td>
                                     <td >{{ $web->date }}</td>
                                     <td >{{ $web->start_time.' - '.$web->end_time }}</td>
-                                    <td class="d-none">Status</td>
+{{--                                    <td class="d-none">Status</td>--}}
                                     <td >{{ $web->participants }}</td>
                                     <td >{{ date('Y-m-d', strtotime($web->created_at)) }}</td>
                                     <td style="min-width: 100px">

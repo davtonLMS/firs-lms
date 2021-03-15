@@ -74,7 +74,7 @@
                                     <div class="card--dashboard mt-4 p-3">
                                         <table id="staffs" class="data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                            <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                                             <thead class="border-top--0">
                                             <tr>
                                                 <th class="text-dark text-center">#</th>
@@ -191,7 +191,7 @@
                                         <div class="card--dashboard mt-4 p-3">
                                         <table id="staff_group" class="data_table table-responsive-lg text-center leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                            <a href="{{ url('hr/export/group') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                                             <thead class="border-top--0">
                                             <tr>
                                                 <th class="text-dark">#</th>

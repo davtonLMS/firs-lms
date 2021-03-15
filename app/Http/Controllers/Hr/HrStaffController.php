@@ -546,6 +546,7 @@ class HrStaffController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+            $this->data['department_id'] = $department_id;
 
             $this->data['staff'] = User::where('company_id', $company->id)
                 ->where('department_id',$department_id)
@@ -651,6 +652,7 @@ class HrStaffController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
+            $this->data['group_id'] = $group_id;
             $this->data['group'] = $group = Group::find($group_id);
             if(!is_object($this->data['group'])){
                 return back()->with('error','group is invalid');

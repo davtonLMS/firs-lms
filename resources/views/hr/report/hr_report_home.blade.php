@@ -26,25 +26,15 @@
 {{--                    </div>--}}
 
                     <div class="col px-0 text-right">
-{{--                        <select class="col-lg-3 mr-2 custom-select my-2 font-12" style="border: 1px solid #4F4F4F; background-color: #fff0;">--}}
-{{--                            <option disabled selected>All Courses</option>--}}
-{{--                            @foreach($company_courses as $cco)--}}
-{{--                            <option value="{{ $cco->course_id }}">{{ $cco->course->name }}</option>--}}
-{{--                            @endforeach--}}
-{{--                        </select>--}}
 
-                        <button class="btn btn-green px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Excel</button>
-                        <button class="btn btn-red px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">PDF</button>
-                        <button class="btn btn-blue px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Print</button>
+{{--                        <button class="btn btn-green px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Excel</button>--}}
+{{--                        <button class="btn btn-red px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">PDF</button>--}}
+                        <button onclick="window.print();" class="btn btn-blue px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Print</button>
                     </div>
                 </div>
 
                 <div class="card--dashboard">
                     <div class="d-flex border-bottom px-2">
-{{--                        <div class="col-lg-3">--}}
-{{--                            <h6 class="text-green my-3 weight-semi-bold text-uppercase">Company Report</h6>--}}
-{{--                        </div>--}}
-
                         <div class="col-lg-12 mt-2">
                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                             <form id="filters-area" class="row justify-content-end">

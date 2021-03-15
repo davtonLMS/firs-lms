@@ -77,8 +77,9 @@
 
                                 <div class="card--dashboard mt-4 p-3">
                                     <table id="courses" class="data_table table-responsive-xl leaders dataTables_wrapper table table-striped" style="width:100%">
-                                        <button class="btn btn-primary float-right font-14 mb-3 export-table" >
-                                            <i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                        <a href="{{ url('hr/export/courses') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" >
+                                            <i class="fa fa-file-code mr-1"></i> Export Table
+                                        </a>
                                         <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>
@@ -214,7 +215,7 @@
                                 @else
                                 <table id="learning_path" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                    <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                    <a href="{{ url('hr/export/learningpath') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                                     <thead class="border-top--0">
                                     <tr>
                                         <th class="text-dark text-center">#</th>
@@ -295,7 +296,7 @@
                                 <div class="card--dashboard mt-4 p-3">
                                     <table id="categories" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                        <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+{{--                                        <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>--}}
                                         <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>

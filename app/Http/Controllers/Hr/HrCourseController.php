@@ -72,8 +72,6 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-//            if(isset($_GET[]))
-
             $this->data['courses'] = Course_company::where('company_id',$company->id)
                 ->has('course')
                 ->has('company')

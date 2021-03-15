@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ExportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\Hr\HrAccessController;
@@ -170,5 +171,18 @@ Route::get('hr/payment/callback',  [PaymentController::class, 'hrCallBack']);
 Route::get('hr/payment/cardcallback',  [PaymentController::class, 'hrCardCallBack']);
 
 //
+
+//EXPORTS
+Route::any('hr/export/staff',  [ExportController::class,'hrStaff']);
+Route::any('hr/export/group',  [ExportController::class,'hrGroup']);
+Route::any('hr/export/groupstaff/{id}',  [ExportController::class,'hrGroupStaff']);
+Route::any('hr/export/department',  [ExportController::class,'hrDepartment']);
+Route::any('hr/export/departmentstaff/{id}',  [ExportController::class,'hrDepartmentStaff']);
+Route::any('hr/export/courses',  [ExportController::class,'hrCourses']);
+Route::any('hr/export/learningpath',  [ExportController::class,'hrLearningPath']);
+Route::any('hr/export/certificate',  [ExportController::class,'hrCertificates']);
+//Route::any('hr/export/community',  [ExportController::class,'community']);
+Route::any('hr/export/webinar',  [ExportController::class,'hrWebinar']);
+
 
 ?>
