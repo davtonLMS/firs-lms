@@ -14,6 +14,7 @@
         <link rel="stylesheet" href="{{ asset('admin/css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="{{ asset('admin/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/mailbox.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/drop.css') }}">
 
         <!-- Our Custom CSS -->
         <link rel="stylesheet" href="{{ asset('admin/css/select2.min.css') }}">

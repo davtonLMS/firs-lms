@@ -6,11 +6,13 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use App\Models\Certificate_user;
+use App\Models\Community;
 use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Department;
 use App\Models\Role;
+use App\Models\Webinar;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -437,6 +439,126 @@ class ExportController extends Controller
                     $i,
                     $user,
                     $course,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function community()
+    {
+
+        $records =   Community::orderBy('id','desc')
+            ->has('user')
+            ->get();
+
+
+        $filename = 'community.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Post',
+                'Date',
+            ));
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $user = '';
+            if(is_object($item->user)){
+                $user = $item->user->firstname.' '.$item->user->lastname;
+            }
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $user,
+                    $item->content,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function webinar()
+    {
+
+        $records =   Webinar::orderBy('id','desc')->get();
+
+
+        $filename = 'webinar.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Medium',
+                'Date',
+                'Time',
+                'Status',
+                'Participant',
+                'Created',
+            ));
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $medium = is_object($item->medium) ? $item->medium->name : '';
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->name,
+                    $medium,
+                    $item->date,
+                    $item->start_time.' - '.$item->end_time,
+                    $item->participants,
                     date('Y-m-d', strtotime($item->created_at))
                 ));
 

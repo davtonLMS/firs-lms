@@ -88,9 +88,6 @@ class WebinarController extends Controller
         try
         {
 
-//         $webinar = Webinar::find(43);
-//         dd(unserialize($webinar->response));
-
             if(isset($_GET['code']))
             {
                 if(isset($_COOKIE['webinar_id']))
