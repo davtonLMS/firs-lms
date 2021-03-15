@@ -1006,9 +1006,6 @@ class SfCourseController extends Controller
 
             $this->data['script'] = $questionArray;
 
-            dd($questions);
-            exit();
-
             return view('staff.course.take_quiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
