@@ -925,11 +925,10 @@ class SfCourseController extends Controller
         }
     }
 
-    public function takeQuiz(Request $request, $domain, $quiz_id, $slug )
+    public function takeQuiz(Request $request, $quiz_id, $slug )
     {
         try {
 
-            var_dump($domain);
             var_dump($quiz_id);
             var_dump($slug);
             exit;
