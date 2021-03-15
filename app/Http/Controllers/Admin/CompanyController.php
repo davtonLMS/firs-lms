@@ -370,6 +370,7 @@ class CompanyController extends Controller
             $this->data['title'] = 'Manage Department Staffs';
             $this->data['department'] = $department = Department::find($department_id);
             $this->data['company_id'] = $department->company_id;
+            $this->data['department_id'] = $department->id;
             $this->data['gender'] = Gender::all();
             $role_id = Role::getId('staff');
             $this->data['staffs'] = User::where('department_id',$department_id)

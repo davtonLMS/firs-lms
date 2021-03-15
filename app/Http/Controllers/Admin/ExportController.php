@@ -313,6 +313,75 @@ class ExportController extends Controller
         exit;
     }
 
+    public function departmentStaff($department_id)
+    {
+
+        $records = User::orderBy('id','desc')
+            ->where('department_id',$department_id)
+            ->where('role_id',Role::getId('staff'))
+            ->has('company')
+            ->get();
+
+
+        $filename = 'department_staff.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Email',
+                'Company',
+                'Department',
+                'Status',
+                'Registered',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+
+            $company = is_object($item->company) ?  $item->company->name : '';
+            $department = is_object($item->department) ?  $item->department->name : '';
+            $status = is_object($item->status) ?  $item->status->name : '';
+
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $item->firstname.' '.$item->lastname,
+                    $item->email,
+                    $company,
+                    $department,
+                    $status,
+                    date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
     public function courses()
     {
 

@@ -160,6 +160,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('export/companycourse/{id}',  [ExportController::class,'companyCourse']);
     Route::any('export/company/department/{id}',  [ExportController::class,'companyDepartment']);
     Route::any('export/staff',  [ExportController::class,'staff']);
+    Route::any('export/departmentstaff/{id}',  [ExportController::class,'departmentStaff']);
     Route::any('export/courses',  [ExportController::class,'courses']);
     Route::any('export/certificate',  [ExportController::class,'certificates']);
     Route::any('export/community',  [ExportController::class,'community']);
