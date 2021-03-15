@@ -1006,7 +1006,7 @@ class SfCourseController extends Controller
 
             $this->data['script'] = $questionArray;
 
-            var_dump($questions);
+            dd($questions);
             exit();
 
             return view('staff.course.take_quiz')->with($this->data);
