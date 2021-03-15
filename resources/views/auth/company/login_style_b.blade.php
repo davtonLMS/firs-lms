@@ -79,7 +79,7 @@
         </div>
     </div>
 
-    <div style="position: absolute;bottom: 5%">>
+    <div style="position: absolute;bottom: 5%">
         <img src="{{ asset('hr/img/footer.png') }}" class="img-fluid" alt="davton learn" />
     </div>
 

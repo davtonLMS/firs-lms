@@ -51,9 +51,9 @@
                                 <div class="px-3 pt-2 pb-2 position-relative">
                                     <h2 class="text-white font-weight-bold">{{ $completed_courses }}</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Completed Courses</p>
-                                    <p class="mb-0 text-white--dim">No Course assigned yet.</p>
+                                    <p class="mb-0 text-white--dim">No of Completed Courses.</p>
                                     <img src="{{ asset('staff/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
-                                    <button class="btn btn-white mt-1 font-12 py-1">Manage Corses</button>
+                                    <button class="btn btn-white mt-1 font-12 py-1">Manage Course(s)</button>
                                 </div>
                             </div>
                         </a>

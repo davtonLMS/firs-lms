@@ -1,6 +1,22 @@
 <script >
+    function javascript_escape($str) {
+        $new_str = '';
+
+        $str_len = strlen($str);
+        for($i = 0; $i < $str_len; $i++) {
+            $new_str += '\\x' . sprintf('%02x', ord(substr($str, $i, 1)));
+        }
+
+        return $new_str;
+    }
+
+
 (function() {
-var questions = JSON.parse('<?php echo json_encode($script, true); ?>');
+    var questionswa = '<?php echo json_encode($script, JSON_FORCE_OBJECT); ?>';
+
+    console.log(questionswa)
+
+    var questions = JSON.parse('<?php echo json_encode($script, JSON_FORCE_OBJECT); ?>');
 
 console.log(questions)
 

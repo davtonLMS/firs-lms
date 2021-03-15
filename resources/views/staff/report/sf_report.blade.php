@@ -89,7 +89,7 @@
                                         <h6 class="mb-2 font-18">Most Active Day</h6>
                                         <h1 class="font-weight-900 font-45 text_primary">{{ $most_active_day }}</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows your most proactive day to learning through DavtonLMS Platform.
                                         </p>
                                     </div>
                                 </div>
@@ -98,7 +98,7 @@
                                         <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
                                         <h1 class="font-weight-900 font-45 text_primary">{{ $learning_hours  }} Mins</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the time spent on course (s) assigned to you by your HR.
                                         </p>
                                     </div>
                                 </div>
@@ -107,7 +107,7 @@
                                         <h6 class="mb-2 font-18">Average Procrastination</h6>
                                         <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
                                         <p class="font-12 text-dim mb-0 font-weight-light">
-                                            This place would contain explaination of the what this card shows.
+                                            Shows the number of days you delayed in your learning process.
                                         </p>
                                     </div>
                                 </div>
