@@ -947,7 +947,6 @@ class SfCourseController extends Controller
                 ->where('quiz_id',$quiz->id)
                 ->count();
 
-
             $this->data['allowed_quiz_attempt'] = $course->quiz_attempt;
             $this->data['quiz_attempt'] = $quiz_attempt;
             $this->data['passmark']     = $course->passmark;
@@ -975,27 +974,27 @@ class SfCourseController extends Controller
             $this->data['duration'] = $quiz->duration;
 
             foreach ($questions as $item){
-                $holdArray["question"] = dtrim($item->question);
+                $holdArray["question"] = dtrim(str_replace("'", "",($item->question)));
                 $holdArray["choices"] = array();
 
                 if(is_object($item->option('option_a'))){
-                    array_push($holdArray["choices"], dtrim($item->option('option_a')->value) );
+                    array_push($holdArray["choices"], dtrim(str_replace("'", "", $item->option('option_a')->value) ));
                 }
 
                 if(is_object($item->option('option_b'))){
-                    array_push($holdArray["choices"], dtrim($item->option('option_b')->value) );
+                    array_push($holdArray["choices"], dtrim(str_replace("'", "", $item->option('option_b')->value) ));
                 }
 
                 if(is_object($item->option('option_c'))){
-                    array_push($holdArray["choices"], dtrim($item->option('option_c')->value) );
+                    array_push($holdArray["choices"], dtrim(str_replace("'", "", $item->option('option_c')->value) ));
                 }
 
                 if(is_object($item->option('option_d'))){
-                    array_push($holdArray["choices"], dtrim($item->option('option_d')->value) );
+                    array_push($holdArray["choices"], dtrim(str_replace("'", "", $item->option('option_d')->value)) );
                 }
 
                 if(is_object($item->answer)){
-                    $holdArray["correctAnswer"] = dtrim($item->answer->value);
+                    $holdArray["correctAnswer"] = dtrim(str_replace("'", "", $item->answer->value));
                 } else {
                     $holdArray["correctAnswer"] = '';
                 }

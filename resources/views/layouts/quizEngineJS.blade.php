@@ -12,11 +12,8 @@
 
 
 (function() {
-    var questionswa = '<?php echo json_encode($script, JSON_FORCE_OBJECT); ?>';
 
-    console.log(questionswa)
-
-    var questions = JSON.parse('<?php echo json_encode($script, JSON_FORCE_OBJECT); ?>');
+    var questions = JSON.parse('<?php echo json_encode($script, true); ?>');
 
 console.log(questions)
 
