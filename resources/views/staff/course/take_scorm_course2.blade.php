@@ -14,6 +14,6 @@
 <script src="{{ asset('scormjs/scorm-api-adapter.js') }}"></script>
 
 
-<iframe src="/Applications/MAMP/htdocs/davtonlearn/public/scorm_zip/paymybill-lean-deji/index_lms.html"  width="100%" height="400" title="W3Schools Free Online Web Tutorials"></iframe>
+<iframe src="/Applications/MAMP/htdocs/davtonlearn/public/scorm_zip/paymybill-lean-deji/index_lms.html"  width="100%" height="400" title="W3Schools Free Online Web Tutorials" allowfullscreen></iframe>
 </body>
 </html>

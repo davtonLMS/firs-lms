@@ -587,6 +587,7 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Departments';
+            $this->data['company_id'] = $company_id;
             $this->data['dept_page'] = 'yes';
 
             if(count($_GET) > 0) {

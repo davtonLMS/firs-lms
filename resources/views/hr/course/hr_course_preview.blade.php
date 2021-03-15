@@ -201,17 +201,8 @@
                             <div class="px-1 mt-3">
                                 <div>
                                     <div class="">
-                                        <iframe class="vid-player" src="{{ $primary_content->content ?? '' }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"></iframe>
+                                        <iframe class="vid-player" src="{{ $primary_content->content ?? '' }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
                                     </div>
-                                    <!-- <video
-                                           id="vid1"
-                                           class="video-js vjs-default-skin"
-                                           controls
-                                           autoplay
-                                           width="640" height="350"
-                                           data-setup='{ "techOrder": ["youtube"], "sources": [{ "type": "video/youtube", "src": "https://www.youtube.com/watch?v=xjS6SftYQaQ"}] }'
-                                           >
-                                    </video> -->
 
                                     <h6 class="mt-4 text-dark">{{ $course->name }} </h6>
 

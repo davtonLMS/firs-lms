@@ -44,7 +44,7 @@
 
                                     <table id="users" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                        <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                                        <a onclick="return confirm('Are you sure')" href="{{ url('export/certificate') }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                                         <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>

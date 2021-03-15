@@ -57,7 +57,7 @@
                                 </div>
                                 <div>
                                     <div class="">
-                                        <iframe src="{{ $scorm_link }}"  width="100%" height="400"></iframe>
+                                        <iframe src="{{ $scorm_link }}"  width="100%" height="400" allowfullscreen></iframe>
                                     </div>
 
                                     <h6 class="mt-4 text-dark">{{ $course_name }} </h6>

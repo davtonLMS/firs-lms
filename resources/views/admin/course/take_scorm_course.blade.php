@@ -57,16 +57,13 @@
                                 </div>
                                 <div>
                                     <div class="">
-                                        <iframe src="{{ $scorm_link }}"  width="100%" height="400"></iframe>
+                                        <iframe allowfullscreen src="{{ $scorm_link }}"  width="100%" height="400"></iframe>
                                     </div>
 
                                     <h6 class="mt-4 text-dark">{{ $course_name }} </h6>
 
                                     <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($created_at)) }}</p>
                                     <div class="d-flex flex-column flex-lg-row mt-4">
-{{--                                        <div class="col-lg-2">--}}
-{{--                                            <img src="{{ asset('hr/img/user.png') }}" class="img-fluid" alt="user name" />--}}
-{{--                                        </div>--}}
 
                                         <div class="col-lg-12">
                                             <div class="form-row">
