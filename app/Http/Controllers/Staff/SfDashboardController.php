@@ -53,25 +53,24 @@ class SfDashboardController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
-                ->with('course')
+                ->has('course')
                 ->count();
 
 
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->has('course')
-                ->with('course')
                 ->where('status_id',Status::getId('complete'))
                 ->count();
 
 
             $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
-                ->with('course')
+                ->has('course')
                 ->where('status_id',Status::getId('incomplete'))
                 ->count();
 
 
             $this->data['requested_course'] = Course_request::where('user_id',$user_id)
-                ->with('course')
+                ->has('course')
                 ->count();
 
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
