@@ -37,11 +37,22 @@
                     <img src="{{ asset('site/assets/img/about.jpg') }}" class="w-100">
                 </div>
                 <div class="col-lg-6">
-                    <h4 class="font-18 font-weight-normal" style="line-height: 30px">Without the right training, it's near impossible to reach the full potential of your company. Our mission at Epignosis is to democratize learning by making premium eLearning technology accessible and affordable to any single company or organization worldwide.</h4>
+                    <h4 class="font-16 font-weight-normal" style="line-height: 30px">Davtonlearn is powering modern DIY (Do-it-yourself) Learning & engagement management systems with packaged content services for corporate organizations, enabling connected skilling for workplace relevance. We are focused on lowering the multiple barriers to adopting technology-based learning, including the costs associated with development, deployment and maintenance through our proprietary e-learning solution that enables companies to have customized LMS and curated “future of work”
+                        related content in less than 30 minutes.
+                    </h4>
 
-                    <h4 class="font-18 font-weight-normal mt-3" style="line-height: 30px">Without the right training, it's near impossible to reach the full potential of your company. Our mission at Epignosis is to democratize learning by making premium eLearning technology accessible and affordable to any single company or organization worldwide.</h4>
-
-                    <h4 class="font-18 font-weight-normal mt-3" style="line-height: 30px">Without the right training, it's near impossible to reach the full potential of your company. Our mission at Epignosis is to democratize learning by making premium eLearning technology accessible and affordable to any single company or organization worldwide.</h4>
+                    <h4 class="font-16 font-weight-normal mt-3" style="line-height: 30px">
+                        OUR SERVICES includes but not limited to:
+                        <ul>
+                            <li>Corporate Learning Management System.</li>
+                            <li>Content Library of Packaged Learning Content tailored to the “Future of work”</li>
+                            <li>Bespoke E-learning Content Development in any format e.g Video, SCORM e.t.c</li>
+                            <li>Customized Customer Engagement Platforms.</li>
+                        </ul>
+                        <h4 class="font-16 font-weight-normal mt-3" style="line-height: 30px">
+                            Our organization is run by a team of young and experienced professionals with proven skills and experience, who have a deep passion for using technology to improve business results especially as it affects global staff learning and engagement.
+                        </h4>
+                    </h4>
                 </div>
             </div>
         </div>
