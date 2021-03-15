@@ -929,10 +929,6 @@ class SfCourseController extends Controller
     {
         try {
 
-            var_dump($quiz_id);
-            var_dump($slug);
-            exit;
-
             $validator = Validator::make(['quiz_id' => $quiz_id,'slug' => $slug], [
                 'quiz_id' => 'required|exists:quiz,id',
                 'slug' => 'required'
@@ -1009,6 +1005,9 @@ class SfCourseController extends Controller
             }
 
             $this->data['script'] = $questionArray;
+
+            var_dump($questions);
+            exit();
 
             return view('staff.course.take_quiz')->with($this->data);
         } catch (\Exception $e){
