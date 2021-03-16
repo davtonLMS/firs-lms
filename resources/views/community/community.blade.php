@@ -284,90 +284,93 @@
 
                     <h5 class="mb-4 pt-4 px-4 font-18 text-green font-weight-400">Interest Groups</h5>
 
+
+                    @foreach($groups as $grpItem)
                     <div class="row mb-3 interest-item">
                         <div class="col-md-12">
                             <div class="px-4 row">
                                 <div class="col-12">
                                     <div class="cursor d-flex align-items-center">
                                         <i class="intrest-color-1 fa fa-circle mr-2"></i>
-                                        <p class="font-weight-500 mb-0 font-16">Technology</p>
+                                        <p class="font-weight-500 mb-0 font-16">{{ $grpItem->name }}</p>
                                     </div>
                                     <div class="mr-2">
-                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+                                        <a href="{{ url('community?ig='.$grpItem->slug) }}" class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></a>
 
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    @endforeach
 
-                    <div class="row mb-3 interest-item">
-                        <div class="col-md-12">
-                            <div class="px-4 row">
-                                <div class="col-12">
-                                    <div class="info cursor d-flex align-items-center" data-user='1'>
-                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
-                                        <p class="font-weight-500 mb-0 font-16">Fashion</p>
-                                    </div>
-                                    <div class="mr-2">
-                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+{{--                    <div class="row mb-3 interest-item">--}}
+{{--                        <div class="col-md-12">--}}
+{{--                            <div class="px-4 row">--}}
+{{--                                <div class="col-12">--}}
+{{--                                    <div class="info cursor d-flex align-items-center" data-user='1'>--}}
+{{--                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>--}}
+{{--                                        <p class="font-weight-500 mb-0 font-16">Fashion</p>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="mr-2">--}}
+{{--                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>--}}
 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
-                    <div class="row mb-3 interest-item">
-                        <div class="col-md-12">
-                            <div class="px-4 row">
-                                <div class="col-12">
-                                    <div class="info cursor d-flex align-items-center" data-user='1'>
-                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
-                                        <p class="font-weight-500 mb-0 font-16">Sport</p>
-                                    </div>
-                                    <div class="mr-2">
-                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+{{--                    <div class="row mb-3 interest-item">--}}
+{{--                        <div class="col-md-12">--}}
+{{--                            <div class="px-4 row">--}}
+{{--                                <div class="col-12">--}}
+{{--                                    <div class="info cursor d-flex align-items-center" data-user='1'>--}}
+{{--                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>--}}
+{{--                                        <p class="font-weight-500 mb-0 font-16">Sport</p>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="mr-2">--}}
+{{--                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>--}}
 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
-                    <div class="row mb-3 interest-item">
-                        <div class="col-md-12">
-                            <div class="px-4 row">
-                                <div class="col-12">
-                                    <div class="info cursor d-flex align-items-center" data-user='1'>
-                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
-                                        <p class="font-weight-500 mb-0 font-16">Fitness</p>
-                                    </div>
-                                    <div class="mr-2">
-                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+{{--                    <div class="row mb-3 interest-item">--}}
+{{--                        <div class="col-md-12">--}}
+{{--                            <div class="px-4 row">--}}
+{{--                                <div class="col-12">--}}
+{{--                                    <div class="info cursor d-flex align-items-center" data-user='1'>--}}
+{{--                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>--}}
+{{--                                        <p class="font-weight-500 mb-0 font-16">Fitness</p>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="mr-2">--}}
+{{--                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>--}}
 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
-                    <div class="row mb-3 interest-item">
-                        <div class="col-md-12">
-                            <div class="px-4 row">
-                                <div class="col-12">
-                                    <div class="info cursor d-flex align-items-center" data-user='1'>
-                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
-                                        <p class="font-weight-500 mb-0 font-16">Obasa</p>
-                                    </div>
-                                    <div class="mr-2">
-                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+{{--                    <div class="row mb-3 interest-item">--}}
+{{--                        <div class="col-md-12">--}}
+{{--                            <div class="px-4 row">--}}
+{{--                                <div class="col-12">--}}
+{{--                                    <div class="info cursor d-flex align-items-center" data-user='1'>--}}
+{{--                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>--}}
+{{--                                        <p class="font-weight-500 mb-0 font-16">Obasa</p>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="mr-2">--}}
+{{--                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>--}}
 
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
                 </div>
             </aside>
         </div>

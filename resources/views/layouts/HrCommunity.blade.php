@@ -4,7 +4,6 @@
 <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <!--       <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />-->
         <meta name="description" content="DavtonLearn">
         <meta name="author" content="">
         <title>{{ $title ?? 'Davton LMS' }}</title>
@@ -13,11 +12,9 @@
         <!-- Bootstrap CSS CDN -->
         <link rel="stylesheet" href="{{ asset('hr/css/bulma.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/core.css') }}">
-    <link rel="stylesheet" href="css/bootstrap-tour-standalone.min.css">
+    <link rel="stylesheet" href="{{ asset('hr/css/bootstrap-tour-standalone.min.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/select2.min.css') }}">
-{{--        <!-- <link href="{{ asset('hr/css/materialdesignicons.min.css') }}" rel="stylesheet"> -->--}}
-{{--        <link href="https://materialdesignicons.com/cdn/2.0.46/css/materialdesignicons.min.css" rel="stylesheet">--}}
         <link href="{{ asset('hr/css/emojionearea.css') }}" rel="stylesheet">
 
 
@@ -32,12 +29,6 @@
     <link rel="stylesheet" href="{{ asset('hr/css/blog.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/blog2.css') }}">
 
-        <!-- Font Awesome JS -->
-{{--        <script src="{{ asset('hr/js/solid.js') }}" ></script>--}}
-{{--        <script src="{{ asset('hr/js/fontawesome.js') }}" ></script>--}}
-
-        <!--LightBox -->
-{{--        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.8.2/css/lightbox.min.css">--}}
     </head>
 
     <body class="dashboard-body">

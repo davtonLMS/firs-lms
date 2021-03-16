@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Jobs\SendEmail;
 use App\Models\Blog;
 use App\Models\Community;
+use App\Models\Community_groups;
 use App\Models\Community_images;
 use App\Models\Community_replies;
 use App\Models\Like;
@@ -18,6 +19,7 @@ use App\Models\Course;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 
 class CommunityController extends Controller
@@ -36,11 +38,12 @@ class CommunityController extends Controller
     public function index(Request $request, $domain)
     {
         try {
-            $this->data['company'] = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Community';
 
             $this->data['community_page'] = 'yes';
+            $this->data['groups'] = Community_groups::where('company_id',$company->id)->get();
             $this->data['allcourses'] = Course::all();
 
 
@@ -66,6 +69,70 @@ class CommunityController extends Controller
 
     }
 
+    public function groups(Request $request, $domain)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['title'] = 'Manage Community Groups';
+
+            $this->data['comGroupPage'] = 'yes';
+            $this->data['groups'] = Community_groups::where('company_id',$company->id)->get();
+
+            if(isset($_POST) && !empty($_POST))
+            {
+                $name = $request->input('name');
+                $slug = Str::slug($name);
+                $is_exist = Community_groups::where('company_id',$company->id)
+                    ->where('slug', $slug)
+                    ->first();
+
+                if(is_object($is_exist))
+                {
+                    return back()->with('error','group already exist!');
+                }
+
+                $group = new Community_groups();
+                $group->company_id = $company->id;
+                $group->name = $name;
+                $group->slug = $slug;
+                $group->save();
+
+                return redirect('hr/community/groups')->with('success','group added successfully!');
+            }
+
+
+            return view('community.community_group')->with($this->data);
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+
+    }
+
+    public function editGroup(Request $request, $domain)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $name = $request->input('name');
+            $slug = Str::slug($name);
+
+            $path = Community_groups::find($request->input('id'));
+            $path->name = $name;
+            $path->slug = $slug;
+            $path->save();
+
+
+            return redirect('hr/community/groups')->with('success','Interest group edited');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     public function individual()
     {
 
@@ -82,13 +149,26 @@ class CommunityController extends Controller
         $community = new Community();
 
         $community->user_id = Auth::id();
+        if(isset($_GET['ig']) && !empty($_GET['ig']))
+        {
+            $group = Community_groups::where('slug',$_GET['ig'])->first();
+            if(is_object($group))
+            {
+                $community->community_group_id =  $group->id;
+                $url = 'community?ig='.$group->slug;
+            } else {
+                $url = 'community';
+            }
+        } else {
+            $url = 'community';
+        }
         $community->account_type_id = Auth::user()->account_type_id;
         $community->content = $request->input('content');
         $community->save();
 
         if($community){
             session(['success'=>'Post saved successfully!']);
-            return redirect('community');
+            return redirect($url);
         }
     }
 
@@ -98,9 +178,22 @@ class CommunityController extends Controller
         $user = Auth::user();
         $community = new Community();
 
+        if(isset($_GET['ig']) && !empty($_GET['ig']))
+        {
+            $group = Community_groups::where('slug',$_GET['ig'])->first();
+            if(is_object($group))
+            {
+                $community->community_group_id =  $group->id;
+                $url = 'community?ig='.$group->slug;
+            } else {
+                $url = 'community';
+            }
+        } else {
+            $url = 'community';
+        }
+
         $community->user_id = $user->id;
         $community->content = $request->input('content');
-//        $community->interest_id = $request->input('interest_id');
         $community->save();
 
 
@@ -127,7 +220,7 @@ class CommunityController extends Controller
         if($community){
             $data['status'] = true;
             $data['message'] = 'Post saved successfully!';
-            $data['url'] = url('community');
+            $data['url'] = url($url);
         } else {
 //            session(['error'=>'Post saved successfully!']);
         }
@@ -144,8 +237,6 @@ class CommunityController extends Controller
         $reply->save();
 
         $data['success'] ='Reply saved!';
-
-//        session(['success'=>'Reply saved!']);
 
         return response()->json($data, 200);
     }

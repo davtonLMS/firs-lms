@@ -117,6 +117,9 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
 
     //COMMUNITY
     Route::any('hr/community',  [CommunityController::class, 'index']);
+    Route::any('hr/community/groups',  [CommunityController::class, 'groups']);
+    Route::post('hr/communitygroup/edit',   [CommunityController::class, 'editGroup']);
+
 
 
     //SETTINGS

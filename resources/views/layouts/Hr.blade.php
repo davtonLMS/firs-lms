@@ -1021,6 +1021,251 @@
 
     </script>
 @endif
+@if(isset($comGroupPage) && $comGroupPage == 'yes')
+    <script>
+        $(document).ready(function(){
+
+            $('.editGroupModal').click(function() {
+                var id = $(this).attr("data-id");
+                var name = $(this).attr("data-name");
+
+
+                $('#grp_id').val(id);
+                $('#grp_name').val(name);
+                $('#editInterestGroup').modal('show');
+            });
+
+
+            $('.chat-conversation').hide();
+
+            function formatRepo (repo) {
+                if (repo.loading) {
+                    return repo.text;
+                }
+
+                var $container = $(
+                    "<div class='select2-result-repository clearfix'>" +
+                    "<div class='select2-result-repository__title'></div>" +
+                    "</div>" +
+                    "</div>" +
+                    "</div>"
+                );
+
+                $container.find(".select2-result-repository__title").text(repo.first_name);
+
+                return $container;
+            }
+
+            function formatRepoSelection (repo) {
+                return repo.first_name || repo.text;
+            }
+
+            $(".create-webinars").select2();
+
+            $('.create-webinar').select2({
+                placeholder: "Select Users",
+                dropdownParent: $("#create-webinar"),
+                ajax: {
+                    url: "{{ url('gethrs') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function (params) {
+                        return {
+                            q: params.term, // search term
+                            page: params.page
+                        };
+                    },
+                    processResults: function (data, params) {
+                        params.page = params.page || 1;
+                        return {
+                            results: data.data,
+                            pagination: {
+                                more: (params.page * 30) < data.total_count
+                            }
+                        };
+                    },
+                    cache: true
+                },
+                minimumInputLength: 1,
+                templateResult: formatRepo,
+                templateSelection: formatRepoSelection
+
+            })
+            $('.select-cat').select2({
+                placeholder: "Select Categories",
+                dropdownParent: $("#create-webinar"),
+                ajax: {
+                    url: "https://reqres.in/api/users",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function (params) {
+                        return {
+                            q: params.term, // search term
+                            page: params.page
+                        };
+                    },
+                    processResults: function (data, params) {
+                        params.page = params.page || 1;
+                        return {
+                            results: data.data,
+                            pagination: {
+                                more: (params.page * 30) < data.total_count
+                            }
+                        };
+                    },
+                    cache: true
+                },
+                minimumInputLength: 1,
+                templateResult: formatRepo,
+                templateSelection: formatRepoSelection
+
+            })
+
+            $('.edit-cat').select2({
+                placeholder: "Select Categories",
+                dropdownParent: $("#edit-webinar"),
+                ajax: {
+                    url: "https://reqres.in/api/users",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function (params) {
+                        return {
+                            q: params.term, // search term
+                            page: params.page
+                        };
+                    },
+                    processResults: function (data, params) {
+                        params.page = params.page || 1;
+                        return {
+                            results: data.data,
+                            pagination: {
+                                more: (params.page * 30) < data.total_count
+                            }
+                        };
+                    },
+                    cache: true
+                },
+                minimumInputLength: 1,
+                templateResult: formatRepo,
+                templateSelection: formatRepoSelection
+            })
+        })
+
+
+        $(document).ready( function () {
+            $(".view").attr('disabled','disabled');
+            $('#edit').on('click', function () {
+                $(".view").removeAttr('disabled');
+                $('#edit').hide();
+                $('#submit').show();
+            } );
+            $('#webinar').on('hidden.bs.modal', function (event) {
+                $(".view").attr('disabled','disabled');
+                $('#edit').show();
+                $('#submit').hide();
+            });
+        });
+
+        $('.js-data-example-ajax').select2({
+            ajax: {
+                url: 'https://reqres.in/api/users',
+                dataType: 'json'
+                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+            }
+        });
+
+        $("#check1").change(function() {
+            if(this.checked) {
+                $('.check1').prop('disabled','true')
+            }
+            else{
+                $('.check1').removeAttr('disabled')
+            }
+        });
+
+        $("#check2").change(function() {
+            if(this.checked) {
+                $('.check2').prop('disabled','true')
+            }
+            else{
+                $('.check2').removeAttr('disabled')
+            }
+        });
+
+        $("#check3").change(function() {
+            if(this.checked) {
+                $('.check3').prop('disabled','true')
+            }
+            else{
+                $('.check3').removeAttr('disabled')
+            }
+        });
+
+        $("#check4").change(function() {
+            if(this.checked) {
+                $('.check4').prop('disabled','true')
+            }
+            else{
+                $('.check4').removeAttr('disabled')
+            }
+        });
+
+
+        var myUpload = new FileUploadWithPreview('myUploader',{
+            text: {
+                chooseFile: 'Upload Webinar Cover',
+                browse: 'Upload',
+                selectedCount: 'files selected'
+            }
+        })
+
+        var myUpload2 = new FileUploadWithPreview('myUploader2',{
+            text: {
+                chooseFile: 'Upload Webinar Cover',
+                browse: 'Upload',
+                selectedCount: 'files selected'
+            }
+        })
+
+        $('input.cost').keyup(function(event) {
+
+            // skip for arrow keys
+            if(event.which >= 37 && event.which <= 40) return;
+
+            // format number
+            $(this).val(function(index, value) {
+                return value
+                    .replace(/\D/g, "")
+                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                    ;
+            });
+        });
+
+
+        var myUpload = new FileUploadWithPreview('myUploaderUpdate',{
+            text: {
+                chooseFile: 'Upload Webinar Cover',
+                browse: 'Upload',
+                selectedCount: 'files selected'
+            }
+        })
+
+        $('input.cost').keyup(function(event) {
+
+            // skip for arrow keys
+            if(event.which >= 37 && event.which <= 40) return;
+
+            // format number
+            $(this).val(function(index, value) {
+                return value
+                    .replace(/\D/g, "")
+                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+                    ;
+            });
+        });
+
+    </script>
+@endif
 
 @if(isset($billing_page) && $billing_page == 'yes')
     <script>
