@@ -46,6 +46,25 @@ class CommunityController extends Controller
             $this->data['groups'] = Community_groups::where('company_id',$company->id)->get();
             $this->data['allcourses'] = Course::all();
 
+            if(isset($_GET['ig']) && !empty($_GET['ig']))
+            {
+                $group = Community_groups::where('slug',$_GET['ig'])->first();
+                if(is_object($group))
+                {
+                    $url = 'community?ig='.$group->slug;
+                    $this->data['posts'] = Community::orderBy('id','desc')
+                        ->where('community_group_id',$group->id)
+                        ->paginate($this->page_count);
+
+                } else {
+                    $url = 'community';
+                    $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
+                }
+            } else {
+                $url = 'community';
+                $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
+            }
+
 
             $this->data['community'] = true;
 
@@ -53,10 +72,8 @@ class CommunityController extends Controller
             $this->data['community_asset'] = true;
 
 
-            $this->data['current_url'] = url('community');
+            $this->data['current_url'] = url($url);
             $this->data['interest_id'] = 0;
-
-            $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
 
             $this->data['pagename'] = 'community';
 
