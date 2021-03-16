@@ -15,6 +15,8 @@ use App\Http\Controllers\PaymentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',  [LoginController::class, 'login']);
+Route::any('hr/community',  [CommunityController::class, 'index']);
+
 //HR ROUTES
 Route::middleware(['hr_route','company_role','timespent_tracker'])->group(function () {
     Route::get('home',  [HrDashboardController::class, 'index']);
@@ -116,7 +118,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/reports',  [HrReportController::class, 'index']);
 
     //COMMUNITY
-    Route::any('hr/community',  [CommunityController::class, 'index']);
+
     Route::any('hr/community/groups',  [CommunityController::class, 'groups']);
     Route::post('hr/communitygroup/edit',   [CommunityController::class, 'editGroup']);
 

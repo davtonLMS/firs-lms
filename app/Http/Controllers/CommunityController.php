@@ -276,7 +276,6 @@ class CommunityController extends Controller
         $community->content = $request->input('content');
         $community->save();
 
-
         if ($request->has('files')) {
             foreach($request->input('files') as $file_data)
             {
@@ -301,9 +300,8 @@ class CommunityController extends Controller
             $data['status'] = true;
             $data['message'] = 'Post saved successfully!';
             $data['url'] = url($url);
-        } else {
-//            session(['error'=>'Post saved successfully!']);
         }
+
         return response()->json($data, 200);
     }
 
