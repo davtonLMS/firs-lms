@@ -44,12 +44,17 @@
             var up_file = modalUploader.files
             var time = $.now();
             var currentdate = new Date();
-            var datetime = currentdate.getFullYear() + "-"
-                + ("0" + currentdate.getMonth()+1).slice(-2) + "-"
-                + ("0" + currentdate.getDate()).slice(-2) + " "
-                + ("0" + currentdate.getHours()).slice(-2) + ":"
-                + ("0" + currentdate.getMinutes()).slice(-2) + ":"
-                + ("0" + currentdate.getSeconds()).slice(-2);
+            var dd = currentdate.getDate();
+            var mm = currentdate.getMonth()+1;
+            var year = currentdate.getFullYear();
+
+            var datetime = year + "-" + mm + "-" + dd + " " + currentdate.getHours()+":"+currentdate.getMinutes()+":"+currentdate.getSeconds();
+            // var datetime = currentdate.getFullYear() + "-"
+            //     + ("0" + currentdate.getMonth()+1).slice(-2) + "-"
+            //     + ("0" + currentdate.getDate()).slice(-2) + " "
+            //     + ("0" + currentdate.getHours()).slice(-2) + ":"
+            //     + ("0" + currentdate.getMinutes()).slice(-2) + ":"
+            //     + ("0" + currentdate.getSeconds()).slice(-2);
 
             // if(Array.isArray(up_file)){
             //     var i;
@@ -122,7 +127,7 @@
                             <div class="px-4 row">
                                 <div class="col-9 d-flex">
                                     <div class="mr-2">
-                                        <img src="{{ asset($user->image) }}" class="mt-1" style="width: 30px;" />
+                                        <img src="{{ $userImage }}" class="mt-1" style="width: 30px;" />
                                     </div>
                                     <div>
                                         <p class="font-weight-bold mb-0 font-14"><?php echo $user->firstname.' '.$user->lastname; ?></p>
@@ -223,7 +228,7 @@
                             <div class="px-4 row">
                                 <div class="col-9 d-flex">
                                     <div class="mr-2">
-                                        <img src="{{ asset($user->image) }}" class="mt-1" style="width: 30px;" />
+                                        <img src="{{ $userImage }}" class="mt-1" style="width: 30px;" />
                                     </div>
                                     <div>
                                         <p class="font-weight-bold mb-0 font-14"><?php echo $user->firstname.' '.$user->lastname; ?></p>

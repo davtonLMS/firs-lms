@@ -43,6 +43,12 @@ class CommunityController extends Controller
             $this->data['title'] = 'Community';
             $role_slug = Auth::user()->role->slug;
 
+            $user = Auth::user();
+
+            $this->data['userImage'] = showImg($user->image);
+//            exit;
+
+
             $this->data['community_page'] = 'yes';
             $this->data['groups'] = Community_groups::where('company_id',$company->id)->get();
             $this->data['allcourses'] = Course::all();

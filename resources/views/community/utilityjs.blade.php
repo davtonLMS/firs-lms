@@ -530,7 +530,7 @@
                 <div class="col-12 reply" id="reply-1" style="display:block">
                     <div class="d-flex">
                         <div class="mr-2">
-                            <img src="<?php echo showImg($user->image) ?>" style="width: 30px;"  class="mt-1" />
+                            <img src="<?php echo $userImage; ?>" style="width: 30px;"  class="mt-1" />
                         </div>
                         <div class="p-2 position-relative">
                             <p class="weight-semi-bold mb-1" id="reply-name">`+name+`</p>
@@ -559,7 +559,7 @@
                 $("#post_"+id).prepend(`<div class=" d-block col-12 blog_comment `+post_id+`" id="`+time+`" commentpostid="`+post_id+`">
                                 <div class="d-flex">
                                     <div class="mr-2">
-                                        <img src="<?php echo showImg($user->image) ?>" style="width: 30px;" class="mt-1" />
+                                        <img src="<?php echo $userImage; ?>" style="width: 30px;" class="mt-1" />
                                     </div>
                                     <div class="p-2 position-relative">\
                                         <p class="weight-semi-bold mb-1" id="comment-name">`+name+` </p>
