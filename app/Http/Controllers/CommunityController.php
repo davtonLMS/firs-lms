@@ -33,7 +33,7 @@ class CommunityController extends Controller
     {
         $this->data['i'] = setRow($this->page_count);
         $this->data['pagename'] = 'community';
-        $this->data['role_slug'] = Auth::user()->role->slug;
+
     }
 
     public function index(Request $request, $domain)
@@ -41,6 +41,7 @@ class CommunityController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['title'] = 'Community';
+            $role_slug = Auth::user()->role->slug;
 
             $this->data['community_page'] = 'yes';
             $this->data['groups'] = Community_groups::where('company_id',$company->id)->get();
@@ -51,7 +52,7 @@ class CommunityController extends Controller
                 $group = Community_groups::where('slug',$_GET['ig'])->first();
                 if(is_object($group))
                 {
-                    if($this->data['role_slug'] == 'staff')
+                    if($role_slug == 'staff')
                     {
                         $url = 'sf/community?ig='.$group->slug;
                     } else {
@@ -65,7 +66,7 @@ class CommunityController extends Controller
                 } else {
 
 
-                    if($this->data['role_slug'] == 'staff')
+                    if($role_slug == 'staff')
                     {
                         $url = 'sf/community';
                     } else {
@@ -74,7 +75,7 @@ class CommunityController extends Controller
                     $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
                 }
             } else {
-                if($this->data['role_slug'] == 'staff')
+                if($role_slug == 'staff')
                 {
                     $url = 'sf/community';
                 } else {
@@ -182,6 +183,7 @@ class CommunityController extends Controller
     public function savepost(Request $request)
     {
         $community = new Community();
+        $role_slug = Auth::user()->role->slug;
 
         $community->user_id = Auth::id();
         if(isset($_GET['ig']) && !empty($_GET['ig']))
@@ -191,7 +193,7 @@ class CommunityController extends Controller
             {
                 $community->community_group_id =  $group->id;
 
-                if($this->data['role_slug'] == 'staff')
+                if($role_slug == 'staff')
                 {
                     $url = 'sf/community?ig='.$group->slug;
                 } else {
@@ -201,7 +203,7 @@ class CommunityController extends Controller
             } else {
 //                $url = 'hr/community';
 
-                if($this->data['role_slug'] == 'staff')
+                if($role_slug == 'staff')
                 {
                     $url = 'sf/community';
                 } else {
@@ -212,7 +214,7 @@ class CommunityController extends Controller
         } else {
 //            $url = 'hr/community';
 
-            if($this->data['role_slug'] == 'staff')
+            if($role_slug == 'staff')
             {
                 $url = 'sf/community';
             } else {
@@ -235,6 +237,7 @@ class CommunityController extends Controller
     {
 
         $user = Auth::user();
+        $role_slug = Auth::user()->role->slug;
         $community = new Community();
 
         if(isset($_GET['ig']) && !empty($_GET['ig']))
@@ -244,7 +247,7 @@ class CommunityController extends Controller
             {
                 $community->community_group_id =  $group->id;
 
-                if($this->data['role_slug'] == 'staff')
+                if($role_slug == 'staff')
                 {
                     $url = 'sf/community?ig='.$group->slug;
                 } else {
@@ -252,7 +255,7 @@ class CommunityController extends Controller
                 }
 
             } else {
-                if($this->data['role_slug'] == 'staff')
+                if($role_slug == 'staff')
                 {
                     $url = 'sf/community';
                 } else {
@@ -261,7 +264,7 @@ class CommunityController extends Controller
 
             }
         } else {
-            if($this->data['role_slug'] == 'staff')
+            if($role_slug == 'staff')
             {
                 $url = 'sf/community';
             } else {
