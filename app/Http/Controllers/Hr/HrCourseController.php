@@ -753,6 +753,15 @@ class HrCourseController extends Controller
             $this->data['title'] = 'Course Quizzes';
             $this->data['company'] = $company = $request->tenant;
 
+            //check if user can edit
+            $course = Course::find($course_id);
+
+            $this->data['canEdit'] = false;
+            if($course->company_id == $company->id)
+            {
+                $this->data['canEdit'] = true;
+            }
+
             $this->data['course_id'] = $course_id;
             $this->data['quiz'] = Quiz::where('course_id', $course_id)
                 ->orderBy('id','desc')

@@ -13,23 +13,31 @@
         <!-- Bootstrap CSS CDN -->
         <link rel="stylesheet" href="{{ asset('hr/css/bulma.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/core.css') }}">
+    <link rel="stylesheet" href="css/bootstrap-tour-standalone.min.css">
         <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/select2.min.css') }}">
-        <!-- <link href="{{ asset('hr/css/materialdesignicons.min.css') }}" rel="stylesheet"> -->
-        <link href="https://materialdesignicons.com/cdn/2.0.46/css/materialdesignicons.min.css" rel="stylesheet">
+{{--        <!-- <link href="{{ asset('hr/css/materialdesignicons.min.css') }}" rel="stylesheet"> -->--}}
+{{--        <link href="https://materialdesignicons.com/cdn/2.0.46/css/materialdesignicons.min.css" rel="stylesheet">--}}
         <link href="{{ asset('hr/css/emojionearea.css') }}" rel="stylesheet">
+
+
+    <!--LightBox -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.8.2/css/lightbox.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" integrity="sha512-HK5fgLBL+xu6dm/Ii3z4xhlSUyZgTT9tuc/hSrtw6uzJOvgRr2a9jyxxT1ely+B+xFAmJKVSTbpM/CuL7qxO8w==" crossorigin="anonymous" />
+
         <!-- Our Custom CSS -->
         <link rel="stylesheet" href="{{ asset('hr/css/dropzone.min.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/stylee.css') }}">
         <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
-        <link rel="stylesheet" href="{{ asset('hr/css/blog.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/blog.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/blog2.css') }}">
 
         <!-- Font Awesome JS -->
-        <script src="{{ asset('hr/js/solid.js') }}" ></script>
-        <script src="{{ asset('hr/js/fontawesome.js') }}" ></script>
+{{--        <script src="{{ asset('hr/js/solid.js') }}" ></script>--}}
+{{--        <script src="{{ asset('hr/js/fontawesome.js') }}" ></script>--}}
 
         <!--LightBox -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.8.2/css/lightbox.min.css">
+{{--        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.8.2/css/lightbox.min.css">--}}
     </head>
 
     <body class="dashboard-body">
@@ -106,10 +114,13 @@
         <!-- Bootstrap JS -->
         <script src="{{ asset('hr/js/bootstrap.min.js') }}" ></script>
 
+    <script src="{{ asset('hr/js/bootstrap-tour-standalone.min.js') }}"></script>
+
         <script src="{{ asset('hr/js/dropzone.js') }}" ></script>
         <script src="{{ asset('hr/js/intlTelInput.js') }}" ></script>
         @include('community.utilityjs')
         @include('community.modaluploaderjs')
+    <script src="{{ asset('hr/js/intlTelInput.js') }}" ></script>
 {{--        <script src="{{ asset('hr/js/utility.js') }}" ></script>--}}
 {{--        <script src="{{ asset('hr/js/modal-uploader.js') }}" ></script>--}}
 

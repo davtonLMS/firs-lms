@@ -61,6 +61,7 @@
 {{--                            </div>--}}
 
 
+                            @if($canEdit == true)
                             <div class="text-right">
                                 <div class="col-lg-3 my-4 text-right dropleft ml-auto">
                                     <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add Quiz </button>
@@ -70,6 +71,7 @@
                                     </div>
                                 </div>
                             </div>
+                                @endif
 
                         </div>
 
@@ -80,9 +82,12 @@
                         <div class="px-4 py-5 mt-5 text-center d-nones">
                             <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                             <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Quizzes at the moment.</p>
+
+                            @if($canEdit == true)
                             <p class="mb-0 font-weight-light font-13">Click “Add Quiz” to create a new quiz.</p>
 
                             <a href="{{ url('hr/course/addquiz/'.$course_id) }}" class="btn btn-green my-4">Add Quiz</a>
+                                @endif
                         </div>
                     </div>
                     @else
@@ -118,8 +123,11 @@
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12 d-lg-none" href="">Edit</a>
+
+                                        @if($canEdit == true)
                                         <a onclick="return confirm('Are you sure?')"
                                             class="dropdown-item font-12" href="{{ url('delete/quiz/'.$qui->id) }}">Delete</a>
+                                            @endif
                                     </div>
                                 </td>
                             </tr>

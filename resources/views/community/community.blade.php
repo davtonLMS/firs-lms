@@ -4,7 +4,7 @@
     <div class="dasboard-top-wrapper"></div>
 
     <!-- Page Content  -->
-    <div id="content" class="mt-md-4">
+    <div id="content" class="mt-md-4 px-5">
         <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
             <div class="container-fluid">
                 <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
@@ -13,7 +13,7 @@
             </div>
         </nav>
 
-        <div class="row mx-md-2 mt-5">
+        <div class="row mx-lg-2 mt-5 px-lg-5">
             <div class="col-lg-8">
                 <div class="d-flex">
                     <div class="col px-0">
@@ -23,35 +23,41 @@
             </div>
         </div>
 
-        <div class="row mx-md-2 mb-5">
-            <div class="col-lg-8 mx-auto">
+        <div class="row mx-lg-2 mb-5 px-lg-5">
+            <div class="col-lg-8 mx-auto pl-4">
                 <div class="card--dashboard mt-4">
-                    <div class="row justify-content-center mx-md-0">
-                        <div class="col-md-8 col-6 border-right py-3 cursor" data-toggle="modal" data-target="#albums-modal">
-                            <div class="px-md-4">
-                                <p class="mt-1 mb-0"> <img src="{{ asset('hr/img/writing.svg') }}" alt="start post" class="mb-2"> Start a post</p>
+
+                    <div class="row mx-md-0 px-3">
+                        <div class="col-md-12 col-12 py-3 cursor start-post" data-toggle="modal" data-target="#albums-modal">
+                            <div class="px-4 p-2 bg-ash">
+                                <p class="mt-1 mb-0 font-14 font-weight-500"> <i class="font-14 mr-2 fa fa-edit"></i> Start a post</p>
                             </div>
                         </div>
 
-                        <div class="col-md-2 col-2 py-3 border-right display_image_upload cursor fileinput-button" data-toggle="modal" data-target="#albums-modal" data-op="mu">
-                            <div class="text-center">
-                                <img src="{{ asset('hr/img/pic.svg') }}" alt="upload picture" class="mt-2" width="25">
-                            </div>
+{{--                        <div class="col-md-2 col-2 py-3 border-right display_image_upload cursor fileinput-button" data-toggle="modal" data-target="#albums-modal" data-op="mu">--}}
+{{--                            <div class="text-center">--}}
+{{--                                <img src="{{ asset('hr/img/pic.svg') }}" alt="upload picture" class="mt-2" width="25">--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+
+                        <div class="col-md-3 col-2 pt-1 cursor fileinput-button" data-toggle="modal" data-target="#albums-modal">
+                            <p class="font-14 font-weight-500 d-flex align-items-center"><i class="fa fa-image text-green font-20 ml-3 mr-2"></i> Photo </p>
                         </div>
 
-                        {{--                        <div class="col-md-2 col-2 py-3 display_image_upload cursor fileinput-button" data-toggle="modal" data-target="#albums-modal" data-op="mu">--}}
-                        {{--                            <div class="text-center">--}}
-                        {{--                                <img src="img/video.svg" alt="upload video" class="mt-lg-2 mt-1">--}}
-                        {{--                            </div>--}}
-                        {{--                        </div>--}}
+                        <div class="col-md-3 col-2 pt-1 cursor fileinput-button" data-toggle="modal" data-target="#albums-modal">
+                            <p class="font-14 font-weight-500 d-flex align-items-center"><i  class="fab fa-youtube blog-video font-20 ml-3 mr-2"></i> Video </p>
+                        </div>
+
+
                     </div>
+
                 </div>
 
-                <div class="card-content">
+                <div class="card-content px-0">
                     @for($m=0; $m<count($posts); $m++)
                         @php  $item = $posts[$m]; @endphp
                         @if(is_object($item->user))
-                            <div class="card--dashboard mt-4">
+                            <div class="card--dashboard my-3">
 
                                 <div class="row mb-4">
                                     <div class="col-md-12 my-2 pt-2">
@@ -272,8 +278,97 @@
             </div>
 
 
-            <aside class="col-md-4">
+            <aside class="col-lg-4 pr-4">
+                <!-- widget popular posts -->
+                <div class="card--dashboard mt-4">
 
+                    <h5 class="mb-4 pt-4 px-4 font-18 text-green font-weight-400">Interest Groups</h5>
+
+                    <div class="row mb-3 interest-item">
+                        <div class="col-md-12">
+                            <div class="px-4 row">
+                                <div class="col-12">
+                                    <div class="cursor d-flex align-items-center">
+                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
+                                        <p class="font-weight-500 mb-0 font-16">Technology</p>
+                                    </div>
+                                    <div class="mr-2">
+                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3 interest-item">
+                        <div class="col-md-12">
+                            <div class="px-4 row">
+                                <div class="col-12">
+                                    <div class="info cursor d-flex align-items-center" data-user='1'>
+                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
+                                        <p class="font-weight-500 mb-0 font-16">Fashion</p>
+                                    </div>
+                                    <div class="mr-2">
+                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3 interest-item">
+                        <div class="col-md-12">
+                            <div class="px-4 row">
+                                <div class="col-12">
+                                    <div class="info cursor d-flex align-items-center" data-user='1'>
+                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
+                                        <p class="font-weight-500 mb-0 font-16">Sport</p>
+                                    </div>
+                                    <div class="mr-2">
+                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3 interest-item">
+                        <div class="col-md-12">
+                            <div class="px-4 row">
+                                <div class="col-12">
+                                    <div class="info cursor d-flex align-items-center" data-user='1'>
+                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
+                                        <p class="font-weight-500 mb-0 font-16">Fitness</p>
+                                    </div>
+                                    <div class="mr-2">
+                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3 interest-item">
+                        <div class="col-md-12">
+                            <div class="px-4 row">
+                                <div class="col-12">
+                                    <div class="info cursor d-flex align-items-center" data-user='1'>
+                                        <i class="intrest-color-1 fa fa-circle mr-2"></i>
+                                        <p class="font-weight-500 mb-0 font-16">Obasa</p>
+                                    </div>
+                                    <div class="mr-2">
+                                        <button class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </aside>
         </div>
     </div>
