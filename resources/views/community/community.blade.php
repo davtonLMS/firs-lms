@@ -295,7 +295,11 @@
                                         <p class="font-weight-500 mb-0 font-16">{{ $grpItem->name }}</p>
                                     </div>
                                     <div class="mr-2">
-                                        <a href="{{ url('community?ig='.$grpItem->slug) }}" class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></a>
+                                        @if(Auth::user()->role->slug == 'staff')
+                                            <a href="{{ url('sf/community?ig='.$grpItem->slug) }}" class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></a>
+                                        @else
+                                            <a href="{{ url('hr/community?ig='.$grpItem->slug) }}" class="btn btn-outline-dark btn-round font-14 pl-3 py-1 ml-4 mt-2">View <i data-feather="chevron-right"></i></a>
+                                        @endif
 
                                     </div>
                                 </div>
