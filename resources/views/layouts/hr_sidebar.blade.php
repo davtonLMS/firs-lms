@@ -54,7 +54,7 @@
                 <img src="{{ asset('hr/img/blog.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Community
             </a>
         </li>
-        <li class="<?php echo setActivePage($pagename,'community'); ?>">
+        <li class="<?php echo setActivePage($pagename,'communitygroups'); ?>">
             <a href="{{ url('hr/community/groups') }}">
                 <img src="{{ asset('hr/img/blog.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Community Groups
             </a>

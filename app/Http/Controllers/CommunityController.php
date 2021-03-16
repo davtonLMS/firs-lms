@@ -111,6 +111,7 @@ class CommunityController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Manage Community Groups';
+            $this->data['pagename'] = 'communitygroups';
 
             $this->data['comGroupPage'] = 'yes';
             $this->data['groups'] = Community_groups::where('company_id',$company->id)->get();
@@ -151,7 +152,7 @@ class CommunityController extends Controller
     {
         try {
             $company = $request->tenant;
-
+            $this->data['pagename'] = 'communitygroups';
             //check if user is assigned
             $name = $request->input('name');
             $slug = Str::slug($name);
