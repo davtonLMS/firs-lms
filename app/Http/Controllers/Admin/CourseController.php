@@ -657,15 +657,11 @@ class CourseController extends Controller
     {
         try {
 
-
             $this->data['title'] = 'Course Preview';
-//            $this->data['company'] = $company = $request->tenant;
 
             $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
-
-            //get retake count
 
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');

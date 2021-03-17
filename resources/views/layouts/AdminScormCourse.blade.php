@@ -9,13 +9,21 @@
     <title>{{ $title ?? 'Davton LMS' }}</title>
     <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">
 
-    <!-- Bootstrap CSS CDN -->
-    <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
-    <!-- Our Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('staff/css/style.css') }}">
+<!-- Bootstrap CSS CDN -->
+    <link rel="stylesheet" href="{{ asset('admin/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/bootstrap-datepicker.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/mailbox.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/drop.css') }}">
 
-    <!-- Font Awesome JS -->
+    <!-- Our Custom CSS -->
+    <link rel="stylesheet" href="{{ asset('admin/css/select2.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/file-upload-with-preview.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jquery.datepick.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
+
+
 
     <style type="text/css">
         .collapsible-link::before {
@@ -95,7 +103,18 @@
 
 <div class="wrapper">
 
-    @include('layouts.staff_sidebar')
+    <nav id="sidebar" class="">
+        <div class="sidebar-header">
+            <button type="button" id="sidebarCollapse-1" class="btn bg-trans d-none">
+                <img src="{{ asset('admin/img/hamburger.svg') }}" />
+            </button>
+        </div>
+
+        @include('layouts.admin_sidebar')
+    </nav>
+
+
+{{--    @include('layouts.admin_sidebar')--}}
     <!-- Sidebar  -->
 
     @if(isset($scorm_page) && $scorm_page == 'yes')
