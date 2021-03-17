@@ -34,7 +34,7 @@
         <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
             <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
                 <a class="navbar-brand px-4 mx-auto" href="#">
-                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-10" alt="Davton logo">
+                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="Davton logo">
                 </a>
             </div>
             <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
