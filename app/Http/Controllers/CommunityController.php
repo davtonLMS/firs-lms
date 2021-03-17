@@ -109,7 +109,6 @@ class CommunityController extends Controller
             throw new PageException($e);
         }
 
-
     }
 
     public function groups(Request $request, $domain)
