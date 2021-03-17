@@ -114,8 +114,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
 
         }
     }
@@ -175,8 +175,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
 
         }
     }
@@ -302,8 +302,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
 
         }
 
@@ -444,8 +444,8 @@ class ReportController extends Controller
             $this->data['mobile_percent'] = 0;
             $this->data['desktop_percent'] = 0;
         } else {
-            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
         }
 
 
@@ -527,7 +527,8 @@ class ReportController extends Controller
             throw new PageException($e);
         }
     }
-    protected function getCompanyReport($company){
+    protected function getCompanyReport($company)
+    {
 
 
         $staff_role_id = Role::getId('staff');
@@ -603,8 +604,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
 
         }
 
@@ -639,7 +640,8 @@ class ReportController extends Controller
         }
 
     }
-    protected function getFilteredCompanyReport($getData, $company){
+    protected function getFilteredCompanyReport($getData, $company)
+    {
 
         $staff_role_id = Role::getId('staff');
 
@@ -801,8 +803,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
+            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
 
         }
 
