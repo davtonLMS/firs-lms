@@ -63,7 +63,7 @@
                                         @foreach($audits as $item)
                                             <tr>
                                                 <td class="text-center">{{ $i }}</td>
-                                                <td class="">{{ $item->user->email }}</td>
+                                                <td class="">@if(is_object($item->user)) {{ $item->user->email }} @endif</td>
                                                 <td class="">{{ $item->event }}</td>
                                                 <td class="">{{ $item->auditable_type }}</td>
                                                 <td class="">{{ $item->old_values }}</td>
