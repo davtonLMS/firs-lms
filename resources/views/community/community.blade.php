@@ -280,7 +280,7 @@
 
             <aside class="col-lg-4 pr-4">
                 <!-- widget popular posts -->
-                <div class="card--dashboard mt-4">
+                <div class="card--dashboard mt-4" style="display: block">
 
                     <h5 class="mb-4 pt-4 px-4 font-18 text-green font-weight-400">Interest Groups</h5>
 

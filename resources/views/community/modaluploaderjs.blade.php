@@ -49,25 +49,7 @@
             var year = currentdate.getFullYear();
 
             var datetime = year + "-" + mm + "-" + dd + " " + currentdate.getHours()+":"+currentdate.getMinutes()+":"+currentdate.getSeconds();
-            // var datetime = currentdate.getFullYear() + "-"
-            //     + ("0" + currentdate.getMonth()+1).slice(-2) + "-"
-            //     + ("0" + currentdate.getDate()).slice(-2) + " "
-            //     + ("0" + currentdate.getHours()).slice(-2) + ":"
-            //     + ("0" + currentdate.getMinutes()).slice(-2) + ":"
-            //     + ("0" + currentdate.getSeconds()).slice(-2);
 
-            // if(Array.isArray(up_file)){
-            //     var i;
-            //     for (i = 0; i < up_file.length; i++) {
-            //         // var arr = [];
-            //         // arr["name"] = up_file[i].name;
-            //         // arr["dataURL"] = up_file[i].dataURL;
-            //         file_array.push(up_file[i].dataURL);
-            //     }
-            // }
-
-            // var up_file = modalUploader.files;
-            // var file_array = [];
 
             if(Array.isArray(up_file)){
                 var i;
@@ -81,41 +63,6 @@
             console.log(file_array)
 
             var interest_id = {{ $interest_id }};
-
-            {{--if (modalUploader.files != "") {--}}
-
-                {{--    $.ajax({--}}
-                {{--        url: '{{ url('savepostmedia') }}',--}}
-                {{--        dataType: 'json',--}}
-                {{--        type: 'post',--}}
-                {{--        contentType: 'application/json',--}}
-                {{--        data: JSON.stringify(--}}
-                {{--            {"files":file_array,"interest_id":interest_id,--}}
-                {{--                "content":$('#media-text').val()}),--}}
-                {{--        processData: false,--}}
-                {{--        success: function( data, textStatus, jQxhr ){--}}
-                {{--            $('#response pre').html( JSON.stringify( data ) );--}}
-                {{--        },--}}
-                {{--        error: function( jqXhr, textStatus, errorThrown ){--}}
-                {{--            console.log( errorThrown );--}}
-                {{--        }--}}
-                {{--    });--}}
-                {{--}else{--}}
-                {{--    $.ajax({--}}
-                {{--        url: '{{ url('savepostmedia') }}',--}}
-                {{--        dataType: 'json',--}}
-                {{--        type: 'post',--}}
-                {{--        contentType: 'application/json',--}}
-                {{--        data: JSON.stringify({"interest_id":interest_id,"content":$('#media-text').val()}),--}}
-                {{--        processData: false,--}}
-                {{--        success: function( data, textStatus, jQxhr ){--}}
-                {{--            $('#response pre').html( JSON.stringify( data ) );--}}
-                {{--        },--}}
-                {{--        error: function( jqXhr, textStatus, errorThrown ){--}}
-                {{--            console.log( errorThrown );--}}
-                {{--        }--}}
-                {{--    });--}}
-                {{--}--}}
 
             if (modalUploader.files != "") {
 
