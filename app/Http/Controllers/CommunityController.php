@@ -67,6 +67,7 @@ class CommunityController extends Controller
 
                     $this->data['posts'] = Community::orderBy('id','desc')
                         ->where('community_group_id',$group->id)
+                        ->where('company_id',$company->id)
                         ->paginate($this->page_count);
 
                 } else {
@@ -78,7 +79,7 @@ class CommunityController extends Controller
                     } else {
                         $url = 'hr/community';
                     }
-                    $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
+                    $this->data['posts'] = Community::orderBy('id','desc')->where('company_id',$company->id)->paginate($this->page_count);
                 }
             } else {
                 if($role_slug == 'staff')
@@ -87,7 +88,7 @@ class CommunityController extends Controller
                 } else {
                     $url = 'hr/community';
                 }
-                $this->data['posts'] = Community::orderBy('id','desc')->paginate($this->page_count);
+                $this->data['posts'] = Community::orderBy('id','desc')->where('company_id',$company->id)->paginate($this->page_count);
             }
 
 
@@ -230,6 +231,7 @@ class CommunityController extends Controller
 
 
         }
+        $community->company_id = Auth::user()->company_id;
         $community->account_type_id = Auth::user()->account_type_id;
         $community->content = $request->input('content');
         $community->save();
@@ -280,6 +282,7 @@ class CommunityController extends Controller
         }
 
         $community->user_id = $user->id;
+        $community->company_id = $user->company_id;
         $community->content = $request->input('content');
         $community->save();
 
