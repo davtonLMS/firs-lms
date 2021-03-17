@@ -156,8 +156,13 @@
 
                         <div class="col-md-8">
                             <div class="px-1 mt-3">
-                                <div>
-                                    <div class="">
+                                <div class="player-wrapper" style="position: relative;">
+
+                                    <a href="#" id="toggle_fullscreen" style="position: absolute;width: 100%;top: 11px;">
+                                        <i class="fa fa-expand text-white font-weight-300 " style="position: absolute;top: 0;right: 15px;font-size: 45px;background: rgba(0,0,0,0.7);padding: 10px;"></i>
+                                    </a>
+
+                                    <div class="player">
                                         <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
                                     </div>
 

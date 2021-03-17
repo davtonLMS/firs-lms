@@ -30,11 +30,12 @@
         </div>
     </section><!--banner intro-->
 
+
     <section class="py-5" style="background: #eeeff3;">
-        <div class="container-fluid">
+        <div class="container">
             <div class="row">
                 <div class="col-lg-6">
-                    <img src="{{ asset('site/assets/img/about.jpg') }}" class="w-100">
+                    <img src="assets/img/about.jpg" class="w-100">
                 </div>
                 <div class="col-lg-6">
                     <h4 class="font-16 font-weight-normal" style="line-height: 30px">Davtonlearn is powering modern DIY (Do-it-yourself) Learning & engagement management systems with packaged content services for corporate organizations, enabling connected skilling for workplace relevance. We are focused on lowering the multiple barriers to adopting technology-based learning, including the costs associated with development, deployment and maintenance through our proprietary e-learning solution that enables companies to have customized LMS and curated “future of work”

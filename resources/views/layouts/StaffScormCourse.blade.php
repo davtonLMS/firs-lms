@@ -115,37 +115,6 @@
 
 </div>
 
-<!-- Modal -->
-<div class="modal fade" id="refresher_quiz" tabindex="-1" role="dialog" aria-labelledby="refresher_quiz_title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="mt-4 text-center">
-                <img src="{{ asset('staff/img/modal_quiz_icon.png') }}" class="img-fluid" alt="Refresher Quiz" />
-            </div>
-            <div class="modal-body text-center">
-                <h1 class="modal-title text_primary font-weight-bold text_primary" style="font-weight: 900;" id="refresher_quiz_title">Up for the Challenge ?</h1>
-
-                <div class="px-lg-5 mt-3">
-                    <p class="weight-semi-bold">We have a random 5mins quiz for you from you courses</p>
-                </div>
-
-                <p class="font-13">This quiz result wouldn’t reflect on you report....Just have fun!!! </p>
-
-                <div class="row">
-                    <div class="col-lg-6">
-                        <button class="text-uppercase btn btn-outline--green btn-sm px-4 py-2 mt-5 mb-3" data-dismiss="modal" data-toggle="modal" data-target="#learning_path_draft">Chicken Out</button>
-                    </div>
-
-                    <div class="col-lg-6">
-                        <a href="staff_quiz.html" class="btn btn-green text-uppercase btn-sm my-3 mt-lg-5 px-4 py-2">Get Started</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-<!-- Modal -->
 
 
 
@@ -285,6 +254,48 @@
 //
         });
     });
+</script>
+<script type="text/javascript">
+    $(document).on('click', '.help .dropdown-menu', function (e) {
+        e.stopPropagation();
+    });
+
+    $(document).ready(function () {
+
+        $('#toggle_fullscreen').on('click', function(){
+            // if already full screen; exit
+            // else go fullscreen
+            if (
+                document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.mozFullScreenElement ||
+                document.msFullscreenElement
+            ) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            } else {
+                element = $('.vid-player').get(0);
+                if (element.requestFullscreen) {
+                    element.requestFullscreen();
+                } else if (element.mozRequestFullScreen) {
+                    element.mozRequestFullScreen();
+                } else if (element.webkitRequestFullscreen) {
+                    element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
+                } else if (element.msRequestFullscreen) {
+                    element.msRequestFullscreen();
+                }
+            }
+        });
+
+    });
+
 </script>
 
 <script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
