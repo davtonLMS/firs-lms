@@ -84,7 +84,7 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
-            if(count($_GET) > 0) {
+            if((count($_GET) > 0) && !isset($_GET['page'])) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
