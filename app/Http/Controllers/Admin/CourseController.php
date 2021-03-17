@@ -677,11 +677,11 @@ class CourseController extends Controller
             }
 
             if($course->type->slug != "scorm"){
-                return redirect("course")->with('error','unkown course type');
+                return redirect("courses")->with('error','unkown course type');
             }
 
             if(!is_object($course->scorm_type)){
-                return redirect("course")->with('error','unknown scorm type');
+                return redirect("courses")->with('error','unknown scorm type');
             }
 
             //get course modules

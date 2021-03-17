@@ -360,6 +360,15 @@ if(! function_exists('dtrim')){
     }
 }
 
+if(! function_exists('trimQuiz')){
+    function trimQuiz($string){
+        $string = trim(preg_replace('/\s\s+/', ' ', $string));
+        $newString = str_replace(array("\r", "\n","'"), '', $string);
+
+        return str_replace('"', "", $newString);
+    }
+}
+
 if(! function_exists('controlEmail')){
     function controlEmail(\App\Models\Mail $mail){
         $mail->to = config('app.control_email');

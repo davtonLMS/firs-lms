@@ -73,75 +73,6 @@
                         </div>
                     </div>
                     <div class="row">
-                        <!-- <div class="col-md-4 border-right pr-0">
-                            <div class="px-3 text-enter border-bottom">
-                                <p class="my-2 font-13">Selected Course Topics </p>
-                            </div>
-
-
-                            <div class="border-bottom backgrond-muted question_detail">
-                                <div class="px-3 position-relative">
-                                    <p class="py-2 mb-0 font-13 weight-semi-bold">Project Management Professional (PMP) </p>
-                                </div>
-
-                                <div class="border-top pt-2 question_info_2">
-                                    <div class="px-3">
-                                        <p class="mb-3 font-13 text-muted">Course Document(s)</p>
-                                    </div>
-                                    <div class="d-flex mb-3">
-                                        <div class="px-3 col-lg-4 text-center">
-                                            <img src="img/xls.svg" class="img-fluid" />
-                                            <p class="small my-2 text-center"><a href="#" class="">Download</a></p>
-                                        </div>
-                                        <div class="px-3 col-lg-4 text-center">
-                                            <img src="img/pdf.svg" class="img-fluid" />
-                                            <p class="small my-2 text-center"><a href="#" class="">Download</a></p>
-                                        </div>
-                                        <div class="px-3 col-lg-4 text-center">
-                                            <img src="img/xls.svg" class="img-fluid" />
-                                            <p class="small my-2 text-center"><a href="#" class="">Download</a></p>
-                                        </div>
-                                    </div>
-                                    <div class="px-3 mb-3">
-                                        <a href="staff_quiz.html" class="btn btn-green btn-sm font-12">Take Quiz</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="border-bottom backgrond-muted question_detail">
-                                <div class="px-3 position-relative">
-                                    <p class="py-2 mb-0 font-13 weight-semi-bold">Project Management Professional (PMP) </p>
-                                </div>
-
-                                <div class="border-top pt-2 question_info_2">
-                                    <div class="px-3">
-                                        <p class="mb-3 font-13 text-muted">Course Document(s)</p>
-                                    </div>
-                                    <div class="d-flex mb-3">
-                                        <div class="px-3 col-lg-4 text-center">
-                                            <img src="img/xls.svg" class="img-fluid" />
-                                            <p class="small my-2 text-center"><a href="#" class="">Download</a></p>
-                                        </div>
-                                        <div class="px-3 col-lg-4 text-center">
-                                            <img src="img/pdf.svg" class="img-fluid" />
-                                            <p class="small my-2 text-center"><a href="#" class="">Download</a></p>
-                                        </div>
-                                        <div class="px-3 col-lg-4 text-center">
-                                            <img src="img/xls.svg" class="img-fluid" />
-                                            <p class="small my-2 text-center"><a href="#" class="">Download</a></p>
-                                        </div>
-                                    </div>
-                                    <div class="px-3 mb-3">
-                                        <a href="staff_quiz.html" class="btn btn-green btn-sm font-12">Take Quiz</a>
-                                    </div>
-                                </div>
-                            </div>
-
-
-                        </div> -->
-
-
-
                         <div class="col-lg-4 mx-auto">
                             <!-- Accordion -->
                             <div id="accordionExample" class="accordion shadow">
@@ -200,7 +131,12 @@
                         <div class="col-md-8">
                             <div class="px-1 mt-3">
                                 <div>
-                                    <div class="">
+
+                                    <a href="#" id="toggle_fullscreen" style="position: absolute;width: 100%;top: 11px;">
+                                        <i class="fa fa-expand text-white font-weight-300 " style="position: absolute;top: 0;right: 15px;font-size: 45px;background: rgba(0,0,0,0.7);padding: 10px;"></i>
+                                    </a>
+
+                                    <div class="player">
                                         <iframe class="vid-player" src="{{ $primary_content->content ?? '' }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
                                     </div>
 

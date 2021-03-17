@@ -55,9 +55,14 @@
                                         <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
                                     </a>
                                 </div>
-                                <div>
-                                    <div class="">
-                                        <iframe allowfullscreen src="{{ $scorm_link }}"  width="100%" height="400"></iframe>
+                                <div class="player-wrapper" style="position: relative;">
+
+                                    <a href="#" id="toggle_fullscreen" style="position: absolute;width: 100%;top: 11px;">
+                                        <i class="fa fa-expand text-white font-weight-300 " style="position: absolute;top: 0;right: 15px;font-size: 45px;background: rgba(0,0,0,0.7);padding: 10px;"></i>
+                                    </a>
+
+                                    <div class="player">
+                                        <iframe allowfullscreen src="{{ $scorm_link }}" class="vid-player"  width="100%" height="400"></iframe>
                                     </div>
 
                                     <h6 class="mt-4 text-dark">{{ $course_name }} </h6>
@@ -77,7 +82,7 @@
                                     </div>
 
 
-                                </div>
+                                </>
 
                             </div>
                         </div>
