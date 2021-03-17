@@ -114,8 +114,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total,2);
+            $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total,2);
 
         }
     }
@@ -175,8 +175,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total,2);
+            $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total,2);
 
         }
     }
@@ -302,8 +302,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total,2);
+            $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total,2);
 
         }
 
@@ -444,8 +444,8 @@ class ReportController extends Controller
             $this->data['mobile_percent'] = 0;
             $this->data['desktop_percent'] = 0;
         } else {
-            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total,2);
+            $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total,2);
         }
 
 
@@ -604,8 +604,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = ceil(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = ceil(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total, 2);
+            $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total, 2);
 
         }
 
@@ -636,7 +636,7 @@ class ReportController extends Controller
             if($total == 0)
                 $total = 1;
 
-            $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+            $this->data['avg_procrastination'] = number_format($sumProcrastination / $total, 2);
         }
 
     }
@@ -803,8 +803,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total, 2);
+            $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total, 2);
 
         }
 
@@ -824,7 +824,7 @@ class ReportController extends Controller
             if($total == 0)
                 $total = 1;
 
-            $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
+            $this->data['avg_procrastination'] = number_format($sumProcrastination / $total, 2);
         }
 
     }
