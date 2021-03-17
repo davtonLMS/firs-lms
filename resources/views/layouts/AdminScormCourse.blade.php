@@ -113,17 +113,12 @@
         @include('layouts.admin_sidebar')
     </nav>
 
-
-{{--    @include('layouts.admin_sidebar')--}}
-    <!-- Sidebar  -->
-
     @if(isset($scorm_page) && $scorm_page == 'yes')
         <script src="{{ asset('scormjs/errors.js') }}"></script>
         @include('layouts.scorm-api-jsadapter')
     @endif
 
     @yield('content')
-    <!-- Page Content  -->
 
 </div>
 

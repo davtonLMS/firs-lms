@@ -353,14 +353,14 @@ class HrStaffController extends Controller
                             # code...
                             if($i > 0){
 
-                                $firstname = $item[0];;
-                                $lastname = $item[1];
-                                $email   = $item[2];
-                                $staff_id = $item[3];
-                                $staff_phone = $item[4];
-                                $staff_level = $item[5];
-                                $gender_name = $item[6];
-                                $departmentName = $item[7];
+                                $firstname = isset($item[0]) ? $item[0] : '';
+                                $lastname = isset($item[1]) ? $item[1] : '';
+                                $email   = isset($item[2]) ? $item[2] : '';
+                                $staff_id = isset($item[3]) ? $item[3] : '';
+                                $staff_phone = isset($item[4]) ? $item[4] : '';
+                                $staff_level = isset($item[5]) ? $item[5] : '';
+                                $gender_name = isset($item[6]) ? $item[6] : '';
+                                $departmentName = isset($item[7]) ? $item[7] : '';
 
                                 $departmentSlug = Str::slug($departmentName);
 
