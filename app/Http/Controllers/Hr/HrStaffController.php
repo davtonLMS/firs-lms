@@ -387,10 +387,10 @@ class HrStaffController extends Controller
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
-                                        $phone_exist = User::where('phone',$staff_phone)->first();
+//                                        $phone_exist = User::where('phone',$staff_phone)->first();
 
-                                        if(!is_object($phone_exist))
-                                        {
+//                                        if(!is_object($phone_exist))
+//                                        {
                                             $password = uniqid();
                                             $user = new User();
                                             $user->company_id = $company->id;
@@ -431,7 +431,7 @@ class HrStaffController extends Controller
                                             SendEmail::dispatch($mail);
 
                                             $m++;
-                                        }
+//                                        }
                                     }
 
                                 }
