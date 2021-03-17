@@ -357,7 +357,7 @@ class HrStaffController extends Controller
                                 $lastname = isset($item[1]) ? $item[1] : '';
                                 $email   = isset($item[2]) ? $item[2] : '';
                                 $staff_id = isset($item[3]) ? $item[3] : '';
-                                $staff_phone = isset($item[4]) ? $item[4] : '';
+                                $staff_phone = isset($item[4]) ? $item[4] : uniqid().time();
                                 $staff_level = isset($item[5]) ? $item[5] : '';
                                 $gender_name = isset($item[6]) ? $item[6] : '';
                                 $departmentName = isset($item[7]) ? $item[7] : '';
