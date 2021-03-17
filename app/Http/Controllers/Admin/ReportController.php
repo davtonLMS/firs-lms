@@ -604,8 +604,8 @@ class ReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-            $this->data['mobile_percent'] = floor(($mobile_device_total * 100)/$device_total);
-            $this->data['desktop_percent'] = floor(($desktop_device_total * 100)/$device_total);
+            $this->data['mobile_percent'] = ceil(($mobile_device_total * 100)/$device_total);
+            $this->data['desktop_percent'] = ceil(($desktop_device_total * 100)/$device_total);
 
         }
 
