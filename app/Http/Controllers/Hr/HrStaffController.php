@@ -84,38 +84,42 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
-            if((count($_GET) > 0) && !isset($_GET['page'])) {
+            if(count($_GET) > 0) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
-                $this->data['staffs'] = User::where('company_id',$company->id)
-                    ->where('role_id',$staff_role_id)
-                    ->orderBy('id','desc')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
+                if(isset($_GET['sd'])){
+                    $this->data['staffs'] = User::where('company_id',$company->id)
+                        ->where('role_id',$staff_role_id)
+                        ->orderBy('id','desc')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
 
-                $this->data['company_courses'] = Course_company::where('company_id',$company->id)
-                    ->has('course')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->has('company')
-                    ->get();
-
-
-                $this->data['department'] = Department::where('company_id',$company->id)
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->get();
+                    $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+                        ->has('course')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->has('company')
+                        ->get();
 
 
+                    $this->data['department'] = Department::where('company_id',$company->id)
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->get();
 
-                $this->data['groups'] = Group::where('company_id',$company->id)
-                    ->orderBy('id','desc')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
 
-                $this->data['company_groups'] = Group::where('company_id',$company->id)
-                    ->orderBy('id','desc')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->get();
+
+                    $this->data['groups'] = Group::where('company_id',$company->id)
+                        ->orderBy('id','desc')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+
+                    $this->data['company_groups'] = Group::where('company_id',$company->id)
+                        ->orderBy('id','desc')
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->get();
+                }
+
+
 
             } else {
 
