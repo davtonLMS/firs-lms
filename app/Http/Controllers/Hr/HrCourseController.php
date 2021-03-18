@@ -1610,8 +1610,8 @@ class HrCourseController extends Controller
                         //send email
                         $mail = new Mail;
                         $mail->subject = 'Course Assignment';
-                        $mail->to = $staff->email;
-                        $user_name =  $staff->firstname.' '.$staff->lastname;
+                        $mail->to = $item->email;
+                        $user_name =  $item->firstname.' '.$item->lastname;
 
 
                         $msg = Emailcontent::getContent('add-course');
@@ -1621,9 +1621,6 @@ class HrCourseController extends Controller
                         $mail->save();
 
                         SendEmail::dispatch($mail);
-
-                        //control email
-//                        controlEmail($mail);
                     }
 
 
