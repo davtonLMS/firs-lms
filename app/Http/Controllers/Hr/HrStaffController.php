@@ -117,7 +117,30 @@ class HrStaffController extends Controller
 
                     $this->data['company_groups'] = Group::where('company_id',$company->id)
                         ->orderBy('id','desc')
-                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->get();
+                } else {
+                    $this->data['staffs'] = User::where('company_id',$company->id)
+                        ->where('role_id',$staff_role_id)
+                        ->orderBy('id','desc')
+                        ->paginate($this->page_count);
+
+                    $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+                        ->has('course')
+                        ->has('company')
+                        ->get();
+
+
+                    $this->data['department'] = Department::where('company_id',$company->id)
+                        ->get();
+
+
+
+                    $this->data['groups'] = Group::where('company_id',$company->id)
+                        ->orderBy('id','desc')
+                        ->paginate($this->page_count);
+
+                    $this->data['company_groups'] = Group::where('company_id',$company->id)
+                        ->orderBy('id','desc')
                         ->get();
                 }
 
