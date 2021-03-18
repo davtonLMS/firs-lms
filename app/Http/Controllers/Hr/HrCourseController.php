@@ -1601,6 +1601,7 @@ class HrCourseController extends Controller
                     $course_user->course_id = $course_id;
                     $course_user->company_id = $company->id;
                     $course_user->assigned_date = date('Y-m-d');
+                    $course_user->course_assignment_type_id = Course_assignment_type::getId('all-staff');
                     $course_user->department_id = $item->department_id;
                     $course_user->save();
 
