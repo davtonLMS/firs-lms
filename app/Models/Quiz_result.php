@@ -11,4 +11,16 @@ class Quiz_result extends Model
 
     protected $table = 'quiz_result';
 
+    public function company(){
+        return $this->belongsTo('App\Models\Company');
+    }
+
+    public function user(){
+        return $this->belongsTo('App\User');
+    }
+
+    public function quiz(){
+        return $this->belongsTo('App\Models\Quiz');
+    }
+
 }

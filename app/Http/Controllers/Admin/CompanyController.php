@@ -21,6 +21,7 @@ use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Learning_path;
 use App\Models\Mail;
+use App\Models\Quiz_result;
 use App\Models\Role;
 use App\Models\Status;
 use App\User;
@@ -219,8 +220,14 @@ class CompanyController extends Controller
     {
         try
         {
-            $this->data['title'] = 'Manage Company Reports';
+            $this->data['title'] = 'Manage Company Leaderboard';
 
+            $this->data['board'] = Quiz_result::where('company_id', $company_id)
+                ->has('company')
+                ->orderBy('percent','desc')
+                ->has('quiz')
+                ->has('user')
+                ->get();
             return view('admin.company.c_leaderboard')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);

@@ -62,6 +62,21 @@
                                         </tr>
                                     </thead>
                                     <tbody>
+                                    @foreach($board as $item)
+                                        <tr>
+                                            <td class="text-dark text-center">{{ $i }}</td>
+                                            <td class="text-dark">
+                                                @if(is_object($item->user))
+                                                    {{ $item->user->firstname.' '.$item->user->lastname }}
+                                                @endif
+                                            </td>
+                                            <td class="text-dark select-filter">{{ $item->percent }}</td>
+                                            <td class="text-dark select-filter">{{ $item->percent }}</td>
+                                            <td class="text-dark" style="min-width: 100px">Action</td>
+                                        </tr>
+
+                                        <?php $i++; ?>
+                                    @endforeach
                                     </tbody>
                                 </table>
 
