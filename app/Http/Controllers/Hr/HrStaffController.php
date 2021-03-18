@@ -85,10 +85,12 @@ class HrStaffController extends Controller
             }
 
             if(count($_GET) > 0) {
-                $fromDate = $_GET['sd'];
-                $toDate = $_GET['ed'];
 
-                if(isset($_GET['sd'])){
+
+                if(isset($_GET['sd']) && isset($_GET['ed'])){
+                    $fromDate = $_GET['sd'];
+                    $toDate = $_GET['ed'];
+
                     $this->data['staffs'] = User::where('company_id',$company->id)
                         ->where('role_id',$staff_role_id)
                         ->orderBy('id','desc')
