@@ -602,6 +602,11 @@ class SfCourseController extends Controller
             }
             $seconds_spent = (int)$dt->getTimestamp();
 
+            $totalObtainable = $total_mark_obtainable;
+            $totalScored = $user_score;
+
+            $percentScore = ($totalScored * 100) / $totalObtainable;
+
 
             $result = new Quiz_result();
             $result->course_id = $course->course_id;
@@ -610,6 +615,7 @@ class SfCourseController extends Controller
             $result->wrong = $total_mark_obtainable - $user_score;
             $result->score = $user_score;
             $result->total = $total_mark_obtainable;
+            $result->percent = $percentScore;
             $result->save();
     }
 
@@ -1043,6 +1049,11 @@ class SfCourseController extends Controller
 
             $result = new Quiz_result();
 
+            $totalObtainable = $request->input('score') + $request->input('wrong');
+            $totalScored = $request->input('score');
+
+            $percentScore = ($totalScored * 100) / $totalObtainable;
+
             $result->quiz_id = $request->input('quiz_id');
             $result->course_id = $course_id;
             $result->module_id = $request->input('module_id');
@@ -1050,10 +1061,11 @@ class SfCourseController extends Controller
             $result->company_id = Auth::user()->company_id;
             $result->department_id = Auth::user()->department_id;
             $result->user_id = Auth::id();
-            $result->correct = $request->input('score');
+            $result->correct = $totalScored;
             $result->wrong = $request->input('wrong');
-            $result->score = $request->input('score');
-            $result->total = $request->input('score') + $request->input('wrong');
+            $result->score = $totalScored;
+            $result->total = $totalObtainable;
+            $result->percent = $percentScore;
             $result->save();
 
             //get all course quizes
