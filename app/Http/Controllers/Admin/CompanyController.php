@@ -221,6 +221,7 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Company Leaderboard';
+            $this->data['company_id'] = $company_id;
 
             $this->data['board'] = Quiz_result::where('company_id', $company_id)
                 ->has('company')

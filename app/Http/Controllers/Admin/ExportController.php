@@ -14,6 +14,7 @@ use App\Models\Department;
 use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Learning_path;
+use App\Models\Quiz_result;
 use App\Models\Role;
 use App\Models\Webinar;
 use App\User;
@@ -99,6 +100,72 @@ class ExportController extends Controller
                     $status,
                     $location,
                     date('Y-m-d', strtotime($item->created_at))
+                ));
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function leaderboard($company_id)
+    {
+
+        $records = Quiz_result::where('company_id', $company_id)
+            ->has('company')
+            ->orderBy('percent','desc')
+            ->has('quiz')
+            ->has('user')
+            ->get();
+
+
+        $filename = 'companyLeaderboard.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Result',
+                'Trophy',
+            ));
+
+
+        $i=1;
+        foreach ($records as $item) {
+            $user = '';
+            if(is_object($item->user))
+            {
+                $user = $item->user->firstname.' '.$item->user->lastname;
+            }
+
+
+
+            fputcsv($output,
+                array(
+                    $i,
+                    $user,
+                    $item->percent,
+                    $item->percent,
                 ));
 
             $i++;
