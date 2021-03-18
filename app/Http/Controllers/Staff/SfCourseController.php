@@ -884,7 +884,6 @@ class SfCourseController extends Controller
                 $certificate_type = Certificate::where('slug','default')->first();
             }
 
-//            dd($certificate_type);
 
             return view($certificate_type->path)->with($this->data);
         } catch (\Exception $e){
@@ -915,6 +914,8 @@ class SfCourseController extends Controller
             $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
+            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->created_at));
+
 
             if(is_object($company->certificate)){
                 $certificate_type = $company->certificate;
