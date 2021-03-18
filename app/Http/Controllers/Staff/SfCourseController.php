@@ -874,6 +874,7 @@ class SfCourseController extends Controller
 
             //check if course has already been saved
             $this->data['course'] =  $course = $course_user->course;
+            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->created_at));
 
             $this->data['company'] = $company = $course_user->company;
 
@@ -882,6 +883,8 @@ class SfCourseController extends Controller
             } else {
                 $certificate_type = Certificate::where('slug','default')->first();
             }
+
+//            dd($certificate_type);
 
             return view($certificate_type->path)->with($this->data);
         } catch (\Exception $e){

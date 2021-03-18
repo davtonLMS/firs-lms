@@ -3,7 +3,7 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=8">
 		<title>Certificate</title>
-		<meta name="generator" content="BCL easyConverter SDK 5.0.140">
+		<meta name="" content="">
 		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Roboto&family=Sansita+Swashed&display=swap" rel="stylesheet">
 
 		<style type="text/css">
@@ -63,6 +63,7 @@
 				font-size: 50px;
 				margin-top: 50px;
 				letter-spacing: 1px;
+				text-transform: capitalize;
 			}
 			.w4 {
 			  	color: #746F8B;
@@ -89,13 +90,16 @@
 				font-size: 20px;
 				margin: 10px;
 			}
-			.logo1{
-				max-width: 200px;
-				margin-right: 20px;
+			.d{
+				display: flex;
+			    justify-content: center;
+			    gap: 100px;
+			    margin-top: 20px;
+			    align-items: center;
 			}
-			.logo2{
-				max-width: 100px;
-				margin-left: 20px;
+			.d img{
+				max-height: 60px;
+				max-width: 200px;
 			}
 		</style>
 	</head>
@@ -111,11 +115,19 @@
 			<p class="w1"><span>OF ACHIEVEMENT</span></p>
 			<p class="w2">THE CERTIFICATE IS PROUDLY PRESENTED TO</p>
 			<p class="w3">{{ $user->firstname.' '.$user->lastname }}</p>
-			<p class="w4">This is to Certify that the above named has completed the {{ $course->name }} training/course.</p>
-            <p class="w5">{{ $company->name }}</p>
-			<p class="sep"></p>
-			<p class="w6"></p>
-			<div style="display: flex;justify-content: center;align-items: center;">
+			<p class="w4">This is to Certify that the above name has completed the {{ $course->name }} training/course</p>
+			<div class="d">
+				<div>
+					<p class="w5">{{ $completed_date }}</p>
+					<p class="sep"></p>
+				</div>
+				<div>
+					<p class="w5">{{ $company->name }}</p>
+					<p class="sep"></p>
+				</div>
+			</div>
+			<p class="w6">&</p>
+			<div class="d" style="gap:40px;">
 				<img src="{{ asset('certs/dav.png') }}" class="logo1">
 				<img src="{{ asset($company->logo) }}" class="logo2">
 			</div>
