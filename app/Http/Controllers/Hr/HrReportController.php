@@ -242,7 +242,7 @@ class HrReportController extends Controller
 
         $fromDate = $getData['fromDate'];
         $toDate = $getData['toDate'];
-        $department_id = $getData['did'];
+        $department_id = isset($getData['did']) ? $getData['did'] : '';
         $course_id = $getData['cid'];
 
         $this->data['completed_courses'] = Course_user::where('company_id',$company->id)
