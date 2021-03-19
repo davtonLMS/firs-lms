@@ -31,6 +31,7 @@ class SfDashboardController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['pagename'] = 'dashboard';
     }
 
     /**
@@ -46,6 +47,7 @@ class SfDashboardController extends Controller
 
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
+            $this->data['pagename'] = 'dashboard';
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
             $this->data['staff_count'] = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->count();
@@ -90,6 +92,7 @@ class SfDashboardController extends Controller
 
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
+            $this->data['pagename'] = 'setting';
 
             $this->data['staff_count'] = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->count();
             $this->data['course_count'] = Course_user::where('company_id',$company->id)->count();
@@ -108,6 +111,7 @@ class SfDashboardController extends Controller
         try {
 
             $this->data['user'] = $user = User::find(Auth::id());
+            $this->data['pagename'] = 'setting';
 
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
@@ -172,6 +176,7 @@ class SfDashboardController extends Controller
         $this->data['title'] = 'Email Notifications';
 
         $this->data['company'] = $company = $request->tenant;
+        $this->data['pagename'] = 'setting';
 
         $this->data['emails'] = Email_notification::all();
         $em_toArray = Email_notification::get()->pluck('id')->toArray();

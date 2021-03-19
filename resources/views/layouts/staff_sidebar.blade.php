@@ -5,25 +5,25 @@
         </button>
     </div>
 
+    <?php if(!isset($pagename)){ $pagename = ''; } ?>
+
 
     <ul class="list-unstyled components">
-{{--        <p class="text-dark text-left ml-4 mb-2 font-35">Hi Adeyemi Inc. </p>--}}
-{{--        <p class="text-dull text-left ml-4 my-2 font-14 font-weight-light">Welcome to Davtonlearn.</p>--}}
 
-        <li class="active">
+        <li class="<?php echo setActivePage($pagename,'dashboard'); ?>">
             <a href="{{ url('sf/dashboard') }}">
                 <img src="{{ asset('staff/img/dashboard.png') }}" alt="Dashboard" class="mb-1 mr-3 img-fluid" width="15" /> Dashboard
             </a>
 
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'course'); ?>">
             <a href="{{ url('sf/course') }}">
                 <img src="{{ asset('staff/img/courses.png') }}" alt="department" class="mb-1 mr-3 img-fluid" width="15" /> Courses
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'report'); ?>">
             <a href="{{ url('sf/report') }}">
                 <img src="{{ asset('staff/img/reports.png') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Reports
             </a>
@@ -31,19 +31,13 @@
 
         <p class="text-dull text-left ml-4 my-2 font-12">Communications</p>
 
-{{--        <li>--}}
-{{--            <a href="staff_message.html">--}}
-{{--                <img src="{{ asset('staff/img/communication.png') }}" alt="Message" class="mb-1 mr-3 img-fluid" width="15" /> Message--}}
-{{--            </a>--}}
-{{--        </li>--}}
-
-        <li>
+        <li class="<?php echo setActivePage($pagename,'community'); ?>" >
             <a href="{{ url('sf/community') }}">
                 <img src="{{ asset('staff/img/blog.png') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Community
             </a>
         </li>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'webinar'); ?>" >
             <a href="{{ url('sf/webinar') }}">
                 <img src="{{ asset('staff/img/blog.png') }}" alt="Webinar" class="mb-1 mr-3 img-fluid" width="15" /> Webinar
             </a>
@@ -51,7 +45,7 @@
 
         <p class="text-dull text-left ml-4 my-2 font-12">Account Management</p>
 
-        <li>
+        <li class="<?php echo setActivePage($pagename,'setting'); ?>" >
             <a href="{{ url('sf/setting') }}">
                 <img src="{{ asset('staff/img/Settings.png') }}" alt="Admin" class="mb-1 mr-3 img-fluid" width="15" /> Settings
             </a>

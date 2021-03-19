@@ -24,6 +24,7 @@ class SfWebinarController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['pagename'] = 'webinar';
     }
 
     /**

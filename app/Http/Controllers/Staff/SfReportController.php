@@ -27,6 +27,7 @@ class SfReportController extends Controller
     public function __construct()
     {
         $this->data['i'] = setRow($this->page_count);
+        $this->data['pagename'] = 'report';
     }
 
     /**
@@ -248,6 +249,8 @@ class SfReportController extends Controller
                     $this->data['avg_procrastination'] = floor($sumProcrastination / $total);
                 }
             }
+
+            $this->data['pagename'] = 'report';
 
             return view('staff.report.sf_report')->with($this->data);
         } catch (\Exception $e){
