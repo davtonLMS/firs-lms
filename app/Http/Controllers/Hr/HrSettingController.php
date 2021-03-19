@@ -10,6 +10,8 @@ use App\Models\Access_user;
 use App\Models\Card;
 use App\Models\Country;
 use App\Models\Coursedev;
+use App\Models\Email_notification;
+use App\Models\Email_notification_user;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Plan;
@@ -144,6 +146,44 @@ class HrSettingController extends Controller
             throw new PageException($e);
         }
 
+    }
+
+    public function emailnotification(Request $request)
+    {
+        $this->data['title'] = 'Email Notifications';
+
+        $this->data['company'] = $company = $request->tenant;
+        $this->data['pagename'] = 'setting';
+
+        $this->data['emails'] = Email_notification::all();
+        $em_toArray = Email_notification::get()->pluck('id')->toArray();
+        $this->data['user_emails'] = Email_notification_user::where('user_id',Auth::id())->get()->pluck('email_notification_id')->toArray();
+
+        if(isset($_POST) && !empty($_POST))
+        {
+
+            //delete the existing records
+            Email_notification_user::where('user_id',Auth::id())->delete();
+
+            $email_notification_ids = $request->input('email_notification_ids');
+
+            //get array difference
+            $array_diff= array_diff($em_toArray, $email_notification_ids);
+
+            foreach ($array_diff as $id)
+            {
+                //save to db
+                $email_notification_user = new Email_notification_user();
+                $email_notification_user->user_id = Auth::id();
+                $email_notification_user->email_notification_id = $id;
+                $email_notification_user->save();
+            }
+
+            return redirect('hr/emailnotification')->with('success','email settings saved');
+
+        }
+
+        return view('hr.dashboard.hr_email_notification')->with($this->data);
     }
 
     public function courseCards(Request $request, $domain, $course_id)
@@ -456,10 +496,7 @@ class HrSettingController extends Controller
 
             $company->color = $request->input('company_color');
             $company->design = $request->input('page_design');
-//            $company->headline = $request->input('headline');
-//            $company->body = $request->input('body');
             $company->certificate_id = $request->input('certificate_type');
-//            $company->employee_count = $request->input('employee_count');
 
                 if ($request->hasFile('logo')) {
                     if ($request->file('logo')->isValid()) {

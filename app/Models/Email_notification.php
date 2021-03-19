@@ -17,5 +17,9 @@ class Email_notification extends Model implements Auditable {
         parent::__construct();
     }
 
+    public static function getId($slug){
+        return DB::table('email_notification')->where('slug',$slug)->pluck('id')->first();
+    }
+
 
 }

@@ -125,9 +125,6 @@ class StaffController extends Controller
                 return back();
             }
 
-
-//            $this->data['company'] = $company = $request->tenant;
-
             $email = $request->input('email');
             $firstname = $request->input('firstname');
             $lastname = $request->input('lastname');
@@ -140,11 +137,6 @@ class StaffController extends Controller
             //check if email exists in database
             $user = User::where('email',$email)->first();
 
-//            if(is_object($user_exist)){
-//                session(['error'=>'email exists, please use another!']);
-//                return back();
-//            } else {
-                //check if phone exists in database
                 $phone_exist = User::where('phone',$staff_phone)
                     ->where('id','!=', $user->id)
                     ->first();
@@ -165,34 +157,7 @@ class StaffController extends Controller
                 $user->stafflevel = $staff_level;
                 $user->save();
 
-
-                //send email
-//                $mail = new Mail;
-//                $mail->subject = 'Welcome to '.getConfig('app.name');
-//                $mail->to = $email;
-//                $user_name =  $user->firstname.' '.$user->lastname;
-//
-//                $url = 'http://' . $domain . '.' .config('app.domain');
-//
-//                $msg = Emailcontent::getContent('welcome-staff');
-//                $msg = str_replace('{{name}}', $user_name, $msg);
-//                $msg = str_replace('{{url}}', $url, $msg);
-//                $msg = str_replace('{{email}}', $email, $msg);
-//                if(is_object($user_exist)){
-//                    $msg = str_replace('{{password}}', "Use your existing password", $msg);
-//                } else {
-//                    $msg = str_replace('{{password}}', $password, $msg);
-//                }
-//                $mail->content = $msg;
-//                $mail->save();
-//
-//                SendEmail::dispatch($mail);
-
-                session(['success'=>'Staff saved!']);
-//            }
-
-
-            return back();
+            return back()->with('success','Staff saved!');
         } catch (\Exception $e){
             throw new PageException($e);
         }

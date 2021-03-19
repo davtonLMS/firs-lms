@@ -2,6 +2,8 @@
 
 namespace App\Jobs;
 
+use App\Models\Email_notification;
+use App\Models\Email_notification_user;
 use Illuminate\Bus\Queueable;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
@@ -44,10 +46,23 @@ class SendEmail implements ShouldQueue
         $emaildata['subject'] = $mailer->subject;
         $emaildata['msg'] = $mailer->content;
 
-        Mail::to($mailer->to)->send(new GeneralMail($emaildata));
+        //get email notification status
+        $emailNotificationUser = Email_notification_user::where('user_id',$mailer->user_id)
+            ->where('email_notification_id', $mailer->email_notification_id)
+            ->first();
 
-        $this->mail->status = 1;
-        $this->mail->save();
+        if(is_object($emailNotificationUser))
+        {
+            $this->mail->status = 2;
+            $this->mail->save();
+        } else {
+            Mail::to($mailer->to)->send(new GeneralMail($emaildata));
+
+            $this->mail->status = 1;
+            $this->mail->save();
+        }
+
+
 
     }
 }

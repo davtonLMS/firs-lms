@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\CreateWebinarZoom;
 use App\Jobs\SendEmail;
 use App\Models\Category;
+use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Role;
@@ -174,6 +175,10 @@ class HrWebinarController extends Controller
 
                 $webinar->save();
 
+                $email_notification = Email_notification::getId('assign-webinar');
+                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+
                 if($webinar)
                 {
                     //map staffs to webinar
@@ -211,6 +216,8 @@ class HrWebinarController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';
                         $mail->to = $staff->email;
+                        $mail->user_id = $staff->id;
+                        $mail->email_notification_id = $email_notification_id;
                         $mail->content = $msg;
                         $mail->save();
 
@@ -221,8 +228,7 @@ class HrWebinarController extends Controller
                 }
 
             } else {
-                session(['success'=>'Webinar Exists!']);
-                return redirect('hr/webinar');
+                return redirect('hr/webinar')->with('success','Webinar Exists!');
             }
 
         } catch (\Exception $e){

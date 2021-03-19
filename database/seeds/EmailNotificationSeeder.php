@@ -17,15 +17,15 @@ class EmailNotificationSeeder extends Seeder
     public function run()
     {
 
-        $name = 'Onboard';
-        $slug = 'onboard';
-        $exist = Email_notification::where('slug',$slug)->first();
-        if(!is_object($exist)){
-            $access = new Email_notification();
-            $access->name = $name;
-            $access->slug = $slug;
-            $access->save();
-        }
+//        $name = 'Onboard';
+//        $slug = 'onboard';
+//        $exist = Email_notification::where('slug',$slug)->first();
+//        if(!is_object($exist)){
+//            $access = new Email_notification();
+//            $access->name = $name;
+//            $access->slug = $slug;
+//            $access->save();
+//        }
 
         $name = 'Assign Course';
         $slug = 'assign-course';

@@ -30,7 +30,7 @@ class GeneralMail extends Mailable
      */
     public function build()
     {
-
+        //get user
         if(isset($this->data['attachedfile'])){
             return $this->view('emails.default')
                 ->attach($this->data['attachedfile'])
@@ -41,5 +41,6 @@ class GeneralMail extends Mailable
                 ->subject($this->data['subject'])
                 ->with([ 'msg' => $this->data['msg']]);
         }
+
     }
 }

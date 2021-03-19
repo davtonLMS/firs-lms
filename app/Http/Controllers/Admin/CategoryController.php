@@ -58,99 +58,91 @@ class CategoryController extends Controller
         }
     }
 
-    public function add(Request $request)
-    {
-        try
-        {
-            $this->data['title'] = 'Add Course';
+//    public function add(Request $request)
+//    {
+//        try
+//        {
+//            $this->data['title'] = 'Add Course';
+//
+//            $this->data['courses'] = Course::orderBy('id','desc')->paginate($this->page_count);
+//            $this->data['category'] = Category::where('group','course')->get();
+//
+//
+//
+//            if(isset($_POST) && !empty($_POST))
+//            {
+//                //add company
+//                $name = $request->input('name');
+////                $slug = Str::slug($name);
+//                $email = $request->input('email');
+//                $phone = $request->input('phone');
+//                $domain = $request->input('domain');
+//
+//                $is_exist = Company::where('domain',$domain)->first();
+//
+//                if(is_object($is_exist))
+//                {
+//                    session(['error'=>'Company exist']);
+//                    return redirect('company');
+//                } else {
+//                    //insert company
+//                    $company = new Company();
+//
+//                    $company->name = $name;
+//                    $company->slug = Str::slug($name);
+//                    $company->email = $email;
+//                    $company->phone = $phone;
+//                    $company->domain = $domain;
+//                    $company->save();
+//
+//                    if($company){
+//                        //create hr account on user
+//                        $password = config('app.password');
+//                        $user = new User();
+//                        $user->email = $email;
+//                        $user->phone = $phone;
+//                        $user->company_id = $company->id;
+//                        $user->password = Hash::make($password);
+//                        $user->email_verified_at = date('Y-m-d');
+//                        $user->save();
+//
+//                        $full_domain = 'https://' . $domain . '.' . config('app.domain');
+//
+//                        $msg = Emailcontent::getContent('welcome-hr');
+//                        $msg = str_replace('{{company}}', $name, $msg);
+//                        $msg = str_replace('{{domain}}', $full_domain, $msg);
+//
+//                        $mail = new Mail;
+//                        $mail->subject = 'Welcome to '.config('app.name');
+//                        $mail->to = $email;
+//                        $mail->content = $msg;
+//                        $mail->save();
+//
+//                        SendEmail::dispatch($mail);
+//
+//                        session(['success'=>'Company Created successfully!']);
+//                        return redirect('company');
+//                    }
+//                }
+//
+//            }
+//
+//            return view('admin.course.add_course')->with($this->data);
+//        } catch (\Exception $e){
+//            throw new PageException($e);
+//        }
+//    }
 
-            $this->data['courses'] = Course::orderBy('id','desc')->paginate($this->page_count);
-            $this->data['category'] = Category::where('group','course')->get();
-
-
-
-            if(isset($_POST) && !empty($_POST))
-            {
-                //add company
-                $name = $request->input('name');
-//                $slug = Str::slug($name);
-                $email = $request->input('email');
-                $phone = $request->input('phone');
-                $domain = $request->input('domain');
-
-                $is_exist = Company::where('domain',$domain)->first();
-
-                if(is_object($is_exist))
-                {
-                    session(['error'=>'Company exist']);
-                    return redirect('company');
-                } else {
-                    //insert company
-                    $company = new Company();
-
-                    $company->name = $name;
-                    $company->slug = Str::slug($name);
-                    $company->email = $email;
-                    $company->phone = $phone;
-                    $company->domain = $domain;
-                    $company->save();
-
-                    if($company){
-                        //create hr account on user
-                        $password = config('app.password');
-                        $user = new User();
-                        $user->email = $email;
-                        $user->phone = $phone;
-                        $user->company_id = $company->id;
-                        $user->password = Hash::make($password);
-                        $user->email_verified_at = date('Y-m-d');
-                        $user->save();
-
-                        //attach user to company
-//                        $company_staff = new CompanyStaff();
-//                        $company_staff->user_id = $user->id;
-//                        $company_staff->company_id = $company->id;
-//                        $company_staff->save();
-
-                        $full_domain = 'https://' . $domain . '.' . config('app.domain');
-
-
-
-                        $msg = Emailcontent::getContent('welcome-hr');
-                        $msg = str_replace('{{company}}', $name, $msg);
-                        $msg = str_replace('{{domain}}', $full_domain, $msg);
-
-                        $mail = new Mail;
-                        $mail->subject = 'Welcome to '.config('app.name');
-                        $mail->to = $email;
-                        $mail->content = $msg;
-                        $mail->save();
-
-                        SendEmail::dispatch($mail);
-
-                        session(['success'=>'Company Created successfully!']);
-                        return redirect('company');
-                    }
-                }
-
-            }
-
-            return view('admin.course.add_course')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
-    }
-
-    public function library(Request $request)
-    {
-        try
-        {
-            $this->data['title'] = 'Manage Company Reports';
-
-            return view('admin.course.library')->with($this->data);
-        } catch (\Exception $e){
-            throw new PageException($e);
-        }
-    }
+//    public function library(Request $request)
+//    {
+//        try
+//        {
+//            $this->data['title'] = 'Manage Company Reports';
+//
+//            return view('admin.course.library')->with($this->data);
+//        } catch (\Exception $e){
+//            throw new PageException($e);
+//        }
+//    }
 
 }

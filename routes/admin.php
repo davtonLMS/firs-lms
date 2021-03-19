@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminAccessController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\CommunityController;
 use App\Http\Controllers\Admin\CompanyController;
@@ -181,7 +182,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::post('addquiz/batch/{id}',  [QuizController::class, 'uploadBatchQuiz']);
 
 
-    Route::post('category/course/add', 'CategoryController@addCourse');
+    Route::post('category/course/add', [CategoryController::class,'addCourse']);
 
     //WEBINAR
     Route::get('webinar', [WebinarController::class,'index']);

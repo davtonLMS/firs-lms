@@ -15,6 +15,7 @@ use App\Models\Company;
 use App\Models\Content;
 use App\Models\Course;
 use App\Models\Department;
+use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Quiz;
@@ -224,6 +225,9 @@ class WebinarController extends Controller
                             ->get();
                     }
 
+                    $email_notification = Email_notification::getId('assign-webinar');
+                    $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
                     foreach ($all_hrs as $item_hr)
                     {
                         $webinar_hr = new Webinar_hr();
@@ -241,6 +245,8 @@ class WebinarController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';
                         $mail->to = $item_hr->email;
+                        $mail->user_id = $item_hr->id;
+                        $mail->email_notification_id = $email_notification_id;
                         $mail->content = $msg;
                         $mail->save();
 
@@ -252,8 +258,7 @@ class WebinarController extends Controller
                         switch ($medium){
                             case 'zoom':
                                 CreateWebinarZoom::dispatch($webinar);
-                                session(['success'=>'Webinar Created']);
-                                return redirect('webinar');
+                                return redirect('webinar')->with('success','Webinar Created');
                                 break;
 
                             case 'microsoft-team':
@@ -266,8 +271,7 @@ class WebinarController extends Controller
                 }
 
             } else {
-                session(['success'=>'Webinar Exists!']);
-                return redirect('webinar');
+                return redirect('webinar')->with('success','Webinar Exists!');
             }
 
         } catch (\Exception $e){

@@ -844,24 +844,6 @@ class PaymentController extends Controller
         $subscription = $transaction->subscription;
         $company = $transaction->company;
 
-        //send mail to user
-//        $msg = Emailcontent::getContent('new-subscription');
-//        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
-//        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
-//        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
-//        $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
-//        $msg = str_replace('{{enddate}}', $enddate, $msg);
-//
-//
-//        $mail = new Mail;
-//        $mail->subject = 'New Subscription';
-//        $mail->to = $user->email;
-//        $mail->content =  $msg;
-//        $mail->save();
-//        SendEmail::dispatch($mail);
-
-
-
         //send mail to admin
         $msg = Emailcontent::getContent('new-subscription-admin');
         $msg = str_replace('{{company}}', $company->name ?? '', $msg);
@@ -895,48 +877,6 @@ class PaymentController extends Controller
         $assign->license_count = $transaction->staff_count;
         $assign->course_id = $transaction->course_id;
         $assign->save();
-
-
-        //update subscription
-//        $transaction->subscription_id = $subscription->id;
-//        $transaction->save();
-
-
-        //send mail to user
-//        $msg = Emailcontent::getContent('new-subscription');
-//        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
-//        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
-//        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
-//        $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
-//        $msg = str_replace('{{enddate}}', $enddate, $msg);
-//
-
-//        $mail = new Mail;
-//        $mail->subject = 'New Subscription';
-//        $mail->to = $user->email;
-//        $mail->content =  $msg;
-//        $mail->save();
-//        SendEmail::dispatch($mail);
-
-
-
-        //send mail to admin
-//        $msg = Emailcontent::getContent('new-subscription-admin');
-//        $msg = str_replace('{{company}}', $company->name ?? '', $msg);
-//        $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
-//        $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
-//        $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
-//        $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
-//        $msg = str_replace('{{enddate}}', $enddate, $msg);
-//
-//
-//        $mail = new Mail;
-//        $mail->subject = 'New Subscription';
-//        $mail->to = Setting::getValue('admin_email');
-//        $mail->content =  $msg;
-//        $mail->save();
-//        SendEmail::dispatch($mail);
-
 
         //UPDATE TRANSACTION TABLE
         $transaction->course_company_id = $assign->id;

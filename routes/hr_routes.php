@@ -142,6 +142,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::get('hr/billing',  [HrSettingController::class, 'billing']);
     Route::post('hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling']);
     Route::get('hr/billing/cards',  [HrSettingController::class, 'cards']);
+    Route::any('hr/emailnotification', [HrSettingController::class,'emailnotification']);
     Route::any('hr/setting',  [HrSettingController::class, 'setting']);
     Route::get('hr/company/profile',  [HrSettingController::class, 'companyProfileView']);
     Route::post('hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->middleware('check_subscription');

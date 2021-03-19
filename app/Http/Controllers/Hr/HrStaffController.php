@@ -18,6 +18,7 @@ use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Course_group;
 use App\Models\Department;
+use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Group;
@@ -713,6 +714,10 @@ class HrStaffController extends Controller
                 $staff = User::find($user_id);
                 $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
 
+
+                $email_notification = Email_notification::getId('add-group');
+                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
                 if(!is_object($is_exist))
                 {
                     $groupStaff = new Group_staff();
@@ -726,6 +731,8 @@ class HrStaffController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'Learning Group';
                         $mail->to = $staff->email;
+                        $mail->user_id = $staff->email;
+                        $mail->email_notification_id = $email_notification_id;
                         $user_name =  $staff->firstname.' '.$staff->lastname;
 
 

@@ -14,6 +14,7 @@ use App\Models\Course_request;
 use App\Models\Course_type;
 use App\Models\Course_user;
 use App\Models\Course_view;
+use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Learning_path;
@@ -1445,8 +1446,7 @@ class HrCourseController extends Controller
                 ->first();
 
             if(is_object($is_exist)){
-                session(['error'=>'Staff already attached to course!']);
-                return back();
+                return back()->with('error','Staff already attached to course!');
             }
 
             $staff = User::find($user_id);
@@ -1460,12 +1460,17 @@ class HrCourseController extends Controller
             $course_user->department_id = $staff->department_id;
             $course_user->save();
 
+            $email_notification = Email_notification::getId('assign-course');
+
+
             if($course_user){
 
                 //send email
                 $mail = new Mail;
                 $mail->subject = 'Course Assignment';
                 $mail->to = $staff->email;
+                $mail->user_id = $staff->id;
+                $mail->email_notification_id = $email_notification->id;
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
 
@@ -1476,9 +1481,6 @@ class HrCourseController extends Controller
                 $mail->save();
 
                 SendEmail::dispatch($mail);
-
-                //control email
-//                controlEmail($mail);
 
                 session(['success'=>'Staff attached to course']);
             }
@@ -1587,6 +1589,9 @@ class HrCourseController extends Controller
                 ->get();
 
             $course = Course::find($course_id);
+            $email_notification = Email_notification::getId('assign-course');
+
+            $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
             foreach ($staff as $item){
                 //check if user is assigned
@@ -1613,6 +1618,8 @@ class HrCourseController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'Course Assignment';
                         $mail->to = $item->email;
+                        $mail->user_id = $item->id;
+                        $mail->email_notification_id = $email_notification_id;
                         $user_name =  $item->firstname.' '.$item->lastname;
 
 
@@ -1739,6 +1746,10 @@ class HrCourseController extends Controller
                 $courses = $request->input('course_ids');
                 $level_id = $request->input('level_id');
 
+                $email_notification = Email_notification::getId('add-group');
+                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+
                 if(is_array($courses))
                 {
                     foreach ($courses as $course_id){
@@ -1767,6 +1778,8 @@ class HrCourseController extends Controller
                                 $mail = new Mail;
                                 $mail->subject = 'Learning Path Course Assignment';
                                 $mail->to = $userStaff->email;
+                                $mail->user_id = $userStaff->id;
+                                $mail->email_notification_id = $email_notification_id;
                                 $user_name =  $userStaff->firstname.' '.$userStaff->lastname;
 
                                 $msg = Emailcontent::getContent('add-path-course');
@@ -1888,6 +1901,10 @@ class HrCourseController extends Controller
                 return back();
             }
 
+            $email_notification = Email_notification::getId('learning-path');
+            $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+
 
             $group_staff = new Learning_path_staff();
             $group_staff->company_id = $company->id;
@@ -1902,6 +1919,8 @@ class HrCourseController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Learning Path Assignment';
                 $mail->to = $staff->email;
+                $mail->user_id = $staff->id;
+                $mail->email_notification_id = $email_notification_id;
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
                 $msg = Emailcontent::getContent('add-path');
@@ -1911,9 +1930,6 @@ class HrCourseController extends Controller
                 $mail->save();
 
                 SendEmail::dispatch($mail);
-
-                //control email
-//                controlEmail($mail);
 
                 session(['success'=>'Staff added to learning path']);
             } else {
