@@ -1592,6 +1592,7 @@ class HrCourseController extends Controller
                 //check if user is assigned
                 $user_id = $item->id;
                 $is_exist = Course_user::where('user_id',$user_id)
+                    ->where('course_id',$course->id)
                     ->where('company_id',$company->id)
                     ->first();
 
@@ -1628,7 +1629,7 @@ class HrCourseController extends Controller
                 }
             }
 
-            session(['success'=>'Course assigned to all staffs!']);
+            session(['success'=>'Course assigned to all staff!']);
             return back();
 
         } catch (\Exception $e){
