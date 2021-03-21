@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/star.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/tracking.css') }}">
-    <link rel="stylesheet" href="{{ asset('staff/css/dataTables.bootstrap4.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
 
     <!-- Font Awesome JS -->
     <script defer src="{{ asset('staff/js/solid.js') }}"></script>
@@ -91,17 +91,19 @@
 
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
-<script src="{{ asset('staff/js/jquery.min.js') }}"></script>
+<script src="{{ asset('hr/js/jquery.min.js') }}"></script>
+<script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
 <!-- Popper.JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
 <!-- Bootstrap JS -->
-<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
-<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>
-<script src="{{ asset('staff/js/utility.js') }}"></script>
-<script type="text/javascript" src="{{ asset('staff/js/jquery.dataTables.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('staff/js/dataTables.select.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('staff/js/dataTables.bootstrap4.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('staff/js/bootstrap-datepicker.js') }}"></script>
+<script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
+
+{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
+{{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
+<script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
@@ -109,7 +111,7 @@
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
-<script src="{{ asset('staff/js/utility.js') }}"></script>
+<script src="{{ asset('hr/js/utility.js') }}"></script>
 <script>
     $(document).ready( function () {
         $(".view").attr('disabled','disabled');
