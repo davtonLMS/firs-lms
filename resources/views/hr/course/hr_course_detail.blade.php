@@ -16,7 +16,7 @@
                     <div class="col-md-12">
                         <div class="d-flex">
                             <div class="col px-0 my-3">
-                                <a href="{{ url('hr/courses') }}" class="text-grey" class="font-13">
+                                <a href="{{ url()->previous() }}" class="text-grey" class="font-13">
                                     <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back
                                 </a>
                             </div>
