@@ -100,26 +100,39 @@
 
         <!-- jQuery CDN - Slim version (=without AJAX) -->
         <script src="{{ asset('hr/js/jquery.min.js') }}" ></script>
-        <!-- Popper.JS -->
         <script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}"  ></script>
-        <!-- Bootstrap JS -->
         <script src="{{ asset('hr/js/bootstrap.min.js') }}" ></script>
 
     <script src="{{ asset('hr/js/bootstrap-tour-standalone.min.js') }}"></script>
+
 
         <script src="{{ asset('hr/js/dropzone.js') }}" ></script>
         <script src="{{ asset('hr/js/intlTelInput.js') }}" ></script>
         @include('community.utilityjs')
         @include('community.modaluploaderjs')
     <script src="{{ asset('hr/js/intlTelInput.js') }}" ></script>
-{{--        <script src="{{ asset('hr/js/utility.js') }}" ></script>--}}
-{{--        <script src="{{ asset('hr/js/modal-uploader.js') }}" ></script>--}}
 
         <script src="{{ asset('hr/js/select2.min.js') }}" ></script>
         <script src="{{ asset('hr/js/jquery.redirect.js') }}" ></script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.8.2/js/lightbox.min.js" ></script>
         <script src="{{ asset('hr/js/emojionearea.js') }}" ></script>
+
+
+<script>
+    $(document).ready(function () {
+        console.log('set')
+        $('.navbar-toggler').on('click', function () {
+            $('#sidebar').toggleClass('active');
+            $('body').toggleClass('no-scroll');
+        });
+        $('#sidebarCollapse-1').on('click', function () {
+            $('#sidebar').toggleClass('active');
+            $('#navbar').addClass('d-block');
+        });
+    });
+</script>
+
 
     </body>
 

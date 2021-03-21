@@ -125,15 +125,8 @@
 
 </div>
 
-
-<!-- jQuery CDN - Slim version (=without AJAX) -->
-
 <script src="{{ asset('hr/js/jquery.min.js') }}"></script>
 <script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
-<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script> -->
-
-
-<!-- Bootstrap JS -->
 <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 
 <script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
