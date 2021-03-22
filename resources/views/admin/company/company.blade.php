@@ -126,6 +126,9 @@
                                                 @else
                                                     <a class="dropdown-item font-12" href="{{ url('company/disable/'.$com->id) }}" onclick="return confirm('Are you sure')">Disable</a>
                                                 @endif
+
+                                                <a class="dropdown-item font-12" href="{{ url('delete/company/'.$com->id) }}" onclick="return confirm('Are you sure you want to delete?')">Delete</a>
+
                                             </div>
                                         </td>
                                     </tr>
