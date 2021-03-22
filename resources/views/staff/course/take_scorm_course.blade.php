@@ -18,7 +18,25 @@
                     <div class="col px-0">
                         <p class="text-dark text-uppercase font-13">
                             <a href="{{ url('sf/course') }}">
-                                <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back</a></p>
+                                <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back
+                            </a>
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex">
+                    <div class="col px-0">
+                        <p class="text-dark font-13">
+{{--                            <a href="{{ url('sf/course') }}">--}}
+{{--                                <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Click To Finish Course--}}
+{{--                            </a>--}}
+
+                            <a class="btn btn-green"
+                               onclick="return confirm('Clicking this button means you have completed this course')"
+                               href="{{ url('sf/course/complete/'.$course->slug) }}">
+                                <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
+                            </a>
+
+                        </p>
                     </div>
                 </div>
 
@@ -48,13 +66,13 @@
 
                         <div class="@if(isset($module_page) && $module_page == true) col-md-9 @else col-md-12 @endif">
                             <div class="px-1 mt-3">
-                                <div class="" style="float: right">
-                                    <a class="btn btn-green"
-                                       onclick="return confirm('Clicking this button means you have completed this course')"
-                                       href="{{ url('sf/course/complete/'.$course->slug) }}">
-                                        <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>
-                                    </a>
-                                </div>
+{{--                                <div class="" style="float: right">--}}
+{{--                                    <a class="btn btn-green"--}}
+{{--                                       onclick="return confirm('Clicking this button means you have completed this course')"--}}
+{{--                                       href="{{ url('sf/course/complete/'.$course->slug) }}">--}}
+{{--                                        <h6 class="my-0 font-weight-light font-14">Click To Finish Course</h6>--}}
+{{--                                    </a>--}}
+{{--                                </div>--}}
                                 <div class="player-wrapper" style="position: relative;">
 
                                     <a href="#" id="toggle_fullscreen" style="position: absolute;width: 100%;top: 11px;">
