@@ -19,7 +19,7 @@ private static $installed = array (
     'aliases' => 
     array (
     ),
-    'reference' => '0ba4d0bdd4913600b536737ab746ddd92ef230f5',
+    'reference' => '1b5cadf8485cbfec0df7b616089b380142e72b1d',
     'name' => 'laravel/laravel',
   ),
   'versions' => 
@@ -41,6 +41,15 @@ private static $installed = array (
       array (
       ),
       'reference' => '1903ab84171072b6bff8d98eb58d38b2c9aaf645',
+    ),
+    'biscolab/laravel-recaptcha' => 
+    array (
+      'pretty_version' => '5.0.1',
+      'version' => '5.0.1.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => '21018b259827e1446ea9d829ae423022a0e1025e',
     ),
     'brick/math' => 
     array (
@@ -575,7 +584,7 @@ private static $installed = array (
       'aliases' => 
       array (
       ),
-      'reference' => '0ba4d0bdd4913600b536737ab746ddd92ef230f5',
+      'reference' => '1b5cadf8485cbfec0df7b616089b380142e72b1d',
     ),
     'laravel/socialite' => 
     array (

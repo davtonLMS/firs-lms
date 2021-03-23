@@ -63,6 +63,7 @@
     @endif
 
 @include('layouts.tag')
+{!! htmlScriptTagJsApi($configuration ?? []) !!}
 </head>
 
 <body>
@@ -289,6 +290,8 @@
                                         <option value="Become a Trainer">Become a Trainer</option>
                                     </select>
                                   </div>
+
+                                {!! htmlFormSnippet() !!}
                                   <button type="submit" class="btn btn-primary">Submit</button>
                             </form>
                         </div>

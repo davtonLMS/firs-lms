@@ -62,6 +62,7 @@
 {{--                    </div>--}}
                 </div>
 
+                {!! htmlFormSnippet() !!}
                 <div class="form-group pt-4">
                     <button class="btn btn-primary btn-block" type="submit" >Send</button>
                 </div>
