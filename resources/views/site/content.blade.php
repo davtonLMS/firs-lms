@@ -63,6 +63,7 @@
                                                 <option value="Explainer Video">Explainer Video</option>
                                             </select>
 
+                                            {!! htmlFormSnippet() !!}
                                             <div class="form-group pt-4">
                                                 <button class="btn btn-primary btn-block" type="submit" >Request</button>
                                             </div>

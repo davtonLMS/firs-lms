@@ -273,6 +273,16 @@ class ContentController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
+                $validator = Validator::make($request->all(), [
+                    'g-recaptcha-response' => 'recaptcha',
+                ]);
+
+                if($validator->fails()) {
+                    $errors = $validator->errors();
+                    $error_msg = $errors->messages()['g-recaptcha-response'][0];
+                    return back()->with('error', $error_msg);
+                }
+
                 $admin = Setting::getValue('admin_email');
 
                 //send email
