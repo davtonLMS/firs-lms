@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="{{ asset('admin/css/custom.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jquery.datepick.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
+
 
 
 
@@ -110,6 +112,7 @@
 
         <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
         <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
     <script>
             $(document).ready(function () {
@@ -146,7 +149,7 @@
                     }
                 });
 
-                
+
 
                 // TinyMCE editor Script
                 tinymce.init({
@@ -862,7 +865,7 @@
             </script>
     @endif
 
-        @if(isset($course_page) && $course_page == 'yes')
+    @if(isset($course_page) && $course_page == 'yes')
             <script>
                 $(document).ready(function (){
                     $('.adminEditCategory').click(function() {
@@ -909,7 +912,8 @@
                 });
             </script>
         @endif
-        @if(isset($dept_page) && $dept_page == 'yes')
+
+    @if(isset($dept_page) && $dept_page == 'yes')
             <script>
                 $(document).ready(function (){
                     $('.editDept').click(function() {
@@ -937,7 +941,7 @@
             </script>
         @endif
 
-        @if(isset($comment_page) && $comment_page =='yes')
+    @if(isset($comment_page) && $comment_page =='yes')
             <script type="text/javascript">
                 $(function() {
                     $('#comments-container').comments({
@@ -1065,7 +1069,7 @@
             </script>
         @endif
 
-        @if(isset($module_page) && $module_page == 'yes')
+    @if(isset($module_page) && $module_page == 'yes')
             <script>
                 $(document).ready(function (){
 
@@ -1103,7 +1107,7 @@
             </script>
         @endif
 
-        @if(isset($topic_page) && $topic_page == 'yes')
+    @if(isset($topic_page) && $topic_page == 'yes')
             <script>
                 $(document).ready(function (){
 
@@ -1118,6 +1122,122 @@
                     });
 
                 });
+            </script>
+        @endif
+
+    @if(isset($billing_page) && $billing_page == 'yes')
+            <script>
+                $('.pricing-select').niceSelect();
+
+                $(document).ready(function() {
+                    // cal_price();
+                    function addCommas(nStr) {
+                        nStr += '';
+                        var x = nStr.split('.');
+                        var x1 = x[0];
+                        var x2 = x.length > 1 ? '.' + x[1] : '';
+                        var rgx = /(\d+)(\d{3})/;
+                        while (rgx.test(x1)) {
+                            x1 = x1.replace(rgx, '$1' + ',' + '$2');
+                        }
+                        return x1 + x2;
+                    }
+
+                    function cal_price(){
+                        var planArray = {!! str_replace('&quot;', '', $plan) !!};
+
+                        size = $('#staff-size').val();
+                        plan = $('#payment-plan').val();
+                        currency = $('#currency').val();
+                        cost = 0;
+                        sign = '&#x20A6;';
+                        ex = 1
+                        plan_id = 0;
+
+                        console.log(plan)
+
+                        var annual_price = 0;
+                        var biannual_price = 0;
+                        var quarter_price = 0;
+
+                        for (i = 0; i < planArray.length; i++) {
+
+                            if(size >= planArray[i].min && size <= planArray[i].max){
+                                annual_price = planArray[i].annual * size;
+                                biannual_price = planArray[i].biannual * size;
+                                quarter_price = planArray[i].quarter * size;
+                                plan_id = planArray[i].id;
+                            }
+
+                            if(plan === 'annual'){
+                                price = annual_price;
+                                term = 'annually'
+                            } else if(plan === 'biannual'){
+                                price = biannual_price;
+                                term = 'bi-annually'
+                            } else {
+                                price = quarter_price;
+                                term = 'quarterly'
+                            }
+                        }
+
+                        if (currency === '1') {
+                            sign = '&#x24;'
+                            ex = 0.0026
+                        }
+                        if (currency === '2'){
+                            sign = 'C&#x24;'
+                            ex = 0.0034
+                        }
+                        if (currency === '3'){
+                            sign = '&#x20A6;'
+                            ex = 1
+                        }
+
+                        cost = price * ex
+
+                        $('#plan_cost').val(cost)
+                        $('#plan_id').val(plan_id)
+                        $('.paying').val(cost)
+                        $('#total-cost').html('Your licence cost '+ sign + addCommas(cost) + ' ' + term)
+                    }
+
+                    $('#staff-size').on('input', function(){
+                        cal_price();
+                    })
+
+                    $('#payment-plan').on('change', function(){
+                        cal_price();
+                    })
+
+                    $('#currency').on('change', function(){
+                        cal_price();
+                    })
+
+                    $(".curr .current").on('DOMSubtreeModified', function () {
+                        $(this).addClass($(this).html())
+                        // if ($(this).html() == 'USD')
+                        //   (alert('uy'))
+                    });
+                })
+
+                function validate(evt) {
+                    var theEvent = evt || window.event;
+
+                    // Handle paste
+                    if (theEvent.type === 'paste') {
+                        key = event.clipboardData.getData('text/plain');
+                    } else {
+                        // Handle key press
+                        var key = theEvent.keyCode || theEvent.which;
+                        key = String.fromCharCode(key);
+                    }
+                    var regex = /[0-9]|\./;
+                    if( !regex.test(key) ) {
+                        theEvent.returnValue = false;
+                        if(theEvent.preventDefault) theEvent.preventDefault();
+                    }
+                }
             </script>
         @endif
 

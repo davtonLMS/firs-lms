@@ -21,11 +21,16 @@ use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Learning_path;
 use App\Models\Mail;
+use App\Models\Plan;
 use App\Models\Quiz_result;
 use App\Models\Role;
+use App\Models\Setting;
 use App\Models\Status;
+use App\Models\Subscription;
+use App\Models\Transaction;
 use App\User;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -174,6 +179,175 @@ class CompanyController extends Controller
         } catch (\Exception $e){
             throw new PageException($e);
         }
+    }
+
+    public function setManualPayment(Request $request, $company_id)
+    {
+        //check if user has added a card
+        $company = Company::find($company_id);
+
+        $this->data['subscription'] = $company->currentSubscription();
+
+//        dd($this->data['subscription']);
+
+        $this->data['pagename'] = 'billing';
+
+        if(is_object($this->data['subscription'])){
+            $this->data['subscription_plan'] = $this->data['subscription']->plan;
+            $this->data['enddate'] = $this->data['subscription']->enddate;
+        } else {
+            $this->data['subscription_plan'] = null;
+            $this->data['enddate'] = null;
+        }
+
+        $plan = Plan::all();
+        $plan_array = [];
+
+        foreach ($plan as $item)
+        {
+            if( $item->annual_cost == 0)
+            {
+                $annual_cost = $item->annual_cost;
+                $biannual_cost = $item->annual_cost;
+                $quarter_cost = $item->annual_cost;
+            } else {
+                $annual_cost = $item->annual_cost;
+                $biannual_cost = $item->annual_cost / 2;
+                $quarter_cost = $item->annual_cost / 4;
+            }
+
+            $array['id'] = $item->id;
+            $array['min'] = $item->min_staff;
+            $array['max'] = $item->max_staff;
+            $array['annual'] = $annual_cost;
+            $array['biannual'] = $biannual_cost;
+            $array['quarter'] = $quarter_cost;
+
+            array_push($plan_array, $array);
+        }
+
+        $this->data['plan'] = json_encode($plan_array);
+
+        $this->data['billing_page'] = 'yes';
+
+        if(isset($_POST) && !empty($_POST))
+        {
+            $staff_count = $request->input('staff_count');
+            $frequency = $request->input('frequency');
+            $currency = $request->input('currency');
+            $plan_cost = $request->input('plan_cost');
+            $amount = $request->input('amount');
+            $plan_id = $request->input('plan_id');
+
+            //get company hr
+            $hr = User::where('role_id',Role::getId('hr'))
+                ->where('company_id',$company_id)
+                ->orderBy('id','asc')
+                ->first();
+
+            if(!is_object($hr)){
+                return back()->with('error','company has no hr');
+            }
+
+
+            $reference_name = 'mp_';
+//            $amount = $plan_cost;
+            $description = 'Manual Payment for Subscription';
+
+
+            do {
+                $reference = $reference_name . $company_id . time();
+                $is_exist = Transaction::where('reference', $reference)->first();
+            } while (!is_null($is_exist));
+
+
+            //SAVE INTO TRANSACTION
+            $transaction = new Transaction;
+            $transaction->company_id = $company->id;
+            $transaction->user_id = $hr->id;
+            $transaction->plan_id = $plan_id;
+            $transaction->staff_count = $staff_count ?? '';
+            $transaction->frequency = $frequency ?? '';
+            $transaction->reference = $reference;
+            $transaction->amount = $amount;
+            $transaction->status_id = Status::getId('success');
+            $transaction->description = $description;
+            $transaction->save();
+
+
+            $company = $transaction->company;
+            $subscription = new Subscription();
+            $subscription->company_id   = $transaction->company_id;
+            $subscription->plan_id      = $transaction->plan_id;
+            $subscription->staff_count  = $transaction->staff_count;
+            $subscription->frequency    = $transaction->frequency;
+            $subscription->cost    = $transaction->amount;
+            $subscription->startdate    = date('Y-m-d');
+
+            //get frequency
+            switch ($transaction->frequency)
+            {
+                case 'annual':
+                    $enddate = CarbonImmutable::now()->add(365, 'day');
+                    break;
+
+                case 'biannual':
+                    $enddate = CarbonImmutable::now()->add(182, 'day');
+                    break;
+
+                case 'quarter':
+                    $enddate = CarbonImmutable::now()->add(90, 'day');
+                    break;
+            }
+
+            $subscription->enddate = $enddate;
+            $subscription->save();
+
+            //update subscription
+            $transaction->subscription_id = $subscription->id;
+            $transaction->save();
+
+
+            //send mail to user
+            $msg = Emailcontent::getContent('new-subscription');
+            $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
+            $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
+            $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
+            $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
+            $msg = str_replace('{{enddate}}', $enddate, $msg);
+
+
+            $mail = new Mail;
+            $mail->subject = 'New Subscription';
+            $mail->to = $company->email;
+            $mail->content =  $msg;
+            $mail->save();
+            SendEmail::dispatch($mail);
+
+
+
+            //send mail to admin
+            $msg = Emailcontent::getContent('new-subscription-admin');
+            $msg = str_replace('{{company}}', $company->name ?? '', $msg);
+            $msg = str_replace('{{staff_count}}', $transaction->staff_count, $msg);
+            $msg = str_replace('{{frequency}}', $transaction->frequency, $msg);
+            $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
+            $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
+            $msg = str_replace('{{enddate}}', $enddate, $msg);
+
+
+            $mail = new Mail;
+            $mail->subject = 'New Subscription';
+            $mail->to = Setting::getValue('admin_email');
+            $mail->content =  $msg;
+            $mail->save();
+            SendEmail::dispatch($mail);
+
+
+            return redirect('company')->with('success', 'Subscription renewed manually');
+        }
+
+        return view('admin.company.company_setpayment')->with($this->data);
     }
 
     public function edit(Request $request)

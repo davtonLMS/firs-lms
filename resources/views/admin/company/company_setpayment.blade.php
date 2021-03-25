@@ -1,0 +1,105 @@
+@extends('layouts.Admin')
+@section('content')
+
+    <div id="content">
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+            <div class="container-fluid">
+                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                    <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="row mx-md-2 my-2">
+
+            <div class="col-md-12 my-5">
+                <p class="text-green text- font-15">Add Payment</p>
+
+
+                <div class="row mx-md-2 mb-5">
+                    <div class="col-md-7">
+                        <div class="card">
+                            <div class="card-header bg-success py-4 text-center">
+{{--                                <h2 class="text-center text-white">Do the math</h2>--}}
+                                <span class="font-16 text-white">See how much it costs to use DavtonLMS. Enter your no of staff into the calculator to see our charges.</span>
+                            </div>
+                            <div class="card-body">
+                                <form action="" method="post" >
+                                    @csrf
+                                    <div class="input-group pricing-calculator" style="height: 38px">
+                                        <span class="input-group-prepend">
+                                            <span class="input-group-text">
+                                                <span class="icon ion-md-people"></span>
+                                            </span>
+                                        </span>
+
+                                        <input id="staff-size" name="staff_count" class="form-control font-16 font-weight-500" type="text" placeholder="Staff Size" value="" title="Enter no. of staff" data-toggle="tooltip" data-placement="top" onkeypress='validate(event)' required/>
+                                        <input name="plan_cost" id="plan_cost" type="hidden" value="">
+                                        <select name="frequency" class="form-control pricing-select border-left font-16 font-weight-500" id="payment-plan">
+                                            <option value="quarter">Quarterly</option>
+                                            <option value="biannual">Biannually</option>
+                                            <option selected value="annual">Annually</option>
+                                        </select>
+                                        <select name="currency" class="form-control pricing-select curr border-left font-16 font-weight-500 pt-0" id="currency">
+                                            <option value="1">USD</option>
+                                            <option value="2">CAD</option>
+                                            <option selected value="3">NGN</option>
+                                        </select>
+                                        <input type="hidden" id="plan_id" name="plan_id" value="">
+                                    </div>
+                                    <h4 class="mt-4 font-25" id="total-cost"></h4>
+
+                                    <div class="form-group">
+                                        <input type="number" name="amount" value="" placeholder="Type in Amount Paid">
+                                    </div>
+                                    <div class="mt-5 w-100 text-center">
+
+                                        <button type="submit" class="btn btn-green font-16" style="display: non;">Add Payment</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <div class="card--dashboard">
+                            <div class="d-flex">
+                                <div class="col">
+                                    <p class="text-grey mt-3 mb-1 font-13">Current Plan:
+                                        <span class="text-green font-weight-bold">
+                                            @if(is_object($subscription_plan))
+                                                {{ $subscription_plan->min_staff . ' - ' . $subscription_plan->max_staff.' Staff / '.money_price($subscription->cost) . ' ' . ucfirst($subscription->frequency.'ly')}}
+                                            @endif
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="row px-4">
+                                <img src="{{ asset('hr/img/short_line.png') }}" alt="short_line" class="img-fluid" />
+                            </div>
+                        </div>
+
+
+                        <div class="card--dashboard">
+                            <div class="d-flex">
+                                <div class="col">
+                                    <p class="text-grey mt-3 mb-1 font-13">Expires on:
+                                        <span class="text-green font-weight-bold">
+                                            {{ date('d, M Y', strtotime($enddate)) }}
+                                        </span>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row px-4">
+                                <img src="{{ asset('hr/img/short_line.png') }}" alt="short_line" class="img-fluid" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

@@ -106,12 +106,13 @@
 {{--                                            </td>--}}
                                             <td>{{ date('Y-m-d', strtotime($com->created_at)) }}</td>
                                         <td>
-                                            <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline adminEditCompany" data-name="{{ $com->name }}" data-id="{{ $com->id }}" data-email="{{ $com->email }}" data-phone="{{ $com->phone }}">View Detail</button>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-caret-down"></i>
+                                                Options <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-{{--                                                <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-company">View</a>--}}
+                                                <a href="#" class="dropdown-item font-12 adminEditCompany" data-name="{{ $com->name }}" data-id="{{ $com->id }}" data-email="{{ $com->email }}" data-phone="{{ $com->phone }}">View Detail</a>
+
+                                                {{--                                                <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-company">View</a>--}}
                                                 <a class="dropdown-item font-12" href="{{ url('company/reports/'.$com->id) }}">Company Report</a>
                                                 <a class="dropdown-item font-12" href="{{ url('company/leaderboard/'.$com->id) }}">Leaderboard</a>
                                                 <a class="dropdown-item font-12" href="{{ url('company/staff/'.$com->id) }}">Staff</a>
@@ -126,6 +127,8 @@
                                                 @else
                                                     <a class="dropdown-item font-12" href="{{ url('company/disable/'.$com->id) }}" onclick="return confirm('Are you sure')">Disable</a>
                                                 @endif
+
+                                                <a class="dropdown-item font-12" href="{{ url('company/setpayment/'.$com->id) }}">Set Payment</a>
 
                                                 <a class="dropdown-item font-12" href="{{ url('delete/company/'.$com->id) }}" onclick="return confirm('Are you sure you want to delete?')">Delete</a>
 

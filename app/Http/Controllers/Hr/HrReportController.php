@@ -619,20 +619,9 @@ class HrReportController extends Controller
             $this->data['desktop_percent'] = 0;
 
         } else {
-//            $this->data['mobile_percent'] = ($mobile_device_total * 100)/$device_total;
-//            $this->data['desktop_percent'] = ($desktop_device_total * 100)/$device_total;
-
             $this->data['mobile_percent'] = number_format(($mobile_device_total * 100)/$device_total,2);
             $this->data['desktop_percent'] = number_format(($desktop_device_total * 100)/$device_total,2);
-
-
         }
-
-
-        //get staff count and active staff count
-//        $this->data['staff_count'] = User::where('company_id',$company->id)
-//            ->where('role_id',$staff_role_id)
-//            ->count();
 
         //get most active day
         $monthsAgo = Carbon::now()->subDays(90);
