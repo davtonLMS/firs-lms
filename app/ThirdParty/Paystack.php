@@ -130,7 +130,7 @@ class Paystack
     {
 
         try {
-            $narration = 'Get Transfer Recipienct';
+            $narration = 'Get Transfer Recipient';
 
             if ($this->mode == 'test') {
                 $payload['account_number'] = '0000000000';

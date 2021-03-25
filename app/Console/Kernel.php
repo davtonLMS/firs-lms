@@ -15,6 +15,7 @@ class Kernel extends ConsoleKernel
     protected $commands = [
         //
         'App\Console\Commands\SetInvoice',
+        'App\Console\Commands\CourseReminder',
     ];
 
     /**
@@ -25,7 +26,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-         $schedule->command('command:setinvoice')->daily();
+        $schedule->command('command:setinvoice')->daily();
+        $schedule->command('command:courseReminder')->daily();
     }
 
     /**

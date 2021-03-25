@@ -231,5 +231,20 @@ class EmailSeeder extends Seeder
             ]);
         }
 
+
+        $content = "<p>Hello {{userName}},<br><br>";
+        $content .= "This is a reminder that you are yet to start your course assigned to you on {{dateAssigned}}. See Details below...</p> ";
+        $content .= 'Course: <b>{{courseName}}</b><br>';
+        $content .= 'Date Assigned: {{dateAssigned}}<b></b><br>';
+
+        $exist = Emailcontent::where('slug','course-reminder')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Course Reminder',
+                'slug' => 'course-reminder',
+                'content'=>$content,
+            ]);
+        }
+
     }
 }
