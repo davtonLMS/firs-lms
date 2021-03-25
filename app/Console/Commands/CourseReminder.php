@@ -85,6 +85,8 @@ class CourseReminder extends Command
                 $mailer->to = $user->email;
                 $mailer->content = $msg;
                 $mailer->save();
+
+                dd($msg);
                 SendAttachment::dispatch($mailer);
 
             }
