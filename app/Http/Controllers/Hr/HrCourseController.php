@@ -1461,6 +1461,8 @@ class HrCourseController extends Controller
             $course_user->save();
 
             $email_notification = Email_notification::getId('assign-course');
+            $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
 
 
             if($course_user){
@@ -1470,7 +1472,7 @@ class HrCourseController extends Controller
                 $mail->subject = 'Course Assignment';
                 $mail->to = $staff->email;
                 $mail->user_id = $staff->id;
-                $mail->email_notification_id = $email_notification->id;
+                $mail->email_notification_id = $email_notification_id;
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
 
