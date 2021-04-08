@@ -22,8 +22,67 @@ namespace Beta\Microsoft\Graph\Model;
 * @license   https://opensource.org/licenses/MIT MIT License
 * @link      https://graph.microsoft.com
 */
-class PolicyRoot extends 
+class PolicyRoot implements \JsonSerializable
 {
+    /**
+    * The array of properties available
+    * to the model
+    *
+    * @var array(string => string)
+    */
+    protected $_propDict;
+    
+    /**
+    * Construct a new PolicyRoot
+    *
+    * @param array $propDict A list of properties to set
+    */
+    function __construct($propDict = array())
+    {
+		$this->_propDict = $propDict;
+    }
+
+    /**
+    * Gets the property dictionary of the PolicyRoot
+    *
+    * @return array The list of properties
+    */
+    public function getProperties()
+    {
+        return $this->_propDict;
+    }
+    
+    /**
+    * Gets the authenticationMethodsPolicy
+    *
+    * @return AuthenticationMethodsPolicy The authenticationMethodsPolicy
+    */
+    public function getAuthenticationMethodsPolicy()
+    {
+        if (array_key_exists("authenticationMethodsPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["authenticationMethodsPolicy"], "Beta\Microsoft\Graph\Model\AuthenticationMethodsPolicy")) {
+                return $this->_propDict["authenticationMethodsPolicy"];
+            } else {
+                $this->_propDict["authenticationMethodsPolicy"] = new AuthenticationMethodsPolicy($this->_propDict["authenticationMethodsPolicy"]);
+                return $this->_propDict["authenticationMethodsPolicy"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the authenticationMethodsPolicy
+    *
+    * @param AuthenticationMethodsPolicy $val The authenticationMethodsPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setAuthenticationMethodsPolicy($val)
+    {
+        $this->_propDict["authenticationMethodsPolicy"] = $val;
+        return $this;
+    }
+    
     /**
     * Gets the authenticationFlowsPolicy
     *
@@ -83,37 +142,6 @@ class PolicyRoot extends
     public function setB2cAuthenticationMethodsPolicy($val)
     {
         $this->_propDict["b2cAuthenticationMethodsPolicy"] = $val;
-        return $this;
-    }
-    
-    /**
-    * Gets the deviceRegistrationPolicy
-    *
-    * @return DeviceRegistrationPolicy The deviceRegistrationPolicy
-    */
-    public function getDeviceRegistrationPolicy()
-    {
-        if (array_key_exists("deviceRegistrationPolicy", $this->_propDict)) {
-            if (is_a($this->_propDict["deviceRegistrationPolicy"], "Beta\Microsoft\Graph\Model\DeviceRegistrationPolicy")) {
-                return $this->_propDict["deviceRegistrationPolicy"];
-            } else {
-                $this->_propDict["deviceRegistrationPolicy"] = new DeviceRegistrationPolicy($this->_propDict["deviceRegistrationPolicy"]);
-                return $this->_propDict["deviceRegistrationPolicy"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the deviceRegistrationPolicy
-    *
-    * @param DeviceRegistrationPolicy $val The deviceRegistrationPolicy
-    *
-    * @return PolicyRoot
-    */
-    public function setDeviceRegistrationPolicy($val)
-    {
-        $this->_propDict["deviceRegistrationPolicy"] = $val;
         return $this;
     }
     
@@ -462,4 +490,101 @@ class PolicyRoot extends
         return $this;
     }
     
+
+     /** 
+     * Gets the roleManagementPolicies
+     *
+     * @return array The roleManagementPolicies
+     */
+    public function getRoleManagementPolicies()
+    {
+        if (array_key_exists("roleManagementPolicies", $this->_propDict)) {
+           return $this->_propDict["roleManagementPolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the roleManagementPolicies
+    *
+    * @param UnifiedRoleManagementPolicy $val The roleManagementPolicies
+    *
+    * @return PolicyRoot
+    */
+    public function setRoleManagementPolicies($val)
+    {
+		$this->_propDict["roleManagementPolicies"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the roleManagementPolicyAssignments
+     *
+     * @return array The roleManagementPolicyAssignments
+     */
+    public function getRoleManagementPolicyAssignments()
+    {
+        if (array_key_exists("roleManagementPolicyAssignments", $this->_propDict)) {
+           return $this->_propDict["roleManagementPolicyAssignments"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the roleManagementPolicyAssignments
+    *
+    * @param UnifiedRoleManagementPolicyAssignment $val The roleManagementPolicyAssignments
+    *
+    * @return PolicyRoot
+    */
+    public function setRoleManagementPolicyAssignments($val)
+    {
+		$this->_propDict["roleManagementPolicyAssignments"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the ODataType
+    *
+    * @return string The ODataType
+    */
+    public function getODataType()
+    {
+        return $this->_propDict["@odata.type"];
+    }
+    
+    /**
+    * Sets the ODataType
+    *
+    * @param string The ODataType
+    *
+    * @return Entity
+    */
+    public function setODataType($val)
+    {
+        $this->_propDict["@odata.type"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Serializes the object by property array
+	* Manually serialize DateTime into RFC3339 format
+    *
+    * @return array The list of properties
+    */
+    public function jsonSerialize()
+    {
+        $serializableProperties = $this->getProperties();
+        foreach ($serializableProperties as $property => $val) {
+            if (is_a($val, "\DateTime")) {
+                $serializableProperties[$property] = $val->format(\DateTime::RFC3339);
+            } else if (is_a($val, "\Microsoft\Graph\Core\Enum")) {
+                $serializableProperties[$property] = $val->value();
+            }
+        }
+        return $serializableProperties;
+    }
 }

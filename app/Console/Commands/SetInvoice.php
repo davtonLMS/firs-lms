@@ -55,9 +55,10 @@ class SetInvoice extends Command
 
         $subscription = Subscription::where(DB::raw("DATEDIFF(enddate,'".$today."')"),'<=','7')
             ->orderBy('id', 'desc')
+            ->groupBy('company_id')
             ->has('company')
             ->whereNotNull('staff_count')
-            ->get();
+            ->dd();
 
 
         if(!is_null($subscription))

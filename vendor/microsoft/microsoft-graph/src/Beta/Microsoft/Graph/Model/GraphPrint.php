@@ -22,8 +22,36 @@ namespace Beta\Microsoft\Graph\Model;
 * @license   https://opensource.org/licenses/MIT MIT License
 * @link      https://graph.microsoft.com
 */
-class GraphPrint extends 
+class GraphPrint implements \JsonSerializable
 {
+    /**
+    * The array of properties available
+    * to the model
+    *
+    * @var array(string => string)
+    */
+    protected $_propDict;
+    
+    /**
+    * Construct a new Print
+    *
+    * @param array $propDict A list of properties to set
+    */
+    function __construct($propDict = array())
+    {
+		$this->_propDict = $propDict;
+    }
+
+    /**
+    * Gets the property dictionary of the Print
+    *
+    * @return array The list of properties
+    */
+    public function getProperties()
+    {
+        return $this->_propDict;
+    }
+    
     /**
     * Gets the settings
     * Tenant-wide settings for the Universal Print service.
@@ -173,22 +201,25 @@ class GraphPrint extends
         return $this;
     }
     
-
-     /** 
-     * Gets the reports
-     *
-     * @return array The reports
-     */
+    /**
+    * Gets the reports
+    *
+    * @return ReportRoot The reports
+    */
     public function getReports()
     {
         if (array_key_exists("reports", $this->_propDict)) {
-           return $this->_propDict["reports"];
-        } else {
-            return null;
+            if (is_a($this->_propDict["reports"], "Beta\Microsoft\Graph\Model\ReportRoot")) {
+                return $this->_propDict["reports"];
+            } else {
+                $this->_propDict["reports"] = new ReportRoot($this->_propDict["reports"]);
+                return $this->_propDict["reports"];
+            }
         }
+        return null;
     }
     
-    /** 
+    /**
     * Sets the reports
     *
     * @param ReportRoot $val The reports
@@ -197,7 +228,7 @@ class GraphPrint extends
     */
     public function setReports($val)
     {
-		$this->_propDict["reports"] = $val;
+        $this->_propDict["reports"] = $val;
         return $this;
     }
     
@@ -289,4 +320,45 @@ class GraphPrint extends
         return $this;
     }
     
+    /**
+    * Gets the ODataType
+    *
+    * @return string The ODataType
+    */
+    public function getODataType()
+    {
+        return $this->_propDict["@odata.type"];
+    }
+    
+    /**
+    * Sets the ODataType
+    *
+    * @param string The ODataType
+    *
+    * @return Entity
+    */
+    public function setODataType($val)
+    {
+        $this->_propDict["@odata.type"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Serializes the object by property array
+	* Manually serialize DateTime into RFC3339 format
+    *
+    * @return array The list of properties
+    */
+    public function jsonSerialize()
+    {
+        $serializableProperties = $this->getProperties();
+        foreach ($serializableProperties as $property => $val) {
+            if (is_a($val, "\DateTime")) {
+                $serializableProperties[$property] = $val->format(\DateTime::RFC3339);
+            } else if (is_a($val, "\Microsoft\Graph\Core\Enum")) {
+                $serializableProperties[$property] = $val->value();
+            }
+        }
+        return $serializableProperties;
+    }
 }

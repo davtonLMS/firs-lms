@@ -24,6 +24,37 @@ namespace Microsoft\Graph\Model;
 */
 class PolicyRoot extends Entity
 {
+    /**
+    * Gets the authenticationMethodsPolicy
+    *
+    * @return AuthenticationMethodsPolicy The authenticationMethodsPolicy
+    */
+    public function getAuthenticationMethodsPolicy()
+    {
+        if (array_key_exists("authenticationMethodsPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["authenticationMethodsPolicy"], "Microsoft\Graph\Model\AuthenticationMethodsPolicy")) {
+                return $this->_propDict["authenticationMethodsPolicy"];
+            } else {
+                $this->_propDict["authenticationMethodsPolicy"] = new AuthenticationMethodsPolicy($this->_propDict["authenticationMethodsPolicy"]);
+                return $this->_propDict["authenticationMethodsPolicy"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the authenticationMethodsPolicy
+    *
+    * @param AuthenticationMethodsPolicy $val The authenticationMethodsPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setAuthenticationMethodsPolicy($val)
+    {
+        $this->_propDict["authenticationMethodsPolicy"] = $val;
+        return $this;
+    }
+    
 
      /** 
      * Gets the activityBasedTimeoutPolicies
@@ -220,6 +251,34 @@ class PolicyRoot extends Entity
     public function setTokenLifetimePolicies($val)
     {
 		$this->_propDict["tokenLifetimePolicies"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the featureRolloutPolicies
+     *
+     * @return array The featureRolloutPolicies
+     */
+    public function getFeatureRolloutPolicies()
+    {
+        if (array_key_exists("featureRolloutPolicies", $this->_propDict)) {
+           return $this->_propDict["featureRolloutPolicies"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the featureRolloutPolicies
+    *
+    * @param FeatureRolloutPolicy $val The featureRolloutPolicies
+    *
+    * @return PolicyRoot
+    */
+    public function setFeatureRolloutPolicies($val)
+    {
+		$this->_propDict["featureRolloutPolicies"] = $val;
         return $this;
     }
     

@@ -896,39 +896,41 @@ class HrCourseController extends Controller
 
                                 ];
 
-                                Option::insert($inputdata);
 
-                                switch (strtolower($answer)){
-                                    case "a":
-                                        $correct_option = Option::where('question_id',$question->id)
-                                            ->where('key','option_a')->first();
-                                        break;
+                                    Option::insert($inputdata);
 
-                                    case "b":
-                                        $correct_option = Option::where('question_id',$question->id)
-                                            ->where('key','option_b')->first();
-                                        break;
+                                    switch (strtolower($answer)) {
+                                        case "a":
+                                            $correct_option = Option::where('question_id', $question->id)
+                                                ->where('key', 'option_a')->first();
+                                            break;
 
-                                    case "c":
-                                        $correct_option = Option::where('question_id',$question->id)
-                                            ->where('key','option_c')->first();
-                                        break;
+                                        case "b":
+                                            $correct_option = Option::where('question_id', $question->id)
+                                                ->where('key', 'option_b')->first();
+                                            break;
 
-                                    case "d":
-                                        $correct_option = Option::where('question_id',$question->id)
-                                            ->where('key','option_a')->first();
-                                        break;
-                                }
+                                        case "c":
+                                            $correct_option = Option::where('question_id', $question->id)
+                                                ->where('key', 'option_c')->first();
+                                            break;
 
-                                if(is_object($correct_option)){
-                                    $question->option_id = $correct_option->id;
-                                    $question->save();
-                                }
+                                        case "d":
+                                            $correct_option = Option::where('question_id', $question->id)
+                                                ->where('key', 'option_d')->first();
+                                            break;
+                                    }
+
+                                    if (is_object($correct_option)) {
+                                        $question->option_id = $correct_option->id;
+                                        $question->save();
+                                    }
+
                             }
                         }
                 $i++;}
 
-                    return redirect('hr/course/quizzes/'.$course_id)->with('success','quiz saved');
+//                    return redirect('hr/course/quizzes/'.$course_id)->with('success','quiz saved');
                 }
             }
 

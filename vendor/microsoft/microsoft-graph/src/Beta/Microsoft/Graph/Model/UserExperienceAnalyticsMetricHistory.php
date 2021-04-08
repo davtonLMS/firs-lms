@@ -25,6 +25,35 @@ namespace Beta\Microsoft\Graph\Model;
 class UserExperienceAnalyticsMetricHistory extends Entity
 {
     /**
+    * Gets the deviceId
+    * The user experience analytics device id.
+    *
+    * @return string The deviceId
+    */
+    public function getDeviceId()
+    {
+        if (array_key_exists("deviceId", $this->_propDict)) {
+            return $this->_propDict["deviceId"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the deviceId
+    * The user experience analytics device id.
+    *
+    * @param string $val The deviceId
+    *
+    * @return UserExperienceAnalyticsMetricHistory
+    */
+    public function setDeviceId($val)
+    {
+        $this->_propDict["deviceId"] = $val;
+        return $this;
+    }
+    
+    /**
     * Gets the metricDateTime
     * The user experience analytics metric date time.
     *
@@ -54,6 +83,35 @@ class UserExperienceAnalyticsMetricHistory extends Entity
     public function setMetricDateTime($val)
     {
         $this->_propDict["metricDateTime"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the metricType
+    * The user experience analytics metric type.
+    *
+    * @return string The metricType
+    */
+    public function getMetricType()
+    {
+        if (array_key_exists("metricType", $this->_propDict)) {
+            return $this->_propDict["metricType"];
+        } else {
+            return null;
+        }
+    }
+    
+    /**
+    * Sets the metricType
+    * The user experience analytics metric type.
+    *
+    * @param string $val The metricType
+    *
+    * @return UserExperienceAnalyticsMetricHistory
+    */
+    public function setMetricType($val)
+    {
+        $this->_propDict["metricType"] = $val;
         return $this;
     }
     

@@ -114,6 +114,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Gets the appDescription
+    * The description exposed by the associated application.
     *
     * @return string The appDescription
     */
@@ -128,6 +129,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Sets the appDescription
+    * The description exposed by the associated application.
     *
     * @param string $val The appDescription
     *
@@ -316,6 +318,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Gets the description
+    * Free text field to provide an internal end-user facing description of the service principal. End-user portals such MyApps will display the application description in this field. The maximum allowed size is 1024 characters.
     *
     * @return string The description
     */
@@ -330,6 +333,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Sets the description
+    * Free text field to provide an internal end-user facing description of the service principal. End-user portals such MyApps will display the application description in this field. The maximum allowed size is 1024 characters.
     *
     * @param string $val The description
     *
@@ -522,6 +526,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Gets the notes
+    * Free text field to capture information about the service principal, typically used for operational purposes. Maximum allowed size is 1024 characters.
     *
     * @return string The notes
     */
@@ -536,6 +541,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Sets the notes
+    * Free text field to capture information about the service principal, typically used for operational purposes. Maximum allowed size is 1024 characters.
     *
     * @param string $val The notes
     *
@@ -638,7 +644,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Gets the preferredSingleSignOnMode
-    * Specifies the single sign-on mode configured for this application. Azure AD uses the preferred single sign-on mode to launch the application from Microsoft 365 or the Azure AD My Apps. The supported values are password, saml, external, and oidc.
+    * Specifies the single sign-on mode configured for this application. Azure AD uses the preferred single sign-on mode to launch the application from Microsoft 365 or the Azure AD My Apps. The supported values are password, saml, notSupported, and oidc.
     *
     * @return string The preferredSingleSignOnMode
     */
@@ -653,7 +659,7 @@ class ServicePrincipal extends DirectoryObject
     
     /**
     * Sets the preferredSingleSignOnMode
-    * Specifies the single sign-on mode configured for this application. Azure AD uses the preferred single sign-on mode to launch the application from Microsoft 365 or the Azure AD My Apps. The supported values are password, saml, external, and oidc.
+    * Specifies the single sign-on mode configured for this application. Azure AD uses the preferred single sign-on mode to launch the application from Microsoft 365 or the Azure AD My Apps. The supported values are password, saml, notSupported, and oidc.
     *
     * @param string $val The preferredSingleSignOnMode
     *
@@ -904,7 +910,7 @@ class ServicePrincipal extends DirectoryObject
 
      /** 
      * Gets the appRoleAssignedTo
-    * Principals (users, groups, and service principals) that are assigned to this service principal. Read-only.
+    * App role assignments for this app or service, granted to users, groups, and other service principals.
      *
      * @return array The appRoleAssignedTo
      */
@@ -919,7 +925,7 @@ class ServicePrincipal extends DirectoryObject
     
     /** 
     * Sets the appRoleAssignedTo
-    * Principals (users, groups, and service principals) that are assigned to this service principal. Read-only.
+    * App role assignments for this app or service, granted to users, groups, and other service principals.
     *
     * @param AppRoleAssignment $val The appRoleAssignedTo
     *
@@ -934,7 +940,7 @@ class ServicePrincipal extends DirectoryObject
 
      /** 
      * Gets the appRoleAssignments
-    * Applications that this service principal is assigned to. Read-only. Nullable.
+    * App role assignment for another app or service, granted to this service principal.
      *
      * @return array The appRoleAssignments
      */
@@ -949,7 +955,7 @@ class ServicePrincipal extends DirectoryObject
     
     /** 
     * Sets the appRoleAssignments
-    * Applications that this service principal is assigned to. Read-only. Nullable.
+    * App role assignment for another app or service, granted to this service principal.
     *
     * @param AppRoleAssignment $val The appRoleAssignments
     *

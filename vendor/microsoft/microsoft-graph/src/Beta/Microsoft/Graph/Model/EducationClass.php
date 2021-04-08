@@ -416,6 +416,37 @@ class EducationClass extends Entity
         return $this;
     }
     
+    /**
+    * Gets the assignmentDefaults
+    *
+    * @return EducationAssignmentDefaults The assignmentDefaults
+    */
+    public function getAssignmentDefaults()
+    {
+        if (array_key_exists("assignmentDefaults", $this->_propDict)) {
+            if (is_a($this->_propDict["assignmentDefaults"], "Beta\Microsoft\Graph\Model\EducationAssignmentDefaults")) {
+                return $this->_propDict["assignmentDefaults"];
+            } else {
+                $this->_propDict["assignmentDefaults"] = new EducationAssignmentDefaults($this->_propDict["assignmentDefaults"]);
+                return $this->_propDict["assignmentDefaults"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the assignmentDefaults
+    *
+    * @param EducationAssignmentDefaults $val The assignmentDefaults
+    *
+    * @return EducationClass
+    */
+    public function setAssignmentDefaults($val)
+    {
+        $this->_propDict["assignmentDefaults"] = $val;
+        return $this;
+    }
+    
 
      /** 
      * Gets the assignments
@@ -443,6 +474,37 @@ class EducationClass extends Entity
     public function setAssignments($val)
     {
 		$this->_propDict["assignments"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the assignmentSettings
+    *
+    * @return EducationAssignmentSettings The assignmentSettings
+    */
+    public function getAssignmentSettings()
+    {
+        if (array_key_exists("assignmentSettings", $this->_propDict)) {
+            if (is_a($this->_propDict["assignmentSettings"], "Beta\Microsoft\Graph\Model\EducationAssignmentSettings")) {
+                return $this->_propDict["assignmentSettings"];
+            } else {
+                $this->_propDict["assignmentSettings"] = new EducationAssignmentSettings($this->_propDict["assignmentSettings"]);
+                return $this->_propDict["assignmentSettings"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the assignmentSettings
+    *
+    * @param EducationAssignmentSettings $val The assignmentSettings
+    *
+    * @return EducationClass
+    */
+    public function setAssignmentSettings($val)
+    {
+        $this->_propDict["assignmentSettings"] = $val;
         return $this;
     }
     

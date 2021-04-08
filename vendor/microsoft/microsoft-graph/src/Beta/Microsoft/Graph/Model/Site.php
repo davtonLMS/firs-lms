@@ -341,6 +341,34 @@ class Site extends BaseItem
     
 
      /** 
+     * Gets the externalColumns
+     *
+     * @return array The externalColumns
+     */
+    public function getExternalColumns()
+    {
+        if (array_key_exists("externalColumns", $this->_propDict)) {
+           return $this->_propDict["externalColumns"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the externalColumns
+    *
+    * @param ColumnDefinition $val The externalColumns
+    *
+    * @return Site
+    */
+    public function setExternalColumns($val)
+    {
+		$this->_propDict["externalColumns"] = $val;
+        return $this;
+    }
+    
+
+     /** 
      * Gets the items
     * Used to address any item contained in this site. This collection cannot be enumerated.
      *
@@ -426,6 +454,36 @@ class Site extends BaseItem
     public function setPages($val)
     {
 		$this->_propDict["pages"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the permissions
+    * The permissions associated with the site. Nullable.
+     *
+     * @return array The permissions
+     */
+    public function getPermissions()
+    {
+        if (array_key_exists("permissions", $this->_propDict)) {
+           return $this->_propDict["permissions"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the permissions
+    * The permissions associated with the site. Nullable.
+    *
+    * @param Permission $val The permissions
+    *
+    * @return Site
+    */
+    public function setPermissions($val)
+    {
+		$this->_propDict["permissions"] = $val;
         return $this;
     }
     

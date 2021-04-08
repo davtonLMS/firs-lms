@@ -110,6 +110,7 @@ if(!function_exists('days_between')){
 if(! function_exists('money_price')){
     function money_price($price)
     {
+
         setlocale(LC_MONETARY, "en_US");
         $price = str_replace(',', '', $price);
         $price = floatval($price);

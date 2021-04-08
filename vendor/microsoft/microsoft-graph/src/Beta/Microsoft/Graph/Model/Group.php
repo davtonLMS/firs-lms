@@ -1062,7 +1062,7 @@ class Group extends DirectoryObject
     
     /**
     * Gets the visibility
-    * Specifies the visibility of a Microsoft 365 group. Possible values are: Private, Public, or Hiddenmembership; blank values are treated as public.  See group visibility options to learn more.Visibility can be set only when a group is created; it is not editable.Visibility is supported only for unified groups; it is not supported for security groups. Returned by default.
+    * Specifies the group join policy and group content visibility for groups. Possible values are: Private, Public, or Hiddenmembership. Hiddenmembership can be set only for Microsoft 365 groups, when the groups are created. It can't be updated later. Other values of visibility can be updated after group creation. If visibility value is not specified during group creation on Microsoft Graph, a security group is created as Private by default and Microsoft 365 group is Public. See group visibility options to learn more. Returned by default.
     *
     * @return string The visibility
     */
@@ -1077,7 +1077,7 @@ class Group extends DirectoryObject
     
     /**
     * Sets the visibility
-    * Specifies the visibility of a Microsoft 365 group. Possible values are: Private, Public, or Hiddenmembership; blank values are treated as public.  See group visibility options to learn more.Visibility can be set only when a group is created; it is not editable.Visibility is supported only for unified groups; it is not supported for security groups. Returned by default.
+    * Specifies the group join policy and group content visibility for groups. Possible values are: Private, Public, or Hiddenmembership. Hiddenmembership can be set only for Microsoft 365 groups, when the groups are created. It can't be updated later. Other values of visibility can be updated after group creation. If visibility value is not specified during group creation on Microsoft Graph, a security group is created as Private by default and Microsoft 365 group is Public. See group visibility options to learn more. Returned by default.
     *
     * @param string $val The visibility
     *
@@ -1381,6 +1381,7 @@ class Group extends DirectoryObject
     
     /**
     * Gets the membershipRuleProcessingStatus
+    * Describes the processing status for rules-based dynamic groups. The property is null for non-rule based dynamic groups or if the dynamic group processing has been paused. Returned only on $select. Supports $filter. Read-only.
     *
     * @return MembershipRuleProcessingStatus The membershipRuleProcessingStatus
     */
@@ -1399,6 +1400,7 @@ class Group extends DirectoryObject
     
     /**
     * Sets the membershipRuleProcessingStatus
+    * Describes the processing status for rules-based dynamic groups. The property is null for non-rule based dynamic groups or if the dynamic group processing has been paused. Returned only on $select. Supports $filter. Read-only.
     *
     * @param MembershipRuleProcessingStatus $val The membershipRuleProcessingStatus
     *
@@ -1440,6 +1442,7 @@ class Group extends DirectoryObject
 
      /** 
      * Gets the appRoleAssignments
+    * Represents the app roles a group has been granted for an application.
      *
      * @return array The appRoleAssignments
      */
@@ -1454,6 +1457,7 @@ class Group extends DirectoryObject
     
     /** 
     * Sets the appRoleAssignments
+    * Represents the app roles a group has been granted for an application.
     *
     * @param AppRoleAssignment $val The appRoleAssignments
     *
@@ -1915,69 +1919,6 @@ class Group extends DirectoryObject
         return $this;
     }
     
-    /**
-    * Gets the photo
-    * The group's profile photo.
-    *
-    * @return ProfilePhoto The photo
-    */
-    public function getPhoto()
-    {
-        if (array_key_exists("photo", $this->_propDict)) {
-            if (is_a($this->_propDict["photo"], "Beta\Microsoft\Graph\Model\ProfilePhoto")) {
-                return $this->_propDict["photo"];
-            } else {
-                $this->_propDict["photo"] = new ProfilePhoto($this->_propDict["photo"]);
-                return $this->_propDict["photo"];
-            }
-        }
-        return null;
-    }
-    
-    /**
-    * Sets the photo
-    * The group's profile photo.
-    *
-    * @param ProfilePhoto $val The photo
-    *
-    * @return Group
-    */
-    public function setPhoto($val)
-    {
-        $this->_propDict["photo"] = $val;
-        return $this;
-    }
-    
-
-     /** 
-     * Gets the photos
-    * The profile photos owned by the group. Read-only. Nullable.
-     *
-     * @return array The photos
-     */
-    public function getPhotos()
-    {
-        if (array_key_exists("photos", $this->_propDict)) {
-           return $this->_propDict["photos"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the photos
-    * The profile photos owned by the group. Read-only. Nullable.
-    *
-    * @param ProfilePhoto $val The photos
-    *
-    * @return Group
-    */
-    public function setPhotos($val)
-    {
-		$this->_propDict["photos"] = $val;
-        return $this;
-    }
-    
 
      /** 
      * Gets the rejectedSenders
@@ -2254,6 +2195,69 @@ class Group extends DirectoryObject
     public function setOnenote($val)
     {
         $this->_propDict["onenote"] = $val;
+        return $this;
+    }
+    
+    /**
+    * Gets the photo
+    * The group's profile photo.
+    *
+    * @return ProfilePhoto The photo
+    */
+    public function getPhoto()
+    {
+        if (array_key_exists("photo", $this->_propDict)) {
+            if (is_a($this->_propDict["photo"], "Beta\Microsoft\Graph\Model\ProfilePhoto")) {
+                return $this->_propDict["photo"];
+            } else {
+                $this->_propDict["photo"] = new ProfilePhoto($this->_propDict["photo"]);
+                return $this->_propDict["photo"];
+            }
+        }
+        return null;
+    }
+    
+    /**
+    * Sets the photo
+    * The group's profile photo.
+    *
+    * @param ProfilePhoto $val The photo
+    *
+    * @return Group
+    */
+    public function setPhoto($val)
+    {
+        $this->_propDict["photo"] = $val;
+        return $this;
+    }
+    
+
+     /** 
+     * Gets the photos
+    * The profile photos owned by the group. Read-only. Nullable.
+     *
+     * @return array The photos
+     */
+    public function getPhotos()
+    {
+        if (array_key_exists("photos", $this->_propDict)) {
+           return $this->_propDict["photos"];
+        } else {
+            return null;
+        }
+    }
+    
+    /** 
+    * Sets the photos
+    * The profile photos owned by the group. Read-only. Nullable.
+    *
+    * @param ProfilePhoto $val The photos
+    *
+    * @return Group
+    */
+    public function setPhotos($val)
+    {
+		$this->_propDict["photos"] = $val;
         return $this;
     }
     
