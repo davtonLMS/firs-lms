@@ -243,7 +243,7 @@ class QuizController extends Controller
 
                                     case "d":
                                         $correct_option = Option::where('question_id',$question->id)
-                                            ->where('key','option_a')->first();
+                                            ->where('key','option_d')->first();
                                         break;
                                 }
 
