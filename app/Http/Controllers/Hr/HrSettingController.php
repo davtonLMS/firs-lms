@@ -207,92 +207,67 @@ class HrSettingController extends Controller
 //        phpinfo();
 //        exit;
         $ldap_con = ldap_connect("ldap.forumsys.com",389);
-        $ldap_con = ldap_connect("ldap://davtonlms.onmicrosoft.com",389);
+//        $ldap_con = ldap_connect("ldap://davtonlms.onmicrosoft.com",389);
 
 //        dd($ldap_con);
         $ldap_dn = "cn=read-only-admin,dc=example,dc=com";
-        $username = 'tobi@davtonlms.onmicrosoft.com';
+//        $username = 'tobi@davtonlms.onmicrosoft.com';
+//
+//        $ldap_dn = 'davtonlms.onmicrosoft' . "\\" . 'Tobi';
+//
+        $ldap_ps = "password";
+//        $ldap_ps = "Davtonlms123";
 
-        $ldap_dn = 'davtonlms.onmicrosoft' . "\\" . 'Tobi';
-
-//        $ldap_ps = "password";
-        $ldap_ps = "Davtonlms123";
-
-        ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
-        ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
-
-
-        if (ldap_bind($ldap_con, $ldap_dn, $ldap_ps)){
-            echo "Ldap binding successful";
-
-            /*@ Getting data START */
-
-            $filter = ("uid=newton");
-
-            $results = ldap_search($ldap_con, "dc=example,dc=com", $filter);
-
-            $search_result = ldap_get_entries($ldap_con, $results);
-        } else {
-            echo "Ldap binding not successful";
-        }
+//        ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
+//        ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
+//
+//
+//        if (ldap_bind($ldap_con, $ldap_dn, $ldap_ps)){
+//            echo "Ldap binding successful";
+//
+//            /*@ Getting data START */
+//
+//            $filter = ("uid=newton");
+//
+//            $results = ldap_search($ldap_con, "dc=example,dc=com", $filter);
+//
+//            $search_result = ldap_get_entries($ldap_con, $results);
+//        } else {
+//            echo "Ldap binding not successful";
+//        }
 
 
-        exit;
-
-//        phpinfo();
-//exit;
-//        $config = new Adldap\Configuration\DomainConfiguration([
-//            'hosts' => [
-//                'davtonlms.onmicrosoft.com',
-//            ],
-//        ]);
+//        exit;
 
         $config = [
             // Mandatory Configuration Options
             'hosts'            => ['ldap.forumsys.com'],
-            'base_dn'          => 'dc=example,dc=comou=scientists,dc=example,dc=com',
-            'username'         => 'tobi@davtonlms.onmicrosoft.com',
-            'password'         => 'Davtonlms123',
+            'base_dn'          => 'cn=read-only-admin,dc=example,dc=com',
+            'username'         => 'cn=read-only-admin,dc=example,dc=com',
+            'password'         => 'password',
 
             // Optional Configuration Options
-            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
-//            'account_prefix'   => 'ACME-',
-//            'account_suffix'   => '@acme.org',
-//            'port'             => 389,
-//            'follow_referrals' => false,
-//            'use_ssl'          => false,
-//            'use_tls'          => false,
-//            'version'          => 3,
-//            'timeout'          => 5,
+//            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
+        ];
+
+        $config = [
+            // Mandatory Configuration Options
+            'hosts'            => ['www.zflexldap.com'],
+            'base_dn'          => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
+            'username'         => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
+            'password'         => 'zflexpass',
+
+            // Optional Configuration Options
+//            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
         ];
 
         $ad = new \Adldap\Adldap();
 
         $ad->addProvider($config);
 
-//        $provider = Adldap::getProvider('default');
-//        $provider->auth()->attempt('tobi@davtonlms.onmicrosoft.com','Davtonlms123');
-
         $ad->connect();
-                dd($ad);
 
         $users = $ad->search()->users()->get();
-
-//        $connectionName = 'my-connection';
-
-//        $ad->addProvider($config, $connectionName);
-
-//        try {
-//            $provider = $ad->connect($connectionName);
-//
-//            // Great, we're connected!
-//        } catch (Adldap\Auth\BindException $e) {
-//            // Failed to connect.
-//        }
-//
-//
-//        $adldap = Adldap::getFacadeRoot();
-//       $users =  $adldap->search()->users()->get();
 
        dd($users);
 

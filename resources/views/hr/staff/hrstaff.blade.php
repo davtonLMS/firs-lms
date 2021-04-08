@@ -38,6 +38,25 @@
                                                 <div class="col-lg-12">
                                                     <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                     <form id="filters-area" class="row justify-content-end">
+
+                                                        <div class="col-lg-2 col-md-4 mb-2">
+                                                            <select name="gid" class="custom-select select2 filter font-18 w-100">
+                                                                <option value="">Gender</option>
+                                                                @foreach($gender as $gen)
+                                                                    <option value="{{ $gen->id }}">{{ $gen->name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+
+                                                        <div class="col-lg-2 col-md-4 mb-2">
+                                                            <select class="custom-select select2 filter font-18 w-100" name="did">
+                                                                <option value="">Department</option>
+                                                                @foreach($departments as $dep)
+                                                                    <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+
                                                         <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                             <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
                                                         </div>
@@ -72,9 +91,19 @@
                                     </div>
 
                                     <div class="card--dashboard mt-4 p-3">
-                                        <table id="staffs" class="data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
+                                        <table id="staff" class="data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                            <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
+                                            <div class="row text-center mb-3">
+                                                <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                                                    <input type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                                                </div>
+                                            </div>
+
+                                            <hr>
+
+                                            <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" >
+                                                <i class="fa fa-file-code mr-1"></i> Export Table
+                                            </a>
                                             <thead class="border-top--0">
                                             <tr>
                                                 <th class="text-dark text-center">#</th>

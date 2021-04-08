@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/',  [LoginController::class, 'login']);
 Route::any('hr/community',  [CommunityController::class, 'index']);
+Route::any('hr/json/getstaff',  [HrStaffController::class, 'getJsonStaff']);
 
 //HR ROUTES
 Route::middleware(['hr_route','company_role','timespent_tracker'])->group(function () {

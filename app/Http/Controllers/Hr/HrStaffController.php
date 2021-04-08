@@ -64,6 +64,7 @@ class HrStaffController extends Controller
 
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
+            $this->data['departments'] = Department::where('company_id',$company->id)->get();
             $this->data['staff_tab'] = false;
             $this->data['group_tab'] = false;
             $active_tab = session()->pull('active_tab');
@@ -203,6 +204,39 @@ class HrStaffController extends Controller
             return view('hr.staff.hrstaff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
+        }
+
+    }
+
+    public function getJsonStaff(Request $request, $domain)
+    {
+        try {
+
+            $company = $request->tenant;
+
+
+            $staff_role_id = Role::getId('staff');
+            $staffs = User::where('company_id',$company->id)
+                ->where('role_id',$staff_role_id)
+                ->orderBy('id','desc')
+                ->get();
+
+            $data = array();
+            for ($i=0; $i<count($staffs); $i++){
+                $array['i'] = $i + 1;
+                $array['id'] = $staffs[$i]->id;
+                $array['name'] = $staffs[$i]->firstname.' '.$staffs[$i]->lastname;
+                $array['email'] = $staffs[$i]->email;
+                $array['gender'] = is_object($staffs[$i]->gender) ? $staffs[$i]->gender->name : "";
+                $array['department'] = is_object($staffs[$i]->department) ? $staffs[$i]->department->name : "";
+                $array['registered'] = $staffs[$i]->department->created_at;
+
+                array_push($data, $array);
+            }
+
+            return response()->json($data, 200);
+        } catch (\Exception $e){
+            return response()->json(array(), 500);
         }
 
     }

@@ -99,6 +99,8 @@
                                 <?php $i++; ?>
                             @endforeach
                             </tbody>
+
+                            {{ $staffs->links() }}
                         </table>
                     </div>
                     @endif
