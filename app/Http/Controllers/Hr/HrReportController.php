@@ -1102,4 +1102,26 @@ class HrReportController extends Controller
 
     }
 
+    public function leaderboard(Request $request, $domain)
+    {
+        try
+        {
+            $this->data['company'] = $company = $request->tenant;
+            $company_id = $company->id;
+            $this->data['title'] = 'Manage Leaderboard';
+            $this->data['company_id'] = $company_id;
+
+            $this->data['board'] = Quiz_result::where('company_id', $company_id)
+                ->has('company')
+                ->orderBy('percent','desc')
+                ->has('quiz')
+                ->has('user')
+                ->get();
+
+            return view('hr.report.leaderboard')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
 }

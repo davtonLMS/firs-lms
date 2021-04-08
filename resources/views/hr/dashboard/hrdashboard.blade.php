@@ -75,7 +75,7 @@
             </div>
 
             <div class="col-md-4 px-md-2 my-3">
-                <a href="{{ url('hr/c_leaderboard') }}">
+                <a href="{{ url('hr/leaderboard') }}">
                     <div class="step-cards step-card--green">
                         <div class="px-3 pt-4 pb-2 position-relative">
                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Leaderboard</p>
