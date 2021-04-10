@@ -1417,15 +1417,17 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-//            $this->data['staffs'] = Course_user::where('course_id',$course_id)
-//                ->where('company_id',$company->id)
-//                ->has('user')
-//                ->paginate($this->page_count);
 
-            $staffs = Course_user::where('course_id',$course_id)
-                ->where('company_id',$company->id)
-                ->has('user')
-                ->get();
+             $records = Course_user::where('course_id',$course_id)
+                ->where('company_id',$company->id);
+
+            if(isset($_GET['sd']) && isset($_GET['ed'])){
+                if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                $records->whereBetween('created_at',[$_GET['sd'], $_GET['ed']]);
+            }
+
+
+            $staffs = $records->has('user')->get();
 
             $courseStaffs = array();
             for($i=0; $i<count($staffs); $i++)
@@ -1471,7 +1473,52 @@ class HrCourseController extends Controller
                     $array['status'] = is_object($item->status) ? $item->status->name : '';
                 }
 
-                array_push($courseStaffs, $array);
+                if(isset($_GET['score']) && !empty($_GET['score']))
+                {
+                    $filterScore = $_GET['score'];
+
+                    if($filterScore == 0){
+                        if($array['aggregate_score'] == 0){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 1){
+                        if($array['aggregate_score'] >= 1 && $array['aggregate_score'] <= 49){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 2){
+                        if($array['aggregate_score'] >= 50 && $array['aggregate_score'] <= 59){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 3){
+                        if($array['aggregate_score'] >= 60 && $array['aggregate_score'] <= 69){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 4){
+                        if($array['aggregate_score'] >= 70 && $array['aggregate_score'] <= 79){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+
+                    if($filterScore == 5){
+                        if($array['aggregate_score'] >= 80 && $array['aggregate_score'] <= 100){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                } else {
+                    array_push($courseStaffs, $array);
+                }
+
+
             }
 
             $this->data['courseStaffs'] = $courseStaffs;

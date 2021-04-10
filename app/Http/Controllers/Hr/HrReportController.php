@@ -461,19 +461,6 @@ class HrReportController extends Controller
 
             $this->data['summary'] = $courseSummary;
                 //get all quiz attached
-//                $courseQuizzes = Quiz::where('course_id', $item->course_id)->get()->pluck('id');
-//
-//                $course_quiz_count = count($courseQuizzes);
-//
-//                //number of quizzes taken by staff
-//                $taken_quiz_count = Quiz_result::where('course_id', $item->course_id)
-//                    ->where('user_id',$user_id)
-//                    ->whereIn('quiz_id', $courseQuizzes)
-//                    ->grooupBy('quiz_id')
-//                    ->count();
-//
-//            }
-            //
 
             if(isset($_GET['fromDate']) && isset($_GET['endDate'])) {
 
