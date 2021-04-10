@@ -28,7 +28,7 @@
                             <div class="row">
 
                                 <div class="col-lg-12 px-3 my-4">
-                                    <span class="text-green text-uppercases">{{ $course->name }} Staff</span>
+                                    <span class="text-green text-uppercase mb-0">{{ $course->name }} Staff</span>
                                 </div>
 
                                 <div class="col-lg-2 my-2">
@@ -77,34 +77,31 @@
                                 <th class="text-dark text-center">#</th>
                                 <th class="text-dark">Full Name</th>
                                 <th class="text-dark select-filter">Department</th>
-                                <th class="text-dark">Email</th>
+                                <th class="text-dark select-filter">Gender</th>
+                                <th class="text-dark">Score(100%)</th>
+                                <th class="text-dark select-filter">Status</th>
                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($staffs as $sta)
+                            @for($i=0; $i<count($courseStaffs); $i++)
+                                <?php $item = $courseStaffs[$i]; ?>
                                 <tr>
-                                    <td class="text-dark text-center">{{ $i }}</td>
-                                    <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
-                                    <td class="text-dark ">
-                                        @if(is_object($sta->department))
-                                            {{ $sta->department->name }}
-                                        @endif
-                                    </td>
-                                    <td class="text-dark">{{ $sta->user->email }}</td>
+                                    <td class="text-dark text-center">{{ $item['i'] }}</td>
+                                    <td class="text-dark">{{ $item['user_name'] }}</td>
+                                    <td class="text-dark">{{ $item['department'] }}</td>
+                                    <td class="text-dark">{{ $item['gender'] }}</td>
+                                    <td class="text-dark">{{ $item['aggregate_score'] }}</td>
+                                    <td class="text-dark">{{ $item['status'] }}</td>
                                     <td class="text-dark" style="min-width: 100px">
-                                        <a href="{{ url('delete/course_user/'.$sta->id) }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Delete</a>
+                                        <a href="{{ url('delete/course_user/'.$item['id']) }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Unassign</a>
                                     </td>
                                 </tr>
-                                <?php $i++; ?>
-                            @endforeach
+                            @endfor
                             </tbody>
-
-                            {{ $staffs->links() }}
                         </table>
                     </div>
                     @endif
-
                 </div>
             </div>
         </div>

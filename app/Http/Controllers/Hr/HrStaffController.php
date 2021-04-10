@@ -14,6 +14,7 @@ use App\Jobs\EnableAssignedGroupCourses;
 use App\Jobs\SendEmail;
 
 //use App\Models\Company_staff;
+use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Course_group;
@@ -61,6 +62,7 @@ class HrStaffController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['staff_page'] = 'yes';
+            $this->data['ajax_url'] = url('hr/json/getstaff/'.$company->id);
 
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
@@ -86,45 +88,40 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
-            if(count($_GET) > 0) {
+//            if(count($_GET) > 0) {
 
 
-                if(isset($_GET['sd']) && isset($_GET['ed'])){
-                    $fromDate = $_GET['sd'];
-                    $toDate = $_GET['ed'];
+//                if(isset($_GET['sd']) && isset($_GET['ed'])){
 
-                    $this->data['staffs'] = User::where('company_id',$company->id)
+
+//                    $this->data['staffs'] = User::where('company_id',$company->id)
+//                        ->where('role_id',$staff_role_id)
+//                        ->orderBy('id','desc')
+//                        ->whereBetween('created_at',[$fromDate, $toDate])
+//                        ->paginate($this->page_count);
+
+                    $staffs = User::where('company_id',$company->id)
                         ->where('role_id',$staff_role_id)
-                        ->orderBy('id','desc')
-                        ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->paginate($this->page_count);
+                        ->orderBy('id','desc');
+                    if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                        $fromDate = $_GET['sd'];
+                        $toDate = $_GET['ed'];
+                        if($_GET['sd'] != "" && $_GET['sd'] != "")
+                            $staffs->whereBetween('created_at', [$fromDate, $toDate]);
+                    }
 
-                    $this->data['company_courses'] = Course_company::where('company_id',$company->id)
-                        ->has('course')
-                        ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->has('company')
-                        ->get();
+                    if(isset($_GET['gid'])) {
+                        if($_GET['gid'] != "")
+                        $staffs->where('gender_id', $_GET['gid']);
+                    }
 
+                    if(isset($_GET['did'])) {
+                        if($_GET['did'] != "")
+                        $staffs->where('department_id', $_GET['did']);
+                    }
 
-                    $this->data['department'] = Department::where('company_id',$company->id)
-                        ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->get();
+                    $this->data['staffs'] = $staffs->get();
 
-
-
-                    $this->data['groups'] = Group::where('company_id',$company->id)
-                        ->orderBy('id','desc')
-                        ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->paginate($this->page_count);
-
-                    $this->data['company_groups'] = Group::where('company_id',$company->id)
-                        ->orderBy('id','desc')
-                        ->get();
-                } else {
-                    $this->data['staffs'] = User::where('company_id',$company->id)
-                        ->where('role_id',$staff_role_id)
-                        ->orderBy('id','desc')
-                        ->paginate($this->page_count);
 
                     $this->data['company_courses'] = Course_company::where('company_id',$company->id)
                         ->has('course')
@@ -132,48 +129,23 @@ class HrStaffController extends Controller
                         ->get();
 
 
-                    $this->data['department'] = Department::where('company_id',$company->id)
-                        ->get();
+                    $this->data['department'] = Department::where('company_id',$company->id)->get();
 
 
 
-                    $this->data['groups'] = Group::where('company_id',$company->id)
-                        ->orderBy('id','desc')
-                        ->paginate($this->page_count);
+                    $groups = Group::where('company_id',$company->id)
+                        ->orderBy('id','desc');
+
+                        if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                            $fromDate = $_GET['sd'];
+                            $toDate = $_GET['ed'];
+                            $groups->whereBetween('created_at', [$fromDate, $toDate]);
+                        }
+                    $this->data['groups'] = $groups->get();
 
                     $this->data['company_groups'] = Group::where('company_id',$company->id)
                         ->orderBy('id','desc')
                         ->get();
-                }
-
-
-
-            } else {
-
-                $this->data['staffs'] = User::where('company_id',$company->id)
-                    ->where('role_id',$staff_role_id)
-                    ->orderBy('id','desc')
-                    ->paginate($this->page_count);
-
-                $this->data['company_courses'] = Course_company::where('company_id',$company->id)
-                    ->has('course')
-                    ->has('company')
-                    ->get();
-
-
-                $this->data['department'] = Department::where('company_id',$company->id)
-                    ->get();
-
-
-
-                $this->data['groups'] = Group::where('company_id',$company->id)
-                    ->orderBy('id','desc')
-                    ->paginate($this->page_count);
-
-                $this->data['company_groups'] = Group::where('company_id',$company->id)
-                    ->orderBy('id','desc')
-                    ->get();
-            }
 
             if(isset($_POST) && !empty($_POST)){
 
@@ -204,39 +176,6 @@ class HrStaffController extends Controller
             return view('hr.staff.hrstaff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
-        }
-
-    }
-
-    public function getJsonStaff(Request $request, $domain)
-    {
-        try {
-
-            $company = $request->tenant;
-
-
-            $staff_role_id = Role::getId('staff');
-            $staffs = User::where('company_id',$company->id)
-                ->where('role_id',$staff_role_id)
-                ->orderBy('id','desc')
-                ->get();
-
-            $data = array();
-            for ($i=0; $i<count($staffs); $i++){
-                $array['i'] = $i + 1;
-                $array['id'] = $staffs[$i]->id;
-                $array['name'] = $staffs[$i]->firstname.' '.$staffs[$i]->lastname;
-                $array['email'] = $staffs[$i]->email;
-                $array['gender'] = is_object($staffs[$i]->gender) ? $staffs[$i]->gender->name : "";
-                $array['department'] = is_object($staffs[$i]->department) ? $staffs[$i]->department->name : "";
-                $array['registered'] = $staffs[$i]->department->created_at;
-
-                array_push($data, $array);
-            }
-
-            return response()->json($data, 200);
-        } catch (\Exception $e){
-            return response()->json(array(), 500);
         }
 
     }

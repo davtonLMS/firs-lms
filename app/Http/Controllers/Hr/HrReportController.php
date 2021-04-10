@@ -14,6 +14,7 @@ use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\Group_staff;
+use App\Models\Quiz;
 use App\Models\Quiz_result;
 use App\Models\Role;
 use App\Models\Status;
@@ -405,8 +406,74 @@ class HrReportController extends Controller
 
             $this->data['courses'] = Course_user::where('user_id',$user_id)
                 ->where('company_id', $company->id)
-                ->has('course')->with('course')
+                ->has('course')
+                ->with('course')
                 ->get();
+
+            $quiz_results = Quiz_result::where('company_id', $company->id)
+                ->has('company')
+                ->has('quiz')
+                ->has('course')
+                ->has('user')
+                ->orderBy('percent','desc')
+                ->groupBy('quiz_id')
+                ->get();
+
+            //get all courses assigned to staff
+            $course_users = Course_user::where('user_id',$user_id)
+                ->where('company_id', $company->id)
+                ->has('course')
+                ->has('status')
+                ->with('course')
+                ->get();
+//
+            $courseSummary = array();
+            for($i=0; $i<count($quiz_results); $i++)
+            {
+                $item = $quiz_results[$i];
+                $array['i'] = $i+1;
+                $array['course_name'] = $item->course->name;
+                $array['quiz_name'] = $item->quiz->name;
+                $array['score'] = $item->percent;
+
+                $course_user = Course_user::where('user_id',$user_id)
+                    ->where('company_id', $company->id)
+                    ->where('course_id', $item->course->id)
+                    ->has('status')
+                    ->first();
+                if(is_object($course_user))
+                {
+                    $array['status'] = $course_user->status->name;
+                } else {
+                    $array['status'] = '';
+                }
+
+                //get grade status
+                if($item->course->passmark > $item->percent){
+                    $array['grade'] = 'Failed';
+                } else {
+                    $array['grade'] = 'Pass';
+                }
+
+                array_push($courseSummary, $array);
+
+            }
+
+            $this->data['summary'] = $courseSummary;
+                //get all quiz attached
+//                $courseQuizzes = Quiz::where('course_id', $item->course_id)->get()->pluck('id');
+//
+//                $course_quiz_count = count($courseQuizzes);
+//
+//                //number of quizzes taken by staff
+//                $taken_quiz_count = Quiz_result::where('course_id', $item->course_id)
+//                    ->where('user_id',$user_id)
+//                    ->whereIn('quiz_id', $courseQuizzes)
+//                    ->grooupBy('quiz_id')
+//                    ->count();
+//
+//            }
+            //
 
             if(isset($_GET['fromDate']) && isset($_GET['endDate'])) {
 

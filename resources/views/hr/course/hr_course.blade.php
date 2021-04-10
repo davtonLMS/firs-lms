@@ -38,11 +38,21 @@
                                         <div class="col-lg-12">
                                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                             <form id="filters-aream" class="row justify-content-end">
+
+                                                <div class="col-lg-3 col-md-4 mb-2">
+                                                    <select class="custom-select select2 filter font-18 w-100" name="cid">
+                                                        <option value="">Categories</option>
+                                                        @foreach($categories as $cats)
+                                                            <option value="{{ $cats->id }}">{{ $cats->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
+                                                    <input name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
+                                                    <input name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                     <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -77,6 +87,16 @@
 
                                 <div class="card--dashboard mt-4 p-3">
                                     <table id="courses" class="data_table table-responsive-xl leaders dataTables_wrapper table table-striped" style="width:100%">
+
+                                        <div class="row text-center mb-3">
+                                            <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                                                <input type="text" placeholder="Search Course Title" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                                            </div>
+                                        </div>
+
+                                        <hr>
+
+
                                         <a href="{{ url('hr/export/courses') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" >
                                             <i class="fa fa-file-code mr-1"></i> Export Table
                                         </a>
@@ -145,27 +165,20 @@
                                                                 @endif
                                                             @endif
                                                     @endif
-
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/staff/'.$cou->course_id) }}">Manage Staff</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/allstaffassign/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Assign To All Staff</a>
-
                                                         @if(is_object($cou->course))
                                                             @if(!is_null($cou->course->company_id))
                                                                 <a class="dropdown-item font-12" href="{{ url('delete/course/'.$cou->course_id) }}" onclick="return confirm('Are you sure')">Delete</a>
                                                             @endif
                                                         @endif
-
-
                                                 </div>
                                             </td>
                                         </tr>
                                             <?php $i++; ?>
                                         @endforeach
                                         </tbody>
-
-                                        {{ $courses->links() }}
                                     </table>
-                                    {{ $courses->links() }}
                                 </div>
 
                                 @endif

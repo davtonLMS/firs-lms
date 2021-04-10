@@ -269,7 +269,7 @@ class HrSettingController extends Controller
 
         $users = $ad->search()->users()->get();
 
-       dd($users);
+       dd($ad->search());
 
         try {
             $this->data['company'] = $company = $request->tenant;

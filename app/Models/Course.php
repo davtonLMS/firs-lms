@@ -29,6 +29,11 @@ class Course extends Model implements Auditable{
         return $this->hasMany('App\Models\Module');
     }
 
+    public function quiz()
+    {
+        return $this->hasMany('App\Models\Quiz');
+    }
+
     public function course_rating()
     {
         return $this->hasMany('App\Models\Course_rating','course_id');

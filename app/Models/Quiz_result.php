@@ -19,6 +19,10 @@ class Quiz_result extends Model
         return $this->belongsTo('App\User');
     }
 
+    public function course(){
+        return $this->belongsTo('App\Models\Course');
+    }
+
     public function quiz(){
         return $this->belongsTo('App\Models\Quiz');
     }

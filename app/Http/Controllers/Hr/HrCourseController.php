@@ -26,6 +26,7 @@ use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Option;
 use App\Models\Question;
+use App\Models\Quiz_result;
 use App\Models\Role;
 use App\Models\Scorm_type;
 use App\Models\Status;
@@ -73,45 +74,47 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            if(count($_GET) > 0) {
+//            if(count($_GET) > 0) {
+
+
+                $courses = Course_company::where('company_id',$company->id)
+                    ->has('course')
+                    ->has('company');
+
+            if(isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
-
-                $this->data['courses'] = Course_company::where('company_id',$company->id)
-                    ->has('course')
-                    ->has('company')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->groupBy('course_id')
-                    ->orderBy('id','desc')
-                    ->paginate($this->page_count);
-
-
-                $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
-
-                $this->data['categories'] = Category::where('company_id',$company->id)
-                    ->where('group','course')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
-
-            } else {
-
-                $this->data['courses'] = Course_company::where('company_id',$company->id)
-                    ->has('course')
-                    ->has('company')
-                    ->groupBy('course_id')
-                    ->orderBy('id','desc')
-                    ->paginate($this->page_count);
-
-
-                $this->data['learning_paths'] = Learning_path::where('company_id',$company->id)->paginate($this->page_count);
-
-                $this->data['categories'] = Category::where('company_id',$company->id)
-                    ->where('group','course')
-                    ->paginate($this->page_count);
-
+                if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                $courses->whereBetween('created_at', [$fromDate, $toDate]);
             }
+            if(isset($_GET['cid'])) {
+                if(!empty($_GET['cid']))
+                    $courses->where('category_id', $_GET['cid']);
+            }
+            $this->data['courses'] = $courses->groupBy('course_id')
+                    ->orderBy('id','desc')
+                    ->get();
+
+
+                $learning_paths = Learning_path::where('company_id',$company->id);
+                    if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                        $fromDate = $_GET['sd'];
+                        $toDate = $_GET['ed'];
+                        if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                            $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
+                    }
+            $this->data['learning_paths'] = $learning_paths->get();
+
+                $categories = Category::where('company_id',$company->id)
+                    ->where('group','course');
+                    if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                        $fromDate = $_GET['sd'];
+                        $toDate = $_GET['ed'];
+                        if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                            $categories->whereBetween('created_at', [$fromDate, $toDate]);
+                    }
+            $this->data['categories'] = $categories->get();
+
 
             $this->data['all_staffs'] = User::where('company_id',$company->id)
                 ->where('role_id',Role::getId('hr'))
@@ -1414,10 +1417,64 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['staffs'] = Course_user::where('course_id',$course_id)
+//            $this->data['staffs'] = Course_user::where('course_id',$course_id)
+//                ->where('company_id',$company->id)
+//                ->has('user')
+//                ->paginate($this->page_count);
+
+            $staffs = Course_user::where('course_id',$course_id)
                 ->where('company_id',$company->id)
                 ->has('user')
-                ->paginate($this->page_count);
+                ->get();
+
+            $courseStaffs = array();
+            for($i=0; $i<count($staffs); $i++)
+            {
+                $item = $staffs[$i];
+
+                if(is_object($item->user))
+                {
+                    $array['i'] = $i+1;
+                    $array['id'] = $item->id;
+                    $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
+                    $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
+                    $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
+
+                    $quiz_results = Quiz_result::where('company_id', $company->id)
+                        ->where('course_id',$course_id)
+                        ->where('user_id',$item->user_id)
+                        ->has('company')
+                        ->has('quiz')
+                        ->has('course')
+                        ->has('user')
+                        ->orderBy('percent','desc')
+                        ->groupBy('quiz_id')
+                        ->get();
+
+
+                    $totalScore = 0;
+                     foreach ($quiz_results as $qui)
+                     {
+                         $totalScore = $totalScore + $qui->percent;
+                     }
+
+                    $resultCount = count($quiz_results);
+
+                    if($resultCount == 0)
+                    {
+                        $array['aggregate_score'] = 'Nil';
+                    } else {
+                        $array['aggregate_score'] = $totalScore / $resultCount;
+                    }
+
+
+                    $array['status'] = is_object($item->status) ? $item->status->name : '';
+                }
+
+                array_push($courseStaffs, $array);
+            }
+
+            $this->data['courseStaffs'] = $courseStaffs;
 
 
             $this->data['all_staffs'] = User::where('company_id',$company->id)
@@ -1426,6 +1483,9 @@ class HrCourseController extends Controller
 
             $this->data['course_id'] = $course_id;
             $this->data['course'] = Course::find($course_id);
+            $this->data['course_staffs_page'] = 'yes';
+
+
 
             return view('hr.course.hr_course_staff')->with($this->data);
         } catch (\Exception $e){
