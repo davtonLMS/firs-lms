@@ -234,6 +234,66 @@
     });
 </script>
 
+<script>
+    $(document).ready( function () {
+        var table = $('#staff').DataTable({
+            initComplete: function () {
+                this.api().columns('.select-filter').every( function () {
+                    var column = this;
+                    var colTitle = this.header().innerHTML
+                    var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
+                        .prependTo( $('#filters-area') )
+                        .on( 'change', function () {
+                            var val = $.fn.dataTable.util.escapeRegex(
+                                $(this).val()
+                            );
+
+                            column
+                                .search( val ? '^'+val+'$' : '', true, false )
+                                .draw();
+                        } );
+
+                    column.data().unique().sort().each( function ( d, j ) {
+                        // select.append( '<option>'+d+'</option>' )
+                    } );
+                } );
+            },
+            lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+            // processing: true,
+            // serverSide: true,
+            // ajax: 'https://reqres.in/api/users',
+            // ajax: {'url' : 'https://jsonplaceholder.typicode.com/users/', "dataSrc": ""},
+            // columns: [
+            //     { data: 'id' },
+            //     { data: 'name' },
+            //     { data: 'id' },
+            //     { data: 'company.name' },
+            //     { data: 'company.name' },
+            // ]
+        });
+
+        $('.searchitem').on('keyup', function () {
+            table.column(1).search( this.value ).draw();
+            $(this).parent().parent().parent().find('.export-table').show();
+            if($(this).val() != ''){
+                $(this).parent().parent().parent().find('.export-table').hide();
+            }
+        });
+
+
+        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+
+        // Event listener to the two range filtering inputs to redraw on input
+        $('#min, #max').change(function () {
+            table.draw();
+        });
+
+
+
+    });
+</script>
+
 
 <script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
 <script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>
