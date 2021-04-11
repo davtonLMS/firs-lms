@@ -40,63 +40,22 @@
 
                         <nav>
                             <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
-                                <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Requested</a>
 
-                                <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-assigned-tab" data-toggle="tab" href="#nav-assigned" role="tab" aria-controls="nav-assigned" aria-selected="false">Assigned</a>
-
+                                <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3" id="nav-assigned-tab" data-toggle="tab" href="#nav-assigned" role="tab" aria-controls="nav-assigned" aria-selected="false">Assigned</a>
                                 <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-assigned-tab" data-toggle="tab" href="#nav-self" role="tab" aria-controls="nav-self" aria-selected="false">Self Enrolled</a>
 
+                                <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Requested</a>
+
+
                                 <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Completed</a>
+                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Uncompleted</a>
                             </div>
                         </nav>
 
                         <div class="tab-content my-3" id="nav-tabContent">
-                            <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
-                                <div class="">
 
-                                    <div class="row mt-3 px-4">
-                                        <div class="col-lg-12 mb-5">
-                                            @foreach($requested_course as $req)
-                                                @if(is_object($req->course))
-                                                    <div data-filter-item data-filter-name="apple">
-                                                <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
-                                                    <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url({{ asset($req->course->image) }});
-                                                                            height: 150px;
-                                                                            width: 100%;
-                                                                            background-size: cover;
-                                                                            background-repeat: no-repeat">
-                                                        </div>
-                                                    </div>
 
-                                                    <div class="col-lg-6">
-                                                        <p class="mb-1">{{ $req->course->name }}</p>
-                                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($req->course->updated_at)) }}</p>
-                                                        <div class="mb-2">
-{{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
-                                                            <img src="{{ asset('img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
-                                                        </div>
-                                                        <p class="font-12">{{ $req->course->synopsis }}</p>
-                                                    </div>
-
-                                                    <div class="col-lg-3">
-                                                        <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="{{ url('sf/course/detail/'.$req->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                </div>
-                                            </div>
-                                                @endif
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="tab-pane fade" id="nav-assigned" role="tabpanel" aria-labelledby="nav-assigned-tab">
+                            <div class="tab-pane fade show active" id="nav-assigned" role="tabpanel" aria-labelledby="nav-assigned-tab">
                                 <div class="">
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
@@ -129,6 +88,8 @@
                                                                             <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $completion }}%;" aria-valuenow="{{ $completion }}" aria-valuemin="0" aria-valuemax="100">{{ $completion }}% Completed</div>
                                                                         </div>
                                                                     </div>
+
+
                                                                 </div>
                                                             </div>
 
@@ -162,15 +123,40 @@
                                                         <p class="mb-1">{{ $ass->course->name }}</p>
                                                         <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p>
 
-                                                        @if($ass->progress_bar > 0)
+                                                        <?php
+                                                        $progress_bar = $ass->progress_bar;
+                                                        if(is_null($ass->progress_bar))
+                                                            {
+                                                                $progress_bar = 0;
+                                                            }
+                                                        ?>
                                                             <div class="mb-2 row ">
                                                             <div class="col-lg-7 pt-1">
                                                                 <div class="progress">
-                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $ass->progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                    <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
                                                                 </div>
                                                             </div>
+                                                                <?php
+                                                                if(is_object($ass->duration))
+                                                                    {
+                                                                        $duration = $ass->duration->duration;
+
+                                                                    $date_assigned = date('Y-m-d', strtotime($ass->created_at));
+                                                                    $today = date('Y-m-d');
+
+                                                                    $days_between = days_between($date_assigned, $today);
+                                                                    if($days_between > $duration)
+                                                                        {
+                                                                            $days_left = "0 day left";
+                                                                        } else {
+                                                                        $days_left = $duration - $days_between. " days left";
+                                                                        }
+
+                                                                ?>
+                                                            <span>{{ $days_left }}</span>
+                                                                <?php } ?>
                                                         </div>
-                                                        @endif
+
                                                         <p class="font-12">{{ $ass->course->synopsis }}</p>
                                                     </div>
 
@@ -190,6 +176,7 @@
                                     </div>
                                 </div>
                             </div>
+
 
                             <div class="tab-pane fade" id="nav-self" role="tabpanel" aria-labelledby="nav-self-tab">
                                 <div class="">
@@ -212,15 +199,42 @@
                                                         <p class="mb-1">{{ $sec->course->name }}</p>
                                                         <p class="text-muted small mb-1">Assigned {{ date('M Y',strtotime($sec->created_at)) }}</p>
 
-                                                        @if($sec->progress_bar > 0)
+
+                                                        <?php
+                                                        $progress_bar = $sec->progress_bar;
+                                                        if(is_null($sec->progress_bar))
+                                                        {
+                                                            $progress_bar = 0;
+                                                        }
+                                                        ?>
                                                             <div class="mb-2 row ">
                                                                 <div class="col-lg-7 pt-1">
                                                                     <div class="progress">
-                                                                        <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $ass->progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                        <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
                                                                     </div>
                                                                 </div>
+
+                                                                <?php
+                                                                if(is_object($sec->duration))
+                                                                {
+                                                                $duration = $sec->duration->duration;
+
+                                                                $date_assigned = date('Y-m-d', strtotime($sec->created_at));
+                                                                $today = date('Y-m-d');
+
+                                                                $days_between = days_between($date_assigned, $today);
+                                                                if($days_between > $duration)
+                                                                {
+                                                                    $days_left = "0 day left";
+                                                                } else {
+                                                                    $days_left = $duration - $days_between. " days left";
+                                                                }
+
+                                                                ?>
+                                                                <span>{{ $days_left }}</span>
+                                                                <?php } ?>
+
                                                             </div>
-                                                        @endif
 
                                                         <div class="mb-2 row ">
 {{--                                                            <div class="col-lg-4 pt-1">--}}
@@ -253,17 +267,62 @@
                                 </div>
                             </div>
 
+                            <div class="tab-pane fade " id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
+                                <div class="">
+
+                                    <div class="row mt-3 px-4">
+                                        <div class="col-lg-12 mb-5">
+                                            @foreach($requested_course as $req)
+                                                @if(is_object($req->course))
+                                                    <div data-filter-item data-filter-name="apple">
+                                                        <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
+                                                            <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
+                                                                <div style="background-image: url({{ asset($req->course->image) }});
+                                                                    height: 150px;
+                                                                    width: 100%;
+                                                                    background-size: cover;
+                                                                    background-repeat: no-repeat">
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-lg-6">
+                                                                <p class="mb-1">{{ $req->course->name }}</p>
+                                                                <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($req->course->updated_at)) }}</p>
+                                                                <div class="mb-2">
+                                                                    {{--                                                            <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
+                                                                    <img src="{{ asset('img/star.png') }}"  alt="rating" class="img-fluid mx-2"/>
+                                                                </div>
+                                                                <p class="font-12">{{ $req->course->synopsis }}</p>
+                                                            </div>
+
+                                                            <div class="col-lg-3">
+                                                                <div class="show_button mt-lg-4">
+                                                                    <div class="mb-3">
+                                                                        <a href="{{ url('sf/course/detail/'.$req->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="tab-pane fade" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
                                 <div class="">
 
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
-                                            @foreach($completed_courses as $cco)
-                                                @if(is_object($cco->course))
+                                            @foreach($uncompleted_courses as $ucco)
+                                                @if(is_object($ucco->course))
                                                     <div data-filter-item data-filter-name="project management">
                                                 <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                     <div class="col-lg-3 rate" id="1" data-toggle="modal" data-target="#rate_course">
-                                                        <div style="background-image: url({{ asset($cco->course->image) }});
+                                                        <div style="background-image: url({{ asset($ucco->course->image) }});
                                                                             height: 150px;
                                                                             width: 100%;
                                                                             background-size: cover;
@@ -271,15 +330,15 @@
                                                         </div>
                                                     </div>
 
-                                                    <div class="col-lg-6 rate rateCourseModal" data-url="{{ url('course/rate/'.$cco->course_id) }}" >
-                                                        <p class="mb-1">{{ $cco->course->name }}</p>
-                                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y',strtotime($cco->course->updated_at)) }}</p>
+                                                    <div class="col-lg-6 rate rateCourseModal" data-url="{{ url('course/rate/'.$ucco->course_id) }}" >
+                                                        <p class="mb-1">{{ $ucco->course->name }}</p>
+                                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y',strtotime($ucco->course->updated_at)) }}</p>
                                                         <div class="mb-2">
 
                                                             <?php
-                                                            if(is_object($cco->course->course_rating))
+                                                            if(is_object($ucco->course->course_rating))
                                                                 {
-                                                                    $rating = $cco->course->course_rating->avg('rate');
+                                                                    $rating = $ucco->course->course_rating->avg('rate');
                                                                     $rating = is_null($rating) ? 0 : $rating;
                                                                     $ratingImg = 'img/star'.$rating.'.png';
                                                                 } else {
@@ -290,14 +349,14 @@
                                                                 <img src="{{ asset($ratingImg) }}"  alt="rating" class="img-fluid mx-2"/>
                                                                 @endif
                                                         </div>
-                                                        <p class="font-12">{{ $cco->course->synopsis }}</p>
+                                                        <p class="font-12">{{ $ucco->course->synopsis }}</p>
                                                     </div>
 
                                                     <div class="col-lg-3">
                                                         <div class="show_button mt-lg-4">
-                                                            <div class="mb-3">
-                                                                <a href="{{ url('certview/'.$cco->id) }}" class="btn btn-green font-12 width-150 md-btn-block" >View Certificate</a>
-                                                            </div>
+{{--                                                            <div class="mb-3">--}}
+{{--                                                                <a href="{{ url('certview/'.$ucco->id) }}" class="btn btn-green font-12 width-150 md-btn-block" >View Certificate</a>--}}
+{{--                                                            </div>--}}
                                                         </div>
                                                     </div>
 

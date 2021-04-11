@@ -391,3 +391,179 @@ if(! function_exists('setActivePage')){
         return '';
     }
 }
+
+if(! function_exists('searchCompletedCoursesArray')) {
+    function searchCompletedCoursesArray($multiArray, $search_val)
+    {
+        $resultArray = array();
+        for ($i = 0; $i < count($multiArray); $i++) {
+            $item = $multiArray[$i];
+
+            if ($search_val == 0) {
+                if ($item['completed_courses'] == 0) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 1) {
+                if ($item['completed_courses'] >= 1 && $item['completed_courses'] <= 5) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 2) {
+                if ($item['completed_courses'] >= 6 && $item['completed_courses'] <= 10) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 3) {
+                if ($item['completed_courses'] >= 11 && $item['completed_courses'] <= 15) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 4) {
+                if ($item['completed_courses'] >= 16 && $item['completed_courses'] <= 20) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 5) {
+                if ($item['completed_courses'] >= 21) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+        }
+
+        return $resultArray;
+    }
+}
+
+if(! function_exists('searchInCompletedArray')) {
+    function searchInCompletedArray($multiArray, $search_val)
+    {
+        $resultArray = array();
+        for ($i = 0; $i < count($multiArray); $i++) {
+            $item = $multiArray[$i];
+
+            if ($search_val == 1) {
+                if ($item['incomplete_courses'] <= 5) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 2) {
+                if ($item['incomplete_courses'] >= 6 && $item['incomplete_courses'] <= 15) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 3) {
+                if ($item['incomplete_courses'] >= 16) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+        }
+
+        return $resultArray;
+    }
+}
+
+if(! function_exists('searchAvgScoreArray')) {
+    function searchAvgScoreArray($multiArray, $search_val)
+    {
+        $resultArray = array();
+        for ($i = 0; $i < count($multiArray); $i++) {
+            $item = $multiArray[$i];
+
+            if ($search_val == 0) {
+                if ($item['aggregate_score'] == 0) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 1) {
+                if ($item['aggregate_score'] >= 1 && $item['aggregate_score'] <= 49) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 2) {
+                if ($item['aggregate_score'] >= 50 && $item['aggregate_score'] <= 59) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 3) {
+                if ($item['aggregate_score'] >= 60 && $item['aggregate_score'] <= 69) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 4) {
+                if ($item['aggregate_score'] >= 70 && $item['aggregate_score'] <= 79) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 5) {
+                if ($item['aggregate_score'] >= 80 && $item['aggregate_score'] <= 100) {
+                    array_push($resultArray, $item);
+                }
+            }
+        }
+
+        return $resultArray;
+    }
+}
+
+if(! function_exists('searchCourseAssignedArray')) {
+    function searchCourseAssignedArray($multiArray, $search_val)
+    {
+        $resultArray = array();
+        for ($i = 0; $i < count($multiArray); $i++) {
+            $item = $multiArray[$i];
+
+            if ($search_val == 0) {
+                if ($item['courses_assigned'] == 0) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 1) {
+                if ($item['courses_assigned'] >= 1 && $item['courses_assigned'] <= 5) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 2) {
+                if ($item['courses_assigned'] >= 6 && $item['courses_assigned'] <= 10) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 3) {
+                if ($item['courses_assigned'] >= 11 && $item['courses_assigned'] <= 15) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 4) {
+                if ($item['courses_assigned'] >= 16 && $item['courses_assigned'] <= 20) {
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if ($search_val == 5) {
+                if ($item['courses_assigned'] >= 21) {
+                    array_push($resultArray, $item);
+                }
+            }
+        }
+
+        return $resultArray;
+    }
+}

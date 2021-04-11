@@ -46,6 +46,13 @@ class SendEmail implements ShouldQueue
         $emaildata['subject'] = $mailer->subject;
         $emaildata['msg'] = $mailer->content;
 
+        $emaildata['template'] = "emails.default";
+        if($mailer->template != ""){
+            $emaildata['template'] = "emails.".$mailer->template;
+        }
+
+        $emaildata['msg'] = $mailer->content;
+
         //get email notification status
         $emailNotificationUser = Email_notification_user::where('user_id',$mailer->user_id)
             ->where('email_notification_id', $mailer->email_notification_id)

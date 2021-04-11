@@ -32,7 +32,7 @@ class CourseReminder extends Command
      *
      * @var string
      */
-    protected $description = 'Generate reminder for courses yet to start';
+    protected $description = 'Generate reminder for courses';
 
     /**
      * Create a new command instance.
@@ -53,41 +53,59 @@ class CourseReminder extends Command
     {
         //get due loans
         $today = date('Y-m-d');
-//        $unpaid_status_id = Status::getId('unpaid');
+        $complete_status_id = Status::getId('complete');
+        $incomplete_status_id = Status::getId('incomplete');
 
-        $pending = Course_user::where(DB::raw("DATEDIFF(created_at,'".$today."')"),'<=','7')
+        $pending = Course_user::whereNotIn('status_id',[$complete_status_id, $incomplete_status_id])
             ->orderBy('id', 'desc')
             ->has('course')
-            ->with('course')
+            ->has('duration')
+            ->has('company')
             ->has('user')
-            ->with('user')
-            ->whereNull('start_date')
             ->get();
 
-
-        if(!is_null($pending))
+        if(is_object($pending))
         {
             foreach ($pending as $item)
             {
+                $duration = $item->duration->duration;
+                $company = $item->company;
 
-                $course = $item->course;
-                $user = $item->user;
 
-                //send mail
-                $msg = Emailcontent::getContent('course-reminder');
-                $msg = str_replace('{{courseName}}', $course->name, $msg);
-                $msg = str_replace('{{userName}}', $user->firstname.' '.$user->lastname, $msg);
-                $msg = str_replace('{{dateAssigned}}', date('Y-m-d',strtotime($item->created_at)), $msg);
 
-                //send email
-                $mailer = new Mail();
-                $mailer->subject = 'Course Reminder';
-                $mailer->to = $user->email;
-                $mailer->content = $msg;
-                $mailer->save();
+                $start_date = date('Y-m-d', strtotime($item->created_at));
+                //get number of days between assigned date and today
+                $daysElapsed = days_between($start_date, $today);
 
-//                dd($msg);
-                SendAttachment::dispatch($mailer);
+                $durationHalfWay = (int) floor($duration/2);
+                $duration2DaysAway = $duration - $daysElapsed;
+
+                if(($daysElapsed == $durationHalfWay) || ($duration2DaysAway == 2))
+                {
+                    $course = $item->course;
+                    $user = $item->user;
+
+                    $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                    //send mail
+                    $msg = Emailcontent::getContent('course-reminder');
+                    $msg = str_replace('{{courseName}}', $course->name, $msg);
+                    $msg = str_replace('{{userName}}', $user->firstname.' '.$user->lastname, $msg);
+                    $msg = str_replace('{{daysLeft}}', $duration2DaysAway, $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $msg = str_replace('{{companyName}}', $company->name, $msg);
+
+                    //send email
+                    $mailer = new Mail();
+                    $mailer->subject = 'Course Reminder';
+                    $mailer->to = $user->email;
+                    $mailer->content = $msg;
+                    $mailer->template = 'company';
+                    $mailer->save();
+                    SendEmail::dispatch($mailer);
+                }
+
+
+
 
             }
         }

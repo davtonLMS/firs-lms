@@ -116,6 +116,15 @@ class StatusSeeder extends Seeder
             ]);
         }
 
+        $exist = Status::where('slug','in-progress')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'In Progress',
+                'slug' => 'in-progress',
+                'group' => 'course'
+            ]);
+        }
+
         $exist = Status::where('slug','passed')->first();
         if(!is_object($exist)){
             DB::table('status')->insert([

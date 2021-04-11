@@ -195,6 +195,7 @@ Route::any('hr/export/learningpath',  [ExportController::class,'hrLearningPath']
 Route::any('hr/export/certificate',  [ExportController::class,'hrCertificates']);
 //Route::any('hr/export/community',  [ExportController::class,'community']);
 Route::any('hr/export/webinar',  [ExportController::class,'hrWebinar']);
+Route::any('hr/export/reports/{id}',  [ExportController::class,'hrReports']);
 
 
 ?>

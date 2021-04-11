@@ -35,7 +35,8 @@
         "microsoft/microsoft-graph": "^1.18",
         "owen-it/laravel-auditing": "^12.0",
         "rap2hpoutre/laravel-log-viewer": "^1.6",
-        "ext-ldap": "*"
+        "ext-ldap": "*",
+        "ext-http": "*"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",

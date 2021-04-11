@@ -10,12 +10,14 @@ use App\Models\Community;
 use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_company;
+use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Learning_path;
 use App\Models\Quiz_result;
 use App\Models\Role;
+use App\Models\Status;
 use App\Models\Webinar;
 use App\User;
 use Carbon\Carbon;
@@ -1280,6 +1282,164 @@ class ExportController extends Controller
                     date('Y-m-d', strtotime($item->created_at))
                 ));
 
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function hrReports(Request $request, $domain, $company_id)
+    {
+        $staffRecords = User::where('company_id',$company_id);
+
+        if(isset($_GET['fromDate']) && isset($_GET['toDate'])){
+            if(!empty($_GET['fromDate']) && !empty($_GET['toDate']))
+                $staffRecords->whereBetween('created_at',[$_GET['fromDate'], $_GET['toDate']]);
+        }
+
+
+        $staffs = $staffRecords->get();
+
+        $complete_status_id = Status::getId('complete');
+        $incomplete_status_id = Status::getId('incomplete');
+
+        $courseStaffs = array();
+        for($i=0; $i<count($staffs); $i++)
+        {
+            $item = $staffs[$i];
+
+            $array['i'] = $i+1;
+            $array['id'] = $item->id;
+            $array['user_name'] = $item->firstname.' '.$item->lastname;
+            $array['department'] = is_object($item->department) ? $item->department->name : '';
+            $array['gender'] = is_object($item->gender) ? $item->gender->name : '';
+            $array['courses_assigned'] = Course_user::where('company_id',$company_id)
+                ->where('user_id',$item->id)
+                ->count();
+            $array['completed_courses'] = Course_user::where('company_id',$company_id)
+                ->where('user_id',$item->id)
+                ->where('status_id',$complete_status_id)
+                ->count();
+            $array['incomplete_courses'] = Course_user::where('company_id',$company_id)
+                ->where('user_id',$item->id)
+                ->where('status_id',$incomplete_status_id)
+                ->count();
+
+            $array['created_at'] = $item->created_at;
+
+            $quiz_results = Quiz_result::where('company_id', $company_id)
+                ->where('user_id',$item->id)
+                ->has('company')
+                ->has('quiz')
+                ->has('course')
+                ->has('user')
+                ->orderBy('percent','desc')
+                ->groupBy('quiz_id')
+                ->get();
+
+
+            $totalScore = 0;
+            foreach ($quiz_results as $qui)
+            {
+                $totalScore = $totalScore + $qui->percent;
+            }
+
+            $resultCount = count($quiz_results);
+
+            if($resultCount == 0)
+            {
+                $array['aggregate_score'] = 'Nil';
+            } else {
+                $array['aggregate_score'] = $totalScore / $resultCount;
+            }
+
+            array_push($courseStaffs, $array);
+        }
+
+
+        if(count($_GET) > 0)
+        {
+
+            if(isset($_GET['completedCourse']) && !empty($_GET['completedCourse']))
+            {
+                $resultArray1 = searchCompletedCoursesArray($courseStaffs, $_GET['completedCourse']);
+            }
+
+            if(isset($_GET['uncompletedCourse']) && !empty($_GET['uncompletedCourse']))
+            {
+                $resultArray2 = searchInCompletedArray($courseStaffs, $_GET['uncompletedCourse']);
+            }
+
+            if(isset($_GET['averageScore']) && !empty($_GET['averageScore']))
+            {
+                $resultArray3 = searchAvgScoreArray($courseStaffs, $_GET['averageScore']);
+            }
+
+            if(isset($_GET['assignedCourse']) && !empty($_GET['assignedCourse']))
+            {
+                $resultArray4 = searchCourseAssignedArray($courseStaffs, $_GET['assignedCourse']);
+            }
+
+            $mergedArray = array_merge($resultArray1, $resultArray2, $resultArray3, $resultArray4);
+
+            foreach ($mergedArray as $current_key => $current_array) {
+                $search_key = array_search($current_array, $mergedArray);
+                if ($current_key != $search_key) {
+                    unset($mergedArray[$current_key]);
+                }
+            }
+
+            $csvRecords = $mergedArray;
+        } else {
+            $csvRecords = $courseStaffs;
+        }
+
+
+        $filename = 'reports.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Name',
+                'Department',
+                'No. of Courses Assigned/Enrolled',
+                'Average Score(100%)',
+                'Gender',
+                'No. of Completed',
+                'No. of Uncompleted',
+            ));
+        $i = 1;
+        foreach ($csvRecords as $item) {
+            fputcsv($output,
+                array(
+                    $i,
+                    $item['user_name'],
+                    $item['department'],
+                    $item['courses_assigned'],
+                    $item['aggregate_score'],
+                    $item['gender'],
+                    $item['completed_courses'],
+                    $item['incomplete_courses'],
+                ));
             $i++;
         }
 

@@ -87,9 +87,12 @@ class SfCourseController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
+//                ->has('duration')
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
                 ->where('status_id','!=',Status::getId('inactive'))
+                ->where('status_id','!=',Status::getId('complete'))
                 ->get();
+
 
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
@@ -100,6 +103,11 @@ class SfCourseController extends Controller
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->where('status_id',Status::getId('complete','course'))
+                ->get();
+
+            $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('status_id',Status::getId('incomplete','course'))
                 ->get();
 
 
@@ -198,7 +206,7 @@ class SfCourseController extends Controller
 
                 if(is_object($course_user)){
                     $course_user->progress_bar = 25;
-                    $course_user->status_id = Status::getId('incomplete');
+                    $course_user->status_id = Status::getId('in-progress');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
                 }
@@ -321,7 +329,7 @@ class SfCourseController extends Controller
 
                 if(is_object($course_user)){
                     $course_user->progress_bar = 25;
-                    $course_user->status_id = Status::getId('incomplete');
+                    $course_user->status_id = Status::getId('in-progress');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
                 }

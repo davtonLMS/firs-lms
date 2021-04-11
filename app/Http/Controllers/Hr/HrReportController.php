@@ -65,12 +65,6 @@ class HrReportController extends Controller
             $this->data['company_courses'] = Course_company::where('company_id',$company->id)->with('course')->has('course')->get();
             $this->data['departments'] = Department::where('company_id',$company->id)->get();
 
-//            $staff_role_id = Role::getId('staff');
-//            $hr_role_id = Role::getId('hr');
-//            $active_id = Status::getId('active');
-//            $inactive_id = Status::getId('inactive');
-
-
             $this->data['davton_course_count'] = Course_company::where('company_id',$company->id)
                 ->whereNotNull('license_count')
                 ->count();
@@ -82,8 +76,6 @@ class HrReportController extends Controller
             $this->data['title'] = 'Manage Company Reports';
 
             $this->data['reportpage'] = 'yes';
-
-
 
 //
 //            if(isset($_GET['fromDate']) && isset($_GET['toDate'])) {
@@ -166,29 +158,36 @@ class HrReportController extends Controller
             $resultArray3 = array();
             $resultArray4 = array();
 
+            $this->data['url'] = 'hr/export/reports/'.$company->id;
+            $array_url = array();
+
             if(count($_GET) > 0)
             {
 
                 if(isset($_GET['com_co']) && !empty($_GET['com_co']))
                 {
-                    $resultArray1 = $this->searchCompletedCoursesArray($courseStaffs, $_GET['com_co']);
+                    $resultArray1 = searchCompletedCoursesArray($courseStaffs, $_GET['com_co']);
 //                    dd($resultArray1);
+                    $array_url['completedCourse'] = $_GET['com_co'];
                 }
 
                 if(isset($_GET['inc_co']) && !empty($_GET['inc_co']))
                 {
-                    $resultArray2 = $this->searchInCompletedArray($courseStaffs, $_GET['inc_co']);
+                    $resultArray2 = searchInCompletedArray($courseStaffs, $_GET['inc_co']);
 //                    dd($resultArray2);
+                    $array_url['uncompletedCourse'] = $_GET['inc_co'];
                 }
 
                 if(isset($_GET['score']) && !empty($_GET['score']))
                 {
-                    $resultArray3 = $this->searchAvgScoreArray($courseStaffs, $_GET['score']);
+                    $resultArray3 = searchAvgScoreArray($courseStaffs, $_GET['score']);
+                    $array_url['averageScore'] = $_GET['score'];
                 }
 
                 if(isset($_GET['cass_id']) && !empty($_GET['cass_id']))
                 {
-                    $resultArray4 = $this->searchCourseAssignedArray($courseStaffs, $_GET['cass_id']);
+                    $resultArray4 = searchCourseAssignedArray($courseStaffs, $_GET['cass_id']);
+                    $array_url['assignedCourse'] = $_GET['cass_id'];
                 }
 
                 $mergedArray = array_merge($resultArray1, $resultArray2, $resultArray3, $resultArray4);
@@ -202,11 +201,15 @@ class HrReportController extends Controller
 
                 $this->data['courseStaffs'] = $mergedArray;
 
+                $url_append = http_build_query($array_url);
+                $this->data['url'] = 'hr/export/reports/'.$company->id.'?'.$url_append;
+
             } else {
 
                 $this->data['courseStaffs'] = $courseStaffs;
 
             }
+
 
 
             return view('hr.report.hr_report')->with($this->data);
@@ -216,173 +219,7 @@ class HrReportController extends Controller
 
     }
 
-    function searchCompletedCoursesArray($multiArray, $search_val) {
-        $resultArray = array();
-        for($i=0;$i<count($multiArray);$i++)
-        {
-            $item = $multiArray[$i];
 
-            if($search_val == 0){
-                if($item['completed_courses'] == 0){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 1){
-                if($item['completed_courses'] >= 1 && $item['completed_courses'] <= 5){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 2){
-                if($item['completed_courses'] >= 6 && $item['completed_courses'] <= 10){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 3){
-                if($item['completed_courses'] >= 11 && $item['completed_courses'] <= 15){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 4){
-                if($item['completed_courses'] >= 16 && $item['completed_courses'] <= 20){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 5){
-                if($item['completed_courses'] >= 21){
-                    array_push($resultArray, $item);
-                }
-            }
-
-        }
-
-        return $resultArray;
-    }
-
-    function searchInCompletedArray($multiArray, $search_val) {
-        $resultArray = array();
-        for($i=0;$i<count($multiArray);$i++)
-        {
-            $item = $multiArray[$i];
-
-            if($search_val == 1){
-                if($item['incomplete_courses'] <= 5){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 2){
-                if($item['incomplete_courses'] >= 6 && $item['incomplete_courses'] <= 15){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 3){
-                if($item['incomplete_courses'] >= 16){
-                    array_push($resultArray, $item);
-                }
-            }
-
-        }
-
-        return $resultArray;
-    }
-
-    function searchAvgScoreArray($multiArray, $search_val) {
-        $resultArray = array();
-        for($i=0;$i<count($multiArray);$i++)
-        {
-            $item = $multiArray[$i];
-
-            if($search_val == 0){
-                if($item['aggregate_score'] == 0){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 1){
-                if($item['aggregate_score'] >= 1 && $item['aggregate_score'] <= 49){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 2){
-                if($item['aggregate_score'] >= 50 && $item['aggregate_score'] <= 59){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 3){
-                if($item['aggregate_score'] >= 60 && $item['aggregate_score'] <= 69){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 4){
-                if($item['aggregate_score'] >= 70 && $item['aggregate_score'] <= 79){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 5){
-                if($item['aggregate_score'] >= 80 && $item['aggregate_score'] <= 100){
-                    array_push($resultArray, $item);
-                }
-            }
-        }
-
-        return $resultArray;
-    }
-
-    function searchCourseAssignedArray($multiArray, $search_val) {
-        $resultArray = array();
-        for($i=0;$i<count($multiArray);$i++)
-        {
-            $item = $multiArray[$i];
-
-            if($search_val == 0){
-                if($item['courses_assigned'] == 0){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 1){
-                if($item['courses_assigned'] >= 1 && $item['courses_assigned'] <= 5){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 2){
-                if($item['courses_assigned'] >= 6 && $item['courses_assigned'] <= 10){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 3){
-                if($item['courses_assigned'] >= 11 && $item['courses_assigned'] <= 15){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 4){
-                if($item['courses_assigned'] >= 16 && $item['courses_assigned'] <= 20){
-                    array_push($resultArray, $item);
-                }
-            }
-
-            if($search_val == 5){
-                if($item['courses_assigned'] >= 21){
-                    array_push($resultArray, $item);
-                }
-            }
-        }
-
-        return $resultArray;
-    }
 
 
 
