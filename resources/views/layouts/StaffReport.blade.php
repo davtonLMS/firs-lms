@@ -111,6 +111,21 @@
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
+
+<script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+
+
+
 <script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>
 <script src="{{ asset('staff/js/utility.js') }}"></script>
 {{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
@@ -241,21 +256,35 @@
                 this.api().columns('.select-filter').every( function () {
                     var column = this;
                     var colTitle = this.header().innerHTML
-                    var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-                        .prependTo( $('#filters-area') )
+                    // var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
+                    //     .prependTo( $('#filters-group') )
+                    //     .on( 'change', function () {
+                    //         var val = $.fn.dataTable.util.escapeRegex(
+                    //             $(this).val()
+                    //         );
+
+                    var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><select class="custom-select fif font-14 w-100" name="department_filter"><option value="">'+colTitle+'</option></select></div>')
+                        // .appendTo( $('#filters-area') )
+                        .prependTo($('#filters-group'))
                         .on( 'change', function () {
                             var val = $.fn.dataTable.util.escapeRegex(
-                                $(this).val()
+                                $(this).find(':selected').val()
                             );
+
 
                             column
                                 .search( val ? '^'+val+'$' : '', true, false )
                                 .draw();
                         } );
 
+                    // column.data().unique().sort().each( function ( d, j ) {
+                    //     // select.append( '<option>'+d+'</option>' )
+                    // } );
+
                     column.data().unique().sort().each( function ( d, j ) {
-                        // select.append( '<option>'+d+'</option>' )
+                        select.children().append( '<option>'+d+'</option>' )
                     } );
+
                 } );
             },
             lengthMenu: [5, 10, 20, 50, 100, 200, 500],
