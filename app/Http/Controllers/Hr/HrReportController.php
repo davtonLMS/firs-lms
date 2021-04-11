@@ -172,11 +172,13 @@ class HrReportController extends Controller
                 if(isset($_GET['com_co']) && !empty($_GET['com_co']))
                 {
                     $resultArray1 = $this->searchCompletedCoursesArray($courseStaffs, $_GET['com_co']);
+//                    dd($resultArray1);
                 }
 
                 if(isset($_GET['inc_co']) && !empty($_GET['inc_co']))
                 {
                     $resultArray2 = $this->searchInCompletedArray($courseStaffs, $_GET['inc_co']);
+//                    dd($resultArray2);
                 }
 
                 if(isset($_GET['score']) && !empty($_GET['score']))

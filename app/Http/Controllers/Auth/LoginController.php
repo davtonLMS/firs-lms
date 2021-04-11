@@ -54,6 +54,8 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
 
+//        dd(config('database.connections.mysql.database'));
+
         $domain_array = explode('.', $request->getHost());
 
         if(count($domain_array) > 2){
