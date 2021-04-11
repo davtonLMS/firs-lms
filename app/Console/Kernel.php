@@ -16,6 +16,7 @@ class Kernel extends ConsoleKernel
         //
         'App\Console\Commands\SetInvoice',
         'App\Console\Commands\CourseReminder',
+        'App\Console\Commands\SetCourseUserStatus',
     ];
 
     /**
@@ -28,6 +29,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('command:setinvoice')->daily();
         $schedule->command('command:courseReminder')->daily();
+        $schedule->command('command:setCourseUserStatus')->daily();
     }
 
     /**

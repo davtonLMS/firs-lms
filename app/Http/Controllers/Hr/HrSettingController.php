@@ -204,18 +204,15 @@ class HrSettingController extends Controller
 
     public function setting(Request $request)
     {
-//        phpinfo();
-//        exit;
-        $ldap_con = ldap_connect("ldap.forumsys.com",389);
+//        $ldap_con = ldap_connect("ldap.forumsys.com",389);
 //        $ldap_con = ldap_connect("ldap://davtonlms.onmicrosoft.com",389);
 
-//        dd($ldap_con);
-        $ldap_dn = "cn=read-only-admin,dc=example,dc=com";
+//        $ldap_dn = "cn=read-only-admin,dc=example,dc=com";
 //        $username = 'tobi@davtonlms.onmicrosoft.com';
 //
 //        $ldap_dn = 'davtonlms.onmicrosoft' . "\\" . 'Tobi';
 //
-        $ldap_ps = "password";
+//        $ldap_ps = "password";
 //        $ldap_ps = "Davtonlms123";
 
 //        ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
@@ -237,39 +234,38 @@ class HrSettingController extends Controller
 //        }
 
 
-//        exit;
-
-        $config = [
-            // Mandatory Configuration Options
-            'hosts'            => ['ldap.forumsys.com'],
-            'base_dn'          => 'cn=read-only-admin,dc=example,dc=com',
-            'username'         => 'cn=read-only-admin,dc=example,dc=com',
-            'password'         => 'password',
-
-            // Optional Configuration Options
-//            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
-        ];
-
-        $config = [
-            // Mandatory Configuration Options
-            'hosts'            => ['www.zflexldap.com'],
-            'base_dn'          => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
-            'username'         => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
-            'password'         => 'zflexpass',
-
-            // Optional Configuration Options
-//            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
-        ];
-
-        $ad = new \Adldap\Adldap();
-
-        $ad->addProvider($config);
-
-        $ad->connect();
-
-        $users = $ad->search()->users()->get();
-
-       dd($ad->search());
+//
+//        $config = [
+//            // Mandatory Configuration Options
+//            'hosts'            => ['ldap.forumsys.com'],
+//            'base_dn'          => 'cn=read-only-admin,dc=example,dc=com',
+//            'username'         => 'cn=read-only-admin,dc=example,dc=com',
+//            'password'         => 'password',
+//
+//            // Optional Configuration Options
+////            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
+//        ];
+//
+//        $config = [
+//            // Mandatory Configuration Options
+//            'hosts'            => ['www.zflexldap.com'],
+//            'base_dn'          => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
+//            'username'         => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
+//            'password'         => 'zflexpass',
+//
+//            // Optional Configuration Options
+////            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
+//        ];
+//
+//        $ad = new \Adldap\Adldap();
+//
+//        $ad->addProvider($config);
+//
+//        $ad->connect();
+//
+//        $users = $ad->search()->users()->get();
+//
+//       dd($ad->search());
 
         try {
             $this->data['company'] = $company = $request->tenant;

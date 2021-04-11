@@ -184,7 +184,7 @@ class CourseController extends Controller
                     $course->category_id = $request->input('category_id');
                     $course->synopsis = $request->input('synopsis');
                     $course->description = $request->input('description');
-                    $course->duration = $request->input('duration');
+//                    $course->duration = $request->input('duration');
                     $course->retake = $request->input('retake');
                     $course->quiz_attempt = $request->input('quiz_attempt');
                     $course->passmark = $request->input('passmark');
@@ -295,7 +295,7 @@ class CourseController extends Controller
             $course->synopsis = $request->input('synopsis');
             $course->scorm_type_id = $request->input('scorm_type_id');
             $course->description = $request->input('description');
-            $course->duration = $request->input('duration');
+//            $course->duration = $request->input('duration');
             $course->retake = $request->input('retake');
             $course->quiz_attempt = $request->input('quiz_attempt');
             $course->passmark = $request->input('passmark');

@@ -70,13 +70,6 @@ class SfCourseController extends Controller
     {
         try {
 
-
-//            $mm = $request->cookie("dlms_tspsite");
-//            echo $mm;
-//            print_r($_COOKIE);
-//            dd($_COOKIE["dlms_tspsite"]);
-//            exit;
-
             $user_id = Auth::id();
 
             $this->data['company'] = $company = $request->tenant;
@@ -95,6 +88,7 @@ class SfCourseController extends Controller
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
+                ->where('status_id','!=',Status::getId('inactive'))
                 ->get();
 
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)

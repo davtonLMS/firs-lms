@@ -115,7 +115,26 @@
                                     <td class="text-dark">{{ $item['aggregate_score'] }}</td>
                                     <td class="text-dark">{{ $item['status'] }}</td>
                                     <td class="text-dark" style="min-width: 100px">
-                                        <a href="{{ url('delete/course_user/'.$item['id']) }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Unassign</a>
+                                        <?php
+
+                                        $start_date = date('Y-m-d', $item['created_at']);
+                                        //get number of days between assigned date and today
+                                        $daysElapsed = days_between($start_date, $today);
+
+//                                        if(is_object($item['duration']))
+//                                        {
+                                            if(($daysElapsed >= $item['duration']) && ($completed_status_id != $item['status_id']))
+                                            {
+                                                $url = url('hr/reassign/course_user/'.$item['id']);
+                                                $title = "Re-assign";
+                                            } else {
+                                                $url = url('delete/course_user/'.$item['id']);
+                                                $title = "Un-assign";
+                                            }
+//                                        }
+
+                                        ?>
+                                        <a href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
                                     </td>
                                 </tr>
                             @endfor
@@ -145,7 +164,7 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
-                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 40px !important">
+                                <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
                                     <option value="">Select Staff</option>
                                     @foreach($all_staffs as $user)
                                             <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }}</option>

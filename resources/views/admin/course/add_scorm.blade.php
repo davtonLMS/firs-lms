@@ -137,11 +137,11 @@
                                                 </div>
                                             </div>
 
-                                            <div class="form-group row">
-                                                <div class="col-sm-12">
-                                                    <input type="number" class="form-control" placeholder="Set Course Duration in days" value="{{ $course->duration ?? '' }}" name="duration" min="1" required>
-                                                </div>
-                                            </div>
+{{--                                            <div class="form-group row">--}}
+{{--                                                <div class="col-sm-12">--}}
+{{--                                                    <input type="number" class="form-control" placeholder="Set Course Duration in days" value="{{ $course->duration ?? '' }}" name="duration" min="1" required>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
 
                                             <div class="form-group row">
                                                 <div class="col-sm-12">

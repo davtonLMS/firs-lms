@@ -148,7 +148,9 @@
                                                         @endif
                                                     @endif
 
-                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
+                                                        <a class="dropdown-item font-12 setDuration" data-cid="{{ $cou->course_id }}" href="#" data-toggle="modal" >Set Course Duration</a>
+
+                                                        <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/report/'.$cou->course_id) }}">View Report</a>
 
                                                     @if(is_object($cou->course->type))
@@ -349,6 +351,35 @@
             </div>
         </div>
     </div>
+
+    <!-- Set Course Duration Modal -->
+    <div class="modal fade" id="duration" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Set Course Duration</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('hr/course/setduration') }}" method="post">
+                        @csrf
+                        <div class="form-row">
+                            <div class="form-group col-lg-6">
+                                <input type="hidden" id="cid" name="course_id">
+                                <input
+                                    oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
+                                    type="number" pattern="\d*" class="form-control font-14" name="duration" placeholder="Set Course Duration(Days)" maxlength="2" min="0">
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block font-14" type="submit" style="height: 35px;">Set</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Set Course Duration Modal End -->
 
     <!-- Learning path Modal -->
     <div class="modal fade" id="path-Modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">

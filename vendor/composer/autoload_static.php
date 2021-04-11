@@ -1011,6 +1011,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Models\\Course_assignment_type' => __DIR__ . '/../..' . '/app/Models/Course_assignment_type.php',
         'App\\Models\\Course_company' => __DIR__ . '/../..' . '/app/Models/Course_company.php',
         'App\\Models\\Course_department' => __DIR__ . '/../..' . '/app/Models/Course_department.php',
+        'App\\Models\\Course_duration' => __DIR__ . '/../..' . '/app/Models/Course_duration.php',
         'App\\Models\\Course_group' => __DIR__ . '/../..' . '/app/Models/Course_group.php',
         'App\\Models\\Course_rating' => __DIR__ . '/../..' . '/app/Models/Course_rating.php',
         'App\\Models\\Course_request' => __DIR__ . '/../..' . '/app/Models/Course_request.php',

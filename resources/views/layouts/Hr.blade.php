@@ -485,6 +485,22 @@
     </script>
 @endif
 
+@if(isset($set_course_duration) && $set_course_duration == 'yes')
+    <script>
+        $(document).ready(function (){
+            $('.setDuration').click(function() {
+                var cid = $(this).attr("data-cid");
+
+                $('#cid').val(cid);
+
+                $('#duration').modal('show');
+            });
+
+
+        });
+    </script>
+@endif
+
 @if(isset($report_staff_page) && $report_staff_page == 'yes')
     <script>
         var color = "20A354"

@@ -10,6 +10,7 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
+use App\Models\Course_duration;
 use App\Models\Course_request;
 use App\Models\Course_type;
 use App\Models\Course_user;
@@ -121,6 +122,7 @@ class HrCourseController extends Controller
                 ->get();
 
             $this->data['course_page'] = 'yes';
+            $this->data['set_course_duration'] = 'yes';
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e){
@@ -372,7 +374,7 @@ class HrCourseController extends Controller
                     $course->synopsis = $request->input('synopsis');
                     $course->description = $request->input('description');
                     $course->retake = $request->input('retake');
-                    $course->duration = $request->input('duration');
+//                    $course->duration = $request->input('duration');
                     $course->quiz_attempt = $request->input('quiz_attempt');
                     $course->passmark = $request->input('passmark');
                     $course->staff_enrollment = $request->input('staff_enrollment');
@@ -407,6 +409,28 @@ class HrCourseController extends Controller
                     session(['error'=>'Course already exists']);
                     return back();
                 }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function setDuration(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            $course_id = $request->input('course_id');
+
+            $courseDuration = new Course_duration();
+
+            $courseDuration->company_id = $company->id;
+            $courseDuration->course_id = $course_id;
+            $courseDuration->duration = $request->input('duration');
+            $courseDuration->save();
+
+            return redirect('hr/courses')->with('success','course duration set');
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -1441,6 +1465,8 @@ class HrCourseController extends Controller
                     $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                     $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
                     $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
+                    $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
+                    $array['created_at'] = $item->created_at;
 
                     $quiz_results = Quiz_result::where('company_id', $company->id)
                         ->where('course_id',$course_id)
@@ -1471,6 +1497,7 @@ class HrCourseController extends Controller
 
 
                     $array['status'] = is_object($item->status) ? $item->status->name : '';
+                    $array['status_id'] = $item->status_id;
                 }
 
                 if(isset($_GET['score']) && !empty($_GET['score']))
@@ -1529,8 +1556,10 @@ class HrCourseController extends Controller
                 ->get();
 
             $this->data['course_id'] = $course_id;
+            $this->data['completed_status_id'] = Status::getId('complete');
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
+            $this->data['today'] = date('Y-m-d');
 
 
 
@@ -1546,39 +1575,123 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            //check if user is assigned
-            $user_id = $request->input('user_id');
-            $course = Course::find($course_id);
-            $is_exist = Course_user::where('user_id',$user_id)
+            //check if duration has been set for course
+            $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$course_id)
-                ->where('company_id',$company->id)
+                ->latest()
                 ->first();
 
-            if(is_object($is_exist)){
-                return back()->with('error','Staff already attached to course!');
+            if(!is_object($duration))
+            {
+                return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
             }
 
-            $staff = User::find($user_id);
+            //check if user is assigned
+            $userIds = $request->input('user_id');
+
+            foreach ($userIds as $user_id){
+
+                $course = Course::find($course_id);
+                $is_exist = Course_user::where('user_id',$user_id)
+                    ->where('course_id',$course_id)
+                    ->where('company_id',$company->id)
+                    ->first();
+
+                if(is_object($is_exist)){
+                    continue;
+                }
+
+                $staff = User::find($user_id);
+
+                $course_user = new Course_user();
+                $course_user->user_id = $user_id;
+                $course_user->course_id = $course_id;
+                $course_user->assigned_date = date('Y-m-d');
+                $course_user->company_id = $company->id;
+                $course_user->course_duration_id = $duration->id;
+                $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                $course_user->department_id = $staff->department_id;
+                $course_user->save();
+
+                $email_notification = Email_notification::getId('assign-course');
+                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+
+
+                if($course_user){
+
+                    //send email
+                    $mail = new Mail;
+                    $mail->subject = 'Course Assignment';
+                    $mail->to = $staff->email;
+                    $mail->user_id = $staff->id;
+                    $mail->email_notification_id = $email_notification_id;
+                    $user_name =  $staff->firstname.' '.$staff->lastname;
+
+
+                    $msg = Emailcontent::getContent('add-course');
+                    $msg = str_replace('{{course}}', $course->name, $msg);
+                    $msg = str_replace('{{name}}', $user_name, $msg);
+                    $mail->content = $msg;
+                    $mail->save();
+
+                    SendEmail::dispatch($mail);
+                }
+            }
+
+            return back()->with('success','operation successful');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function reAssignStaffCourse(Request $request, $domain, $course_user_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $oldCourseUser = Course_user::find($course_user_id);
+
+            if(!is_object($oldCourseUser))
+            {
+                return back()->with('error','invalid record');
+            }
+
+            //check if duration has been set for course
+            $duration = Course_duration::where('company_id',$company->id)
+                ->where('course_id',$oldCourseUser->course_id)
+                ->latest()
+                ->first();
+
+            if(!is_object($duration))
+            {
+                return back()->with('error','Please set a duration for this course, before assigning');
+            }
+
 
             $course_user = new Course_user();
-            $course_user->user_id = $user_id;
-            $course_user->course_id = $course_id;
+            $course_user->user_id = $oldCourseUser->user_id;
+            $course_user->course_id = $oldCourseUser->course_id;
             $course_user->assigned_date = date('Y-m-d');
-            $course_user->company_id = $company->id;
-            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-            $course_user->department_id = $staff->department_id;
+            $course_user->company_id = $oldCourseUser->company_id;
+            $course_user->course_duration_id = $oldCourseUser->course_duration_id;
+            $course_user->course_assignment_type_id = $oldCourseUser->course_assignment_type_id;
+            $course_user->department_id = $oldCourseUser->department_id;
             $course_user->save();
 
             $email_notification = Email_notification::getId('assign-course');
             $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
 
-
-            if($course_user){
+            $staff = $oldCourseUser->user;
+            $course = $oldCourseUser->course;
+            if($course_user && is_object($staff) && is_object($course)){
 
                 //send email
                 $mail = new Mail;
-                $mail->subject = 'Course Assignment';
+                $mail->subject = 'Course Re-Assignment';
                 $mail->to = $staff->email;
                 $mail->user_id = $staff->id;
                 $mail->email_notification_id = $email_notification_id;
@@ -1592,11 +1705,9 @@ class HrCourseController extends Controller
                 $mail->save();
 
                 SendEmail::dispatch($mail);
-
-                session(['success'=>'Staff attached to course']);
             }
 
-            return back();
+            return back()->with('success','re-assignment operation successful');
 
         } catch (\Exception $e){
             throw new PageException($e);
@@ -1620,6 +1731,20 @@ class HrCourseController extends Controller
 
             $course_request = Course_request::find($course_request_id);
 
+
+            //check if duration has been set for course
+            $duration = Course_duration::where('company_id',$company->id)
+                ->where('course_id',$course_request->course_id)
+                ->latest()
+                ->first();
+
+            if(!is_object($duration))
+            {
+                return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
+            }
+
+
+
             //update $course_request
             $course_request->status_id = Status::getId('approved','course');
             $course_request->save();
@@ -1639,6 +1764,7 @@ class HrCourseController extends Controller
             $course_user->user_id = $course_request->user_id;
             $course_user->course_id = $course_request->course_id;
             $course_user->company_id = $company->id;
+            $course_user->course_duration_id = $duration->id;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $staff->department_id;
@@ -1655,11 +1781,24 @@ class HrCourseController extends Controller
     public function assignStaffCourseRaw(Request $request, $domain)
     {
         try {
-//            dd($request->all());
+
             $this->data['company'] = $company = $request->tenant;
 
             //check if user is assigned
             $course_id = $request->input('course_id');
+
+            //check if duration has been set for course
+            $duration = Course_duration::where('company_id',$company->id)
+                ->where('course_id',$course_id)
+                ->latest()
+                ->first();
+
+            if(!is_object($duration))
+            {
+                return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
+            }
+
+
             $user_id = $request->input('assign_course_to_staff_id');
             $is_exist = Course_user::where('user_id',$user_id)
                 ->where('company_id',$company->id)
@@ -1677,6 +1816,7 @@ class HrCourseController extends Controller
             $course_user->course_id = $course_id;
             $course_user->company_id = $company->id;
             $course_user->assigned_date = date('Y-m-d');
+            $course_user->course_duration_id = $duration->id;
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $staff->department_id;
             $course_user->save();
@@ -1693,6 +1833,17 @@ class HrCourseController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+
+            //check if duration has been set for course
+            $duration = Course_duration::where('company_id',$company->id)
+                ->where('course_id',$course_id)
+                ->latest()
+                ->first();
+
+            if(!is_object($duration))
+            {
+                return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
+            }
 
             //get all company staff
             $staff = User::where('company_id',$company->id)
@@ -1717,6 +1868,7 @@ class HrCourseController extends Controller
                     $course_user->user_id = $user_id;
                     $course_user->course_id = $course_id;
                     $course_user->company_id = $company->id;
+                    $course_user->course_duration_id = $duration->id;
                     $course_user->assigned_date = date('Y-m-d');
                     $course_user->course_assignment_type_id = Course_assignment_type::getId('all-staff');
                     $course_user->department_id = $item->department_id;
@@ -1747,8 +1899,7 @@ class HrCourseController extends Controller
                 }
             }
 
-            session(['success'=>'Course assigned to all staff!']);
-            return back();
+            return back()->with('success','Course assigned to all staff!');
 
         } catch (\Exception $e){
             throw new PageException($e);

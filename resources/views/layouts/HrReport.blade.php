@@ -158,7 +158,6 @@
 </script>
 
 <script>
-
     $(document).ready(function () {
         var color = "20A354"
 
@@ -207,60 +206,10 @@
 
         $('.js-example-basic-multiple').select2();
 
-        // TinyMCE editor Script
-        // tinymce.init({
-        //     selector: ".tinymce",
-        //     menubar: false,
-        //     skin: 'light',
-        //     plugins: [
-        //         "advlist autolink link image lists charmap print preview hr anchor pagebreak code  ",
-        //         "searchreplace wordcount visualblocks visualchars insertdatetime nonbreaking spellchecker",
-        //         "fullscreen table contextmenu directionality emoticons paste textcolor  "
-        //     ],
-        //     image_advtab: true,
-        //     toolbar1: "bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | insertdatetime nonbreaking spellchecker contextmenu directionality paste textcolor codemirror | image | link unlink anchor | print preview |  forecolor backcolor | hr anchor pagebreak searchreplace wordcount visualblocks visualchars | code | fullscreen |  styleselect | fontselect fontsizeselect | table | cut copy paste",
-        //     image_advtab: true,
-        // });
-
     });
 
     $(document).ready( function () {
 
-        // var table = $('.data_table').DataTable({
-        //     initComplete: function () {
-        //         this.api().columns('.select-filter').every( function () {
-        //             var column = this;
-        //             var colTitle = this.header().innerHTML
-        //             var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-        //                 .prependTo( $('#filters-area') )
-        //                 .on( 'change', function () {
-        //                     var val = $.fn.dataTable.util.escapeRegex(
-        //                         $(this).val()
-        //                     );
-        //
-        //                     column
-        //                         .search( val ? '^'+val+'$' : '', true, false )
-        //                         .draw();
-        //                 } );
-        //
-        //             column.data().unique().sort().each( function ( d, j ) {
-        //                 // select.append( '<option>'+d+'</option>' )
-        //             } );
-        //         } );
-        //     },
-        // });
-        //
-        // $('#searchbox').on( 'keyup', function () {
-        //     table.search( this.value ).draw();
-        // } );
-        //
-        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
-        // Event listener to the two range filtering inputs to redraw on input
-        // $('#min, #max').change(function () {
-        //     table.draw();
-        // });
     });
 
     $(document).ready( function () {
@@ -279,60 +228,112 @@
 </script>
 
 @if(isset($report_staff_page) && $report_staff_page == 'yes')
-<script>
-    $(document).ready( function () {
-        var table = $('#staff').DataTable({
-            initComplete: function () {
-                this.api().columns('.select-filter').every( function () {
-                    var column = this;
-                    var colTitle = this.header().innerHTML
-                    var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><select class="custom-select fif font-14 w-100" name="department_filter"><option value="">'+colTitle+'</option></select></div>')
-                        // .appendTo( $('#filters-area') )
-                        .prependTo($('#filters-group'))
-                        .on( 'change', function () {
-                            var val = $.fn.dataTable.util.escapeRegex(
-                                $(this).find(':selected').val()
-                            );
+    <script>
+        $(document).ready( function () {
+            var table = $('#staff').DataTable({
+                initComplete: function () {
+                    this.api().columns('.select-filter').every( function () {
+                        var column = this;
+                        var colTitle = this.header().innerHTML
+                        var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><select class="custom-select fif font-14 w-100" name="department_filter"><option value="">'+colTitle+'</option></select></div>')
+                            // .appendTo( $('#filters-area') )
+                            .prependTo($('#filters-group'))
+                            .on( 'change', function () {
+                                var val = $.fn.dataTable.util.escapeRegex(
+                                    $(this).find(':selected').val()
+                                );
 
-                            column
-                                .search( val ? '^'+val+'$' : '', true, false )
-                                .draw();
+                                column
+                                    .search( val ? '^'+val+'$' : '', true, false )
+                                    .draw();
+                            } );
+
+                        column.data().unique().sort().each( function ( d, j ) {
+                            select.children().append( '<option>'+d+'</option>' )
                         } );
-
-                    column.data().unique().sort().each( function ( d, j ) {
-                        select.children().append( '<option>'+d+'</option>' )
                     } );
-                } );
-                console.log("draw() callback; initializing Select2's.");
-                $('.fif').select2();
-            },
-            lengthMenu: [5, 10, 20, 50, 100, 200, 500],
-            // processing: true,
-            // serverSide: true,
-            // ajax: 'https://reqres.in/api/users',
+                    console.log("draw() callback; initializing Select2's.");
+                    $('.fif').select2();
+                },
+                lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+                // processing: true,
+                // serverSide: true,
+                // ajax: 'https://reqres.in/api/users',
+
+            });
+            $('.searchitem').on('keyup', function () {
+                table.column(1).search( this.value ).draw();
+                $(this).parent().parent().parent().find('.export-table').show();
+                if($(this).val() != ''){
+                    $(this).parent().parent().parent().find('.export-table').hide();
+                }
+            });
+
+
+            // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+            // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+
+            // Event listener to the two range filtering inputs to redraw on input
+            $('#min, #max').change(function () {
+                table.draw();
+            });
+
+
 
         });
-        $('.searchitem').on('keyup', function () {
-            table.column(1).search( this.value ).draw();
-            $(this).parent().parent().parent().find('.export-table').show();
-            if($(this).val() != ''){
-                $(this).parent().parent().parent().find('.export-table').hide();
-            }
+    </script>
+@endif
+@if(isset($reportpage) && $reportpage == 'yes')
+    <script>
+        $(document).ready( function () {
+            var table = $('#staff').DataTable({
+                initComplete: function () {
+                    this.api().columns('.select-filter').every( function () {
+                        var column = this;
+                        var colTitle = this.header().innerHTML
+                        var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><select class="custom-select fif font-14 w-100" name="department_filter"><option value="">'+colTitle+'</option></select></div>')
+                            // .appendTo( $('#filters-area') )
+                            .prependTo($('#filters-area'))
+                            .on( 'change', function () {
+                                var val = $.fn.dataTable.util.escapeRegex(
+                                    $(this).find(':selected').val()
+                                );
+
+                                column
+                                    .search( val ? '^'+val+'$' : '', true, false )
+                                    .draw();
+                            } );
+
+                        column.data().unique().sort().each( function ( d, j ) {
+                            select.children().append( '<option>'+d+'</option>' )
+                        } );
+                    } );
+                    console.log("draw() callback; initializing Select2's.");
+                    $('.fif').select2();
+                },
+                lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+            });
+            $('.searchitem').on('keyup', function () {
+                table.column(1).search( this.value ).draw();
+                $(this).parent().parent().parent().find('.export-table').show();
+                if($(this).val() != ''){
+                    $(this).parent().parent().parent().find('.export-table').hide();
+                }
+            });
+
+
+            // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+            // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+
+            // Event listener to the two range filtering inputs to redraw on input
+            $('#min, #max').change(function () {
+                table.draw();
+            });
+
+
+
         });
-
-
-        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
-        // Event listener to the two range filtering inputs to redraw on input
-        $('#min, #max').change(function () {
-            table.draw();
-        });
-
-
-
-    });
-</script>
+    </script>
 @endif
 
 <!-- 3. AddChat JS -->

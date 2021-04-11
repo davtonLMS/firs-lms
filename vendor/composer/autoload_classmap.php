@@ -262,6 +262,7 @@ return array(
     'App\\Models\\Course_assignment_type' => $baseDir . '/app/Models/Course_assignment_type.php',
     'App\\Models\\Course_company' => $baseDir . '/app/Models/Course_company.php',
     'App\\Models\\Course_department' => $baseDir . '/app/Models/Course_department.php',
+    'App\\Models\\Course_duration' => $baseDir . '/app/Models/Course_duration.php',
     'App\\Models\\Course_group' => $baseDir . '/app/Models/Course_group.php',
     'App\\Models\\Course_rating' => $baseDir . '/app/Models/Course_rating.php',
     'App\\Models\\Course_request' => $baseDir . '/app/Models/Course_request.php',

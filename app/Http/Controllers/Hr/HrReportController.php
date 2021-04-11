@@ -51,7 +51,7 @@ class HrReportController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['report_staff_page'] = 'yes';
+//            $this->data['report_staff_page'] = 'yes';
 
             $this->data['subscription'] = $company->currentSubscription();
 
@@ -65,10 +65,10 @@ class HrReportController extends Controller
             $this->data['company_courses'] = Course_company::where('company_id',$company->id)->with('course')->has('course')->get();
             $this->data['departments'] = Department::where('company_id',$company->id)->get();
 
-            $staff_role_id = Role::getId('staff');
-            $hr_role_id = Role::getId('hr');
-            $active_id = Status::getId('active');
-            $inactive_id = Status::getId('inactive');
+//            $staff_role_id = Role::getId('staff');
+//            $hr_role_id = Role::getId('hr');
+//            $active_id = Status::getId('active');
+//            $inactive_id = Status::getId('inactive');
 
 
             $this->data['davton_course_count'] = Course_company::where('company_id',$company->id)
@@ -85,20 +85,307 @@ class HrReportController extends Controller
 
 
 
-
-            if(isset($_GET['fromDate']) && isset($_GET['toDate'])) {
-
-                $this->getFiteredReportData($_GET, $company);
-            } else {
+//
+//            if(isset($_GET['fromDate']) && isset($_GET['toDate'])) {
+//
+//                $this->getFiteredReportData($_GET, $company);
+//            } else {
                 $this->getReportData($company);
+//            }
+
+
+
+            $staffRecords = User::where('company_id',$company->id);
+
+            if(isset($_GET['fromDate']) && isset($_GET['toDate'])){
+                if(!empty($_GET['fromDate']) && !empty($_GET['toDate']))
+                    $staffRecords->whereBetween('created_at',[$_GET['fromDate'], $_GET['toDate']]);
             }
 
-            return view('hr.report.hr_report_home')->with($this->data);
+
+            $staffs = $staffRecords->get();
+
+            $complete_status_id = Status::getId('complete');
+            $incomplete_status_id = Status::getId('incomplete');
+
+            $courseStaffs = array();
+            for($i=0; $i<count($staffs); $i++)
+            {
+                $item = $staffs[$i];
+
+                    $array['i'] = $i+1;
+                    $array['id'] = $item->id;
+                    $array['user_name'] = $item->firstname.' '.$item->lastname;
+                    $array['department'] = is_object($item->department) ? $item->department->name : '';
+                    $array['gender'] = is_object($item->gender) ? $item->gender->name : '';
+                    $array['courses_assigned'] = Course_user::where('company_id',$company->id)
+                        ->where('user_id',$item->id)
+                        ->count();
+                    $array['completed_courses'] = Course_user::where('company_id',$company->id)
+                        ->where('user_id',$item->id)
+                        ->where('status_id',$complete_status_id)
+                        ->count();
+                    $array['incomplete_courses'] = Course_user::where('company_id',$company->id)
+                        ->where('user_id',$item->id)
+                        ->where('status_id',$incomplete_status_id)
+                        ->count();
+
+                    $array['created_at'] = $item->created_at;
+
+                    $quiz_results = Quiz_result::where('company_id', $company->id)
+                        ->where('user_id',$item->id)
+                        ->has('company')
+                        ->has('quiz')
+                        ->has('course')
+                        ->has('user')
+                        ->orderBy('percent','desc')
+                        ->groupBy('quiz_id')
+                        ->get();
+
+
+                    $totalScore = 0;
+                    foreach ($quiz_results as $qui)
+                    {
+                        $totalScore = $totalScore + $qui->percent;
+                    }
+
+                    $resultCount = count($quiz_results);
+
+                    if($resultCount == 0)
+                    {
+                        $array['aggregate_score'] = 'Nil';
+                    } else {
+                        $array['aggregate_score'] = $totalScore / $resultCount;
+                    }
+
+                array_push($courseStaffs, $array);
+            }
+
+            $resultArray1 = array();
+            $resultArray2 = array();
+            $resultArray3 = array();
+            $resultArray4 = array();
+
+            if(count($_GET) > 0)
+            {
+
+                if(isset($_GET['com_co']) && !empty($_GET['com_co']))
+                {
+                    $resultArray1 = $this->searchCompletedCoursesArray($courseStaffs, $_GET['com_co']);
+                }
+
+                if(isset($_GET['inc_co']) && !empty($_GET['inc_co']))
+                {
+                    $resultArray2 = $this->searchInCompletedArray($courseStaffs, $_GET['inc_co']);
+                }
+
+                if(isset($_GET['score']) && !empty($_GET['score']))
+                {
+                    $resultArray3 = $this->searchAvgScoreArray($courseStaffs, $_GET['score']);
+                }
+
+                if(isset($_GET['cass_id']) && !empty($_GET['cass_id']))
+                {
+                    $resultArray4 = $this->searchCourseAssignedArray($courseStaffs, $_GET['cass_id']);
+                }
+
+                $mergedArray = array_merge($resultArray1, $resultArray2, $resultArray3, $resultArray4);
+
+                foreach ($mergedArray as $current_key => $current_array) {
+                    $search_key = array_search($current_array, $mergedArray);
+                    if ($current_key != $search_key) {
+                        unset($mergedArray[$current_key]);
+                    }
+                }
+
+                $this->data['courseStaffs'] = $mergedArray;
+
+            } else {
+
+                $this->data['courseStaffs'] = $courseStaffs;
+
+            }
+
+
+
+
+
+            return view('hr.report.hr_report')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
 
     }
+
+    function searchCompletedCoursesArray($multiArray, $search_val) {
+        $resultArray = array();
+        for($i=0;$i<count($multiArray);$i++)
+        {
+            $item = $multiArray[$i];
+
+            if($search_val == 0){
+                if($item['completed_courses'] == 0){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 1){
+                if($item['completed_courses'] >= 1 && $item['completed_courses'] <= 5){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 2){
+                if($item['completed_courses'] >= 6 && $item['completed_courses'] <= 10){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 3){
+                if($item['completed_courses'] >= 11 && $item['completed_courses'] <= 15){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 4){
+                if($item['completed_courses'] >= 16 && $item['completed_courses'] <= 20){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 5){
+                if($item['completed_courses'] >= 21){
+                    array_push($resultArray, $item);
+                }
+            }
+
+        }
+
+        return $resultArray;
+    }
+
+    function searchInCompletedArray($multiArray, $search_val) {
+        $resultArray = array();
+        for($i=0;$i<count($multiArray);$i++)
+        {
+            $item = $multiArray[$i];
+
+            if($search_val == 1){
+                if($item['incomplete_courses'] <= 5){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 2){
+                if($item['incomplete_courses'] >= 6 && $item['incomplete_courses'] <= 15){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 3){
+                if($item['incomplete_courses'] >= 16){
+                    array_push($resultArray, $item);
+                }
+            }
+
+        }
+
+        return $resultArray;
+    }
+
+    function searchAvgScoreArray($multiArray, $search_val) {
+        $resultArray = array();
+        for($i=0;$i<count($multiArray);$i++)
+        {
+            $item = $multiArray[$i];
+
+            if($search_val == 0){
+                if($item['aggregate_score'] == 0){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 1){
+                if($item['aggregate_score'] >= 1 && $item['aggregate_score'] <= 49){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 2){
+                if($item['aggregate_score'] >= 50 && $item['aggregate_score'] <= 59){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 3){
+                if($item['aggregate_score'] >= 60 && $item['aggregate_score'] <= 69){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 4){
+                if($item['aggregate_score'] >= 70 && $item['aggregate_score'] <= 79){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 5){
+                if($item['aggregate_score'] >= 80 && $item['aggregate_score'] <= 100){
+                    array_push($resultArray, $item);
+                }
+            }
+        }
+
+        return $resultArray;
+    }
+
+    function searchCourseAssignedArray($multiArray, $search_val) {
+        $resultArray = array();
+        for($i=0;$i<count($multiArray);$i++)
+        {
+            $item = $multiArray[$i];
+
+            if($search_val == 0){
+                if($item['courses_assigned'] == 0){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 1){
+                if($item['courses_assigned'] >= 1 && $item['courses_assigned'] <= 5){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 2){
+                if($item['courses_assigned'] >= 6 && $item['courses_assigned'] <= 10){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 3){
+                if($item['courses_assigned'] >= 11 && $item['courses_assigned'] <= 15){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 4){
+                if($item['courses_assigned'] >= 16 && $item['courses_assigned'] <= 20){
+                    array_push($resultArray, $item);
+                }
+            }
+
+            if($search_val == 5){
+                if($item['courses_assigned'] >= 21){
+                    array_push($resultArray, $item);
+                }
+            }
+        }
+
+        return $resultArray;
+    }
+
+
 
     function getReportData($company){
 
@@ -840,7 +1127,8 @@ class HrReportController extends Controller
     }
 
 
-    function getStaffReportData($user_id){
+    function getStaffReportData($user_id)
+    {
 
         $currentDateTime = Carbon::now();
         $newDateTime = Carbon::now()->subDays(7);
@@ -944,7 +1232,8 @@ class HrReportController extends Controller
         }
     }
 
-    function getStaffFiteredReportData($getData, $user_id){
+    function getStaffFiteredReportData($getData, $user_id)
+    {
 
         $fromDate = $getData['fromDate'];
         $toDate = $getData['endDate'];
