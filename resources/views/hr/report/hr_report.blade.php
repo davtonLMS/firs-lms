@@ -44,45 +44,92 @@
                                                     <div class="col-lg-2 col-md-4 mb-2">
                                                         <select class="custom-select select2 filter font-14 w-100" name="cass_id">
                                                             <option value="">Courses Assigned/Enrolled</option>
-                                                            <option value="0">0</option>
-                                                            <option value="1">1 - 5</option>
-                                                            <option value="2">6 - 10</option>
-                                                            <option value="3">11 - 15</option>
-                                                            <option value="4">16 - 20</option>
-                                                            <option value="5">21 - above</option>
+                                                            <option value="0" @if(isset($_GET['cass_id']))
+                                                                @if($_GET['cass_id'] === 0)
+                                                                    {{ 'selected="selected"' }} @endif @endif>0</option>
+                                                            <option value="1" @if(isset($_GET['cass_id']))
+                                                                @if($_GET['cass_id'] == 1)
+                                                                    {{ 'selected="selected"' }} @endif @endif>1 - 5</option>
+                                                            <option value="2" @if(isset($_GET['cass_id']))
+                                                                @if($_GET['cass_id'] == 2)
+                                                                    {{ 'selected="selected"' }} @endif @endif>6 - 10</option>
+                                                            <option value="3" @if(isset($_GET['cass_id']))
+                                                                @if($_GET['cass_id'] == 3)
+                                                                    {{ 'selected="selected"' }} @endif @endif>11 - 15</option>
+                                                            <option value="4" @if(isset($_GET['cass_id']))
+                                                                @if($_GET['cass_id'] == 4)
+                                                                    {{ 'selected="selected"' }} @endif @endif>16 - 20</option>
+                                                            <option value="5" @if(isset($_GET['cass_id']))
+                                                                @if($_GET['cass_id'] == 5)
+                                                                    {{ 'selected="selected"' }} @endif @endif>21 - above</option>
                                                         </select>
                                                     </div>
 
                                                     <div class="col-lg-2 col-md-4 mb-2">
                                                         <select class="custom-select select2 filter font-14 w-100" name="score">
                                                             <option value="">Average Score</option>
-                                                            <option value="0">0</option>
-                                                            <option value="1">1 - 49</option>
-                                                            <option value="2">50 -  59</option>
-                                                            <option value="3">60 - 69</option>
-                                                            <option value="4">70 - 79</option>
-                                                            <option value="5">80 - 100</option>
+                                                            <option value="0" @if(isset($_GET['score']))
+                                                                @if($_GET['score'] === 0)
+                                                                    {{ 'selected="selected"' }} @endif @endif>0</option>
+                                                            <option value="1" @if(isset($_GET['score']))
+                                                                @if($_GET['score'] == 1)
+                                                                    {{ 'selected="selected"' }} @endif @endif>1 - 49</option>
+                                                            <option value="2" @if(isset($_GET['score']))
+                                                                @if($_GET['score'] == 2)
+                                                                    {{ 'selected="selected"' }} @endif @endif>50 -  59</option>
+                                                            <option value="3" @if(isset($_GET['score']))
+                                                                @if($_GET['score'] == 3)
+                                                                    {{ 'selected="selected"' }} @endif @endif>60 - 69</option>
+                                                            <option value="4" @if(isset($_GET['score']))
+                                                                @if($_GET['score'] == 4)
+                                                                    {{ 'selected="selected"' }} @endif @endif>70 - 79</option>
+                                                            <option value="5" @if(isset($_GET['score']))
+                                                                @if($_GET['score'] == 5)
+                                                                    {{ 'selected="selected"' }} @endif @endif>80 - 100</option>
                                                         </select>
                                                     </div>
 
                                                     <div class="col-lg-2 col-md-4 mb-2">
                                                         <select class="custom-select select2 filter font-14 w-100" name="com_co">
                                                             <option value="">Completed Courses</option>
-                                                            <option value="0">0</option>
-                                                            <option value="1">1 - 5</option>
-                                                            <option value="2">6 - 10</option>
-                                                            <option value="3">11 - 15</option>
-                                                            <option value="4">16 - 20</option>
-                                                            <option value="5">21 - above</option>
+                                                            <option value="0" @if(isset($_GET['com_co']))
+                                                                @if($_GET['com_co'] === 0)
+                                                                    {{ 'selected="selected"' }} @endif @endif>0</option>
+                                                            <option value="1" @if(isset($_GET['com_co']))
+                                                                @if($_GET['com_co'] == 1)
+                                                                    {{ 'selected="selected"' }}
+                                                                    @endif
+                                                                @endif>1 - 5</option>
+                                                            <option value="2" @if(isset($_GET['com_co']))
+                                                                @if($_GET['com_co'] == 2)
+                                                                    {{ 'selected="selected"' }}
+                                                                    @endif
+                                                                @endif>6 - 10</option>
+                                                            <option value="3" @if(isset($_GET['com_co']))
+                                                                @if($_GET['com_co'] == 3)
+                                                                    {{ 'selected="selected"' }}
+                                                                    @endif
+                                                                @endif>11 - 15</option>
+                                                            <option value="4" @if(isset($_GET['com_co']))
+                                                                @if($_GET['com_co'] == 4)
+                                                                    {{ 'selected="selected"' }}
+                                                                    @endif
+                                                                @endif>16 - 20</option>
+                                                            <option value="5" @if(isset($_GET['com_co']))
+                                                                                @if($_GET['com_co'] == 5)
+                                                                                    {{ 'selected="selected"' }}
+                                                                                @endif
+                                                                              @endif
+                                                            >21 - above</option>
                                                         </select>
                                                     </div>
 
                                                     <div class="col-lg-2 col-md-4 mb-2">
                                                         <select class="custom-select select2 filter font-14 w-100" name="inc_co">
                                                             <option value="">Uncompleted Courses</option>
-                                                            <option value="1">Below 5</option>
-                                                            <option value="2">5-15</option>
-                                                            <option value="3">Above 15</option>
+                                                            <option value="1" @if(isset($_GET['inc_co'])) @if($_GET['inc_co'] == 1){{ 'selected="selected"' }} @endif @endif >Below 5</option>
+                                                            <option value="2" @if(isset($_GET['inc_co'])) @if($_GET['inc_co'] == 2){{ 'selected="selected"' }} @endif @endif>5-15</option>
+                                                            <option value="3" @if(isset($_GET['inc_co'])) @if($_GET['inc_co'] == 3){{ 'selected="selected"' }} @endif @endif>Above 15</option>
                                                         </select>
                                                     </div>
 
@@ -315,32 +362,6 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                        </div>
-
-                                    </div>
-
-                                    <div class="col-lg-4 my-3 py-2">
-                                        <div class="row h-100">
-                                            {{--                                <div class="col-lg-12">--}}
-                                            {{--                                    <div class="px-3 report-card h-100">--}}
-                                            {{--                                        <h6 id="caption" class="mt-3 mb-5 font-18">Average Procrastination</h6>--}}
-
-                                            {{--                                        <div class="el-chart-w">--}}
-                                            {{--                                            <div class="el-chart-w">--}}
-                                            {{--                                                <canvas height="183" id="procastination" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>--}}
-                                            {{--                                            </div>--}}
-                                            {{--                                        </div>--}}
-
-                                            {{--                                        <h6 class="mt-4 font-25 text_primary font-weight-600">Average 21 days</h6>--}}
-                                            {{--                                        <p class="text-dim font-13 font-weight-light mb-0">This place would contain explaination of the what this card shows Bla bla bla.</p>--}}
-
-                                            {{--                                    </div>--}}
-                                            {{--                                </div>--}}
-
-
-
-
-
                                         </div>
 
                                     </div>
