@@ -180,7 +180,9 @@
                                         </thead>
                                         <tbody>
                                         @for($i=0; $i<count($courseStaffs); $i++)
-                                            <?php $item = $courseStaffs[$i]; ?>
+
+                                            @if(isset($courseStaffs[$i]))
+                                                <?php $item = $courseStaffs[$i]; ?>
                                             <tr>
                                                 <td class="text-dark text-center">{{ $item['i'] }}</td>
                                                 <td class="text-dark">{{ $item['user_name'] }}</td>
@@ -191,6 +193,7 @@
                                                 <td class="text-dark">{{ $item['completed_courses'] }}</td>
                                                 <td class="text-dark">{{ $item['incomplete_courses'] }}</td>
                                             </tr>
+                                            @endif
                                         @endfor
                                         </tbody>
                                     </table>

@@ -207,9 +207,6 @@ class HrReportController extends Controller
             }
 
 
-
-
-
             return view('hr.report.hr_report')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
