@@ -123,7 +123,7 @@
 
 //                                        if(is_object($item['duration']))
 //                                        {
-                                            if($inactive_status_id != $item['status_id'])
+                                            if($inactive_status_id == $item['status_id'])
                                             {
                                                 $url = url('hr/reassign/course_user/'.$item['id']);
                                                 $title = "Re-assign";
