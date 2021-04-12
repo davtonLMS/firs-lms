@@ -117,7 +117,7 @@
                                     <td class="text-dark" style="min-width: 100px">
                                         <?php
 
-                                        $start_date = date('Y-m-d', $item['created_at']);
+                                        $start_date = date('Y-m-d', strtotime($item['created_at']));
                                         //get number of days between assigned date and today
                                         $daysElapsed = days_between($start_date, $today);
 

@@ -91,6 +91,7 @@ class SfCourseController extends Controller
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
                 ->where('status_id','!=',Status::getId('inactive'))
                 ->where('status_id','!=',Status::getId('complete'))
+                ->orderBy('id','desc')
                 ->get();
 
 
