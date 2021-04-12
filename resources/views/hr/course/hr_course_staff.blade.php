@@ -128,7 +128,7 @@
                                                 $url = url('hr/reassign/course_user/'.$item['id']);
                                                 $title = "Re-assign";
                                             } else {
-                                                $url = url('delete/course_user/'.$item['id']);
+                                                $url = url('hr/unassign/course_user/'.$item['id']);
                                                 $title = "Un-assign";
                                             }
 //                                        }

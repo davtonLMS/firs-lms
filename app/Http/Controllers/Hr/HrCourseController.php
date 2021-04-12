@@ -1650,6 +1650,7 @@ class HrCourseController extends Controller
     public function reAssignStaffCourse(Request $request, $domain, $course_user_id)
     {
         try {
+
             $this->data['company'] = $company = $request->tenant;
 
             $oldCourseUser = Course_user::find($course_user_id);
@@ -1708,6 +1709,43 @@ class HrCourseController extends Controller
             }
 
             return back()->with('success','re-assignment operation successful');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function unAssignStaffCourse(Request $request, $domain, $course_user_id)
+    {
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $oldCourseUser = Course_user::find($course_user_id);
+
+            if(!is_object($oldCourseUser))
+            {
+                return back()->with('error','invalid record');
+            }
+
+            //check if duration has been set for course
+            $duration = Course_duration::where('company_id',$company->id)
+                ->where('course_id',$oldCourseUser->course_id)
+                ->latest()
+                ->first();
+
+            if(!is_object($duration))
+            {
+                return back()->with('error','Please set a duration for this course, before assigning');
+            }
+
+
+            $oldCourseUser->status_id = Status::getId('inactive');
+            $oldCourseUser->save();
+
+
+            return back()->with('success','course unassigned from user');
 
         } catch (\Exception $e){
             throw new PageException($e);

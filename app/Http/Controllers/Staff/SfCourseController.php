@@ -1141,6 +1141,7 @@ class SfCourseController extends Controller
 
             //get courses already mapped to user
             $course_user = Course_user::where('user_id',$user_id)
+                ->where('status_id','!=',Status::getId('inactive'))
                 ->get()
                 ->pluck('course_id')
                 ->toArray();
@@ -1276,13 +1277,11 @@ class SfCourseController extends Controller
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                 }
             } else {
-                session(['error'=>'Course has no modules yet']);
-                return back();
+//                session(['error'=>'Course has no modules yet']);
+//                return back();
             }
 
             return view('staff.course.course_detail')->with($this->data);
-
-
         } catch (\Exception $e){
             throw new PageException($e);
         }

@@ -89,19 +89,19 @@
                                         <div class="mb-3">
                                             @if(!in_array($cou->id, $course_pool))
                                                 {{--check if course is self-enrolled or not--}}
-                                            @if($cou->staff_enrollment == 1)
-                                                    <a href="{{ url('sf/course/enroll/'.$cou->id) }}"
-                                                       onclick="return confirm('This course will be enrolled for you, do you like to continue?')"
-                                                       class="btn btn-green font-12 px-4 btn-block">
-                                                        Enroll
-                                                    </a>
-                                                @else
-                                                    <a href="{{ url('sf/course/request/'.$cou->id) }}"
-                                                       onclick="return confirm('Are you sure?')"
-                                                       class="btn btn-green font-12 px-4 btn-block">
-                                                        Request This Course
-                                                    </a>
-                                                @endif
+                                                    @if($cou->staff_enrollment == 1)
+                                                        <a href="{{ url('sf/course/enroll/'.$cou->id) }}"
+                                                           onclick="return confirm('This course will be enrolled for you, do you like to continue?')"
+                                                           class="btn btn-green font-12 px-4 btn-block">
+                                                            Enroll
+                                                        </a>
+                                                    @else
+                                                        <a href="{{ url('sf/course/request/'.$cou->id) }}"
+                                                           onclick="return confirm('Are you sure?')"
+                                                           class="btn btn-green font-12 px-4 btn-block">
+                                                            Request This Course
+                                                        </a>
+                                                    @endif
                                             @endif
                                         </div>
                                         <div class="mb-2">

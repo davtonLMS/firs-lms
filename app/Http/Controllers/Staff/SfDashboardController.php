@@ -55,6 +55,7 @@ class SfDashboardController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
+                ->where('status_id','!=',Status::getId('inactive'))
                 ->has('course')
                 ->count();
 

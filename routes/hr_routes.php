@@ -92,6 +92,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/topic/edit',  [HrCourseController::class, 'editTopic']);
     Route::any('hr/course/staff/{id}',  [HrCourseController::class, 'staff']);
     Route::get('hr/reassign/course_user/{id}',  [HrCourseController::class, 'reAssignStaffCourse']);
+    Route::get('hr/unassign/course_user/{id}',  [HrCourseController::class, 'unAssignStaffCourse']);
     Route::any('hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 
     Route::any('hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
