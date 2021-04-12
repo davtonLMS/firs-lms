@@ -123,7 +123,7 @@
 
 //                                        if(is_object($item['duration']))
 //                                        {
-                                            if(($daysElapsed >= $item['duration']) && ($completed_status_id != $item['status_id']))
+                                            if($completed_status_id != $item['status_id'])
                                             {
                                                 $url = url('hr/reassign/course_user/'.$item['id']);
                                                 $title = "Re-assign";
