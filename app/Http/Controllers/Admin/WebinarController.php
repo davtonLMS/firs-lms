@@ -228,6 +228,10 @@ class WebinarController extends Controller
                     $email_notification = Email_notification::getId('assign-webinar');
                     $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
+
+                    $loginUrl = 'https://'. config('app.domain') . '/login';
+
+
                     foreach ($all_hrs as $item_hr)
                     {
                         $webinar_hr = new Webinar_hr();
@@ -241,6 +245,7 @@ class WebinarController extends Controller
                         $msg = str_replace('{{date}}', $webinar->date, $msg);
                         $msg = str_replace('{{time}}', $period, $msg);
                         $msg = str_replace('{{participants}}', $webinar->participants, $msg);
+                        $msg = str_replace('{{login}}', $loginUrl, $msg);
 
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';

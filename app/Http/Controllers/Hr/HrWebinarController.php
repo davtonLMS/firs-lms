@@ -198,6 +198,8 @@ class HrWebinarController extends Controller
                             ->get();
                     }
 
+                    $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
                     foreach ($staffs as $staff)
                     {
                         $webinar_hr = new Webinar_hr();
@@ -212,6 +214,8 @@ class HrWebinarController extends Controller
                         $msg = str_replace('{{date}}', $webinar->date, $msg);
                         $msg = str_replace('{{time}}', $period, $msg);
                         $msg = str_replace('{{link}}', $url, $msg);
+                        $msg = str_replace('{{login}}', $loginUrl, $msg);
+
 
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';

@@ -361,6 +361,7 @@ class HrSettingController extends Controller
                      $msg = str_replace('{{email}}', $user->email, $msg);
                      $msg = str_replace('{{password}}', $password, $msg);
                      $msg = str_replace('{{url}}', $url, $msg);
+                     $msg = str_replace('{{login}}', $url, $msg);
 
                      $mail->content = $msg;
                      $mail->save();

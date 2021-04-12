@@ -1179,6 +1179,9 @@ class SfCourseController extends Controller
             $course_request->company_id = $company->id;
             $course_request->save();
 
+            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
+
             if($course_request)
             {
                 //send mail to company
@@ -1186,6 +1189,7 @@ class SfCourseController extends Controller
                 $msg = str_replace('{{courseName}}', $course->name, $msg);
                 $msg = str_replace('{{userName}}', $userName, $msg);
                 $msg = str_replace('{{requestDate}}', date('Y-m-d'), $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
 
                 $mail = new Mail;
                 $mail->subject = 'Course Request';

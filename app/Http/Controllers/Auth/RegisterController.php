@@ -215,9 +215,13 @@ class RegisterController extends Controller
             $verify_link = url('email/verify',$verify_token);
             $user_name =  $data['name'];
 
+            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
+
             $msg = Emailcontent::getContent('welcome-email');
             $msg = str_replace('{{name}}', $user_name, $msg);
             $msg = str_replace('{{verifylink}}', $verify_link, $msg);
+            $msg = str_replace('{{login}}', $loginUrl, $msg);
 
             $mail->content = $msg;
             $mail->save();

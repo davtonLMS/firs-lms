@@ -796,6 +796,17 @@ class PaymentController extends Controller
         $transaction->subscription_id = $subscription->id;
         $transaction->save();
 
+        $company = Company::find($transaction->company_id);
+
+        if(is_object($company))
+        {
+         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
+        } else {
+         $loginUrl = 'https://' . config('app.domain') . '/login';
+
+        }
+
 
         //send mail to user
         $msg = Emailcontent::getContent('new-subscription');
@@ -804,6 +815,7 @@ class PaymentController extends Controller
         $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
         $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
         $msg = str_replace('{{enddate}}', $enddate, $msg);
+        $msg = str_replace('{{login}}', $loginUrl, $msg);
 
 
         $mail = new Mail;

@@ -1616,6 +1616,7 @@ class HrCourseController extends Controller
                 $email_notification = Email_notification::getId('assign-course');
                 $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
 
                 if($course_user){
@@ -1632,6 +1633,7 @@ class HrCourseController extends Controller
                     $msg = Emailcontent::getContent('add-course');
                     $msg = str_replace('{{course}}', $course->name, $msg);
                     $msg = str_replace('{{name}}', $user_name, $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
                     $mail->content = $msg;
                     $mail->save();
 
@@ -1698,10 +1700,13 @@ class HrCourseController extends Controller
                 $mail->email_notification_id = $email_notification_id;
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
 
                 $msg = Emailcontent::getContent('add-course');
                 $msg = str_replace('{{course}}', $course->name, $msg);
                 $msg = str_replace('{{name}}', $user_name, $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
                 $mail->content = $msg;
                 $mail->save();
 
@@ -1912,6 +1917,7 @@ class HrCourseController extends Controller
                     $course_user->department_id = $item->department_id;
                     $course_user->save();
 
+                    $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
                     if(is_object($course_user))
                     {
@@ -1927,6 +1933,7 @@ class HrCourseController extends Controller
                         $msg = Emailcontent::getContent('add-course');
                         $msg = str_replace('{{course}}', $course->name, $msg);
                         $msg = str_replace('{{name}}', $user_name, $msg);
+                        $msg = str_replace('{{login}}', $loginUrl, $msg);
                         $mail->content = $msg;
                         $mail->save();
 
@@ -2071,6 +2078,9 @@ class HrCourseController extends Controller
                             $level_course->learning_path_id = $learning_path_id;
                             $level_course->save();
 
+                            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
+
                             //send emails to all attached staffs attached to level
                             foreach ($staff as $userStaff)
                             {
@@ -2086,6 +2096,8 @@ class HrCourseController extends Controller
                                 $msg = str_replace('{{learningPath}}', $path->name, $msg);
                                 $msg = str_replace('{{userName}}', $user_name, $msg);
                                 $msg = str_replace('{{courseName}}', $courseName, $msg);
+                                $msg = str_replace('{{login}}', $loginUrl, $msg);
+
                                 $mail->content = $msg;
                                 $mail->save();
 
@@ -2212,6 +2224,9 @@ class HrCourseController extends Controller
             $group_staff->user_id = $user_id;
             $group_staff->save();
 
+            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
+
             if($group_staff){
                 //re-assign all courses assigned group to user
 
@@ -2226,6 +2241,7 @@ class HrCourseController extends Controller
                 $msg = Emailcontent::getContent('add-path');
                 $msg = str_replace('{{path}}', $learning_path->name, $msg);
                 $msg = str_replace('{{name}}', $user_name, $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
                 $mail->content = $msg;
                 $mail->save();
 

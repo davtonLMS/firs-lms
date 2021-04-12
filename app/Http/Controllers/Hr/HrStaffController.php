@@ -252,11 +252,14 @@ class HrStaffController extends Controller
                 $user_name =  $user->firstname.' '.$user->lastname;
 
                 $url = 'https://' . $domain . '.' .config('app.domain');
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
 
                 $msg = Emailcontent::getContent('welcome-staff');
                 $msg = str_replace('{{name}}', $user_name, $msg);
                 $msg = str_replace('{{url}}', $url, $msg);
                 $msg = str_replace('{{email}}', $email, $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
                 if(is_object($user_exist)){
                     $msg = str_replace('{{password}}', "Use your existing password", $msg);
                 } else {
@@ -418,11 +421,14 @@ class HrStaffController extends Controller
                                             $mail->to = $email;
                                             $user_name =  $user->firstname.' '.$user->lastname;
                                             $url = 'https://' . $domain . '.' .config('app.domain');
+                                            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
 
                                             $msg = $mail_template;
                                             $msg = str_replace('{{name}}', $user_name, $msg);
                                             $msg = str_replace('{{url}}', $url, $msg);
                                             $msg = str_replace('{{email}}', $email, $msg);
+                                            $msg = str_replace('{{login}}', $loginUrl, $msg);
                                             if(is_object($user_exist)){
                                                 $msg = str_replace('{{password}}', "Use your existing password", $msg);
                                             } else {

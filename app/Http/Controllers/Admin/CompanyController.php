@@ -154,12 +154,14 @@ class CompanyController extends Controller
                         $user->save();
 
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
+                        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
                         $msg = Emailcontent::getContent('welcome-hr');
                         $msg = str_replace('{{company}}', $name, $msg);
                         $msg = str_replace('{{domain}}', $full_domain, $msg);
                         $msg = str_replace('{{email}}', $email, $msg);
                         $msg = str_replace('{{password}}', $password, $msg);
+                        $msg = str_replace('{{login}}', $loginUrl, $msg);
 
                         $mail = new Mail;
                         $mail->subject = 'Welcome to '.config('app.name');
@@ -307,6 +309,7 @@ class CompanyController extends Controller
             $transaction->subscription_id = $subscription->id;
             $transaction->save();
 
+            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
             //send mail to user
             $msg = Emailcontent::getContent('new-subscription');
@@ -315,6 +318,7 @@ class CompanyController extends Controller
             $msg = str_replace('{{cost}}', money_price($transaction->amount), $msg);
             $msg = str_replace('{{startdate}}', date('Y-m-d'), $msg);
             $msg = str_replace('{{enddate}}', $enddate, $msg);
+            $msg = str_replace('{{login}}', $loginUrl, $msg);
 
 
             $mail = new Mail;
@@ -639,11 +643,13 @@ class CompanyController extends Controller
                 $user_name =  $user->firstname.' '.$user->lastname;
 
                 $url = 'http://' . $company->domain . '.' .config('app.domain');
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
                 $msg = Emailcontent::getContent('welcome-staff');
                 $msg = str_replace('{{name}}', $user_name, $msg);
                 $msg = str_replace('{{url}}', $url, $msg);
                 $msg = str_replace('{{email}}', $email, $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
                 if(is_object($user_exist)){
                     $msg = str_replace('{{password}}', "Use your existing password", $msg);
                 } else {
@@ -731,11 +737,13 @@ class CompanyController extends Controller
                                         $mail->to = $email;
                                         $user_name =  $user->firstname.' '.$user->lastname;
                                         $url = 'http://' . $company->domain . '.' .config('app.domain');
+                                        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
                                         $msg = $mail_template;
                                         $msg = str_replace('{{name}}', $user_name, $msg);
                                         $msg = str_replace('{{url}}', $url, $msg);
                                         $msg = str_replace('{{email}}', $email, $msg);
+                                        $msg = str_replace('{{login}}', $loginUrl, $msg);
                                         if(is_object($user_exist)){
                                             $msg = str_replace('{{password}}', "Use your existing password", $msg);
                                         } else {

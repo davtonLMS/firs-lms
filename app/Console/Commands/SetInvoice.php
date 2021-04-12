@@ -130,6 +130,9 @@ class SetInvoice extends Command
                     PDF::loadFile($url)->save($file_name);
 
 
+                        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+
+
                     //send mail
                     $msg = Emailcontent::getContent('invoice-notification');
                     $msg = str_replace('{{name}}', $company->name, $msg);
@@ -137,6 +140,7 @@ class SetInvoice extends Command
                     $msg = str_replace('{{duedate}}', date('Y-m-d',strtotime($item->enddate)), $msg);
                     $msg = str_replace('{{staff_count}}', $item->staff_counnt, $msg);
                     $msg = str_replace('{{amount}}', money_price($amount), $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
 
                     //send email
                     $mailer = new Mail();
