@@ -93,6 +93,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         '8825ede83f2f289127722d4e842cf7e8' => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme/bootstrap.php',
         'fe62ba7e10580d903cc46d808b5961a4' => __DIR__ . '/..' . '/tightenco/collect/src/Collect/Support/helpers.php',
         'caf31cc6ec7cf2241cb6f12c226c3846' => __DIR__ . '/..' . '/tightenco/collect/src/Collect/Support/alias.php',
+        '3109cb1a231dcd04bee1f9f620d46975' => __DIR__ . '/..' . '/paragonie/sodium_compat/autoload.php',
         '9cdd7b9056abc3081735233ba9dd9c7f' => __DIR__ . '/..' . '/facade/flare-client-php/src/helpers.php',
         '6124b4c8570aa390c21fafd04a26c69f' => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy/deep_copy.php',
         'b6b991a57620e2fb6b2f66f03fe9ddc2' => __DIR__ . '/..' . '/symfony/string/Resources/functions.php',
@@ -169,6 +170,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         ),
         'P' => 
         array (
+            'Pusher\\' => 7,
             'Psy\\' => 4,
             'Psr\\SimpleCache\\' => 16,
             'Psr\\Log\\' => 8,
@@ -439,6 +441,10 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         array (
             0 => __DIR__ . '/..' . '/ramsey/collection/src',
         ),
+        'Pusher\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/pusher/pusher-php-server/src',
+        ),
         'Psy\\' => 
         array (
             0 => __DIR__ . '/..' . '/psy/psysh/src',
@@ -684,6 +690,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Classiebit\\Addchat\\' => 
         array (
             0 => __DIR__ . '/..' . '/classiebit/addchat-laravel/src',
+            1 => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src',
         ),
         'Carbon\\' => 
         array (
@@ -903,6 +910,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Adldap\\Schemas\\SchemaInterface' => __DIR__ . '/..' . '/adldap2/adldap2/src/Schemas/SchemaInterface.php',
         'Adldap\\Utilities' => __DIR__ . '/..' . '/adldap2/adldap2/src/Utilities.php',
         'App\\Console\\Commands\\CourseReminder' => __DIR__ . '/../..' . '/app/Console/Commands/CourseReminder.php',
+        'App\\Console\\Commands\\SetCourseUserStatus' => __DIR__ . '/../..' . '/app/Console/Commands/SetCourseUserStatus.php',
         'App\\Console\\Commands\\SetInvoice' => __DIR__ . '/../..' . '/app/Console/Commands/SetInvoice.php',
         'App\\Console\\Kernel' => __DIR__ . '/../..' . '/app/Console/Kernel.php',
         'App\\Exceptions\\Handler' => __DIR__ . '/../..' . '/app/Exceptions/Handler.php',
@@ -4374,7 +4382,30 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Classiebit\\Addchat\\Facades\\Addchat' => __DIR__ . '/..' . '/classiebit/addchat-laravel/src/Facades/Addchat.php',
         'Classiebit\\Addchat\\Http\\Controllers\\AddchatController' => __DIR__ . '/..' . '/classiebit/addchat-laravel/src/Http/Controllers/AddchatController.php',
         'Classiebit\\Addchat\\Http\\Controllers\\ApiController' => __DIR__ . '/..' . '/classiebit/addchat-laravel/src/Http/Controllers/ApiController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\BlockUserController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/BlockUserController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\ContactController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/ContactController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\GroupChatController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/GroupChatController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\GroupController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/GroupController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\GuestController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/GuestController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\GuestNotificationController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/GuestNotificationController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\MessageController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/MessageController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\ProfileController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/ProfileController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\PusherController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/PusherController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\UserController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/UserController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\UserGroupController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/UserGroupController.php',
+        'Classiebit\\Addchat\\Http\\Controllers\\UserNotificationController' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Http/Controllers/UserNotificationController.php',
         'Classiebit\\Addchat\\Models\\AddchatModel' => __DIR__ . '/..' . '/classiebit/addchat-laravel/src/Models/AddchatModel.php',
+        'Classiebit\\Addchat\\Models\\BlockUser' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/BlockUser.php',
+        'Classiebit\\Addchat\\Models\\Contact' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/Contact.php',
+        'Classiebit\\Addchat\\Models\\Group' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/Group.php',
+        'Classiebit\\Addchat\\Models\\GroupChat' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/GroupChat.php',
+        'Classiebit\\Addchat\\Models\\Guest' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/Guest.php',
+        'Classiebit\\Addchat\\Models\\GuestNotification' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/GuestNotification.php',
+        'Classiebit\\Addchat\\Models\\Message' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/Message.php',
+        'Classiebit\\Addchat\\Models\\Profile' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/Profile.php',
+        'Classiebit\\Addchat\\Models\\User' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/User.php',
+        'Classiebit\\Addchat\\Models\\UserGroup' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/UserGroup.php',
+        'Classiebit\\Addchat\\Models\\UserNotification' => __DIR__ . '/..' . '/classiebit/addchat-laravel-pro/src/Models/UserNotification.php',
         'Classiebit\\Addchat\\Traits\\Seedable' => __DIR__ . '/..' . '/classiebit/addchat-laravel/src/Traits/Seedable.php',
         'Complex\\Complex' => __DIR__ . '/..' . '/markbaker/complex/classes/src/Complex.php',
         'Complex\\Exception' => __DIR__ . '/..' . '/markbaker/complex/classes/src/Exception.php',
@@ -10325,6 +10356,13 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Psy\\VersionUpdater\\GitHubChecker' => __DIR__ . '/..' . '/psy/psysh/src/VersionUpdater/GitHubChecker.php',
         'Psy\\VersionUpdater\\IntervalChecker' => __DIR__ . '/..' . '/psy/psysh/src/VersionUpdater/IntervalChecker.php',
         'Psy\\VersionUpdater\\NoopChecker' => __DIR__ . '/..' . '/psy/psysh/src/VersionUpdater/NoopChecker.php',
+        'Pusher\\ApiErrorException' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/ApiErrorException.php',
+        'Pusher\\Pusher' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/Pusher.php',
+        'Pusher\\PusherCrypto' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/PusherCrypto.php',
+        'Pusher\\PusherException' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/PusherException.php',
+        'Pusher\\PusherInstance' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/PusherInstance.php',
+        'Pusher\\PusherInterface' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/PusherInterface.php',
+        'Pusher\\Webhook' => __DIR__ . '/..' . '/pusher/pusher-php-server/src/Webhook.php',
         'Ramsey\\Collection\\AbstractArray' => __DIR__ . '/..' . '/ramsey/collection/src/AbstractArray.php',
         'Ramsey\\Collection\\AbstractCollection' => __DIR__ . '/..' . '/ramsey/collection/src/AbstractCollection.php',
         'Ramsey\\Collection\\AbstractSet' => __DIR__ . '/..' . '/ramsey/collection/src/AbstractSet.php',

@@ -30,7 +30,7 @@ private static $installed = array (
     'aliases' => 
     array (
     ),
-    'reference' => '5b8dfddc7b158f489c83888368a5bbdb6ec8ea26',
+    'reference' => '09a696cc988daf9412e05c211da65f1d69113d2b',
     'name' => 'laravel/laravel',
   ),
   'versions' => 
@@ -97,6 +97,15 @@ private static $installed = array (
       array (
       ),
       'reference' => '5288f205285f0377855e0b6f329235967a519462',
+    ),
+    'classiebit/addchat-laravel-pro' => 
+    array (
+      'pretty_version' => '1.1',
+      'version' => '1.1.0.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => 'acba13882c22a332aa44cf0af96b376e25da4d90',
     ),
     'cordoval/hamcrest-php' => 
     array (
@@ -623,7 +632,7 @@ private static $installed = array (
       'aliases' => 
       array (
       ),
-      'reference' => '5b8dfddc7b158f489c83888368a5bbdb6ec8ea26',
+      'reference' => '09a696cc988daf9412e05c211da65f1d69113d2b',
     ),
     'laravel/socialite' => 
     array (
@@ -879,6 +888,15 @@ private static $installed = array (
       ),
       'reference' => '996434e5492cb4c3edcb9168db6fbb1359ef965a',
     ),
+    'paragonie/sodium_compat' => 
+    array (
+      'pretty_version' => 'v1.14.0',
+      'version' => '1.14.0.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => 'a1cfe0b21faf9c0b61ac0c6188c4af7fd6fd0db3',
+    ),
     'phar-io/manifest' => 
     array (
       'pretty_version' => '2.0.1',
@@ -1112,6 +1130,15 @@ private static $installed = array (
       array (
       ),
       'reference' => 'a395af46999a12006213c0c8346c9445eb31640c',
+    ),
+    'pusher/pusher-php-server' => 
+    array (
+      'pretty_version' => '6.1.0',
+      'version' => '6.1.0.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => '8673f60458ceedb9531fad7a5747eb49de619a8a',
     ),
     'ralouphie/getallheaders' => 
     array (

@@ -25,6 +25,7 @@
     <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
 
     <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
+{{--    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
 
 </head>
@@ -339,7 +340,8 @@
 <!-- 3. AddChat JS -->
 <!-- Modern browsers -->
 <script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
-<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>
+{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
+{{--<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
 </body>
 @include('layouts.notify')
 </html>

@@ -11,11 +11,13 @@
         "php": "^7.3.0||^8.0",
         "ext-curl": "*",
         "ext-json": "*",
+        "ext-ldap": "*",
         "ext-zip": "*",
         "adldap2/adldap2-laravel": "^6.1",
         "barryvdh/laravel-snappy": "^0.4.8",
         "biscolab/laravel-recaptcha": "^5.0",
         "classiebit/addchat-laravel": "^1.0",
+        "classiebit/addchat-laravel-pro": "^1.1",
         "doctrine/dbal": "^2.10",
         "fideloper/proxy": "^4.2",
         "firebase/php-jwt": "^5.2",
@@ -34,9 +36,7 @@
         "macsidigital/laravel-zoom": "^4.1",
         "microsoft/microsoft-graph": "^1.18",
         "owen-it/laravel-auditing": "^12.0",
-        "rap2hpoutre/laravel-log-viewer": "^1.6",
-        "ext-ldap": "*",
-        "ext-http": "*"
+        "rap2hpoutre/laravel-log-viewer": "^1.6"
     },
     "require-dev": {
         "facade/ignition": "^2.3.6",
@@ -85,5 +85,10 @@
         "post-create-project-cmd": [
             "@php artisan key:generate --ansi"
         ]
-    }
+    },
+
+    "repositories": [{
+        "type": "path",
+        "url": "addchat-laravel-pro/"
+    }]
 }

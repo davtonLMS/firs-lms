@@ -22,7 +22,8 @@
     <script defer src="{{ asset('staff/js/solid.js') }}"></script>
     <script defer src="{{ asset('staff/js/fontawesome.js') }}"></script>
 
-    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
+{{--    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
+    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/custom.css') }}">
     <style>
@@ -43,8 +44,10 @@
 
 <body class="dashboard-body">
 <!-- 2. AddChat widget -->
-<div id="addchat_app" data-baseurl="<?php echo url('') ?>" data-csrfname="<?php echo 'X-CSRF-Token' ?>"
-     data-csrftoken="<?php echo csrf_token() ?>"
+<div id="addchat_app"
+     data-baseurl="<?= url('') ?>"
+     data-csrfname="<?= 'X-CSRF-Token' ?>"
+     data-csrftoken="<?= csrf_token() ?>"
 ></div>
 
 <div class="top_nav">
@@ -195,8 +198,9 @@
 
 <!-- 3. AddChat JS -->
 <!-- Modern browsers -->
-<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>
-<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>
+{{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
+{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
+<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')

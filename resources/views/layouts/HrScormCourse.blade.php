@@ -26,13 +26,19 @@
     <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
 
     <!-- 1. Addchat css -->
-    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">
+{{--    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
+    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
 
 </head>
 
 <body class="dashboard-body">
+<div id="addchat_app"
+     data-baseurl="<?= url('') ?>"
+     data-csrfname="<?= 'X-CSRF-Token' ?>"
+     data-csrftoken="<?= csrf_token() ?>"
+></div>
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
@@ -117,11 +123,6 @@
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
-{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
-{{--<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>--}}
-{{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
-{{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
-{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 
 <script type="text/javascript">
@@ -286,6 +287,8 @@
         });
     });
 </script>
+
+<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')
