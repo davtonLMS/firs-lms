@@ -1557,6 +1557,7 @@ class HrCourseController extends Controller
 
             $this->data['course_id'] = $course_id;
             $this->data['completed_status_id'] = Status::getId('complete');
+            $this->data['inactive_status_id'] = Status::getId('inactive');
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
