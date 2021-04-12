@@ -606,6 +606,10 @@ class HrReportController extends Controller
                     $array['grade'] = 'Pass';
                 }
 
+                if($array['score'] == 'Nil'){
+                    $array['grade'] = 'Nil';
+                }
+
                 array_push($courseSummary, $array);
 
             }
