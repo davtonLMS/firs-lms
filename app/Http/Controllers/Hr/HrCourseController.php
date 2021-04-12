@@ -1607,6 +1607,7 @@ class HrCourseController extends Controller
                 $course_user->user_id = $user_id;
                 $course_user->course_id = $course_id;
                 $course_user->assigned_date = date('Y-m-d');
+                $course_user->status_id = Status::getId('active');
                 $course_user->company_id = $company->id;
                 $course_user->course_duration_id = $duration->id;
                 $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
@@ -1679,6 +1680,7 @@ class HrCourseController extends Controller
             $course_user->course_id = $oldCourseUser->course_id;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->company_id = $oldCourseUser->company_id;
+            $course_user->status_id = Status::getId('active');
             $course_user->course_duration_id = $oldCourseUser->course_duration_id;
             $course_user->course_assignment_type_id = $oldCourseUser->course_assignment_type_id;
             $course_user->department_id = $oldCourseUser->department_id;
@@ -1859,6 +1861,7 @@ class HrCourseController extends Controller
             $course_user->course_id = $course_id;
             $course_user->company_id = $company->id;
             $course_user->assigned_date = date('Y-m-d');
+            $course_user->status_id = Status::getId('active');
             $course_user->course_duration_id = $duration->id;
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $staff->department_id;
@@ -1911,6 +1914,7 @@ class HrCourseController extends Controller
                     $course_user->user_id = $user_id;
                     $course_user->course_id = $course_id;
                     $course_user->company_id = $company->id;
+                    $course_user->status_id = Status::getId('active');
                     $course_user->course_duration_id = $duration->id;
                     $course_user->assigned_date = date('Y-m-d');
                     $course_user->course_assignment_type_id = Course_assignment_type::getId('all-staff');
