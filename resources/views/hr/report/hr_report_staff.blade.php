@@ -219,7 +219,6 @@
                                         <tr>
                                             <th class="text-dark">#</th>
                                             <th class="text-dark">Course Title</th>
-                                            <th class="text-dark">Quiz</th>
                                             <th class="text-dark">Score(100%)</th>
                                             <th class="text-dark select-filter">Grade</th>
                                             <th class="text-dark select-filter">Course Status</th>
@@ -230,7 +229,6 @@
                                             <tr role="row">
                                                 <td class="text-dark">{{ $item['i'] }}</td>
                                                 <td class="text-dark">{{ $item['course_name'] }}</td>
-                                                <td class="text-dark">{{ $item['quiz_name'] }}</td>
                                                 <td class="text-dark">{{ $item['score'] }}</td>
                                                 <td class="text-dark">{{ $item['grade'] }}</td>
                                                 <td class="text-dark">{{ $item['status'] }}</td>

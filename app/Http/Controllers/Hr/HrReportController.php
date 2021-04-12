@@ -533,14 +533,14 @@ class HrReportController extends Controller
                 ->with('course')
                 ->get();
 
-            $quiz_results = Quiz_result::where('company_id', $company->id)
-                ->has('company')
-                ->has('quiz')
-                ->has('course')
-                ->has('user')
-                ->orderBy('percent','desc')
-                ->groupBy('quiz_id')
-                ->get();
+//            $quiz_results = Quiz_result::where('company_id', $company->id)
+//                ->has('company')
+//                ->has('quiz')
+//                ->has('course')
+//                ->has('user')
+//                ->orderBy('percent','desc')
+//                ->groupBy('quiz_id')
+//                ->get();
 
             //get all courses assigned to staff
             $course_users = Course_user::where('user_id',$user_id)
@@ -551,28 +551,56 @@ class HrReportController extends Controller
                 ->get();
 //
             $courseSummary = array();
-            for($i=0; $i<count($quiz_results); $i++)
+            for($i=0; $i<count($course_users); $i++)
             {
-                $item = $quiz_results[$i];
+                $item = $course_users[$i];
                 $array['i'] = $i+1;
                 $array['course_name'] = $item->course->name;
-                $array['quiz_name'] = $item->quiz->name;
-                $array['score'] = $item->percent;
+//                $array['quiz_name'] = $item->quiz->name;
 
-                $course_user = Course_user::where('user_id',$user_id)
-                    ->where('company_id', $company->id)
-                    ->where('course_id', $item->course->id)
-                    ->has('status')
-                    ->first();
-                if(is_object($course_user))
+                $quiz_results = Quiz_result::where('company_id', $company->id)
+                    ->where('course_id',$item->course_id)
+                    ->where('user_id',$user_id)
+                    ->has('company')
+                    ->has('quiz')
+                    ->has('course')
+                    ->has('user')
+                    ->orderBy('percent','desc')
+                    ->groupBy('quiz_id')
+                    ->get();
+
+                $totalScore = 0;
+                foreach ($quiz_results as $qui)
                 {
-                    $array['status'] = $course_user->status->name;
+                    $totalScore = $totalScore + $qui->percent;
+                }
+
+                $resultCount = count($quiz_results);
+
+                if($resultCount == 0)
+                {
+                    $array['score'] = 'Nil';
+                } else {
+                    $array['score'] = $totalScore / $resultCount;
+                }
+
+
+//                $array['score'] = $item->percent;
+
+//                $course_user = Course_user::where('user_id',$user_id)
+//                    ->where('company_id', $company->id)
+//                    ->where('course_id', $item->course->id)
+//                    ->has('status')
+//                    ->first();
+                if(is_object($item->status))
+                {
+                    $array['status'] = $item->status->name;
                 } else {
                     $array['status'] = '';
                 }
 
                 //get grade status
-                if($item->course->passmark > $item->percent){
+                if($item->course->passmark > $array['score']){
                     $array['grade'] = 'Failed';
                 } else {
                     $array['grade'] = 'Pass';
