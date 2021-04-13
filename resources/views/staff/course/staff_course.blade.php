@@ -138,6 +138,12 @@
                                                                         <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
                                                                     </div>
                                                                 </div>
+                                                                @else
+                                                                <div class="col-lg-7 pt-1">
+                                                                    <div class="progress">
+{{--                                                                        <div class="bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Completed</div>--}}
+                                                                    </div>
+                                                                </div>
                                                                 @endif
 
                                                                 <?php
@@ -153,7 +159,8 @@
                                                                         {
                                                                             $days_left = "0 day left";
                                                                         } else {
-                                                                        $days_left = $duration - $days_between. " days left";
+                                                                            $days_left = $duration - $days_between;
+                                                                            $days_left = $days_left > 1 ? $days_left." day left" : $days_left." days left";
                                                                         }
 
                                                                 ?>
