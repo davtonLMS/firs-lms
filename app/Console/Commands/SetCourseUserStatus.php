@@ -74,7 +74,7 @@ class SetCourseUserStatus extends Command
                 {
                     if($daysElapsed >= $item->duration->duration)
                     {
-                        $item->status_id = Status::getId('inactive');
+                        $item->status_id = Status::getId('incomplete');
                         $item->save();
                     }
                 }

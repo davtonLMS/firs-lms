@@ -143,5 +143,14 @@ class StatusSeeder extends Seeder
             ]);
         }
 
+        $exist = Status::where('slug','not-started')->first();
+        if(!is_object($exist)){
+            DB::table('status')->insert([
+                'name' => 'Not Started',
+                'slug' => 'not-started',
+                'group' => 'course'
+            ]);
+        }
+
     }
 }

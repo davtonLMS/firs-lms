@@ -88,10 +88,12 @@ class HrCourseController extends Controller
                 if(!empty($_GET['sd']) && !empty($_GET['ed']))
                 $courses->whereBetween('created_at', [$fromDate, $toDate]);
             }
+
             if(isset($_GET['cid'])) {
                 if(!empty($_GET['cid']))
                     $courses->where('category_id', $_GET['cid']);
             }
+
             $this->data['courses'] = $courses->groupBy('course_id')
                     ->orderBy('id','desc')
                     ->get();
@@ -1443,7 +1445,8 @@ class HrCourseController extends Controller
 
 
              $records = Course_user::where('course_id',$course_id)
-                ->where('company_id',$company->id);
+                ->where('company_id',$company->id)
+                ->whereNull('visible');
 
             if(isset($_GET['sd']) && isset($_GET['ed'])){
                 if(!empty($_GET['sd']) && !empty($_GET['ed']))
@@ -1716,6 +1719,9 @@ class HrCourseController extends Controller
                 SendEmail::dispatch($mail);
             }
 
+            //update oldcourse_user
+            $oldCourseUser->visible = 1;
+
             return back()->with('success','re-assignment operation successful');
 
         } catch (\Exception $e){
@@ -1749,7 +1755,7 @@ class HrCourseController extends Controller
             }
 
 
-            $oldCourseUser->status_id = Status::getId('inactive');
+            $oldCourseUser->status_id = Status::getId('incomplete');
             $oldCourseUser->save();
 
 

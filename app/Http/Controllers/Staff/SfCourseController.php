@@ -92,6 +92,7 @@ class SfCourseController extends Controller
                 ->where('status_id','!=',Status::getId('inactive'))
                 ->where('status_id','!=',Status::getId('complete'))
                 ->orderBy('id','desc')
+                ->whereNull('visible')
                 ->get();
 
 
@@ -103,11 +104,13 @@ class SfCourseController extends Controller
 
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
+                ->whereNull('visible')
                 ->where('status_id',Status::getId('complete','course'))
                 ->get();
 
             $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
+                ->whereNull('visible')
                 ->where('status_id',Status::getId('incomplete','course'))
                 ->get();
 
