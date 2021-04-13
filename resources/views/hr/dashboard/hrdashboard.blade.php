@@ -66,7 +66,7 @@
                     <div class="step-cards step-card--purple">
                         <div class="px-3 pt-4 pb-2 position-relative">
                             <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Reports</p>
-                            <p class="mb-0 text-white--dim">View your company reports</p>
+                            <p class="mb-0 text-white--dim">View your company report</p>
                             <img src="{{ asset('hr/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
                             <button class="btn btn-white mt-1 font-12 py-1">View Reports</button>
                         </div>
