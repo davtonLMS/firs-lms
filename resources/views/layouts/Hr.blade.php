@@ -490,16 +490,22 @@
 
 @if(isset($set_course_duration) && $set_course_duration == 'yes')
     <script>
-        $(document).ready(function (){
-            $('.setDuration').click(function() {
-                var cid = $(this).attr("data-cid");
+        // $(document).ready(function (){
+        //     $('.setDuration').click(function() {
+        //         var cid = $(this).attr("data-cid");
+        //
+        //         $('#cid').val(cid);
+        //
+        //         $('#duration').modal('show');
+        //     });
+        //
+        //
+        // });
 
-                $('#cid').val(cid);
-
-                $('#duration').modal('show');
-            });
-
-
+        $(document).on('click', '.set_duration', function() {
+            id = $(this).attr('data-cid');
+            $('#cid').val(id);
+            $('#duration').modal('show');
         });
     </script>
 @endif
