@@ -1721,6 +1721,7 @@ class HrCourseController extends Controller
 
             //update oldcourse_user
             $oldCourseUser->visible = 1;
+            $oldCourseUser->save();
 
             return back()->with('success','re-assignment operation successful');
 
