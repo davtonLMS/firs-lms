@@ -65,7 +65,7 @@
                                     <p class="text-grey mt-3 mb-1 font-13">Current Plan:
                                         <span class="text-green font-weight-bold">
                                             @if(is_object($subscription_plan))
-                                                {{ $subscription_plan->min_staff . ' - ' . $subscription_plan->max_staff.' Staff / '.money_price($subscription->cost) . ' ' . ucfirst($subscription->frequency.'ly')}}
+                                                {{ $subscription->staff_count.' Staff / '.money_price($subscription->cost) . ' ' . ucfirst($subscription->frequency.'ly')}}
                                             @endif
                                         </span>
                                     </p>
