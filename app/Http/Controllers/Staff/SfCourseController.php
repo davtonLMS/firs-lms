@@ -492,11 +492,48 @@ class SfCourseController extends Controller
                     $course_user->course_id = $course->id;
                     $course_user->user_id = Auth::id();
                 }
+
+                //check if user has passed the course
+                if(is_object($course->course_type)){
+                    if($course->course_type->slug != 'scorm'){
+                        //get all quiz attached to course
+                        $allQuiz = Quiz::where('course_id',$course->id)->count();
+
+                        $quizResult = Quiz_result::where('company_id', $company->id)
+                            ->where('course_id',$course->id)
+                            ->where('user_id',Auth::id())
+                            ->has('company')
+                            ->has('quiz')
+                            ->has('course')
+                            ->has('user')
+                            ->sum('percent');
+
+                        $averageScore = $quizResult / $allQuiz;
+
+                    } else {
+
+                        $averageScore = Quiz_result::where('company_id', $company->id)
+                            ->where('course_id',$course->id)
+                            ->where('user_id',Auth::id())
+                            ->has('company')
+                            ->has('quiz')
+                            ->has('course')
+                            ->has('user')
+                            ->sum('percent');
+                    }
+                }
+
+                if($course->passmark > $averageScore){
+                    $courseStatusID = Status::getId('incomplete');
+                } else {
+                    $courseStatusID = Status::getId('complete');
+                }
+
+                //check
                 $course_user->progress_bar = 100;
                 $course_user->completed_date = date('Y-m-d');
-                $course_user->status_id = Status::getId('complete');
+                $course_user->status_id = $courseStatusID;
                 $course_user->save();
-
             }
 
             //check
