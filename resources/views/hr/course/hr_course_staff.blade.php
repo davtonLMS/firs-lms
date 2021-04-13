@@ -123,18 +123,20 @@
 
 //                                        if(is_object($item['duration']))
 //                                        {
-                                            if($inactive_status_id == $item['status_id'])
+                                            if($incomplete_status_id == $item['status_id'])
                                             {
                                                 $url = url('hr/reassign/course_user/'.$item['id']);
                                                 $title = "Re-assign";
+                                                $hexValue = "#FFC200";
                                             } else {
                                                 $url = url('hr/unassign/course_user/'.$item['id']);
                                                 $title = "Un-assign";
+                                                $hexValue = "";
                                             }
 //                                        }
 
                                         ?>
-                                        <a href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
+                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
                                     </td>
                                 </tr>
                             @endfor
