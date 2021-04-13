@@ -73,6 +73,7 @@ class SfCourseController extends Controller
             $user_id = Auth::id();
 
             $this->data['company'] = $company = $request->tenant;
+            $this->data['inprogress_status_id'] = Status::getId('in-progress');
 
             $this->data['requested_course'] = Course_request::where('user_id',$user_id)
                 ->whereNull('status_id')
