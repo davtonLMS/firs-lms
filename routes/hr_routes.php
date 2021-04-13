@@ -97,7 +97,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
 
     Route::any('hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
     Route::any('topic/setprimary/{id}',  [HrCourseController::class, 'setPrimary']);
-    Route::any('hr/report',  [HrCourseController::class, 'report']);
+
     Route::any('hr/leaderboard', [HrReportController::class,'leaderboard']);
     Route::any('hr/c_leaderboard', [HrReportController::class,'leaderboard']);
 
@@ -123,7 +123,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
 
     //REPORTS
     Route::any('hr/reports',  [HrReportController::class, 'index']);
-
+    Route::any('hr/report',  [HrReportController::class, 'index']);
     //COMMUNITY
 
     Route::any('hr/community/groups',  [CommunityController::class, 'groups']);
