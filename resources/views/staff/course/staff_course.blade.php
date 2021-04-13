@@ -159,8 +159,7 @@
                                                                         {
                                                                             $days_left = "0 day left";
                                                                         } else {
-                                                                            $days_left = $duration - $days_between;
-                                                                            $days_left = $days_left > 1 ? $days_left." day left" : $days_left." days left";
+                                                                            $days_left = $duration - $days_between." day(s) left";
                                                                         }
 
                                                                 ?>
