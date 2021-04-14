@@ -299,7 +299,7 @@
                                                             <div class="col-lg-3">
                                                                 <div class="show_button mt-lg-4">
                                                                     <div class="mb-3">
-                                                                        <a href="#" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Certificate</a>
+                                                                        <a href="{{ url('certview/'.$com->id) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Certificate</a>
                                                                     </div>
                                                                 </div>
                                                             </div>
