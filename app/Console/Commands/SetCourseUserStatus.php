@@ -53,7 +53,7 @@ class SetCourseUserStatus extends Command
     {
         $today = date('Y-m-d');
 
-        $complete = Status::getId('complete');
+        $complete = Status::getId('completed');
 
         $getCourses = Course_user::where('status_id','!=',$complete)
             ->orderBy('id', 'desc')
@@ -74,7 +74,7 @@ class SetCourseUserStatus extends Command
                 {
                     if($daysElapsed >= $item->duration->duration)
                     {
-                        $item->status_id = Status::getId('incomplete');
+                        $item->status_id = Status::getId('uncompleted');
                         $item->save();
                     }
                 }

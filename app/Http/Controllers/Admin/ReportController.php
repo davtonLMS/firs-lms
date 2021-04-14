@@ -214,12 +214,12 @@ class ReportController extends Controller
 
         $this->data['completed_courses'] = Course_user::where('course_id',$course->id)
             ->with('course')
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
         $this->data['incomplete_courses'] = Course_user::where('company_id',$course->id)
             ->with('course')
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
         //get most active day
@@ -357,13 +357,13 @@ class ReportController extends Controller
         $this->data['completed_courses'] = Course_user::where('course_id',$course->id)
             ->with('course')
             ->whereBetween('assigned_date',[$fromDate, $toDate])
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
         $this->data['incomplete_courses'] = Course_user::where('company_id',$course->id)
             ->with('course')
             ->whereBetween('assigned_date',[$fromDate, $toDate])
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
         //get most active day
@@ -538,13 +538,13 @@ class ReportController extends Controller
 
         $this->data['completed_courses'] = Course_user::where('company_id',$company->id)
             ->with('course')
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
 
         $this->data['incomplete_courses'] = Course_user::where('company_id',$company->id)
             ->with('course')
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
         $this->data['staff_count'] = User::where('company_id',$company->id)
@@ -655,7 +655,7 @@ class ReportController extends Controller
                 ->with('course')
                 ->where('course_id',$course_id)
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('complete'))
+                ->where('status_id',Status::getId('completed'))
                 ->count();
 
 
@@ -663,7 +663,7 @@ class ReportController extends Controller
                 ->with('course')
                 ->where('course_id',$course_id)
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('incomplete'))
+                ->where('status_id',Status::getId('uncompleted'))
                 ->count();
 
             //get total quiz questions
@@ -711,14 +711,14 @@ class ReportController extends Controller
             $this->data['completed_courses'] = Course_user::where('company_id',$company->id)
                 ->with('course')
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('complete'))
+                ->where('status_id',Status::getId('completed'))
                 ->count();
 
 
             $this->data['incomplete_courses'] = Course_user::where('company_id',$company->id)
                 ->with('course')
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('incomplete'))
+                ->where('status_id',Status::getId('uncompleted'))
                 ->count();
 
             //get total quiz questions
@@ -855,14 +855,14 @@ class ReportController extends Controller
                 $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                     ->with('course')
                     ->whereBetween('assigned_date',[$fromDate, $toDate])
-                    ->where('status_id',Status::getId('complete'))
+                    ->where('status_id',Status::getId('completed'))
                     ->count();
 
 
                 $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
                     ->with('course')
                     ->whereBetween('assigned_date',[$fromDate, $toDate])
-                    ->where('status_id',Status::getId('incomplete'))
+                    ->where('status_id',Status::getId('uncompleted'))
                     ->count();
 
 
@@ -907,13 +907,13 @@ class ReportController extends Controller
 
                 $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                     ->with('course')
-                    ->where('status_id',Status::getId('complete'))
+                    ->where('status_id',Status::getId('completed'))
                     ->count();
 
 
                 $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
                     ->with('course')
-                    ->where('status_id',Status::getId('incomplete'))
+                    ->where('status_id',Status::getId('uncompleted'))
                     ->count();
 
 

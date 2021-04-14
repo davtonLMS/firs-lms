@@ -97,8 +97,8 @@ class HrReportController extends Controller
 
             $staffs = $staffRecords->get();
 
-            $complete_status_id = Status::getId('complete');
-            $incomplete_status_id = Status::getId('incomplete');
+            $complete_status_id = Status::getId('completed');
+            $incomplete_status_id = Status::getId('uncompleted');
 
             $courseStaffs = array();
             for($i=0; $i<count($staffs); $i++)
@@ -175,7 +175,7 @@ class HrReportController extends Controller
                 {
                     $resultArray2 = searchInCompletedArray($courseStaffs, $_GET['inc_co']);
 //                    dd($resultArray2);
-                    $array_url['uncompletedCourse'] = $_GET['inc_co'];
+                    $array_url[''uncompleted'Course'] = $_GET['inc_co'];
                 }
 
                 if(isset($_GET['score']) && !empty($_GET['score']))
@@ -229,13 +229,13 @@ class HrReportController extends Controller
 
         $this->data['completed_courses'] = Course_user::where('company_id',$company->id)
             ->with('course')
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
 
         $this->data['incomplete_courses'] = Course_user::where('company_id',$company->id)
             ->with('course')
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
 
@@ -378,7 +378,7 @@ class HrReportController extends Controller
             ->where('department_id',$department_id)
             ->with('course')
             ->whereBetween('assigned_date',[$fromDate, $toDate])
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
 
@@ -388,7 +388,7 @@ class HrReportController extends Controller
             ->with('course')
             ->where('course_id',$course_id)
             ->whereBetween('assigned_date',[$fromDate, $toDate])
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
 
@@ -687,7 +687,7 @@ class HrReportController extends Controller
 
         $this->data['completed_courses'] = Course_user::where('course_id',$course->id)
             ->with('course')
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
 
@@ -695,7 +695,7 @@ class HrReportController extends Controller
 
         $this->data['incomplete_courses'] = Course_user::where('course_id',$course->id)
             ->with('course')
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
 
@@ -833,14 +833,14 @@ class HrReportController extends Controller
         $this->data['completed_courses'] = Course_user::where('course_id',$course->id)
             ->with('course')
             ->whereBetween('assigned_date',[$fromDate, $toDate])
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
 
         $this->data['incomplete_courses'] = Course_user::where('course_id',$course->id)
             ->with('course')
             ->whereBetween('assigned_date',[$fromDate, $toDate])
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
 
@@ -992,13 +992,13 @@ class HrReportController extends Controller
 
         $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
             ->with('course')
-            ->where('status_id',Status::getId('complete'))
+            ->where('status_id',Status::getId('completed'))
             ->count();
 
 
         $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
             ->with('course')
-            ->where('status_id',Status::getId('incomplete'))
+            ->where('status_id',Status::getId('uncompleted'))
             ->count();
 
 
@@ -1097,7 +1097,7 @@ class HrReportController extends Controller
                 ->with('course')
                 ->where('course_id',$course_id)
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('complete'))
+                ->where('status_id',Status::getId('completed'))
                 ->count();
 
 
@@ -1105,7 +1105,7 @@ class HrReportController extends Controller
                 ->with('course')
                 ->where('course_id',$course_id)
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('incomplete'))
+                ->where('status_id',Status::getId('uncompleted'))
                 ->count();
 
 
@@ -1199,14 +1199,14 @@ class HrReportController extends Controller
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('complete'))
+                ->where('status_id',Status::getId('completed'))
                 ->count();
 
 
             $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereBetween('assigned_date',[$fromDate, $toDate])
-                ->where('status_id',Status::getId('incomplete'))
+                ->where('status_id',Status::getId('uncompleted'))
                 ->count();
 
 

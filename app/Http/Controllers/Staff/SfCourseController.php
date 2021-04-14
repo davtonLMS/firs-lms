@@ -91,7 +91,7 @@ class SfCourseController extends Controller
 //                ->has('duration')
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
                 ->where('status_id','!=',Status::getId('inactive'))
-                ->where('status_id','!=',Status::getId('complete'))
+                ->where('status_id','!=',Status::getId('completed'))
                 ->orderBy('id','desc')
                 ->whereNull('visible')
                 ->get();
@@ -106,13 +106,13 @@ class SfCourseController extends Controller
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
-                ->where('status_id',Status::getId('complete','course'))
+                ->where('status_id',Status::getId('completed','course'))
                 ->get();
 
-            $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
+            $this->data[''uncompleted'_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
-                ->where('status_id',Status::getId('incomplete','course'))
+                ->where('status_id',Status::getId('uncompleted','course'))
                 ->get();
 
 
@@ -404,7 +404,7 @@ class SfCourseController extends Controller
 
             $company = $request->tenant;
             $course = Course::where('slug',$slug)->first();
-            $complete_id = Status::getId('complete');
+            $complete_id = Status::getId('completed');
 
             //check if course has already been saved
             $complete_status = Course_user::where('course_id', $course->id)
@@ -494,9 +494,9 @@ class SfCourseController extends Controller
                     }
 
                     if($course->passmark > $averageScore){
-                        $courseStatusID = Status::getId('incomplete');
+                        $courseStatusID = Status::getId('uncompleted');
                     } else {
-                        $courseStatusID = Status::getId('complete');
+                        $courseStatusID = Status::getId('completed');
                     }
 
 
@@ -551,9 +551,9 @@ class SfCourseController extends Controller
                 }
 
                 if($course->passmark > $averageScore){
-                    $courseStatusID = Status::getId('incomplete');
+                    $courseStatusID = Status::getId('uncompleted');
                 } else {
-                    $courseStatusID = Status::getId('complete');
+                    $courseStatusID = Status::getId('completed');
                 }
 
                 //check
@@ -703,7 +703,7 @@ class SfCourseController extends Controller
 
             $company = $request->tenant;
             $course = Course::where('slug',$slug)->first();
-            $complete_id = Status::getId('complete');
+            $complete_id = Status::getId('completed');
 
             //check if course has already been saved
             $complete_status = Course_user::where('course_id', $course->id)
@@ -809,7 +809,7 @@ class SfCourseController extends Controller
 
                     $course_user->learning_path_id = $learning_path_course->learning_path_id;
                     $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
-                    $course_user->status_id = Status::getId('complete');
+                    $course_user->status_id = Status::getId('completed');
                     $course_user->save();
 
                 } else {
@@ -821,7 +821,7 @@ class SfCourseController extends Controller
                         $course_user->user_id = Auth::id();
                     }
 
-                    $course_user->status_id = Status::getId('complete');
+                    $course_user->status_id = Status::getId('completed');
                     $course_user->save();
                 }
             } else {
@@ -833,7 +833,7 @@ class SfCourseController extends Controller
                     $course_user->user_id = Auth::id();
                 }
 
-                $course_user->status_id = Status::getId('complete');
+                $course_user->status_id = Status::getId('completed');
                 $course_user->save();
 
             }
@@ -1112,7 +1112,7 @@ class SfCourseController extends Controller
 
                 if(is_object($course_user)){
                     $course_user->progress_bar = 75;
-                    $course_user->status_id = Status::getId('incomplete');
+                    $course_user->status_id = Status::getId('uncompleted');
                     $course_user->save();
                 }
 
@@ -1178,7 +1178,7 @@ class SfCourseController extends Controller
                 if(is_object($course_user)){
                     $course_user->completed_date = date('Y-m-d');
                     $course_user->progress_bar = 100;
-                    $course_user->status_id = Status::getId('complete');
+                    $course_user->status_id = Status::getId('completed');
                     $course_user->save();
                 }
             }

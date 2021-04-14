@@ -54,8 +54,8 @@ class CourseReminder extends Command
     {
         //get due loans
         $today = date('Y-m-d');
-        $complete_status_id = Status::getId('complete');
-        $incomplete_status_id = Status::getId('incomplete');
+        $complete_status_id = Status::getId('completed');
+        $incomplete_status_id = Status::getId('uncompleted');
 
         $pending = Course_user::whereNotIn('status_id',[$complete_status_id, $incomplete_status_id])
             ->orderBy('id', 'desc')

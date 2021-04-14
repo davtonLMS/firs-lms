@@ -62,13 +62,13 @@ class SfDashboardController extends Controller
 
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->has('course')
-                ->where('status_id',Status::getId('complete'))
+                ->where('status_id',Status::getId('completed'))
                 ->count();
 
 
             $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
                 ->has('course')
-                ->where('status_id',Status::getId('incomplete'))
+                ->where('status_id',Status::getId('uncompleted'))
                 ->count();
 
 

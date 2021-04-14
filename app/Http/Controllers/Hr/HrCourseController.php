@@ -202,7 +202,7 @@ class HrCourseController extends Controller
             $this->data['completed_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->where('company_id',$company->id)
-                ->where('status_id',Status::getId('complete','course'))
+                ->where('status_id',Status::getId('completed','course'))
                 ->paginate($this->page_count);
 
             return view('hr.course.hr_staff_courses')->with($this->data);
@@ -1559,8 +1559,8 @@ class HrCourseController extends Controller
                 ->get();
 
             $this->data['course_id'] = $course_id;
-            $this->data['completed_status_id'] = Status::getId('complete');
-            $this->data['incomplete_status_id'] = Status::getId('incomplete');
+            $this->data['completed_status_id'] = Status::getId('completed');
+            $this->data['incomplete_status_id'] = Status::getId('uncompleted');
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
@@ -1775,7 +1775,7 @@ class HrCourseController extends Controller
             }
 
 
-            $oldCourseUser->status_id = Status::getId('incomplete');
+            $oldCourseUser->status_id = Status::getId('uncompleted');
             $oldCourseUser->save();
 
 
