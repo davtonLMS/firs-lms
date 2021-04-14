@@ -192,11 +192,11 @@ Route::any('hr/export/groupstaff/{id}',  [ExportController::class,'hrGroupStaff'
 Route::any('hr/export/department',  [ExportController::class,'hrDepartment']);
 Route::any('hr/export/departmentstaff/{id}',  [ExportController::class,'hrDepartmentStaff']);
 Route::any('hr/export/courses',  [ExportController::class,'hrCourses']);
+Route::any('hr/export/course/staff/{id}',  [ExportController::class,'hrCourseStaff']);
 Route::any('hr/export/learningpath',  [ExportController::class,'hrLearningPath']);
 Route::any('hr/export/certificate',  [ExportController::class,'hrCertificates']);
 //Route::any('hr/export/community',  [ExportController::class,'community']);
 Route::any('hr/export/webinar',  [ExportController::class,'hrWebinar']);
 Route::any('hr/export/reports/{id}',  [ExportController::class,'hrReports']);
-
 
 ?>

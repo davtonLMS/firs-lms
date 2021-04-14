@@ -1564,6 +1564,7 @@ class HrCourseController extends Controller
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
+            $this->data['exportUrl'] = url('hr/export/course/staff/'.$course_id);
 
 
 

@@ -92,7 +92,7 @@
 
                             <hr>
 
-                            <button class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</button>
+                            <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
