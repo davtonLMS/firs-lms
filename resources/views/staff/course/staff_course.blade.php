@@ -323,7 +323,7 @@
                                                     <div data-filter-item data-filter-name="project management">
                                                         <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                             <div class="col-lg-3 rate" id="1" data-toggle="modal" data-target="#rate_course">
-                                                                <div style="background-image: url({{ asset($ucco->course->image) }});
+                                                                <div style="background-image: url({{ asset($comp->course->image) }});
                                                                     height: 150px;
                                                                     width: 100%;
                                                                     background-size: cover;
