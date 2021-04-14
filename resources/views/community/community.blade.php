@@ -558,7 +558,7 @@
                         <div class="px-2 row mb-3">
                             <div class="col-9 d-flex align-items-center">
                                 <div class="mr-2">
-                                    <img src="{{ showImg($item->user->image) }}" class="mt-1" />
+                                    <img src="{{ showImg(Auth::user()->image) }}" class="mt-1" />
                                 </div>
                                 <div class="info cursor" data-user='1' data-toggle="popover">
                                     <p class="font-weight-bold mb-0 font-14">{{ Auth::user()->firstname.' '.Auth::user()->lastname }}</a>
