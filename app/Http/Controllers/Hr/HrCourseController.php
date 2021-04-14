@@ -75,12 +75,10 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-//            if(count($_GET) > 0) {
 
-
-                $courses = Course_company::where('company_id',$company->id)
-                    ->has('course')
-                    ->has('company');
+            $courses = Course_company::where('company_id',$company->id)
+                ->has('course')
+                ->has('company');
 
             if(isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
@@ -90,8 +88,11 @@ class HrCourseController extends Controller
             }
 
             if(isset($_GET['cid'])) {
-                if(!empty($_GET['cid']))
-                    $courses->where('category_id', $_GET['cid']);
+                if(!empty($_GET['cid'])) {
+                    $courses->whereHas('course', function ($q) {
+                        $q->where('category_id', $_GET['cid']);
+                    });
+                }
             }
 
             $this->data['courses'] = $courses->groupBy('course_id')
@@ -108,14 +109,13 @@ class HrCourseController extends Controller
                     }
             $this->data['learning_paths'] = $learning_paths->get();
 
-                $categories = Category::where('company_id',$company->id)
-                    ->where('group','course');
-                    if(isset($_GET['sd']) && isset($_GET['ed'])) {
-                        $fromDate = $_GET['sd'];
-                        $toDate = $_GET['ed'];
-                        if(!empty($_GET['sd']) && !empty($_GET['ed']))
-                            $categories->whereBetween('created_at', [$fromDate, $toDate]);
-                    }
+            $categories = Category::where('group','course');
+                if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                    $fromDate = $_GET['sd'];
+                    $toDate = $_GET['ed'];
+                    if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                        $categories->whereBetween('created_at', [$fromDate, $toDate]);
+                }
             $this->data['categories'] = $categories->get();
 
 

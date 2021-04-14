@@ -43,7 +43,21 @@
                                                     <select class="custom-select select2 filter font-18 w-100" name="cid">
                                                         <option value="">Categories</option>
                                                         @foreach($categories as $cats)
-                                                            <option value="{{ $cats->id }}">{{ $cats->name }}</option>
+                                                            <option
+                                                                <?php
+                                                                if(isset($_GET['cid']))
+                                                                    {
+                                                                        if(!empty($_GET['cid']))
+                                                                            {
+                                                                                if($_GET['cid'] == $cats->id)
+                                                                                    {
+                                                                                        echo "selected='selected'";
+                                                                                    }
+                                                                            }
+                                                                    }
+                                                                ?>
+
+                                                                value="{{ $cats->id }}">{{ $cats->name }}</option>
                                                         @endforeach
                                                     </select>
                                                 </div>
