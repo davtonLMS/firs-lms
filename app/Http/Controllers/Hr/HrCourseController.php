@@ -1634,12 +1634,18 @@ class HrCourseController extends Controller
                     $mail->email_notification_id = $email_notification_id;
                     $user_name =  $staff->firstname.' '.$staff->lastname;
 
+                    $duration = is_object($course->duration) ? $course->duration->duration : '';
+
+                    $daysLeft = $duration. " day(s)";
 
                     $msg = Emailcontent::getContent('add-course');
                     $msg = str_replace('{{course}}', $course->name, $msg);
                     $msg = str_replace('{{name}}', $user_name, $msg);
                     $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                    $msg = str_replace('{{companyName}}', $company->name, $msg);
                     $mail->content = $msg;
+                    $mail->template = 'company';
                     $mail->save();
 
                     SendEmail::dispatch($mail);
@@ -1708,11 +1714,17 @@ class HrCourseController extends Controller
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
+                $duration = is_object($course->duration) ? $course->duration->duration : '';
+
+                $daysLeft = $duration. " day(s)";
 
                 $msg = Emailcontent::getContent('add-course');
                 $msg = str_replace('{{course}}', $course->name, $msg);
                 $msg = str_replace('{{name}}', $user_name, $msg);
                 $msg = str_replace('{{login}}', $loginUrl, $msg);
+                $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                $msg = str_replace('{{companyName}}', $company->name, $msg);
+                $mail->template = 'company';
                 $mail->content = $msg;
                 $mail->save();
 
@@ -1942,10 +1954,17 @@ class HrCourseController extends Controller
                         $user_name =  $item->firstname.' '.$item->lastname;
 
 
+                        $duration = is_object($course->duration) ? $course->duration->duration : '';
+
+                        $daysLeft = $duration. " day(s)";
+
                         $msg = Emailcontent::getContent('add-course');
                         $msg = str_replace('{{course}}', $course->name, $msg);
                         $msg = str_replace('{{name}}', $user_name, $msg);
                         $msg = str_replace('{{login}}', $loginUrl, $msg);
+                        $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                        $msg = str_replace('{{companyName}}', $company->name, $msg);
+                        $mail->template = 'company';
                         $mail->content = $msg;
                         $mail->save();
 
