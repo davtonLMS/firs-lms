@@ -533,15 +533,6 @@ class HrReportController extends Controller
                 ->with('course')
                 ->get();
 
-//            $quiz_results = Quiz_result::where('company_id', $company->id)
-//                ->has('company')
-//                ->has('quiz')
-//                ->has('course')
-//                ->has('user')
-//                ->orderBy('percent','desc')
-//                ->groupBy('quiz_id')
-//                ->get();
-
             //get all courses assigned to staff
             $course_users = Course_user::where('user_id',$user_id)
                 ->where('company_id', $company->id)
@@ -584,14 +575,6 @@ class HrReportController extends Controller
                     $array['score'] = $totalScore / $resultCount;
                 }
 
-
-//                $array['score'] = $item->percent;
-
-//                $course_user = Course_user::where('user_id',$user_id)
-//                    ->where('company_id', $company->id)
-//                    ->where('course_id', $item->course->id)
-//                    ->has('status')
-//                    ->first();
                 if(is_object($item->status))
                 {
                     $array['status'] = $item->status->name;

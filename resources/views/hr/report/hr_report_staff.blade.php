@@ -153,7 +153,7 @@
                                                 <div class="col-lg-4 col-md-6 my-2">
                                                     <div class="report-card py-3">
                                                         <h6 class="mb-2 font-18">Average Procrastination</h6>
-                                                        <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
+                                                        <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Day(s)</h1>
                                                         <p class="font-12 text-dim mb-0 font-weight-light">
                                                             Shows the number of days you delayed in your learning process
                                                         </p>
