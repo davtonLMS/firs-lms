@@ -34,6 +34,12 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
 
+    <style>
+        #nav-home-tab.active {
+            border-radius: 0px;
+        }
+
+    </style>
 
     @if(isset($course_staff) && $course_staff =='yes')
         <style>

@@ -161,6 +161,7 @@ class HrCourseController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+            $this->data['staff'] = User::find($user_id);
 
             $this->data['course_staff'] = 'yes';
 
@@ -201,8 +202,16 @@ class HrCourseController extends Controller
 
             $this->data['completed_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
+                ->whereNull('visible')
                 ->where('company_id',$company->id)
                 ->where('status_id',Status::getId('completed','course'))
+                ->paginate($this->page_count);
+
+            $this->data['uncompleted_course'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->whereNull('visible')
+                ->where('company_id',$company->id)
+                ->where('status_id',Status::getId('uncompleted','course'))
                 ->paginate($this->page_count);
 
             return view('hr.course.hr_staff_courses')->with($this->data);
