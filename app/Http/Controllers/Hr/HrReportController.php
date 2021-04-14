@@ -175,7 +175,7 @@ class HrReportController extends Controller
                 {
                     $resultArray2 = searchInCompletedArray($courseStaffs, $_GET['inc_co']);
 //                    dd($resultArray2);
-                    $array_url[''uncompleted'Course'] = $_GET['inc_co'];
+                    $array_url['uncompletedCourse'] = $_GET['inc_co'];
                 }
 
                 if(isset($_GET['score']) && !empty($_GET['score']))

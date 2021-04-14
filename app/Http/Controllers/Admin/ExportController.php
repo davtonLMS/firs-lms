@@ -1366,9 +1366,9 @@ class ExportController extends Controller
                 $resultArray1 = searchCompletedCoursesArray($courseStaffs, $_GET['completedCourse']);
             }
 
-            if(isset($_GET[''uncompleted'Course']) && !empty($_GET[''uncompleted'Course']))
+            if(isset($_GET['uncompletedCourse']) && !empty($_GET['uncompletedCourse']))
             {
-                $resultArray2 = searchInCompletedArray($courseStaffs, $_GET[''uncompleted'Course']);
+                $resultArray2 = searchInCompletedArray($courseStaffs, $_GET['uncompletedCourse']);
             }
 
             if(isset($_GET['averageScore']) && !empty($_GET['averageScore']))
@@ -1425,7 +1425,7 @@ class ExportController extends Controller
                 'Average Score(100%)',
                 'Gender',
                 'No. of Completed',
-                'No. of 'uncompleted'',
+                'No. of Uncompleted',
             ));
         $i = 1;
         foreach ($csvRecords as $item) {
