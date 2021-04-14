@@ -524,6 +524,12 @@ class HrReportController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
+            $this->data['staff'] = User::find($user_id);
+
+            if(!is_object($this->data['staff']))
+            {
+                return back()->with('error','Invalid record');
+            }
 
             $this->data['report_staff_page'] = 'yes';
 

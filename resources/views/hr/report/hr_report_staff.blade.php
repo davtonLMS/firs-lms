@@ -24,7 +24,7 @@
 
                 <div class="row">
                     <div class="col-lg-3 my-3">
-                        <p class="text-green text-uppercase mb-0">STAFF REPORTS</p>
+                        <p class="text-green text-uppercase mb-0">{{ $staff->firstname.' '.$staff->lastname }} Reports</p>
                     </div>
 
                 </div>
