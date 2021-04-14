@@ -426,24 +426,148 @@
         </div>
     </div>
 
-    <div class="modal fade" id="albums-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
+{{--    <div class="modal fade" id="albums-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">--}}
+{{--        <div class="modal-dialog modal-dialog-centered" role="document">--}}
+{{--            <div class="modal-content">--}}
+{{--                <div class="modal-header">--}}
+{{--                    <a href="#" class="hide_upload none"><img src="{{ asset('hr/img/back_button.png') }}" alt="go back" /> Back</a>--}}
+{{--                    <h5 class="mx-auto mb-0 mt-1">--}}
+{{--                        Start a post</h5>--}}
+{{--                    <button type="button" id="btnRemoveAll" class="close ml-0" data-dismiss="modal" aria-label="Close">--}}
+{{--                    <span aria-hidden="true">--}}
+{{--                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />--}}
+{{--                    </span>--}}
+{{--                    </button>--}}
+{{--                </div>--}}
+
+{{--                <div class="modal-body">--}}
+{{--                    <div class="text_upload">--}}
+{{--                        <form>--}}
+{{--                            <textarea class="form-control border-0" placeholder="What do you want to talk about?" rows="5" id="media-text"></textarea>--}}
+{{--                        </form>--}}
+{{--                    </div>--}}
+
+{{--                    <form id="create-media" method="POST" >--}}
+{{--                        <div class="">--}}
+{{--                            <div class="card-body" style="">--}}
+{{--                                <div class="right-seciont w-100 has-slimscroll">--}}
+
+{{--                                    <div class="modal-uploader" style="height: 250px">--}}
+{{--                                        <div id="actions" class="columns is-multiline no-mb">--}}
+{{--                                            <div class="column is-12">--}}
+{{--                                                    <span class="button has-icon is-solid grey-button fileinput-button">--}}
+{{--                                                            <i class="mdi mdi-plus"></i>--}}
+{{--                                                        </span>--}}
+{{--                                                <button type="submit" class="button start is-hidden">--}}
+{{--                                                    <span>Upload</span>--}}
+{{--                                                </button>--}}
+{{--                                                <button type="reset" class="button is-solid grey-button cancel">--}}
+{{--                                                    <span>Clear all</span>--}}
+{{--                                                </button>--}}
+{{--                                                <span class="file-count">--}}
+{{--                                                            <span id="modal-uploader-file-count">0</span> file(s) selected--}}
+{{--                                                    </span>--}}
+{{--                                            </div>--}}
+
+{{--                                            <div class="column is-12 is-hidden">--}}
+{{--                                                <!-- The global file processing state -->--}}
+{{--                                                <div class="fileupload-process">--}}
+{{--                                                    <div id="total-progress" class="progress progress-striped active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">--}}
+{{--                                                        <div class="progress-bar progress-bar-success" style="width:0%;" data-dz-uploadprogress></div>--}}
+{{--                                                    </div>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+
+{{--                                        </div>--}}
+
+{{--                                        <div class="columns is-multiline" id="previews">--}}
+
+{{--                                            <div id="template" class="column is-4 is-template">--}}
+{{--                                                <div class="preview-box">--}}
+{{--                                                    <!-- This is used as the file preview template -->--}}
+{{--                                                    <!-- <div class="remove-button" data-dz-remove>--}}
+{{--                                                        <i class="mdi mdi-close"></i>--}}
+{{--                                                    </div> -->--}}
+{{--                                                    <div>--}}
+{{--                                                        <span class="preview"><img src="" data-dz-thumbnail alt=""/></span>--}}
+{{--                                                    </div>--}}
+{{--                                                    <div class="preview-body">--}}
+{{--                                                        <div class="item-meta">--}}
+{{--                                                            <div>--}}
+{{--                                                                <p class="name" data-dz-name></p>--}}
+{{--                                                                <strong class="error text-danger" data-dz-errormessage></strong>--}}
+{{--                                                            </div>--}}
+{{--                                                            <small class="size" data-dz-size></small>--}}
+{{--                                                        </div>--}}
+{{--                                                        <div class="upload-item-progress">--}}
+{{--                                                            <div class="progress active" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">--}}
+{{--                                                                <div class="progress-bar progress-bar-success" data-dz-uploadprogress></div>--}}
+{{--                                                            </div>--}}
+{{--                                                        </div>--}}
+{{--                                                        <div class="upload-item-actions is-hidden">--}}
+{{--                                                            <button class="button start is-hidden">--}}
+{{--                                                                <span>Start</span>--}}
+{{--                                                            </button>--}}
+{{--                                                            <button data-dz-remove class="button cancel is-hidden">--}}
+{{--                                                                <span>Cancel</span>--}}
+{{--                                                            </button>--}}
+{{--                                                            <button data-dz-remove class="button delete is-hidden">--}}
+{{--                                                                <span>Delete</span>--}}
+{{--                                                            </button>--}}
+{{--                                                        </div>--}}
+{{--                                                    </div>--}}
+
+{{--                                                </div>--}}
+{{--                                            </div>--}}
+
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </form>--}}
+
+
+{{--                </div>--}}
+{{--                <div class="modal-footer">--}}
+{{--                    <div class="mr-auto">--}}
+{{--                        <img src="{{ asset('hr/img/pic.svg') }}" class="img-fluid cursor display_image_upload fileinput-button" />--}}
+{{--                    </div>--}}
+{{--                    <button type="submit" id="d-sub" class="button is-solid accent-button close-modal">Post</button>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+
+    <div class="modal fade mt-5" id="albums-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <a href="#" class="hide_upload none"><img src="{{ asset('hr/img/back_button.png') }}" alt="go back" /> Back</a>
-                    <h5 class="mx-auto mb-0 mt-1">
-                        Start a post</h5>
+                    <a href="#" class="hide_upload none"><img src="img/back_button.png" alt="go back" /> Back</a>
+                    <h5 class="mx-left mb-0 mt-1 font-weight-500 px-1 font-18">
+                        Create a post </h5>
                     <button type="button" id="btnRemoveAll" class="close ml-0" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">
-                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
-                    </span>
+                        <span aria-hidden="true">
+                            <img src=" {{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" /></span>
                     </button>
                 </div>
 
                 <div class="modal-body">
                     <div class="text_upload">
+
+                        <div class="px-2 row mb-3">
+                            <div class="col-9 d-flex align-items-center">
+                                <div class="mr-2">
+                                    <img src="{{ showImg($item->user->image) }}" class="mt-1" />
+                                </div>
+                                <div class="info cursor" data-user='1' data-toggle="popover">
+                                    <p class="font-weight-bold mb-0 font-14">{{ Auth::user()->firstname.' '.Auth::user()->lastname }}</a>
+                                </div>
+                            </div>
+                        </div>
+
                         <form>
-                            <textarea class="form-control border-0" placeholder="What do you want to talk about?" rows="5" id="media-text"></textarea>
+                            <textarea class="form-control border-0 example2 font-16" placeholder="What do you want to talk about?" rows="4" id="media-text"></textarea>
                         </form>
                     </div>
 
@@ -452,12 +576,12 @@
                             <div class="card-body" style="">
                                 <div class="right-seciont w-100 has-slimscroll">
 
-                                    <div class="modal-uploader" style="height: 250px">
+                                    <div class="modal-uploader" style="max-height: 200px">
                                         <div id="actions" class="columns is-multiline no-mb">
-                                            <div class="column is-12">
-                                                    <span class="button has-icon is-solid grey-button fileinput-button">
-                                                            <i class="mdi mdi-plus"></i>
-                                                        </span>
+                                            <div class="column is-12 d-none">
+                                                        <span class="button has-icon is-solid grey-button fileinput-button">
+                                                                <i class="fa fa-plus"></i>
+                                                            </span>
                                                 <button type="submit" class="button start is-hidden">
                                                     <span>Upload</span>
                                                 </button>
@@ -465,8 +589,8 @@
                                                     <span>Clear all</span>
                                                 </button>
                                                 <span class="file-count">
-                                                            <span id="modal-uploader-file-count">0</span> file(s) selected
-                                                    </span>
+                                                                <span id="modal-uploader-file-count">0</span> file(s) selected
+                                                        </span>
                                             </div>
 
                                             <div class="column is-12 is-hidden">
@@ -485,13 +609,13 @@
                                             <div id="template" class="column is-4 is-template">
                                                 <div class="preview-box">
                                                     <!-- This is used as the file preview template -->
-                                                    <!-- <div class="remove-button" data-dz-remove>
-                                                        <i class="mdi mdi-close"></i>
-                                                    </div> -->
+                                                    <div class="remove-button" data-dz-remove>
+                                                        <i class="fa fa-times"></i>
+                                                    </div>
                                                     <div>
                                                         <span class="preview"><img src="" data-dz-thumbnail alt=""/></span>
                                                     </div>
-                                                    <div class="preview-body">
+                                                    <div class="preview-body d-none">
                                                         <div class="item-meta">
                                                             <div>
                                                                 <p class="name" data-dz-name></p>
@@ -531,14 +655,15 @@
                 </div>
                 <div class="modal-footer">
                     <div class="mr-auto">
-                        <img src="{{ asset('hr/img/pic.svg') }}" class="img-fluid cursor display_image_upload fileinput-button" />
+                        <img src="img/pic.svg" class="img-fluid cursor display_image_upload fileinput-button" />
+                        <!-- <img src="img/video.svg" class="mb-1 mx-4 img-fluid cursor display_image_upload fileinput-button" /> -->
                     </div>
-                    <button type="submit" id="d-sub" class="button is-solid accent-button close-modal">Post</button>
+                    <!-- <button type="button" class="btn btn-green px-4 py-2" id="d-sub">Post</button> -->
+                    <button type="submit" id="d-sub" class="button is-solid btn-green close-modal btn-round">Post</button>
                 </div>
             </div>
         </div>
     </div>
-
     <!-- Share Modal -->
     <div class="modal" id="share" tabindex="-1" role="dialog" aria-labelledby="shareModal" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -583,7 +708,7 @@
                                     <p class="text-muted mar-btm" id="staffid"></p>
                                     <p class="text-muted mar-btm" id="department"></p>
                                     <div class="pad-ver">
-                                        <a href="message.html" class="btn btn-success" style="font-size: 14px">Send Message</a>
+                                        <a href="" class="btn btn-success" style="font-size: 14px">Send Message</a>
                                         <!-- <button class="btn btn-primary" style="font-size: 14px" id="about-business" style="display: none;">About Business</button> -->
                                     </div>
                                 </div>
