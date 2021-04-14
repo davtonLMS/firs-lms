@@ -1638,11 +1638,15 @@ class HrCourseController extends Controller
 
                     $daysLeft = $duration. " day(s)";
 
+                    $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
+
+
                     $msg = Emailcontent::getContent('add-course');
                     $msg = str_replace('{{course}}', $course->name, $msg);
                     $msg = str_replace('{{name}}', $user_name, $msg);
                     $msg = str_replace('{{login}}', $loginUrl, $msg);
                     $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                    $msg = str_replace('{{hrName}}', $hrName, $msg);
                     $msg = str_replace('{{companyName}}', $company->name, $msg);
                     $mail->content = $msg;
                     $mail->template = 'company';
@@ -1704,6 +1708,8 @@ class HrCourseController extends Controller
             $course = $oldCourseUser->course;
             if($course_user && is_object($staff) && is_object($course)){
 
+                $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
+
                 //send email
                 $mail = new Mail;
                 $mail->subject = 'Course Re-Assignment';
@@ -1723,6 +1729,7 @@ class HrCourseController extends Controller
                 $msg = str_replace('{{name}}', $user_name, $msg);
                 $msg = str_replace('{{login}}', $loginUrl, $msg);
                 $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                $msg = str_replace('{{hrName}}', $hrName, $msg);
                 $msg = str_replace('{{companyName}}', $company->name, $msg);
                 $mail->template = 'company';
                 $mail->content = $msg;
@@ -1943,6 +1950,8 @@ class HrCourseController extends Controller
 
                     $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
+                    $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
+
                     if(is_object($course_user))
                     {
                         //send email
@@ -1953,7 +1962,6 @@ class HrCourseController extends Controller
                         $mail->email_notification_id = $email_notification_id;
                         $user_name =  $item->firstname.' '.$item->lastname;
 
-
                         $duration = is_object($course->duration) ? $course->duration->duration : '';
 
                         $daysLeft = $duration. " day(s)";
@@ -1963,6 +1971,7 @@ class HrCourseController extends Controller
                         $msg = str_replace('{{name}}', $user_name, $msg);
                         $msg = str_replace('{{login}}', $loginUrl, $msg);
                         $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                        $msg = str_replace('{{hrName}}', $hrName, $msg);
                         $msg = str_replace('{{companyName}}', $company->name, $msg);
                         $mail->template = 'company';
                         $mail->content = $msg;

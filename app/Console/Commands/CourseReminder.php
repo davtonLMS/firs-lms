@@ -14,6 +14,7 @@ use App\Models\Status;
 use App\Models\Subscription;
 
 use App\Models\Transaction;
+use App\User;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -64,12 +65,17 @@ class CourseReminder extends Command
             ->has('user')
             ->get();
 
+
+
         if(is_object($pending))
         {
             foreach ($pending as $item)
             {
                 $duration = $item->duration->duration;
                 $company = $item->company;
+
+                $hr = User::where('company_id',$company->id)->where('role_id',Status::getId('hr'))->first();
+                $hrName = is_object($hr) ? $hr->firstname.' '.$hr->lastname : '';
 
 
 
@@ -79,6 +85,9 @@ class CourseReminder extends Command
 
                 $durationHalfWay = (int) floor($duration/2);
                 $duration2DaysAway = $duration - $daysElapsed;
+
+
+                $daysLeft = $duration2DaysAway." day(s)";
 
                 if(($daysElapsed == $durationHalfWay) || ($duration2DaysAway == 2))
                 {
@@ -90,8 +99,9 @@ class CourseReminder extends Command
                     $msg = Emailcontent::getContent('course-reminder');
                     $msg = str_replace('{{courseName}}', $course->name, $msg);
                     $msg = str_replace('{{userName}}', $user->firstname.' '.$user->lastname, $msg);
-                    $msg = str_replace('{{daysLeft}}', $duration2DaysAway, $msg);
+                    $msg = str_replace('{{daysLeft}}', $daysLeft, $msg);
                     $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $msg = str_replace('{{hrName}}', $hrName, $msg);
                     $msg = str_replace('{{companyName}}', $company->name, $msg);
 
                     //send email
