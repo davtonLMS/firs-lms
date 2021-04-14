@@ -22,6 +22,7 @@ echo "Deploying application ..."
 
     chmod 777 -R bootstrap/cache
     chmod 777 -R storage/logs
+    chmod 777 -R storage/public
     chmod 777 -R public/images
     chmod -R gu+w storage
     chmod -R guo+w storage
