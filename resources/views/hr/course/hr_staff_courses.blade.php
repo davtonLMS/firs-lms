@@ -115,7 +115,7 @@
                                                             </div>
                                                         </div>
 
-                                                        <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
+                                                        <div class="col-lg-6" data-toggle="modall" data-target="#learning_path_draft_">
                                                             <p class="mb-1">{{ $ass->course->name }}</p>
                                                             <p class="text-muted small mb-1">Assigned {{ date('F Y', strtotime($ass->created_at)) }}</p>
                                                             <div class="mb-2 row ">
