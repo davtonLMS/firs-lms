@@ -52,8 +52,6 @@ class SetCourseUserStatus extends Command
             ->has('user')
             ->get();
 
-        dd($getCourses);
-
         if(is_object($getCourses)){
             foreach ($getCourses as $item)
             {
