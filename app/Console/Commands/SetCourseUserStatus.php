@@ -43,8 +43,9 @@ class SetCourseUserStatus extends Command
         $today = date('Y-m-d');
 
         $complete = Status::getId('completed');
+        $uncomplete = Status::getId('uncompleted');
 
-        $getCourses = Course_user::where('status_id','!=',$complete)
+        $getCourses = Course_user::whereNotIn('status_id',[$complete,$uncomplete])
             ->orderBy('id', 'desc')
             ->has('company')
             ->has('course')
@@ -52,10 +53,11 @@ class SetCourseUserStatus extends Command
             ->has('user')
             ->get();
 
+
         if(is_object($getCourses)){
             foreach ($getCourses as $item)
             {
-                $start_date = date('Y-m-d', $item->created_at);
+                $start_date = date('Y-m-d', strtotime($item->created_at));
                 //get number of days between assigned date and today
                 $daysElapsed = days_between($start_date, $today);
 
