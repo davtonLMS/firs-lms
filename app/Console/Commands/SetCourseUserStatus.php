@@ -2,21 +2,10 @@
 
 namespace App\Console\Commands;
 
-use App\Jobs\SendAttachment;
-use App\Jobs\SendEmail;
-use App\Models\Course;
 use App\Models\Course_user;
-use App\Models\Emailcontent;
-use App\Models\Invoice;
-use App\Models\Mail;
-use App\Models\Plan;
 use App\Models\Status;
-use App\Models\Subscription;
 
-use App\Models\Transaction;
-use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Illuminate\Console\Command;
-use Illuminate\Support\Facades\DB;
 
 class SetCourseUserStatus extends Command
 {
@@ -62,6 +51,8 @@ class SetCourseUserStatus extends Command
             ->has('duration')
             ->has('user')
             ->get();
+
+        dd($getCourses);
 
         if(is_object($getCourses)){
             foreach ($getCourses as $item)
