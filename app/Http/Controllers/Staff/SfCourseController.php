@@ -1209,7 +1209,8 @@ class SfCourseController extends Controller
 
             //get courses already mapped to user
             $course_user = Course_user::where('user_id',$user_id)
-                ->where('status_id','!=',Status::getId('inactive'))
+                ->where('status_id','!=',Status::getId('in-progress'))
+                ->where('status_id','!=',Status::getId('not-started'))
                 ->get()
                 ->pluck('course_id')
                 ->toArray();
