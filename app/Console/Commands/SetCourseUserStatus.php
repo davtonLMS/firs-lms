@@ -51,7 +51,7 @@ class SetCourseUserStatus extends Command
             ->has('course')
             ->has('duration')
             ->has('user')
-            ->get();
+            ->dd();
 
 
         if(is_object($getCourses)){
