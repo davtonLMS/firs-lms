@@ -51,7 +51,7 @@ class SetCourseUserStatus extends Command
             ->has('course')
             ->has('duration')
             ->has('user')
-            ->dd();
+            ->get();
 
 
         if(is_object($getCourses)){
@@ -60,13 +60,6 @@ class SetCourseUserStatus extends Command
                 $start_date = date('Y-m-d', strtotime($item->created_at));
                 //get number of days between assigned date and today
                 $daysElapsed = days_between($start_date, $today);
-
-                if($item->course->slug =='product-management')
-                {
-                    echo $daysElapsed."\n";
-                    echo $item->duration->duration."\n";
-                    exit;
-                }
 
                 if(is_object($item->duration))
                 {
