@@ -313,7 +313,7 @@
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade" id="nav-completed" role="tabpanel" aria-labelledby="nav-other-tab">
+                            <div class="tab-pane fade" id="nav-completed" role="tabpanel" aria-labelledby="nav-completed-tab">
                                 <div class="">
 
                                     <div class="row mt-3 px-4">
@@ -370,7 +370,7 @@
                             </div>
 
 
-                            <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-other-tab">
+                            <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-uncompleted-tab">
                                 <div class="">
 
                                     <div class="row mt-3 px-4">
