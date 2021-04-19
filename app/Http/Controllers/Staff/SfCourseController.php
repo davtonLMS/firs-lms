@@ -1215,7 +1215,7 @@ class SfCourseController extends Controller
                 ->pluck('course_id')
                 ->toArray();
 
-            //get courses already mapped to user
+            //get courses already mapped to user.
             $course_request = Course_request::where('user_id',$user_id)
                 ->get()
                 ->pluck('course_id')
