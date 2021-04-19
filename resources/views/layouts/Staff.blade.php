@@ -13,7 +13,7 @@
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
     <!-- Our Custom CSS -->
-    <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('staff/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/star.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/tracking.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
