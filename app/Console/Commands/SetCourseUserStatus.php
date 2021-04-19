@@ -61,6 +61,13 @@ class SetCourseUserStatus extends Command
                 //get number of days between assigned date and today
                 $daysElapsed = days_between($start_date, $today);
 
+                if($item->course->slug =='product-management')
+                {
+                    echo $daysElapsed."\n";
+                    echo $item->duration->duration."\n";
+                    exit;
+                }
+
                 if(is_object($item->duration))
                 {
                     if($daysElapsed >= $item->duration->duration)
