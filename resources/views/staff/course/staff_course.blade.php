@@ -47,8 +47,8 @@
                                 <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Requested</a>
 
 
-                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-completed" data-toggle="tab" href="#nav-completed" role="tab" aria-controls="nav-other" aria-selected="false">Completed</a>
-                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-uncompleted" data-toggle="tab" href="#nav-uncompleted" role="tab" aria-controls="nav-other" aria-selected="false">Uncompleted</a>
+                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-completed-tab" data-toggle="tab" href="#nav-completed" role="tab" aria-controls="nav-completed" aria-selected="false">Completed</a>
+                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-uncompleted-tab" data-toggle="tab" href="#nav-uncompleted" role="tab" aria-controls="nav-uncompleted" aria-selected="false">Uncompleted</a>
                             </div>
                         </nav>
 
@@ -368,7 +368,6 @@
                                     </div>
                                 </div>
                             </div>
-
 
                             <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-uncompleted-tab">
                                 <div class="">
