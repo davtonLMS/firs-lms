@@ -90,7 +90,7 @@ class SfCourseController extends Controller
                 ->with('course')
 //                ->has('duration')
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
-                ->where('status_id','!=',Status::getId('inactive'))
+                ->where('status_id','!=',Status::getId('uncompleted'))
                 ->where('status_id','!=',Status::getId('completed'))
                 ->orderBy('id','desc')
                 ->whereNull('visible')
