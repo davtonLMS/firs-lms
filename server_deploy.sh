@@ -24,6 +24,7 @@ echo "Deploying application ..."
     chmod 777 -R storage/logs
     chmod 777 -R storage/public
     chmod 777 -R public/images
+    chmod 777 -R public/upload
     chmod -R gu+w storage
     chmod -R guo+w storage
     # Clear cache
