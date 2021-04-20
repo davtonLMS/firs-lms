@@ -145,6 +145,14 @@ class SfCourseController extends Controller
                 ->orderBy('name','asc')
                 ->get();
 
+            $this->data['allowedStatusIDs'] = array();
+
+            $notStartedID = Status::getId(config('status.NotStarted'));
+            $inProgressID = Status::getId(config('status.InProgress'));
+
+            array_push($this->data['allowedStatusIDs'], $notStartedID);
+            array_push($this->data['allowedStatusIDs'], $inProgressID);
+
             $this->data['company'] = $company = $request->tenant;
 
             return view('staff.course.learningpath_courses')->with($this->data);

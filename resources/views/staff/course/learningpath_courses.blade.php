@@ -57,7 +57,7 @@
                                             </div>
 
                                             @if(is_object($levels[$i]->courses))
-                                                @foreach($levels[$i]->courses as $cou)
+                                                @foreach($levels[$i]->courses->whereIn('status_id',$allowedStatusID)->get() as $cou)
                                                     @if(is_object($cou->course))
                                                         <a href="{{ url('sf/course/play/'.$cou->course->slug) }}" class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                                         <div class="col-lg-3">
