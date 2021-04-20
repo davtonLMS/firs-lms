@@ -1022,6 +1022,9 @@ class CourseController extends Controller
             $path->level = $level_count;
             $path->save();
 
+            $path->slug = $path->id.$slug;
+            $path->save();
+
             if($path){
                 //create learning_path_level
                 for($i=0; $i < $level_count; $i++){

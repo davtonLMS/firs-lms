@@ -2019,11 +2019,15 @@ class HrCourseController extends Controller
                 return back();
             }
 
-
+            $slug = Str::slug($name);
             $path = new Learning_path();
             $path->company_id = $company->id;
             $path->name = $name;
+            $path->slug = $slug;
             $path->level = $level_count;
+            $path->save();
+
+            $path->slug = $path->id.$slug;
             $path->save();
 
             if($path){
