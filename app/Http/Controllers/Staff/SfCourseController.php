@@ -544,7 +544,12 @@ class SfCourseController extends Controller
                             ->has('user')
                             ->sum('percent');
 
-                        $averageScore = $quizResult / $allQuiz;
+                        if($allQuiz > 0){
+                            $averageScore = $quizResult / $allQuiz;
+                        } else {
+                            $averageScore = 0;
+                        }
+
 
                     } else {
 
