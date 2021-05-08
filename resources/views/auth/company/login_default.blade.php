@@ -70,7 +70,7 @@
                             <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
                         </div>
 
-                        <button id="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
 
                         <p class="text-center">
                             <a href="#" class="mt-3 reset-password--color" id="back-login">< Back to Login</a>
