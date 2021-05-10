@@ -64,7 +64,7 @@ class StaffController extends Controller
                     ->where('role_id',Role::getId('staff'))
                     ->has('company')
                     ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
+                    ->get();
 
                 $this->data['company'] = Company::orderBy('id','desc')
                     ->where('status_id',Status::getId('active'))
@@ -75,7 +75,7 @@ class StaffController extends Controller
                     ->has('company')
                     ->has('status')
                     ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
+                    ->get();
 
             } else {
 
@@ -83,7 +83,7 @@ class StaffController extends Controller
                 $this->data['staffs'] = User::orderBy('id','desc')
                     ->where('role_id',Role::getId('staff'))
                     ->has('company')
-                    ->paginate($this->page_count);
+                    ->get();
 
                 $this->data['company'] = Company::orderBy('id','desc')
                     ->where('status_id',Status::getId('active'))
@@ -92,7 +92,7 @@ class StaffController extends Controller
                 $this->data['groups'] = Group::orderBy('id','desc')
                     ->has('company')
                     ->has('status')
-                    ->paginate($this->page_count);
+                    ->get();
 
             }
 
