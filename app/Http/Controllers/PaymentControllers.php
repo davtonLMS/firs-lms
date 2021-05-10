@@ -28,7 +28,7 @@ use App\Models\Emailcontent;
 use Illuminate\Support\Str;
 
 
-class PaymentController extends Controller
+class PaymentControllers extends Controller
 {
 
     /**

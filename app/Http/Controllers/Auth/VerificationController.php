@@ -14,6 +14,8 @@ use App\Models\Otp;
 use App\Models\Mail;
 use App\Models\Plan;
 use App\Models\Role;
+use App\Models\Setting;
+use App\Models\Status;
 use App\Models\Subscription;
 use App\Providers\RouteServiceProvider;
 use App\User;
@@ -237,7 +239,7 @@ class VerificationController extends Controller
                 //resize logo in the background
                 ResizeLogo::dispatch($company);
 
-                if($company){
+//                if($company){
 
                     //verify email
                     $user = User::find($request->input('user_id'));
@@ -259,28 +261,46 @@ class VerificationController extends Controller
                     $subscription->save();
 
 
-                    $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
-
-                    session([
-                        'success'=>'Onboarding complete, you can setup your courses here...',
-                        'free_subscription'=>'yes',
-                        'url'=>$url,
-                        'user_id'=>$user->id,
-                        'user_email'=>$user->email,
-                        'company_id'=>$company->id,
-                        'subscription_id'=>$subscription->id,
-                        'plan_cost'=>$request->input('plan_cost'),
-                        'frequency'=>$request->input('frequency'),
-                        'staff_count'=>$request->input('staff_count'),
-                        'plan_id'=>$request->input('plan_id'),
-                        'currency'=>$request->input('currency')]);
+                    //send mail to admin
+                    $msg = Emailcontent::getContent('new-subscription-admin');
+                    $msg = str_replace('{{company}}', $company->name ?? '', $msg);
+                    $msg = str_replace('{{staff_count}}', $subscription->staff_count, $msg);
+                    $msg = str_replace('{{frequency}}', $subscription->frequency, $msg);
+                    $msg = str_replace('{{cost}}', money_price($request->input('plan_cost')), $msg);
+                    $msg = str_replace('{{startdate}}', $subscription->startdate, $msg);
+                    $msg = str_replace('{{enddate}}', $subscription->enddate, $msg);
 
 
+                    $mail = new Mail;
+                    $mail->subject = 'Free Subscription';
+                    $mail->to = Setting::getValue('admin_email');
+                    $mail->content =  $msg;
+                    $mail->save();
+                    SendEmail::dispatch($mail);
 
-                    return redirect('payment/addcard');
-                } else {
-                    dd('yes');
-                }
+                    if (config('app.env') == 'production') {
+                        $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                    } else {
+                        $url = 'http://' . $company->domain . '.' . config('app.domain') . '/login';
+                    }
+//                    session([
+//                        'success'=>'Onboarding complete, you can setup your courses here...',
+//                        'free_subscription'=>'yes',
+//                        'url'=>$url,
+//                        'user_id'=>$user->id,
+//                        'user_email'=>$user->email,
+//                        'company_id'=>$company->id,
+//                        'subscription_id'=>$subscription->id,
+//                        'plan_cost'=>$request->input('plan_cost'),
+//                        'frequency'=>$request->input('frequency'),
+//                        'staff_count'=>$request->input('staff_count'),
+//                        'plan_id'=>$request->input('plan_id'),
+//                        'currency'=>$request->input('currency')]);
+
+
+
+                    return redirect($url);
+//                }
 
 
         } catch (\Exception $e){

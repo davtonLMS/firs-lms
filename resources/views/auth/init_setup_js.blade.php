@@ -106,18 +106,19 @@
             $('#finish').show('slow');
         }
     })
-    $('#finish').click(function (e) {
-        e.preventDefault()
-        if($('#staff-size').val() !== ""){
-            $('#confirmation').modal('show')
-        }
-        else{
-            $(".error").slideDown(500)
-                .delay(3000)
-                .slideUp(500);
-            $(window).scrollTop(0);
-        }
-    })
+    // $('#finish').click(function (e) {
+    //     e.preventDefault()
+    //     if($('#staff-size').val() !== ""){
+    //         // $('#confirmation').modal('show')
+    //         $('myForm').submit()
+    //     }
+    //     else{
+    //         $(".error").slideDown(500)
+    //             .delay(3000)
+    //             .slideUp(500);
+    //         $(window).scrollTop(0);
+    //     }
+    // })
     $('#previous').click(function () {
         if ($('#card_one').is(":visible")) {
             $('#card_one').show('slow');

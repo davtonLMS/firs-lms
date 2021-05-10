@@ -10,6 +10,7 @@ use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PayController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Staff\SfCourseController;
 use Classiebit\Addchat\Facades\Addchat;
@@ -83,8 +84,8 @@ Route::post('deleteuser', [CommunityController::class,'deleteuser'])->middleware
 Route::post('deletechat', [CommunityController::class,'deletechat'])->middleware('check_subscription');
 
 //payment
-Route::get('payment/addcard',  [PaymentController::class, 'addCard']);
-Route::get('payment/callback',  [PaymentController::class, 'callback']);
+Route::get('payment/addcard',  [PayController::class, 'addCard']);
+Route::get('payment/callback',  [PayController::class, 'callback']);
 Route::get('hr/info',  [ContentController::class, 'info']);
 Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
