@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Course_company;
 use App\Models\Course_user;
 use App\Models\Department;
+use App\Models\Role;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -38,7 +39,8 @@ class HrDashboardController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['pagename'] = 'dashboard';
 
-            $this->data['staff_count'] = User::where('company_id',$company->id)->count();
+            $roleId = Role::getId('staff');
+            $this->data['staff_count'] = User::where('company_id',$company->id)->where('role_id',$roleId)->count();
             $this->data['course_count'] = Course_company::where('company_id',$company->id)->count();
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
