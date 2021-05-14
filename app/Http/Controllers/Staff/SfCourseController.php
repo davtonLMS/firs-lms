@@ -564,11 +564,19 @@ class SfCourseController extends Controller
                     }
                 }
 
-                if($course->passmark > $averageScore){
-                    $courseStatusID = Status::getId('uncompleted');
+
+                if($allQuiz > 0) {
+
+                    if ($course->passmark > $averageScore) {
+                        $courseStatusID = Status::getId('uncompleted');
+                    } else {
+                        $courseStatusID = Status::getId('completed');
+                    }
+
                 } else {
                     $courseStatusID = Status::getId('completed');
                 }
+
 
                 //check
                 $course_user->progress_bar = 100;
