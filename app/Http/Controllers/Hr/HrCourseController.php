@@ -1603,8 +1603,6 @@ class HrCourseController extends Controller
             //check if user is assigned
             $userIds = $request->input('user_id');
 
-            dd($duration->id);
-
             foreach ($userIds as $user_id){
 
                 $course = Course::find($course_id);
