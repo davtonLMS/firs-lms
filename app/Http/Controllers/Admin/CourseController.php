@@ -77,14 +77,14 @@ class CourseController extends Controller
                         ->with('category')
                         ->where('company_id', $_GET['comp'])
                         ->with('type')
-                        ->paginate($this->page_count);
+                        ->get();
 
 
                     $this->data['learning_paths'] = Learning_path::where('company_id', $_GET['comp'])->paginate($this->page_count);
 
                     $this->data['categories'] = Category::where('company_id',$_GET['comp'])
                         ->where('group','course')
-                        ->paginate($this->page_count);
+                        ->get();
 
                 }
 
@@ -94,20 +94,20 @@ class CourseController extends Controller
                             ->with('category')
                             ->whereNull('company_id')
                             ->with('type')
-                            ->paginate($this->page_count);
+                            ->get();
                     } else {
                         $this->data['courses'] = Course::orderBy('id', 'desc')
                             ->with('category')
                             ->whereNotNull('company_id')
                             ->with('type')
-                            ->paginate($this->page_count);
+                            ->get();
                     }
 
                     $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
 
                     $this->data['categories'] = Category::whereNull('company_id')
                         ->where('group','course')
-                        ->paginate($this->page_count);
+                        ->get();
                 }
 
                 if(isset($_GET['sd']) && isset($_GET['ed']))
@@ -118,16 +118,16 @@ class CourseController extends Controller
                         ->with('category')
                         ->with('type')
                         ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->paginate($this->page_count);
+                        ->get();
 
                     $this->data['learning_paths'] = Learning_path::whereNull('company_id')
                         ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->paginate($this->page_count);
+                        ->get();
 
                     $this->data['categories'] = Category::whereNull('company_id')
                         ->where('group','course')
                         ->whereBetween('created_at',[$fromDate, $toDate])
-                        ->paginate($this->page_count);
+                        ->get();
 
                 }
 
@@ -135,13 +135,13 @@ class CourseController extends Controller
                 $this->data['courses'] = Course::orderBy('id','desc')
                     ->with('category')
                     ->with('type')
-                    ->paginate($this->page_count);
+                    ->get();
 
                 $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
 
                 $this->data['categories'] = Category::whereNull('company_id')
                     ->where('group','course')
-                    ->paginate($this->page_count);
+                    ->get();
             }
 
 
