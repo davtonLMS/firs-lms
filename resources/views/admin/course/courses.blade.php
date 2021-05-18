@@ -119,7 +119,11 @@
                                                     <tr>
                                                         <td class="text-dark text-center">{{ $i }}</td>
                                                         <td class="text-dark">{{ $cou->name }}</td>
-                                                        <td class="text-dark">{{ $cou->category->name }}</td>
+                                                        <td class="text-dark">
+                                                            @if(is_object($cou->category))
+                                                                {{ $cou->category->name }}
+                                                            @endif
+                                                        </td>
                                                         <td class="text-dark">
                                                             @if(is_object($cou->company))
                                                                 {{ $cou->company->name }}
