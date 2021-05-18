@@ -1590,12 +1590,12 @@ class HrCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             //check if duration has been set for course
-            $duration = Course_duration::where('company_id',$company->id)
+            $course_duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$course_id)
                 ->orderBy('id', 'desc')
                 ->first();
 
-            if(!is_object($duration))
+            if(!is_object($course_duration))
             {
                 return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
             }
@@ -1623,7 +1623,7 @@ class HrCourseController extends Controller
                 $course_user->assigned_date = date('Y-m-d');
                 $course_user->status_id = Status::getId('not-started');
                 $course_user->company_id = $company->id;
-                $course_user->course_duration_id = $duration->id;
+                $course_user->course_duration_id = $course_duration->id;
                 $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
                 $course_user->department_id = $staff->department_id;
                 $course_user->save();
