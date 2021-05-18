@@ -524,6 +524,7 @@ class CompanyController extends Controller
             $is_exist = Course_user::where('user_id',$user_id)
                 ->where('company_id',$company_id)
                 ->where('course_id',$course_id)
+                ->where('status_id',$course_id)
                 ->first();
 
             if(is_object($is_exist)){

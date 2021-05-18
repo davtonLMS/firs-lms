@@ -1592,7 +1592,7 @@ class HrCourseController extends Controller
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$course_id)
-                ->latest()
+                ->latest('id')
                 ->first();
 
             if(!is_object($duration))
@@ -1690,7 +1690,7 @@ class HrCourseController extends Controller
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$oldCourseUser->course_id)
-                ->latest()
+                ->latest('id')
                 ->first();
 
             if(!is_object($duration))
@@ -1776,7 +1776,7 @@ class HrCourseController extends Controller
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$oldCourseUser->course_id)
-                ->latest()
+                ->latest('id')
                 ->first();
 
             if(!is_object($duration))
@@ -1817,7 +1817,7 @@ class HrCourseController extends Controller
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$course_request->course_id)
-                ->latest()
+                ->latest('id')
                 ->first();
 
             if(!is_object($duration))
@@ -1872,7 +1872,7 @@ class HrCourseController extends Controller
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$course_id)
-                ->latest()
+                ->latest('id')
                 ->first();
 
             if(!is_object($duration))
@@ -1920,7 +1920,7 @@ class HrCourseController extends Controller
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
                 ->where('course_id',$course_id)
-                ->latest()
+                ->latest('id')
                 ->first();
 
             if(!is_object($duration))
