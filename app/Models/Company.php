@@ -48,6 +48,10 @@ class Company extends Model implements Auditable {
         return $this->belongsTo('App\Models\Country','country_id');
     }
 
+    public function certificate(){
+        return $this->belongsTo('App\Models\Certificate','certificate_id');
+    }
+
     public function status()
     {
         return $this->belongsTo('App\Models\Status');

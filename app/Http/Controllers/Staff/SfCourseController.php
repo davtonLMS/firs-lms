@@ -983,8 +983,16 @@ class SfCourseController extends Controller
                 $certificate_type = Certificate::where('slug','default')->first();
             }
 
+            $certificate_path = $certificate_type->path;
 
-            return view($certificate_type->path)->with($this->data);
+            if(is_object($course->company))
+            {
+                //custom course
+                $certificate_path = $certificate_type->path."_custom";
+            }
+
+
+            return view($certificate_path)->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -1021,8 +1029,21 @@ class SfCourseController extends Controller
             } else {
                 $certificate_type = Certificate::where('slug','default')->first();
             }
+//
+//            return view($certificate_type->path)->with($this->data);
 
-            return view($certificate_type->path)->with($this->data);
+
+
+            $certificate_path = $certificate_type->path;
+
+            if(is_object($course->company))
+            {
+                //custom course
+                $certificate_path = $certificate_type->path."_custom";
+            }
+
+
+            return view($certificate_path)->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
