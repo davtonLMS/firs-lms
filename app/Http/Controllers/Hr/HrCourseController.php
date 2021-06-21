@@ -1595,6 +1595,8 @@ class HrCourseController extends Controller
                 ->orderBy('id', 'desc')
                 ->first();
 
+            dd($course_duration);
+
             if(!is_object($course_duration))
             {
                 return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
