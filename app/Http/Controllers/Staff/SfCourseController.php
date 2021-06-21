@@ -325,28 +325,30 @@ class SfCourseController extends Controller
             }
 
             //
+            $course_user = Course_user::where('course_id',$course->id)
+                ->where('user_id',Auth::id())
+                ->first();
+
+            if(!is_object($course_user)){
+                return redirect("sf/course")->with('error','Course not yet assigned to you');
+            }
 
 
 
             //get number of views
             $view_count = Course_view::where('user_id',Auth::id())
                 ->where('course_id',$course->id)
+                ->where('course_user_id',$course->id)
                 ->count();
 
             if($view_count == 0 ){
                 //update course user
                 //this is the first time of taking course
                 //set progress bar to 25
-                $course_user = Course_user::where('course_id',$course->id)
-                    ->where('user_id',Auth::id())
-                    ->first();
-
-                if(is_object($course_user)){
-                    $course_user->progress_bar = 25;
-                    $course_user->status_id = Status::getId('in-progress');
-                    $course_user->start_date = date('Y-m-d');
-                    $course_user->save();
-                }
+                $course_user->progress_bar = 25;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->start_date = date('Y-m-d');
+                $course_user->save();
             }
 
 
@@ -384,6 +386,7 @@ class SfCourseController extends Controller
             $course_view = new Course_view();
             $course_view->user_id = Auth::id();
             $course_view->course_id = $course->id;
+            $course_view->course_user_id = $course_user->id;
             $course_view->save();
 
 

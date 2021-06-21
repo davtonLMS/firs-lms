@@ -16,6 +16,7 @@ class CreateCourseViewTable extends Migration
         Schema::create('course_view', function (Blueprint $table) {
             $table->id();
             $table->integer('course_id');
+            $table->integer('course_user_id')->nullable();
             $table->integer('user_id')->nullable();
             $table->timestamps();
         });
