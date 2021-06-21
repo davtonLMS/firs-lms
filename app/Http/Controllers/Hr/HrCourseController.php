@@ -1595,7 +1595,6 @@ class HrCourseController extends Controller
                 ->orderBy('id', 'desc')
                 ->first();
 
-            dd($course_duration);
 
             if(!is_object($course_duration))
             {
