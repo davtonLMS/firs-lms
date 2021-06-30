@@ -536,10 +536,7 @@ class SfCourseController extends Controller
 
                 $allQuiz = Quiz::where('course_id',$course->id)->count();
 
-                if($course->id == 23)
-                {
-                    dd($allQuiz);
-                }
+
 
                 //check if user has passed the course
                 if(is_object($course->course_type)){
@@ -573,6 +570,12 @@ class SfCourseController extends Controller
                             ->has('course')
                             ->has('user')
                             ->sum('percent');
+
+
+                        if($course->id == 23)
+                        {
+                            dd($averageScore);
+                        }
                     }
                 }
 
