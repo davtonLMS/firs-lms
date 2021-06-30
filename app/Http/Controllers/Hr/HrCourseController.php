@@ -1732,7 +1732,7 @@ class HrCourseController extends Controller
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
-                $duration = is_object($courseDuration) ? $duration->duration : '';
+                $duration = is_object($courseDuration) ? $courseDuration->duration : '';
 
                 $daysLeft = $duration. " day(s)";
 
