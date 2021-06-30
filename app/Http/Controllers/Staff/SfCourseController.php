@@ -587,10 +587,7 @@ class SfCourseController extends Controller
                 }
 
 
-                if($course->id == 23)
-                {
-                    dd($courseStatusID);
-                }
+
 
 
                 //check
@@ -598,6 +595,12 @@ class SfCourseController extends Controller
                 $course_user->completed_date = date('Y-m-d');
                 $course_user->status_id = $courseStatusID;
                 $course_user->save();
+
+
+                if($course->id == 23)
+                {
+                    dd($course_user);
+                }
             }
 
             //check
