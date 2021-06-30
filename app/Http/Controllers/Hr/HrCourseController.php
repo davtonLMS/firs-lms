@@ -1719,6 +1719,9 @@ class HrCourseController extends Controller
 
                 $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
 
+                $courseDuration = Course_duration::find($oldCourseUser->course_duration_id);
+
+
                 //send email
                 $mail = new Mail;
                 $mail->subject = 'Course Re-Assignment';
@@ -1729,7 +1732,7 @@ class HrCourseController extends Controller
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
-                $duration = is_object($course->duration) ? $course->duration->duration : '';
+                $duration = is_object($courseDuration) ? $duration->duration : '';
 
                 $daysLeft = $duration. " day(s)";
 
