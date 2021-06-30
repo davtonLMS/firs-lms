@@ -444,6 +444,11 @@ class SfCourseController extends Controller
                 ->orderBy('id','desc')
                 ->first();
 
+            if($course->id == 23)
+            {
+                dd($course_user->id);
+            }
+
             //check if course is mapped to a learning path
             $learning_path_course = Learning_path_course::where('company_id', $company->id)
                 ->where('course_id',$course->id)
