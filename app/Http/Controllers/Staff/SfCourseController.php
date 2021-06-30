@@ -571,11 +571,6 @@ class SfCourseController extends Controller
                             ->has('user')
                             ->sum('percent');
 
-
-                        if($course->id == 23)
-                        {
-                            dd($averageScore);
-                        }
                     }
                 }
 
@@ -589,6 +584,12 @@ class SfCourseController extends Controller
 
                 } else {
                     $courseStatusID = Status::getId('completed');
+                }
+
+
+                if($course->id == 23)
+                {
+                    dd($courseStatusID);
                 }
 
 
