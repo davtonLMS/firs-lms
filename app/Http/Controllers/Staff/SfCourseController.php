@@ -425,10 +425,7 @@ class SfCourseController extends Controller
                 ->first();
 
 
-            if($course->id == 23)
-            {
-                dd($complete_status);
-            }
+
 
             if(is_object($complete_status)){
                 return redirect('sf/course')->with('success','course submitted earlier!');
@@ -436,11 +433,20 @@ class SfCourseController extends Controller
 
             //check if its a scorm course
             if(is_object($course->course_type)){
+
+                if($course->id == 23)
+                {
+                    dd($course->course_type);
+                }
+
+                dd('yes');
+
                 if($course->course_type->slug == 'scorm'){
                     $this->markScormCourse($company, $slug);
                 }
             }
 
+            dd('no');
 
             $course_user = Course_user::where('course_id', $course->id)
                 ->where('user_id',Auth::id())
