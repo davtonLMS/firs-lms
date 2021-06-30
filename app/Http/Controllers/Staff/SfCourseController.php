@@ -424,6 +424,12 @@ class SfCourseController extends Controller
                 ->where('status_id',$complete_id)
                 ->first();
 
+
+            if($course->id == 23)
+            {
+                dd($course);
+            }
+
             if(is_object($complete_status)){
                 return redirect('sf/course')->with('success','course submitted earlier!');
             }
