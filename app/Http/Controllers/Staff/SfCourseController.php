@@ -532,6 +532,8 @@ class SfCourseController extends Controller
                     $course_user->user_id = Auth::id();
                 }
 
+                $allQuiz = Quiz::where('course_id',$course->id)->count();
+
                 //check if user has passed the course
                 if(is_object($course->course_type)){
                     if($course->course_type->slug != 'scorm'){
@@ -566,7 +568,6 @@ class SfCourseController extends Controller
                             ->sum('percent');
                     }
                 }
-
 
                 if($allQuiz > 0) {
 
@@ -701,7 +702,12 @@ class SfCourseController extends Controller
             $totalObtainable = $total_mark_obtainable;
             $totalScored = $user_score;
 
-            $percentScore = ($totalScored * 100) / $totalObtainable;
+            if ($totalScored > 0) {
+                $percentScore = ($totalScored * 100) / $totalObtainable;
+            } else {
+                $percentScore = 0;
+            }
+
 
 
             $result = new Quiz_result();
