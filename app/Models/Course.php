@@ -19,6 +19,11 @@ class Course extends Model implements Auditable{
         return $this->belongsTo('App\Models\Category');
     }
 
+    public function duration()
+    {
+        return $this->belongsTo('App\Models\Course_duration');
+    }
+
     public function resource()
     {
         return $this->hasMany('App\Models\Resource')->where('category_id', Category::getId('document'));
