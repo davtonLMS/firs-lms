@@ -422,6 +422,7 @@ class SfCourseController extends Controller
             $complete_status = Course_user::where('course_id', $course->id)
                 ->where('user_id',Auth::id())
                 ->where('status_id',$complete_id)
+                ->orderBy('id','desc')
                 ->first();
 
 
@@ -440,6 +441,7 @@ class SfCourseController extends Controller
 
             $course_user = Course_user::where('course_id', $course->id)
                 ->where('user_id',Auth::id())
+                ->orderBy('id','desc')
                 ->first();
 
             //check if course is mapped to a learning path
@@ -587,20 +589,11 @@ class SfCourseController extends Controller
                 }
 
 
-
-
-
                 //check
                 $course_user->progress_bar = 100;
                 $course_user->completed_date = date('Y-m-d');
                 $course_user->status_id = $courseStatusID;
                 $course_user->save();
-
-
-                if($course->id == 23)
-                {
-                    dd($course_user);
-                }
             }
 
             //check
