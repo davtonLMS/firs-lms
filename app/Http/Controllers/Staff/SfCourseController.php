@@ -434,14 +434,15 @@ class SfCourseController extends Controller
             //check if its a scorm course
             if(is_object($course->course_type)){
 
-                if($course->id == 23)
-                {
-                    dd($course->course_type);
-                }
+//                if($course->id == 23)
+//                {
+//                    dd($course->course_type);
+//                }
 
-                dd('yes');
+
 
                 if($course->course_type->slug == 'scorm'){
+                    dd('yes');
                     $this->markScormCourse($company, $slug);
                 }
             }
