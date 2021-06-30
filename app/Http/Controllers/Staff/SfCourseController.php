@@ -433,21 +433,10 @@ class SfCourseController extends Controller
 
             //check if its a scorm course
             if(is_object($course->course_type)){
-
-//                if($course->id == 23)
-//                {
-//                    dd($course->course_type);
-//                }
-
-
-
                 if($course->course_type->slug == 'scorm'){
-                    dd('yes');
                     $this->markScormCourse($company, $slug);
                 }
             }
-
-            dd('no');
 
             $course_user = Course_user::where('course_id', $course->id)
                 ->where('user_id',Auth::id())
@@ -546,6 +535,11 @@ class SfCourseController extends Controller
                 }
 
                 $allQuiz = Quiz::where('course_id',$course->id)->count();
+
+                if($course->id == 23)
+                {
+                    dd($allQuiz);
+                }
 
                 //check if user has passed the course
                 if(is_object($course->course_type)){
