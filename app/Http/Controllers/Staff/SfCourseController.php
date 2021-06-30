@@ -427,7 +427,7 @@ class SfCourseController extends Controller
 
             if($course->id == 23)
             {
-                dd($course);
+                dd($complete_status);
             }
 
             if(is_object($complete_status)){
