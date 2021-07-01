@@ -109,13 +109,13 @@ class SfCourseController extends Controller
                 ->whereNull('visible')
                 ->orderBy('id','desc')
                 ->where('status_id',Status::getId('completed','course'))
-                ->paginate();
+                ->paginate(3);
 
             $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
                 ->where('status_id',Status::getId('uncompleted','course'))
-                ->paginate();
+                ->paginate($this->page_count);
 
 
 
