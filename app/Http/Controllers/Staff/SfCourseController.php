@@ -107,14 +107,15 @@ class SfCourseController extends Controller
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
+                ->orderBy('id','desc')
                 ->where('status_id',Status::getId('completed','course'))
-                ->get();
+                ->paginate();
 
             $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
                 ->where('status_id',Status::getId('uncompleted','course'))
-                ->get();
+                ->paginate();
 
 
 

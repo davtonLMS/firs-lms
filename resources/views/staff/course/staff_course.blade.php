@@ -365,6 +365,7 @@
                                                 @endif
                                             @endforeach
                                         </div>
+                                        {{ $completed_courses->links() }}
                                     </div>
                                 </div>
                             </div>
