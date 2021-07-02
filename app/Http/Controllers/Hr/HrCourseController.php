@@ -1463,9 +1463,9 @@ class HrCourseController extends Controller
             }
 
 
-            $staffs = $records->has('user')->dd();
+            $staffs = $records->has('user')->get();
 
-            dd($staffs);
+
 
             $courseStaffs = array();
             for($i=0; $i<count($staffs); $i++)
