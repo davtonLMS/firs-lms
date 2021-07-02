@@ -1463,7 +1463,7 @@ class HrCourseController extends Controller
             }
 
 
-            $staffs = $records->has('user')->get();
+            $staffs = $records->has('user')->dd();
 
             dd($staffs);
 
