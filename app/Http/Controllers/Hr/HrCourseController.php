@@ -1612,6 +1612,7 @@ class HrCourseController extends Controller
                 $is_exist = Course_user::where('user_id',$user_id)
                     ->where('course_id',$course_id)
                     ->where('company_id',$company->id)
+                    ->whereNull('visible')
                     ->first();
 
                 if(is_object($is_exist)){
