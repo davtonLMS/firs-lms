@@ -35,9 +35,12 @@ class DeleteController extends Controller{
     {
 
         //delete users first
-        $deleteUsers = User::where("company_id", $id)->destroy();
+        $deletedRows = User::where("company_id", $id)->delete();
+//        $deletedRows = Flight::where('active', 0)->delete();
+//        $deleteUsers = User::where("company_id", $id)->delete();
 
-        $destroy = Company::destroy($id);
+        $company = Company::find($id);
+        $company->delete();
 
         session(['success'=>'Company and users deleted!']);
 
