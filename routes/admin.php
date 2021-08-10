@@ -131,6 +131,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/staff/{id}', [CourseController::class,'courseStaff']);
     Route::any('course/edit/{id}', [CourseController::class,'edit']);
     Route::any('course/delete/{id}', [CourseController::class,'delete']);
+    Route::any('company/delete/{id}', [\App\Http\Controllers\DeleteController::class,'company']);
     Route::post('course/addcategory',  [CourseController::class, 'addCategory']);
     Route::post('course/editcategory',  [CourseController::class, 'editCategory']);
 

@@ -130,7 +130,7 @@
 
                                                 <a class="dropdown-item font-12" href="{{ url('company/setpayment/'.$com->id) }}">Set Payment</a>
 
-                                                <a class="dropdown-item font-12" href="{{ url('delete/company/'.$com->id) }}" onclick="return confirm('Are you sure you want to delete?')">Delete</a>
+                                                <a class="dropdown-item font-12" href="{{ url('company/delete/'.$com->id) }}" onclick="return confirm('Are you sure you want to delete?')">Delete</a>
 
                                             </div>
                                         </td>

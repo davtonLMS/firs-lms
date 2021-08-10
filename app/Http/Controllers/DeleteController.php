@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
+use App\User;
 
 class DeleteController extends Controller{
 
@@ -25,6 +27,19 @@ class DeleteController extends Controller{
         }
 
         session(['success'=>'Record deleted!']);
+
+        return back();
+    }
+
+    public function company($domain, $table, $id)
+    {
+
+        //delete users first
+        $deleteUsers = User::where("company_id", $id)->destroy();
+
+        $destroy = Company::destroy($id);
+
+        session(['success'=>'Company and users deleted!']);
 
         return back();
     }
