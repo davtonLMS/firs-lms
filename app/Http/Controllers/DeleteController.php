@@ -31,7 +31,7 @@ class DeleteController extends Controller{
         return back();
     }
 
-    public function company($domain, $table, $id)
+    public function company($id)
     {
 
         //delete users first
