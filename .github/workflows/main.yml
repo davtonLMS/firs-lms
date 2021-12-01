@@ -8,10 +8,17 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-#    - uses: actions/checkout@v2
+#    - name: Deploy to production
+#      uses: appleboy/ssh-action@master
 #      with:
-#        token: ${{ secrets.PUSH_TOKEN }}
-    - name: Deploy to production
+#        host: ${{ secrets.HOST }}
+#        USERNAME: ${{ secrets.USERNAME }}
+#        PORT: ${{ secrets.PORT }}
+#        KEY: ${{ secrets.SSHKEY }}
+#        passphrase: ${{ secrets.PASSPHRASE }}
+#        script: 'cd /var/www/davton/html && ./server_deploy.sh'
+
+    - name: Deploy to staging
       uses: appleboy/ssh-action@master
       with:
         host: ${{ secrets.HOST }}
@@ -19,4 +26,4 @@ jobs:
         PORT: ${{ secrets.PORT }}
         KEY: ${{ secrets.SSHKEY }}
         passphrase: ${{ secrets.PASSPHRASE }}
-        script: 'cd /var/www/davton/html && ./server_deploy.sh'
+        script: 'cd /var/www/staging/html && ./server_deploy.sh'
