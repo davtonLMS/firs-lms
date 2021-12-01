@@ -228,7 +228,7 @@ return [
                 |
                 | One of these options are definitely recommended if you
                 | have the ability to connect to your server securely.
-                | .
+                | ..
                 */
 
                 'use_ssl' => env('LDAP_USE_SSL', false),
