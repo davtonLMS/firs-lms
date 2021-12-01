@@ -65,7 +65,7 @@ return [
             |
             */
 
-            'connection' => Adldap\Connections\Ldap::class,
+//            'connection' => Adldap\Connections\Ldap::class,
 
             /*
             |--------------------------------------------------------------------------
@@ -101,7 +101,7 @@ return [
                 |
                 */
 
-                'schema' => Adldap\Schemas\ActiveDirectory::class,
+//                'schema' => Adldap\Schemas\ActiveDirectory::class,
 
                 /*
                 |--------------------------------------------------------------------------

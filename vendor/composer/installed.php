@@ -6,29 +6,11 @@
     'aliases' => 
     array (
     ),
-    'reference' => '09a696cc988daf9412e05c211da65f1d69113d2b',
+    'reference' => 'e435af2ca6131a41bab9b152b49e92924b51d1ab',
     'name' => 'laravel/laravel',
   ),
   'versions' => 
   array (
-    'adldap2/adldap2' => 
-    array (
-      'pretty_version' => 'v10.3.2',
-      'version' => '10.3.2.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => 'b2203d800c5932f975abc213c659428697e27cd9',
-    ),
-    'adldap2/adldap2-laravel' => 
-    array (
-      'pretty_version' => 'v6.1.5',
-      'version' => '6.1.5.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => '082e863d15923cf9b4bff69fa81c8ebd23e4a7c7',
-    ),
     'asm89/stack-cors' => 
     array (
       'pretty_version' => 'v2.0.3',
@@ -608,7 +590,7 @@
       'aliases' => 
       array (
       ),
-      'reference' => '09a696cc988daf9412e05c211da65f1d69113d2b',
+      'reference' => 'e435af2ca6131a41bab9b152b49e92924b51d1ab',
     ),
     'laravel/socialite' => 
     array (
@@ -1577,15 +1559,6 @@
       array (
       ),
       'reference' => '75a63c33a8577608444246075ea0af0d052e452a',
-    ),
-    'tightenco/collect' => 
-    array (
-      'pretty_version' => 'v8.34.0',
-      'version' => '8.34.0.0',
-      'aliases' => 
-      array (
-      ),
-      'reference' => 'b069783ab0c547bb894ebcf8e7f6024bb401f9d2',
     ),
     'tijsverkoyen/css-to-inline-styles' => 
     array (
