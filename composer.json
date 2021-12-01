@@ -11,7 +11,6 @@
         "php": "^7.3.0||^8.0||^7.4.0",
         "ext-curl": "*",
         "ext-json": "*",
-        "ext-ldap": "*",
         "ext-zip": "*",
         "adldap2/adldap2-laravel": "^6.1",
         "barryvdh/laravel-snappy": "^0.4.8",
