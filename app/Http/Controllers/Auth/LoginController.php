@@ -92,7 +92,6 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-//         echo json_encode($request->all());exit;
         $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
@@ -160,7 +159,6 @@ class LoginController extends Controller
                             if($company->status->slug == 'inactive'){
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
-//                                $this->loggedOut($request);
                                 return redirect('/')->with('error','Access denied. Please contact your HR for further details');
                             }
                         }
@@ -186,45 +184,10 @@ class LoginController extends Controller
                         return Redirect::to($url);
 
                     }
-
-//                    var_dump($role->slug);
-//                    var_dump($status);
-//                    exit;
-
-//                    if(is_object($status)){
-//                        if($status->slug == 'inactive'){
-//
-//                            $this->guard()->logout();
-//                            $request->session()->invalidate();
-//
-//                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-//                            return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
-//                        }
-//                    }
-
-//                    if($role->slug == 'hr'){
-//                        if(is_object($company)){
-//                            $this->redirectTo = '/hr/dashboard';
-//                        } else {
-//                            return redirect('/logout')->with('error','You do not have access to LMS portal. Please contact the HR');
-//                        }
-//                    }
-
-
-//                    if($role->slug == 'staff'){
-//                        if(is_object($company)){
-//                            $this->redirectTo = '/sf/dashboard';
-//                        } else {
-//                            session(['error'=>'You do not have access to LMS portal. Please contact the HR']);
-//                            return redirect('/logout');
-//                        }
-//                    }
-
                 }
 
             }
 
-            session(['success'=>'Login successful']);
             return $this->sendLoginResponse($request);
         } else {
 
@@ -246,15 +209,9 @@ class LoginController extends Controller
         $this->clearLoginAttempts($request);
 
         if ($response = $this->authenticated($request, $this->guard()->user())) {
-//            Log::info('authenticated login is true');
             return $response;
         }
 
-//        Log::info($this->redirectPath());
         return redirect($this->redirectPath());
-
-//        return $request->wantsJson()
-//            ? new JsonResponse([], 204)
-//            : redirect()->intended($this->redirectPath());
     }
 }
