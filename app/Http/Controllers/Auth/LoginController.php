@@ -183,7 +183,7 @@ class LoginController extends Controller
                         } elseif ($role->slug == 'hr'){
                             $url = 'https://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
                         }
-                        return Redirect::to($url)->with('success','Login successful');
+                        return Redirect::to($url);
 
                     }
 

@@ -30,7 +30,7 @@ private static $installed = array (
     'aliases' => 
     array (
     ),
-    'reference' => 'e435af2ca6131a41bab9b152b49e92924b51d1ab',
+    'reference' => 'd8ab5d0d2b09216f82403edc2acd72db1625bf5f',
     'name' => 'laravel/laravel',
   ),
   'versions' => 
@@ -614,7 +614,7 @@ private static $installed = array (
       'aliases' => 
       array (
       ),
-      'reference' => 'e435af2ca6131a41bab9b152b49e92924b51d1ab',
+      'reference' => 'd8ab5d0d2b09216f82403edc2acd72db1625bf5f',
     ),
     'laravel/socialite' => 
     array (
