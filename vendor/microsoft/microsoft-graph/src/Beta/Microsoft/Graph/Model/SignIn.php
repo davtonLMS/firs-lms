@@ -25,39 +25,10 @@ namespace Beta\Microsoft\Graph\Model;
 class SignIn extends Entity
 {
     /**
-    * Gets the alternateSignInName
-    * The alternate sign-in identity whenever you use phone number to sign-in.
-    *
-    * @return string The alternateSignInName
-    */
-    public function getAlternateSignInName()
-    {
-        if (array_key_exists("alternateSignInName", $this->_propDict)) {
-            return $this->_propDict["alternateSignInName"];
-        } else {
-            return null;
-        }
-    }
-    
-    /**
-    * Sets the alternateSignInName
-    * The alternate sign-in identity whenever you use phone number to sign-in.
-    *
-    * @param string $val The alternateSignInName
-    *
-    * @return SignIn
-    */
-    public function setAlternateSignInName($val)
-    {
-        $this->_propDict["alternateSignInName"] = $val;
-        return $this;
-    }
-    
-    /**
     * Gets the appDisplayName
-    * The application name displayed in the Azure Portal.
+    * App name displayed in the Azure Portal. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The appDisplayName
+    * @return string|null The appDisplayName
     */
     public function getAppDisplayName()
     {
@@ -67,10 +38,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the appDisplayName
-    * The application name displayed in the Azure Portal.
+    * App name displayed in the Azure Portal. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The appDisplayName
     *
@@ -81,12 +52,12 @@ class SignIn extends Entity
         $this->_propDict["appDisplayName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the appId
-    * The application identifier in Azure Active Directory.
+    * Unique GUID representing the app ID in the Azure Active Directory. Supports $filter (eq operator only).
     *
-    * @return string The appId
+    * @return string|null The appId
     */
     public function getAppId()
     {
@@ -96,10 +67,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the appId
-    * The application identifier in Azure Active Directory.
+    * Unique GUID representing the app ID in the Azure Active Directory. Supports $filter (eq operator only).
     *
     * @param string $val The appId
     *
@@ -110,13 +81,13 @@ class SignIn extends Entity
         $this->_propDict["appId"] = $val;
         return $this;
     }
-    
 
-     /** 
+
+     /**
      * Gets the appliedConditionalAccessPolicies
     * A list of conditional access policies that are triggered by the corresponding sign-in activity.
      *
-     * @return array The appliedConditionalAccessPolicies
+     * @return array|null The appliedConditionalAccessPolicies
      */
     public function getAppliedConditionalAccessPolicies()
     {
@@ -126,27 +97,27 @@ class SignIn extends Entity
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the appliedConditionalAccessPolicies
     * A list of conditional access policies that are triggered by the corresponding sign-in activity.
     *
-    * @param AppliedConditionalAccessPolicy $val The appliedConditionalAccessPolicies
+    * @param AppliedConditionalAccessPolicy[] $val The appliedConditionalAccessPolicies
     *
     * @return SignIn
     */
     public function setAppliedConditionalAccessPolicies($val)
     {
-		$this->_propDict["appliedConditionalAccessPolicies"] = $val;
+        $this->_propDict["appliedConditionalAccessPolicies"] = $val;
         return $this;
     }
-    
 
-     /** 
+
+     /**
      * Gets the authenticationDetails
     * The result of the authentication attempt and additional details on the authentication method.
      *
-     * @return array The authenticationDetails
+     * @return array|null The authenticationDetails
      */
     public function getAuthenticationDetails()
     {
@@ -156,26 +127,26 @@ class SignIn extends Entity
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the authenticationDetails
     * The result of the authentication attempt and additional details on the authentication method.
     *
-    * @param AuthenticationDetail $val The authenticationDetails
+    * @param AuthenticationDetail[] $val The authenticationDetails
     *
     * @return SignIn
     */
     public function setAuthenticationDetails($val)
     {
-		$this->_propDict["authenticationDetails"] = $val;
+        $this->_propDict["authenticationDetails"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the authenticationMethodsUsed
     * The authentication methods used. Possible values: SMS, Authenticator App, App Verification code, Password, FIDO, PTA, or PHS.
     *
-    * @return string The authenticationMethodsUsed
+    * @return string|null The authenticationMethodsUsed
     */
     public function getAuthenticationMethodsUsed()
     {
@@ -185,7 +156,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the authenticationMethodsUsed
     * The authentication methods used. Possible values: SMS, Authenticator App, App Verification code, Password, FIDO, PTA, or PHS.
@@ -199,13 +170,13 @@ class SignIn extends Entity
         $this->_propDict["authenticationMethodsUsed"] = $val;
         return $this;
     }
-    
 
-     /** 
+
+     /**
      * Gets the authenticationProcessingDetails
     * Additional authentication processing details, such as the agent name in case of PTA/PHS or Server/farm name in case of federated authentication.
      *
-     * @return array The authenticationProcessingDetails
+     * @return array|null The authenticationProcessingDetails
      */
     public function getAuthenticationProcessingDetails()
     {
@@ -215,26 +186,57 @@ class SignIn extends Entity
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the authenticationProcessingDetails
     * Additional authentication processing details, such as the agent name in case of PTA/PHS or Server/farm name in case of federated authentication.
     *
-    * @param KeyValue $val The authenticationProcessingDetails
+    * @param KeyValue[] $val The authenticationProcessingDetails
     *
     * @return SignIn
     */
     public function setAuthenticationProcessingDetails($val)
     {
-		$this->_propDict["authenticationProcessingDetails"] = $val;
+        $this->_propDict["authenticationProcessingDetails"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the authenticationProtocol
+    *
+    * @return ProtocolType|null The authenticationProtocol
+    */
+    public function getAuthenticationProtocol()
+    {
+        if (array_key_exists("authenticationProtocol", $this->_propDict)) {
+            if (is_a($this->_propDict["authenticationProtocol"], "\Beta\Microsoft\Graph\Model\ProtocolType") || is_null($this->_propDict["authenticationProtocol"])) {
+                return $this->_propDict["authenticationProtocol"];
+            } else {
+                $this->_propDict["authenticationProtocol"] = new ProtocolType($this->_propDict["authenticationProtocol"]);
+                return $this->_propDict["authenticationProtocol"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the authenticationProtocol
+    *
+    * @param ProtocolType $val The authenticationProtocol
+    *
+    * @return SignIn
+    */
+    public function setAuthenticationProtocol($val)
+    {
+        $this->_propDict["authenticationProtocol"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the authenticationRequirement
-    * This holds the highest level of authentication needed through all the sign-in steps, for sign-in to succeed.
+    * This holds the highest level of authentication needed through all the sign-in steps, for sign-in to succeed. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The authenticationRequirement
+    * @return string|null The authenticationRequirement
     */
     public function getAuthenticationRequirement()
     {
@@ -244,10 +246,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the authenticationRequirement
-    * This holds the highest level of authentication needed through all the sign-in steps, for sign-in to succeed.
+    * This holds the highest level of authentication needed through all the sign-in steps, for sign-in to succeed. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The authenticationRequirement
     *
@@ -258,12 +260,12 @@ class SignIn extends Entity
         $this->_propDict["authenticationRequirement"] = $val;
         return $this;
     }
-    
 
-     /** 
+
+     /**
      * Gets the authenticationRequirementPolicies
      *
-     * @return array The authenticationRequirementPolicies
+     * @return array|null The authenticationRequirementPolicies
      */
     public function getAuthenticationRequirementPolicies()
     {
@@ -273,25 +275,52 @@ class SignIn extends Entity
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the authenticationRequirementPolicies
     *
-    * @param AuthenticationRequirementPolicy $val The authenticationRequirementPolicies
+    * @param AuthenticationRequirementPolicy[] $val The authenticationRequirementPolicies
     *
     * @return SignIn
     */
     public function setAuthenticationRequirementPolicies($val)
     {
-		$this->_propDict["authenticationRequirementPolicies"] = $val;
+        $this->_propDict["authenticationRequirementPolicies"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the autonomousSystemNumber
+    *
+    * @return int|null The autonomousSystemNumber
+    */
+    public function getAutonomousSystemNumber()
+    {
+        if (array_key_exists("autonomousSystemNumber", $this->_propDict)) {
+            return $this->_propDict["autonomousSystemNumber"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the autonomousSystemNumber
+    *
+    * @param int $val The autonomousSystemNumber
+    *
+    * @return SignIn
+    */
+    public function setAutonomousSystemNumber($val)
+    {
+        $this->_propDict["autonomousSystemNumber"] = intval($val);
+        return $this;
+    }
+
     /**
     * Gets the clientAppUsed
-    * The legacy client used for sign-in activity. For example, Browser, Exchange Active Sync,Modern clients, IMAP, MAPI, SMTP, or POP.
+    * Identifies the legacy client used for sign-in activity.  Includes Browser, Exchange Active Sync, modern clients, IMAP, MAPI, SMTP, and POP. Supports $filter (eq operator only).
     *
-    * @return string The clientAppUsed
+    * @return string|null The clientAppUsed
     */
     public function getClientAppUsed()
     {
@@ -301,10 +330,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the clientAppUsed
-    * The legacy client used for sign-in activity. For example, Browser, Exchange Active Sync,Modern clients, IMAP, MAPI, SMTP, or POP.
+    * Identifies the legacy client used for sign-in activity.  Includes Browser, Exchange Active Sync, modern clients, IMAP, MAPI, SMTP, and POP. Supports $filter (eq operator only).
     *
     * @param string $val The clientAppUsed
     *
@@ -315,17 +344,17 @@ class SignIn extends Entity
         $this->_propDict["clientAppUsed"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the conditionalAccessStatus
-    * The status of the conditional access policy triggered. Possible values: success, failure, notApplied, or unknownFutureValue.
+    * Reports status of an activated conditional access policy. Possible values are: success, failure, notApplied, and unknownFutureValue. Supports $filter (eq operator only).
     *
-    * @return ConditionalAccessStatus The conditionalAccessStatus
+    * @return ConditionalAccessStatus|null The conditionalAccessStatus
     */
     public function getConditionalAccessStatus()
     {
         if (array_key_exists("conditionalAccessStatus", $this->_propDict)) {
-            if (is_a($this->_propDict["conditionalAccessStatus"], "Beta\Microsoft\Graph\Model\ConditionalAccessStatus")) {
+            if (is_a($this->_propDict["conditionalAccessStatus"], "\Beta\Microsoft\Graph\Model\ConditionalAccessStatus") || is_null($this->_propDict["conditionalAccessStatus"])) {
                 return $this->_propDict["conditionalAccessStatus"];
             } else {
                 $this->_propDict["conditionalAccessStatus"] = new ConditionalAccessStatus($this->_propDict["conditionalAccessStatus"]);
@@ -334,10 +363,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the conditionalAccessStatus
-    * The status of the conditional access policy triggered. Possible values: success, failure, notApplied, or unknownFutureValue.
+    * Reports status of an activated conditional access policy. Possible values are: success, failure, notApplied, and unknownFutureValue. Supports $filter (eq operator only).
     *
     * @param ConditionalAccessStatus $val The conditionalAccessStatus
     *
@@ -348,12 +377,12 @@ class SignIn extends Entity
         $this->_propDict["conditionalAccessStatus"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the correlationId
-    * The identifier that's sent from the client when sign-in is initiated. This is used for troubleshooting the corresponding sign-in activity when calling for support.
+    * The request ID sent from the client when the sign-in is initiated; used to troubleshoot sign-in activity. Supports $filter (eq operator only).
     *
-    * @return string The correlationId
+    * @return string|null The correlationId
     */
     public function getCorrelationId()
     {
@@ -363,10 +392,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the correlationId
-    * The identifier that's sent from the client when sign-in is initiated. This is used for troubleshooting the corresponding sign-in activity when calling for support.
+    * The request ID sent from the client when the sign-in is initiated; used to troubleshoot sign-in activity. Supports $filter (eq operator only).
     *
     * @param string $val The correlationId
     *
@@ -377,17 +406,17 @@ class SignIn extends Entity
         $this->_propDict["correlationId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the createdDateTime
-    * The date and time the sign-in was initiated. The Timestamp type is always in UTC time. For example, midnight UTC on Jan 1, 2014 would look like this: '2014-01-01T00:00:00Z'.
+    * Date and time (UTC) the sign-in was initiated. Example: midnight on Jan 1, 2014 is reported as 2014-01-01T00:00:00Z. Supports $orderby and $filter (eq, le, and ge operators only).
     *
-    * @return \DateTime The createdDateTime
+    * @return \DateTime|null The createdDateTime
     */
     public function getCreatedDateTime()
     {
         if (array_key_exists("createdDateTime", $this->_propDict)) {
-            if (is_a($this->_propDict["createdDateTime"], "\DateTime")) {
+            if (is_a($this->_propDict["createdDateTime"], "\DateTime") || is_null($this->_propDict["createdDateTime"])) {
                 return $this->_propDict["createdDateTime"];
             } else {
                 $this->_propDict["createdDateTime"] = new \DateTime($this->_propDict["createdDateTime"]);
@@ -396,10 +425,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the createdDateTime
-    * The date and time the sign-in was initiated. The Timestamp type is always in UTC time. For example, midnight UTC on Jan 1, 2014 would look like this: '2014-01-01T00:00:00Z'.
+    * Date and time (UTC) the sign-in was initiated. Example: midnight on Jan 1, 2014 is reported as 2014-01-01T00:00:00Z. Supports $orderby and $filter (eq, le, and ge operators only).
     *
     * @param \DateTime $val The createdDateTime
     *
@@ -410,17 +439,48 @@ class SignIn extends Entity
         $this->_propDict["createdDateTime"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the crossTenantAccessType
+    *
+    * @return SignInAccessType|null The crossTenantAccessType
+    */
+    public function getCrossTenantAccessType()
+    {
+        if (array_key_exists("crossTenantAccessType", $this->_propDict)) {
+            if (is_a($this->_propDict["crossTenantAccessType"], "\Beta\Microsoft\Graph\Model\SignInAccessType") || is_null($this->_propDict["crossTenantAccessType"])) {
+                return $this->_propDict["crossTenantAccessType"];
+            } else {
+                $this->_propDict["crossTenantAccessType"] = new SignInAccessType($this->_propDict["crossTenantAccessType"]);
+                return $this->_propDict["crossTenantAccessType"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the crossTenantAccessType
+    *
+    * @param SignInAccessType $val The crossTenantAccessType
+    *
+    * @return SignIn
+    */
+    public function setCrossTenantAccessType($val)
+    {
+        $this->_propDict["crossTenantAccessType"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the deviceDetail
-    * The device information from where the sign-in occurred. Includes information such as deviceId, OS, and browser.
+    * Device information from where the sign-in occurred; includes device ID, operating system, and browser. Supports $filter (eq and startsWith operators only) on browser and operatingSytem properties.
     *
-    * @return DeviceDetail The deviceDetail
+    * @return DeviceDetail|null The deviceDetail
     */
     public function getDeviceDetail()
     {
         if (array_key_exists("deviceDetail", $this->_propDict)) {
-            if (is_a($this->_propDict["deviceDetail"], "Beta\Microsoft\Graph\Model\DeviceDetail")) {
+            if (is_a($this->_propDict["deviceDetail"], "\Beta\Microsoft\Graph\Model\DeviceDetail") || is_null($this->_propDict["deviceDetail"])) {
                 return $this->_propDict["deviceDetail"];
             } else {
                 $this->_propDict["deviceDetail"] = new DeviceDetail($this->_propDict["deviceDetail"]);
@@ -429,10 +489,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the deviceDetail
-    * The device information from where the sign-in occurred. Includes information such as deviceId, OS, and browser.
+    * Device information from where the sign-in occurred; includes device ID, operating system, and browser. Supports $filter (eq and startsWith operators only) on browser and operatingSytem properties.
     *
     * @param DeviceDetail $val The deviceDetail
     *
@@ -443,11 +503,11 @@ class SignIn extends Entity
         $this->_propDict["deviceDetail"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the flaggedForReview
     *
-    * @return bool The flaggedForReview
+    * @return bool|null The flaggedForReview
     */
     public function getFlaggedForReview()
     {
@@ -457,7 +517,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the flaggedForReview
     *
@@ -470,11 +530,11 @@ class SignIn extends Entity
         $this->_propDict["flaggedForReview"] = boolval($val);
         return $this;
     }
-    
+
     /**
     * Gets the homeTenantId
     *
-    * @return string The homeTenantId
+    * @return string|null The homeTenantId
     */
     public function getHomeTenantId()
     {
@@ -484,7 +544,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the homeTenantId
     *
@@ -497,12 +557,70 @@ class SignIn extends Entity
         $this->_propDict["homeTenantId"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the homeTenantName
+    *
+    * @return string|null The homeTenantName
+    */
+    public function getHomeTenantName()
+    {
+        if (array_key_exists("homeTenantName", $this->_propDict)) {
+            return $this->_propDict["homeTenantName"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the homeTenantName
+    *
+    * @param string $val The homeTenantName
+    *
+    * @return SignIn
+    */
+    public function setHomeTenantName($val)
+    {
+        $this->_propDict["homeTenantName"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the incomingTokenType
+    *
+    * @return IncomingTokenType|null The incomingTokenType
+    */
+    public function getIncomingTokenType()
+    {
+        if (array_key_exists("incomingTokenType", $this->_propDict)) {
+            if (is_a($this->_propDict["incomingTokenType"], "\Beta\Microsoft\Graph\Model\IncomingTokenType") || is_null($this->_propDict["incomingTokenType"])) {
+                return $this->_propDict["incomingTokenType"];
+            } else {
+                $this->_propDict["incomingTokenType"] = new IncomingTokenType($this->_propDict["incomingTokenType"]);
+                return $this->_propDict["incomingTokenType"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the incomingTokenType
+    *
+    * @param IncomingTokenType $val The incomingTokenType
+    *
+    * @return SignIn
+    */
+    public function setIncomingTokenType($val)
+    {
+        $this->_propDict["incomingTokenType"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the ipAddress
-    * The IP address of the client from where the sign-in occurred.
+    * IP address of the client used to sign in. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The ipAddress
+    * @return string|null The ipAddress
     */
     public function getIpAddress()
     {
@@ -512,10 +630,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the ipAddress
-    * The IP address of the client from where the sign-in occurred.
+    * IP address of the client used to sign in. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The ipAddress
     *
@@ -526,11 +644,11 @@ class SignIn extends Entity
         $this->_propDict["ipAddress"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the ipAddressFromResourceProvider
     *
-    * @return string The ipAddressFromResourceProvider
+    * @return string|null The ipAddressFromResourceProvider
     */
     public function getIpAddressFromResourceProvider()
     {
@@ -540,7 +658,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the ipAddressFromResourceProvider
     *
@@ -553,12 +671,12 @@ class SignIn extends Entity
         $this->_propDict["ipAddressFromResourceProvider"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the isInteractive
-    * Indicates whether a sign-in is interactive or not.
+    * Indicates if a sign-in is interactive or not.
     *
-    * @return bool The isInteractive
+    * @return bool|null The isInteractive
     */
     public function getIsInteractive()
     {
@@ -568,10 +686,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the isInteractive
-    * Indicates whether a sign-in is interactive or not.
+    * Indicates if a sign-in is interactive or not.
     *
     * @param bool $val The isInteractive
     *
@@ -582,17 +700,44 @@ class SignIn extends Entity
         $this->_propDict["isInteractive"] = boolval($val);
         return $this;
     }
-    
+
+    /**
+    * Gets the isTenantRestricted
+    *
+    * @return bool|null The isTenantRestricted
+    */
+    public function getIsTenantRestricted()
+    {
+        if (array_key_exists("isTenantRestricted", $this->_propDict)) {
+            return $this->_propDict["isTenantRestricted"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the isTenantRestricted
+    *
+    * @param bool $val The isTenantRestricted
+    *
+    * @return SignIn
+    */
+    public function setIsTenantRestricted($val)
+    {
+        $this->_propDict["isTenantRestricted"] = boolval($val);
+        return $this;
+    }
+
     /**
     * Gets the location
-    * The city, state, and 2 letter country code from where the sign-in occurred.
+    * Provides the city, state, and country code where the sign-in originated. Supports $filter (eq and startsWith operators only) on city, state, and countryOrRegion properties.
     *
-    * @return SignInLocation The location
+    * @return SignInLocation|null The location
     */
     public function getLocation()
     {
         if (array_key_exists("location", $this->_propDict)) {
-            if (is_a($this->_propDict["location"], "Beta\Microsoft\Graph\Model\SignInLocation")) {
+            if (is_a($this->_propDict["location"], "\Beta\Microsoft\Graph\Model\SignInLocation") || is_null($this->_propDict["location"])) {
                 return $this->_propDict["location"];
             } else {
                 $this->_propDict["location"] = new SignInLocation($this->_propDict["location"]);
@@ -601,10 +746,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the location
-    * The city, state, and 2 letter country code from where the sign-in occurred.
+    * Provides the city, state, and country code where the sign-in originated. Supports $filter (eq and startsWith operators only) on city, state, and countryOrRegion properties.
     *
     * @param SignInLocation $val The location
     *
@@ -615,16 +760,16 @@ class SignIn extends Entity
         $this->_propDict["location"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the mfaDetail
     *
-    * @return MfaDetail The mfaDetail
+    * @return MfaDetail|null The mfaDetail
     */
     public function getMfaDetail()
     {
         if (array_key_exists("mfaDetail", $this->_propDict)) {
-            if (is_a($this->_propDict["mfaDetail"], "Beta\Microsoft\Graph\Model\MfaDetail")) {
+            if (is_a($this->_propDict["mfaDetail"], "\Beta\Microsoft\Graph\Model\MfaDetail") || is_null($this->_propDict["mfaDetail"])) {
                 return $this->_propDict["mfaDetail"];
             } else {
                 $this->_propDict["mfaDetail"] = new MfaDetail($this->_propDict["mfaDetail"]);
@@ -633,7 +778,7 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the mfaDetail
     *
@@ -646,13 +791,13 @@ class SignIn extends Entity
         $this->_propDict["mfaDetail"] = $val;
         return $this;
     }
-    
 
-     /** 
+
+     /**
      * Gets the networkLocationDetails
-    * The network location details, such as IP address, location of the sign-in, the type of network used, and its names. Possible values: Named Netowrk, Extranet, Intranet, or Trusted Network.
+    * The network location details including the type of network used and its names.
      *
-     * @return array The networkLocationDetails
+     * @return array|null The networkLocationDetails
      */
     public function getNetworkLocationDetails()
     {
@@ -662,26 +807,26 @@ class SignIn extends Entity
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the networkLocationDetails
-    * The network location details, such as IP address, location of the sign-in, the type of network used, and its names. Possible values: Named Netowrk, Extranet, Intranet, or Trusted Network.
+    * The network location details including the type of network used and its names.
     *
-    * @param NetworkLocationDetail $val The networkLocationDetails
+    * @param NetworkLocationDetail[] $val The networkLocationDetails
     *
     * @return SignIn
     */
     public function setNetworkLocationDetails($val)
     {
-		$this->_propDict["networkLocationDetails"] = $val;
+        $this->_propDict["networkLocationDetails"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the originalRequestId
-    * The request identifier of the first request in the authentication sequence.
+    * The request identifier of the first request in the authentication sequence. Supports $filter (eq operator only).
     *
-    * @return string The originalRequestId
+    * @return string|null The originalRequestId
     */
     public function getOriginalRequestId()
     {
@@ -691,10 +836,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the originalRequestId
-    * The request identifier of the first request in the authentication sequence.
+    * The request identifier of the first request in the authentication sequence. Supports $filter (eq operator only).
     *
     * @param string $val The originalRequestId
     *
@@ -705,12 +850,43 @@ class SignIn extends Entity
         $this->_propDict["originalRequestId"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the privateLinkDetails
+    *
+    * @return PrivateLinkDetails|null The privateLinkDetails
+    */
+    public function getPrivateLinkDetails()
+    {
+        if (array_key_exists("privateLinkDetails", $this->_propDict)) {
+            if (is_a($this->_propDict["privateLinkDetails"], "\Beta\Microsoft\Graph\Model\PrivateLinkDetails") || is_null($this->_propDict["privateLinkDetails"])) {
+                return $this->_propDict["privateLinkDetails"];
+            } else {
+                $this->_propDict["privateLinkDetails"] = new PrivateLinkDetails($this->_propDict["privateLinkDetails"]);
+                return $this->_propDict["privateLinkDetails"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the privateLinkDetails
+    *
+    * @param PrivateLinkDetails $val The privateLinkDetails
+    *
+    * @return SignIn
+    */
+    public function setPrivateLinkDetails($val)
+    {
+        $this->_propDict["privateLinkDetails"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the processingTimeInMilliseconds
     * The request processing time in milliseconds in AD STS.
     *
-    * @return int The processingTimeInMilliseconds
+    * @return int|null The processingTimeInMilliseconds
     */
     public function getProcessingTimeInMilliseconds()
     {
@@ -720,7 +896,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the processingTimeInMilliseconds
     * The request processing time in milliseconds in AD STS.
@@ -734,12 +910,12 @@ class SignIn extends Entity
         $this->_propDict["processingTimeInMilliseconds"] = intval($val);
         return $this;
     }
-    
+
     /**
     * Gets the resourceDisplayName
-    * The name of the resource that the user signed in to.
+    * Name of the resource the user signed into. Supports $filter (eq operator only).
     *
-    * @return string The resourceDisplayName
+    * @return string|null The resourceDisplayName
     */
     public function getResourceDisplayName()
     {
@@ -749,10 +925,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the resourceDisplayName
-    * The name of the resource that the user signed in to.
+    * Name of the resource the user signed into. Supports $filter (eq operator only).
     *
     * @param string $val The resourceDisplayName
     *
@@ -763,12 +939,12 @@ class SignIn extends Entity
         $this->_propDict["resourceDisplayName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the resourceId
-    * The identifier of the resource that the user signed in to.
+    * ID of the resource that the user signed into. Supports $filter (eq operator only).
     *
-    * @return string The resourceId
+    * @return string|null The resourceId
     */
     public function getResourceId()
     {
@@ -778,10 +954,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the resourceId
-    * The identifier of the resource that the user signed in to.
+    * ID of the resource that the user signed into. Supports $filter (eq operator only).
     *
     * @param string $val The resourceId
     *
@@ -792,11 +968,11 @@ class SignIn extends Entity
         $this->_propDict["resourceId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the resourceTenantId
     *
-    * @return string The resourceTenantId
+    * @return string|null The resourceTenantId
     */
     public function getResourceTenantId()
     {
@@ -806,7 +982,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the resourceTenantId
     *
@@ -819,17 +995,17 @@ class SignIn extends Entity
         $this->_propDict["resourceTenantId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the riskDetail
-    * The reason behind a specific state of a risky user, sign-in, or a risk event. Possible values: none, adminGeneratedTemporaryPassword, userPerformedSecuredPasswordChange, userPerformedSecuredPasswordReset, adminConfirmedSigninSafe, aiConfirmedSigninSafe, userPassedMFADrivenByRiskBasedPolicy, adminDismissedAllRiskForUser, adminConfirmedSigninCompromised, or unknownFutureValue. The value none means that no action has been performed on the user or sign-in so far. Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers are returned hidden.
+    * Provides the 'reason' behind a specific state of a risky user, sign-in or a risk event. The possible values are: none, adminGeneratedTemporaryPassword, userPerformedSecuredPasswordChange, userPerformedSecuredPasswordReset, adminConfirmedSigninSafe, aiConfirmedSigninSafe, userPassedMFADrivenByRiskBasedPolicy, adminDismissedAllRiskForUser, adminConfirmedSigninCompromised, unknownFutureValue. The value none means that no action has been performed on the user or sign-in so far.  Supports $filter (eq operator only).Note: Details for this property require an Azure AD Premium P2 license. Other licenses return the value hidden.
     *
-    * @return RiskDetail The riskDetail
+    * @return RiskDetail|null The riskDetail
     */
     public function getRiskDetail()
     {
         if (array_key_exists("riskDetail", $this->_propDict)) {
-            if (is_a($this->_propDict["riskDetail"], "Beta\Microsoft\Graph\Model\RiskDetail")) {
+            if (is_a($this->_propDict["riskDetail"], "\Beta\Microsoft\Graph\Model\RiskDetail") || is_null($this->_propDict["riskDetail"])) {
                 return $this->_propDict["riskDetail"];
             } else {
                 $this->_propDict["riskDetail"] = new RiskDetail($this->_propDict["riskDetail"]);
@@ -838,10 +1014,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the riskDetail
-    * The reason behind a specific state of a risky user, sign-in, or a risk event. Possible values: none, adminGeneratedTemporaryPassword, userPerformedSecuredPasswordChange, userPerformedSecuredPasswordReset, adminConfirmedSigninSafe, aiConfirmedSigninSafe, userPassedMFADrivenByRiskBasedPolicy, adminDismissedAllRiskForUser, adminConfirmedSigninCompromised, or unknownFutureValue. The value none means that no action has been performed on the user or sign-in so far. Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers are returned hidden.
+    * Provides the 'reason' behind a specific state of a risky user, sign-in or a risk event. The possible values are: none, adminGeneratedTemporaryPassword, userPerformedSecuredPasswordChange, userPerformedSecuredPasswordReset, adminConfirmedSigninSafe, aiConfirmedSigninSafe, userPassedMFADrivenByRiskBasedPolicy, adminDismissedAllRiskForUser, adminConfirmedSigninCompromised, unknownFutureValue. The value none means that no action has been performed on the user or sign-in so far.  Supports $filter (eq operator only).Note: Details for this property require an Azure AD Premium P2 license. Other licenses return the value hidden.
     *
     * @param RiskDetail $val The riskDetail
     *
@@ -852,42 +1028,12 @@ class SignIn extends Entity
         $this->_propDict["riskDetail"] = $val;
         return $this;
     }
-    
 
-     /** 
-     * Gets the riskEventTypes
-    * The list of risk event types associated with the sign-in. Possible values: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence,  generic, or unknownFutureValue.
-     *
-     * @return array The riskEventTypes
-     */
-    public function getRiskEventTypes()
-    {
-        if (array_key_exists("riskEventTypes", $this->_propDict)) {
-           return $this->_propDict["riskEventTypes"];
-        } else {
-            return null;
-        }
-    }
-    
-    /** 
-    * Sets the riskEventTypes
-    * The list of risk event types associated with the sign-in. Possible values: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence,  generic, or unknownFutureValue.
-    *
-    * @param RiskEventType $val The riskEventTypes
-    *
-    * @return SignIn
-    */
-    public function setRiskEventTypes($val)
-    {
-		$this->_propDict["riskEventTypes"] = $val;
-        return $this;
-    }
-    
     /**
     * Gets the riskEventTypesV2
-    * The list of risk event types associated with the sign-in. Possible values: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence,  generic, or unknownFutureValue.
+    * The list of risk event types associated with the sign-in. Possible values: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence,  generic, or unknownFutureValue. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The riskEventTypesV2
+    * @return string|null The riskEventTypesV2
     */
     public function getRiskEventTypesV2()
     {
@@ -897,10 +1043,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the riskEventTypesV2
-    * The list of risk event types associated with the sign-in. Possible values: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence,  generic, or unknownFutureValue.
+    * The list of risk event types associated with the sign-in. Possible values: unlikelyTravel, anonymizedIPAddress, maliciousIPAddress, unfamiliarFeatures, malwareInfectedIPAddress, suspiciousIPAddress, leakedCredentials, investigationsThreatIntelligence,  generic, or unknownFutureValue. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The riskEventTypesV2
     *
@@ -911,17 +1057,17 @@ class SignIn extends Entity
         $this->_propDict["riskEventTypes_v2"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the riskLevelAggregated
-    * The aggregated risk level. Possible values: none, low, medium, high, hidden, or unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection. Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers are returned hidden.
+    * Aggregated risk level. The possible values are: none, low, medium, high, hidden, and unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection. Supports $filter (eq operator only).  Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers will be returned hidden.
     *
-    * @return RiskLevel The riskLevelAggregated
+    * @return RiskLevel|null The riskLevelAggregated
     */
     public function getRiskLevelAggregated()
     {
         if (array_key_exists("riskLevelAggregated", $this->_propDict)) {
-            if (is_a($this->_propDict["riskLevelAggregated"], "Beta\Microsoft\Graph\Model\RiskLevel")) {
+            if (is_a($this->_propDict["riskLevelAggregated"], "\Beta\Microsoft\Graph\Model\RiskLevel") || is_null($this->_propDict["riskLevelAggregated"])) {
                 return $this->_propDict["riskLevelAggregated"];
             } else {
                 $this->_propDict["riskLevelAggregated"] = new RiskLevel($this->_propDict["riskLevelAggregated"]);
@@ -930,10 +1076,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the riskLevelAggregated
-    * The aggregated risk level. Possible values: none, low, medium, high, hidden, or unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection. Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers are returned hidden.
+    * Aggregated risk level. The possible values are: none, low, medium, high, hidden, and unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection. Supports $filter (eq operator only).  Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers will be returned hidden.
     *
     * @param RiskLevel $val The riskLevelAggregated
     *
@@ -944,17 +1090,17 @@ class SignIn extends Entity
         $this->_propDict["riskLevelAggregated"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the riskLevelDuringSignIn
-    * The risk level during sign-in. Possible values: none, low, medium, high, hidden, or unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection. Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers are returned hidden.
+    * Risk level during sign-in. The possible values are: none, low, medium, high, hidden, and unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection.  Supports $filter (eq operator only). Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers will be returned hidden.
     *
-    * @return RiskLevel The riskLevelDuringSignIn
+    * @return RiskLevel|null The riskLevelDuringSignIn
     */
     public function getRiskLevelDuringSignIn()
     {
         if (array_key_exists("riskLevelDuringSignIn", $this->_propDict)) {
-            if (is_a($this->_propDict["riskLevelDuringSignIn"], "Beta\Microsoft\Graph\Model\RiskLevel")) {
+            if (is_a($this->_propDict["riskLevelDuringSignIn"], "\Beta\Microsoft\Graph\Model\RiskLevel") || is_null($this->_propDict["riskLevelDuringSignIn"])) {
                 return $this->_propDict["riskLevelDuringSignIn"];
             } else {
                 $this->_propDict["riskLevelDuringSignIn"] = new RiskLevel($this->_propDict["riskLevelDuringSignIn"]);
@@ -963,10 +1109,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the riskLevelDuringSignIn
-    * The risk level during sign-in. Possible values: none, low, medium, high, hidden, or unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection. Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers are returned hidden.
+    * Risk level during sign-in. The possible values are: none, low, medium, high, hidden, and unknownFutureValue. The value hidden means the user or sign-in was not enabled for Azure AD Identity Protection.  Supports $filter (eq operator only). Note: Details for this property are only available for Azure AD Premium P2 customers. All other customers will be returned hidden.
     *
     * @param RiskLevel $val The riskLevelDuringSignIn
     *
@@ -977,17 +1123,17 @@ class SignIn extends Entity
         $this->_propDict["riskLevelDuringSignIn"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the riskState
-    * The risk state of a risky user, sign-in, or a risk event. Possible values: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised, or unknownFutureValue.
+    * Reports status of the risky user, sign-in, or a risk event. The possible values are: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised, unknownFutureValue. Supports $filter (eq operator only).
     *
-    * @return RiskState The riskState
+    * @return RiskState|null The riskState
     */
     public function getRiskState()
     {
         if (array_key_exists("riskState", $this->_propDict)) {
-            if (is_a($this->_propDict["riskState"], "Beta\Microsoft\Graph\Model\RiskState")) {
+            if (is_a($this->_propDict["riskState"], "\Beta\Microsoft\Graph\Model\RiskState") || is_null($this->_propDict["riskState"])) {
                 return $this->_propDict["riskState"];
             } else {
                 $this->_propDict["riskState"] = new RiskState($this->_propDict["riskState"]);
@@ -996,10 +1142,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the riskState
-    * The risk state of a risky user, sign-in, or a risk event. Possible values: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised, or unknownFutureValue.
+    * Reports status of the risky user, sign-in, or a risk event. The possible values are: none, confirmedSafe, remediated, dismissed, atRisk, confirmedCompromised, unknownFutureValue. Supports $filter (eq operator only).
     *
     * @param RiskState $val The riskState
     *
@@ -1010,12 +1156,66 @@ class SignIn extends Entity
         $this->_propDict["riskState"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the servicePrincipalCredentialKeyId
+    *
+    * @return string|null The servicePrincipalCredentialKeyId
+    */
+    public function getServicePrincipalCredentialKeyId()
+    {
+        if (array_key_exists("servicePrincipalCredentialKeyId", $this->_propDict)) {
+            return $this->_propDict["servicePrincipalCredentialKeyId"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the servicePrincipalCredentialKeyId
+    *
+    * @param string $val The servicePrincipalCredentialKeyId
+    *
+    * @return SignIn
+    */
+    public function setServicePrincipalCredentialKeyId($val)
+    {
+        $this->_propDict["servicePrincipalCredentialKeyId"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the servicePrincipalCredentialThumbprint
+    *
+    * @return string|null The servicePrincipalCredentialThumbprint
+    */
+    public function getServicePrincipalCredentialThumbprint()
+    {
+        if (array_key_exists("servicePrincipalCredentialThumbprint", $this->_propDict)) {
+            return $this->_propDict["servicePrincipalCredentialThumbprint"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the servicePrincipalCredentialThumbprint
+    *
+    * @param string $val The servicePrincipalCredentialThumbprint
+    *
+    * @return SignIn
+    */
+    public function setServicePrincipalCredentialThumbprint($val)
+    {
+        $this->_propDict["servicePrincipalCredentialThumbprint"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the servicePrincipalId
-    * The application identifier used for sign-in. This field is populated when you are signing in using an application.
+    * The application identifier used for sign-in. This field is populated when you are signing in using an application. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The servicePrincipalId
+    * @return string|null The servicePrincipalId
     */
     public function getServicePrincipalId()
     {
@@ -1025,10 +1225,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the servicePrincipalId
-    * The application identifier used for sign-in. This field is populated when you are signing in using an application.
+    * The application identifier used for sign-in. This field is populated when you are signing in using an application. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The servicePrincipalId
     *
@@ -1039,12 +1239,12 @@ class SignIn extends Entity
         $this->_propDict["servicePrincipalId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the servicePrincipalName
-    * The application name used for sign-in. This field is populated when you are signing in using an application.
+    * The application name used for sign-in. This field is populated when you are signing in using an application. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The servicePrincipalName
+    * @return string|null The servicePrincipalName
     */
     public function getServicePrincipalName()
     {
@@ -1054,10 +1254,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the servicePrincipalName
-    * The application name used for sign-in. This field is populated when you are signing in using an application.
+    * The application name used for sign-in. This field is populated when you are signing in using an application. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The servicePrincipalName
     *
@@ -1068,11 +1268,11 @@ class SignIn extends Entity
         $this->_propDict["servicePrincipalName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the signInEventTypes
     *
-    * @return string The signInEventTypes
+    * @return string|null The signInEventTypes
     */
     public function getSignInEventTypes()
     {
@@ -1082,7 +1282,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the signInEventTypes
     *
@@ -1095,11 +1295,11 @@ class SignIn extends Entity
         $this->_propDict["signInEventTypes"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the signInIdentifier
     *
-    * @return string The signInIdentifier
+    * @return string|null The signInIdentifier
     */
     public function getSignInIdentifier()
     {
@@ -1109,7 +1309,7 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the signInIdentifier
     *
@@ -1122,16 +1322,16 @@ class SignIn extends Entity
         $this->_propDict["signInIdentifier"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the signInIdentifierType
     *
-    * @return SignInIdentifierType The signInIdentifierType
+    * @return SignInIdentifierType|null The signInIdentifierType
     */
     public function getSignInIdentifierType()
     {
         if (array_key_exists("signInIdentifierType", $this->_propDict)) {
-            if (is_a($this->_propDict["signInIdentifierType"], "Beta\Microsoft\Graph\Model\SignInIdentifierType")) {
+            if (is_a($this->_propDict["signInIdentifierType"], "\Beta\Microsoft\Graph\Model\SignInIdentifierType") || is_null($this->_propDict["signInIdentifierType"])) {
                 return $this->_propDict["signInIdentifierType"];
             } else {
                 $this->_propDict["signInIdentifierType"] = new SignInIdentifierType($this->_propDict["signInIdentifierType"]);
@@ -1140,7 +1340,7 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the signInIdentifierType
     *
@@ -1153,17 +1353,17 @@ class SignIn extends Entity
         $this->_propDict["signInIdentifierType"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the status
-    * The sign-in status. Includes the error code and description of the error (in case of a sign-in failure).
+    * Sign-in status. Includes the error code and description of the error (in case of a sign-in failure). Supports $filter (eq operator only) on errorCode property.
     *
-    * @return SignInStatus The status
+    * @return SignInStatus|null The status
     */
     public function getStatus()
     {
         if (array_key_exists("status", $this->_propDict)) {
-            if (is_a($this->_propDict["status"], "Beta\Microsoft\Graph\Model\SignInStatus")) {
+            if (is_a($this->_propDict["status"], "\Beta\Microsoft\Graph\Model\SignInStatus") || is_null($this->_propDict["status"])) {
                 return $this->_propDict["status"];
             } else {
                 $this->_propDict["status"] = new SignInStatus($this->_propDict["status"]);
@@ -1172,10 +1372,10 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the status
-    * The sign-in status. Includes the error code and description of the error (in case of a sign-in failure).
+    * Sign-in status. Includes the error code and description of the error (in case of a sign-in failure). Supports $filter (eq operator only) on errorCode property.
     *
     * @param SignInStatus $val The status
     *
@@ -1186,12 +1386,12 @@ class SignIn extends Entity
         $this->_propDict["status"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the tokenIssuerName
-    * The name of the identity provider. For example, sts.microsoft.com.
+    * The name of the identity provider. For example, sts.microsoft.com. Supports $filter (eq operator only).
     *
-    * @return string The tokenIssuerName
+    * @return string|null The tokenIssuerName
     */
     public function getTokenIssuerName()
     {
@@ -1201,10 +1401,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the tokenIssuerName
-    * The name of the identity provider. For example, sts.microsoft.com.
+    * The name of the identity provider. For example, sts.microsoft.com. Supports $filter (eq operator only).
     *
     * @param string $val The tokenIssuerName
     *
@@ -1215,17 +1415,17 @@ class SignIn extends Entity
         $this->_propDict["tokenIssuerName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the tokenIssuerType
     * The type of identity provider. Possible values: AzureAD, ADFederationServices, or UnknownFutureValue.
     *
-    * @return TokenIssuerType The tokenIssuerType
+    * @return TokenIssuerType|null The tokenIssuerType
     */
     public function getTokenIssuerType()
     {
         if (array_key_exists("tokenIssuerType", $this->_propDict)) {
-            if (is_a($this->_propDict["tokenIssuerType"], "Beta\Microsoft\Graph\Model\TokenIssuerType")) {
+            if (is_a($this->_propDict["tokenIssuerType"], "\Beta\Microsoft\Graph\Model\TokenIssuerType") || is_null($this->_propDict["tokenIssuerType"])) {
                 return $this->_propDict["tokenIssuerType"];
             } else {
                 $this->_propDict["tokenIssuerType"] = new TokenIssuerType($this->_propDict["tokenIssuerType"]);
@@ -1234,7 +1434,7 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the tokenIssuerType
     * The type of identity provider. Possible values: AzureAD, ADFederationServices, or UnknownFutureValue.
@@ -1248,12 +1448,39 @@ class SignIn extends Entity
         $this->_propDict["tokenIssuerType"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the uniqueTokenIdentifier
+    *
+    * @return string|null The uniqueTokenIdentifier
+    */
+    public function getUniqueTokenIdentifier()
+    {
+        if (array_key_exists("uniqueTokenIdentifier", $this->_propDict)) {
+            return $this->_propDict["uniqueTokenIdentifier"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the uniqueTokenIdentifier
+    *
+    * @param string $val The uniqueTokenIdentifier
+    *
+    * @return SignIn
+    */
+    public function setUniqueTokenIdentifier($val)
+    {
+        $this->_propDict["uniqueTokenIdentifier"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the userAgent
-    * The user agent information related to sign-in.
+    * The user agent information related to sign-in. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The userAgent
+    * @return string|null The userAgent
     */
     public function getUserAgent()
     {
@@ -1263,10 +1490,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the userAgent
-    * The user agent information related to sign-in.
+    * The user agent information related to sign-in. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The userAgent
     *
@@ -1277,12 +1504,12 @@ class SignIn extends Entity
         $this->_propDict["userAgent"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the userDisplayName
-    * The display name of the user.
+    * Display name of the user that initiated the sign-in. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The userDisplayName
+    * @return string|null The userDisplayName
     */
     public function getUserDisplayName()
     {
@@ -1292,10 +1519,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the userDisplayName
-    * The display name of the user.
+    * Display name of the user that initiated the sign-in. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The userDisplayName
     *
@@ -1306,12 +1533,12 @@ class SignIn extends Entity
         $this->_propDict["userDisplayName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the userId
-    * The identifier of the user.
+    * ID of the user that initiated the sign-in. Supports $filter (eq operator only).
     *
-    * @return string The userId
+    * @return string|null The userId
     */
     public function getUserId()
     {
@@ -1321,10 +1548,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the userId
-    * The identifier of the user.
+    * ID of the user that initiated the sign-in. Supports $filter (eq operator only).
     *
     * @param string $val The userId
     *
@@ -1335,12 +1562,12 @@ class SignIn extends Entity
         $this->_propDict["userId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the userPrincipalName
-    * The UPN of the user.
+    * User principal name of the user that initiated the sign-in. Supports $filter (eq and startsWith operators only).
     *
-    * @return string The userPrincipalName
+    * @return string|null The userPrincipalName
     */
     public function getUserPrincipalName()
     {
@@ -1350,10 +1577,10 @@ class SignIn extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the userPrincipalName
-    * The UPN of the user.
+    * User principal name of the user that initiated the sign-in. Supports $filter (eq and startsWith operators only).
     *
     * @param string $val The userPrincipalName
     *
@@ -1364,16 +1591,16 @@ class SignIn extends Entity
         $this->_propDict["userPrincipalName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the userType
     *
-    * @return SignInUserType The userType
+    * @return SignInUserType|null The userType
     */
     public function getUserType()
     {
         if (array_key_exists("userType", $this->_propDict)) {
-            if (is_a($this->_propDict["userType"], "Beta\Microsoft\Graph\Model\SignInUserType")) {
+            if (is_a($this->_propDict["userType"], "\Beta\Microsoft\Graph\Model\SignInUserType") || is_null($this->_propDict["userType"])) {
                 return $this->_propDict["userType"];
             } else {
                 $this->_propDict["userType"] = new SignInUserType($this->_propDict["userType"]);
@@ -1382,7 +1609,7 @@ class SignIn extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the userType
     *
@@ -1395,5 +1622,5 @@ class SignIn extends Entity
         $this->_propDict["userType"] = $val;
         return $this;
     }
-    
+
 }

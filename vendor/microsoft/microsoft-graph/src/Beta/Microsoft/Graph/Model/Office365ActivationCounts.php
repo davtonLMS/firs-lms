@@ -28,7 +28,7 @@ class Office365ActivationCounts extends Entity
     * Gets the android
     * The activation count on an Android device.
     *
-    * @return int The android
+    * @return int|null The android
     */
     public function getAndroid()
     {
@@ -38,7 +38,7 @@ class Office365ActivationCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the android
     * The activation count on an Android device.
@@ -52,12 +52,12 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["android"] = intval($val);
         return $this;
     }
-    
+
     /**
     * Gets the ios
     * The activation count on iOS.
     *
-    * @return int The ios
+    * @return int|null The ios
     */
     public function getIos()
     {
@@ -67,7 +67,7 @@ class Office365ActivationCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the ios
     * The activation count on iOS.
@@ -81,12 +81,12 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["ios"] = intval($val);
         return $this;
     }
-    
+
     /**
     * Gets the mac
     * The activation count on Mac OS.
     *
-    * @return int The mac
+    * @return int|null The mac
     */
     public function getMac()
     {
@@ -96,7 +96,7 @@ class Office365ActivationCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the mac
     * The activation count on Mac OS.
@@ -110,12 +110,12 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["mac"] = intval($val);
         return $this;
     }
-    
+
     /**
     * Gets the productType
     * The product type, such as 'Microsoft 365 ProPlus' or 'Project Client'.
     *
-    * @return string The productType
+    * @return string|null The productType
     */
     public function getProductType()
     {
@@ -125,7 +125,7 @@ class Office365ActivationCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the productType
     * The product type, such as 'Microsoft 365 ProPlus' or 'Project Client'.
@@ -139,17 +139,17 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["productType"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the reportRefreshDate
     * The latest date of the content.
     *
-    * @return \DateTime The reportRefreshDate
+    * @return \DateTime|null The reportRefreshDate
     */
     public function getReportRefreshDate()
     {
         if (array_key_exists("reportRefreshDate", $this->_propDict)) {
-            if (is_a($this->_propDict["reportRefreshDate"], "\DateTime")) {
+            if (is_a($this->_propDict["reportRefreshDate"], "\DateTime") || is_null($this->_propDict["reportRefreshDate"])) {
                 return $this->_propDict["reportRefreshDate"];
             } else {
                 $this->_propDict["reportRefreshDate"] = new \DateTime($this->_propDict["reportRefreshDate"]);
@@ -158,7 +158,7 @@ class Office365ActivationCounts extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the reportRefreshDate
     * The latest date of the content.
@@ -172,12 +172,12 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["reportRefreshDate"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the windows
     * The activation count on Windows. This number includes every activation on any Windows computer.
     *
-    * @return int The windows
+    * @return int|null The windows
     */
     public function getWindows()
     {
@@ -187,7 +187,7 @@ class Office365ActivationCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the windows
     * The activation count on Windows. This number includes every activation on any Windows computer.
@@ -201,12 +201,12 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["windows"] = intval($val);
         return $this;
     }
-    
+
     /**
     * Gets the windows10Mobile
     * The activation count on Windows 10 mobile.
     *
-    * @return int The windows10Mobile
+    * @return int|null The windows10Mobile
     */
     public function getWindows10Mobile()
     {
@@ -216,7 +216,7 @@ class Office365ActivationCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the windows10Mobile
     * The activation count on Windows 10 mobile.
@@ -230,5 +230,5 @@ class Office365ActivationCounts extends Entity
         $this->_propDict["windows10Mobile"] = intval($val);
         return $this;
     }
-    
+
 }

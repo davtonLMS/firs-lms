@@ -26,8 +26,9 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
 {
     /**
     * Gets the clientAppId
+    * ID of the service principal of the Azure AD app that has been granted access. Read-only.
     *
-    * @return string The clientAppId
+    * @return string|null The clientAppId
     */
     public function getClientAppId()
     {
@@ -37,9 +38,10 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
             return null;
         }
     }
-    
+
     /**
     * Sets the clientAppId
+    * ID of the service principal of the Azure AD app that has been granted access. Read-only.
     *
     * @param string $val The clientAppId
     *
@@ -50,11 +52,12 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
         $this->_propDict["clientAppId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the clientId
+    * ID of the Azure AD app that has been granted access. Read-only.
     *
-    * @return string The clientId
+    * @return string|null The clientId
     */
     public function getClientId()
     {
@@ -64,9 +67,10 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
             return null;
         }
     }
-    
+
     /**
     * Sets the clientId
+    * ID of the Azure AD app that has been granted access. Read-only.
     *
     * @param string $val The clientId
     *
@@ -77,11 +81,12 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
         $this->_propDict["clientId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the permission
+    * The name of the resource-specific permission. Read-only.
     *
-    * @return string The permission
+    * @return string|null The permission
     */
     public function getPermission()
     {
@@ -91,9 +96,10 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
             return null;
         }
     }
-    
+
     /**
     * Sets the permission
+    * The name of the resource-specific permission. Read-only.
     *
     * @param string $val The permission
     *
@@ -104,11 +110,12 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
         $this->_propDict["permission"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the permissionType
+    * The type of permission. Possible values are: Application, Delegated. Read-only.
     *
-    * @return string The permissionType
+    * @return string|null The permissionType
     */
     public function getPermissionType()
     {
@@ -118,9 +125,10 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
             return null;
         }
     }
-    
+
     /**
     * Sets the permissionType
+    * The type of permission. Possible values are: Application, Delegated. Read-only.
     *
     * @param string $val The permissionType
     *
@@ -131,11 +139,12 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
         $this->_propDict["permissionType"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the resourceAppId
+    * ID of the Azure AD app that is hosting the resource. Read-only.
     *
-    * @return string The resourceAppId
+    * @return string|null The resourceAppId
     */
     public function getResourceAppId()
     {
@@ -145,9 +154,10 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
             return null;
         }
     }
-    
+
     /**
     * Sets the resourceAppId
+    * ID of the Azure AD app that is hosting the resource. Read-only.
     *
     * @param string $val The resourceAppId
     *
@@ -158,5 +168,5 @@ class ResourceSpecificPermissionGrant extends DirectoryObject
         $this->_propDict["resourceAppId"] = $val;
         return $this;
     }
-    
+
 }

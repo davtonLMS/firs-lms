@@ -28,10 +28,10 @@ class IdentityProtectionRoot implements \JsonSerializable
     * The array of properties available
     * to the model
     *
-    * @var array(string => string)
+    * @var array $_propDict
     */
     protected $_propDict;
-    
+
     /**
     * Construct a new IdentityProtectionRoot
     *
@@ -39,7 +39,10 @@ class IdentityProtectionRoot implements \JsonSerializable
     */
     function __construct($propDict = array())
     {
-		$this->_propDict = $propDict;
+        if (!is_array($propDict)) {
+           $propDict = array();
+        }
+        $this->_propDict = $propDict;
     }
 
     /**
@@ -51,12 +54,12 @@ class IdentityProtectionRoot implements \JsonSerializable
     {
         return $this->_propDict;
     }
-    
 
-     /** 
+
+     /**
      * Gets the riskDetections
      *
-     * @return array The riskDetections
+     * @return array|null The riskDetections
      */
     public function getRiskDetections()
     {
@@ -66,25 +69,25 @@ class IdentityProtectionRoot implements \JsonSerializable
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the riskDetections
     *
-    * @param RiskDetection $val The riskDetections
+    * @param RiskDetection[] $val The riskDetections
     *
     * @return IdentityProtectionRoot
     */
     public function setRiskDetections($val)
     {
-		$this->_propDict["riskDetections"] = $val;
+        $this->_propDict["riskDetections"] = $val;
         return $this;
     }
-    
 
-     /** 
+
+     /**
      * Gets the riskyUsers
      *
-     * @return array The riskyUsers
+     * @return array|null The riskyUsers
      */
     public function getRiskyUsers()
     {
@@ -94,46 +97,49 @@ class IdentityProtectionRoot implements \JsonSerializable
             return null;
         }
     }
-    
-    /** 
+
+    /**
     * Sets the riskyUsers
     *
-    * @param RiskyUser $val The riskyUsers
+    * @param RiskyUser[] $val The riskyUsers
     *
     * @return IdentityProtectionRoot
     */
     public function setRiskyUsers($val)
     {
-		$this->_propDict["riskyUsers"] = $val;
+        $this->_propDict["riskyUsers"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the ODataType
     *
-    * @return string The ODataType
+    * @return string|null The ODataType
     */
     public function getODataType()
     {
-        return $this->_propDict["@odata.type"];
+        if (array_key_exists('@odata.type', $this->_propDict)) {
+            return $this->_propDict["@odata.type"];
+        }
+        return null;
     }
-    
+
     /**
     * Sets the ODataType
     *
-    * @param string The ODataType
+    * @param string $val The ODataType
     *
-    * @return Entity
+    * @return IdentityProtectionRoot
     */
     public function setODataType($val)
     {
         $this->_propDict["@odata.type"] = $val;
         return $this;
     }
-    
+
     /**
     * Serializes the object by property array
-	* Manually serialize DateTime into RFC3339 format
+    * Manually serialize DateTime into RFC3339 format
     *
     * @return array The list of properties
     */
@@ -145,6 +151,8 @@ class IdentityProtectionRoot implements \JsonSerializable
                 $serializableProperties[$property] = $val->format(\DateTime::RFC3339);
             } else if (is_a($val, "\Microsoft\Graph\Core\Enum")) {
                 $serializableProperties[$property] = $val->value();
+            } else if (is_a($val, "\Entity")) {
+                $serializableProperties[$property] = $val->jsonSerialize();
             }
         }
         return $serializableProperties;

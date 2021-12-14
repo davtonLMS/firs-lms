@@ -27,12 +27,12 @@ class SharePointActivityPages extends Entity
     /**
     * Gets the reportDate
     *
-    * @return \DateTime The reportDate
+    * @return \DateTime|null The reportDate
     */
     public function getReportDate()
     {
         if (array_key_exists("reportDate", $this->_propDict)) {
-            if (is_a($this->_propDict["reportDate"], "\DateTime")) {
+            if (is_a($this->_propDict["reportDate"], "\DateTime") || is_null($this->_propDict["reportDate"])) {
                 return $this->_propDict["reportDate"];
             } else {
                 $this->_propDict["reportDate"] = new \DateTime($this->_propDict["reportDate"]);
@@ -41,7 +41,7 @@ class SharePointActivityPages extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the reportDate
     *
@@ -54,11 +54,11 @@ class SharePointActivityPages extends Entity
         $this->_propDict["reportDate"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the reportPeriod
     *
-    * @return string The reportPeriod
+    * @return string|null The reportPeriod
     */
     public function getReportPeriod()
     {
@@ -68,7 +68,7 @@ class SharePointActivityPages extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the reportPeriod
     *
@@ -81,16 +81,16 @@ class SharePointActivityPages extends Entity
         $this->_propDict["reportPeriod"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the reportRefreshDate
     *
-    * @return \DateTime The reportRefreshDate
+    * @return \DateTime|null The reportRefreshDate
     */
     public function getReportRefreshDate()
     {
         if (array_key_exists("reportRefreshDate", $this->_propDict)) {
-            if (is_a($this->_propDict["reportRefreshDate"], "\DateTime")) {
+            if (is_a($this->_propDict["reportRefreshDate"], "\DateTime") || is_null($this->_propDict["reportRefreshDate"])) {
                 return $this->_propDict["reportRefreshDate"];
             } else {
                 $this->_propDict["reportRefreshDate"] = new \DateTime($this->_propDict["reportRefreshDate"]);
@@ -99,7 +99,7 @@ class SharePointActivityPages extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the reportRefreshDate
     *
@@ -112,11 +112,11 @@ class SharePointActivityPages extends Entity
         $this->_propDict["reportRefreshDate"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the visitedPageCount
     *
-    * @return int The visitedPageCount
+    * @return int|null The visitedPageCount
     */
     public function getVisitedPageCount()
     {
@@ -126,7 +126,7 @@ class SharePointActivityPages extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the visitedPageCount
     *
@@ -139,5 +139,5 @@ class SharePointActivityPages extends Entity
         $this->_propDict["visitedPageCount"] = intval($val);
         return $this;
     }
-    
+
 }

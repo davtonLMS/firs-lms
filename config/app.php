@@ -175,7 +175,7 @@ return [
         Intervention\Image\ImageServiceProvider::class,
         OwenIt\Auditing\AuditingServiceProvider::class,
         Biscolab\ReCaptcha\ReCaptchaServiceProvider::class,
-//        Adldap\Laravel\AdldapServiceProvider::class,
+        Adldap\Laravel\AdldapServiceProvider::class,
 
         /*
          * Package Service Providers...
@@ -247,7 +247,7 @@ return [
         'SnappyImage' => Barryvdh\Snappy\Facades\SnappyImage::class,
         'Image' => Intervention\Image\Facades\Image::class,
         'ReCaptcha' => Biscolab\ReCaptcha\Facades\ReCaptcha::class,
-//        'Adldap' => Adldap\Laravel\Facades\Adldap::class
+        'Adldap' => Adldap\Laravel\Facades\Adldap::class
 
     ],
 

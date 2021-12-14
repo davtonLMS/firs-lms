@@ -28,7 +28,7 @@ class CloudPcDeviceImage extends Entity
     * Gets the displayName
     * The image's display name.
     *
-    * @return string The displayName
+    * @return string|null The displayName
     */
     public function getDisplayName()
     {
@@ -38,7 +38,7 @@ class CloudPcDeviceImage extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the displayName
     * The image's display name.
@@ -52,17 +52,48 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["displayName"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the expirationDate
+    *
+    * @return \DateTime|null The expirationDate
+    */
+    public function getExpirationDate()
+    {
+        if (array_key_exists("expirationDate", $this->_propDict)) {
+            if (is_a($this->_propDict["expirationDate"], "\DateTime") || is_null($this->_propDict["expirationDate"])) {
+                return $this->_propDict["expirationDate"];
+            } else {
+                $this->_propDict["expirationDate"] = new \DateTime($this->_propDict["expirationDate"]);
+                return $this->_propDict["expirationDate"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the expirationDate
+    *
+    * @param \DateTime $val The expirationDate
+    *
+    * @return CloudPcDeviceImage
+    */
+    public function setExpirationDate($val)
+    {
+        $this->_propDict["expirationDate"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the lastModifiedDateTime
     * The data and time that the image was last modified. The time is shown in ISO 8601 format and  Coordinated Universal Time (UTC) time. For example, midnight UTC on Jan 1, 2014 appears as '2014-01-01T00:00:00Z'.
     *
-    * @return \DateTime The lastModifiedDateTime
+    * @return \DateTime|null The lastModifiedDateTime
     */
     public function getLastModifiedDateTime()
     {
         if (array_key_exists("lastModifiedDateTime", $this->_propDict)) {
-            if (is_a($this->_propDict["lastModifiedDateTime"], "\DateTime")) {
+            if (is_a($this->_propDict["lastModifiedDateTime"], "\DateTime") || is_null($this->_propDict["lastModifiedDateTime"])) {
                 return $this->_propDict["lastModifiedDateTime"];
             } else {
                 $this->_propDict["lastModifiedDateTime"] = new \DateTime($this->_propDict["lastModifiedDateTime"]);
@@ -71,7 +102,7 @@ class CloudPcDeviceImage extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the lastModifiedDateTime
     * The data and time that the image was last modified. The time is shown in ISO 8601 format and  Coordinated Universal Time (UTC) time. For example, midnight UTC on Jan 1, 2014 appears as '2014-01-01T00:00:00Z'.
@@ -85,12 +116,12 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["lastModifiedDateTime"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the operatingSystem
     * The image's operating system. For example: Windows 10 Enterprise.
     *
-    * @return string The operatingSystem
+    * @return string|null The operatingSystem
     */
     public function getOperatingSystem()
     {
@@ -100,7 +131,7 @@ class CloudPcDeviceImage extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the operatingSystem
     * The image's operating system. For example: Windows 10 Enterprise.
@@ -114,12 +145,12 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["operatingSystem"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the osBuildNumber
     * The image's OS build version. For example: 1909.
     *
-    * @return string The osBuildNumber
+    * @return string|null The osBuildNumber
     */
     public function getOsBuildNumber()
     {
@@ -129,7 +160,7 @@ class CloudPcDeviceImage extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the osBuildNumber
     * The image's OS build version. For example: 1909.
@@ -143,12 +174,43 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["osBuildNumber"] = $val;
         return $this;
     }
-    
+
+    /**
+    * Gets the osStatus
+    *
+    * @return CloudPcDeviceImageOsStatus|null The osStatus
+    */
+    public function getOsStatus()
+    {
+        if (array_key_exists("osStatus", $this->_propDict)) {
+            if (is_a($this->_propDict["osStatus"], "\Beta\Microsoft\Graph\Model\CloudPcDeviceImageOsStatus") || is_null($this->_propDict["osStatus"])) {
+                return $this->_propDict["osStatus"];
+            } else {
+                $this->_propDict["osStatus"] = new CloudPcDeviceImageOsStatus($this->_propDict["osStatus"]);
+                return $this->_propDict["osStatus"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the osStatus
+    *
+    * @param CloudPcDeviceImageOsStatus $val The osStatus
+    *
+    * @return CloudPcDeviceImage
+    */
+    public function setOsStatus($val)
+    {
+        $this->_propDict["osStatus"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the sourceImageResourceId
     * The ID of the source image resource on Azure. Required format: '/subscriptions/{subscription-id}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/images/{imageName}'.
     *
-    * @return string The sourceImageResourceId
+    * @return string|null The sourceImageResourceId
     */
     public function getSourceImageResourceId()
     {
@@ -158,7 +220,7 @@ class CloudPcDeviceImage extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the sourceImageResourceId
     * The ID of the source image resource on Azure. Required format: '/subscriptions/{subscription-id}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/images/{imageName}'.
@@ -172,17 +234,17 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["sourceImageResourceId"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the status
-    * The status of the image on cloud PC. Possible values are: pending, ready, failed.
+    * The status of the image on Cloud PC. Possible values are: pending, ready, failed.
     *
-    * @return CloudPcDeviceImageStatus The status
+    * @return CloudPcDeviceImageStatus|null The status
     */
     public function getStatus()
     {
         if (array_key_exists("status", $this->_propDict)) {
-            if (is_a($this->_propDict["status"], "Beta\Microsoft\Graph\Model\CloudPcDeviceImageStatus")) {
+            if (is_a($this->_propDict["status"], "\Beta\Microsoft\Graph\Model\CloudPcDeviceImageStatus") || is_null($this->_propDict["status"])) {
                 return $this->_propDict["status"];
             } else {
                 $this->_propDict["status"] = new CloudPcDeviceImageStatus($this->_propDict["status"]);
@@ -191,10 +253,10 @@ class CloudPcDeviceImage extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the status
-    * The status of the image on cloud PC. Possible values are: pending, ready, failed.
+    * The status of the image on Cloud PC. Possible values are: pending, ready, failed.
     *
     * @param CloudPcDeviceImageStatus $val The status
     *
@@ -205,17 +267,17 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["status"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the statusDetails
-    * The details of the image's status, which indicates why the upload failed, if applicable. Possible values are: internalServerError, sourceImageNotFound.
+    * The details of the image's status, which indicates why the upload failed, if applicable. Possible values are: internalServerError, sourceImageNotFound, osVersionNotSupported, and sourceImageInvalid.
     *
-    * @return CloudPcDeviceImageStatusDetails The statusDetails
+    * @return CloudPcDeviceImageStatusDetails|null The statusDetails
     */
     public function getStatusDetails()
     {
         if (array_key_exists("statusDetails", $this->_propDict)) {
-            if (is_a($this->_propDict["statusDetails"], "Beta\Microsoft\Graph\Model\CloudPcDeviceImageStatusDetails")) {
+            if (is_a($this->_propDict["statusDetails"], "\Beta\Microsoft\Graph\Model\CloudPcDeviceImageStatusDetails") || is_null($this->_propDict["statusDetails"])) {
                 return $this->_propDict["statusDetails"];
             } else {
                 $this->_propDict["statusDetails"] = new CloudPcDeviceImageStatusDetails($this->_propDict["statusDetails"]);
@@ -224,10 +286,10 @@ class CloudPcDeviceImage extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the statusDetails
-    * The details of the image's status, which indicates why the upload failed, if applicable. Possible values are: internalServerError, sourceImageNotFound.
+    * The details of the image's status, which indicates why the upload failed, if applicable. Possible values are: internalServerError, sourceImageNotFound, osVersionNotSupported, and sourceImageInvalid.
     *
     * @param CloudPcDeviceImageStatusDetails $val The statusDetails
     *
@@ -238,12 +300,12 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["statusDetails"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the version
     * The image version. For example: 0.0.1, 1.5.13.
     *
-    * @return string The version
+    * @return string|null The version
     */
     public function getVersion()
     {
@@ -253,7 +315,7 @@ class CloudPcDeviceImage extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the version
     * The image version. For example: 0.0.1, 1.5.13.
@@ -267,5 +329,5 @@ class CloudPcDeviceImage extends Entity
         $this->_propDict["version"] = $val;
         return $this;
     }
-    
+
 }

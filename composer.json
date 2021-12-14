@@ -12,6 +12,7 @@
         "ext-curl": "*",
         "ext-json": "*",
         "ext-zip": "*",
+        "adldap2/adldap2-laravel": "^6.1",
         "barryvdh/laravel-snappy": "^0.4.8",
         "biscolab/laravel-recaptcha": "^5.0",
         "classiebit/addchat-laravel": "^1.0",

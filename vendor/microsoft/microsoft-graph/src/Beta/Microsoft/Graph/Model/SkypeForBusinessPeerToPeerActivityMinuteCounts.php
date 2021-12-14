@@ -27,7 +27,7 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
     /**
     * Gets the audio
     *
-    * @return int The audio
+    * @return int|null The audio
     */
     public function getAudio()
     {
@@ -37,7 +37,7 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the audio
     *
@@ -50,16 +50,16 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         $this->_propDict["audio"] = intval($val);
         return $this;
     }
-    
+
     /**
     * Gets the reportDate
     *
-    * @return \DateTime The reportDate
+    * @return \DateTime|null The reportDate
     */
     public function getReportDate()
     {
         if (array_key_exists("reportDate", $this->_propDict)) {
-            if (is_a($this->_propDict["reportDate"], "\DateTime")) {
+            if (is_a($this->_propDict["reportDate"], "\DateTime") || is_null($this->_propDict["reportDate"])) {
                 return $this->_propDict["reportDate"];
             } else {
                 $this->_propDict["reportDate"] = new \DateTime($this->_propDict["reportDate"]);
@@ -68,7 +68,7 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the reportDate
     *
@@ -81,11 +81,11 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         $this->_propDict["reportDate"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the reportPeriod
     *
-    * @return string The reportPeriod
+    * @return string|null The reportPeriod
     */
     public function getReportPeriod()
     {
@@ -95,7 +95,7 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the reportPeriod
     *
@@ -108,16 +108,16 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         $this->_propDict["reportPeriod"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the reportRefreshDate
     *
-    * @return \DateTime The reportRefreshDate
+    * @return \DateTime|null The reportRefreshDate
     */
     public function getReportRefreshDate()
     {
         if (array_key_exists("reportRefreshDate", $this->_propDict)) {
-            if (is_a($this->_propDict["reportRefreshDate"], "\DateTime")) {
+            if (is_a($this->_propDict["reportRefreshDate"], "\DateTime") || is_null($this->_propDict["reportRefreshDate"])) {
                 return $this->_propDict["reportRefreshDate"];
             } else {
                 $this->_propDict["reportRefreshDate"] = new \DateTime($this->_propDict["reportRefreshDate"]);
@@ -126,7 +126,7 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the reportRefreshDate
     *
@@ -139,11 +139,11 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         $this->_propDict["reportRefreshDate"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the video
     *
-    * @return int The video
+    * @return int|null The video
     */
     public function getVideo()
     {
@@ -153,7 +153,7 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the video
     *
@@ -166,5 +166,5 @@ class SkypeForBusinessPeerToPeerActivityMinuteCounts extends Entity
         $this->_propDict["video"] = intval($val);
         return $this;
     }
-    
+
 }

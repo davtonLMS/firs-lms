@@ -27,12 +27,12 @@ class AgreementFileProperties extends Entity
     /**
     * Gets the createdDateTime
     *
-    * @return \DateTime The createdDateTime
+    * @return \DateTime|null The createdDateTime
     */
     public function getCreatedDateTime()
     {
         if (array_key_exists("createdDateTime", $this->_propDict)) {
-            if (is_a($this->_propDict["createdDateTime"], "\DateTime")) {
+            if (is_a($this->_propDict["createdDateTime"], "\DateTime") || is_null($this->_propDict["createdDateTime"])) {
                 return $this->_propDict["createdDateTime"];
             } else {
                 $this->_propDict["createdDateTime"] = new \DateTime($this->_propDict["createdDateTime"]);
@@ -41,7 +41,7 @@ class AgreementFileProperties extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the createdDateTime
     *
@@ -54,11 +54,11 @@ class AgreementFileProperties extends Entity
         $this->_propDict["createdDateTime"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the displayName
     *
-    * @return string The displayName
+    * @return string|null The displayName
     */
     public function getDisplayName()
     {
@@ -68,7 +68,7 @@ class AgreementFileProperties extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the displayName
     *
@@ -81,16 +81,16 @@ class AgreementFileProperties extends Entity
         $this->_propDict["displayName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the fileData
     *
-    * @return AgreementFileData The fileData
+    * @return AgreementFileData|null The fileData
     */
     public function getFileData()
     {
         if (array_key_exists("fileData", $this->_propDict)) {
-            if (is_a($this->_propDict["fileData"], "Microsoft\Graph\Model\AgreementFileData")) {
+            if (is_a($this->_propDict["fileData"], "\Microsoft\Graph\Model\AgreementFileData") || is_null($this->_propDict["fileData"])) {
                 return $this->_propDict["fileData"];
             } else {
                 $this->_propDict["fileData"] = new AgreementFileData($this->_propDict["fileData"]);
@@ -99,7 +99,7 @@ class AgreementFileProperties extends Entity
         }
         return null;
     }
-    
+
     /**
     * Sets the fileData
     *
@@ -112,11 +112,11 @@ class AgreementFileProperties extends Entity
         $this->_propDict["fileData"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the fileName
     *
-    * @return string The fileName
+    * @return string|null The fileName
     */
     public function getFileName()
     {
@@ -126,7 +126,7 @@ class AgreementFileProperties extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the fileName
     *
@@ -139,11 +139,11 @@ class AgreementFileProperties extends Entity
         $this->_propDict["fileName"] = $val;
         return $this;
     }
-    
+
     /**
     * Gets the isDefault
     *
-    * @return bool The isDefault
+    * @return bool|null The isDefault
     */
     public function getIsDefault()
     {
@@ -153,7 +153,7 @@ class AgreementFileProperties extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the isDefault
     *
@@ -166,11 +166,11 @@ class AgreementFileProperties extends Entity
         $this->_propDict["isDefault"] = boolval($val);
         return $this;
     }
-    
+
     /**
     * Gets the isMajorVersion
     *
-    * @return bool The isMajorVersion
+    * @return bool|null The isMajorVersion
     */
     public function getIsMajorVersion()
     {
@@ -180,7 +180,7 @@ class AgreementFileProperties extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the isMajorVersion
     *
@@ -193,11 +193,11 @@ class AgreementFileProperties extends Entity
         $this->_propDict["isMajorVersion"] = boolval($val);
         return $this;
     }
-    
+
     /**
     * Gets the language
     *
-    * @return string The language
+    * @return string|null The language
     */
     public function getLanguage()
     {
@@ -207,7 +207,7 @@ class AgreementFileProperties extends Entity
             return null;
         }
     }
-    
+
     /**
     * Sets the language
     *
@@ -220,5 +220,5 @@ class AgreementFileProperties extends Entity
         $this->_propDict["language"] = $val;
         return $this;
     }
-    
+
 }
