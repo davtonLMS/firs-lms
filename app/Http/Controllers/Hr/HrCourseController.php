@@ -1450,7 +1450,7 @@ class HrCourseController extends Controller
     public function staff(Request $request, $domain, $course_id)
     {
         try {
-            $this->data['company'] = $company = $request->tenant;
+             $this->data['company'] = $company = $request->tenant;
 
 
              $records = Course_user::where('course_id',$course_id)
