@@ -14,6 +14,6 @@ jobs:
         host: ${{ secrets.STAGINGHOST }}
         USERNAME: ${{ secrets.USERNAME }}
         PORT: ${{ secrets.PORT }}
-        KEY: ${{ secrets.SSHKEY }}
+        KEY: ${{ secrets.STAGINGSSHKEY }}
         passphrase: ${{ secrets.PASSPHRASE }}
         script: 'cd /var/www/davton/html && chmod +x server_deploy.sh && ./server_deploy.sh'
