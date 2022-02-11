@@ -891,7 +891,6 @@ class CourseController extends Controller
     {
         try {
             $this->data['title'] ='Manage Topic Assets';
-//            $this->data['company'] = $company = $request->tenant;
 
             $this->data['resources'] = Resource::where('topic_id',$topic_id)
                 ->has('category')

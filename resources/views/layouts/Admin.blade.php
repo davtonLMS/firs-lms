@@ -780,7 +780,6 @@
                         $('#edit-single-staff').modal('show');
                     });
 
-
                     $('.adminEditGroup').click(function() {
                         var group_id = $(this).attr("data-id");
                         var groupname = $(this).attr("data-name");

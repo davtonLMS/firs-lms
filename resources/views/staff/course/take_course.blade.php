@@ -1,6 +1,6 @@
 @extends('layouts.StaffCourse')
 @section('content')
-    <!-- Page Content  -->
+    <!-- Page Content here  -->
     <div id="content">
         <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
             <div class="container-fluid">

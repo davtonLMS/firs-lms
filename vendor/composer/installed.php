@@ -6,11 +6,20 @@
     'aliases' => 
     array (
     ),
-    'reference' => '24f4aa2a1b6db672ad4a75de107c30441e10b9b0',
+    'reference' => '7fd9d493a6324a7b9f480a03007182c3a3fa618b',
     'name' => 'laravel/laravel',
   ),
   'versions' => 
   array (
+    'aacotroneo/laravel-saml2' => 
+    array (
+      'pretty_version' => '2.1.0',
+      'version' => '2.1.0.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => '6ed350b37aec3470655335a33e24496e15bde9b7',
+    ),
     'adldap2/adldap2' => 
     array (
       'pretty_version' => 'v10.4.0',
@@ -607,7 +616,7 @@
       'aliases' => 
       array (
       ),
-      'reference' => '24f4aa2a1b6db672ad4a75de107c30441e10b9b0',
+      'reference' => '7fd9d493a6324a7b9f480a03007182c3a3fa618b',
     ),
     'laravel/serializable-closure' => 
     array (
@@ -871,6 +880,15 @@
       array (
       ),
       'reference' => '3004cfa49c022183395eabc6d0e5207dfe498d00',
+    ),
+    'onelogin/php-saml' => 
+    array (
+      'pretty_version' => '3.6.1',
+      'version' => '3.6.1.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => 'a7328b11887660ad248ea10952dd67a5aa73ba3b',
     ),
     'opis/closure' => 
     array (
@@ -1207,6 +1225,15 @@
       array (
         0 => '4.2.3',
       ),
+    ),
+    'robrichards/xmlseclibs' => 
+    array (
+      'pretty_version' => '3.1.1',
+      'version' => '3.1.1.0',
+      'aliases' => 
+      array (
+      ),
+      'reference' => 'f8f19e58f26cdb42c54b214ff8a820760292f8df',
     ),
     'sebastian/cli-parser' => 
     array (

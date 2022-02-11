@@ -103,6 +103,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         ),
         'R' => 
         array (
+            'RobRichards\\XMLSecLibs\\' => 23,
             'Ramsey\\Uuid\\' => 12,
             'Ramsey\\Collection\\' => 18,
         ),
@@ -125,6 +126,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         array (
             'OwenIt\\Auditing\\' => 16,
             'Opis\\Closure\\' => 13,
+            'OneLogin\\' => 9,
         ),
         'N' => 
         array (
@@ -370,6 +372,10 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         array (
             0 => __DIR__ . '/..' . '/symfony/console',
         ),
+        'RobRichards\\XMLSecLibs\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/robrichards/xmlseclibs/src',
+        ),
         'Ramsey\\Uuid\\' => 
         array (
             0 => __DIR__ . '/..' . '/ramsey/uuid/src',
@@ -434,6 +440,10 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Opis\\Closure\\' => 
         array (
             0 => __DIR__ . '/..' . '/opis/closure/src',
+        ),
+        'OneLogin\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/onelogin/php-saml/src',
         ),
         'NunoMaduro\\Collision\\' => 
         array (
@@ -708,9 +718,23 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
                 0 => __DIR__ . '/..' . '/mobiledetect/mobiledetectlib/namespaced',
             ),
         ),
+        'A' => 
+        array (
+            'Aacotroneo\\Saml2\\' => 
+            array (
+                0 => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src',
+            ),
+        ),
     );
 
     public static $classMap = array (
+        'Aacotroneo\\Saml2\\Events\\Saml2Event' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Events/Saml2Event.php',
+        'Aacotroneo\\Saml2\\Events\\Saml2LoginEvent' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Events/Saml2LoginEvent.php',
+        'Aacotroneo\\Saml2\\Events\\Saml2LogoutEvent' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Events/Saml2LogoutEvent.php',
+        'Aacotroneo\\Saml2\\Http\\Controllers\\Saml2Controller' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Http/Controllers/Saml2Controller.php',
+        'Aacotroneo\\Saml2\\Saml2Auth' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Saml2Auth.php',
+        'Aacotroneo\\Saml2\\Saml2ServiceProvider' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Saml2ServiceProvider.php',
+        'Aacotroneo\\Saml2\\Saml2User' => __DIR__ . '/..' . '/aacotroneo/laravel-saml2/src/Aacotroneo/Saml2/Saml2User.php',
         'AccessSeeder' => __DIR__ . '/../..' . '/database/seeds/AccessSeeder.php',
         'Adldap\\Adldap' => __DIR__ . '/..' . '/adldap2/adldap2/src/Adldap.php',
         'Adldap\\AdldapException' => __DIR__ . '/..' . '/adldap2/adldap2/src/AdldapException.php',
@@ -10139,6 +10163,18 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'NunoMaduro\\Collision\\Provider' => __DIR__ . '/..' . '/nunomaduro/collision/src/Provider.php',
         'NunoMaduro\\Collision\\SolutionsRepositories\\NullSolutionsRepository' => __DIR__ . '/..' . '/nunomaduro/collision/src/SolutionsRepositories/NullSolutionsRepository.php',
         'NunoMaduro\\Collision\\Writer' => __DIR__ . '/..' . '/nunomaduro/collision/src/Writer.php',
+        'OneLogin\\Saml2\\Auth' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Auth.php',
+        'OneLogin\\Saml2\\AuthnRequest' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/AuthnRequest.php',
+        'OneLogin\\Saml2\\Constants' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Constants.php',
+        'OneLogin\\Saml2\\Error' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Error.php',
+        'OneLogin\\Saml2\\IdPMetadataParser' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/IdPMetadataParser.php',
+        'OneLogin\\Saml2\\LogoutRequest' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/LogoutRequest.php',
+        'OneLogin\\Saml2\\LogoutResponse' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/LogoutResponse.php',
+        'OneLogin\\Saml2\\Metadata' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Metadata.php',
+        'OneLogin\\Saml2\\Response' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Response.php',
+        'OneLogin\\Saml2\\Settings' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Settings.php',
+        'OneLogin\\Saml2\\Utils' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/Utils.php',
+        'OneLogin\\Saml2\\ValidationError' => __DIR__ . '/..' . '/onelogin/php-saml/src/Saml2/ValidationError.php',
         'Opis\\Closure\\Analyzer' => __DIR__ . '/..' . '/opis/closure/src/Analyzer.php',
         'Opis\\Closure\\ClosureContext' => __DIR__ . '/..' . '/opis/closure/src/ClosureContext.php',
         'Opis\\Closure\\ClosureScope' => __DIR__ . '/..' . '/opis/closure/src/ClosureScope.php',
@@ -11708,6 +11744,10 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Rap2hpoutre\\LaravelLogViewer\\LogViewerController' => __DIR__ . '/..' . '/rap2hpoutre/laravel-log-viewer/src/controllers/LogViewerController.php',
         'Rap2hpoutre\\LaravelLogViewer\\Pattern' => __DIR__ . '/..' . '/rap2hpoutre/laravel-log-viewer/src/Rap2hpoutre/LaravelLogViewer/Pattern.php',
         'ReturnTypeWillChange' => __DIR__ . '/..' . '/symfony/polyfill-php81/Resources/stubs/ReturnTypeWillChange.php',
+        'RobRichards\\XMLSecLibs\\Utils\\XPath' => __DIR__ . '/..' . '/robrichards/xmlseclibs/src/Utils/XPath.php',
+        'RobRichards\\XMLSecLibs\\XMLSecEnc' => __DIR__ . '/..' . '/robrichards/xmlseclibs/src/XMLSecEnc.php',
+        'RobRichards\\XMLSecLibs\\XMLSecurityDSig' => __DIR__ . '/..' . '/robrichards/xmlseclibs/src/XMLSecurityDSig.php',
+        'RobRichards\\XMLSecLibs\\XMLSecurityKey' => __DIR__ . '/..' . '/robrichards/xmlseclibs/src/XMLSecurityKey.php',
         'RoleSeeder' => __DIR__ . '/../..' . '/database/seeds/RoleSeeder.php',
         'SebastianBergmann\\CliParser\\AmbiguousOptionException' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/AmbiguousOptionException.php',
         'SebastianBergmann\\CliParser\\Exception' => __DIR__ . '/..' . '/sebastian/cli-parser/src/exceptions/Exception.php',
