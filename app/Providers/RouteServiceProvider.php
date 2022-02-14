@@ -51,8 +51,8 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
         $this->mapTenantRoutes();
-
         $this->mapWebRoutes();
+
 //        $this->mapTenantRoutes();
 
 
@@ -113,6 +113,15 @@ class RouteServiceProvider extends ServiceProvider
     {
 
         $domain = '{slug}.' . config('app.domain');
+
+        Route::domain($domain)
+            ->middleware(['web', 'auth', 'domain'])
+            ->namespace("$this->namespace")
+            ->name('tenant.')
+            ->group(base_path('routes/company.php'));
+
+
+        $domain = '{slug}.lms.fcmb.com';
 
         Route::domain($domain)
             ->middleware(['web', 'auth', 'domain'])
