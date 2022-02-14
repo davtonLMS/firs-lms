@@ -58,6 +58,18 @@ class LoginController extends Controller
 
         $domain_array = explode('.', $request->getHost());
 
+
+        if ($request->getHost() == "lms.fcmb.com") {
+
+            $company = Company::where('domain', "fcmb")->first();
+            if(!is_object($company)){
+                return redirect(config('app.url'))->with('error','Company not found');
+            }
+            $data['company'] = $company;
+            return view('auth.login_fcmb')->with($data);
+        }
+
+
         if(count($domain_array) > 2){
             //sub-domain detected
             $sub = $domain_array[0];
