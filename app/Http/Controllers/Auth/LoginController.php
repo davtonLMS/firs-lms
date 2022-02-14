@@ -176,13 +176,20 @@ class LoginController extends Controller
                             }
                         }
 
+                        if ($request->getHost() == "lms.fcmb.com") {
+                            $url = 'http://' . $request->getHost();
+                        } else {
+                            $url = 'https://' . $company->domain . '.' . config('app.domain');
+                        }
+
+
                         if(is_object($status)){
                             if($status->slug == 'inactive'){
 
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
 
-                                $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                                $url = $url . '/login';
                                 return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
                             }
                         }
@@ -190,9 +197,9 @@ class LoginController extends Controller
 
 
                         if($role->slug == 'staff'){
-                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/dashboard';
+                            $url = $url . '/sf/dashboard';
                         } elseif ($role->slug == 'hr'){
-                            $url = 'https://' . $company->domain . '.' . config('app.domain') . '/hr/dashboard';
+                            $url = $url . '/hr/dashboard';
                         }
                         return Redirect::to($url);
 
