@@ -40,7 +40,7 @@ class HomeController extends Controller
 
             $url = 'https://' . config('app.domain');
 
-            if ($request->getHost() == "lms.gcmb.com"){
+            if ($request->getHost() == "lms.fcmb.com"){
                 if($role->slug == 'staff'){
                     $url = 'http://' . $request->getHost() . '/sf/dashboard';
                 } elseif ($role->slug == 'hr'){
