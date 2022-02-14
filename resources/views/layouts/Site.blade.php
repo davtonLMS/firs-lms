@@ -154,8 +154,7 @@
                             @else
                                 <li><a href="{{ url('login') }}">Sign In</a></li>
                                 <li class="align-self-center"><a href="{{ url('signup') }}" class="btn btn-primary text-white btn-block py-2">Sign Up</a>
-
-                                    @endif
+                            @endif
                                 </li>
                         </ul>
                     </div>
