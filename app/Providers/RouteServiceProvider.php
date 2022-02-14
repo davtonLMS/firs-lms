@@ -121,9 +121,7 @@ class RouteServiceProvider extends ServiceProvider
             ->group(base_path('routes/company.php'));
 
 
-        $domain = 'lms.fcmb.com';
-
-        Route::domain($domain)
+        Route::domain('lms.fcmb.com')
             ->middleware(['web', 'auth', 'domain'])
             ->namespace("$this->namespace")
             ->name('tenant.')
