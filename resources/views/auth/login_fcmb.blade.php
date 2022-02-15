@@ -7,14 +7,12 @@
         <meta content="FCMB E-Learning" name="description" />
         <meta content="FCMB E-Learning" name="FCMB" />
         <!-- App favicon -->
-        <link rel="shortcut icon" href="{{ asset('fcm/assets/images/favicon.ico') }}">
+        <link rel="shortcut icon" href="http://lms.fcmb.com/fcm/assets/images/favicon.ico">
 
         <!-- Bootstrap Css -->
-        <link href="{{ asset('fcm/assets/css/bootstrap.min.css') }}'" id="bootstrap-style" rel="stylesheet" type="text/css" />
-        <!-- Icons Css -->
-        <link href="{{ asset('fcm/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
-        <!-- App Css-->
-        <link href="{{ asset('fcm/assets/css/app.min.css') }}" id="app-style" rel="stylesheet" type="text/css" />
+        <link href="http://lms.fcmb.com/fcm/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
+        <link href="http://lms.fcmb.com/fcm/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+        <link href="http://lms.fcmb.com/fcm/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
 
     </head>
 
@@ -83,10 +81,10 @@
         <!-- end authentication section -->
 
         <!-- JAVASCRIPT -->
-        <script src="{{ asset('fcm/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
-        <script src="{{ asset('fcm/assets/libs/metismenujs/metismenujs.min.js') }}"></script>
-        <script src="{{ asset('fcm/assets/libs/simplebar/simplebar.min.js') }}"></script>
-        <script src="{{ asset('fcm/assets/libs/feather-icons/feather.min.js') }}"></script>
+{{--        <script src="{{ asset('fcm/assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>--}}
+{{--        <script src="{{ asset('fcm/assets/libs/metismenujs/metismenujs.min.js') }}"></script>--}}
+{{--        <script src="{{ asset('fcm/assets/libs/simplebar/simplebar.min.js') }}"></script>--}}
+{{--        <script src="{{ asset('fcm/assets/libs/feather-icons/feather.min.js') }}"></script>--}}
 
     </body>
 </html>

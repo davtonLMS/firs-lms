@@ -13,22 +13,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(UserSeeder::class);
+//        $this->call(UserSeeder::class);
 //        $this->call(CategorySeeder::class);
-        $this->call(PlanSeeder::class);
-        $this->call(RoleSeeder::class);
-        $this->call(StatusSeeder::class);
-        $this->call(SettingSeeder::class);
-        $this->call(EmailSeeder::class);
-        $this->call(VideotypeSeeder::class);
-        $this->call(CourseAssignmentTypeSeeder::class);
-        $this->call(GenderSeeder::class);
-        $this->call(AccessSeeder::class);
-        $this->call(CountrySeeder::class);
-        $this->call(StateSeeder::class);
-        $this->call(CourseTypeSeeder::class);
-        $this->call(ScormTypeSeeder::class);
-        $this->call(CertificateSeeder::class);
-        $this->call(EmailNotificationSeeder::class);
+//        $this->call(PlanSeeder::class);
+//        $this->call(RoleSeeder::class);
+//        $this->call(StatusSeeder::class);
+//        $this->call(SettingSeeder::class);
+//        $this->call(EmailSeeder::class);
+//        $this->call(VideotypeSeeder::class);
+//        $this->call(CourseAssignmentTypeSeeder::class);
+//        $this->call(GenderSeeder::class);
+//        $this->call(AccessSeeder::class);
+//        $this->call(CountrySeeder::class);
+//        $this->call(StateSeeder::class);
+//        $this->call(CourseTypeSeeder::class);
+//        $this->call(ScormTypeSeeder::class);
+//        $this->call(CertificateSeeder::class);
+//        $this->call(EmailNotificationSeeder::class);
     }
 }
