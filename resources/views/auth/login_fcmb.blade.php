@@ -31,8 +31,8 @@
                             <div class="text-center  py-5">
                                 <div class="mb-4 mb-md-5">
                                     <a href="/" class="d-block auth-logo">
-                                        <img src="{{ asset('fcm/assets/images/FCMB-logo.png') }}" alt="" class="auth-logo-dark">
-                                        <img src="{{ asset('fcm/assets/images/FCMB-logo.png') }}" alt="" class="auth-logo-light">
+                                        <img src="http://lms.fcmb.com/fcm/assets/images/FCMB-logo.png" alt="" class="auth-logo-dark">
+                                        <img src="http://lms.fcmb.com/fcm/assets/images/FCMB-logo.png" alt="" class="auth-logo-light">
                                     </a>
                                 </div>
                                 <div class="mb-4">
