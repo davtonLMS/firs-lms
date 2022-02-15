@@ -7,6 +7,7 @@ use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvi
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\URL;
 
 class RouteServiceProvider extends ServiceProvider
 {
@@ -51,7 +52,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
         $this->mapTenantRoutes();
-        $this->mapFCMBRoutes();
+//        $this->mapFCMBRoutes();
         $this->mapWebRoutes();
 
 //        $this->mapTenantRoutes();
@@ -111,13 +112,18 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapTenantRoutes()
     {
-
-
-        Route::domain('{slug}.' . config('app.domain'))
-            ->middleware(['web', 'auth', 'domain'])
+//        $domain =URL::current();
+//        dd($domain);
+        Route::middleware(['web', 'auth', 'domain'])
             ->namespace("$this->namespace")
             ->name('tenant.')
             ->group(base_path('routes/company.php'));
+
+//        Route::prefix('{slug}.' . config('app.domain'))
+//            ->middleware(['web', 'auth', 'domain'])
+//            ->namespace("$this->namespace")
+//            ->name('tenant.')
+//            ->group(base_path('routes/company.php'));
 
     }
 
