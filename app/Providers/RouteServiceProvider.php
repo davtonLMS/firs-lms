@@ -51,6 +51,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
         $this->mapTenantRoutes();
+        $this->mapFCMBRoutes();
         $this->mapWebRoutes();
 
 //        $this->mapTenantRoutes();
@@ -100,8 +101,7 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapWildRoutes()
     {
-        $base_domain = config('app.domain');
-        $wild_domain = '{user}.'.$base_domain;
+        $wild_domain = '{user}.'.config('app.domain');
 
         Route::domain($wild_domain)
             ->middleware('web')
@@ -112,15 +112,17 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapTenantRoutes()
     {
 
-//        $domain = '{slug}.' . config('app.domain');
-//
-//        Route::domain($domain)
-//            ->middleware(['web', 'auth', 'domain'])
-//            ->namespace("$this->namespace")
-//            ->name('tenant.')
-//            ->group(base_path('routes/company.php'));
 
+        Route::domain('{slug}.' . config('app.domain'))
+            ->middleware(['web', 'auth', 'domain'])
+            ->namespace("$this->namespace")
+            ->name('tenant.')
+            ->group(base_path('routes/company.php'));
 
+    }
+
+    protected function mapFCMBRoutes()
+    {
 
         Route::domain('lms.fcmb.com')
             ->middleware(['web', 'auth', 'domain'])
