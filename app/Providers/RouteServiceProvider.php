@@ -112,13 +112,13 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapTenantRoutes()
     {
 
-        $domain = '{slug}.' . config('app.domain');
-
-        Route::domain($domain)
-            ->middleware(['web', 'auth', 'domain'])
-            ->namespace("$this->namespace")
-            ->name('tenant.')
-            ->group(base_path('routes/company.php'));
+//        $domain = '{slug}.' . config('app.domain');
+//
+//        Route::domain($domain)
+//            ->middleware(['web', 'auth', 'domain'])
+//            ->namespace("$this->namespace")
+//            ->name('tenant.')
+//            ->group(base_path('routes/company.php'));
 
 
 
