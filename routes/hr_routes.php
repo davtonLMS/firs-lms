@@ -11,7 +11,7 @@ use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
 use App\Http\Controllers\Hr\HrWebinarController;
-use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentControllers;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',  [LoginController::class, 'login']);

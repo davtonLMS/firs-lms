@@ -11,7 +11,7 @@ use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ContentController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PayController;
-use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PaymentControllers;
 use App\Http\Controllers\Staff\SfCourseController;
 use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;

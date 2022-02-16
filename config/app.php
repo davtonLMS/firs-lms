@@ -176,6 +176,7 @@ return [
         OwenIt\Auditing\AuditingServiceProvider::class,
         Biscolab\ReCaptcha\ReCaptchaServiceProvider::class,
         Adldap\Laravel\AdldapServiceProvider::class,
+        Aacotroneo\Saml2\Saml2ServiceProvider::class,
 
         /*
          * Package Service Providers...
