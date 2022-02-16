@@ -1056,6 +1056,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Providers\\BroadcastServiceProvider' => __DIR__ . '/../..' . '/app/Providers/BroadcastServiceProvider.php',
         'App\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/app/Providers/EventServiceProvider.php',
         'App\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/app/Providers/RouteServiceProvider.php',
+        'App\\Providers\\SAML2ServiceProvider' => __DIR__ . '/../..' . '/app/Providers/SAML2ServiceProvider.php',
         'App\\ThirdParty\\Microsoft' => __DIR__ . '/../..' . '/app/ThirdParty/Microsoft.php',
         'App\\ThirdParty\\Paystack' => __DIR__ . '/../..' . '/app/ThirdParty/Paystack.php',
         'App\\ThirdParty\\ProfitWell' => __DIR__ . '/../..' . '/app/ThirdParty/ProfitWell.php',

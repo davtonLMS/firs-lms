@@ -179,7 +179,7 @@ class LoginController extends Controller
                         if ($request->getHost() == "lms.fcmb.com") {
                             $url = 'http://' . $request->getHost();
                         } else {
-                            $url = 'https://' . $company->domain . '.' . config('app.domain');
+                            $url = 'http://' . $company->domain . '.' . config('app.domain');
                         }
 
 

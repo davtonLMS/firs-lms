@@ -334,6 +334,7 @@ return array(
     'App\\Providers\\BroadcastServiceProvider' => $baseDir . '/app/Providers/BroadcastServiceProvider.php',
     'App\\Providers\\EventServiceProvider' => $baseDir . '/app/Providers/EventServiceProvider.php',
     'App\\Providers\\RouteServiceProvider' => $baseDir . '/app/Providers/RouteServiceProvider.php',
+    'App\\Providers\\SAML2ServiceProvider' => $baseDir . '/app/Providers/SAML2ServiceProvider.php',
     'App\\ThirdParty\\Microsoft' => $baseDir . '/app/ThirdParty/Microsoft.php',
     'App\\ThirdParty\\Paystack' => $baseDir . '/app/ThirdParty/Paystack.php',
     'App\\ThirdParty\\ProfitWell' => $baseDir . '/app/ThirdParty/ProfitWell.php',

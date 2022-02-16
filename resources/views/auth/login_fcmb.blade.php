@@ -40,23 +40,24 @@
                                 </div>
                                 <form action="" method="post">
                                     @csrf
-                                    <div class="form-floating form-floating-custom mb-3">
-                                        <input type="text" class="form-control" id="input-username" name="email" placeholder="Enter User Name">
-                                        <label for="input-username">Username</label>
-                                        <div class="form-floating-icon">
-                                            <i class="uil uil-users-alt"></i>
-                                        </div>
-                                    </div>
-                                    <div class="form-floating form-floating-custom mb-3">
-                                        <input type="password" class="form-control" id="input-password" name="password" placeholder="Enter Password">
-                                        <label for="input-password">Password</label>
-                                        <div class="form-floating-icon">
-                                            <i class="uil uil-padlock"></i>
-                                        </div>
-                                    </div>
+{{--                                    <div class="form-floating form-floating-custom mb-3">--}}
+{{--                                        <input type="text" class="form-control" id="input-username" name="email" placeholder="Enter User Name">--}}
+{{--                                        <label for="input-username">Username</label>--}}
+{{--                                        <div class="form-floating-icon">--}}
+{{--                                            <i class="uil uil-users-alt"></i>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                    <div class="form-floating form-floating-custom mb-3">--}}
+{{--                                        <input type="password" class="form-control" id="input-password" name="password" placeholder="Enter Password">--}}
+{{--                                        <label for="input-password">Password</label>--}}
+{{--                                        <div class="form-floating-icon">--}}
+{{--                                            <i class="uil uil-padlock"></i>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
                                     <div class="mt-3">
-                                        <button class="btn btn-info w-100 loginbutton" type="submit">Log In</button>
+                                        <a class="btn btn-info w-100 loginbutton" href="/saml2/aad/login">Log In</a>
+{{--                                        <button class="btn btn-info w-100 loginbutton" type="submit">Log In</button>--}}
                                     </div>
 
                                     <div class="mt-4">
