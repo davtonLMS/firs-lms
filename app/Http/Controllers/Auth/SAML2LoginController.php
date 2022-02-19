@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Aacotroneo\Saml2\Events\Saml2LoginEvent;
 use Aacotroneo\Saml2\Saml2Auth;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
 
 class SAML2LoginController extends Controller
 {
@@ -42,4 +44,57 @@ class SAML2LoginController extends Controller
 
         return response($metadata, 200, ['Content-Type' => 'text/xml']);
     }
+
+    public function login(Saml2Auth $saml2Auth)
+    {
+        $saml2Auth->login(config('saml2_settings.loginRoute'));
+    }
+
+    public function acs(Saml2Auth $saml2Auth, $idpName)
+    {
+        $errors = $saml2Auth->acs();
+
+        if (!empty($errors)) {
+            logger()->error('Saml2 error_detail', ['error' => $saml2Auth->getLastErrorReason()]);
+            session()->flash('saml2_error_detail', [$saml2Auth->getLastErrorReason()]);
+
+            logger()->error('Saml2 error', $errors);
+            session()->flash('saml2_error', $errors);
+            return redirect(config('saml2_settings.errorRoute'));
+        }
+        $user = $saml2Auth->getSaml2User();
+
+        event(new Saml2LoginEvent($idpName, $user, $saml2Auth));
+
+        $redirectUrl = $user->getIntendedUrl();
+
+        if ($redirectUrl !== null) {
+            return redirect($redirectUrl);
+        } else {
+
+            return redirect(config('saml2_settings.loginRoute'));
+        }
+    }
+
+    public function sls(Saml2Auth $saml2Auth, $idpName)
+    {
+        $errors = $saml2Auth->sls($idpName, config('saml2_settings.retrieveParametersFromServer'));
+        if (!empty($errors)) {
+            logger()->error('Saml2 error', $errors);
+            session()->flash('saml2_error', $errors);
+            throw new \Exception("Could not log out");
+        }
+
+        return redirect(config('saml2_settings.logoutRoute')); //may be set a configurable default
+    }
+
+    public function logout(Saml2Auth $saml2Auth, Request $request)
+    {
+        $returnTo = $request->query('returnTo');
+        $sessionIndex = $request->query('sessionIndex');
+        $nameId = $request->query('nameId');
+        $saml2Auth->logout($returnTo, $nameId, $sessionIndex); //will actually end up in the sls endpoint
+        //does not return
+    }
+
 }
