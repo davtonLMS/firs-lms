@@ -10,9 +10,9 @@
         <link rel="shortcut icon" href="http://lms.fcmb.com/fcm/assets/images/favicon.ico">
 
         <!-- Bootstrap Css -->
-        <link href="http://lms.fcmb.com/fcm/assets/css/bootstrap.min.css" id="bootstrap-style" rel="stylesheet" type="text/css" />
-        <link href="http://lms.fcmb.com/fcm/assets/css/icons.min.css" rel="stylesheet" type="text/css" />
-        <link href="http://lms.fcmb.com/fcm/assets/css/app.min.css" id="app-style" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('fcm/assets/css/bootstrap.min.css') }}" id="bootstrap-style" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('fcm/assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('fcm/assets/css/app.min.css') }}" id="app-style" rel="stylesheet" type="text/css" />
 
     </head>
 
@@ -31,8 +31,8 @@
                             <div class="text-center  py-5">
                                 <div class="mb-4 mb-md-5">
                                     <a href="/" class="d-block auth-logo">
-                                        <img src="http://lms.fcmb.com/fcm/assets/images/FCMB-logo.png" alt="" class="auth-logo-dark">
-                                        <img src="http://lms.fcmb.com/fcm/assets/images/FCMB-logo.png" alt="" class="auth-logo-light">
+                                        <img src="{{ asset('fcm/assets/images/FCMB-logo.png') }}" alt="" class="auth-logo-dark">
+                                        <img src="{{ asset('fcm/assets/images/FCMB-logo.png') }}" alt="" class="auth-logo-light">
                                     </a>
                                 </div>
                                 <div class="mb-4">
