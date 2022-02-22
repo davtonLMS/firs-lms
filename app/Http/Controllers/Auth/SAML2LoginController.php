@@ -54,6 +54,8 @@ class SAML2LoginController extends Controller
     {
         $errors = $saml2Auth->acs();
 
+        dd($errors);
+
         if (!empty($errors)) {
             logger()->error('Saml2 error_detail', ['error' => $saml2Auth->getLastErrorReason()]);
             session()->flash('saml2_error_detail', [$saml2Auth->getLastErrorReason()]);
