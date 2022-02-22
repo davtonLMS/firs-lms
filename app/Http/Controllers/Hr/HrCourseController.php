@@ -109,7 +109,7 @@ class HrCourseController extends Controller
                     }
             $this->data['learning_paths'] = $learning_paths->get();
 
-            $categories = Category::where('group','course');
+            $categories = Category::where('group','course')->where('company_id',$company->id);
                 if(isset($_GET['sd']) && isset($_GET['ed'])) {
                     $fromDate = $_GET['sd'];
                     $toDate = $_GET['ed'];
