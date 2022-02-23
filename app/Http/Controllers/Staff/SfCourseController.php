@@ -939,7 +939,7 @@ class SfCourseController extends Controller
         }
     }
 
-    public function rateCourse(Request $request, $domain, $course_id )
+    public function rateCourse(Request $request, $course_id )
     {
         try {
 
@@ -1294,7 +1294,7 @@ class SfCourseController extends Controller
 
     }
 
-    public function requestCourse(Request $request, $domain, $course_id)
+    public function requestCourse(Request $request, $course_id)
     {
         try {
 
@@ -1343,7 +1343,7 @@ class SfCourseController extends Controller
 
     }
 
-    public function enrollCourse(Request $request, $domain, $course_id)
+    public function enrollCourse(Request $request, $course_id)
     {
         try {
 

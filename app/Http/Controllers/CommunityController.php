@@ -36,7 +36,7 @@ class CommunityController extends Controller
 
     }
 
-    public function index(Request $request, $domain)
+    public function index(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -111,7 +111,7 @@ class CommunityController extends Controller
 
     }
 
-    public function groups(Request $request, $domain)
+    public function groups(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -154,7 +154,7 @@ class CommunityController extends Controller
 
     }
 
-    public function editGroup(Request $request, $domain)
+    public function editGroup(Request $request)
     {
         try {
             $company = $request->tenant;
