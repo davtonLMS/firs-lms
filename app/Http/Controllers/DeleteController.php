@@ -12,7 +12,7 @@ class DeleteController extends Controller{
     }
 
 
-    public function index($domain, $table, $id)
+    public function index($table, $id)
     {
 
         if($table == 'users')
