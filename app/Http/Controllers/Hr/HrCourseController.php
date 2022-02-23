@@ -449,7 +449,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function editScorm(Request $request, $domain, $course_id)
+    public function editScorm(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -508,7 +508,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function edit(Request $request, $domain, $course_id)
+    public function edit(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -567,7 +567,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function detail(Request $request, $domain, $course_id)
+    public function detail(Request $request, $course_id)
     {
         try
         {
@@ -602,7 +602,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function processPurchase(Request $request, $domain, $course_id)
+    public function processPurchase(Request $request, $course_id)
     {
         try
         {
@@ -640,7 +640,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function preview(Request $request, $domain, $course_id)
+    public function preview(Request $request, $course_id)
     {
         try
         {
@@ -710,7 +710,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function scormPreview(Request $request, $domain, $slug)
+    public function scormPreview(Request $request, $slug)
     {
         try {
 
@@ -785,7 +785,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function quizzes(Request $request, $domain, $course_id)
+    public function quizzes(Request $request, $course_id)
     {
         try
         {
@@ -816,7 +816,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function addQuiz(Request $request, $domain, $course_id)
+    public function addQuiz(Request $request, $course_id)
     {
         try
         {
@@ -832,7 +832,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function addBatchQuiz(Request $request, $domain, $course_id)
+    public function addBatchQuiz(Request $request, $course_id)
     {
         try
         {
@@ -848,7 +848,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function uploadBatchQuiz(Request $request, $domain, $course_id)
+    public function uploadBatchQuiz(Request $request, $course_id)
     {
         try {
 
@@ -978,7 +978,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function saveQuiz(Request $request, $domain, $course_id)
+    public function saveQuiz(Request $request, $course_id)
     {
         try
         {
@@ -1070,7 +1070,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function modules(Request $request, $domain, $course_id)
+    public function modules(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -1101,7 +1101,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function addModule(Request $request, $domain, $course_id)
+    public function addModule(Request $request, $course_id)
     {
         try {
 
@@ -1189,7 +1189,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function editModule(Request $request, $domain)
+    public function editModule(Request $request)
     {
         try {
 
@@ -1206,7 +1206,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function topics(Request $request, $domain, $module_id)
+    public function topics(Request $request, $module_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -1247,7 +1247,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function editTopic(Request $request, $domain)
+    public function editTopic(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -1264,7 +1264,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function resources(Request $request, $domain, $topic_id)
+    public function resources(Request $request, $topic_id)
     {
         try {
 
@@ -1380,7 +1380,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function setPrimary(Request $request, $domain, $resource_id)
+    public function setPrimary(Request $request, $resource_id)
     {
         try {
 
@@ -1586,7 +1586,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function assignStaffCourse(Request $request, $domain, $course_id)
+    public function assignStaffCourse(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -1676,7 +1676,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function reAssignStaffCourse(Request $request, $domain, $course_user_id)
+    public function reAssignStaffCourse(Request $request, $course_user_id)
     {
         try {
 
@@ -1765,7 +1765,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function unAssignStaffCourse(Request $request, $domain, $course_user_id)
+    public function unAssignStaffCourse(Request $request, $course_user_id)
     {
         try {
 
@@ -1802,7 +1802,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function approveStaffCourseRequest(Request $request, $domain, $course_request_id)
+    public function approveStaffCourseRequest(Request $request, $course_request_id)
     {
         try {
             $validator = Validator::make(['course_request_id' => $course_request_id], [
@@ -1865,7 +1865,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function assignStaffCourseRaw(Request $request, $domain)
+    public function assignStaffCourseRaw(Request $request)
     {
         try {
 
@@ -1917,7 +1917,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function assignCourseToAllStaff(Request $request, $domain, $course_id)
+    public function assignCourseToAllStaff(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -2077,7 +2077,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function setupLearningPath(Request $request, $domain, $learning_path_id)
+    public function setupLearningPath(Request $request, $learning_path_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -2180,7 +2180,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function learningPathLevels(Request $request, $domain, $learning_path_id)
+    public function learningPathLevels(Request $request, $learning_path_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -2200,7 +2200,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function learningPathCourses(Request $request, $domain, $learning_path_level_id)
+    public function learningPathCourses(Request $request, $learning_path_level_id)
     {
         try {
 
@@ -2228,7 +2228,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function learningPathStaff(Request $request, $domain, $learning_path_id){
+    public function learningPathStaff(Request $request, $learning_path_id){
         try {
 
             $this->data['company'] = $company = $request->tenant;
@@ -2252,7 +2252,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function assignStaffToLearningPath(Request $request, $domain, $learning_path_id){
+    public function assignStaffToLearningPath(Request $request, $learning_path_id){
         try {
 
             $this->data['company'] = $company = $request->tenant;
