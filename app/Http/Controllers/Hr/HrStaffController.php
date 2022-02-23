@@ -180,7 +180,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function add(Request $request, $domain)
+    public function add(Request $request)
     {
         try {
 
@@ -251,7 +251,7 @@ class HrStaffController extends Controller
                 $mail->to = $email;
                 $user_name =  $user->firstname.' '.$user->lastname;
 
-                $url = 'https://' . $domain . '.' .config('app.domain');
+                $url = 'https://' . $company->domain . '.' .config('app.domain');
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
 
@@ -336,7 +336,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function upload(Request $request, $domain)
+    public function upload(Request $request)
     {
         try {
             $company = $request->tenant;
@@ -420,7 +420,7 @@ class HrStaffController extends Controller
                                             $mail->subject = 'Welcome to '.getConfig('app.name');
                                             $mail->to = $email;
                                             $user_name =  $user->firstname.' '.$user->lastname;
-                                            $url = 'https://' . $domain . '.' .config('app.domain');
+                                            $url = 'https://' . $company->domain . '.' .config('app.domain');
                                             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
 

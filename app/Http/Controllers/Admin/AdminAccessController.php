@@ -183,7 +183,7 @@ class AdminAccessController extends Controller {
         }
     }
 
-    public function role(Request $request, $domain)
+    public function role(Request $request)
     {
 
         try {
@@ -200,7 +200,7 @@ class AdminAccessController extends Controller {
 
     }
 
-    public function assignperm(Request $request, $domain, $user_id)
+    public function assignperm(Request $request, $user_id)
     {
         try {
 
@@ -245,7 +245,7 @@ class AdminAccessController extends Controller {
         }
     }
 
-    public function roleAccess(Request $request, $domain, $user_id)
+    public function roleAccess(Request $request, $user_id)
     {
         try {
             $data['title'] = 'Permissions Page';
