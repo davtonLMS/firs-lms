@@ -281,7 +281,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function editStaff(Request $request, $domain)
+    public function editStaff(Request $request)
     {
         try {
 
@@ -564,7 +564,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function departmentStaff(Request $request, $domain, $department_id)
+    public function departmentStaff(Request $request, $department_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -608,7 +608,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function removeDepartmentStaff(Request $request, $domain, $user_id)
+    public function removeDepartmentStaff(Request $request, $user_id)
     {
         try {
 
@@ -626,7 +626,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function deleteDepartment(Request $request, $domain, $department_id)
+    public function deleteDepartment(Request $request, $department_id)
     {
         try {
 
@@ -669,7 +669,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function groupStaff(Request $request, $domain, $group_id)
+    public function groupStaff(Request $request, $group_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -737,7 +737,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function assignCourseToGroup(Request $request, $domain, $group_id)
+    public function assignCourseToGroup(Request $request, $group_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -816,7 +816,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function assignStaffGroupRaw(Request $request, $domain)
+    public function assignStaffGroupRaw(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -854,7 +854,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function disableStaff(Request $request, $domain, $user_id)
+    public function disableStaff(Request $request, $user_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -878,7 +878,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function enableStaff(Request $request, $domain, $user_id)
+    public function enableStaff(Request $request, $user_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -901,7 +901,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function deleteGroup(Request $request, $domain, $group_id)
+    public function deleteGroup(Request $request, $group_id)
     {
         try {
             //check if user is assigned
@@ -929,7 +929,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function disableGroup(Request $request, $domain, $group_id)
+    public function disableGroup(Request $request, $group_id)
     {
         try {
             //check if user is assigned
@@ -954,7 +954,7 @@ class HrStaffController extends Controller
 
     }
 
-    public function enableGroup(Request $request, $domain, $group_id)
+    public function enableGroup(Request $request, $group_id)
     {
         try {
             //check if user is assigned

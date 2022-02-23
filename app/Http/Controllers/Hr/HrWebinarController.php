@@ -320,7 +320,7 @@ class HrWebinarController extends Controller
         }
     }
 
-    public function invitees(Request $request,$domain, string $webinar_slug)
+    public function invitees(Request $request, string $webinar_slug)
     {
         try
         {
@@ -353,7 +353,7 @@ class HrWebinarController extends Controller
         }
     }
 
-    public function registrants(Request $request, $domain, string $webinar_slug)
+    public function registrants(Request $request, string $webinar_slug)
     {
         try
         {
@@ -411,7 +411,7 @@ class HrWebinarController extends Controller
         }
     }
 
-    public function attendees(Request $request,$domain, string $webinar_slug)
+    public function attendees(Request $request, string $webinar_slug)
     {
         try
         {

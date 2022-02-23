@@ -102,7 +102,7 @@ class HrSettingController extends Controller
 
     }
 
-    public function getPlanBilling(Request $request, $domain)
+    public function getPlanBilling(Request $request)
     {
         try {
             $company = $request->tenant;
@@ -135,7 +135,7 @@ class HrSettingController extends Controller
 
     }
 
-    public function cards(Request $request, $domain)
+    public function cards(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -187,7 +187,7 @@ class HrSettingController extends Controller
         return view('hr.dashboard.hr_email_notification')->with($this->data);
     }
 
-    public function courseCards(Request $request, $domain, $course_id)
+    public function courseCards(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -379,7 +379,7 @@ class HrSettingController extends Controller
 
     }
 
-    public function adminProfile(Request $request, $domain)
+    public function adminProfile(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -395,7 +395,7 @@ class HrSettingController extends Controller
         }
     }
 
-    public function adminProfileSave(Request $request, $domain)
+    public function adminProfileSave(Request $request)
     {
         try {
             $company = $request->tenant;
@@ -471,7 +471,7 @@ class HrSettingController extends Controller
         }
     }
 
-    public function changePasswordSave(Request $request, $domain)
+    public function changePasswordSave(Request $request)
     {
         try {
             $validator = Validator::make($request->all(), [
@@ -553,7 +553,7 @@ class HrSettingController extends Controller
         }
     }
 
-    public function customizeDashboardSave(Request $request, $domain)
+    public function customizeDashboardSave(Request $request)
     {
         try {
 

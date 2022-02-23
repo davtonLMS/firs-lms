@@ -520,7 +520,7 @@ class HrReportController extends Controller
 
     }
 
-    public function staff(Request $request, $domain, $user_id)
+    public function staff(Request $request, $user_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;

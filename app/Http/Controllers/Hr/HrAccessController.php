@@ -9,6 +9,7 @@ use App\Models\Access;
 use App\Models\Access_user;
 use App\Models\Access_routes;
 //use App\Models\Audits;
+use App\Models\Role;
 use App\Models\Route;
 use App\User;
 use Illuminate\Http\Request;
@@ -37,7 +38,7 @@ class HrAccessController extends Controller{
     }
 
 
-    public function index(Request $request, $domain)
+    public function index(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -51,7 +52,7 @@ class HrAccessController extends Controller{
         }
     }
 
-    public function addAccess(Request $request, $domain)
+    public function addAccess(Request $request)
     {
 
         try {
@@ -162,7 +163,7 @@ class HrAccessController extends Controller{
 //    }
 
 
-    public function assignRoute(Request $request, $domain, $access_id)
+    public function assignRoute(Request $request, $access_id)
     {
 
         try {
@@ -202,7 +203,7 @@ class HrAccessController extends Controller{
 
     }
 
-    public function accessRoutes(Request $request, $domain, $access_id)
+    public function accessRoutes(Request $request, $access_id)
     {
 
         try {
@@ -217,7 +218,7 @@ class HrAccessController extends Controller{
         }
     }
 
-    public function routes(Request $request, $domain)
+    public function routes(Request $request)
     {
 
         try {
@@ -242,7 +243,7 @@ class HrAccessController extends Controller{
         }
     }
 
-    public function role(Request $request, $domain)
+    public function role(Request $request)
     {
 
         try {
@@ -259,7 +260,7 @@ class HrAccessController extends Controller{
 
     }
 
-    public function assignperm(Request $request, $domain, $user_id)
+    public function assignperm(Request $request, $user_id)
     {
         try {
 
@@ -304,7 +305,7 @@ class HrAccessController extends Controller{
         }
     }
 
-    public function roleAccess(Request $request, $domain, $user_id)
+    public function roleAccess(Request $request, $user_id)
     {
         try {
             $data['title'] = 'Permissions Page';
