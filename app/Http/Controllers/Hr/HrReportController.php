@@ -219,10 +219,6 @@ class HrReportController extends Controller
 
     }
 
-
-
-
-
     function getReportData($company){
 
         $staff_role_id = Role::getId('staff');
@@ -621,7 +617,7 @@ class HrReportController extends Controller
 
     }
 
-    public function groupReport(Request $request, $domain, $group_id)
+    public function groupReport(Request $request, $group_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
@@ -648,7 +644,7 @@ class HrReportController extends Controller
 
     }
 
-    public function courseReport(Request $request, $domain, $course_id)
+    public function courseReport(Request $request, $course_id)
     {
         try
         {
@@ -1302,7 +1298,7 @@ class HrReportController extends Controller
 
     }
 
-    public function leaderboard(Request $request, $domain)
+    public function leaderboard(Request $request)
     {
         try
         {
