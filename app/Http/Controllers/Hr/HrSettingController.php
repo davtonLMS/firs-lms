@@ -49,7 +49,7 @@ class HrSettingController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function billing(Request $request, $domain)
+    public function billing(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
