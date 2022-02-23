@@ -1447,7 +1447,7 @@ class HrCourseController extends Controller
         }
     }
 
-    public function staff(Request $request, $domain, $course_id)
+    public function staff(Request $request, $course_id)
     {
         try {
              $this->data['company'] = $company = $request->tenant;
