@@ -46,12 +46,14 @@ class ContentController extends Controller
         try
         {
 
-            dd($request);
+
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();
             $this->data['testimony'] = Content::where('type','testimony')->orderBy('order','asc')->get();
 
             $this->data['learner_count'] = '50,000';
+            dd($request);
+
             return view('site.home')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
