@@ -52,7 +52,7 @@ class ContentController extends Controller
 //            $this->data['testimony'] = Content::where('type','testimony')->orderBy('order','asc')->get();
 
             $this->data['learner_count'] = '50,000';
-            dd($request);
+//            dd($request);
 
             return view('site.home')->with($this->data);
         } catch (\Exception $e){
