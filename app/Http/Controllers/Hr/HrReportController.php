@@ -51,8 +51,6 @@ class HrReportController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-//            $this->data['report_staff_page'] = 'yes';
-
             $this->data['subscription'] = $company->currentSubscription();
 
             if(is_object($this->data['subscription'])){

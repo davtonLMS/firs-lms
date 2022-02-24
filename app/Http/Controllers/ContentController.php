@@ -45,7 +45,8 @@ class ContentController extends Controller
     {
         try
         {
-//            dd(config('database.connections.mysql.database'));
+
+            dd($request);
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();
             $this->data['testimony'] = Content::where('type','testimony')->orderBy('order','asc')->get();
