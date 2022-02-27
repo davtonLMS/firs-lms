@@ -19,6 +19,7 @@ use App\Models\Course;
 use App\Models\Course_company;
 use App\Models\Course_group;
 use App\Models\Department;
+use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
@@ -27,6 +28,7 @@ use App\Models\Group_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
+use App\Models\Subsidiary;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -354,6 +356,12 @@ class HrStaffController extends Controller
 
                 $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
 
+                if($request->getHost() == "lms.fcmb.com" ) {
+                    $url = 'https://lms.fcmb.com';
+                } else {
+                    $url = 'https://' . $company->domain . '.' .config('app.domain');
+                }
+
                 if(is_array($rows[0])){
                         $i=0; $m=0; foreach ($rows[0] as $item) {
                             # code...
@@ -377,7 +385,9 @@ class HrStaffController extends Controller
                                 if(isset($firstname) && isset($lastname) && isset($email)){
 
                                     //check if department exist
-                                    $department = Department::where('slug',$departmentSlug)->first();
+                                    $department = Department::where('slug',$departmentSlug)->where('company_id',$company->id)->first();
+                                    $division = Division::where('slug',$divisionSlug)->where('company_id',$company->id)->first();
+                                    $subsidiary = Subsidiary::where('slug',$subsidiarySlug)->where('company_id',$company->id)->first();
 
                                     if(!is_object($department)){
                                         //department does not exist, create a new one
@@ -397,13 +407,11 @@ class HrStaffController extends Controller
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
-//                                        $phone_exist = User::where('phone',$staff_phone)->first();
-
-//                                        if(!is_object($phone_exist))
-//                                        {
                                             $password = uniqid();
                                             $user = new User();
                                             $user->company_id = $company->id;
+                                            $user->subsidiary_id = $subsidiary->id;
+                                            $user->division_id = $division->id;
                                             $user->department_id = $department->id;
                                             $user->staffid = $staff_id;
                                             $user->stafflevel = $staff_level;
@@ -424,8 +432,7 @@ class HrStaffController extends Controller
                                             $mail->subject = 'Welcome to '.getConfig('app.name');
                                             $mail->to = $email;
                                             $user_name =  $user->firstname.' '.$user->lastname;
-                                            $url = 'https://' . $company->domain . '.' .config('app.domain');
-                                            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                                            $loginUrl = $url.'/login';
 
 
                                             $msg = $mail_template;
@@ -444,7 +451,6 @@ class HrStaffController extends Controller
                                             SendEmail::dispatch($mail);
 
                                             $m++;
-//                                        }
                                     }
 
                                 }
