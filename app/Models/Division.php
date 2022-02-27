@@ -20,6 +20,11 @@ class Division extends Model implements Auditable {
         return $this->belongsTo('App\Models\Company');
     }
 
+    public function subsidiary()
+    {
+        return $this->belongsTo('App\Models\Subsidiary');
+    }
+
     public function staff()
     {
         return $this->hasMany('App\User', 'division_id');

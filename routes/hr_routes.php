@@ -7,6 +7,7 @@ use App\Http\Controllers\Hr\HrAccessController;
 use App\Http\Controllers\Hr\HrCertificateController;
 use App\Http\Controllers\Hr\HrCourseController;
 use App\Http\Controllers\Hr\HrDashboardController;
+use App\Http\Controllers\Hr\HrDivisionController;
 use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
@@ -53,9 +54,17 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::get('hr/subsidiary',  [HrSubsidiaryController::class, 'subsidiary']);
     Route::post('hr/subsidiary/save',  [HrSubsidiaryController::class, 'saveSubsidiary']);
     Route::post('hr/subsidiary/edit',  [HrSubsidiaryController::class, 'editSubsidiary'])->middleware('check_subscription');
-    Route::any('hr/department/staff/{id}',  [HrSubsidiaryController::class, 'subsidiaryStaff']);
+    Route::any('hr/subsidiary/staff/{id}',  [HrSubsidiaryController::class, 'subsidiaryStaff']);
     Route::any('hr/subsidiary/removestaff/{id}',  [HrSubsidiaryController::class, 'removeSubsidiaryStaff']);
     Route::any('hr/subsidiary/delete/{id}',  [HrSubsidiaryController::class, 'deleteSubsidiary']);
+
+    //Division
+    Route::get('hr/division',  [HrDivisionController::class, 'division']);
+    Route::post('hr/division/save',  [HrDivisionController::class, 'saveDivision']);
+    Route::post('hr/division/edit',  [HrDivisionController::class, 'editDivision'])->middleware('check_subscription');
+    Route::any('hr/division/staff/{id}',  [HrDivisionController::class, 'divisionStaff']);
+    Route::any('hr/division/removestaff/{id}',  [HrDivisionController::class, 'removeDivisionStaff']);
+    Route::any('hr/division/delete/{id}',  [HrDivisionController::class, 'deleteDivision']);
 
     Route::any('hr/certificate',  [HrCertificateController::class, 'index']);
     Route::any('hr/assign/coursegroup/{id}',  [HrStaffController::class, 'assignCourseToGroup'])->middleware('check_subscription');

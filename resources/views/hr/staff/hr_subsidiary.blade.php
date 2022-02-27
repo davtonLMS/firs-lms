@@ -21,7 +21,7 @@
                         </div>
 
                         <div class="col-lg-2 my-2">
-                            <input type="text" id="searchbox" placeholder="Search Department" class="form-control form-control-sm font-13 form-border-default bg-trans" />
+                            <input type="text" id="searchbox" placeholder="Search Subsidiary" class="form-control form-control-sm font-13 form-border-default bg-trans" />
                         </div>
 
                         <div class="col-lg-12">

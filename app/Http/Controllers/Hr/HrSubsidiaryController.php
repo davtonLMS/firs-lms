@@ -191,7 +191,7 @@ class HrSubsidiaryController extends Controller
                 if($user)
                 {
                     //assign department courses to staff
-                    AssignDepartmentCoursesToStaff::dispatch($user);
+//                    AssignDepartmentCoursesToStaff::dispatch($user);
 
                     session(['success'=>'Staff added to subsidiary!']);
                     return back();
@@ -214,7 +214,7 @@ class HrSubsidiaryController extends Controller
             $user->subsidiary_id = 0;
             $user->save();
 
-            DisableAssignedUserDepartmentCourses::dispatch($user);
+//            DisableAssignedUserDepartmentCourses::dispatch($user);
 
             session(['success'=>'Staff has been removed from the subsidiary']);
             return back();
