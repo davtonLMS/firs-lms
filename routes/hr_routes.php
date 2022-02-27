@@ -10,6 +10,7 @@ use App\Http\Controllers\Hr\HrDashboardController;
 use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
+use App\Http\Controllers\Hr\HrSubsidiaryController;
 use App\Http\Controllers\Hr\HrWebinarController;
 use App\Http\Controllers\PaymentControllers;
 use Illuminate\Support\Facades\Route;
@@ -47,6 +48,14 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/department/staff/{id}',  [HrStaffController::class, 'departmentStaff']);
     Route::any('hr/department/removestaff/{id}',  [HrStaffController::class, 'removeDepartmentStaff']);
     Route::any('hr/department/delete/{id}',  [HrStaffController::class, 'deleteDepartment']);
+
+    //SUBSIDIARY
+    Route::get('hr/subsidiary',  [HrSubsidiaryController::class, 'subsidiary']);
+    Route::post('hr/subsidiary/save',  [HrSubsidiaryController::class, 'saveSubsidiary']);
+    Route::post('hr/subsidiary/edit',  [HrSubsidiaryController::class, 'editSubsidiary'])->middleware('check_subscription');
+    Route::any('hr/department/staff/{id}',  [HrSubsidiaryController::class, 'subsidiaryStaff']);
+    Route::any('hr/subsidiary/removestaff/{id}',  [HrSubsidiaryController::class, 'removeSubsidiaryStaff']);
+    Route::any('hr/subsidiary/delete/{id}',  [HrSubsidiaryController::class, 'deleteSubsidiary']);
 
     Route::any('hr/certificate',  [HrCertificateController::class, 'index']);
     Route::any('hr/assign/coursegroup/{id}',  [HrStaffController::class, 'assignCourseToGroup'])->middleware('check_subscription');

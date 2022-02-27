@@ -23,6 +23,19 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'subsidiary'); ?>">
+            <a href="{{ url('hr/subsidiary') }}">
+                <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="subsidiary" class="mb-1 mr-3 img-fluid" width="15" /> Subsidiary
+            </a>
+        </li>
+
+        <li class="<?php echo setActivePage($pagename,'division'); ?>">
+            <a href="{{ url('hr/division') }}">
+                <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="division" class="mb-1 mr-3 img-fluid" width="15" /> Division
+            </a>
+        </li>
+
+
         <li class="<?php echo setActivePage($pagename,'department'); ?>">
             <a href="{{ url('hr/department') }}">
                 <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="department" class="mb-1 mr-3 img-fluid" width="15" /> Department

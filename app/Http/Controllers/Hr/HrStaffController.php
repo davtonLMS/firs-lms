@@ -367,8 +367,12 @@ class HrStaffController extends Controller
                                 $staff_level = isset($item[5]) ? $item[5] : '';
                                 $gender_name = isset($item[6]) ? $item[6] : '';
                                 $departmentName = isset($item[7]) ? $item[7] : '';
+                                $divisionName = isset($item[8]) ? $item[8] : '';
+                                $subsidiaryName = isset($item[8]) ? $item[8] : '';
 
                                 $departmentSlug = Str::slug($departmentName);
+                                $divisionSlug = Str::slug($divisionName);
+                                $subsidiarySlug = Str::slug($subsidiaryName);
 
                                 if(isset($firstname) && isset($lastname) && isset($email)){
 
