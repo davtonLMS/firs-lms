@@ -410,9 +410,9 @@ class HrStaffController extends Controller
                                             $password = uniqid();
                                             $user = new User();
                                             $user->company_id = $company->id;
-                                            $user->subsidiary_id = $subsidiary->id;
-                                            $user->division_id = $division->id;
-                                            $user->department_id = $department->id;
+                                            $user->subsidiary_id = $subsidiary->id ?? 0;
+                                            $user->division_id = $division->id ?? 0;
+                                            $user->department_id = $department->id ?? 0;
                                             $user->staffid = $staff_id;
                                             $user->stafflevel = $staff_level;
                                             $user->firstname = $firstname;
