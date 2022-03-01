@@ -372,7 +372,6 @@ class CourseController extends Controller
                 $course->quiz_attempt = $request->input('quiz_attempt');
                 $course->passmark = $request->input('passmark');
                 $course->cost = $cost;
-
                 $course->minimum_order = $request->input('minimum_order');
 
 

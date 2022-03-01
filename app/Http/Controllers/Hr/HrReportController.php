@@ -665,7 +665,6 @@ class HrReportController extends Controller
                 $this->getCourseReportData($course);
             }
 
-//            $this->data['nocourse'] = 'yes';
 
 
             return view('hr.course.hr_course_report')->with($this->data);
