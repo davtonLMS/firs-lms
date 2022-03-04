@@ -420,7 +420,6 @@ class Response
                 Log::info("Cert: ".$cert);
                 Log::info("fingerprint: ".$fingerprint);
                 Log::info("alg: ".$fingerprintalg);
-                Log::info("this doc: ".$this->document);
 
                 $multiCerts = null;
                 $existsMultiX509Sign = isset($idpData['x509certMulti']) && isset($idpData['x509certMulti']['signing']) && !empty($idpData['x509certMulti']['signing']);
