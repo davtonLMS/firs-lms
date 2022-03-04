@@ -36,9 +36,10 @@ class EventServiceProvider extends ServiceProvider
     {
 
 
-        Event::listen('Aacotroneo\Saml2\Events\Saml2LoginEvent', function (Saml2LoginEvent $event) {
+        Event::listen('Illuminate\Foundation\Support\Providers\Saml2LoginEvent', function (Saml2LoginEvent $event) {
 
             Log::info('app/Providers/EventServiceProvider.php');
+            Log::info('saml2 Korede login');
             $messageId = $event->getSaml2Auth()->getLastMessageId();
             // Add your own code preventing reuse of a $messageId to stop replay attacks
 
