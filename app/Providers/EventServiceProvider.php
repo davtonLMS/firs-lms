@@ -22,6 +22,7 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         Registered::class => [
             SendEmailVerificationNotification::class,
+            'Aacotroneo\Saml2\Events\Saml2LoginEvent' => [ 'App\Listeners\SamlLogin' ]
         ],
     ];
 
@@ -32,7 +33,7 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        parent::boot();
+
 
         Event::listen('Aacotroneo\Saml2\Events\Saml2LoginEvent', function (\Aacotroneo\Saml2\Events\Saml2LoginEvent $event) {
             $messageId = $event->getSaml2Auth()->getLastMessageId();
@@ -89,6 +90,8 @@ class EventServiceProvider extends ServiceProvider
             }
 
         });
+
+        parent::boot();
 
         //
     }
