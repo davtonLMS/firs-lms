@@ -50,7 +50,8 @@ class SAML2LoginController extends Saml2Controller
     public function login(Saml2Auth $saml2Auth)
     {
         $loginRedirect = 'dashboard'; // Determine redirect URL
-        $this->saml2Auth->login($loginRedirect)->with('error','Login sso found');;
+        $saml2Auth->login(config('saml2_settings.loginRoute'))->with('error','Login sso found');
+//        $this->saml2Auth->login($loginRedirect)
         dd("login");
 //        $loginRedirect = '...'; // Determine redirect URL
 //        $this->saml2Auth->login($loginRedirect);
