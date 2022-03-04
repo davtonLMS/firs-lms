@@ -35,6 +35,8 @@ class SAML2ServiceProvider extends ServiceProvider
             // Add your own code preventing reuse of a $messageId to stop replay attacks
 
             $user = $event->getSaml2User();
+
+            dd($user);
             $userData = [
                 'id' => $user->getUserId(),
                 'attributes' => $user->getAttributes(),
