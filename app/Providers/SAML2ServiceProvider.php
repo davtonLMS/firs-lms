@@ -2,7 +2,7 @@
 
 namespace App\Providers;
 
-use Aacotroneo\Saml2\Events\Saml2LoginEvent;
+//use Aacotroneo\Saml2\Events\Saml2LoginEvent;
 use App\Models\Role;
 use App\User;
 use Illuminate\Support\Facades\Auth;
@@ -30,7 +30,7 @@ class SAML2ServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Event::listen('Aacotroneo\Saml2\Events\Saml2LoginEvent', function (Saml2LoginEvent $event) {
+        Event::listen('Aacotroneo\Saml2\Events\Saml2LoginEvent', function (\Aacotroneo\Saml2\Events\Saml2LoginEvent $event) {
             $messageId = $event->getSaml2Auth()->getLastMessageId();
             // Add your own code preventing reuse of a $messageId to stop replay attacks
 
