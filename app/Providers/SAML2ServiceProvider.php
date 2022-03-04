@@ -36,13 +36,15 @@ class SAML2ServiceProvider extends ServiceProvider
 
             $user = $event->getSaml2User();
 
-            dd($user);
+
 
             $userData = [
                 'id' => $user->getUserId(),
                 'attributes' => $user->getAttributes(),
                 'assertion' => $user->getRawSamlAssertion()
             ];
+
+            dd($userData);
 
             $inputs = [
                 'sso_user_id'  => $user->getUserId(),
