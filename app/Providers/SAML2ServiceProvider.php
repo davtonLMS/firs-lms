@@ -44,6 +44,8 @@ class SAML2ServiceProvider extends ServiceProvider
 //                'assertion' => $user->getRawSamlAssertion()
 //            ];
 
+            dd($user->getAttributes());
+
             $inputs = [
                 'sso_user_id'  => $user->getUserId(),
                 'email'        => $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'),
@@ -57,7 +59,7 @@ class SAML2ServiceProvider extends ServiceProvider
                 $insert = User::create(
                     [
                         'email' => $inputs['email'],
-                        'firstname'=>$inputs['firstname'],
+                        'firstname'=>$user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
 //                        'lastname'=>$inputs['lastname'],
                         'sso_user_id'=>$inputs['sso_user_id'],
                         'role_id'=>Role::getId('staff'),
