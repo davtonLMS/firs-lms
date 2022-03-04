@@ -38,35 +38,30 @@ class SAML2ServiceProvider extends ServiceProvider
 
 
 
-            $userData = [
-                'id' => $user->getUserId(),
-                'attributes' => $user->getAttributes(),
-                'assertion' => $user->getRawSamlAssertion()
-            ];
-
-            dd($userData);
+//            $userData = [
+//                'id' => $user->getUserId(),
+//                'attributes' => $user->getAttributes(),
+//                'assertion' => $user->getRawSamlAssertion()
+//            ];
 
             $inputs = [
                 'sso_user_id'  => $user->getUserId(),
-//                'username'     => self::getValue($user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name')),
-                'email'        => self::getValue($user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name')),
-                'firstname'   => self::getValue($user->getAttribute('http://schemas.microsoft.com/identity/claims/displayname')),
-                'lastname'    => self::getValue($user->getAttribute('http://schemas.microsoft.com/identity/claims/displayname')),
-                'password'     => Hash::make('anything'),
+                'email'        => $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'),
+                'firstname'   => $user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
+//                'password'     => Hash::make('anything'),
             ];
 
             $user = User::where('sso_user_id', $inputs['sso_user_id'])->where('email', $inputs['email'])->first();
             if(!$user){
-//                $res = PortalUser::store($inputs);
 
                 $insert = User::create(
                     [
                         'email' => $inputs['email'],
                         'firstname'=>$inputs['firstname'],
-                        'lastname'=>$inputs['lastname'],
+//                        'lastname'=>$inputs['lastname'],
                         'sso_user_id'=>$inputs['sso_user_id'],
                         'role_id'=>Role::getId('staff'),
-                        'password' => Hash::make($inputs['password']),
+                        'password' => Hash::make('anything'),
                     ]
                 );
 
