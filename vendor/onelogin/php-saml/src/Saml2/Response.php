@@ -430,7 +430,6 @@ class Response
 
                 // If find a Signature on the Response, validates it checking the original response
                 if ($hasSignedResponse && !Utils::validateSign($this->document, $cert, $fingerprint, $fingerprintalg, Utils::RESPONSE_SIGNATURE_XPATH, $multiCerts)) {
-                    Log::info("error 1");
                     throw new ValidationError(
                         "Signature validation failed. SAML Response rejected",
                         ValidationError::INVALID_SIGNATURE
@@ -440,6 +439,8 @@ class Response
                 // If find a Signature on the Assertion (decrypted assertion if was encrypted)
                 $documentToCheckAssertion = $this->encrypted ? $this->decryptedDocument : $this->document;
                 if ($hasSignedAssertion && !Utils::validateSign($documentToCheckAssertion, $cert, $fingerprint, $fingerprintalg, Utils::ASSERTION_SIGNATURE_XPATH, $multiCerts)) {
+                    Log::info("doc ".$documentToCheckAssertion);
+                    Log::info("cert ".$cert);
                     throw new ValidationError(
                         "Signature validation failed. SAML Response rejected",
                         ValidationError::INVALID_SIGNATURE
