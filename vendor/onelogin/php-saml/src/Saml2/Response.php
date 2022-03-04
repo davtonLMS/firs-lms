@@ -17,6 +17,7 @@ namespace OneLogin\Saml2;
 
 use RobRichards\XMLSecLibs\XMLSecurityKey;
 use RobRichards\XMLSecLibs\XMLSecEnc;
+use Illuminate\Support\Facades\Log;
 
 use DOMDocument;
 use DOMNodeList;
