@@ -45,7 +45,6 @@ class EventServiceProvider extends ServiceProvider
 
             $user = $event->getSaml2User();
 
-            dd("sso working");
             $userData = [
                 'id' => $user->getUserId(),
                 'attributes' => $user->getAttributes(),

@@ -36,7 +36,6 @@ class SAML2ServiceProvider extends ServiceProvider
 
             $user = $event->getSaml2User();
 
-            dd($user);
             $userData = [
                 'id' => $user->getUserId(),
                 'attributes' => $user->getAttributes(),
