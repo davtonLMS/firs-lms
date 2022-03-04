@@ -55,13 +55,17 @@ class SAML2ServiceProvider extends ServiceProvider
 //                'firstname'   => $user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
 ////                'password'     => Hash::make('anything'),
 //            ];
-
+            $hashedPassword = Hash::make('anything');
             $userLogin = User::where('sso_user_id', $ssoUserID)->where('email', $email)->first();
             if(!$userLogin){
 
                 $insert = User::create(
-                    ['email' => $email, 'firstname'=>$firstname, 'sso_user_id'=>$ssoUserID, 'role_id'=>Role::getId('staff'),
-                        'password' => Hash::make('anything')]);
+                    [
+                        'email' => $email,
+                        'firstname'=>$firstname,
+                        'sso_user_id'=>$ssoUserID,
+                        'role_id'=>Role::getId('staff'),
+                        'password' =>$hashedPassword ]);
 
                 if($insert){
 //                    $user  = $res['data'];
