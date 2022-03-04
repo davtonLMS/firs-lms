@@ -441,6 +441,7 @@ class Response
                 if ($hasSignedAssertion && !Utils::validateSign($documentToCheckAssertion, $cert, $fingerprint, $fingerprintalg, Utils::ASSERTION_SIGNATURE_XPATH, $multiCerts)) {
                     Log::info("doc ".$documentToCheckAssertion);
                     Log::info("cert ".$cert);
+                    Log::info("multi ".$multiCerts);
                     throw new ValidationError(
                         "Signature validation failed. SAML Response rejected",
                         ValidationError::INVALID_SIGNATURE
