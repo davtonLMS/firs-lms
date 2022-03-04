@@ -25,7 +25,6 @@ class SAML2ServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap services.
-     *
      * @return void
      */
     public function boot()
@@ -61,14 +60,8 @@ class SAML2ServiceProvider extends ServiceProvider
             if(!$userLogin){
 
                 $insert = User::create(
-                    [
-                        'email' => $email,
-                        'firstname'=>$firstname,
-                        'sso_user_id'=>$ssoUserID,
-                        'role_id'=>Role::getId('staff'),
-                        'password' => Hash::make('anything'),
-                    ]
-                );
+                    ['email' => $email, 'firstname'=>$firstname, 'sso_user_id'=>$ssoUserID, 'role_id'=>Role::getId('staff'),
+                        'password' => Hash::make('anything')]);
 
                 if($insert){
 //                    $user  = $res['data'];
