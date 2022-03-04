@@ -57,6 +57,7 @@ class SAML2ServiceProvider extends ServiceProvider
                 $userInsert->sso_user_id = $ssoUserID;
                 $userInsert->role_id = Role::getId('staff');
                 $userInsert->password = $hashedPassword;
+                dd($userInsert);
                 $userInsert->save();
 
 
