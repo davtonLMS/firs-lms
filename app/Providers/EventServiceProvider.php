@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Role;
 use App\User;
 use Illuminate\Auth\Events\Registered;
+use Aacotroneo\Saml2\Events\Saml2LoginEvent;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +23,7 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         Registered::class => [
             SendEmailVerificationNotification::class,
-            'Aacotroneo\Saml2\Events\Saml2LoginEvent' => [ 'App\Listeners\SamlLogin' ]
+            Saml2LoginEvent::class,
         ],
     ];
 
