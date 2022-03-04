@@ -44,24 +44,26 @@ class SAML2ServiceProvider extends ServiceProvider
 //                'assertion' => $user->getRawSamlAssertion()
 //            ];
 
-            dd($user->getAttributes());
+//            dd($user->getAttributes());
 
-            $inputs = [
-                'sso_user_id'  => $user->getUserId(),
-                'email'        => $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'),
-                'firstname'   => $user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
-//                'password'     => Hash::make('anything'),
-            ];
+            $firstname = $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname');
+            $email = $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress');
 
-            $user = User::where('sso_user_id', $inputs['sso_user_id'])->where('email', $inputs['email'])->first();
+//            $inputs = [
+//                'sso_user_id'  => $user->getUserId(),
+//                'email'        => $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'),
+//                'firstname'   => $user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
+////                'password'     => Hash::make('anything'),
+//            ];
+
+            $user = User::where('sso_user_id', $user->getUserId())->where('email', $email)->first();
             if(!$user){
 
                 $insert = User::create(
                     [
-                        'email' => $inputs['email'],
-                        'firstname'=>$user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
-//                        'lastname'=>$inputs['lastname'],
-                        'sso_user_id'=>$inputs['sso_user_id'],
+                        'email' => $email,
+                        'firstname'=>$firstname,
+                        'sso_user_id'=>$user->getUserId(),
                         'role_id'=>Role::getId('staff'),
                         'password' => Hash::make('anything'),
                     ]
