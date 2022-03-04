@@ -35,8 +35,6 @@ class SAML2ServiceProvider extends ServiceProvider
 
             $user = $event->getSaml2User();
 
-
-
 //            $userData = [
 //                'id' => $user->getUserId(),
 //                'attributes' => $user->getAttributes(),
@@ -48,14 +46,8 @@ class SAML2ServiceProvider extends ServiceProvider
             $ssoUserID = $user->getUserId();
             $firstname = $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname');
             $email = $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress');
-
-//            $inputs = [
-//                'sso_user_id'  => $user->getUserId(),
-//                'email'        => $user->getAttribute('http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'),
-//                'firstname'   => $user->getAttribute('http://schemas.microsoft.com/identity/claims/givenname'),
-////                'password'     => Hash::make('anything'),
-//            ];
             $hashedPassword = Hash::make('anything');
+
             $userLogin = User::where('sso_user_id', $ssoUserID)->where('email', $email)->first();
             if(!$userLogin){
 
@@ -65,17 +57,8 @@ class SAML2ServiceProvider extends ServiceProvider
                 $userInsert->sso_user_id = $ssoUserID;
                 $userInsert->role_id = Role::getId('staff');
                 $userInsert->password = $hashedPassword;
-
                 $userInsert->save();
-//                $insert = User::create(
-//                    [
-//                        'email' => $email,
-//                        'firstname'=>$firstname,
-//                        'sso_user_id'=>$ssoUserID,
-//                        'role_id'=>Role::getId('staff'),
-//                        'password' =>$hashedPassword
-//                    ]
-//                );
+
 
                 if($userInsert){
 //                    $user  = $res['data'];
