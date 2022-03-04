@@ -78,7 +78,7 @@ return $settings = array(
         ),
         // Public x509 certificate of the IdP
 //        'x509cert' => env('SAML2_'.$this_idp_env_id.'_IDP_x509', "MIIC8DCCAdigAwIBAgIQLlMjV7jNLKxBZY+1ipqwqDANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMjAyMTQxNzMyMTRaFw0yNTAyMTQxNzMyMDdaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxs0/TgAkY2Y5y619Oc1OnXbzrngXm9fFi1/PSC7O9f7Ty627/t2GPd511K/3oUsDWfFMpeiV7fHrY/UG7U3FN7fkh7IWGqu1ENuYvnIZUxleBacGDEkJI3+zhmFF7gr7mr7eCVXNW0xtt/ir3VPzfeV9omFGRHx04cx87MjgfcEdKk3x7St05Fj09FbJ3Cpdo/u1/k7rzaaFNE9pD8Gr/kqLhdded7UvwLPNYSfnewaApK/PWMu/DlZsD4UP1WkAqvcMgfNKBpNt4Aiyn4CU74ETb9nNvQeo03QfqIpmkdFn+Nasu/+WeEJKbCYYmrXu2W4jWHpm3Yr7qRL28cu5OQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBErhWN6Tv8lngYRA+KqMwquuPZx0x8dyxlTr9QbW+9FUHD8OBoKFlbHose/th+W2uYHkWxiLbKHuUYQDKDzPrM6MQ/be0sPgftV6/0jGre7XzuMqd6ecVZDN+XfHAvGL6UFJdBmZ2Fr7ePz84f00wXna4bBVjpjV1KbVWAuGt0G4yKpaavt2mqF5LOpiwaNPiJFMaJqt/fTMZFtUheoxsxUZJqDgeLjwyTHeOUpc9ZYvXzVfUAUyO1eLXV+TBQZG8Xa33oAwsmqeqy6i1Sbs/G52veMFuc1oAjIombr26zuW/feVjPO9OuEeCBEpkMaA2UwfXi6J2kbe4dr3ii0epU"),
-        'x509cert' => env('SAML2_'.$this_idp_env_id.'_IDP_x509', ),
+        'x509cert' => env('SAML2_'.$this_idp_env_id.'_IDP_x509',""),
 
         /*
          *  Instead of use the whole x509cert you can use a fingerprint
