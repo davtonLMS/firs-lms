@@ -59,17 +59,27 @@ class SAML2ServiceProvider extends ServiceProvider
             $userLogin = User::where('sso_user_id', $ssoUserID)->where('email', $email)->first();
             if(!$userLogin){
 
-                $insert = User::create(
-                    [
-                        'email' => $email,
-                        'firstname'=>$firstname,
-                        'sso_user_id'=>$ssoUserID,
-                        'role_id'=>Role::getId('staff'),
-                        'password' =>$hashedPassword ]);
+                $userInsert = new User();
+                $userInsert->email = $email;
+                $userInsert->firstname = $firstname;
+                $userInsert->sso_user_id = $ssoUserID;
+                $userInsert->role_id = Role::getId('staff');
+                $userInsert->password = $hashedPassword;
 
-                if($insert){
+                $userInsert->save();
+//                $insert = User::create(
+//                    [
+//                        'email' => $email,
+//                        'firstname'=>$firstname,
+//                        'sso_user_id'=>$ssoUserID,
+//                        'role_id'=>Role::getId('staff'),
+//                        'password' =>$hashedPassword
+//                    ]
+//                );
+
+                if($userInsert){
 //                    $user  = $res['data'];
-                    Auth::guard('web')->login($insert);
+                    Auth::guard('web')->login($userInsert);
                 } else {
                     Log::info('SAML USER Error ');
                 }
