@@ -417,9 +417,10 @@ class Response
                 $fingerprintalg = $idpData['certFingerprintAlgorithm'];
 
 
-                Log::info($cert);
-                Log::info($fingerprint);
-                Log::info($fingerprintalg);
+                Log::info("Cert: ".$cert);
+                Log::info("fingerprint: ".$fingerprint);
+                Log::info("alg: ".$fingerprintalg);
+                Log::info("this doc: ".$this->document);
 
                 $multiCerts = null;
                 $existsMultiX509Sign = isset($idpData['x509certMulti']) && isset($idpData['x509certMulti']['signing']) && !empty($idpData['x509certMulti']['signing']);
@@ -430,6 +431,7 @@ class Response
 
                 // If find a Signature on the Response, validates it checking the original response
                 if ($hasSignedResponse && !Utils::validateSign($this->document, $cert, $fingerprint, $fingerprintalg, Utils::RESPONSE_SIGNATURE_XPATH, $multiCerts)) {
+                    Log::info("error 1");
                     throw new ValidationError(
                         "Signature validation failed. SAML Response rejected",
                         ValidationError::INVALID_SIGNATURE
