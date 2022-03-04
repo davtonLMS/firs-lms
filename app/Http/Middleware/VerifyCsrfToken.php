@@ -35,7 +35,10 @@ class VerifyCsrfToken extends Middleware
         'gethrs',
         'sf/savequiz',
 
-        'hr/json/getstaff/{id}'
+        'hr/json/getstaff/{id}',
+        'saml2/aad/login',
+        'saml2/aad/sls',
+        'saml2/aad/metadata',
 
     ];
 }
