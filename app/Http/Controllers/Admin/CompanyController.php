@@ -44,7 +44,7 @@ class CompanyController extends Controller
      *
      * @return void
      */
-    protected $page_count = 30;
+    protected $page_count = 50;
     protected $data = array();
     public function __construct()
     {
