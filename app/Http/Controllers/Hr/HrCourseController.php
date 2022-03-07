@@ -1942,6 +1942,7 @@ class HrCourseController extends Controller
             $email_notification = Email_notification::getId('assign-course');
 
             $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+            $duration_id = is_object($duration) ? $duration->id : '';
 
             foreach ($staff as $item){
                 //check if user is assigned
@@ -1957,7 +1958,7 @@ class HrCourseController extends Controller
                     $course_user->course_id = $course_id;
                     $course_user->company_id = $company->id;
                     $course_user->status_id = Status::getId('not-started');
-                    $course_user->course_duration_id = $duration->id;
+                    $course_user->course_duration_id = $duration_id;
                     $course_user->assigned_date = date('Y-m-d');
                     $course_user->course_assignment_type_id = Course_assignment_type::getId('all-staff');
                     $course_user->department_id = $item->department_id;
