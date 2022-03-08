@@ -105,7 +105,10 @@
                                                 <i class="fa fa-file-code mr-1"></i> Export Table
                                             </a>
                                             <thead class="border-top--0">
-                                            <tr>
+                                            <tr >
+                                                <th class="text-dark text-center selectAll">
+                                                    <input type="checkbox" name="selectAll" />
+                                                </th>
                                                 <th class="text-dark text-center">#</th>
                                                 <th class="text-dark">Full Name</th>
                                                 <th class="text-dark">Email</th>
@@ -115,9 +118,12 @@
                                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                                             </tr>
                                             </thead>
-                                            <tbody>
+                                            <tbody id="staffArea">
                                             @foreach($staffs as $sta)
-                                            <tr>
+                                            <tr  data-uid = "{{ $sta->id }}">
+                                                <td class="text-center">
+                                                    <input type="checkbox" id="select-tick">
+                                                </td>
                                                 <td class="text-dark">{{ $i }}</td>
                                                 <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }}</td>
                                                 <td class="text-dark">{{ $sta->email }}</td>
@@ -174,6 +180,31 @@
                                             @endforeach
                                             </tbody>
                                         </table>
+
+
+                                        <nav aria-label="..." class="px-5">
+                                            <ul class="pagination custom-flex">
+                                                <div class="bulk_actions" id="bulk-delete" onclick="return confirm('Are you sure you want to delete?')">
+
+                                                    <div class="delete-selected">
+                                                        <img src="{{ asset('img/trash.svg') }}" alt="bulk delete action">
+                                                    </div>
+
+                                                    Delete
+
+                                                </div>
+
+                                                <div class="bulk_actions bulkDis" id="bulk-disable">
+
+                                                    <div class="delete-selected">
+                                                        <img src="{{ asset('img/ban.svg') }}" alt="bulk delete action">
+                                                    </div>
+
+                                                    Disable
+
+                                                </div>
+                                            </ul>
+                                        </nav>
 
                                     </div>
 

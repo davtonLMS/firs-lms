@@ -14,6 +14,9 @@
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
 
+
+    <link rel="stylesheet" href="{{ asset('hr/css/SETH_CUSTOM_STYLES.css') }}">
+
     <!-- Font Awesome JS -->
     <script defer src="{{ asset('hr/js/solid.js') }}"></script>
     <script defer src="{{ asset('hr/js/fontawesome.js') }}"></script>
@@ -173,7 +176,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
-
+@include('layouts.staff_delete')
 <script type="text/javascript">
     const actualBtn = document.getElementById('xlsx-upload');
 
@@ -1203,6 +1206,7 @@
 
     </script>
 @endif
+
 @if(isset($comGroupPage) && $comGroupPage == 'yes')
     <script>
         $(document).ready(function(){

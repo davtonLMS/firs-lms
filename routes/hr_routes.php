@@ -29,6 +29,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/staff',  [HrStaffController::class, 'index']);
     Route::post('hr/staff/add', [HrStaffController::class, 'add'])->middleware('check_subscription');
     Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff']);
+    Route::post('hr/staff/delete', [HrStaffController::class, 'deleteStaffs']);
     Route::get('hr/staff/disable/{id}', [HrStaffController::class, 'disableStaff']);
     Route::get('hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff']);
 

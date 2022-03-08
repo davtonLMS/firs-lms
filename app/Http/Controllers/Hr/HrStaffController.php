@@ -32,6 +32,7 @@ use App\Models\Subsidiary;
 use App\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -302,7 +303,7 @@ class HrStaffController extends Controller
             }
 
 
-           $company = $request->tenant;
+            $company = $request->tenant;
 
             $user = User::find($request->input('user_id'));
 
@@ -333,6 +334,22 @@ class HrStaffController extends Controller
             $user->save();
 
             return redirect('hr/staff')->with('success','Staff record edited!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function deleteStaffs(Request $request)
+    {
+        try {
+
+            if($request->input('type') == "delete"){
+                DB::table('users')->whereIn('id', $request->input('uid'))->delete();
+            }
+            return response()->json(['status'=>true], 200);
+
+//            return redirect('hr/staff')->with('success','Staff record edited!');
         } catch (\Exception $e){
             throw new PageException($e);
         }
