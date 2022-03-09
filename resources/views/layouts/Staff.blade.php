@@ -115,6 +115,19 @@
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
 <script src="{{ asset('hr/js/utility.js') }}"></script>
+
+@if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+    <script type="text/javascript">
+        Swal.fire({
+            title: "Error",
+            html: 'Please change your password before continuing',
+            icon: 'error'
+        }).then(function() {
+            window.location = "{{ url('/sf/changepassword') }}";
+        });
+    </script>
+@endif
 <script>
     $(document).ready( function () {
         $(".view").attr('disabled','disabled');

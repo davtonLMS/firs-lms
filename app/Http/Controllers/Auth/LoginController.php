@@ -198,11 +198,11 @@ class LoginController extends Controller
 
                         if($role->slug == 'staff'){
 
-                            if($user->password_update == 0) {
-                                return Redirect::to($url . '/sf/changepassword')->with('success','Please change your password before continuing');
-                            } else {
+//                            if($user->password_update == 0) {
+//                                return Redirect::to($url . '/sf/changepassword')->with('success','Please change your password before continuing');
+//                            } else {
                                 return Redirect::to($url . '/sf/dashboard');
-                            }
+//                            }
 
                         } elseif ($role->slug == 'hr'){
                             $url = $url . '/hr/dashboard';

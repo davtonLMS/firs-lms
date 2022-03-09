@@ -348,8 +348,6 @@ class HrStaffController extends Controller
                 DB::table('users')->whereIn('id', $request->input('uid'))->delete();
             }
             return response()->json(['status'=>true], 200);
-
-//            return redirect('hr/staff')->with('success','Staff record edited!');
         } catch (\Exception $e){
             throw new PageException($e);
         }

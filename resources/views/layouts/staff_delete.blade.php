@@ -271,26 +271,17 @@
 
 
     //-------------- AJAX POST --------------
-
     var sendToBack = function (data) {
-
         var xhr = new XMLHttpRequest();
         xhr.open('POST', '{{ url("/hr/staff/delete") }}');
 
         xhr.setRequestHeader("Content-Type", "application/json");
 
         xhr.onload = function(){
+            location.reload();
             //console.log('sent data successfully')
             //console.log(this.responseText);
         }
-
         xhr.send( JSON.stringify(data) );
-
-
     }
-
-
-
-
-
 </script>
