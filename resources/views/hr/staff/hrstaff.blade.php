@@ -502,10 +502,10 @@
 
                         <div class="form-row">
                             <div class="form-group col-lg-4">
-                                <input type="text"  name="staff_id" class="form-control rounded-0" placeholder="Staff ID" >
+                                <input type="text" required="required"  name="staff_id" class="form-control rounded-0" placeholder="Staff ID" >
                             </div>
                             <div class="form-group col-lg-4">
-                                <input type="text" name="staff_phone" required="required" class="form-control rounded-0" placeholder="Staff Tel No." >
+                                <input type="text" name="staff_phone" class="form-control rounded-0" placeholder="Staff Tel No." >
                             </div>
                             <div class="form-group col-lg-4">
                                 <select type="text" class="custom-select dim" name="department_id">
