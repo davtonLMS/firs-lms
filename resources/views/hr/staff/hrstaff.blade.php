@@ -194,7 +194,7 @@
 
                                                 </div>
 
-{{--                                                <div class="bulk_actions bulkDis" id="bulk-disable">--}}
+                                                <div class="bulk_actions bulkDis" id="bulk-disable">
 
 {{--                                                    <div class="delete-selected">--}}
 {{--                                                        <img src="{{ asset('img/ban.svg') }}" alt="bulk delete action">--}}
@@ -202,7 +202,7 @@
 
 {{--                                                    Disable--}}
 
-{{--                                                </div>--}}
+                                                </div>
                                             </ul>
                                         </nav>
 
