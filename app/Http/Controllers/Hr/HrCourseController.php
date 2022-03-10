@@ -73,6 +73,9 @@ class HrCourseController extends Controller
     public function index(Request $request)
     {
         try {
+
+            phpinfo();
+            exit;
             $this->data['company'] = $company = $request->tenant;
 
 
