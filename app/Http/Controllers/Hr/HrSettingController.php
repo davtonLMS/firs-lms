@@ -496,6 +496,7 @@ class HrSettingController extends Controller
             {
                 if($password == $password_confirmation){
                     $user->password = Hash::make($password);
+                    $user->password_update = 1;
                     $user->save();
 
                     session(['success'=>'Password changed successfully!']);
