@@ -1446,7 +1446,7 @@ class ExportController extends Controller
         exit;
     }
 
-    public function hrReports(Request $request, $domain, $company_id)
+    public function hrReports(Request $request, $company_id)
     {
         $staffRecords = User::where('company_id',$company_id);
 
