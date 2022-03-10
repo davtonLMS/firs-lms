@@ -796,7 +796,6 @@ class HrStaffController extends Controller
                 }
             }
 
-
             return view('hr.staff.hr_group_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);

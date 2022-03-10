@@ -19,7 +19,7 @@
                 <div class="d-flex mt-4">
                     <div class="col px-0 mb-4">
                         <a href="{{ url('hr/courses') }}" class="text-dark text-uppercase text-grey font-13">
-                            <img src="img/back_button.svg" class="img-fluid mr-2" />Back</a>
+                            <img src="{{ asset('img/back_button.svg') }}" class="img-fluid mr-2" />Back</a>
                     </div>
                 </div>
 
@@ -75,8 +75,9 @@
                                         </a>
                                     </div>
                                     @endforeach
-
                                 </div>
+
+                                {{ $library_courses->links() }}
                             </div>
                         </div>
                     </div>
