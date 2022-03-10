@@ -74,8 +74,6 @@ class HrCourseController extends Controller
     {
         try {
 
-            phpinfo();
-            exit;
             $this->data['company'] = $company = $request->tenant;
 
 
