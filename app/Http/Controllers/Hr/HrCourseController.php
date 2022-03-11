@@ -76,7 +76,6 @@ class HrCourseController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-
             $courses = Course_company::where('company_id',$company->id)
                 ->has('course')
                 ->has('company');

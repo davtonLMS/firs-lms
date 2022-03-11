@@ -507,7 +507,13 @@ class HrSettingController extends Controller
                 session(['error'=>'Invalid current password!']);
             }
 
-            return redirect('hr/changepassword');
+            if($user->role->slug == 'staff'){
+                $redirectUrl = "sf/changepassword";
+            } else {
+                $redirectUrl = "hr/changepassword";
+            }
+
+            return redirect($redirectUrl);
         } catch (\Exception $e){
             throw new PageException($e);
         }
