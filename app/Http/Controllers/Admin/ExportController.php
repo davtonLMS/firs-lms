@@ -746,6 +746,7 @@ class ExportController extends Controller
             array(
                 'S/No',
                 'Name',
+                'Staff ID',
                 'Email',
                 'Company',
                 'Department',
@@ -766,6 +767,7 @@ class ExportController extends Controller
                 array(
                     $i,
                     $item->firstname.' '.$item->lastname,
+                    $item->staffid,
                     $item->email,
                     $company,
                     $department,
