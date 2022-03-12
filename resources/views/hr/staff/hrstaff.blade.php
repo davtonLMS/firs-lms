@@ -125,7 +125,7 @@
                                                     <input type="checkbox" id="select-tick">
                                                 </td>
                                                 <td class="text-dark">{{ $i }}</td>
-                                                <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }}</td>
+                                                <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }}{{ $sta->staffid }}</td>
                                                 <td class="text-dark">{{ $sta->email }}</td>
                                                 <td class="text-dark ">
                                                     @if(is_object($sta->gender))

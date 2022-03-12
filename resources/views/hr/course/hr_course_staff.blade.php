@@ -109,7 +109,7 @@
                                 <?php $item = $courseStaffs[$i]; ?>
                                 <tr>
                                     <td class="text-dark text-center">{{ $item['i'] }}</td>
-                                    <td class="text-dark">{{ $item['user_name'] }}</td>
+                                    <td class="text-dark">{{ $item['user_name'] }} {{ $item['staffid'] }}</td>
                                     <td class="text-dark">{{ $item['department'] }}</td>
                                     <td class="text-dark">{{ $item['gender'] }}</td>
                                     <td class="text-dark">{{ $item['aggregate_score'] }}</td>
