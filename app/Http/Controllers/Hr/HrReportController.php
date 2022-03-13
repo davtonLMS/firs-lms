@@ -105,7 +105,7 @@ class HrReportController extends Controller
 
                     $array['i'] = $i+1;
                     $array['id'] = $item->id;
-                    $array['user_name'] = $item->firstname.' '.$item->lastname;
+                    $array['user_name'] = $item->firstname.' '.$item->lastname.' '.$item->staffid;
                     $array['department'] = is_object($item->department) ? $item->department->name : '';
                     $array['gender'] = is_object($item->gender) ? $item->gender->name : '';
                     $array['courses_assigned'] = Course_user::where('company_id',$company->id)
