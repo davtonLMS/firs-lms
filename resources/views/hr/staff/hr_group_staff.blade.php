@@ -89,7 +89,7 @@
                                 @if(is_object($sta->user))
                                     <tr>
                                 <td class="text-dark text-center">{{ $i }}</td>
-                                <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname }}</td>
+                                <td class="text-dark">{{ $sta->user->firstname.' '.$sta->user->lastname.' '.$sta->user->staffid}}</td>
                                 <td class="text-dark select-filter">
                                         @if(is_object($sta->user->department))
                                          {{ $sta->user->department->name }}
@@ -135,7 +135,7 @@
                                 <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important" required>
                                     <option value="">Select Staff</option>
                                     @foreach($allstaff as $all)
-                                    <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname }}</option>
+                                    <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname.' '.$all->staffid }}</option>
                                     @endforeach
                                 </select>
                             </div>
