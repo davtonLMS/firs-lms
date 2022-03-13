@@ -1476,7 +1476,7 @@ class HrCourseController extends Controller
                 {
                     $array['i'] = $i+1;
                     $array['id'] = $item->id;
-                    $array['staffid'] = $item->staffid;
+                    $array['staffid'] = $item->user->staffid;
                     $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                     $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
                     $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
