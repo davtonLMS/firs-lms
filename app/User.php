@@ -67,6 +67,6 @@ class User extends Authenticatable
 
     public function selfEnrolledCourse()
     {
-        return $this->hasMany('App\Models\Course_user','user_id')->where('course_assignment_type_id',);
+        return $this->hasMany('App\Models\Course_user','user_id')->where('course_assignment_type_id',6)->count();
     }
 }

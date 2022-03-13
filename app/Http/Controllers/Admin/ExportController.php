@@ -762,6 +762,7 @@ class ExportController extends Controller
             $company = is_object($item->company) ?  $item->company->name : '';
             $department = is_object($item->department) ?  $item->department->name : '';
             $status = is_object($item->status) ?  $item->status->name : '';
+            $selfEnrolledCoursesCount = $item->selfEnrolledCourse();
 
 
             fputcsv($output,
@@ -771,7 +772,7 @@ class ExportController extends Controller
                     $item->staffid,
                     $item->email,
                     $company,
-                    $company,
+                    $selfEnrolledCoursesCount,
                     $department,
                     $status,
                     date('Y-m-d', strtotime($item->created_at))
