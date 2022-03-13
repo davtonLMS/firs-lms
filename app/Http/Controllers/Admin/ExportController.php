@@ -1483,6 +1483,8 @@ class ExportController extends Controller
             $array['user_name'] = $item->firstname.' '.$item->lastname;
             $array['self_enrolled_courses'] = $item->selfEnrolledCourse();
             $array['department'] = is_object($item->department) ? $item->department->name : '';
+            $array['division'] = is_object($item->department) ? $item->department->name : '';
+            $array['subsidiary'] = is_object($item->department) ? $item->department->name : '';
             $array['gender'] = is_object($item->gender) ? $item->gender->name : '';
             $array['courses_assigned'] = Course_user::where('company_id',$company_id)
                 ->where('user_id',$item->id)
@@ -1592,6 +1594,8 @@ class ExportController extends Controller
                 'Staff ID',
                 'Name',
                 'Department',
+                'Division',
+                'Subsidiary',
                 'No. of Self Enrolled Courses',
                 'No. of Courses Assigned/Enrolled',
                 'Average Score(100%)',
@@ -1607,6 +1611,8 @@ class ExportController extends Controller
                     $item['staffid'],
                     $item['user_name'],
                     $item['department'],
+                    $item['division'],
+                    $item['subsidiary'],
                     $item['self_enrolled_courses'],
                     $item['courses_assigned'],
                     $item['aggregate_score'],

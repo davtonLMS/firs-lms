@@ -55,6 +55,16 @@ class User extends Authenticatable
         return $this->belongsTo('App\Models\Department');
     }
 
+    public function division()
+    {
+        return $this->belongsTo('App\Models\Division');
+    }
+
+    public function subsidiary()
+    {
+        return $this->belongsTo('App\Models\Subsidiary');
+    }
+
     public function gender()
     {
         return $this->belongsTo('App\Models\Gender');
