@@ -751,6 +751,8 @@ class ExportController extends Controller
                 'Company',
                 'Self Enrolled Courses',
                 'Department',
+                'Division',
+                'Subsidiary',
                 'Status',
                 'Registered',
             ));
@@ -761,6 +763,8 @@ class ExportController extends Controller
 
             $company = is_object($item->company) ?  $item->company->name : '';
             $department = is_object($item->department) ?  $item->department->name : '';
+            $division = is_object($item->division) ?  $item->division->name : '';
+            $subsidiary = is_object($item->subsidiary) ?  $item->subsidiary->name : '';
             $status = is_object($item->status) ?  $item->status->name : '';
             $selfEnrolledCoursesCount = $item->selfEnrolledCourse();
 
@@ -774,6 +778,8 @@ class ExportController extends Controller
                     $company,
                     $selfEnrolledCoursesCount,
                     $department,
+                    $division,
+                    $subsidiary,
                     $status,
                     date('Y-m-d', strtotime($item->created_at))
                 ));
@@ -1136,6 +1142,8 @@ class ExportController extends Controller
                 $array['self_enrolled_course'] = $item->user->selfEnrolledCourse();
                 $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                 $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
+                $array['division'] = is_object($item->user->division) ? $item->division->department->name : '';
+                $array['subsidiary'] = is_object($item->user->subsidiary) ? $item->subsidiary->department->name : '';
                 $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
                 $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
                 $array['created_at'] = $item->created_at;
@@ -1247,6 +1255,8 @@ class ExportController extends Controller
                 'Staff ID',
                 'Name',
                 'Department',
+                'Division',
+                'Subsidiary',
                 'Gender',
                 'Self Enrolled Courses',
                 'Score',
@@ -1262,6 +1272,8 @@ class ExportController extends Controller
                     $item['staffid'],
                     $item['user_name'],
                     $item['department'],
+                    $item['division'],
+                    $item['subsidiary'],
                     $item['gender'],
                     $item['self_enrolled_course'],
                     $item['aggregate_score'],
