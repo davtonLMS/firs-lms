@@ -1112,7 +1112,7 @@ class ExportController extends Controller
         exit;
     }
 
-    public function hrCourseStaff(Request $request, $domain, $course_id)
+    public function hrCourseStaff(Request $request, $course_id)
     {
         $company = $request->tenant;
 
@@ -1132,6 +1132,8 @@ class ExportController extends Controller
             {
                 $array['i'] = $i+1;
                 $array['id'] = $item->id;
+                $array['staffid'] = $item->user->id;
+                $array['self_enrolled_course'] = $item->user->selfEnrolledCourse();
                 $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                 $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
                 $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
@@ -1242,9 +1244,11 @@ class ExportController extends Controller
         fputcsv($output,
             array(
                 'S/No',
+                'Staff ID',
                 'Name',
                 'Department',
                 'Gender',
+                'Self Enrolled Courses',
                 'Score',
                 'Status',
             ));
@@ -1255,9 +1259,11 @@ class ExportController extends Controller
             fputcsv($output,
                 array(
                     $item['i'],
+                    $item['staffid'],
                     $item['user_name'],
                     $item['department'],
                     $item['gender'],
+                    $item['self_enrolled_course'],
                     $item['aggregate_score'],
                     $item['status'],
                 ));
