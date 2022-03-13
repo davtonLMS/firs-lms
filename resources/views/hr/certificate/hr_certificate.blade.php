@@ -58,7 +58,7 @@
                                         @foreach($certs as $item)
                                         <tr>
                                             <td class="text-dark text-center">{{ $i }}</td>
-                                            <td class="text-dark">{{ $item->user->firstname.' '.$item->user->lastname }}</td>
+                                            <td class="text-dark">{{ $item->user->firstname.' '.$item->user->lastname.' '.$item->user->staffid }}</td>
                                             <td class="text-dark select-filter">{{ $item->course->name }}</td>
                                             <td class="text-dark">{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
                                             <td class="text-dark" style="min-width: 100px">
