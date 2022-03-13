@@ -116,6 +116,8 @@
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
 <script src="{{ asset('hr/js/utility.js') }}"></script>
 
+@include('layouts.dynamic')
+
 @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
     <script type="text/javascript">

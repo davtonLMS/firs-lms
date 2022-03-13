@@ -20,7 +20,7 @@
                     </div>
 
                     <div class="col text-md-right px-0">
-                        <a href="{{ url('sf/course/library') }}" class="btn btn-green py-1 font-13">+ Request a Course</a>
+                        <a href="{{ url('sf/course/library') }}" class="btn btn-green py-1 font-13">+ Available Courses</a>
                     </div>
                 </div>
 

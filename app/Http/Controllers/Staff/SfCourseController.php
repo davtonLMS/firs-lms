@@ -111,7 +111,6 @@ class SfCourseController extends Controller
                 ->where('status_id',Status::getId('completed','course'))
                 ->paginate($this->page_count);
 
-//            dd($this->data['completed_courses']);
 
             $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
@@ -1263,28 +1262,67 @@ class SfCourseController extends Controller
 
             $user_id = Auth::id();
 
-            $this->data['courses'] = Course_company::where('company_id',$company->id)
-                ->has('course')
-                ->has('company')
-                ->groupBy('course_id')
-                ->paginate($this->page_count);
+            if(isset($_GET['ctype'])){
+                if($_GET['ctype'] == "self") {
+                    $this->data['courses'] = Course_company::where('company_id',$company->id)
+                        ->whereHas('Course', function($q){
+                            $q->where('staff_enrollment', '1');
+                        })
+                        ->has('course')
+                        ->has('company')
+                        ->groupBy('course_id')
+                        ->paginate($this->page_count);
+                } else {
+                    $this->data['courses'] = Course_company::where('company_id',$company->id)
+                        ->whereHas('Course', function($q){
+                            $q->where('staff_enrollment', '0');
+                        })
+                        ->has('course')
+                        ->has('company')
+                        ->groupBy('course_id')
+                        ->paginate($this->page_count);
+                }
 
 
-            //get courses already mapped to user
-            $course_user = Course_user::where('user_id',$user_id)
-                ->where('status_id','!=',Status::getId('in-progress'))
-                ->where('status_id','!=',Status::getId('not-started'))
-                ->get()
-                ->pluck('course_id')
-                ->toArray();
+                //get courses already mapped to user
+                $course_user = Course_user::where('user_id',$user_id)
+                    ->where('status_id','!=',Status::getId('in-progress'))
+                    ->where('status_id','!=',Status::getId('not-started'))
+                    ->get()
+                    ->pluck('course_id')
+                    ->toArray();
 
-            //get courses already mapped to user.
-            $course_request = Course_request::where('user_id',$user_id)
-                ->get()
-                ->pluck('course_id')
-                ->toArray();
+                //get courses already mapped to user.
+                $course_request = Course_request::where('user_id',$user_id)
+                    ->get()
+                    ->pluck('course_id')
+                    ->toArray();
 
-            $this->data['course_pool'] = array_merge($course_user, $course_request);
+                $this->data['course_pool'] = array_merge($course_user, $course_request);
+            } else {
+                $this->data['courses'] = Course_company::where('company_id',$company->id)
+                    ->has('course')
+                    ->has('company')
+                    ->groupBy('course_id')
+                    ->paginate($this->page_count);
+
+                //get courses already mapped to user
+                $course_user = Course_user::where('user_id',$user_id)
+                    ->where('status_id','!=',Status::getId('in-progress'))
+                    ->where('status_id','!=',Status::getId('not-started'))
+                    ->get()
+                    ->pluck('course_id')
+                    ->toArray();
+
+                //get courses already mapped to user.
+                $course_request = Course_request::where('user_id',$user_id)
+                    ->get()
+                    ->pluck('course_id')
+                    ->toArray();
+
+                $this->data['course_pool'] = array_merge($course_user, $course_request);
+            }
+
 
 
             return view('staff.course.library')->with($this->data);
