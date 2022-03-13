@@ -1132,7 +1132,7 @@ class ExportController extends Controller
             {
                 $array['i'] = $i+1;
                 $array['id'] = $item->id;
-                $array['staffid'] = $item->user->id;
+                $array['staffid'] = $item->user->staffid;
                 $array['self_enrolled_course'] = $item->user->selfEnrolledCourse();
                 $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                 $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
