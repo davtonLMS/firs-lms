@@ -1479,7 +1479,9 @@ class ExportController extends Controller
 
             $array['i'] = $i+1;
             $array['id'] = $item->id;
+            $array['staffid'] = $item->staffid;
             $array['user_name'] = $item->firstname.' '.$item->lastname;
+            $array['self_enrolled_courses'] = $item->selfEnrolledCourse();
             $array['department'] = is_object($item->department) ? $item->department->name : '';
             $array['gender'] = is_object($item->gender) ? $item->gender->name : '';
             $array['courses_assigned'] = Course_user::where('company_id',$company_id)
@@ -1587,8 +1589,10 @@ class ExportController extends Controller
         fputcsv($output,
             array(
                 'S/No',
+                'Staff ID',
                 'Name',
                 'Department',
+                'No. of Self Enrolled Courses',
                 'No. of Courses Assigned/Enrolled',
                 'Average Score(100%)',
                 'Gender',
@@ -1600,8 +1604,10 @@ class ExportController extends Controller
             fputcsv($output,
                 array(
                     $i,
+                    $item['staffid'],
                     $item['user_name'],
                     $item['department'],
+                    $item['self_enrolled_courses'],
                     $item['courses_assigned'],
                     $item['aggregate_score'],
                     $item['gender'],
