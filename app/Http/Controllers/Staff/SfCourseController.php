@@ -1289,7 +1289,8 @@ class SfCourseController extends Controller
                 }
 
                 if(isset($_GET['s']))  {
-                    if($_GET['s'] != "")  {
+                    if($_GET['s'] != "")
+                    {
                     $searchTerm = $_GET['s'];
                     $this->data['courses'] = Course_company::where('company_id',$company->id)
                         ->whereHas('Course', function ($q) use ($searchTerm) {
@@ -1298,7 +1299,7 @@ class SfCourseController extends Controller
                         ->has('course')
                         ->has('company')
                         ->groupBy('course_id')
-                        ->dd($this->page_count);
+                        ->paginate($this->page_count);
                     }
                 }
 
