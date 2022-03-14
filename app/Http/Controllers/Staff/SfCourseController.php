@@ -1275,7 +1275,7 @@ class SfCourseController extends Controller
                 } else {
                     $this->data['courses'] = Course_company::where('company_id',$company->id)
                         ->whereHas('Course', function($q){
-                            $q->where('staff_enrollment', '!=','1');
+                            $q->whereNull('staff_enrollment');
                         })
                         ->has('course')
                         ->has('company')
