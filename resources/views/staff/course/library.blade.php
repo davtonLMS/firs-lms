@@ -24,7 +24,7 @@
                 <div class="card--dashboard">
                     <div class="d-flex border-bottom bg-success top-rounded px-lg-3">
                         <div class="col">
-                            <p class="my-2 text-uppercase text-white">Request a Course from your Administrator</p>
+                            <p class="my-2 text-uppercase text-white">Content Library</p>
                         </div>
                     </div>
 
