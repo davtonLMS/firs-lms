@@ -1292,7 +1292,6 @@ class SfCourseController extends Controller
                     if($_GET['s'] != "")  {
                     $searchTerm = $_GET['s'];
                     $this->data['courses'] = Course_company::where('company_id',$company->id)
-//                        ->whereRaw( "MATCH ('name','description') AGAINST ('".$searchTerm."')")
                         ->whereHas('Course', function ($q) use ($searchTerm) {
                             $q->whereRaw( "MATCH ('name','description') AGAINST ('".$searchTerm."')");
                         })
