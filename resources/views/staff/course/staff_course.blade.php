@@ -25,12 +25,12 @@
                 </div>
 
                 <div class="col-sm-12">
-                    <div class="d-flex" style="align-items: center;justify-content: space-between;">
+{{--                    <div class="d-flex" style="align-items: center;justify-content: space-between;">--}}
 
-                        <div class="ml-auto my-4">
-                            <input type="text" placeholder="Search Courses" class="form-control form-control-sm font-13" data-search >
-                        </div>
-                    </div>
+{{--                        <div class="ml-auto my-4">--}}
+{{--                            <input type="text" placeholder="Search Courses" class="form-control form-control-sm font-13" data-search >--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
                 </div>
 
 
