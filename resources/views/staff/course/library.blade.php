@@ -39,7 +39,7 @@
 
                         <div class="col-lg-3 my-2">
                             <select class="custom-select custom-select-sm select2 dynamic_select">
-                                <option disabled>Filter Courses Here..</option>
+                                <option disabled selected>Filter Courses Here..</option>
                                 <option value="{{ url('/sf/course/library') }}">All Courses</option>
                                 <option value="{{ url('/sf/course/library?ctype=request') }}">Request A Course</option>
                                 <option value="{{ url('/sf/course/library?ctype=self') }}">Self Enrolled Course</option>
