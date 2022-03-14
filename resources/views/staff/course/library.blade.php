@@ -34,7 +34,7 @@
                         </div>
 
                         <div class="col-lg-4 text-right my-2">
-{{--                            <input type="text" placeholder="Search Courses" class="form-control typeahead" />--}}
+                            <input type="text" placeholder="Search Courses" class="form-control typeahead" />
                         </div>
 
                         <div class="col-lg-3 my-2">
