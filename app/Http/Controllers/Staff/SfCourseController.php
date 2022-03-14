@@ -1298,7 +1298,7 @@ class SfCourseController extends Controller
                         ->has('course')
                         ->has('company')
                         ->groupBy('course_id')
-                        ->paginate($this->page_count);
+                        ->dd($this->page_count);
                     }
                 }
 
