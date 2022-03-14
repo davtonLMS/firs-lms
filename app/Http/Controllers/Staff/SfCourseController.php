@@ -1263,39 +1263,41 @@ class SfCourseController extends Controller
             $user_id = Auth::id();
 //            $query_data = $query_data->whereRaw( MATCH (title,content) AGAINST ('$searchTerm' IN BOOLEAN MODE)");
             if(isset($_GET['ctype']) || isset($_GET['s'])){
-                if($_GET['ctype'] == "self") {
-                    $this->data['courses'] = Course_company::where('company_id',$company->id)
-                        ->whereHas('Course', function($q){
-                            $q->where('staff_enrollment', '1');
-                        })
-                        ->has('course')
-                        ->has('company')
-                        ->groupBy('course_id')
-                        ->paginate($this->page_count);
+                if(isset($_GET['ctype'])) {
+                    if ($_GET['ctype'] == "self") {
+                        $this->data['courses'] = Course_company::where('company_id', $company->id)
+                            ->whereHas('Course', function ($q) {
+                                $q->where('staff_enrollment', '1');
+                            })
+                            ->has('course')
+                            ->has('company')
+                            ->groupBy('course_id')
+                            ->paginate($this->page_count);
+                    }
+
+                    if ($_GET['ctype'] == "request") {
+                        $this->data['courses'] = Course_company::where('company_id', $company->id)
+                            ->whereHas('Course', function ($q) {
+                                $q->whereNull('staff_enrollment');
+                            })
+                            ->has('course')
+                            ->has('company')
+                            ->groupBy('course_id')
+                            ->paginate($this->page_count);
+                    }
+
                 }
 
-                if($_GET['ctype'] == "request")  {
-                    $this->data['courses'] = Course_company::where('company_id',$company->id)
-                        ->whereHas('Course', function($q){
-                            $q->whereNull('staff_enrollment');
-                        })
-                        ->has('course')
-                        ->has('company')
-                        ->groupBy('course_id')
-                        ->paginate($this->page_count);
-                }
-
-                if($_GET['s'] != "")  {
+                if(isset($_GET['s']))  {
+                    if($_GET['s'] != "")  {
                     $searchTerm = $_GET['s'];
                     $this->data['courses'] = Course_company::where('company_id',$company->id)
-//                        ->whereHas('Course', function($q){
-//                            $q->whereNull('staff_enrollment');
-//                        })
                         ->whereRaw( "MATCH ('name','description') AGAINST ('".$searchTerm."' IN BOOLEAN MODE)")
                         ->has('course')
                         ->has('company')
                         ->groupBy('course_id')
                         ->paginate($this->page_count);
+                    }
                 }
 
 
