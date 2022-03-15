@@ -1923,6 +1923,21 @@ class HrCourseController extends Controller
             $course_user->department_id = $staff->department_id;
             $course_user->save();
 
+
+            //send email
+            $emailContent = 'Hello '.$course_request->user->firstname.' '.$course_request->user->lastname.',<br><br>';
+            $emailContent .= "Your course request has just been approved, See details below...<br><br>";
+            $emailContent .= 'Course: <b>'.$course_request->course->name.'</b><br>';
+
+
+            $mailer = new Mail();
+            $mailer->subject = 'Course Request: Approved';
+            $mailer->to = $course_request->user->email;
+            $mailer->content = $emailContent;
+            $mailer->save();
+            SendEmail::dispatch($mailer);
+
+
             return back()->with('success','Staff attached to course');
 
         } catch (\Exception $e){
@@ -1948,22 +1963,22 @@ class HrCourseController extends Controller
             $course_request = Course_request::find($course_request_id);
 
 
-            //check if duration has been set for course
-//            $duration = Course_duration::where('company_id',$company->id)
-//                ->where('course_id',$course_request->course_id)
-//                ->orderBy('id', 'desc')
-//                ->first();
-//
-//            if(!is_object($duration))
-//            {
-//                return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
-//            }
-
-
-
             //update $course_request
             $course_request->status_id = Status::getId('denied','course');
             $course_request->save();
+
+            //send email
+            $emailContent = 'Hello '.$course_request->user->firstname.' '.$course_request->user->lastname.',<br><br>';
+            $emailContent .= "Your course request has been declined, See details below...<br><br>";
+            $emailContent .= 'Course: <b>'.$course_request->course->name.'</b><br>';
+
+
+            $mailer = new Mail();
+            $mailer->subject = 'Course Request: Declined';
+            $mailer->to = $course_request->user->email;
+            $mailer->content = $emailContent;
+            $mailer->save();
+            SendEmail::dispatch($mailer);
 
             return back()->with('success','Course request declined');
 
