@@ -157,6 +157,7 @@ class HrCourseController extends Controller
 
     }
 
+
     public function staffCourses(Request $request, $user_id)
     {
         try {
@@ -215,6 +216,70 @@ class HrCourseController extends Controller
                 ->paginate($this->page_count);
 
             return view('hr.course.hr_staff_courses')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function courseRequests(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+//            $this->data['staff'] = User::find($user_id);
+
+            $this->data['course_staff'] = 'yes';
+
+//            $type_self_id = Course_assignment_type::getId('self-enrollment');
+//            $type_department_id = Course_assignment_type::getId('department');
+//            $type_group_id = Course_assignment_type::getId('group');
+//            $type_allstaff_id = Course_assignment_type::getId('all-staff');
+//            $type_staff_id = Course_assignment_type::getId('staff');
+
+            $this->data['requested_course'] = Course_request::where('company_id',$company->id)
+                ->whereNull('status_id')
+                ->get();
+
+
+//            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
+//                ->has('course')
+//                ->has('user')
+//                ->where('company_id',$company->id)
+//                ->whereIn('course_assignment_type_id',
+//                    [$type_department_id, $type_group_id, $type_allstaff_id, $type_staff_id])
+//                ->paginate($this->page_count);
+
+
+//            $this->data['selfenrolled_course'] = Course_user::where('user_id',$user_id)
+//                ->where('company_id',$company->id)
+//                ->where('course_assignment_type_id',$type_self_id)
+//                ->paginate($this->page_count);
+
+
+//            $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
+//                ->with('course')
+//                ->where('course_assignment_type_id',$type_self_id)
+//                ->dd();
+
+//            dd($this->data['self_enrolled_courses']);
+
+
+//
+//            $this->data['completed_course'] = Course_user::where('user_id',$user_id)
+//                ->with('course')
+//                ->whereNull('visible')
+//                ->where('company_id',$company->id)
+//                ->where('status_id',Status::getId('completed','course'))
+//                ->paginate($this->page_count);
+//
+//            $this->data['uncompleted_course'] = Course_user::where('user_id',$user_id)
+//                ->with('course')
+//                ->whereNull('visible')
+//                ->where('company_id',$company->id)
+//                ->where('status_id',Status::getId('uncompleted','course'))
+//                ->paginate($this->page_count);
+
+            return view('hr.course.hr_staff_course_requests')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

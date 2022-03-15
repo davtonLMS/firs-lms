@@ -48,6 +48,12 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'courses'); ?>">
+            <a href="{{ url('hr/course/requests') }}">
+                <img src="{{ asset('hr/img/courses.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Course Requests
+            </a>
+        </li>
+
         <li class="<?php echo setActivePage($pagename,'certificate'); ?>">
             <a href="{{ url('hr/certificate') }}">
                 <img src="{{ asset('hr/img/activity.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Certificates
