@@ -1931,6 +1931,48 @@ class HrCourseController extends Controller
 
     }
 
+    public function declineStaffCourseRequest(Request $request, $course_request_id)
+    {
+        try {
+            $validator = Validator::make(['course_request_id' => $course_request_id], [
+                'course_request_id' => 'required|integer|exists:course_request,id'
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",",$validator->messages()->all());
+                return redirect('hr/staff')->with('error', $error_msg);
+            }
+
+            $this->data['company'] = $company = $request->tenant;
+
+            $course_request = Course_request::find($course_request_id);
+
+
+            //check if duration has been set for course
+//            $duration = Course_duration::where('company_id',$company->id)
+//                ->where('course_id',$course_request->course_id)
+//                ->orderBy('id', 'desc')
+//                ->first();
+//
+//            if(!is_object($duration))
+//            {
+//                return redirect('hr/courses')->with('error','Please set a duration for this course, before assigning');
+//            }
+
+
+
+            //update $course_request
+            $course_request->status_id = Status::getId('denied','course');
+            $course_request->save();
+
+            return back()->with('success','Course request declined');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     public function assignStaffCourseRaw(Request $request)
     {
         try {

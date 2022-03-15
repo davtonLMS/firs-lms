@@ -82,10 +82,21 @@
                                                             <div class="col-lg-3">
                                                                 <div class="show_button mt-lg-4">
                                                                     <div class="mb-3">
-                                                                        <a href="{{ url('hr/course/approverequest/'.$req->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-green font-12 width-150 md-btn-block">Assign Course</a>
+                                                                        <a href="{{ url('hr/course/approverequest/'.$req->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-green font-12 width-150 md-btn-block">Approve Course</a>
+                                                                    </div>
+                                                                    <div class="mb-3">
+                                                                        <a href="{{ url('hr/course/approverequest/'.$req->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-red font-12 width-150 md-btn-block">Decline Course</a>
                                                                     </div>
                                                                 </div>
                                                             </div>
+
+{{--                                                            <div class="col-lg-3">--}}
+{{--                                                                <div class="show_button mt-lg-4">--}}
+{{--                                                                    <div class="mb-3">--}}
+{{--                                                                        <a href="{{ url('hr/course/approverequest/'.$req->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-green font-12 width-150 md-btn-block">Decline Course</a>--}}
+{{--                                                                    </div>--}}
+{{--                                                                </div>--}}
+{{--                                                            </div>--}}
 
                                                         </div>
                                                     </div>
