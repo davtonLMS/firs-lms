@@ -615,7 +615,7 @@ class SfCourseController extends Controller
             $path = base_path('public/certs/');
             $reference = $course_user->id.strtotime($course_user->created_at);
             $file_name = $path.$reference.'.pdf';
-            $url = "https://davtonlms.com/certview/".$course_user->id;
+            $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
             $certificate_path = 'certs/'.$reference.'.pdf';
             if(!is_file($file_name)){
                 PDF::loadFile($url)->save($file_name);
@@ -993,7 +993,13 @@ class SfCourseController extends Controller
 
             //check if course has already been saved
             $this->data['course'] =  $course = $course_user->course;
-            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->created_at));
+            if(isset($_GET['t'])){
+                if($_GET['t'] == 'now'){
+                    $this->data['completed_date'] = date('F d,  Y');
+                }
+            } else {
+                $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->created_at));
+            }
 
             $this->data['company'] = $company = $course_user->company;
 

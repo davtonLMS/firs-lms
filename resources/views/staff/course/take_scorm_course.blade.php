@@ -27,7 +27,7 @@
                     <div class="col px-0">
                         <p class="text-dark font-13">
                             <a class="btn btn-green"
-                               onclick="return confirm('Clicking this button means you have completed this course')"
+                               onclick="return confirm('Clicking this button means you have completed this course, and you will be scored accordingly')"
                                href="{{ url('sf/course/complete/'.$course->slug) }}">
                                 Click To Finish Course
                             </a>
