@@ -417,7 +417,7 @@ class HrStaffController extends Controller
                                     $gender_id = ($gender_name == 'Male') ? $gender_male->id : $gender_female->id;
 
                                     //check if email exists in database
-                                    $user_exist = User::where('email',$email)->first();
+                                    $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
 
                                     if(is_object($user_exist)){
                                         $user = $user_exist;
