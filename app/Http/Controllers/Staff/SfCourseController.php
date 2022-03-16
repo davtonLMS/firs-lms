@@ -130,6 +130,33 @@ class SfCourseController extends Controller
         }
     }
 
+    public function inprogress(Request $request)
+    {
+        try {
+
+            $user_id = Auth::id();
+
+            $this->data['company'] = $request->tenant;
+            $inprogress_status_id = Status::getId('in-progress');
+
+
+            $this->data['courses'] = Course_user::where('user_id',$user_id)
+                ->where('status_id',$inprogress_status_id)
+                ->with('course')
+                ->orderBy('id','desc')
+                ->whereNull('visible')
+                ->get();
+
+            $this->data['staff_course_page'] = 'yes';
+            $this->data['timeSpent'] = 'yes';
+
+
+            return view('staff.course.course_inprogress')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     public function learningPathCourses(Request $request, $slug)
     {
         try {

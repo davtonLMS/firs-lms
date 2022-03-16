@@ -23,6 +23,12 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'course'); ?>">
+            <a href="{{ url('sf/courses/inprogress') }}">
+                <img src="{{ asset('staff/img/courses.png') }}" alt="department" class="mb-1 mr-3 img-fluid" width="15" /> Courses In-Progress
+            </a>
+        </li>
+
         <li class="<?php echo setActivePage($pagename,'report'); ?>">
             <a href="{{ url('sf/report') }}">
                 <img src="{{ asset('staff/img/reports.png') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Reports

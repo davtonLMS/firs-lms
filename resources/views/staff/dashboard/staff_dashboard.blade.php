@@ -32,7 +32,7 @@
                     </div>
 
                     <div class="col-md-4 px-md-2 my-3 my-lg-0">
-                        <a href="{{ url('sf/course') }}">
+                        <a href="{{ url('sf/courses/inprogress') }}">
                             <div class="step-card--blue">
                                 <div class="px-3 pt-2 pb-2 position-relative">
                                     <h2 class="text-white font-weight-bold">{{ $requested_course }}</h2>
