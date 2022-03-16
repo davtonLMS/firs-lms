@@ -36,7 +36,7 @@
                             <div class="step-card--blue">
                                 <div class="px-3 pt-2 pb-2 position-relative">
                                     <h2 class="text-white font-weight-bold">{{ $requested_course }}</h2>
-                                    <p class="weight-semi-bold font-35 text-white mb-0">Requested Courses</p>
+                                    <p class="weight-semi-bold font-35 text-white mb-0">Courses In-Progress</p>
                                     <p class="mb-0 text-white--dim">You have {{ $requested_course }} course(s) requested.</p>
                                     <img src="{{ asset('staff/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
                                     <button class="btn btn-white mt-1 font-12 py-1">Manage Courses</button>
