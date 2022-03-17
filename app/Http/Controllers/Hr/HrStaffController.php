@@ -601,7 +601,7 @@ class HrStaffController extends Controller
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->whereRaw('department_id IS NULL or department_id = ?','0')
                 ->orderBy('id','desc')
-                ->get();
+                ->dd();
 
 
             if(isset($_POST) && !empty($_POST))
