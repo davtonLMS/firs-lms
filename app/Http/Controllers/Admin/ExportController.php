@@ -1140,6 +1140,8 @@ class ExportController extends Controller
                 $array['id'] = $item->id;
                 $array['staffid'] = $item->user->staffid;
                 $array['self_enrolled_course'] = $item->user->selfEnrolledCourse();
+                $array['date_enrolled'] = $item->assigned_date;
+                $array['date_completed'] = $item->completed_date;
                 $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                 $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
                 $array['division'] = is_object($item->user->division) ? $item->division->department->name : '';
@@ -1259,6 +1261,8 @@ class ExportController extends Controller
                 'Subsidiary',
                 'Gender',
                 'Self Enrolled Courses',
+                'Date Enrolled',
+                'Date Completed',
                 'Score',
                 'Status',
             ));
@@ -1276,6 +1280,8 @@ class ExportController extends Controller
                     $item['subsidiary'],
                     $item['gender'],
                     $item['self_enrolled_course'],
+                    $item['date_enrolled'],
+                    $item['date_completed'],
                     $item['aggregate_score'],
                     $item['status'],
                 ));

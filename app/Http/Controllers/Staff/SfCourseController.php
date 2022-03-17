@@ -714,24 +714,7 @@ class SfCourseController extends Controller
                 chmod($file_name,0777);
             }
             //generate pdf
-
-
-            //save pdf path in model
-//            $certificate_user = new Certificate_user();
-//            $certificate_user->company_id = $company->id;
-//            $certificate_user->certificate_id = $certificate_type->id;
-//            $certificate_user->course_id = $course_user->course_id;
-//            $certificate_user->user_id = $course_user->user_id;
-//            $certificate_user->path = $certificate_path;
-//            $certificate_user->save();
-
             return response()->download(public_path($certificate_path));
-
-//            $mail->save();
-//
-//            SendAttachment::dispatch($mail);
-
-//            return redirect('sf/course')->with('success','course submitted successfully!');
         } catch (\Exception $e){
             throw new PageException($e);
         }
