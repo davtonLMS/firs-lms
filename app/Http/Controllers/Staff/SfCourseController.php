@@ -707,7 +707,7 @@ class SfCourseController extends Controller
             $path = base_path('public/certs/');
             $reference = $course_user->id.strtotime($course_user->created_at);
             $file_name = $path.$reference.'.pdf';
-            $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
+            $url = "https://testdavtonlms.davtonlms.tech/certview/".$course_user->id."?t=now";
             $certificate_path = 'certs/'.$reference.'.pdf';
             if(!is_file($file_name)){
                 PDF::loadFile($url)->save($file_name);
