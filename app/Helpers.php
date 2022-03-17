@@ -3,6 +3,15 @@
 use App\Jobs\SendEmail;
 use Illuminate\Http\Request;
 
+if(!function_exists('getCertLink')) {
+    function getCertLink($id, $created_at)
+    {
+        $path = base_path('public/certs/');
+        $reference = $id.strtotime($created_at);
+        return $path.$reference.'.pdf';
+    }
+}
+
 if(!function_exists('arrayToObject')) {
     function arrayToObject($array)
     {

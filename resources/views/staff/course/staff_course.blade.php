@@ -359,6 +359,11 @@
                                                                         <a href="{{ url('certview/'.$comp->id) }}" class="btn btn-green font-12 width-150 md-btn-block" >View Certificate</a>
                                                                     </div>
                                                                 </div>
+                                                                <div class="show_button mt-lg-4">
+                                                                    <div class="mb-3">
+                                                                        <a download="" href="{{ getCertLink($comp->id,$comp->created_at) }}" class="btn btn-green font-12 width-150 md-btn-block" >Download Certificate</a>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
