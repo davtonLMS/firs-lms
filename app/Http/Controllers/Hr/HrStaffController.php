@@ -91,64 +91,59 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
-//            if(count($_GET) > 0) {
+
+            $staffs = User::where('company_id',$company->id)
+                ->where('role_id',$staff_role_id)
+                ->orderBy('id','desc');
+
+            if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+                if($_GET['sd'] != "" && $_GET['sd'] != "")
+                    $staffs->whereBetween('created_at', [$fromDate, $toDate]);
+            }
+
+            if(isset($_GET['gid'])) {
+                if($_GET['gid'] != "")
+                $staffs->where('gender_id', $_GET['gid']);
+            }
+
+            if(isset($_GET['did'])) {
+                if($_GET['did'] != "")
+                $staffs->where('department_id', $_GET['did']);
+            }
+
+            if(isset($_GET['s'])) {
+                $searchTerm = $_GET['s'];
+                $staffs->whereRaw( "MATCH (`firstname`,`lastname`) AGAINST ('".$searchTerm."')");
+            }
+
+            $this->data['staffs'] = $staffs->get();
 
 
-//                if(isset($_GET['sd']) && isset($_GET['ed'])){
+            $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+                ->has('course')
+                ->has('company')
+                ->get();
 
 
-//                    $this->data['staffs'] = User::where('company_id',$company->id)
-//                        ->where('role_id',$staff_role_id)
-//                        ->orderBy('id','desc')
-//                        ->whereBetween('created_at',[$fromDate, $toDate])
-//                        ->paginate($this->page_count);
-
-                    $staffs = User::where('company_id',$company->id)
-                        ->where('role_id',$staff_role_id)
-                        ->orderBy('id','desc');
-                    if(isset($_GET['sd']) && isset($_GET['ed'])) {
-                        $fromDate = $_GET['sd'];
-                        $toDate = $_GET['ed'];
-                        if($_GET['sd'] != "" && $_GET['sd'] != "")
-                            $staffs->whereBetween('created_at', [$fromDate, $toDate]);
-                    }
-
-                    if(isset($_GET['gid'])) {
-                        if($_GET['gid'] != "")
-                        $staffs->where('gender_id', $_GET['gid']);
-                    }
-
-                    if(isset($_GET['did'])) {
-                        if($_GET['did'] != "")
-                        $staffs->where('department_id', $_GET['did']);
-                    }
-
-                    $this->data['staffs'] = $staffs->get();
-
-
-                    $this->data['company_courses'] = Course_company::where('company_id',$company->id)
-                        ->has('course')
-                        ->has('company')
-                        ->get();
-
-
-                    $this->data['department'] = Department::where('company_id',$company->id)->get();
+            $this->data['department'] = Department::where('company_id',$company->id)->get();
 
 
 
-                    $groups = Group::where('company_id',$company->id)
-                        ->orderBy('id','desc');
+            $groups = Group::where('company_id',$company->id)
+                ->orderBy('id','desc');
 
-                        if(isset($_GET['sd']) && isset($_GET['ed'])) {
-                            $fromDate = $_GET['sd'];
-                            $toDate = $_GET['ed'];
-                            $groups->whereBetween('created_at', [$fromDate, $toDate]);
-                        }
-                    $this->data['groups'] = $groups->get();
+                if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                    $fromDate = $_GET['sd'];
+                    $toDate = $_GET['ed'];
+                    $groups->whereBetween('created_at', [$fromDate, $toDate]);
+                }
+            $this->data['groups'] = $groups->get();
 
-                    $this->data['company_groups'] = Group::where('company_id',$company->id)
-                        ->orderBy('id','desc')
-                        ->get();
+            $this->data['company_groups'] = Group::where('company_id',$company->id)
+                ->orderBy('id','desc')
+                ->get();
 
             if(isset($_POST) && !empty($_POST)){
 
