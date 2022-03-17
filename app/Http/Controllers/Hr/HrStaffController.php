@@ -602,7 +602,7 @@ class HrStaffController extends Controller
                 ->whereRaw('department_id IS NULL or department_id = ?','0')
                 ->orderBy('id','desc')
                 ->get();
-//
+
 
             if(isset($_POST) && !empty($_POST))
             {
