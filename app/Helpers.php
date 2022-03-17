@@ -7,6 +7,7 @@ if(!function_exists('getCertLink')) {
     function getCertLink($id, $created_at)
     {
         $path = base_path('public/certs/');
+        return $id;
         $reference = $id.strtotime($created_at);
         return $path.$reference.'.pdf';
     }
