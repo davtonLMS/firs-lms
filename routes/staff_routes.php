@@ -25,7 +25,7 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf/course/playscorm/{slug}', [SfCourseController::class,'takeScormCourse']);
     Route::get('sf/course/play/{slug}', [SfCourseController::class,'takeCourse']);
     Route::get('sf/course/complete/{slug}', [SfCourseController::class,'completeCourse']);
-    Route::get('sf/getpdf', [SfCourseController::class, 'pdfview']);
+    Route::get('sf/getpdf/{id}', [SfCourseController::class, 'pdfview']);
 
 //    Route::get('sf/course/scormcomplete/{slug}', [SfCourseController::class,'completeScormCourse']);
     Route::post('course/rate/{id}', [SfCourseController::class,'rateCourse']);
