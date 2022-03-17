@@ -1060,7 +1060,7 @@ class SfCourseController extends Controller
                     $this->data['completed_date'] = date('F d,  Y');
                 }
             } else {
-                $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->created_at));
+                $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
             }
 
             $this->data['company'] = $company = $course_user->company;
