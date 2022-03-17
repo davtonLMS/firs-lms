@@ -596,8 +596,7 @@ class HrStaffController extends Controller
                 ->where('department_id',$department_id)
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
-//
-            //
+
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->whereRaw('department_id IS NULL or department_id = ?','0')
