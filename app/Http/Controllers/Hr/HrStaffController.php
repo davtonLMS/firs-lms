@@ -599,7 +599,7 @@ class HrStaffController extends Controller
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
-                ->whereNull('department_id')
+                ->whereRaw('department_id IS NULL or department_id = ?','0')
                 ->orderBy('id','desc')
                 ->get();
 
