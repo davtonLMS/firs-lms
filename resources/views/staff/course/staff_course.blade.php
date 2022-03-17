@@ -44,7 +44,7 @@
                                 <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3" id="nav-assigned-tab" data-toggle="tab" href="#nav-assigned" role="tab" aria-controls="nav-assigned" aria-selected="false">Assigned</a>
                                 <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-assigned-tab" data-toggle="tab" href="#nav-self" role="tab" aria-controls="nav-self" aria-selected="false">Self Enrolled</a>
 
-                                <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Courses</a>
+                                <a class="nav-dash nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Requested Courses</a>
 
 
                                 <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-completed-tab" data-toggle="tab" href="#nav-completed" role="tab" aria-controls="nav-completed" aria-selected="false">Completed</a>
