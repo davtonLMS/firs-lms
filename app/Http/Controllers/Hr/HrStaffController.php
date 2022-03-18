@@ -233,7 +233,7 @@ class HrStaffController extends Controller
                 $user->lastname = $lastname;
                 $user->email = $email;
                 $user->gender_id = $gender_id;
-                $user->phone = $staff_phone;
+                $user->phone = is_null($staff_phone) ? '' : $staff_phone;
                 $user->staffid = $staff_id;
                 $user->stafflevel = $staff_level;
                 $user->role_id = Role::getId('staff');
