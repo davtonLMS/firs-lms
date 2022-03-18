@@ -1917,6 +1917,7 @@ class HrCourseController extends Controller
             $course_user->user_id = $course_request->user_id;
             $course_user->course_id = $course_request->course_id;
             $course_user->company_id = $company->id;
+            $course_user->status_id = Status::getId('not-started');
             $course_user->course_duration_id = $duration->id;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
