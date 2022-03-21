@@ -40,6 +40,6 @@ class Course_user extends Model implements Auditable {
     }
 
     public function assignmentType(){
-        return $this->belongsTo('App\Models\Course_assignment_type');
+        return $this->belongsTo('App\Models\Course_assignment_type','course_assignment_type_id');
     }
 }
