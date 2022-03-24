@@ -211,6 +211,8 @@ Route::any('hr/export/staff',  [ExportController::class,'hrStaff']);
 Route::any('hr/export/group',  [ExportController::class,'hrGroup']);
 Route::any('hr/export/groupstaff/{id}',  [ExportController::class,'hrGroupStaff']);
 Route::any('hr/export/department',  [ExportController::class,'hrDepartment']);
+Route::any('hr/export/subsidiary',  [ExportController::class,'hrSubsidiary']);
+Route::any('hr/export/division',  [ExportController::class,'hrDivision']);
 Route::any('hr/export/departmentstaff/{id}',  [ExportController::class,'hrDepartmentStaff']);
 Route::any('hr/export/courses',  [ExportController::class,'hrCourses']);
 Route::any('hr/export/course/staff/{id}',  [ExportController::class,'hrCourseStaff']);
