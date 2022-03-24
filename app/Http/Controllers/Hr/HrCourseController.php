@@ -230,6 +230,7 @@ class HrCourseController extends Controller
             $this->data['course_staff'] = 'yes';
 
             $this->data['courses'] = Course_request::where('company_id',$company->id)
+                ->orderBy('id', 'desc')
                 ->whereNull('status_id')
                 ->get();
 
