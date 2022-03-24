@@ -35,7 +35,7 @@
                         <a href="{{ url('sf/courses/inprogress') }}">
                             <div class="step-card--blue">
                                 <div class="px-3 pt-2 pb-2 position-relative">
-                                    <h2 class="text-white font-weight-bold">{{ $requested_course }}</h2>
+                                    <h2 class="text-white font-weight-bold">{{ $course_in_progress }}</h2>
                                     <p class="weight-semi-bold font-35 text-white mb-0">Courses In-Progress</p>
                                     <p class="mb-0 text-white--dim">You have {{ $requested_course }} course(s) requested.</p>
                                     <img src="{{ asset('staff/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />

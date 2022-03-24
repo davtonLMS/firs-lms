@@ -76,6 +76,17 @@ class SfDashboardController extends Controller
                 ->has('course')
                 ->count();
 
+
+            $inprogress_status_id = Status::getId('in-progress');
+            $this->data['course_in_progress'] = Course_user::where('user_id',$user_id)
+                ->where('status_id',$inprogress_status_id)
+                ->with('course')
+                ->orderBy('id','desc')
+                ->whereNull('visible')
+                ->count();
+
+
+
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
             return view('staff.dashboard.staff_dashboard')->with($this->data);
