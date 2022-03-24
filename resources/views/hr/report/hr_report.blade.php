@@ -166,6 +166,7 @@
                                         <hr>
 
                                         <a href="{{ url($url) }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
+                                        <a href="{{ url($master_report) }}" class="btn btn-primary float-left font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Master Report</a>
                                         <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>

@@ -75,14 +75,7 @@ class HrReportController extends Controller
 
             $this->data['reportpage'] = 'yes';
 
-//
-//            if(isset($_GET['fromDate']) && isset($_GET['toDate'])) {
-//
-//                $this->getFiteredReportData($_GET, $company);
-//            } else {
-                $this->getReportData($company);
-//            }
-
+            $this->getReportData($company);
 
 
             $staffRecords = User::where('company_id',$company->id);
@@ -157,6 +150,7 @@ class HrReportController extends Controller
             $resultArray4 = array();
 
             $this->data['url'] = 'hr/export/reports/'.$company->id;
+            $this->data['master_report'] = 'hr/export/masterreport/'.$company->id;
             $array_url = array();
 
             if(count($_GET) > 0)

@@ -1648,5 +1648,155 @@ class ExportController extends Controller
         exit;
     }
 
+    public function hrMasterReports(Request $request, $company_id)
+    {
+        $courseUserRecords = Course_user::where('company_id',$company_id)->get();
+
+        $courseStaffs = array();
+        for($i=0; $i<count($courseUserRecords); $i++)
+        {
+            $item = $courseUserRecords[$i];
+
+            $array['i'] = $i+1;
+            $array['id'] = $item->id;
+            $array['staffid'] = is_object($item->user) ? $item->user->staffid : '';
+            $array['staff_name'] = is_object($item->user) ? $item->user->firstname.' '.$item->user->lastname : '';
+            $array['staff_email'] = is_object($item->user) ? $item->user->email : '';
+            $array['staff_level'] = is_object($item->user) ? $item->user->stafflevel : '';
+            $array['department'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->department)){
+                    $array['department'] = $item->user->department->name;
+                }
+            }
+
+            $array['division'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->division)){
+                    $array['division'] = $item->user->division->name;
+                }
+            }
+
+            $array['subsidiary'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->subsidiary)){
+                    $array['subsidiary'] = $item->user->subsidiary->name;
+                }
+            }
+
+            $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->name : '';
+            $array['course_name'] = is_object($item->course) ? $item->course->name : '';
+
+            $quiz_results = Quiz_result::where('company_id', $company_id)
+                ->where('user_id',$item->user_id)
+                ->where('course_id',$item->course_id)
+                ->has('company')
+                ->has('quiz')
+                ->has('course')
+                ->has('user')
+                ->orderBy('percent','desc')
+                ->groupBy('quiz_id')
+                ->get();
+
+
+            $totalScore = 0;
+            foreach ($quiz_results as $qui)
+            {
+                $totalScore = $totalScore + $qui->percent;
+            }
+
+            $resultCount = count($quiz_results);
+
+            if($resultCount == 0)
+            {
+                $array['course_score'] = 'Nil';
+            } else {
+                $array['course_score'] = $totalScore / $resultCount;
+            }
+
+            $array['date_assigned'] = date('Y m d',strtotime($item->assigned_date));
+            $array['date_completed'] = date('Y m d',strtotime($item->completed_date));
+
+            $array['gender'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->gender)){
+                    $array['gender'] = $item->user->gender->name;
+                }
+            }
+
+            $array['course_status'] = '';
+            if(is_object($item->status)){
+                $array['course_status'] = $item->status->name;
+            }
+
+            array_push($courseStaffs, $array);
+        }
+
+
+        $filename = 'master_reports.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Staff ID',
+                'Staff Name',
+                'Staff Email Address',
+                'Staff Level/Grade',
+                'Department',
+                'Division',
+                'Subsidiary',
+                'Course Mode',
+                'Course Name',
+                'Course Score',
+                'Date Assigned',
+                'Date Completed',
+                'Gender',
+                'Course Status',
+            ));
+        $i = 1;
+        foreach ($courseStaffs as $item) {
+            fputcsv($output,
+                array(
+                    $i,
+                    $item['staffid'],
+                    $item['staff_name'],
+                    $item['staff_email'],
+                    $item['staff_level'],
+                    $item['department'],
+                    $item['division'],
+                    $item['subsidiary'],
+                    $item['course_mode'],
+                    $item['course_name'],
+                    $item['course_score'],
+                    $item['date_assigned'],
+                    $item['date_completed'],
+                    $item['gender'],
+                    $item['course_status'],
+                ));
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
 
 }
