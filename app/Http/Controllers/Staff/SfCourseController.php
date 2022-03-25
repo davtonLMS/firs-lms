@@ -9,6 +9,7 @@ use App\Jobs\SendAttachment;
 use App\Jobs\SendEmail;
 use App\Models\Certificate;
 use App\Models\Certificate_user;
+use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
