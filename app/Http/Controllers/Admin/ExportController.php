@@ -1403,7 +1403,7 @@ class ExportController extends Controller
                     $item['division'],
                     $item['subsidiary'],
                     $item['gender'],
-                    $array['course_mode'],
+                    $item['course_mode'],
                     $item['self_enrolled_course'],
                     $item['date_enrolled'],
                     $item['date_completed'],
