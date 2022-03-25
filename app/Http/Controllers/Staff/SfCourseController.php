@@ -696,7 +696,7 @@ class SfCourseController extends Controller
                 return back()->with('error',implode(",",$validator->messages()->all()));
             }
 
-            $company = $request->tenant;
+            $company = Company::where('id',96)->first();
             $course = Course::where('slug',$slug)->first();
             $complete_id = Status::getId('completed');
 
