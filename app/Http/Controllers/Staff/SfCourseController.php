@@ -697,7 +697,7 @@ class SfCourseController extends Controller
             }
 
             $company = $request->tenant;
-            $course = Course::where('id',$slug)->first();
+            $course = Course::where('slug',$slug)->first();
             $complete_id = Status::getId('completed');
 
             //check if course has already been saved
