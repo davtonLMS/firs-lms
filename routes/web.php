@@ -45,6 +45,7 @@ Route::get('/corporate',  [ContentController::class, 'corporate']);
 Route::get('/blog',  [ContentController::class, 'blog']);
 Route::get('/blog/{slug}',  [ContentController::class, 'blogdetail']);
 
+Route::get('getscore/{slug}/{id}', [SfCourseController::class,'getCourseScore']);
 
 
 //blog chat
