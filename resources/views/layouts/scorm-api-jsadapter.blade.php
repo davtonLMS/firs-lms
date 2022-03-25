@@ -18,6 +18,8 @@ API.LMSGetLastError   = LMSGetLastError;
 API.LMSGetErrorString = LMSGetErrorString;
 API.LMSGetDiagnostic  = LMSGetDiagnostic;
 
+// API.LM
+
 
 // console.log(API)
 function LMSInitialize() {
@@ -30,7 +32,7 @@ function LMSGetValue(key) {
 //...do your SCORM-compatible stuff
 
     // console.log("get key")
-    // console.log(key)
+    console.log(key)
 
 
     if (!_isInitialized()) {
@@ -74,6 +76,7 @@ function LMSGetDiagnostic(errorCode) {
 }
 
 function LMSSetValue(key, value) {
+    // console.log("Set Key: " + key );
     // console.log("Set Key: " + key + " Value: " + value);
     // console.log('\n')
     if (!_isInitialized()) {
@@ -116,7 +119,8 @@ function LMSCommit(status = '') {
         session:session,
         status: status }
 
-    console.log(append)
+    console.log(data)
+    // console.log(append)
 
     // data = Base64.encode(data);
     // let response;

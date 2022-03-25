@@ -368,7 +368,7 @@ class SfCourseController extends Controller
             //get number of views
             $view_count = Course_view::where('user_id',Auth::id())
                 ->where('course_id',$course->id)
-                ->where('course_user_id',$course->id)
+                ->where('course_user_id',$course_user->id)
                 ->count();
 
             if($view_count == 0 ){
@@ -454,8 +454,6 @@ class SfCourseController extends Controller
                 ->where('status_id',$complete_id)
                 ->orderBy('id','desc')
                 ->first();
-
-
 
 
             if(is_object($complete_status)){
@@ -554,6 +552,8 @@ class SfCourseController extends Controller
                     $course_user->learning_path_id = $learning_path_course->learning_path_id;
                     $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
                     $course_user->status_id = $courseStatusID;
+                    $course_user->passmark = $course->passmark;
+                    $course_user->score = $averageScore;
                     $course_user->save();
 
                 }
@@ -624,6 +624,8 @@ class SfCourseController extends Controller
                 $course_user->progress_bar = 100;
                 $course_user->completed_date = date('Y-m-d');
                 $course_user->status_id = $courseStatusID;
+                $course_user->passmark = $course->passmark;
+                $course_user->score = $averageScore;
                 $course_user->save();
             }
 
@@ -676,6 +678,262 @@ class SfCourseController extends Controller
             $mail->save();
 
             SendAttachment::dispatch($mail);
+
+            return redirect('sf/course')->with('success','course submitted successfully!');
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+    public function getCourseScore(Request $request, $slug, $user_id )
+    {
+        try {
+
+            $validator = Validator::make(['slug' => $slug], [
+                'slug' => 'required|exists:course,slug',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error',implode(",",$validator->messages()->all()));
+            }
+
+            $company = $request->tenant;
+            $course = Course::where('id',$slug)->first();
+            $complete_id = Status::getId('completed');
+
+            //check if course has already been saved
+            $complete_status = Course_user::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->where('status_id',$complete_id)
+                ->orderBy('id','desc')
+                ->first();
+
+
+
+
+            if(is_object($complete_status)){
+                return redirect('sf/course')->with('success','course submitted earlier!');
+            }
+
+            //check if its a scorm course
+            if(is_object($course->course_type)){
+                if($course->course_type->slug == 'scorm'){
+                    $this->markScormCourse($company, $slug);
+                }
+            }
+
+            $course_user = Course_user::where('course_id', $course->id)
+                ->where('user_id',Auth::id())
+                ->orderBy('id','desc')
+                ->first();
+
+
+            //check if course is mapped to a learning path
+            $learning_path_course = Learning_path_course::where('company_id', $company->id)
+                ->where('course_id',$course->id)
+                ->first();
+
+            if(is_object($learning_path_course)){
+                //check if user is mapped to this learning path
+                $learning_path_staff = Learning_path_staff::where('user_id',$user_id)
+                    ->where('learning_path_id',$learning_path_course->learning_path_id)
+                    ->first();
+
+                if(is_object($learning_path_staff)){
+                    //save result into course_user
+
+                    //get course assigned date
+                    $learning_path_staff_date = strtotime($learning_path_staff->created_at);
+                    $learning_path_course_date = strtotime($learning_path_course->created_at);
+
+                    if($learning_path_staff_date > $learning_path_course_date){
+                        $assigned_date = date('Y-m-d', $learning_path_staff_date);
+                    } else {
+                        $assigned_date = date('Y-m-d', $learning_path_course_date);
+                    }
+
+
+                    if(!is_object($course_user)){
+                        $course_user = new Course_user();
+                        $course_user->company_id = $company->id;
+                        $course_user->course_id = $course->id;
+                        $course_user->assigned_date = $assigned_date;
+                        $course_user->user_id = $user_id;
+                        $course_user->course_assignment_type_id = Course_assignment_type::getId('learning-path');
+                    }
+
+
+
+                    if(is_object($course->course_type)){
+                        if($course->course_type->slug != 'scorm'){
+                            //get all quiz attached to course
+                            $allQuiz = Quiz::where('course_id',$course->id)->count();
+
+                            $quizResult = Quiz_result::where('company_id', $company->id)
+                                ->where('course_id',$course->id)
+                                ->where('user_id',$user_id)
+                                ->has('company')
+                                ->has('quiz')
+                                ->has('course')
+                                ->has('user')
+                                ->sum('percent');
+
+                            $averageScore = $quizResult / $allQuiz;
+
+                        } else {
+
+                            $averageScore = Quiz_result::where('company_id', $company->id)
+                                ->where('course_id',$course->id)
+                                ->where('user_id',$user_id)
+                                ->has('company')
+                                ->has('quiz')
+                                ->has('course')
+                                ->has('user')
+                                ->sum('percent');
+                        }
+                    }
+
+                    if($course->passmark > $averageScore){
+                        $courseStatusID = Status::getId('uncompleted');
+                    } else {
+                        $courseStatusID = Status::getId('completed');
+                    }
+
+
+
+                    dd($course->passmark." -- ".$averageScore);
+//                    $course_user->completed_date = date('Y-m-d');
+//                    $course_user->progress_bar = 100;
+//                    $course_user->learning_path_id = $learning_path_course->learning_path_id;
+//                    $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
+//                    $course_user->status_id = $courseStatusID;
+//                    $course_user->passmark = $course->passmark;
+//                    $course_user->score = $averageScore;
+//                    $course_user->save();
+
+                }
+
+            } else {
+
+                if(!is_object($course_user)){
+                    $course_user = new Course_user();
+                    $course_user->company_id = $company->id;
+                    $course_user->course_id = $course->id;
+                    $course_user->user_id = $user_id;
+                }
+
+                $allQuiz = Quiz::where('course_id',$course->id)->count();
+
+
+
+                //check if user has passed the course
+                if(is_object($course->course_type)){
+                    if($course->course_type->slug != 'scorm'){
+                        //get all quiz attached to course
+                        $allQuiz = Quiz::where('course_id',$course->id)->count();
+
+                        $quizResult = Quiz_result::where('company_id', $company->id)
+                            ->where('course_id',$course->id)
+                            ->where('user_id',$user_id)
+                            ->has('company')
+                            ->has('quiz')
+                            ->has('course')
+                            ->has('user')
+                            ->sum('percent');
+
+                        if($allQuiz > 0){
+                            $averageScore = $quizResult / $allQuiz;
+                        } else {
+                            $averageScore = 0;
+                        }
+
+
+                    } else {
+
+                        $averageScore = Quiz_result::where('company_id', $company->id)
+                            ->where('course_id',$course->id)
+                            ->where('user_id',$user_id)
+                            ->has('company')
+                            ->has('quiz')
+                            ->has('course')
+                            ->has('user')
+                            ->sum('percent');
+
+                    }
+                }
+
+                if($allQuiz > 0) {
+
+                    if ($course->passmark > $averageScore) {
+                        $courseStatusID = Status::getId('uncompleted');
+                    } else {
+                        $courseStatusID = Status::getId('completed');
+                    }
+
+                } else {
+                    $courseStatusID = Status::getId('completed');
+                }
+
+                dd($course->passmark." -- ".$averageScore);
+
+
+                //check
+//                $course_user->progress_bar = 100;
+//                $course_user->completed_date = date('Y-m-d');
+//                $course_user->status_id = $courseStatusID;
+//                $course_user->passmark = $course->passmark;
+//                $course_user->score = $averageScore;
+//                $course_user->save();
+            }
+
+            //check
+            //generate certificate
+            //get certificate type
+//            if(is_object($company->certificate)){
+//                $certificate_type = $company->certificate;
+//            } else {
+//                $certificate_type = Certificate::where('slug','default')->first();
+//            }
+
+            //load certificate
+
+            //check if file exists
+//            $path = base_path('public/certs/');
+//            $reference = $course_user->id.strtotime($course_user->created_at);
+//            $file_name = $path.$reference.'.pdf';
+//            $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
+//            $certificate_path = 'certs/'.$reference.'.pdf';
+//            if(!is_file($file_name)){
+//                PDF::loadFile($url)->save($file_name);
+//                chmod($file_name,0777);
+//            }
+//            //generate pdf
+//
+//
+//            //save pdf path in model
+//            $certificate_user = new Certificate_user();
+//            $certificate_user->company_id = $company->id;
+//            $certificate_user->certificate_id = $certificate_type->id;
+//            $certificate_user->course_id = $course->id;
+//            $certificate_user->user_id = $course_user->user_id;
+//            $certificate_user->path = $certificate_path;
+//            $certificate_user->save();
+//
+//
+//            //send certificate pdf to user email
+//            $user = Auth::user();
+//            $mail = new Mail;
+//            $mail->subject = 'Certificate of Completion';
+//            $mail->to = $user->email;
+//            $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
+//            $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
+//            $message .= "Course: ".$course->name." <br>";
+//
+//
+//            $mail->content = $message;
+//            $mail->template = $file_name;
+//            $mail->save();
+//
+//            SendAttachment::dispatch($mail);
 
             return redirect('sf/course')->with('success','course submitted successfully!');
         } catch (\Exception $e){

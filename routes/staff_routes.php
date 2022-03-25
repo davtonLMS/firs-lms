@@ -16,6 +16,9 @@ Route::any('fetchcomments', [ForumController::class,'fetchcomment']);
 Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
 //Route::get('certview/{id}', [SfCourseController::class,'certview']);
 
+
+Route::get('sf/course/complete/{slug}/{id}', [SfCourseController::class,'getCourseScore']);
+
 //HR ROUTES
 Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf', [SfDashboardController::class,'index']);

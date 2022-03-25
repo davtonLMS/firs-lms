@@ -123,20 +123,13 @@
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
-{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
-{{--<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>--}}
-{{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
-{{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
-{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 
 <script type="text/javascript">
     $(function() {
         $('#comments-container').comments({
             <?php
-//
                     $user_id = Auth::id();
-//
                     if(is_file(asset(Auth::user()->user_image)))
                     {
                         $chat_image =  asset(Auth::user()->user_image);
@@ -144,7 +137,7 @@
                         $chat_image =  asset('hr/img/user.png');
                     }
                 ?>
-<!---->
+
             profilePictureURL: "<?php echo $chat_image; ?>",
             currentUserId: "<?php echo $user_id; ?>",
             roundProfilePictures: true,
@@ -301,12 +294,9 @@
 
 </script>
 
-{{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
-{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
 <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')
 @include('layouts.courseTrackerJS')
 </html>
-{{----}}
