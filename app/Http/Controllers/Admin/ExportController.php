@@ -1262,7 +1262,7 @@ class ExportController extends Controller
                 $array['id'] = $item->id;
                 $array['staffid'] = $item->user->staffid;
                 $array['self_enrolled_course'] = $item->user->selfEnrolledCourse();
-                $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->name : '';
+                $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->description : '';
                 $array['date_enrolled'] = $item->assigned_date;
                 $array['date_completed'] = $item->completed_date;
                 $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
@@ -1806,7 +1806,7 @@ class ExportController extends Controller
                 }
             }
 
-            $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->name : '';
+            $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->description : '';
             $array['course_name'] = is_object($item->course) ? $item->course->name : '';
 
             $quiz_results = Quiz_result::where('company_id', $company_id)
