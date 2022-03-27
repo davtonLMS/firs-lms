@@ -29,6 +29,10 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf/course/complete/{slug}', [SfCourseController::class,'completeCourse']);
     Route::get('sf/getpdf/{id}', [SfCourseController::class, 'pdfview']);
 
+    Route::post('sf/course/complete', [SfCourseController::class,'completeCourseAuto'])->name('mark_course_completed');
+    Route::post('sf/course/save-progress', [SfCourseController::class,'saveCourseProgress'])->name('mark_course_progress');
+
+
 //    Route::get('sf/course/scormcomplete/{slug}', [SfCourseController::class,'completeScormCourse']);
     Route::post('course/rate/{id}', [SfCourseController::class,'rateCourse']);
 

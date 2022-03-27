@@ -162,8 +162,30 @@
                                         <i class="fa fa-expand text-white font-weight-300 " style="position: absolute;top: 0;right: 15px;font-size: 45px;background: rgba(0,0,0,0.7);padding: 10px;"></i>
                                     </a>
 
+{{--                                    <div class="player">--}}
+{{--                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>--}}
+{{--                                    </div>--}}
+
                                     <div class="player">
-                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
+                                        @if(is_object($primary_content))
+                                            <iframe id="video_iframe" class="vid-player sproutvideo-player"
+                                                    data-resource_id="{{ $primary_content->id }}"
+                                                    data-resume_time="{{ $primary_content->progress ?? false }}"
+                                                    data-url="{{ $primary_content->content }}" data-user_id="{{ auth()->id() }}"
+                                                    data-course_id="{{ $primary_content->course_id }}"
+                                                    src="{{ $primary_content->content }}" height="400"
+                                                    style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
+                                                    allowfullscreen></iframe>
+                                            @else
+                                        <iframe id="video_iframe" class="vid-player sproutvideo-player"
+                                                data-resource_id=""
+                                                data-resume_time=""
+                                                data-url="" data-user_id="{{ auth()->id() }}"
+                                                data-course_id=""
+                                                src="" height="400"
+                                                style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
+                                                allowfullscreen></iframe>
+                                            @endif
                                     </div>
 
 
@@ -187,12 +209,14 @@
 
                             </div>
                         </div>
-
-
-
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <input id="request_throttle" style="display: none;" type="hidden">
+
 @endsection
+
+

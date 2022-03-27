@@ -77,7 +77,7 @@ function LMSGetDiagnostic(errorCode) {
 
 function LMSSetValue(key, value) {
     // console.log("Set Key: " + key );
-    // console.log("Set Key: " + key + " Value: " + value);
+    console.log("Set Key: " + key + " Value: " + value);
     // console.log('\n')
     if (!_isInitialized()) {
         _setError(301);

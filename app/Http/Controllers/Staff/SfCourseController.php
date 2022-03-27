@@ -17,6 +17,7 @@ use App\Models\Course_rating;
 use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Course_view;
+use App\Models\CourseProgressTracker;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\Emailcontent;
@@ -29,6 +30,7 @@ use App\Models\Mail;
 use App\Models\Module;
 use App\Models\Quiz;
 use App\Models\Quiz_result;
+use App\Models\Resource;
 use App\Models\Role;
 use App\Models\Scorm_log;
 use App\Models\Status;
@@ -41,6 +43,7 @@ use DateTimeZone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Jenssegers\Agent\Agent;
 use PhpParser\Node\Expr\AssignOp\Mod;
@@ -285,18 +288,21 @@ class SfCourseController extends Controller
             $module = $course->modules()->orderBy('position','asc')->first();
 
             if(is_object($module)) {
-                if (is_object($module->topics)) {
+
+                if (is_object($module->topics) && count($module->topics) > 0) {
                     //get first module's topic
                     $topic = $module->topics()->first();
 
-                    if(is_object($topic))
+                    if(is_object($topic) && count($module->topics) > 0)
                     {
                         //get topic's primary content
                         $primary_content = $topic->pryResource;
 
                         if (is_object($primary_content)) {
 
-                            $this->data['primary_content'] = $primary_content->content;
+                            // Attempt to fetch primary content from course_progress_tracker table else use Mr koredes code
+                            $this->data['primary_content'] = $this->maybe_has_last_content($primary_content);
+
                             if(is_object($primary_content->category)) {
                                 if ($primary_content->category->slug == 'text') {
                                     $this->data['primary_content'] = asset($primary_content->content);
@@ -307,14 +313,39 @@ class SfCourseController extends Controller
                         } else {
                             $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                         }
+
+
+
+//                        if (is_object($primary_content)) {
+//
+//                            $this->data['primary_content'] = $primary_content->content;
+//                            if(is_object($primary_content->category)) {
+//                                if ($primary_content->category->slug == 'text') {
+//                                    $this->data['primary_content'] = asset($primary_content->content);
+//                                }
+//                            }
+//
+////                            $this->data['primary_content'] = asset($primary_content->content);
+//                        } else {
+//                            $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+//                        }
+                    } else {
+                        session(['error'=>'Course module has no topics attached!']);
+                        return back();
                     }
+
+//                    dd(count($module->topics));
+//                    dd($this->data['primary_content']);
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                 }
+
             } else {
                 session(['error'=>'Course has no modules yet']);
                 return back();
             }
+
+
 
             return view('staff.course.take_course')->with($this->data);
         } catch (\Exception $e){
@@ -683,6 +714,86 @@ class SfCourseController extends Controller
             return redirect('sf/course')->with('success','course submitted successfully!');
         } catch (\Exception $e){
             throw new PageException($e);
+        }
+    }
+
+
+    /**
+     * Checks if the course is in progress for resumption
+     */
+    private function maybe_has_last_content($resource)
+    {
+        // check course tracker table
+        $in_progress = CourseProgressTracker::where('course_id', $resource->course_id)->where('user_id', auth()->id())->first();
+
+        if ($in_progress && $in_progress->is_completed == 0) {
+            $resource =  Resource::where("id", $in_progress->resource_id)->first();
+            $resource->progress = $in_progress->progress;
+
+            return $resource;
+        }
+        return $resource;
+    }
+
+    /**
+     * Mark a course as completed automatically, when the video finishes
+     */
+    public function completeCourseAuto(Request $request)
+    {
+
+        $validated = $request->validate([
+            'resource_id' => 'required|exists:resource,id',
+            'user_id' => 'required|exists:users,id'
+        ]);
+
+        try {
+
+            if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
+
+                $item->is_completed = true;
+                $item->save();
+
+            }
+            return response()->json(['status' => 'ok']);
+        } catch (\Throwable $th) {
+
+            Log::error("Error marking course as complete. " . $th->getMessage());
+
+            return response()->json(['status' => 'nok']);
+        }
+    }
+
+    /**
+     * Save course progress so we can resume from this point later
+     */
+    public function saveCourseProgress(Request $request)
+    {
+        $validated = $request->validate([
+            'course_id' => 'required|exists:course,id',
+            'progress' => 'required',
+            'resource_id' => 'required|exists:resource,id',
+            'user_id' => 'required|exists:users,id'
+        ]);
+
+        try {
+
+            if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
+
+                $item->progress = $request->progress;
+                $item->save();
+
+            } else {
+
+                CourseProgressTracker::create($validated);
+
+            }
+
+            return response()->json(['status' => 'ok']);
+        } catch (\Throwable $th) {
+
+            Log::error("Error saving course progress. " . $th->getMessage());
+
+            return response()->json(['status' => 'nok']);
         }
     }
 
