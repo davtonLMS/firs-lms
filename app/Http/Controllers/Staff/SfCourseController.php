@@ -1750,7 +1750,8 @@ class SfCourseController extends Controller
             foreach ($quizzes as $item){
                 //get each quiz_attempt
                 $quiz_attempt = Quiz_result::where('user_id',$user_id)
-                    ->where('quiz_id',$item->id)->count();
+                    ->where('quiz_id',$item->id)
+                    ->count();
 
                 if($quiz_attempt > 0){
                     $courseStatus = true;
@@ -1759,7 +1760,6 @@ class SfCourseController extends Controller
                         ->orderBy('correct','desc')
                         ->first();
                     $singleArrayRes['score'] = $quizResult->score;
-//                    $singleArrayRes['score'] = $quizResult->score;
 
                     array_push($totalResultArray, $singleArrayRes);
                 } else {
