@@ -545,9 +545,9 @@ class SfCourseController extends Controller
 
 
             //check
-            if($updatedCourseUser->passmark > $updatedCourseUser->score)
+            if($updatedCourseUser->course->status->slug == 'uncompleted')
             { //no certificate
-                return redirect('sf/course')->with('success','course submitted uncompleted, no certificate given!');
+                return redirect('sf/course')->with('success','course submitted, no certificate given!');
             }
 
 
