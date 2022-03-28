@@ -1704,14 +1704,13 @@ class SfCourseController extends Controller
                 ->where('quiz_id',$request->input('quiz_id'))
                 ->count();
 
+            $course_user = Course_user::where('course_id',$course_id)
+                ->where('user_id',$user_id)
+                ->first();
+
             if($currentQuizAttempt == 0)
             {
                 //this is the first quiz attempt, set progress bar to 75
-
-                $course_user = Course_user::where('course_id',$course_id)
-                    ->where('user_id',$user_id)
-                    ->first();
-
                 if(is_object($course_user)){
                     $course_user->progress_bar = 75;
                     $course_user->status_id = Status::getId('uncompleted');
