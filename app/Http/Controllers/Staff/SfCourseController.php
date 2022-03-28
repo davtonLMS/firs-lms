@@ -490,7 +490,7 @@ class SfCourseController extends Controller
 
 
             if(is_object($complete_status)){
-                return redirect('sf/course')->with('success','course submitted earlier!');
+//                return redirect('sf/course')->with('success','course submitted earlier!');
             }
 
             if(!is_object($course->course_type)){
@@ -511,8 +511,6 @@ class SfCourseController extends Controller
             //check if its a scorm course
             if($course->course_type->slug == 'scorm'){
                 $updatedCourseUser = $this->markScormCourse($company, $slug, $course_user);
-
-//                dd($updatedCourseUser);
             } else {
                 //check if course is mapped to a learning path
                 $learning_path_course = Learning_path_course::where('company_id', $company->id)
