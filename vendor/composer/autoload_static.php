@@ -969,6 +969,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Jobs\\ResizeLogo' => __DIR__ . '/../..' . '/app/Jobs/ResizeLogo.php',
         'App\\Jobs\\SendAttachment' => __DIR__ . '/../..' . '/app/Jobs/SendAttachment.php',
         'App\\Jobs\\SendEmail' => __DIR__ . '/../..' . '/app/Jobs/SendEmail.php',
+        'App\\Jobs\\UploadStaff' => __DIR__ . '/../..' . '/app/Jobs/UploadStaff.php',
         'App\\Mail\\GeneralMail' => __DIR__ . '/../..' . '/app/Mail/GeneralMail.php',
         'App\\Models\\Access' => __DIR__ . '/../..' . '/app/Models/Access.php',
         'App\\Models\\Access_routes' => __DIR__ . '/../..' . '/app/Models/Access_routes.php',
