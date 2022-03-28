@@ -17,6 +17,7 @@ Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
 //Route::get('certview/{id}', [SfCourseController::class,'certview']);
 
 
+Route::post('sf/savequiz', [SfCourseController::class,'saveQuiz']);
 
 //HR ROUTES
 Route::middleware(['staff_route','timespent_tracker'])->group(function () {
@@ -39,7 +40,7 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
 
 
     Route::get('sf/quiz/{id}/{slug}', [SfCourseController::class,'takeQuiz']);
-    Route::post('sf/savequiz', [SfCourseController::class,'saveQuiz']);
+
     Route::get('sf/course/library', [SfCourseController::class,'library']);
     Route::get('sf/course/request/{id}', [SfCourseController::class,'requestCourse']);
     Route::get('sf/course/detail/{slug}', [SfCourseController::class,'detailCourse']);
