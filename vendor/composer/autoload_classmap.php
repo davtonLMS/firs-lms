@@ -271,6 +271,7 @@ return array(
     'App\\Models\\Content' => $baseDir . '/app/Models/Content.php',
     'App\\Models\\Country' => $baseDir . '/app/Models/Country.php',
     'App\\Models\\Course' => $baseDir . '/app/Models/Course.php',
+    'App\\Models\\CourseProgressTracker' => $baseDir . '/app/Models/CourseProgressTracker.php',
     'App\\Models\\Course_assignment_type' => $baseDir . '/app/Models/Course_assignment_type.php',
     'App\\Models\\Course_company' => $baseDir . '/app/Models/Course_company.php',
     'App\\Models\\Course_department' => $baseDir . '/app/Models/Course_department.php',

@@ -1152,7 +1152,7 @@ class SfCourseController extends Controller
 
 
         $result = new Quiz_result();
-        $result->course_id = $course->course_id;
+        $result->course_id = $course->id;
         $result->user_id = Auth::id();
         $result->correct = $user_score;
         $result->wrong = $total_mark_obtainable - $user_score;
@@ -1161,6 +1161,7 @@ class SfCourseController extends Controller
         $result->percent = $percentScore;
         $result->save();
     }
+
     public function markScormCourseTest($company, $slug, $user_id)
     {
 

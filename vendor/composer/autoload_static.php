@@ -993,6 +993,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Models\\Content' => __DIR__ . '/../..' . '/app/Models/Content.php',
         'App\\Models\\Country' => __DIR__ . '/../..' . '/app/Models/Country.php',
         'App\\Models\\Course' => __DIR__ . '/../..' . '/app/Models/Course.php',
+        'App\\Models\\CourseProgressTracker' => __DIR__ . '/../..' . '/app/Models/CourseProgressTracker.php',
         'App\\Models\\Course_assignment_type' => __DIR__ . '/../..' . '/app/Models/Course_assignment_type.php',
         'App\\Models\\Course_company' => __DIR__ . '/../..' . '/app/Models/Course_company.php',
         'App\\Models\\Course_department' => __DIR__ . '/../..' . '/app/Models/Course_department.php',
