@@ -607,7 +607,6 @@ class SfCourseController extends Controller
 
         //check if course has quiz attached
         $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)
-            ->where('company_id', $company->id)
             ->count();
 
         if($allQuiz > 0){
@@ -669,9 +668,7 @@ class SfCourseController extends Controller
         }
 
         //check if course has quiz attached
-        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)
-            ->where('company_id', $company->id)
-            ->count();
+        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)->count();
 
         if($allQuiz > 0){
             $averageScore = $quizResult / $allQuiz;
