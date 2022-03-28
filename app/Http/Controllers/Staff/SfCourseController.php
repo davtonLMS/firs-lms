@@ -490,7 +490,7 @@ class SfCourseController extends Controller
 
 
             if(is_object($complete_status)){
-//                return redirect('sf/course')->with('success','course submitted earlier!');
+                return redirect('sf/course')->with('success','course submitted earlier!');
             }
 
             if(!is_object($course->course_type)){
@@ -595,13 +595,41 @@ class SfCourseController extends Controller
             ->has('user')
             ->sum('percent');
 
-        $averageScore = $quizResult / $allQuiz;
+//        $averageScore = $quizResult / $allQuiz;
 
-        if($course->passmark > $averageScore){
-            $courseStatusID = Status::getId('uncompleted');
+//        if($course->passmark > $averageScore){
+//            $courseStatusID = Status::getId('uncompleted');
+//        } else {
+//            $courseStatusID = Status::getId('completed');
+//        }
+
+
+
+        //check if course has quiz attached
+        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)
+            ->where('company_id', $company->id)
+            ->count();
+
+        if($allQuiz > 0){
+            $averageScore = $quizResult / $allQuiz;
+
+            if ($course_user->course->passmark > $averageScore) {
+                $courseStatusID = Status::getId('uncompleted');
+            } else {
+                $courseStatusID = Status::getId('completed');
+            }
+
         } else {
+            $averageScore = 0;
+            $courseStatusID = Status::getId('uncompleted');
+        }
+
+        if($attachedQuizCount == 0 && $allQuiz == 0){
+            $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
+
+
 
 
         $course_user->completed_date = date('Y-m-d');
@@ -640,7 +668,10 @@ class SfCourseController extends Controller
                 ->sum('percent');
         }
 
-        dd($quizResult);
+        //check if course has quiz attached
+        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)
+            ->where('company_id', $company->id)
+            ->count();
 
         if($allQuiz > 0){
             $averageScore = $quizResult / $allQuiz;
@@ -652,6 +683,11 @@ class SfCourseController extends Controller
             }
 
         } else {
+            $averageScore = 0;
+            $courseStatusID = Status::getId('uncompleted');
+        }
+
+        if($attachedQuizCount == 0 && $allQuiz == 0){
             $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
