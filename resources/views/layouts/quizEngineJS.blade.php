@@ -21,6 +21,7 @@ var course_id = '<?php echo $course_id; ?>';
 var module_id = '<?php echo $module_id; ?>';
 var topic_id = '<?php echo $topic_id; ?>';
 var quiz_id = '<?php echo $quiz_id; ?>';
+var user_id = '<?php echo $user_id; ?>';
 var allowedAttempt = '<?php echo $allowed_quiz_attempt; ?>';
 var attempt = '<?php echo $quiz_attempt; ?>';
 
@@ -242,6 +243,7 @@ var timer;
             data: JSON.stringify({
                 "score": numCorrect,
                 "wrong": wrong,
+                "user_id": user_id,
                 "course_id": course_id,
                 "module_id": module_id,
                 "topic_id": topic_id,

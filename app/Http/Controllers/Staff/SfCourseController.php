@@ -1636,6 +1636,7 @@ class SfCourseController extends Controller
             }
 
             //get quiz
+            $this->data['user_id'] = Auth::id();
             $this->data['quiz_id'] = $quiz->id;
             $this->data['course_id'] = $quiz->course_id;
             $this->data['module_id'] = $quiz->module_id;
@@ -1695,7 +1696,7 @@ class SfCourseController extends Controller
 
             $company = $request->tenant;
             $course_id = $request->input('course_id');
-            $user_id = $request->input('userId');
+            $user_id = $request->input('user_id');
             $user = User::find($user_id);
 
             //get number of quizzes attempted
