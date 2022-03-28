@@ -652,7 +652,7 @@ class SfCourseController extends Controller
         {
             $quizResult = Quiz_result::where('course_id',$course_user->course_id)
                 ->where('company_id', $company->id)
-                ->where('user_id',Auth::id())
+                ->where('user_id',$course_user->user_id)
                 ->has('company')
                 ->has('course')
                 ->has('user')
@@ -660,7 +660,7 @@ class SfCourseController extends Controller
         } else {
             $quizResult = Quiz_result::where('course_id',$course_user->course_id)
                 ->where('company_id', $company->id)
-                ->where('user_id',Auth::id())
+                ->where('user_id',$course_user->user_id)
                 ->has('company')
                 ->has('quiz')
                 ->has('course')
@@ -1772,17 +1772,14 @@ class SfCourseController extends Controller
 
             if($courseStatus == true){
                 //save user's complete status
+                $updatedCourseUser = $this->saveQuizResultToCourse($company, $course_user, 'non-scorm');
 
-                $course_user = Course_user::where('course_id',$course->id)
-                    ->where('user_id',$user_id)
-                    ->first();
-
-                if(is_object($course_user)){
-                    $course_user->completed_date = date('Y-m-d');
-                    $course_user->progress_bar = 100;
-                    $course_user->status_id = Status::getId('completed');
-                    $course_user->save();
+                //check
+                if($updatedCourseUser->status->slug == 'uncompleted')
+                { //no certificate
+                    return response()->json(array('status'=>true), 201);
                 }
+
 
                 $this->generateCertificate($company, $course_user);
 
