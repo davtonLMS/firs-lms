@@ -119,7 +119,7 @@ class HrReportController extends Controller
                        $totalScore += $acc->score;
                    }
 
-                   $averageScore = $totalScore/$array['completed_courses'];
+//                   $averageScore = $totalScore/$array['completed_courses'];
 
                     $array['incomplete_courses'] = Course_user::where('company_id',$company->id)
                         ->where('user_id',$item->id)
