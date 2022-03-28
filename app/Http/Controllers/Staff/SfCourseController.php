@@ -660,7 +660,6 @@ class SfCourseController extends Controller
             $courseStatusID = Status::getId('completed');
         }
 
-
         //check
         $course_user->progress_bar = 100;
         $course_user->completed_date = date('Y-m-d');
@@ -760,13 +759,11 @@ class SfCourseController extends Controller
     private function generateCertificate($company, $course_user)
     {
         //get certificate type
-        if(is_object($company->certificate)){
-            $certificate_type = $company->certificate;
-        } else {
+        $certificate_type = Certificate::where('id',$company->certificate_id)->first();
+
+        if(!is_object($certificate_type)){
             $certificate_type = Certificate::where('slug','default')->first();
         }
-
-        //load certificate
 
         //check if file exists
         $path = base_path('public/certs/');
