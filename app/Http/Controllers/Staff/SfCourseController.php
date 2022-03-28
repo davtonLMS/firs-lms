@@ -1186,8 +1186,6 @@ class SfCourseController extends Controller
         }
     }
 
-
-
     public function markScormCourseTest($company, $slug, $user_id)
     {
 
@@ -1697,8 +1695,11 @@ class SfCourseController extends Controller
 
             $company = $request->tenant;
             $course_id = $request->input('course_id');
+            $user_id = $request->input('userId');
+            $user = User::find($user_id);
+
             //get number of quizzes attempted
-            $currentQuizAttempt = Quiz_result::where('user_id',Auth::id())
+            $currentQuizAttempt = Quiz_result::where('user_id',$user_id)
                 ->where('quiz_id',$request->input('quiz_id'))
                 ->count();
 
@@ -1707,7 +1708,7 @@ class SfCourseController extends Controller
                 //this is the first quiz attempt, set progress bar to 75
 
                 $course_user = Course_user::where('course_id',$course_id)
-                    ->where('user_id',Auth::id())
+                    ->where('user_id',$user_id)
                     ->first();
 
                 if(is_object($course_user)){
@@ -1729,9 +1730,9 @@ class SfCourseController extends Controller
             $result->course_id = $course_id;
             $result->module_id = $request->input('module_id');
             $result->topic_id = $request->input('topic_id');
-            $result->company_id = Auth::user()->company_id;
-            $result->department_id = Auth::user()->department_id;
-            $result->user_id = Auth::id();
+            $result->company_id = $user->company_id;
+            $result->department_id = $user->department_id;
+            $result->user_id = $user_id;
             $result->correct = $totalScored;
             $result->wrong = $request->input('wrong');
             $result->score = $totalScored;
@@ -1741,19 +1742,18 @@ class SfCourseController extends Controller
 
             //get all course quizes
             $course = Course::find($result->course_id);
-            $quizzes = Quiz::where('course_id',$result->course_id)
-                ->get();
+            $quizzes = Quiz::where('course_id',$result->course_id)->get();
 
             $courseStatus = false;
             $totalResultArray = array();
             foreach ($quizzes as $item){
                 //get each quiz_attempt
-                $quiz_attempt = Quiz_result::where('user_id',Auth::id())
+                $quiz_attempt = Quiz_result::where('user_id',$user_id)
                     ->where('quiz_id',$item->id)->count();
 
                 if($quiz_attempt > 0){
                     $courseStatus = true;
-                    $quizResult = Quiz_result::where('user_id',Auth::id())
+                    $quizResult = Quiz_result::where('user_id',$user_id)
                         ->where('quiz_id',$item->id)
                         ->orderBy('correct','desc')
                         ->first();
@@ -1772,7 +1772,7 @@ class SfCourseController extends Controller
                 //save user's complete status
 
                 $course_user = Course_user::where('course_id',$course->id)
-                    ->where('user_id',Auth::id())
+                    ->where('user_id',$user_id)
                     ->first();
 
                 if(is_object($course_user)){
@@ -1782,59 +1782,7 @@ class SfCourseController extends Controller
                     $course_user->save();
                 }
 
-
-
-
-
-
-                //get certificate type
-                if(is_object($company->certificate)){
-                    $certificate_type = $company->certificate;
-                } else {
-                    $certificate_type = Certificate::where('slug','default')->first();
-                }
-
-                //load certificate
-
-                //check if file exists
-                $path = base_path('public/certs/');
-                $reference = $course_user->id.strtotime($course_user->created_at);
-                $file_name = $path.$reference.'.pdf';
-                $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
-                $certificate_path = 'certs/'.$reference.'.pdf';
-                if(!is_file($file_name)){
-                    PDF::loadFile($url)->save($file_name);
-                    chmod($file_name,0777);
-                }
-                //generate pdf
-
-
-                //save pdf path in model
-                $certificate_user = new Certificate_user();
-                $certificate_user->company_id = $company->id;
-                $certificate_user->certificate_id = $certificate_type->id;
-                $certificate_user->course_id = $course->id;
-                $certificate_user->user_id = $course_user->user_id;
-                $certificate_user->path = $certificate_path;
-                $certificate_user->save();
-
-
-                //send certificate pdf to user email
-                $user = Auth::user();
-                $mail = new Mail;
-                $mail->subject = 'Certificate of Completion';
-                $mail->to = $user->email;
-                $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
-                $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
-                $message .= "Course: ".$course->name." <br>";
-
-
-                $mail->content = $message;
-                $mail->template = $file_name;
-                $mail->save();
-
-                SendAttachment::dispatch($mail);
-
+                $this->generateCertificate($company, $course_user);
 
             }
 
