@@ -217,6 +217,9 @@ class HrStaffController extends Controller
                 return back();
             } else {
                 //check if phone exists in database
+                if($staff_phone == "") {
+                    $staff_phone = uniqid();
+                }
                 $phone_exist = User::where('phone',$staff_phone)->first();
 
                 if(is_object($phone_exist))
