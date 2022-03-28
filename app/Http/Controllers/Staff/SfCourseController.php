@@ -477,7 +477,7 @@ class SfCourseController extends Controller
             }
 
             $company = $request->tenant;
-            $course = Course::where('slug',$slug)->first();
+            $course = Course::where('slug',$slug)->has('course_type')->first();
             $complete_id = Status::getId('completed');
 
             //check if course has already been saved
@@ -485,6 +485,7 @@ class SfCourseController extends Controller
                 ->where('user_id',Auth::id())
                 ->where('status_id',$complete_id)
                 ->orderBy('id','desc')
+                ->has('status')
                 ->first();
 
 
@@ -502,10 +503,14 @@ class SfCourseController extends Controller
                 ->orderBy('id','desc')
                 ->first();
 
+            $course_type = $course->course_type->slug;
+
 
             //check if its a scorm course
             if($course->course_type->slug == 'scorm'){
                 $updatedCourseUser = $this->markScormCourse($company, $slug, $course_user);
+
+//                dd($updatedCourseUser);
             } else {
                 //check if course is mapped to a learning path
                 $learning_path_course = Learning_path_course::where('company_id', $company->id)
@@ -534,7 +539,7 @@ class SfCourseController extends Controller
                         $course_user->user_id = Auth::id();
                     }
 
-                    $updatedCourseUser = $this->saveQuizResultToCourse($company, $course_user);
+                    $updatedCourseUser = $this->saveQuizResultToCourse($company, $course_user, $course_type);
                 }
             }
 
@@ -611,24 +616,36 @@ class SfCourseController extends Controller
         return $course_user;
     }
 
-    private function saveQuizResultToCourse($company, $course_user)
+    private function saveQuizResultToCourse($company, $course_user, $course_type)
     {
         $allQuiz = Quiz::where('course_id',$course_user->course_id)->count();
 
-        $quizResult = Quiz_result::where('company_id', $company->id)
-            ->where('course_id',$course_user->course_id)
-            ->where('user_id',Auth::id())
-            ->has('company')
-            ->has('quiz')
-            ->has('course')
-            ->has('user')
-            ->sum('percent');
+        if($course_type == 'scorm')
+        {
+            $quizResult = Quiz_result::where('course_id',$course_user->course_id)
+                ->where('company_id', $company->id)
+                ->where('user_id',Auth::id())
+                ->has('company')
+                ->has('course')
+                ->has('user')
+                ->sum('percent');
+        } else {
+            $quizResult = Quiz_result::where('course_id',$course_user->course_id)
+                ->where('company_id', $company->id)
+                ->where('user_id',Auth::id())
+                ->has('company')
+                ->has('quiz')
+                ->has('course')
+                ->has('user')
+                ->sum('percent');
+        }
 
         if($allQuiz > 0){
             $averageScore = $quizResult / $allQuiz;
         } else {
             $averageScore = 0;
         }
+
 
 
         if($allQuiz > 0) {
@@ -719,6 +736,7 @@ class SfCourseController extends Controller
 
 
         $result = new Quiz_result();
+        $result->company_id = $company->id;
         $result->course_id = $course->id;
         $result->user_id = Auth::id();
         $result->correct = $user_score;
@@ -735,7 +753,7 @@ class SfCourseController extends Controller
             $course_user->user_id = Auth::id();
         }
 
-        $course_user = $this->saveQuizResultToCourse($company, $course_user);
+        $course_user = $this->saveQuizResultToCourse($company, $course_user, 'scorm');
         return $course_user;
     }
 
