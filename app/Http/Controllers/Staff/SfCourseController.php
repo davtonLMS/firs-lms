@@ -1695,8 +1695,6 @@ class SfCourseController extends Controller
     {
         try {
 
-            dd($request);
-
             $company = $request->tenant;
             $course_id = $request->input('course_id');
             //get number of quizzes attempted
