@@ -62,7 +62,7 @@
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
-                                <th class="text-dark">Subsidiary</th>
+{{--                                <th class="text-dark">Subsidiary</th>--}}
                                 <th class="text-dark">Division</th>
                                 <th class="text-dark select-filter">Staff</th>
                                 <th class="text-dark">Date Created</th>
@@ -73,11 +73,11 @@
                             @foreach($division as $dep)
                             <tr>
                                 <td class="text-dark text-center">{{ $i }}</td>
-                                <td class="text-dark ">
-                                    @if(is_object($dep->subsidiary))
-                                        {{ $dep->subsidiary->name }}
-                                    @endif
-                                </td>
+{{--                                <td class="text-dark ">--}}
+{{--                                    @if(is_object($dep->subsidiary))--}}
+{{--                                        {{ $dep->subsidiary->name }}--}}
+{{--                                    @endif--}}
+{{--                                </td>--}}
                                 <td class="text-dark">{{ $dep->name }}</td>
                                 <td class="text-dark ">
                                     @if(is_object($dep->staff))
