@@ -1772,7 +1772,7 @@ class ExportController extends Controller
 
     public function hrMasterReports(Request $request, $company_id)
     {
-        $courseUserRecords = Course_user::where('company_id',$company_id)->get();
+        $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
 
         $courseStaffs = array();
         for($i=0; $i<count($courseUserRecords); $i++)
@@ -1808,34 +1808,35 @@ class ExportController extends Controller
 
             $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->description : '';
             $array['course_name'] = is_object($item->course) ? $item->course->name : '';
+//
+//            $quiz_results = Quiz_result::where('company_id', $company_id)
+//                ->where('user_id',$item->user_id)
+//                ->where('course_id',$item->course_id)
+//                ->has('company')
+//                ->has('quiz')
+//                ->has('course')
+//                ->has('user')
+//                ->orderBy('percent','desc')
+//                ->groupBy('quiz_id')
+//                ->get();
+//
+//
+//            $totalScore = 0;
+//            foreach ($quiz_results as $qui)
+//            {
+//                $totalScore = $totalScore + $qui->percent;
+//            }
+//
+//            $resultCount = count($quiz_results);
+//
+//            if($resultCount == 0)
+//            {
+//                $array['course_score'] = 'Nil';
+//            } else {
+//                $array['course_score'] = $totalScore / $resultCount;
+//            }
 
-            $quiz_results = Quiz_result::where('company_id', $company_id)
-                ->where('user_id',$item->user_id)
-                ->where('course_id',$item->course_id)
-                ->has('company')
-                ->has('quiz')
-                ->has('course')
-                ->has('user')
-                ->orderBy('percent','desc')
-                ->groupBy('quiz_id')
-                ->get();
-
-
-            $totalScore = 0;
-            foreach ($quiz_results as $qui)
-            {
-                $totalScore = $totalScore + $qui->percent;
-            }
-
-            $resultCount = count($quiz_results);
-
-            if($resultCount == 0)
-            {
-                $array['course_score'] = 'Nil';
-            } else {
-                $array['course_score'] = $totalScore / $resultCount;
-            }
-
+            $array['course_score'] = $item->score;
             $array['date_assigned'] = date('Y m d',strtotime($item->assigned_date));
             $array['date_completed'] = date('Y m d',strtotime($item->completed_date));
 
