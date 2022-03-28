@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Staff;
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 //use App\Models\Company_staff;
+use App\Jobs\GenerateCertificate;
 use App\Jobs\SendAttachment;
 use App\Jobs\SendEmail;
 use App\Models\Certificate;
@@ -798,40 +799,55 @@ class SfCourseController extends Controller
         $path = base_path('public/certs/');
         $reference = $course_user->id.strtotime($course_user->created_at);
         $file_name = $path.$reference.'.pdf';
-        $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
+        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
-        if(!is_file($file_name)){
-            PDF::loadFile($url)->save($file_name);
-            chmod($file_name,0777);
-        }
-        //generate pdf
 
 
-        //save pdf path in model
         $certificate_user = new Certificate_user();
         $certificate_user->company_id = $company->id;
         $certificate_user->certificate_id = $certificate_type->id;
         $certificate_user->course_id = $course_user->course->id;
         $certificate_user->user_id = $course_user->user_id;
+        $certificate_user->url = $url;
+        $certificate_user->filename = $file_name;
         $certificate_user->path = $certificate_path;
         $certificate_user->save();
 
+        GenerateCertificate::dispatch($certificate_user);
+
+
+//        if(!is_file($file_name)){
+//            PDF::loadFile($url)->save($file_name);
+//            chmod($file_name,0777);
+//        }
+        //generate pdf
+
+
+        //save pdf path in model
+//        $certificate_user = new Certificate_user();
+//        $certificate_user->company_id = $company->id;
+//        $certificate_user->certificate_id = $certificate_type->id;
+//        $certificate_user->course_id = $course_user->course->id;
+//        $certificate_user->user_id = $course_user->user_id;
+//        $certificate_user->path = $certificate_path;
+//        $certificate_user->save();
+
 
         //send certificate pdf to user email
-        $user = Auth::user();
-        $mail = new Mail;
-        $mail->subject = 'Certificate of Completion';
-        $mail->to = $user->email;
-        $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
-        $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
-        $message .= "Course: ".$course_user->course->name." <br>";
-
-
-        $mail->content = $message;
-        $mail->template = $file_name;
-        $mail->save();
-
-        SendAttachment::dispatch($mail);
+//        $user = Auth::user();
+//        $mail = new Mail;
+//        $mail->subject = 'Certificate of Completion';
+//        $mail->to = $user->email;
+//        $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
+//        $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
+//        $message .= "Course: ".$course_user->course->name." <br>";
+//
+//
+//        $mail->content = $message;
+//        $mail->template = $file_name;
+//        $mail->save();
+//
+//        SendAttachment::dispatch($mail);
     }
 
     /**
