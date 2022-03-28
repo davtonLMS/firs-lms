@@ -1761,6 +1761,7 @@ class SfCourseController extends Controller
                         ->first();
                     $singleArrayRes['score'] = $quizResult->score;
 
+
                     array_push($totalResultArray, $singleArrayRes);
                 } else {
                     $courseStatus = false;
