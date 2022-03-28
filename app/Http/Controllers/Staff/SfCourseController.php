@@ -503,7 +503,7 @@ class SfCourseController extends Controller
                 ->orderBy('id','desc')
                 ->first();
 
-            dd($course_user);
+//            dd($course_user);
 
             $course_type = $course->course_type->slug;
 
@@ -640,15 +640,10 @@ class SfCourseController extends Controller
                 ->sum('percent');
         }
 
+        dd($quizResult);
+
         if($allQuiz > 0){
             $averageScore = $quizResult / $allQuiz;
-        } else {
-            $averageScore = 0;
-        }
-
-
-
-        if($allQuiz > 0) {
 
             if ($course_user->course->passmark > $averageScore) {
                 $courseStatusID = Status::getId('uncompleted');
@@ -657,6 +652,7 @@ class SfCourseController extends Controller
             }
 
         } else {
+            $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
 
