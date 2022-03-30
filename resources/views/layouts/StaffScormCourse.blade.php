@@ -110,10 +110,7 @@
 
     @if(isset($scorm_page) && $scorm_page == 'yes')
             @include('layouts.scormAPI')
-{{--            <script type="text/javascript" src="{{ asset('scormjs/scorm-again.js') }}"></script>--}}
-{{--            <script type="text/javascript" src="{{ asset('scormjs/scormAPI.js') }}"></script>--}}
-        <script src="{{ asset('scormjs/errors.js') }}"></script>
-{{--        @include('layouts.scorm-api-jsadapter')--}}
+            <script src="{{ asset('scormjs/errors.js') }}"></script>
     @endif
 
     @yield('content')

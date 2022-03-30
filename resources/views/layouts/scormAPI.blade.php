@@ -334,7 +334,7 @@
             let status = 'end'
             let _return = LMSCommit(status);
             setItem('Initialized', false);
-            clearAll();
+            // clearAll();
             return _return;
         }
 
@@ -762,14 +762,6 @@
             item = JSON.parse(item);
             let _return = item[element] || null;
             return _return;
-        }
-
-        function getResumeItem() {
-            let item = window.localStorage.getItem(courseResume);
-            if (!item) {
-                return null;
-            }
-            return JSON.parse(item);
         }
 
         function getAll() {
