@@ -436,6 +436,8 @@
 
             let video_id = extract_sprout_video_id(video_url)
 
+            console.log(video_id)
+
             if (video_id) {
 
                 let video_player = new SV.Player({ videoId: video_id });
