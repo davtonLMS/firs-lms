@@ -436,11 +436,7 @@
 
             if (video_id) {
 
-                console.log("inside function")
-
                 let video_player = new SV.Player({ videoId: video_id });
-
-                console.log(video_player)
 
                 function saveProgressToServer(payload) {
 
@@ -461,8 +457,6 @@
                 }
 
                 video_player.bind("play", function () {
-
-                    console.log("playing")
 
                     if (!!resume_time) {
                         player.seek(parseFloat(resume_time));
@@ -500,7 +494,7 @@
 
                             let percentage = Math.round(video_player.getPercentLoaded() * 100)
 
-                            if (percentage > 90) { // complete video if greater than 90%
+                            if (percentage > 95) { // complete video if greater than 90%
                                 saveCompletedToServer({
                                     "resource_id": resource_id,
                                     "user_id": user_id
