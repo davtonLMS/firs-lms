@@ -36,7 +36,7 @@ class VerifyCsrfToken extends Middleware
         'sf/savequiz',
         'hr/staff/delete',
         'sf/course/save-progress',
-
+        'sf/course/complete',
         'hr/json/getstaff/{id}',
         'saml2/aad/login',
         'saml2/aad/sls',
