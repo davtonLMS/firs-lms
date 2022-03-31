@@ -72,6 +72,7 @@
 
                                                     if(is_object($topic->pryResource))
                                                     {
+                                                        $resid = $topic->pryResource->id;
                                                         $pryResource = $topic->pryResource->content;
 
                                                         if(is_object($topic->pryResource->category)){
@@ -82,11 +83,12 @@
                                                             }
                                                         }
                                                     } else {
+                                                        $resid = 0;
                                                         $pryResource = '';
                                                     }
                                                     ?>
 
-                                                        <a id="{{ $pryResource }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                        <a id="{{ $pryResource }}" data-resid="{{ $resid }}" class="play-item d-flex justify-contents-between align-items-center cursor">
                                                             <i class="fa fa-play mr-3"></i>
                                                             <span>{{ $topic->name }}</span>
                                                         </a>
@@ -117,7 +119,7 @@
                                                                                     $resContent = $res->content;
                                                                                 }
                                                                         ?>
-                                                                    <a id="{{ $resContent }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
+                                                                    <a id="{{ $resContent }}" data-resid="{{ $res->id }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
                                                                         <span>{{ $res->name }}</span>
                                                                     </a>
                                                                     @endforeach
