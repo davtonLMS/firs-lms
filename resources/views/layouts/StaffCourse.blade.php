@@ -440,7 +440,11 @@
 
             if (video_id) {
 
+                console.log("inside function")
+
                 let video_player = new SV.Player({ videoId: video_id });
+
+                console.log(video_player)
 
                 function saveProgressToServer(payload) {
 
