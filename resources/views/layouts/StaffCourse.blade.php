@@ -419,6 +419,7 @@
 
             let el = $('#video_iframe');
 
+            let course_user_id = el.data('course_user_id')
             let company_id = el.data('company_id')
             let resume_time = el.data('resume_time')
             let resource_id = el.data('resource_id')
@@ -502,6 +503,7 @@
                             if (percentage > 90) { // complete video if greater than 90%
                                 saveCompletedToServer({
                                     "company_id": company_id,
+                                    "course_user_id": course_user_id,
                                     "course_id": course_id,
                                     "resource_id": resource_id,
                                     "user_id": user_id
