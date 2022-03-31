@@ -111,6 +111,7 @@
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
+<script type="text/javascript" src="https://c.sproutvideo.com/player_api.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
 <script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>
@@ -389,18 +390,13 @@
 
 
 <!-- 3. AddChat JS -->
-<!-- Modern browsers -->
-{{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
-{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
 <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
 </body>
 @include('layouts.notify')
-{{--@include('layouts.trackerJS')--}}
 @include('layouts.courseTrackerJS')
 
-{{--@push('scripts')--}}
 
-    <script type="text/javascript">
+<script type="text/javascript">
         //  because we are only using sprout as video source
         //  Confirmed this from Mr Tobi.
         //  Warning!! Using other video sources will break this code
@@ -524,6 +520,4 @@
         })
 
     </script>
-
-{{--@endpush--}}
 </html>
