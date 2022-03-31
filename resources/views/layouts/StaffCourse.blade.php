@@ -290,6 +290,7 @@
         $('.play-item').on('click', function(){
             id = $(this).attr('id');
             resid = $(this).attr('resid');
+            console.log(resid)
             $('#video_iframe').data('resource_id',resid); //setter
             $('.play-item').css('color','black')
             $(this).css('color','#00923a')
