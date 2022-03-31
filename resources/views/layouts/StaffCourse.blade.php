@@ -428,6 +428,7 @@
             console.log("korede")
             console.log(video_url)
             let video_id = extract_sprout_video_id(video_url)
+            let videoID = extract_sprout_video_id(video_url)
             console.log(video_id)
 
             if (video_id) {
