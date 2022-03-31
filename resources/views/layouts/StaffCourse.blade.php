@@ -411,6 +411,7 @@
                 $('#video_iframe').attr('data-resource_id',resid); //setter
                 $('.play-item').css('color','black')
                 $(this).css('color','#00923a')
+                $('.vid-player').attr('data-url',id)
                 $('.vid-player').attr('src',id)
 
 
