@@ -365,13 +365,13 @@
 <script>
     $(document).ready( function () {
 
-        $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-        $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+        // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
 
         // Event listener to the two range filtering inputs to redraw on input
-        $('#min, #max').change(function () {
-            table.draw();
-        });
+        // $('#min, #max').change(function () {
+        //     table.draw();
+        // });
 
     });
 </script>
@@ -419,6 +419,7 @@
                 // this is more like a timer for when the currently playing video should be sent to the server for logging
                 let progress_logging_interval = 10; // 10 secs
                 let el = $('#video_iframe');
+                console.log(el)
                 let course_user_id = el.data('course_user_id')
                 let company_id = el.data('company_id')
                 let resume_time = el.data('resume_time')
