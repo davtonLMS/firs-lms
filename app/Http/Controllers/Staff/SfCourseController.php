@@ -856,22 +856,25 @@ class SfCourseController extends Controller
         try {
 
             if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
-                //get count of videos under a course
-                $videoCount = Resource::where('company_id',$request->company_id)
-                    ->where('course_id',$request->course_id)
-                    ->whereNotNull('videotype_id')
-                    ->count();
 
-                $coursePercent  = (1 / $videoCount) * 90;
+                if($item->is_completed == 0){
+                    //get count of videos under a course
+                    $videoCount = Resource::where('company_id',$request->company_id)
+                        ->where('course_id',$request->course_id)
+                        ->whereNotNull('videotype_id')
+                        ->count();
 
-                //get course user
-                $courseUser = Course_user::where('id',$request->course_user_id)->first();
+                    $coursePercent  = (1 / $videoCount) * 90;
 
-                $courseUser->progress_bar = $coursePercent + $courseUser->progress_bar;
-                $courseUser->save();
+                    //get course user
+                    $courseUser = Course_user::where('id',$request->course_user_id)->first();
 
-                $item->is_completed = true;
-                $item->save();
+                    $courseUser->progress_bar = $coursePercent + $courseUser->progress_bar;
+                    $courseUser->save();
+
+                    $item->is_completed = true;
+                    $item->save();
+                }
 
             }
             return response()->json(['status' => 'ok']);
