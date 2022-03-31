@@ -173,7 +173,7 @@
                                             <iframe id="video_iframe" class="vid-player sproutvideo-player"
                                                     data-resource_id="{{ $primary_content->id }}"
                                                     data-resume_time="{{ $primary_content->progress ?? false }}"
-                                                    data-url="{{ $primary_content->content }}"
+                                                    data-url=""
                                                     data-user_id="{{ auth()->id() }}"
                                                     data-course_user_id="{{ $course_user_id }}"
                                                     data-course_id="{{ $primary_content->course_id }}"
@@ -185,7 +185,7 @@
 {{--                                        <iframe id="video_iframe" class="vid-player sproutvideo-player"--}}
 {{--                                                data-resource_id=""--}}
 {{--                                                data-resume_time=""--}}
-{{--                                                data-url=""--}}
+{{--                                                data-url="{{ $primary_content->content }}"--}}
 {{--                                                data-user_id="{{ auth()->id() }}"--}}
 {{--                                                data-course_id=""--}}
 {{--                                                src="{{ $primary_content->content }}" height="400"--}}
