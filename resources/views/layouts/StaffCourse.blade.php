@@ -495,6 +495,10 @@
 
                             let percentage = Math.round(video_player.getPercentLoaded() * 100)
 
+                            console.log(video_player)
+                            console.log(video_player.getPercentLoaded())
+                            console.log(percentage)
+
                             if (percentage > 90) { // complete video if greater than 90%
                                 saveCompletedToServer({
                                     "company_id": company_id,
