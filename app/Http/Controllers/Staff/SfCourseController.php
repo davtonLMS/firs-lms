@@ -244,16 +244,25 @@ class SfCourseController extends Controller
                 ->where('course_id',$course->id)
                 ->count();
 
+            $course_user = Course_user::where('course_id',$course->id)
+                ->where('user_id',Auth::id())
+                ->orderBy('id', 'desc')
+                ->first();
+
+            if(is_object($course_user)) {
+                $this->data['course_user_id'] = $course_user->id;
+            } else {
+                $this->data['course_user_id'] = 0;
+            }
+
             if($view_count == 0 ){
                 //update course user
                 //this is the first time of taking course
                 //set progress bar to 25
-                $course_user = Course_user::where('course_id',$course->id)
-                    ->where('user_id',Auth::id())
-                    ->first();
+
 
                 if(is_object($course_user)){
-                    $course_user->progress_bar = 25;
+//                    $course_user->progress_bar = 25;
                     $course_user->status_id = Status::getId('in-progress');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
@@ -847,6 +856,19 @@ class SfCourseController extends Controller
         try {
 
             if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
+                //get count of videos under a course
+                $videoCount = Resource::where('company_id',$request->company_id)
+                    ->where('course_id',$request->course_id)
+                    ->whereNotNull('videotype_id')
+                    ->count();
+
+                $coursePercent  = (1 / $videoCount) * 90;
+
+                //get course user
+                $courseUser = Course_user::where('id',$request->course_user_id)->first();
+
+                $courseUser->progress_bar = $coursePercent + $courseUser->progress_bar;
+                $courseUser->save();
 
                 $item->is_completed = true;
                 $item->save();
