@@ -434,7 +434,7 @@
             if (video_id) {
 
                 let video_player = new SV.Player({ videoId: video_id });
-                var resumeTime = $.cookie('video-' + videoID + '-time');
+                // var resumeTime = $.cookie('video-' + videoID + '-time');
 
                 function saveProgressToServer(payload) {
 
@@ -456,20 +456,20 @@
 
                 video_player.bind("play", function () {
 
-                    if (!!resumeTime) {
-                        player.seek(resumeTime);
-                        resumeTime = false;
-                    }
-
-                    // if (!!resume_time) {
-                    //     player.seek(parseFloat(resume_time));
-                    //     resume_time = false;
+                    // if (!!resumeTime) {
+                    //     player.seek(resumeTime);
+                    //     resumeTime = false;
                     // }
+                    //
+                    if (!!resume_time) {
+                        player.seek(parseFloat(resume_time));
+                        resume_time = false;
+                    }
                 });
 
                 video_player.bind("completed", function () {
 
-                    $.removeCookie('video-' + videoID + '-time');
+                    // $.removeCookie('video-' + videoID + '-time');
 
                     saveCompletedToServer({
                         "resource_id": resource_id,
@@ -479,7 +479,7 @@
 
                 video_player.bind("progress", function (e) {
 
-                    $.cookie('video-' + videoID + '-time', e.data.time);
+                    // $.cookie('video-' + videoID + '-time', e.data.time);
 
                     console.log("progress")
 
