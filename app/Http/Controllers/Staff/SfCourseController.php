@@ -363,6 +363,19 @@ class SfCourseController extends Controller
         }
 
     }
+    public function Sprout(Request $request)
+    {
+        try {
+
+
+
+
+            return view('staff.course.sprout')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
 
     public function takeScormCourse(Request $request, $slug)
     {
