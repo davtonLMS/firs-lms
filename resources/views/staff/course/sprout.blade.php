@@ -93,7 +93,23 @@
         <div class="page-header">
             <h1>Methods</h1>
         </div>
-
+        <div class="row">
+            <div class="span12 columns">
+                <div class="well">
+                    <button class="btn  btn-primary" id="play">play()</button>
+                    <button class="btn  btn-primary" id="pause">pause()</button>
+                    <button class="btn  btn-primary" id="seek">seek(50)</button>
+                    <button class="btn  btn-primary" id="currentTime">getCurrentTime()</button>
+                    <button class="btn  btn-primary" id="setVolume">setVolume(.5)</button>
+                    <button class="btn  btn-primary" id="getVolume">getVolume()</button>
+                    <button class="btn  btn-primary" id="loaded">getPercentLoaded()</button>
+                    <button class="btn  btn-primary" id="duration">getDuration()</button><br/><br/>
+                    <button class="btn  btn-primary" id="email">getEmail()</button>
+                    <button class="btn  btn-primary" id="setPlaybackRate">setPlaybackRate(.5)</button>
+                    <button class="btn  btn-primary" id="getPlaybackRate">getPlaybackRate()</button>
+                </div>
+            </div>
+        </div>
     </section>
     <section>
         <div class="page-header">
@@ -158,6 +174,10 @@
     <section>
         <div class="page-header">
             <h1>Code</h1>
+        </div>
+        <div class="row">
+            <div class="span12 columns">
+            </div>
         </div>
     </section>
 </div>
