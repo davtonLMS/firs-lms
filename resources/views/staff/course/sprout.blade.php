@@ -4,9 +4,9 @@
 <head>
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
     <script type="text/javascript" src="https://c.sproutvideo.com/player_api.js"></script>
-    <script type="text/javascript" src="assets/prettify.js"></script>
-    <link rel="stylesheet" href="assets/bootstrap.min.css">
-    <link rel="stylesheet" href="assets/prettify.css">
+{{--    <script type="text/javascript" src="assets/prettify.js"></script>--}}
+{{--    <link rel="stylesheet" href="assets/bootstrap.min.css">--}}
+{{--    <link rel="stylesheet" href="assets/prettify.css">--}}
     <script type="text/javascript">
         $(document).ready(function(){
             prettyPrint();
