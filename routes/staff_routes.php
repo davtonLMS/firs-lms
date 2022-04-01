@@ -15,7 +15,7 @@ Route::any('fetchcomment', [ForumController::class,'fetchcomment']);
 Route::any('fetchcomments', [ForumController::class,'fetchcomment']);
 Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
 
-Route::get('sprout/test', [SfCourseController::class,'Sprout']);
+
 
 //Route::get('certview/{id}', [SfCourseController::class,'certview']);
 
