@@ -422,19 +422,19 @@
             let progress_logging_interval = 10; // 10 secs
             let el = $('#video_iframe');
 
-            console.log(el)
-            console.log('korede')
+            console.log(el);
+            console.log('korede');
 
-            let course_user_id = el.data('course_user_id')
-            let company_id = el.data('company_id')
-            let resume_time = el.data('resume_time')
-            let resource_id = el.data('resource_id')
-            let user_id = el.data('user_id')
-            let course_id = el.data('course_id')
-            let video_url = el.data('url')
-            console.log("korede")
-            let video_id = extract_sprout_video_id(video_url)
-            console.log(video_id)
+            let course_user_id = el.data('course_user_id');
+            let company_id = el.data('company_id');
+            let resume_time = el.data('resume_time');
+            let resource_id = el.data('resource_id');
+            let user_id = el.data('user_id');
+            let course_id = el.data('course_id');
+            let video_url = el.data('url');
+            console.log("korede");
+            let video_id = extract_sprout_video_id(video_url);
+            // console.log(video_id)
 
             if (video_id) {
 
@@ -456,11 +456,12 @@
                 //     video_player.play();
                 // });
 
-                $('#seek').click(function(){
-                    console.log("seeking")
+                $('#seek').click(function(e){
+                    console.log("seeking");
                     // if (!_playing) {
                         video_player.seek(30);
                         video_player.play();
+                    console.log("seeking 2");
                     // } else {
                     //     video_player.pause();
                     // }
