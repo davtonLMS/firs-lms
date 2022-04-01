@@ -295,7 +295,7 @@
 </div>
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
-
+<script src="{{ asset('staff/js/jquery.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
 {{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
