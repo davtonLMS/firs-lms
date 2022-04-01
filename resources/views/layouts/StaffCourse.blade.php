@@ -227,9 +227,7 @@
             let user_id = el.data('user_id');
             let course_id = el.data('course_id');
             let video_url = el.data('url');
-            console.log("korede");
             let video_id = extract_sprout_video_id(video_url);
-            // console.log(video_id)
 
             if (video_id) {
 
@@ -245,11 +243,11 @@
                     // }
                 });
 
-                // $('#seek').bind('click', function(e){
-                //     // console.log(video_player.seek(50));
-                //     video_player.seek(50);
-                //     video_player.play();
-                // });
+                $('#seek').bind('click', function(e){
+                    // console.log(video_player.seek(50));
+                    video_player.seek(50);
+                    video_player.play();
+                });
 
                 $('#seek').click(function(e){
                     console.log("seeking");
