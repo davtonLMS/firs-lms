@@ -164,9 +164,6 @@
                                         <i class="fa fa-expand text-white font-weight-300 " style="position: absolute;top: 0;right: 15px;font-size: 45px;background: rgba(0,0,0,0.7);padding: 10px;"></i>
                                     </a>
 
-{{--                                    <div class="player">--}}
-{{--                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>--}}
-{{--                                    </div>--}}
 
                                     <div class="player">
                                         @if(is_object($primary_content))
