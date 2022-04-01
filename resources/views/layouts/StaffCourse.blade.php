@@ -459,11 +459,11 @@
 
 
                 video_player.bind("play", function () {
-                    // if (!!resume_time) {
-                    //     console.log("in_resume_time: " + parseFloat(resume_time))
-                    //     player.seek(resume_time);
-                    //     resume_time = false;
-                    // }
+                    if (!!resume_time) {
+                        console.log("in_resume_time: " + parseFloat(resume_time))
+                        video_player.seek(110);
+                        resume_time = false;
+                    }
                 });
 
                 $('#seek').bind('click', function(e){
