@@ -900,6 +900,10 @@ class SfCourseController extends Controller
 
             if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
 
+                $resource = Resource::find($request->resource_id);
+                $resource->progress = $request->progress;
+                $resource->save();
+
                 $item->progress = $request->progress;
                 $item->save();
 

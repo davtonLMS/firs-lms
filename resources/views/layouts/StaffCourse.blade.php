@@ -412,110 +412,110 @@
                 $('.vid-player').attr('data-url',id)
                 $('.vid-player').attr('src',id)
 
-
-
-
-
-                // this is more like a timer for when the currently playing video should be sent to the server for logging
-                let progress_logging_interval = 10; // 10 secs
-                let el = $('#video_iframe');
-                console.log(el)
-                console.log('korede')
-                let course_user_id = el.data('course_user_id')
-                let company_id = el.data('company_id')
-                let resume_time = el.data('resume_time')
-                let resource_id = el.data('resource_id')
-                let user_id = el.data('user_id')
-                let course_id = el.data('course_id')
-                let video_url = el.data('url')
-                console.log("korede")
-                let video_id = extract_sprout_video_id(video_url)
-                console.log(video_id)
-
-                if (video_id) {
-
-                    let video_player = new SV.Player({ videoId: video_id });
-
-                    function saveProgressToServer(payload) {
-
-                        fetch("{{ route('tenant.mark_course_progress') }}", {
-                            method: "POST",
-                            body: JSON.stringify(payload),
-                            headers: laravelHeaders,
-                        })
-                    }
-
-                    function saveCompletedToServer(payload) {
-
-                        fetch("{{ route('tenant.mark_course_completed') }}", {
-                            method: "POST",
-                            body: JSON.stringify(payload),
-                            headers: laravelHeaders
-                        })
-                    }
-
-                    video_player.bind("play", function () {
-
-                        if (!!resume_time) {
-                            player.seek(parseFloat(resume_time));
-                            resume_time = false;
-                        }
-                    });
-
-                    video_player.bind("completed", function () {
-                        saveCompletedToServer({
-                            "resource_id": resource_id,
-                            "user_id": user_id
-                        });
-                    });
-
-                    video_player.bind("progress", function (e) {
-                        console.log("progress")
-
-                        let throttleel = $('#request_throttle');
-
-                        let current = throttleel.val();
-
-                        let time = e.data.time;
-
-                        if ((Math.floor(time) % progress_logging_interval) == 0) {
-
-                            if (current != Math.floor(time)) {
-
-                                saveProgressToServer({
-                                    "progress": e.data.time,
-                                    "resource_id": resource_id,
-                                    "user_id": user_id,
-                                    "course_id": course_id
-                                })
-
-                                let percentage = Math.round(video_player.getPercentLoaded() * 100)
-
-                                console.log(video_player)
-                                console.log(video_player.getPercentLoaded())
-                                console.log(percentage)
-
-                                if (percentage === 90) { // complete video if greater than 90%
-                                    saveCompletedToServer({
-                                        "company_id": company_id,
-                                        "course_user_id": course_user_id,
-                                        "course_id": course_id,
-                                        "resource_id": resource_id,
-                                        "user_id": user_id
-                                    });
-                                }
-
-                            }
-
-                            throttleel.val(Math.floor(time));
-                        }
-                    });
-                    return;
-                }
-
             })
 
 
+
+
+
+            // this is more like a timer for when the currently playing video should be sent to the server for logging
+            let progress_logging_interval = 10; // 10 secs
+            let el = $('#video_iframe');
+
+            console.log(el)
+            console.log('korede')
+
+            let course_user_id = el.data('course_user_id')
+            let company_id = el.data('company_id')
+            let resume_time = el.data('resume_time')
+            let resource_id = el.data('resource_id')
+            let user_id = el.data('user_id')
+            let course_id = el.data('course_id')
+            let video_url = el.data('url')
+            console.log("korede")
+            let video_id = extract_sprout_video_id(video_url)
+            console.log(video_id)
+
+            if (video_id) {
+
+                let video_player = new SV.Player({ videoId: video_id });
+
+                function saveProgressToServer(payload) {
+
+                    fetch("{{ route('tenant.mark_course_progress') }}", {
+                        method: "POST",
+                        body: JSON.stringify(payload),
+                        headers: laravelHeaders,
+                    })
+                }
+
+                function saveCompletedToServer(payload) {
+
+                    fetch("{{ route('tenant.mark_course_completed') }}", {
+                        method: "POST",
+                        body: JSON.stringify(payload),
+                        headers: laravelHeaders
+                    })
+                }
+
+                video_player.bind("play", function () {
+
+                    if (!!resume_time) {
+                        player.seek(parseFloat(resume_time));
+                        resume_time = false;
+                    }
+                });
+
+                video_player.bind("completed", function () {
+                    saveCompletedToServer({
+                        "resource_id": resource_id,
+                        "user_id": user_id
+                    });
+                });
+
+                video_player.bind("progress", function (e) {
+                    console.log("progress")
+
+                    let throttleel = $('#request_throttle');
+
+                    let current = throttleel.val();
+
+                    let time = e.data.time;
+
+                    if ((Math.floor(time) % progress_logging_interval) == 0) {
+
+                        if (current != Math.floor(time)) {
+
+                            saveProgressToServer({
+                                "progress": e.data.time,
+                                "resource_id": resource_id,
+                                "user_id": user_id,
+                                "course_id": course_id
+                            })
+
+                            let percentage = Math.round(video_player.getPercentLoaded() * 100)
+
+                            console.log(video_player)
+                            console.log(video_player.getPercentLoaded())
+                            console.log(percentage)
+
+                            if (percentage === 90) { // complete video if greater than 90%
+                                saveCompletedToServer({
+                                    "company_id": company_id,
+                                    "course_user_id": course_user_id,
+                                    "course_id": course_id,
+                                    "resource_id": resource_id,
+                                    "user_id": user_id
+                                });
+                            }
+
+                        }
+
+                        throttleel.val(Math.floor(time));
+                    }
+                });
+                return;
+            }
 
 
             // console.warn(`VIDEO with URL ${url} will not track progress!`)
