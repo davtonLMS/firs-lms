@@ -9,7 +9,7 @@
 {{--    <link rel="stylesheet" href="assets/prettify.css">--}}
     <script type="text/javascript">
         $(document).ready(function(){
-            prettyPrint();
+            // prettyPrint();
             // create a new SV.Player instance for the video.
             // videoID: the id of the video from which you want to receive events and control.
             var player = new SV.Player({videoId: '709adcb31f19e5c6f8'});
