@@ -469,6 +469,7 @@
                 $('#seek').bind('click', function(e){
                     console.log(e)
                     video_player.seek(50);
+                    video_player.play();
                 });
 
                 // $('#seek').bind('click', function(e){
