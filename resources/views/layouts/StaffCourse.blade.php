@@ -298,6 +298,7 @@
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
+
 {{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
 {{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
 {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
