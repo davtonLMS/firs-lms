@@ -459,10 +459,9 @@
                 }
 
                 video_player.bind("play", function () {
-                    console.log("resume_time: " + resume_time)
                     if (!!resume_time) {
-                        console.log("in_resume_time: " + resume_time)
-                        player.seek(parseFloat(resume_time));
+                        console.log("in_resume_time: " + parseFloat(resume_time))
+                        player.seek(resume_time);
                         resume_time = false;
                     }
                 });
