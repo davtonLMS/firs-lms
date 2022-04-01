@@ -415,6 +415,23 @@
             })
 
 
+            function saveProgressToServer(payload) {
+
+                fetch("{{ route('tenant.mark_course_progress') }}", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                    headers: laravelHeaders,
+                })
+            }
+
+            function saveCompletedToServer(payload) {
+
+                fetch("{{ route('tenant.mark_course_completed') }}", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                    headers: laravelHeaders
+                })
+            }
 
 
 
@@ -438,25 +455,8 @@
 
             if (video_id) {
 
-                let video_player = new SV.Player({ videoId: video_id });
+                var video_player = new SV.Player({ videoId: video_id });
 
-                function saveProgressToServer(payload) {
-
-                    fetch("{{ route('tenant.mark_course_progress') }}", {
-                        method: "POST",
-                        body: JSON.stringify(payload),
-                        headers: laravelHeaders,
-                    })
-                }
-
-                function saveCompletedToServer(payload) {
-
-                    fetch("{{ route('tenant.mark_course_completed') }}", {
-                        method: "POST",
-                        body: JSON.stringify(payload),
-                        headers: laravelHeaders
-                    })
-                }
 
                 video_player.bind("play", function () {
                     // if (!!resume_time) {
@@ -466,10 +466,19 @@
                     // }
                 });
 
-                $('#seek').on('click', function(){
-                    video_player.seek(100);
-                    video_player.play();
-                })
+                $('#seek').bind('click', function(e){
+                    console.log(e)
+                    video_player.seek(50);
+                });
+
+                // $('#seek').bind('click', function(e){
+                //     player.seek(50);
+                // });
+
+                // $('#seek').on('click', function(){
+                //     video_player.seek(100);
+                //     video_player.play();
+                // })
 
 
                 // $('#seek').bind('click', function(e){
