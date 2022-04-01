@@ -310,6 +310,22 @@
                         throttleel.val(Math.floor(time));
                     }
                 });
+
+
+                // Available events
+                var events = ['ready', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
+
+                // Bind all events
+                for (var i = 0; i < events.length; i++) {
+                    player.bind(events[i], function(e) {
+                        var count = parseInt($('#' + e.type + '_count').text());
+                        $('#' + e.type + '_count').html(count + 1);
+                        $('#' + e.type + '_data').html(JSON.stringify(e.data));
+                    });
+                }
+
+
+
                 return;
             }
 
