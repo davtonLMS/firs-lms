@@ -63,75 +63,8 @@
 
     </style>
     <script type="text/javascript" src="https://c.sproutvideo.com/player_api.js"></script>
-</head>
 
-<body class="dashboard-body">
-<div id="addchat_app"
-     data-baseurl="<?= url('') ?>"
-     data-csrfname="<?= 'X-CSRF-Token' ?>"
-     data-csrftoken="<?= csrf_token() ?>"
-></div>
-
-<div class="top_nav">
-    <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
-        <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
-            <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
-                <a class="navbar-brand px-4 mx-auto" href="#">
-                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="Davton logo">
-                </a>
-            </div>
-            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse p-3" id="navbarNav">
-                <ul class="nav navbar-nav ml-auto">
-
-                    <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
-                        <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
-                        </a>
-
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                            <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-                            <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
-                        </div>
-                    </li>
-
-                </ul>
-            </div>
-        </nav>
-    </div>
-</div>
-
-<div class="wrapper">
-    @include('layouts.staff_sidebar')
-
-    @yield('content')
-</div>
-
-<!-- jQuery CDN - Slim version (=without AJAX) -->
-<script src="{{ asset('staff/js/jquery.min.js') }}"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
-<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
-{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
-<script src="{{ asset('staff/js/utility.js') }}"></script>
-<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
-{{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
-
-
-
-
-
-{{--<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
-</body>
-@include('layouts.notify')
-{{--@include('layouts.courseTrackerJS')--}}
-
-
-<script type="text/javascript">
+    <script type="text/javascript">
         //  because we are only using sprout as video source
         //  Confirmed this from Mr Tobi.
         //  Warning!! Using other video sources will break this code
@@ -245,21 +178,9 @@
 
                 $('#seek').bind('click', function(e){
                     console.log('first seek');
-                    console.log(video_player.seek(50));
+                    // console.log(video_player.seek(50));
                     video_player.seek(50);
                     video_player.play();
-                });
-
-                $('#seek').click(function(e){
-                    console.log("seeking");
-                    console.log(video_player);
-                    // if (!_playing) {
-                        video_player.seek(30);
-                        video_player.play();
-                    console.log("seeking 2");
-                    // } else {
-                    //     video_player.pause();
-                    // }
                 });
 
                 video_player.bind("completed", function () {
@@ -311,32 +232,80 @@
                     }
                 });
 
-
-                // Available events
-                var events = ['ready', 'play', 'seek', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
-
-                // Bind all events
-                for (var i = 0; i < events.length; i++) {
-                    video_player.bind(events[i], function(e) {
-                        var count = parseInt($('#' + e.type + '_count').text());
-                        $('#' + e.type + '_count').html(count + 1);
-                        $('#' + e.type + '_data').html(JSON.stringify(e.data));
-                    });
-                }
-
-
-
                 return;
             }
-
-
-
-
-
-
             // console.warn(`VIDEO with URL ${url} will not track progress!`)
 
         })
 
     </script>
+</head>
+
+<body class="dashboard-body">
+<div id="addchat_app"
+     data-baseurl="<?= url('') ?>"
+     data-csrfname="<?= 'X-CSRF-Token' ?>"
+     data-csrftoken="<?= csrf_token() ?>"
+></div>
+
+<div class="top_nav">
+    <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
+    <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
+        <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
+            <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
+                <a class="navbar-brand px-4 mx-auto" href="#">
+                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="Davton logo">
+                </a>
+            </div>
+            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse p-3" id="navbarNav">
+                <ul class="nav navbar-nav ml-auto">
+
+                    <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
+                        <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+                            <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
+                            <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div class="wrapper">
+    @include('layouts.staff_sidebar')
+
+    @yield('content')
+</div>
+
+<!-- jQuery CDN - Slim version (=without AJAX) -->
+<script src="{{ asset('staff/js/jquery.min.js') }}"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
+<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
+{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
+<script src="{{ asset('staff/js/utility.js') }}"></script>
+<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
+{{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
+
+
+
+
+
+{{--<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
+</body>
+@include('layouts.notify')
+{{--@include('layouts.courseTrackerJS')--}}
+
+
+
 </html>
