@@ -93,23 +93,7 @@
         <div class="page-header">
             <h1>Methods</h1>
         </div>
-        <div class="row">
-            <div class="span12 columns">
-                <div class="well">
-                    <button class="btn  btn-primary" id="play">play()</button>
-                    <button class="btn  btn-primary" id="pause">pause()</button>
-                    <button class="btn  btn-primary" id="seek">seek(50)</button>
-                    <button class="btn  btn-primary" id="currentTime">getCurrentTime()</button>
-                    <button class="btn  btn-primary" id="setVolume">setVolume(.5)</button>
-                    <button class="btn  btn-primary" id="getVolume">getVolume()</button>
-                    <button class="btn  btn-primary" id="loaded">getPercentLoaded()</button>
-                    <button class="btn  btn-primary" id="duration">getDuration()</button><br/><br/>
-                    <button class="btn  btn-primary" id="email">getEmail()</button>
-                    <button class="btn  btn-primary" id="setPlaybackRate">setPlaybackRate(.5)</button>
-                    <button class="btn  btn-primary" id="getPlaybackRate">getPlaybackRate()</button>
-                </div>
-            </div>
-        </div>
+
     </section>
     <section>
         <div class="page-header">
@@ -174,64 +158,6 @@
     <section>
         <div class="page-header">
             <h1>Code</h1>
-        </div>
-        <div class="row">
-            <div class="span12 columns">
-<pre class="prettyprint linenums">
-$(document).ready(function(){
-    // create a new SV.Player instance for the video.
-    // videoID: the id of the video from which you want to receive events and control.
-    var player = new SV.Player({videoId: '709adcb31f19e5c6f8'});
-
-    //Bind events for the buttons.
-    $('#play').bind('click', function(e){
-        player.play();
-    });
-    $('#pause').bind('click', function(e){
-        player.pause();
-    });
-    $('#seek').bind('click', function(e){
-        player.seek(50);
-    });
-    $('#currentTime').bind('click', function(e){
-        alert(player.getCurrentTime());
-    });
-    $('#setVolume').bind('click', function(e){
-        player.setVolume(0.5);
-    });
-    $('#getVolume').bind('click', function(e){
-        alert(player.getVolume());
-    });
-    $('#loaded').bind('click', function(e){
-        alert(player.getPercentLoaded());
-    });
-    $('#duration').bind('click', function(e){
-        alert(player.getDuration());
-    });
-    $('#email').bind('click', function(e){
-        alert(player.getEmail());
-    });
-    $('#setPlaybackRate').bind('click', function(e){
-        player.setPlaybackRate(0.5);
-    });
-    $('#getPlaybackRate').bind('click', function(e){
-        alert(player.getPlaybackRate());
-    });
-
-    // Available events
-    var events = ['ready', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
-
-    // Bind all events
-    for (var i = 0; i < events.length; i++) {
-        player.bind(events[i], function(e) {
-            var count = parseInt($('#' + e.type + '_count').text());
-            $('#' + e.type + '_count').html(count + 1);
-            $('#' + e.type + '_data').html(JSON.stringify(e.data));
-        });
-    }
-});
-</pre>
-            </div>
         </div>
     </section>
 </div>
