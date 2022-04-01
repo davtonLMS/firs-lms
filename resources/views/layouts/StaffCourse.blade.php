@@ -185,11 +185,15 @@
                     // }
                 });
 
-                $('#seek').bind('click', function(video_player){
+                $('#seek').bind('click', function(e){
                     console.log('first seek');
+                    console.log(e);
+
+                    var player = new SV.Player({ videoId: video_id });
+                    // console.log(e);
                     // console.log(video_player.seek(50));
                     // video_player.seek(50);
-                    video_player.play();
+                    player.play();
                 });
 
                 video_player.bind("completed", function () {
