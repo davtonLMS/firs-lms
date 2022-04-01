@@ -173,7 +173,7 @@
                                             <iframe id="video_iframe" class="vid-player sproutvideo-player"
                                                     data-resource_id="{{ $primary_content->id }}"
                                                     data-resume_time="{{ $primary_content->progress ?? false }}"
-                                                    data-url="{{ $primary_content->content }}"
+                                                    data-url="https://videos.sproutvideo.com/embed/709adcb31f19e5c6f8/cd8cf2e796aa69d3"
                                                     data-user_id="{{ auth()->id() }}"
                                                     data-course_user_id="{{ $course_user_id }}"
                                                     data-course_id="{{ $primary_content->course_id }}"
