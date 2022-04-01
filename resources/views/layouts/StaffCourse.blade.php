@@ -168,17 +168,25 @@
                 var video_player = new SV.Player({ videoId: video_id });
 
 
-                video_player.bind("play", function () {
+                // video_player.bind("play", function () {
                     // if (!!resume_time) {
                     //     console.log("in_resume_time: " + parseFloat(resume_time))
                     //     video_player.seek(110);
                     //     video_player.play();
                     //     resume_time = false;
                     // }
+                // });
+
+
+                video_player.bind('play', function(){
+                    // if (!!resumeTime) {
+                        video_player.seek(110);
+                        // resumeTime = false;
+                    // }
                 });
 
                 $('#seek').bind('click', function(e){
-                    // console.log('first seek');
+                    console.log('first seek');
                     // console.log(video_player.seek(50));
                     // video_player.seek(50);
                     video_player.play();
