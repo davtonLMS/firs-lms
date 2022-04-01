@@ -186,6 +186,7 @@
 
 
                                     <h6 class="mt-4 text-dark">{{ $course->name }} </h6>
+                                    <button id="seek">Resume Video</button>
 
                                     <p class="text-muted font-13">{{ $view_count }} views • Uploaded {{ date('M d, Y', strtotime($course->created_at)) }}</p>
                                     <div class="d-flex flex-column flex-lg-row mt-4">

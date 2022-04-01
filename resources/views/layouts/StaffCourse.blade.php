@@ -466,6 +466,23 @@
                     }
                 });
 
+                $('#seek').bind('click', function(e){
+                    // player.seek(50);
+                    if (!!resume_time) {
+                        console.log("in_resume_time: " + parseInt(resume_time))
+                        player.seek(parseInt(resume_time));
+                        resume_time = false;
+                    }
+                });
+
+                // video_player.bind("seek", function () {
+                //     if (!!resume_time) {
+                //         console.log("in_resume_time: " + parseFloat(resume_time))
+                //         player.seek(resume_time);
+                //         resume_time = false;
+                //     }
+                // });
+
                 video_player.bind("completed", function () {
                     saveCompletedToServer({
                         "resource_id": resource_id,
