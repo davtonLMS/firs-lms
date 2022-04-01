@@ -526,55 +526,6 @@
 
 
 
-            var player = new SV.Player({videoId: video_id});
-
-            //Bind events for the buttons.
-            $('#play').bind('click', function(e){
-                player.play();
-            });
-            $('#pause').bind('click', function(e){
-                player.pause();
-            });
-            $('#seek').bind('click', function(e){
-                player.seek(50);
-            });
-            $('#currentTime').bind('click', function(e){
-                alert(player.getCurrentTime());
-            });
-            $('#setVolume').bind('click', function(e){
-                player.setVolume(0.5);
-            });
-            $('#getVolume').bind('click', function(e){
-                alert(player.getVolume());
-            });
-            $('#loaded').bind('click', function(e){
-                alert(player.getPercentLoaded());
-            });
-            $('#duration').bind('click', function(e){
-                alert(player.getDuration());
-            });
-            $('#email').bind('click', function(e){
-                alert(player.getEmail());
-            });
-            $('#setPlaybackRate').bind('click', function(e){
-                player.setPlaybackRate(0.5);
-            });
-            $('#getPlaybackRate').bind('click', function(e){
-                alert(player.getPlaybackRate());
-            });
-
-            // Available events
-            var events = ['ready', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
-
-            // Bind all events
-            for (var i = 0; i < events.length; i++) {
-                player.bind(events[i], function(e) {
-                    var count = parseInt($('#' + e.type + '_count').text());
-                    $('#' + e.type + '_count').html(count + 1);
-                    $('#' + e.type + '_data').html(JSON.stringify(e.data));
-                });
-            }
-
 
 
             // console.warn(`VIDEO with URL ${url} will not track progress!`)
