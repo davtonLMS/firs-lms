@@ -460,17 +460,26 @@
 
                 video_player.bind("play", function () {
                     // if (!!resume_time) {
-                        console.log("in_resume_time: " + parseFloat(resume_time))
-                        video_player.seek(110);
-                        video_player.play();
-                        resume_time = false;
+                    //     console.log("in_resume_time: " + parseFloat(resume_time))
+                    //     video_player.seek(110);
+                    //     video_player.play();
+                    //     resume_time = false;
                     // }
                 });
 
-                $('#seek').bind('click', function(e){
-                    console.log(video_player.seek(50));
-                    video_player.seek(50);
-                    video_player.play();
+                // $('#seek').bind('click', function(e){
+                //     // console.log(video_player.seek(50));
+                //     video_player.seek(50);
+                //     video_player.play();
+                // });
+
+                $('#seek').click(function(){
+                    // if (!_playing) {
+                        video_player.seek(30)
+                        video_player.play();
+                    // } else {
+                    //     video_player.pause();
+                    // }
                 });
 
                 video_player.bind("completed", function () {
