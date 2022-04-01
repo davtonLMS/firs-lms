@@ -78,8 +78,14 @@
     <!-- Sidebar  -->
 
     @if(isset($scorm_page) && $scorm_page == 'yes')
-        <script src="{{ asset('scormjs/errors.js') }}"></script>
-        @include('layouts.scorm-api-jsadapter')
+
+            @if(isset($scorm_page) && $scorm_page == 'yes')
+                @include('layouts.scormAPI')
+                <script src="{{ asset('scormjs/errors.js') }}"></script>
+            @endif
+
+{{--        <script src="{{ asset('scormjs/errors.js') }}"></script>--}}
+{{--        @include('layouts.scorm-api-jsadapter')--}}
     @endif
 
     @yield('content')
