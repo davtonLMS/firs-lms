@@ -467,7 +467,7 @@
                 });
 
                 $('#seek').bind('click', function(e){
-                    console.log(e)
+                    console.log(video_player.seek(50));
                     video_player.seek(50);
                     video_player.play();
                 });
