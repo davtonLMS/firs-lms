@@ -187,10 +187,10 @@
 
                 $('#seek').bind('click', function(e){
                     console.log('first seek');
-                    console.log(e);
+                    // console.log(e);
 
                     var player = new SV.Player({ videoId: video_id });
-                    // console.log(e);
+                    console.log(player);
                     // console.log(video_player.seek(50));
                     // video_player.seek(50);
                     player.play();
