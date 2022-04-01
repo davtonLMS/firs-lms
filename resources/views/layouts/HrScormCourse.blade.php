@@ -79,10 +79,8 @@
 
     @if(isset($scorm_page) && $scorm_page == 'yes')
 
-            @if(isset($scorm_page) && $scorm_page == 'yes')
                 @include('layouts.scormAPI')
                 <script src="{{ asset('scormjs/errors.js') }}"></script>
-            @endif
 
 {{--        <script src="{{ asset('scormjs/errors.js') }}"></script>--}}
 {{--        @include('layouts.scorm-api-jsadapter')--}}
@@ -125,9 +123,6 @@
 </div>
 <!-- Modal -->
 
-
-
-<!-- jQuery CDN - Slim version (=without AJAX) -->
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 
@@ -300,4 +295,3 @@
 @include('layouts.trackerJS')
 @include('layouts.courseTrackerJS')
 </html>
-{{----}}
