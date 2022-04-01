@@ -14,6 +14,9 @@ Route::any('postcomment', [ForumController::class,'postcomment']);
 Route::any('fetchcomment', [ForumController::class,'fetchcomment']);
 Route::any('fetchcomments', [ForumController::class,'fetchcomment']);
 Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
+
+Route::get('sprout/test', [SfCourseController::class,'Sprout']);
+
 //Route::get('certview/{id}', [SfCourseController::class,'certview']);
 
 
@@ -27,7 +30,6 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf/courses/inprogress', [SfCourseController::class,'inprogress']);
     Route::get('sf/course/playscorm/{slug}', [SfCourseController::class,'takeScormCourse']);
     Route::get('sf/course/play/{slug}', [SfCourseController::class,'takeCourse']);
-    Route::get('sprout/test', [SfCourseController::class,'Sprout']);
     Route::get('sf/course/complete/{slug}', [SfCourseController::class,'completeCourse']);
     Route::get('sf/getpdf/{id}', [SfCourseController::class, 'pdfview']);
 
