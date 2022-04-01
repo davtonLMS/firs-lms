@@ -10,17 +10,15 @@
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
-    <!-- Our Custom CSS -->
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
-{{--    <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />--}}
 
     <!-- Font Awesome JS -->
-    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/solid.js" integrity="sha384-tzzSw1/Vo+0N5UhStP3bvwWPq+uvzCMfrN1fEFe+xBmv1C/AtVX5K0uZtmcHitFZ" crossorigin="anonymous"></script>
-    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/fontawesome.js" integrity="sha384-6OIrr52G08NpOFSZdxxz1xdNSndlD4vdcf/q2myIUVO0VsqaGHJsB0RaBE01VTOY" crossorigin="anonymous"></script>
+{{--    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/solid.js" integrity="sha384-tzzSw1/Vo+0N5UhStP3bvwWPq+uvzCMfrN1fEFe+xBmv1C/AtVX5K0uZtmcHitFZ" crossorigin="anonymous"></script>--}}
+{{--    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/fontawesome.js" integrity="sha384-6OIrr52G08NpOFSZdxxz1xdNSndlD4vdcf/q2myIUVO0VsqaGHJsB0RaBE01VTOY" crossorigin="anonymous"></script>--}}
 
 {{--    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
-    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
+{{--    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
+{{--    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">--}}
     <style type="text/css">
         .collapsible-link::before {
             content: '';
@@ -62,9 +60,11 @@
         }
 
     </style>
+
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
     <script type="text/javascript" src="https://c.sproutvideo.com/player_api.js"></script>
 
-    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
+{{--    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
     <script type="text/javascript">
         //  because we are only using sprout as video source
         //  Confirmed this from Mr Tobi.
@@ -189,11 +189,11 @@
                     console.log('first seek');
                     // console.log(e);
 
-                    var player = new SV.Player({ videoId: video_id });
-                    console.log(player);
+                    // var player = new SV.Player({ videoId: video_id });
+                    // console.log(player);
                     // console.log(video_player.seek(50));
-                    // video_player.seek(50);
-                    player.play();
+                    video_player.seek(50);
+                    video_player.play();
                 });
 
                 video_player.bind("completed", function () {
@@ -301,10 +301,9 @@
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
-<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
-{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
-<script src="{{ asset('staff/js/utility.js') }}"></script>
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
+{{--<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>--}}
+{{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
 {{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
 {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
 {{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
