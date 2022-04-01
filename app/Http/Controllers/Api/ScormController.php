@@ -5,15 +5,19 @@ use App\Http\Controllers\Controller;
 
 use App\Models\Company;
 use App\Models\Course_company;
+use App\Models\Course_user;
 use App\Models\Department;
 use App\Models\Device;
 use App\Models\Gender;
 use App\Models\Group;
+use App\Models\Learning_path_course;
+use App\Models\Learning_path_staff;
 use App\Models\Scorm_log;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 
 
+use Illuminate\Support\Facades\Auth;
 use Validator;
 
 use App\Models\Card;
@@ -155,10 +159,35 @@ class ScormController extends Controller
                 $scorm_log->key = $key;
                 $scorm_log->value = $value;
                 $scorm_log->save();
+
+                if($value =="passed" || $value == "completed"){
+
+                    $course_user = Course_user::where('course_id', $course_id)
+                        ->where('user_id',$user_id)
+                        ->has('course')
+                        ->orderBy('id','desc')
+                        ->first();
+
+
+                    $updatedCourseUser = markScormCourse($course_user);
+
+
+                    //generate certificate
+                    $company = Company::find($course_user->company_id);
+                    generateCertificate($company, $updatedCourseUser);
+
+                }
             }
 
 
         }
         return response()->json(['status'=>true], 200);
     }
+
+
+
+
+
+
+
 }

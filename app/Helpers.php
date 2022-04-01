@@ -1,7 +1,15 @@
 <?php
 
+use App\Jobs\GenerateCertificate;
 use App\Jobs\SendEmail;
+use App\Models\Certificate;
+use App\Models\Certificate_user;
+use App\Models\Course;
+use App\Models\Course_user;
+use App\Models\Quiz_result;
+use App\Models\Scorm_log;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 if(!function_exists('getCertLink')) {
     function getCertLink($id, $created_at)
@@ -573,5 +581,116 @@ if(! function_exists('searchCourseAssignedArray')) {
         }
 
         return $resultArray;
+    }
+}
+
+if(!function_exists('generateCertificate')) {
+    function generateCertificate($company, $course_user)
+    {
+        //get certificate type
+        $certificate_type = Certificate::where('id',$company->certificate_id)->first();
+
+        if(!is_object($certificate_type)){
+            $certificate_type = Certificate::where('slug','default')->first();
+        }
+
+        //check if file exists
+        $path = base_path('public/certs/');
+        $reference = $course_user->id.strtotime($course_user->created_at);
+        $file_name = $path.$reference.'.pdf';
+        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
+        $certificate_path = 'certs/'.$reference.'.pdf';
+
+
+        $certificate_user = new Certificate_user();
+        $certificate_user->company_id = $company->id;
+        $certificate_user->certificate_id = $certificate_type->id;
+        $certificate_user->course_id = $course_user->course->id;
+        $certificate_user->user_id = $course_user->user_id;
+        $certificate_user->url = $url;
+        $certificate_user->filename = $file_name;
+        $certificate_user->path = $certificate_path;
+        $certificate_user->save();
+
+        GenerateCertificate::dispatch($certificate_user);
+    }
+}
+
+
+if(!function_exists('markScormCourse')) {
+    function markScormCourse($course_user)
+    {
+
+        //get max score
+        $max_score_model = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.score.max')
+            ->orderBy('id','desc')
+            ->first();
+
+        $total_mark_obtainable = 0;
+        if(is_object($max_score_model))
+        {
+            $total_mark_obtainable = $max_score_model->value;
+        }
+
+        //get user score
+        $user_score = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.score.raw')
+            ->max('value');
+
+
+        //get time spent
+        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.session_time')
+            ->get();
+
+        $unix_time = 0;
+        for($i=0; $i<count($time_spent); $i++)
+        {
+            $item = $time_spent[$i];
+
+            $comp_array = explode(':', $item->value);
+
+            $req_time = substr($comp_array[0], -2);
+            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+
+            $unix_time += strtotime($newtime);
+        }
+
+        $formatted_time =  date('H:i:s', $unix_time);
+
+        try {
+            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
+        } catch (\Exception $e) {
+        }
+        $seconds_spent = (int)$dt->getTimestamp();
+
+        $totalObtainable = $total_mark_obtainable;
+        $totalScored = $user_score;
+
+        if ($totalScored > 0) {
+            $percentScore = ($totalScored * 100) / $totalObtainable;
+        } else {
+            $percentScore = 0;
+        }
+
+
+
+        $result = new Quiz_result();
+        $result->company_id = $course_user->company_id;
+        $result->course_id = $course_user->course_id;
+        $result->user_id = $course_user->user_id;
+        $result->correct = $user_score;
+        $result->wrong = $total_mark_obtainable - $user_score;
+        $result->score = $user_score;
+        $result->total = $total_mark_obtainable;
+        $result->percent = $percentScore;
+        $result->save();
+
+//        $course_user = $this->saveQuizResultToCourse($company, $course_user, 'scorm');
+        return $course_user;
     }
 }
