@@ -471,6 +471,7 @@
                     if (!!resume_time) {
                         console.log("in_resume_time: " + parseInt(resume_time))
                         video_player.seek(100);
+                        video_player.play();
                         // video_player.seek(parseInt(resume_time));
                         resume_time = false;
                     }
