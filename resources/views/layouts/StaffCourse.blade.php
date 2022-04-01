@@ -470,7 +470,8 @@
                     // player.seek(50);
                     if (!!resume_time) {
                         console.log("in_resume_time: " + parseInt(resume_time))
-                        video_player.seek(parseInt(resume_time));
+                        video_player.seek(100);
+                        // video_player.seek(parseInt(resume_time));
                         resume_time = false;
                     }
                 });
