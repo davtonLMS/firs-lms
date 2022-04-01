@@ -115,257 +115,20 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
-<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>
+{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
 <script src="{{ asset('staff/js/utility.js') }}"></script>
 <script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
-<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
-
-<script type="text/javascript">
-    $(document).ready(function () {
-
-        $('#toggle_fullscreen').on('click', function(){
-            // if already full screen; exit
-            // else go fullscreen
-            if (
-                document.fullscreenElement ||
-                document.webkitFullscreenElement ||
-                document.mozFullScreenElement ||
-                document.msFullscreenElement
-            ) {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                } else if (document.mozCancelFullScreen) {
-                    document.mozCancelFullScreen();
-                } else if (document.webkitExitFullscreen) {
-                    document.webkitExitFullscreen();
-                } else if (document.msExitFullscreen) {
-                    document.msExitFullscreen();
-                }
-            } else {
-                element = $('.vid-player').get(0);
-                if (element.requestFullscreen) {
-                    element.requestFullscreen();
-                } else if (element.mozRequestFullScreen) {
-                    element.mozRequestFullScreen();
-                } else if (element.webkitRequestFullscreen) {
-                    element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
-                } else if (element.msRequestFullscreen) {
-                    element.msRequestFullscreen();
-                }
-            }
-        });
-    });
-
-    @if(isset($course_page) && $course_page =='yes')
-    $(function() {
-        $('#comments-container').comments({
-            <?php
-
-                    $user_id = Auth::id();
-
-                    if(is_file(asset(Auth::user()->user_image)))
-                    {
-                        $chat_image =  asset(Auth::user()->user_image);
-                    } else {
-                        $chat_image =  asset('hr/img/user.png');
-                    }
-                ?>
-
-            profilePictureURL: "<?php echo $chat_image; ?>",
-            currentUserId: "<?php echo $user_id; ?>",
-            roundProfilePictures: true,
-            enablePinging: false,
-            enableAttachments: false,
-
-
-            getComments: function(success, error) {
-                var course_id = "<?php echo $course_id; ?>";
-                var post_url = "<?php echo url('fetchcomments'); ?>";
-                setTimeout(function() {
-
-                    $.ajaxSetup({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        }
-                    });
-                    $.post( post_url, {'id': course_id}, function(data){
-                        console.log(data);
-                        success(data);
-                    }, "json");
-                }, 500);
+{{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
 
 
 
-            },
-
-            postComment: function(data, success, error) {
-
-                console.log(data['created']);
-                // console.log(data['content']);
-                if(isNaN(data['id']) && isNaN(data['parent'])){
-                    var url =  "<?php echo url('postcomment?jqcid=yes'); ?>";
-                }else{
-                    var url =  "<?php echo url('postcomment'); ?>";
-
-                }
-
-                setTimeout(function() {
-                    $.ajaxSetup({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        }
-                    });
-
-                    $.post( url, {
-                            'course_id': "<?php echo $course_id; ?>",
-                            'content':data['content'],
-                            // 'content_pings':ping_data,
-                            'parent':data['parent'],
-                            'jqcid': data['id'],
-                            'parent_jqcid': data['parent'],
-                            'raw_created': data['created']},
-
-                        success(data)
-                    );
-                }, 500);
 
 
-            },
-
-            upvoteComment: function(commentJSON, success, error) {
-                console.log(commentJSON);
-                if(isNaN(commentJSON.id)){
-                    console.log('not a number');
-
-                    var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id?>";
-
-                    var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
-
-                }else{
-
-                    console.log('a number');
-                    var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id;
-                    var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
-                    console.log(downvotesURL);
-                }
-
-
-                console.log(commentJSON.user_has_upvoted);
-
-                if(commentJSON.user_has_upvoted) {
-                    $.ajax({
-                        type: 'post',
-                        url: upvotesURL,
-                        data: {
-                            comment: commentJSON.id
-                        },
-
-                        success: function() {
-                            success(commentJSON)
-                        },
-
-                        error: error
-                    });
-
-                } else {
-
-                    $.ajax({
-                        type: 'post',
-                        url: downvotesURL,
-                        success: function() {
-                            success(commentJSON)
-                        },
-
-                        error: error
-                    });
-                }
-            },
-
-        });
-    });
-    @endif
-
-
-    // $(document).ready(function(){
-    //     $('.play-item').on('click', function(){
-    //         id = $(this).attr('id');
-    //         resid = $(this).data('resid');
-    //         // $(this).attr('resid');
-    //         console.log(resid)
-    //         $('#video_iframe').attr('data-resource_id',resid); //setter
-    //         $('.play-item').css('color','black')
-    //         $(this).css('color','#00923a')
-    //         $('.vid-player').attr('src',id)
-    //     })
-    // })
-</script>
-
-{{--<script>--}}
-{{--    new Chart(document.getElementById("chartjs-2"), {--}}
-{{--        "type": "horizontalBar",--}}
-{{--        "data": {--}}
-{{--            "labels": ["January", "February", "March", "April", "May", "June", "July"],--}}
-{{--            "datasets": [{--}}
-{{--                "label": "My First Dataset",--}}
-{{--                "data": [65, 59, 80, 81, 56, 55, 40],--}}
-{{--                "fill": false,--}}
-{{--                "backgroundColor": ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)", "rgba(255, 205, 86, 0.2)", "rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)", "rgba(153, 102, 255, 0.2)", "rgba(201, 203, 207, 0.2)"],--}}
-{{--                "borderColor": ["rgb(255, 99, 132)", "rgb(255, 159, 64)", "rgb(255, 205, 86)", "rgb(75, 192, 192)", "rgb(54, 162, 235)", "rgb(153, 102, 255)", "rgb(201, 203, 207)"],--}}
-{{--                "borderWidth": 1--}}
-{{--            }]--}}
-{{--        },--}}
-{{--        "options": {--}}
-{{--            "scales": {--}}
-{{--                "xAxes": [{--}}
-{{--                    "ticks": {--}}
-{{--                        "beginAtZero": true--}}
-{{--                    }--}}
-{{--                }]--}}
-{{--            }--}}
-{{--        }--}}
-{{--    });--}}
-{{--</script>--}}
-{{--<script>--}}
-
-{{--    var ctx = document.getElementById('overall_data');--}}
-
-{{--    new Chart(ctx, {--}}
-{{--        type: 'horizontalBar',--}}
-{{--        data: {--}}
-{{--            labels: ["Complete", "Incomplete"],--}}
-{{--            datasets: [{--}}
-{{--                label: "",--}}
-{{--                data: [65, 59],--}}
-{{--                fill: false,--}}
-{{--                backgroundColor: ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)"],--}}
-{{--                borderColor: ["rgb(255, 99, 132)", "rgb(255, 159, 64)"],--}}
-{{--                borderWidth: 1--}}
-{{--            }]--}}
-{{--        },--}}
-{{--        options: {--}}
-{{--            scales: {--}}
-{{--                xAxes: [{--}}
-{{--                    ticks: {--}}
-{{--                        beginAtZero: true--}}
-{{--                    }--}}
-{{--                }],--}}
-{{--                // yAxes: [{--}}
-{{--                //     stacked: false--}}
-{{--                // }]--}}
-{{--            },--}}
-{{--            legend: {--}}
-{{--                        display: false--}}
-{{--                    },--}}
-{{--        },--}}
-{{--    });--}}
-
-{{--</script>--}}
-
-<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
+{{--<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
 </body>
 @include('layouts.notify')
-@include('layouts.courseTrackerJS')
+{{--@include('layouts.courseTrackerJS')--}}
 
 
 <script type="text/javascript">
@@ -385,6 +148,38 @@
         };
 
         $(document).ready(function() {
+
+            $('#toggle_fullscreen').on('click', function(){
+                // if already full screen; exit
+                // else go fullscreen
+                if (
+                    document.fullscreenElement ||
+                    document.webkitFullscreenElement ||
+                    document.mozFullScreenElement ||
+                    document.msFullscreenElement
+                ) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.mozCancelFullScreen) {
+                        document.mozCancelFullScreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                } else {
+                    element = $('.vid-player').get(0);
+                    if (element.requestFullscreen) {
+                        element.requestFullscreen();
+                    } else if (element.mozRequestFullScreen) {
+                        element.mozRequestFullScreen();
+                    } else if (element.webkitRequestFullscreen) {
+                        element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
+                    } else if (element.msRequestFullscreen) {
+                        element.msRequestFullscreen();
+                    }
+                }
+            });
 
             $('.play-item').on('click', function(){
                 id = $(this).attr('id');
