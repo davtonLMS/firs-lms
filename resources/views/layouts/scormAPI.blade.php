@@ -266,8 +266,6 @@
     var moduleId = "<?php echo $module_id; ?>";
     var session = "<?php echo $session; ?>";
     var storeName = 'scormData_' + courseId
-    // var courseResume = 'courseRes_' + courseId
-
 
 
 
@@ -312,19 +310,6 @@
          * @returns {string} bool
          */
         function LMSFinish() {
-            // var returnValue = constants.SCORM_FALSE;
-            //
-            // if (_self.checkState()) {
-            //     _self.currentState = constants.STATE_TERMINATED;
-            //     returnValue = constants.SCORM_TRUE;
-            //     _self.processListeners("LMSFinish");
-            // }
-            //
-            // _self.apiLog("LMSFinish", null, "returned: " + returnValue, constants.LOG_LEVEL_INFO);
-            // _self.clearSCORMError(returnValue);
-            //
-            // return returnValue;
-
 
             if (!_isInitialized()) {
                 _setError(301);
@@ -404,7 +389,7 @@
             let _return = true;
 
             $.post({
-                url: "<?php echo $scormlog_url; ?>",
+                url: "<?php echo url('api/savescormlms'); ?>",
                 async: false,
                 data: append,
                 success: res => {

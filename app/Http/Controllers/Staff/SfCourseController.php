@@ -513,8 +513,6 @@ class SfCourseController extends Controller
                 ->orderBy('id','desc')
                 ->first();
 
-//            dd($course_user);
-
             $course_type = $course->course_type->slug;
 
 
