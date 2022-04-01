@@ -253,6 +253,7 @@
 
                 $('#seek').click(function(e){
                     console.log("seeking");
+                    console.log(video_player);
                     // if (!_playing) {
                         video_player.seek(30);
                         video_player.play();
