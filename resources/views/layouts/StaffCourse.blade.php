@@ -459,23 +459,29 @@
                 }
 
                 video_player.bind("play", function () {
-                    if (!!resume_time) {
-                        console.log("in_resume_time: " + parseFloat(resume_time))
-                        player.seek(resume_time);
-                        resume_time = false;
-                    }
+                    // if (!!resume_time) {
+                    //     console.log("in_resume_time: " + parseFloat(resume_time))
+                    //     player.seek(resume_time);
+                    //     resume_time = false;
+                    // }
                 });
 
-                $('#seek').bind('click', function(e){
-                    // player.seek(50);
-                    if (!!resume_time) {
-                        console.log("in_resume_time: " + parseInt(resume_time))
-                        video_player.seek(100);
-                        video_player.play();
-                        // video_player.seek(parseInt(resume_time));
-                        resume_time = false;
-                    }
-                });
+                $('#seek').on('click', function(){
+                    video_player.seek(100);
+                    video_player.play();
+                })
+
+
+                // $('#seek').bind('click', function(e){
+                //     // player.seek(50);
+                //     if (!!resume_time) {
+                //         console.log("in_resume_time: " + parseInt(resume_time))
+                //         video_player.seek(100);
+                //         video_player.play();
+                //         // video_player.seek(parseInt(resume_time));
+                //         resume_time = false;
+                //     }
+                // });
 
                 // video_player.bind("seek", function () {
                 //     if (!!resume_time) {
