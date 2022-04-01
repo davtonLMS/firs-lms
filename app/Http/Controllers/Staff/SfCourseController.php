@@ -399,7 +399,7 @@ class SfCourseController extends Controller
             $course_user = Course_user::where('course_id',$course->id)
                 ->where('user_id',Auth::id())
                 ->orderBy('id','desc')
-                ->first();
+                ->dd();
 
             if(!is_object($course_user)){
                 return redirect("sf/course")->with('error','Course not yet assigned to you');
