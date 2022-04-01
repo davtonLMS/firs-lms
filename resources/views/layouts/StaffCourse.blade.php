@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
     <!-- Our Custom CSS -->
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
-    <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />
+{{--    <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />--}}
 
     <!-- Font Awesome JS -->
     <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/solid.js" integrity="sha384-tzzSw1/Vo+0N5UhStP3bvwWPq+uvzCMfrN1fEFe+xBmv1C/AtVX5K0uZtmcHitFZ" crossorigin="anonymous"></script>
@@ -301,8 +301,8 @@
 <script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
 {{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
 <script src="{{ asset('staff/js/utility.js') }}"></script>
-<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
+{{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
 {{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
 
 
