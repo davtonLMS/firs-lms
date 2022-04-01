@@ -313,7 +313,7 @@
 
 
                 // Available events
-                var events = ['ready', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
+                var events = ['ready', 'play', 'seek', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
 
                 // Bind all events
                 for (var i = 0; i < events.length; i++) {
