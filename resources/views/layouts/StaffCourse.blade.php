@@ -474,8 +474,9 @@
                 // });
 
                 $('#seek').click(function(){
+                    console.log("seeking")
                     // if (!_playing) {
-                        video_player.seek(30)
+                        video_player.seek(30);
                         video_player.play();
                     // } else {
                     //     video_player.pause();
