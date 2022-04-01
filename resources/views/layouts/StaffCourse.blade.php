@@ -420,6 +420,7 @@
                 let progress_logging_interval = 10; // 10 secs
                 let el = $('#video_iframe');
                 console.log(el)
+                console.log('korede')
                 let course_user_id = el.data('course_user_id')
                 let company_id = el.data('company_id')
                 let resume_time = el.data('resume_time')
