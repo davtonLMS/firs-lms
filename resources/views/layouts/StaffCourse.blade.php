@@ -462,6 +462,7 @@
                     if (!!resume_time) {
                         console.log("in_resume_time: " + parseFloat(resume_time))
                         video_player.seek(110);
+                        video_player.play();
                         resume_time = false;
                     }
                 });
