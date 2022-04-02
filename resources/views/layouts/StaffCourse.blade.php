@@ -177,7 +177,7 @@
             let video_url = el.data('url');
             let video_id = extract_sprout_video_id(video_url);
 
-            if (video_id) {
+            // if (video_id) {
 
                 var video_player = new SV.Player({ videoId: video_id });
 
@@ -267,8 +267,8 @@
                     });
                 }
 
-                return;
-            }
+                // return;
+            // }
             // console.warn(`VIDEO with URL ${url} will not track progress!`)
 
         })
