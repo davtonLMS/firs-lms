@@ -74,7 +74,7 @@
             return  url.split("/")[4]
         }
 
-        let _token = $('meta[name="csrf-token"]').attr("content");
+        let _token = jQuery('meta[name="csrf-token"]').attr("content");
 
         let laravelHeaders = {
             "Content-Type": "application/json",
@@ -82,7 +82,7 @@
             "X-Requested-With": "XMLHttpRequest",
         };
 
-        $(document).ready(function() {
+        jQuery(document).ready(function() {
 
             // $('#toggle_fullscreen').on('click', function(){
             //     // if already full screen; exit
@@ -116,14 +116,14 @@
             //     }
             // });
 
-            $('.play-item').on('click', function(){
-                id = $(this).attr('id');
-                resid = $(this).data('resid');
-                $('#video_iframe').attr('data-resource_id',resid); //setter
-                $('.play-item').css('color','black');
-                $(this).css('color','#00923a');
-                $('#video_iframe').attr('data-url',id);
-                $('#video_iframe').attr('src',id);
+            jQuery('.play-item').on('click', function(){
+                id = jQuery(this).attr('id');
+                resid = jQuery(this).data('resid');
+                jQuery('#video_iframe').attr('data-resource_id',resid); //setter
+                jQuery('.play-item').css('color','black');
+                jQuery(this).css('color','#00923a');
+                jQuery('#video_iframe').attr('data-url',id);
+                jQuery('#video_iframe').attr('src',id);
 
             });
 
@@ -150,7 +150,7 @@
 
             // this is more like a timer for when the currently playing video should be sent to the server for logging
             let progress_logging_interval = 10; // 10 secs
-            let el = $('#video_iframe');
+            let el = jQuery('#video_iframe');
 
             console.log(el);
             console.log('korede');
@@ -186,7 +186,7 @@
                     // }
                 });
 
-                $('#seek').bind('click', function(e){
+                jQuery('#seek').bind('click', function(e){
                     console.log('first seek');
                     video_player.seek(50);
                     video_player.play();
