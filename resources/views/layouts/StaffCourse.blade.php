@@ -71,7 +71,8 @@
         //  Confirmed this from Mr Tobi.
         //  Warning!! Using other video sources will break this code
         function extract_sprout_video_id(url) {
-            return  url.split("/")[4]
+            // return  url.split("/")[4]
+            return "8fb11fda8f6278cd";
         }
 
         let _token = jQuery('meta[name="csrf-token"]').attr("content");
