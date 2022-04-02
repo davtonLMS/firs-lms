@@ -255,6 +255,17 @@
                     }
                 });
 
+
+                var events = ['ready', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
+
+                for (var i = 0; i < events.length; i++) {
+                    video_player.bind(events[i], function(e) {
+                        var count = parseInt($('#' + e.type + '_count').text());
+                        $('#' + e.type + '_count').html(count + 1);
+                        $('#' + e.type + '_data').html(JSON.stringify(e.data));
+                    });
+                }
+
                 return;
             }
             // console.warn(`VIDEO with URL ${url} will not track progress!`)
