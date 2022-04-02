@@ -194,16 +194,17 @@
 
                 video_player.bind('play', function(){
                     // if (!!resumeTime) {
-                        video_player.seek(110);
+                        video_player.seek(50);
                         // resumeTime = false;
                     // }
                 });
 
                 jQuery('#seek').bind('click', function(e){
                     console.log('first seek');
-                    console.log(video_player);
+                    console.log(video_player.seek(50));
                     video_player.seek(50);
                     video_player.play();
+                    console.log(video_player);
                 });
 
                 video_player.bind("completed", function () {
