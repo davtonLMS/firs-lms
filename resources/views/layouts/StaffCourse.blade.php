@@ -61,8 +61,8 @@
 
     </style>
 
-{{--    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>--}}
-    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
+{{--    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
     <script type="text/javascript" src="https://c.sproutvideo.com/player_api.js"></script>
 
 {{--    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
@@ -251,11 +251,11 @@
 </head>
 
 <body class="dashboard-body">
-<div id="addchat_app"
-     data-baseurl="<?= url('') ?>"
-     data-csrfname="<?= 'X-CSRF-Token' ?>"
-     data-csrftoken="<?= csrf_token() ?>"
-></div>
+{{--<div id="addchat_app"--}}
+{{--     data-baseurl="<?= url('') ?>"--}}
+{{--     data-csrfname="<?= 'X-CSRF-Token' ?>"--}}
+{{--     data-csrftoken="<?= csrf_token() ?>"--}}
+{{--></div>--}}
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
@@ -297,8 +297,8 @@
 
 <!-- jQuery CDN - Slim version (=without AJAX) -->
 {{--<script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>
-<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
+{{--<script src="{{ asset('staff/js/bootstrap.min.js') }}"></script>--}}
 
 {{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
 {{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
@@ -311,8 +311,8 @@
 
 {{--<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
 </body>
-@include('layouts.notify')
-@include('layouts.courseTrackerJS')
+{{--@include('layouts.notify')--}}
+{{--@include('layouts.courseTrackerJS')--}}
 
 
 
