@@ -6,60 +6,60 @@
     <meta name="description" content="DavtonLearn">
     <meta name="author" content="">
     <title>{{ $title ?? 'Davton LMS' }}</title>
-    <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">
+{{--    <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">--}}
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
 
     <!-- Font Awesome JS -->
-    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/solid.js" integrity="sha384-tzzSw1/Vo+0N5UhStP3bvwWPq+uvzCMfrN1fEFe+xBmv1C/AtVX5K0uZtmcHitFZ" crossorigin="anonymous"></script>
-    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/fontawesome.js" integrity="sha384-6OIrr52G08NpOFSZdxxz1xdNSndlD4vdcf/q2myIUVO0VsqaGHJsB0RaBE01VTOY" crossorigin="anonymous"></script>
+{{--    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/solid.js" integrity="sha384-tzzSw1/Vo+0N5UhStP3bvwWPq+uvzCMfrN1fEFe+xBmv1C/AtVX5K0uZtmcHitFZ" crossorigin="anonymous"></script>--}}
+{{--    <script defer src="https://use.fontawesome.com/releases/v5.0.13/js/fontawesome.js" integrity="sha384-6OIrr52G08NpOFSZdxxz1xdNSndlD4vdcf/q2myIUVO0VsqaGHJsB0RaBE01VTOY" crossorigin="anonymous"></script>--}}
 
 {{--    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
 {{--    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
-    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
-    <style type="text/css">
-        .collapsible-link::before {
-            content: '';
-            width: 14px;
-            height: 2px;
-            background: #333;
-            position: absolute;
-            top: calc(50% - 1px);
-            right: 1rem;
-            display: block;
-            transition: all 0.3s;
-        }
+{{--    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">--}}
+{{--    <style type="text/css">--}}
+{{--        .collapsible-link::before {--}}
+{{--            content: '';--}}
+{{--            width: 14px;--}}
+{{--            height: 2px;--}}
+{{--            background: #333;--}}
+{{--            position: absolute;--}}
+{{--            top: calc(50% - 1px);--}}
+{{--            right: 1rem;--}}
+{{--            display: block;--}}
+{{--            transition: all 0.3s;--}}
+{{--        }--}}
 
-        /* Vertical line */
-        .collapsible-link::after {
-            content: '';
-            width: 2px;
-            height: 14px;
-            background: #333;
-            position: absolute;
-            top: calc(50% - 7px);
-            right: calc(1rem + 6px);
-            display: block;
-            transition: all 0.3s;
-        }
+{{--        /* Vertical line */--}}
+{{--        .collapsible-link::after {--}}
+{{--            content: '';--}}
+{{--            width: 2px;--}}
+{{--            height: 14px;--}}
+{{--            background: #333;--}}
+{{--            position: absolute;--}}
+{{--            top: calc(50% - 7px);--}}
+{{--            right: calc(1rem + 6px);--}}
+{{--            display: block;--}}
+{{--            transition: all 0.3s;--}}
+{{--        }--}}
 
-        .collapsible-link[aria-expanded='true']::after {
-            transform: rotate(90deg) translateX(-1px);
-        }
+{{--        .collapsible-link[aria-expanded='true']::after {--}}
+{{--            transform: rotate(90deg) translateX(-1px);--}}
+{{--        }--}}
 
-        .collapsible-link[aria-expanded='true']::before {
-            transform: rotate(180deg);
-        }
+{{--        .collapsible-link[aria-expanded='true']::before {--}}
+{{--            transform: rotate(180deg);--}}
+{{--        }--}}
 
-        button.dropdown-toggle::after{
-            position: relative;
-            margin: 10px 0 5px;
-            right: 0px !important;
-        }
+{{--        button.dropdown-toggle::after{--}}
+{{--            position: relative;--}}
+{{--            margin: 10px 0 5px;--}}
+{{--            right: 0px !important;--}}
+{{--        }--}}
 
-    </style>
+{{--    </style>--}}
 
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
 {{--    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
@@ -117,16 +117,16 @@
             //     }
             // });
 
-            $( ".play-item" ).bind( "click", function(e) {
-                id = jQuery(this).attr('id');
-                resid = jQuery(this).data('resid');
-                jQuery('.sproutvideo-player').attr('data-resource_id',resid); //setter
-                jQuery('.play-item').css('color','black');
-                jQuery(this).css('color','#00923a');
-                jQuery('.sproutvideo-player').attr('data-url',id);
-                jQuery('.sproutvideo-player').attr('src',id);
-                e.stopPropagation();
-            });
+            // $( ".play-item" ).bind( "click", function(e) {
+            //     id = jQuery(this).attr('id');
+            //     resid = jQuery(this).data('resid');
+            //     jQuery('.sproutvideo-player').attr('data-resource_id',resid); //setter
+            //     jQuery('.play-item').css('color','black');
+            //     jQuery(this).css('color','#00923a');
+            //     jQuery('.sproutvideo-player').attr('data-url',id);
+            //     jQuery('.sproutvideo-player').attr('src',id);
+            //     e.stopPropagation();
+            // });
 
             //
             // jQuery('.play-item').on('click', function(){
@@ -141,23 +141,23 @@
             // });
 
 
-            function saveProgressToServer(payload) {
+            {{--function saveProgressToServer(payload) {--}}
 
-                fetch("{{ route('tenant.mark_course_progress') }}", {
-                    method: "POST",
-                    body: JSON.stringify(payload),
-                    headers: laravelHeaders,
-                })
-            }
+            {{--    fetch("{{ route('tenant.mark_course_progress') }}", {--}}
+            {{--        method: "POST",--}}
+            {{--        body: JSON.stringify(payload),--}}
+            {{--        headers: laravelHeaders,--}}
+            {{--    })--}}
+            {{--}--}}
 
-            function saveCompletedToServer(payload) {
+            {{--function saveCompletedToServer(payload) {--}}
 
-                fetch("{{ route('tenant.mark_course_completed') }}", {
-                    method: "POST",
-                    body: JSON.stringify(payload),
-                    headers: laravelHeaders
-                })
-            }
+            {{--    fetch("{{ route('tenant.mark_course_completed') }}", {--}}
+            {{--        method: "POST",--}}
+            {{--        body: JSON.stringify(payload),--}}
+            {{--        headers: laravelHeaders--}}
+            {{--    })--}}
+            {{--}--}}
 
 
 
