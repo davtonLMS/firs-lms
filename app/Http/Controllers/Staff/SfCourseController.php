@@ -18,6 +18,7 @@ use App\Models\Course_rating;
 use App\Models\Course_request;
 use App\Models\Course_user;
 use App\Models\Course_view;
+use App\Models\CourseMode;
 use App\Models\CourseProgressTracker;
 use App\Models\Department;
 use App\Models\Device;
@@ -1997,6 +1998,7 @@ class SfCourseController extends Controller
             $course_user->course_id = $course_id;
             $course_user->user_id = $user_id;
             $course_user->company_id = $company->id;
+            $course_user->course_mode_id = CourseMode::getId('self-enrolled');
             $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
             $course_user->save();
 

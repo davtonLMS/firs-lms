@@ -42,4 +42,8 @@ class Course_user extends Model implements Auditable {
     public function assignmentType(){
         return $this->belongsTo('App\Models\Course_assignment_type','course_assignment_type_id');
     }
+
+    public function courseMode(){
+        return $this->belongsTo('App\Models\CourseMode','course_mode_id');
+    }
 }

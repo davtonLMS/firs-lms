@@ -6,7 +6,7 @@
     <meta name="description" content="DavtonLearn">
     <meta name="author" content="">
     <title>{{ $title ?? 'Davton LMS' }}</title>
-{{--    <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">--}}
+    <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
@@ -18,61 +18,60 @@
 
 {{--    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
 {{--    <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
-{{--    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">--}}
-{{--    <style type="text/css">--}}
-{{--        .collapsible-link::before {--}}
-{{--            content: '';--}}
-{{--            width: 14px;--}}
-{{--            height: 2px;--}}
-{{--            background: #333;--}}
-{{--            position: absolute;--}}
-{{--            top: calc(50% - 1px);--}}
-{{--            right: 1rem;--}}
-{{--            display: block;--}}
-{{--            transition: all 0.3s;--}}
-{{--        }--}}
-
-{{--        /* Vertical line */--}}
-{{--        .collapsible-link::after {--}}
-{{--            content: '';--}}
-{{--            width: 2px;--}}
-{{--            height: 14px;--}}
-{{--            background: #333;--}}
-{{--            position: absolute;--}}
-{{--            top: calc(50% - 7px);--}}
-{{--            right: calc(1rem + 6px);--}}
-{{--            display: block;--}}
-{{--            transition: all 0.3s;--}}
-{{--        }--}}
-
-{{--        .collapsible-link[aria-expanded='true']::after {--}}
-{{--            transform: rotate(90deg) translateX(-1px);--}}
-{{--        }--}}
-
-{{--        .collapsible-link[aria-expanded='true']::before {--}}
-{{--            transform: rotate(180deg);--}}
-{{--        }--}}
-
-{{--        button.dropdown-toggle::after{--}}
-{{--            position: relative;--}}
-{{--            margin: 10px 0 5px;--}}
-{{--            right: 0px !important;--}}
-{{--        }--}}
-
-{{--    </style>--}}
-
-    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
-{{--    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
+    <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
+    <style type="text/css">
+        .collapsible-link::before {
+            content: '';
+            width: 14px;
+            height: 2px;
+            background: #333;
+            position: absolute;
+            top: calc(50% - 1px);
+            right: 1rem;
+            display: block;
+            transition: all 0.3s;
+        }
+/**/
+        /* Vertical line */
+        .collapsible-link::after {
+            content: '';
+            width: 2px;
+            height: 14px;
+            background: #333;
+            position: absolute;
+            top: calc(50% - 7px);
+            right: calc(1rem + 6px);
+            display: block;
+            transition: all 0.3s;
+        }
+/**/
+        .collapsible-link[aria-expanded='true']::after {
+            transform: rotate(90deg) translateX(-1px);
+        }
+/**/
+        .collapsible-link[aria-expanded='true']::before {
+            transform: rotate(180deg);
+        }
+/**/
+        button.dropdown-toggle::after{
+            position: relative;
+            margin: 10px 0 5px;
+            right: 0px !important;
+        }
+/**/
+    </style>
+{{----}}
+{{--    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>--}}
+    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
     <script type="text/javascript" src="https://c.sproutvideo.com/player_api.js"></script>
 
-{{--    <script src="{{ asset('staff/js/jquery.min.js') }}"></script>--}}
     <script type="text/javascript">
         //  because we are only using sprout as video source
         //  Confirmed this from Mr Tobi.
         //  Warning!! Using other video sources will break this code
         function extract_sprout_video_id(url) {
-            // return  url.split("/")[4]
-            return "cd8cf2e796aa69d3";
+            return  url.split("/")[4]
+            // return "cd8cf2e796aa69d3";
         }
 
         // let _token = jQuery('meta[name="csrf-token"]').attr("content");
@@ -85,48 +84,48 @@
 
         jQuery(document).ready(function() {
 
-            // $('#toggle_fullscreen').on('click', function(){
-            //     // if already full screen; exit
-            //     // else go fullscreen
-            //     if (
-            //         document.fullscreenElement ||
-            //         document.webkitFullscreenElement ||
-            //         document.mozFullScreenElement ||
-            //         document.msFullscreenElement
-            //     ) {
-            //         if (document.exitFullscreen) {
-            //             document.exitFullscreen();
-            //         } else if (document.mozCancelFullScreen) {
-            //             document.mozCancelFullScreen();
-            //         } else if (document.webkitExitFullscreen) {
-            //             document.webkitExitFullscreen();
-            //         } else if (document.msExitFullscreen) {
-            //             document.msExitFullscreen();
-            //         }
-            //     } else {
-            //         element = $('.vid-player').get(0);
-            //         if (element.requestFullscreen) {
-            //             element.requestFullscreen();
-            //         } else if (element.mozRequestFullScreen) {
-            //             element.mozRequestFullScreen();
-            //         } else if (element.webkitRequestFullscreen) {
-            //             element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
-            //         } else if (element.msRequestFullscreen) {
-            //             element.msRequestFullscreen();
-            //         }
-            //     }
-            // });
+            $('#toggle_fullscreen').on('click', function(){
+                // if already full screen; exit
+                // else go fullscreen
+                if (
+                    document.fullscreenElement ||
+                    document.webkitFullscreenElement ||
+                    document.mozFullScreenElement ||
+                    document.msFullscreenElement
+                ) {
+                    if (document.exitFullscreen) {
+                        document.exitFullscreen();
+                    } else if (document.mozCancelFullScreen) {
+                        document.mozCancelFullScreen();
+                    } else if (document.webkitExitFullscreen) {
+                        document.webkitExitFullscreen();
+                    } else if (document.msExitFullscreen) {
+                        document.msExitFullscreen();
+                    }
+                } else {
+                    element = $('.vid-player').get(0);
+                    if (element.requestFullscreen) {
+                        element.requestFullscreen();
+                    } else if (element.mozRequestFullScreen) {
+                        element.mozRequestFullScreen();
+                    } else if (element.webkitRequestFullscreen) {
+                        element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
+                    } else if (element.msRequestFullscreen) {
+                        element.msRequestFullscreen();
+                    }
+                }
+            });
 
-            // $( ".play-item" ).bind( "click", function(e) {
-            //     id = jQuery(this).attr('id');
-            //     resid = jQuery(this).data('resid');
-            //     jQuery('.sproutvideo-player').attr('data-resource_id',resid); //setter
-            //     jQuery('.play-item').css('color','black');
-            //     jQuery(this).css('color','#00923a');
-            //     jQuery('.sproutvideo-player').attr('data-url',id);
-            //     jQuery('.sproutvideo-player').attr('src',id);
-            //     e.stopPropagation();
-            // });
+            $( ".play-item" ).bind( "click", function(e) {
+                id = jQuery(this).attr('id');
+                resid = jQuery(this).data('resid');
+                $('.sproutvideo-player').attr('data-resource_id',resid); //setter
+                $('.play-item').css('color','black');
+                $(this).css('color','#00923a');
+                $('.sproutvideo-player').attr('data-url',id);
+                $('.sproutvideo-player').attr('src',id);
+                // e.stopPropagation();
+            });
 
             //
             // jQuery('.play-item').on('click', function(){
@@ -141,23 +140,22 @@
             // });
 
 
-            {{--function saveProgressToServer(payload) {--}}
+            function saveProgressToServer(payload) {
 
-            {{--    fetch("{{ route('tenant.mark_course_progress') }}", {--}}
-            {{--        method: "POST",--}}
-            {{--        body: JSON.stringify(payload),--}}
-            {{--        headers: laravelHeaders,--}}
-            {{--    })--}}
-            {{--}--}}
+                fetch("{{ route('tenant.mark_course_progress') }}", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                    // headers: laravelHeaders,
+                })
+            }
 
-            {{--function saveCompletedToServer(payload) {--}}
-
-            {{--    fetch("{{ route('tenant.mark_course_completed') }}", {--}}
-            {{--        method: "POST",--}}
-            {{--        body: JSON.stringify(payload),--}}
-            {{--        headers: laravelHeaders--}}
-            {{--    })--}}
-            {{--}--}}
+            function saveCompletedToServer(payload) {
+                fetch("{{ route('tenant.mark_course_completed') }}", {
+                    method: "POST",
+                    body: JSON.stringify(payload),
+                    // headers: laravelHeaders
+                })
+            }
 
 
 
@@ -179,8 +177,8 @@
 
             // if (video_id) {
 
-                // var video_player = new SV.Player({ videoId: video_id });
-            var video_player = new SV.Player({videoId: 'cd8cf2e796aa69d3'});
+                var video_player = new SV.Player({ videoId: video_id });
+            // var video_player = new SV.Player({videoId: 'cd8cf2e796aa69d3'});
 
 
                 // video_player.bind("play", function () {

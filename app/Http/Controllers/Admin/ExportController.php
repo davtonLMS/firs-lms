@@ -1806,7 +1806,7 @@ class ExportController extends Controller
                 }
             }
 
-            $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->description : '';
+            $array['course_mode'] = is_object($item->courseMode) ? $item->courseMode->name : '';
             $array['course_name'] = is_object($item->course) ? $item->course->name : '';
 //
 //            $quiz_results = Quiz_result::where('company_id', $company_id)
