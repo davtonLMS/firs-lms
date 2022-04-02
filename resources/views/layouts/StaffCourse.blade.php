@@ -201,11 +201,11 @@
                 });
 
                 jQuery('#seek').bind('click', function(e){
-                    console.log('first seek');
-                    console.log(video_player.seek(50));
-                    video_player.seek(50);
+                    // console.log('first seek');
+                    // console.log(video_player.seek(50));
+                    // video_player.seek(50);
                     video_player.play();
-                    console.log(video_player);
+                    // console.log(video_player);
                 });
 
                 video_player.bind("completed", function () {
