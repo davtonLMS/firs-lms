@@ -170,12 +170,12 @@
                                             <iframe class="sproutvideo-player"
                                                     data-resource_id="{{ $primary_content->id }}"
                                                     data-resume_time="{{ $primary_content->progress ?? false }}"
-                                                    data-url="709adcb31f19e5c6f8"
+                                                    data-url="https://videos.sproutvideo.com/embed/709adcb31f19e5c6f8/cd8cf2e796aa69d3"
                                                     data-user_id="{{ auth()->id() }}"
                                                     data-course_user_id="{{ $course_user_id }}"
                                                     data-course_id="{{ $primary_content->course_id }}"
                                                     data-company_id="{{ $primary_content->company_id }}"
-                                                    src="709adcb31f19e5c6f8" height="400"
+                                                    src="https://videos.sproutvideo.com/embed/709adcb31f19e5c6f8/cd8cf2e796aa69d3" height="400"
                                                     style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
                                                     allowfullscreen></iframe>
                                             @endif
