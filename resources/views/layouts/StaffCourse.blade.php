@@ -72,7 +72,7 @@
         //  Warning!! Using other video sources will break this code
         function extract_sprout_video_id(url) {
             // return  url.split("/")[4]
-            return "8fb11fda8f6278cd";
+            return "cd8cf2e796aa69d3";
         }
 
         // let _token = jQuery('meta[name="csrf-token"]').attr("content");
