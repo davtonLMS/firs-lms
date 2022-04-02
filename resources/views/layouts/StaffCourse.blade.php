@@ -195,7 +195,7 @@
 
                 video_player.bind('play', function(){
                     // if (!!resumeTime) {
-                        video_player.seek(50);
+                    //     video_player.seek(50);
                         // resumeTime = false;
                     // }
                 });
