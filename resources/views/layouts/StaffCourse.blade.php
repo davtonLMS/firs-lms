@@ -256,7 +256,7 @@
                 });
 
 
-                var events = ['ready', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
+                var events = ['ready', 'seek', 'play', 'pause', 'loading', 'progress', 'completed', 'volume', 'rateChange'];
 
                 for (var i = 0; i < events.length; i++) {
                     video_player.bind(events[i], function(e) {
