@@ -75,13 +75,13 @@
             return "8fb11fda8f6278cd";
         }
 
-        let _token = jQuery('meta[name="csrf-token"]').attr("content");
+        // let _token = jQuery('meta[name="csrf-token"]').attr("content");
 
-        let laravelHeaders = {
-            "Content-Type": "application/json",
-            "X-CSRF-TOKEN": _token,
-            "X-Requested-With": "XMLHttpRequest",
-        };
+        // let laravelHeaders = {
+            // "Content-Type": "application/json",
+            // "X-CSRF-TOKEN": _token,
+            // "X-Requested-With": "XMLHttpRequest",
+        // };
 
         jQuery(document).ready(function() {
 
