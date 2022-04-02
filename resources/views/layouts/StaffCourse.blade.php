@@ -179,7 +179,8 @@
 
             // if (video_id) {
 
-                var video_player = new SV.Player({ videoId: video_id });
+                // var video_player = new SV.Player({ videoId: video_id });
+            var video_player = new SV.Player({videoId: '709adcb31f19e5c6f8'});
 
 
                 // video_player.bind("play", function () {
