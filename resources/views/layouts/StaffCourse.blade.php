@@ -120,11 +120,11 @@
             $( ".play-item" ).bind( "click", function(e) {
                 id = jQuery(this).attr('id');
                 resid = jQuery(this).data('resid');
-                jQuery('#video_iframe').attr('data-resource_id',resid); //setter
+                jQuery('.sproutvideo-player').attr('data-resource_id',resid); //setter
                 jQuery('.play-item').css('color','black');
                 jQuery(this).css('color','#00923a');
-                jQuery('#video_iframe').attr('data-url',id);
-                jQuery('#video_iframe').attr('src',id);
+                jQuery('.sproutvideo-player').attr('data-url',id);
+                jQuery('.sproutvideo-player').attr('src',id);
                 e.stopPropagation();
             });
 
@@ -132,11 +132,11 @@
             // jQuery('.play-item').on('click', function(){
             //     id = jQuery(this).attr('id');
             //     resid = jQuery(this).data('resid');
-            //     jQuery('#video_iframe').attr('data-resource_id',resid); //setter
+            //     jQuery('.sproutvideo-player').attr('data-resource_id',resid); //setter
             //     jQuery('.play-item').css('color','black');
             //     jQuery(this).css('color','#00923a');
-            //     jQuery('#video_iframe').attr('data-url',id);
-            //     jQuery('#video_iframe').attr('src',id);
+            //     jQuery('.sproutvideo-player').attr('data-url',id);
+            //     jQuery('.sproutvideo-player').attr('src',id);
             //
             // });
 
@@ -163,7 +163,7 @@
 
             // this is more like a timer for when the currently playing video should be sent to the server for logging
             let progress_logging_interval = 10; // 10 secs
-            let el = jQuery('#video_iframe');
+            let el = jQuery('.sproutvideo-player');
 
             console.log(el);
             console.log('korede');

@@ -167,7 +167,7 @@
 
                                     <div class="player">
                                         @if(is_object($primary_content))
-                                            <iframe id="video_iframe" class="sproutvideo-player"
+                                            <iframe class="sproutvideo-player"
                                                     data-resource_id="{{ $primary_content->id }}"
                                                     data-resume_time="{{ $primary_content->progress ?? false }}"
                                                     data-url="{{ $primary_content->content }}"
