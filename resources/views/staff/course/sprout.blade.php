@@ -23,7 +23,8 @@
             });
             $('#seek').bind('click', function(e){
                 console.log(player)
-                player.seek(50);
+                console.log(player.seek(50));
+                // player.seek(50);
             });
             $('#toggleHD').bind('click', function(e){
                 player.toggleHD();
