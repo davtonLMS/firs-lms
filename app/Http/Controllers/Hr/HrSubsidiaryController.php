@@ -177,7 +177,7 @@ class HrSubsidiaryController extends Controller
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->whereNull('subsidiary_id')
                 ->orderBy('id','desc')
-                ->get();
+                ->dd();
 
 
             if(isset($_POST) && !empty($_POST))
