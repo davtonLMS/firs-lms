@@ -179,7 +179,10 @@ class HrDivisionController extends Controller
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
-                ->whereNull('division_id')
+                ->where(function($query) {
+                    $query->where('division_id',NULL)
+                        ->orWhere('division_id',0);
+                })
                 ->orderBy('id','desc')
                 ->get();
 
