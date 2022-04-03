@@ -179,10 +179,8 @@ class HrSubsidiaryController extends Controller
                     $query->where('subsidiary_id',NULL)
                         ->orWhere('subsidiary_id',0);
                 })
-//                ->whereNull('subsidiary_id')
-//                ->
                 ->orderBy('id','desc')
-                ->dd();
+                ->get();
 
 
             if(isset($_POST) && !empty($_POST))
