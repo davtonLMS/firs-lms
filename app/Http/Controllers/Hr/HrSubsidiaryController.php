@@ -175,7 +175,12 @@ class HrSubsidiaryController extends Controller
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
-                ->whereNull('subsidiary_id')
+                ->where(function($query) {
+                    $query->where('subsidiary_id',NULL)
+                        ->orWhere('subsidiary_id',0);
+                })
+//                ->whereNull('subsidiary_id')
+//                ->
                 ->orderBy('id','desc')
                 ->dd();
 
