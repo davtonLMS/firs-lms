@@ -92,7 +92,7 @@ class HrDivisionController extends Controller
 
                 if(!is_object($is_exist)){
                     $department = new Division();
-                    $department->subsidiary_id = $request->input('subsidiary_id');
+//                    $department->subsidiary_id = $request->input('subsidiary_id');
                     $department->company_id = $company->id;
                     $department->name = $request->input('name');
                     $department->slug = $slug;
