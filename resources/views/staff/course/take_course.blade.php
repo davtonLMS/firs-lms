@@ -190,7 +190,7 @@
                                                     src="" height="400"
                                                     style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
                                                     allowfullscreen></iframe>
-                                            @end
+                                            @endif
 
                                     </div>
 
