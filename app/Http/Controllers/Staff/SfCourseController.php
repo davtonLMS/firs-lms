@@ -600,6 +600,14 @@ class SfCourseController extends Controller
 
             foreach ($course_users as $item){
 
+                if(!is_object($item->course)){
+                    continue;
+                }
+
+                if(!is_object($item->course->course_type)){
+                    continue;
+                }
+
                 if($item->course->course_type->slug == "slug"){
                     $updatedCourseUser = markScormCourseTest($item);
                 } else {
