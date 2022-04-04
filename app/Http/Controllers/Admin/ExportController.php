@@ -1837,6 +1837,24 @@ class ExportController extends Controller
 //            }
 
             $array['course_score'] = $item->score;
+
+            $date_assigned = date('Y m d',strtotime($item->assigned_date));
+            $date_completed = date('Y m d',strtotime($item->completed_date));
+
+            if($date_assigned == "1970 01 01"){
+                $date_assigned = "";
+            } else {
+                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
+            }
+
+            if($date_completed == "1970 01 01"){
+                $date_completed = "";
+            } else {
+                $date_completed = date('Y m d H:i:s',strtotime($item->completed_date));
+            }
+
+
+
             $array['date_assigned'] = date('Y m d',strtotime($item->assigned_date));
             $array['date_completed'] = date('Y m d',strtotime($item->completed_date));
 
