@@ -583,6 +583,40 @@ class SfCourseController extends Controller
         }
     }
 
+    public function companyCompleteCourse(Request $request, $company_id )
+    {
+        try {
+
+
+            $company = Company::find($company_id);
+
+            //check if course has already been saved
+            $course_users = Course_user::where('company_id', $company_id)
+                ->orderBy('id','desc')
+                ->has('status')
+                ->get();
+
+
+            foreach ($course_users as $item){
+
+                $updatedCourseUser = saveQuizResultToCourseTest($item);
+
+
+                //check
+                if($updatedCourseUser->status->slug == 'uncompleted')
+                { //no certificate
+                    continue;
+                }
+
+                //generate certificate
+                generateCertificate($company, $updatedCourseUser);
+            }
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
     private function markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff, $course_user)
     {
         //get course assigned date
