@@ -600,8 +600,11 @@ class SfCourseController extends Controller
 
             foreach ($course_users as $item){
 
-                $updatedCourseUser = saveQuizResultToCourseTest($item);
-
+                if($item->course->course_type->slug == "slug"){
+                    $updatedCourseUser = markScormCourseTest($item);
+                } else {
+                    $updatedCourseUser = saveQuizResultToCourseTest($item);
+                }
 
                 //check
                 if($updatedCourseUser->status->slug == 'uncompleted')
