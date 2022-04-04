@@ -1855,8 +1855,8 @@ class ExportController extends Controller
 
 
 
-            $array['date_assigned'] = date('Y m d',strtotime($item->assigned_date));
-            $array['date_completed'] = date('Y m d',strtotime($item->completed_date));
+            $array['date_assigned']  = $date_assigned;
+            $array['date_completed'] = $date_completed;
 
             $array['gender'] = '';
             if(is_object($item->user)){
@@ -1912,6 +1912,7 @@ class ExportController extends Controller
                 'Gender',
                 'Course Status',
             ));
+
         $i = 1;
         foreach ($courseStaffs as $item) {
             fputcsv($output,
