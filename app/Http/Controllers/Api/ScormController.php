@@ -168,6 +168,10 @@ class ScormController extends Controller
                         ->orderBy('id','desc')
                         ->first();
 
+                    if($course_user->status->slug == "completed"){
+                        return response()->json(['status'=>true], 200);
+                    }
+
 
                     $updatedCourseUser = markScormCourse($course_user);
 

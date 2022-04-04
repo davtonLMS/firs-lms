@@ -612,6 +612,16 @@ class SfCourseController extends Controller
                     continue;
                 }
 
+
+                $quizResult = Quiz_result::where('course_id', $item->course_id)
+                    ->where('company_id', $item->company_id)
+                    ->where('user_id', $item->user_id)
+                    ->has('company')
+                    ->has('course')
+                    ->has('user')
+                    ->sum('percent');
+
+
                 if($item->course->course_type->slug == "scorm"){
                     $updatedCourseUser = markScormCourseTest($item);
                 } else {
@@ -1803,7 +1813,7 @@ class SfCourseController extends Controller
             {
                 //this is the first quiz attempt, set progress bar to 75
                 if(is_object($course_user)){
-                    $course_user->progress_bar = 75;
+//                    $course_user->progress_bar = 75;
                     $course_user->status_id = Status::getId('uncompleted');
                     $course_user->save();
                 }
@@ -1823,6 +1833,7 @@ class SfCourseController extends Controller
             $result->topic_id = $request->input('topic_id');
             $result->company_id = $user->company_id;
             $result->department_id = $user->department_id;
+            $result->active = 1;
             $result->user_id = $user_id;
             $result->correct = $totalScored;
             $result->wrong = $request->input('wrong');
@@ -1831,28 +1842,33 @@ class SfCourseController extends Controller
             $result->percent = $percentScore;
             $result->save();
 
+            //update previous quiz attempt active field to 0
+            Quiz_result::where('user_id',$user_id)
+                ->where('quiz_id',$request->input('quiz_id'))
+                ->where('id','!=',$result->id)
+                ->update(['active' => 0]);
+
             //get all course quizes
-            $course = Course::find($result->course_id);
+//            $course = Course::find($result->course_id);
             $quizzes = Quiz::where('course_id',$result->course_id)->get();
 
             $courseStatus = false;
-            $totalResultArray = array();
+//            $totalResultArray = array();
             foreach ($quizzes as $item){
                 //get each quiz_attempt
                 $quiz_attempt = Quiz_result::where('user_id',$user_id)
                     ->where('quiz_id',$item->id)
+                    ->where('active',1)
                     ->count();
 
                 if($quiz_attempt > 0){
                     $courseStatus = true;
-                    $quizResult = Quiz_result::where('user_id',$user_id)
-                        ->where('quiz_id',$item->id)
-                        ->orderBy('correct','desc')
-                        ->first();
-                    $singleArrayRes['score'] = $quizResult->score;
-
-
-                    array_push($totalResultArray, $singleArrayRes);
+//                    $quizResult = Quiz_result::where('user_id',$user_id)
+//                        ->where('quiz_id',$item->id)
+//                        ->orderBy('correct','desc')
+//                        ->first();
+//                    $singleArrayRes['score'] = $quizResult->score;
+//                    array_push($totalResultArray, $singleArrayRes);
                 } else {
                     $courseStatus = false;
                     break;
@@ -1862,7 +1878,8 @@ class SfCourseController extends Controller
 
             if($courseStatus == true){
                 //save user's complete status
-                $updatedCourseUser = $this->saveQuizResultToCourse($company, $course_user, 'non-scorm');
+//                $updatedCourseUser = $this->saveQuizResultToCourse($company, $course_user, 'non-scorm');
+                $updatedCourseUser = saveQuizResultToCourse($course_user);
 
                 //check
                 if($updatedCourseUser->status->slug == 'uncompleted')
@@ -1871,7 +1888,7 @@ class SfCourseController extends Controller
                 }
 
 
-                $this->generateCertificate($company, $course_user);
+                generateCertificate($company, $course_user);
 
             }
 

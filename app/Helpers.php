@@ -684,6 +684,7 @@ if(!function_exists('markScormCourse')) {
         $result->course_id = $course_user->course_id;
         $result->user_id = $course_user->user_id;
         $result->correct = $user_score;
+        $result->active = 1;
         $result->wrong = $total_mark_obtainable - $user_score;
         $result->score = $user_score;
         $result->total = $total_mark_obtainable;
@@ -781,6 +782,7 @@ if(!function_exists('saveQuizResultToCourse')) {
             $quizResult = Quiz_result::where('course_id', $course_user->course_id)
                 ->where('company_id', $course_user->company_id)
                 ->where('user_id', $course_user->user_id)
+                ->where('active', 1)
                 ->has('company')
                 ->has('course')
                 ->has('user')
@@ -789,6 +791,7 @@ if(!function_exists('saveQuizResultToCourse')) {
             $quizResult = Quiz_result::where('course_id', $course_user->course_id)
                 ->where('company_id', $course_user->company_id)
                 ->where('user_id', $course_user->user_id)
+                ->where('active', 1)
                 ->has('company')
                 ->has('quiz')
                 ->has('course')
