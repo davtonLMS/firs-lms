@@ -805,6 +805,10 @@ if(!function_exists('saveQuizResultToCourseTest')) {
         echo "<br>";
         echo $courseStatusID;
         echo "<br>";
+        echo $course_user->id;
+        echo "<br>";
+        echo $course_user->course->course_type->slug;
+        echo "<br>";
         dd($averageScore);
 
         //check
