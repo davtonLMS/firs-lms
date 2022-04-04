@@ -593,6 +593,7 @@ class SfCourseController extends Controller
             //check if course has already been saved
             $course_users = Course_user::where('company_id', $company_id)
                 ->orderBy('id','desc')
+                ->whereNotNull('completed_date')
                 ->has('status')
                 ->get();
 
