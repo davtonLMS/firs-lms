@@ -590,7 +590,6 @@ class SfCourseController extends Controller
 
             $company = Company::find($company_id);
 
-            dd($company_id);
 
             //check if course has already been saved
             $course_users = Course_user::where('company_id', $company_id)
@@ -598,6 +597,8 @@ class SfCourseController extends Controller
                 ->whereNotNull('completed_date')
                 ->has('status')
                 ->get();
+
+            dd($course_users);
 
 
             foreach ($course_users as $item){
