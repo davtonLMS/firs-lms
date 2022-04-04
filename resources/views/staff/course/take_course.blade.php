@@ -178,7 +178,20 @@
                                                     src="{{ $primary_content->content }}" height="400"
                                                     style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
                                                     allowfullscreen></iframe>
-                                            @endif
+                                            @else
+                                            <iframe class="sproutvideo-player"
+                                                    data-resource_id=""
+                                                    data-resume_time=""
+                                                    data-url=""
+                                                    data-user_id="{{ auth()->id() }}"
+                                                    data-course_user_id=""
+                                                    data-course_id=""
+                                                    data-company_id=""
+                                                    src="" height="400"
+                                                    style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
+                                                    allowfullscreen></iframe>
+                                            @end
+
                                     </div>
 
 
