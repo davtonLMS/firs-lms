@@ -601,7 +601,6 @@ class SfCourseController extends Controller
 
 
             foreach ($course_users as $item){
-                dd($item->course);
 
                 if(!is_object($item->course)){
                     continue;
@@ -611,7 +610,7 @@ class SfCourseController extends Controller
                     continue;
                 }
 
-                if($item->course->course_type->slug == "slug"){
+                if($item->course->course_type->slug == "scorm"){
                     $updatedCourseUser = markScormCourseTest($item);
                 } else {
                     $updatedCourseUser = saveQuizResultToCourseTest($item);
