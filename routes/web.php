@@ -36,6 +36,7 @@ Route::get('/pricing',  [ContentController::class, 'pricing']);
 Route::get('/about',  [ContentController::class, 'about']);
 
 Route::get('sprout/test', [SfCourseController::class,'Sprout']);
+Route::get('course/setcomplete', [SfCourseController::class,'companyCompleteCourse']);
 
 //Route::get('/team',  [ContentController::class, 'team']);
 //Route::get('/become',  [ContentController::class, 'become']);
