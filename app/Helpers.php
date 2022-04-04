@@ -801,9 +801,14 @@ if(!function_exists('saveQuizResultToCourseTest')) {
             $courseStatusID = Status::getId('completed');
         }
 
+        echo $course_user->course->passmark;
+        echo "<br>";
+        echo $courseStatusID;
+        echo "<br>";
+        dd($averageScore);
+
         //check
         $course_user->progress_bar = 100;
-//        $course_user->completed_date = date('Y-m-d');
         $course_user->status_id = $courseStatusID;
         $course_user->passmark = $course_user->course->passmark;
         $course_user->score = $averageScore;
