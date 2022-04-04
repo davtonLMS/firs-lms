@@ -598,10 +598,10 @@ class SfCourseController extends Controller
                 ->has('status')
                 ->get();
 
-            dd($course_users);
 
 
             foreach ($course_users as $item){
+                dd($item->course);
 
                 if(!is_object($item->course)){
                     continue;
