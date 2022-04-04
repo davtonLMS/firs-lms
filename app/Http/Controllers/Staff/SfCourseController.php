@@ -590,6 +590,8 @@ class SfCourseController extends Controller
 
             $company = Company::find($company_id);
 
+            dd($company);
+
 
             //check if course has already been saved
             $course_users = Course_user::where('company_id', $company_id)
