@@ -94,8 +94,8 @@ class SfCourseController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
-//                ->has('duration')
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
+                ->where('course_mode_id','!=',CourseMode::getId('requested'))
                 ->where('status_id','!=',Status::getId('uncompleted'))
                 ->where('status_id','!=',Status::getId('completed'))
                 ->orderBy('id','desc')
