@@ -823,7 +823,7 @@ if(!function_exists('saveQuizResultToCourse')) {
 
         //check
         $course_user->progress_bar = 100;
-        $course_user->completed_date = date('Y-m-d');
+        $course_user->completed_date = date('Y-m-d H:i:s');
         $course_user->status_id = $courseStatusID;
         $course_user->passmark = $course_user->course->passmark;
         $course_user->score = $averageScore;
