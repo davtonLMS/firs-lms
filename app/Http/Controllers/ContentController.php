@@ -7,6 +7,7 @@ use App\Jobs\SendEmail;
 use App\Models\Blog;
 use App\Models\Blog_view;
 use App\Models\Category;
+use App\Models\Company;
 use App\Models\Content;
 use App\Models\Mail;
 use App\Models\Plan;
@@ -45,6 +46,11 @@ class ContentController extends Controller
     {
         try
         {
+
+            if ($request->getHost() == "lms.fcmb.com") {
+                    return redirect("/login");
+            }
+
 
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();
