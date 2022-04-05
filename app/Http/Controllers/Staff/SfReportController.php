@@ -83,47 +83,49 @@ class SfReportController extends Controller
 
                 $array['created_at'] = $item->created_at;
 
-                $quiz_results = Quiz_result::where('company_id', $company->id)
-                    ->where('course_id',$item->course_id)
-                    ->where('user_id',$user_id)
-                    ->has('company')
-                    ->has('quiz')
-                    ->has('course')
-                    ->has('user')
-                    ->orderBy('percent','desc')
-                    ->groupBy('quiz_id')
-                    ->get();
+//                $quiz_results = Quiz_result::where('company_id', $company->id)
+//                    ->where('course_id',$item->course_id)
+//                    ->where('user_id',$user_id)
+//                    ->has('company')
+//                    ->has('quiz')
+//                    ->has('course')
+//                    ->has('user')
+//                    ->orderBy('percent','desc')
+//                    ->groupBy('quiz_id')
+//                    ->get();
+//
+//
+//                $totalScore = 0;
+//                foreach ($quiz_results as $qui)
+//                {
+//                    $totalScore = $totalScore + $qui->percent;
+//                }
+//
+//                $resultCount = count($quiz_results);
+//
+//                if($resultCount == 0)
+//                {
+//                    $array['score'] = 'Nil';
+//                } else {
+//                    $array['score'] = $totalScore / $resultCount;
+//                }
 
-
-                $totalScore = 0;
-                foreach ($quiz_results as $qui)
-                {
-                    $totalScore = $totalScore + $qui->percent;
-                }
-
-                $resultCount = count($quiz_results);
-
-                if($resultCount == 0)
-                {
-                    $array['score'] = 'Nil';
-                } else {
-                    $array['score'] = $totalScore / $resultCount;
-                }
+                $array['score'] = $item->score;
 
 
                 //get grade status
-                if($item->course->passmark > $item->percent){
+                if($item->passmark > $item->score){
                     $array['grade'] = 'Failed';
                 } else {
                     $array['grade'] = 'Pass';
                 }
 
-                if(is_object($item->status))
-                {
-                    $array['status'] = $item->status->name;
-                } else {
-                    $array['status'] = '';
-                }
+//                if(is_object($item->status))
+//                {
+//                    $array['status'] = $item->status->name;
+//                } else {
+//                    $array['status'] = '';
+//                }
 
                 array_push($courseStaffs, $array);
             }
