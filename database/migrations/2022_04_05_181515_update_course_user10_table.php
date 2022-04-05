@@ -14,9 +14,9 @@ class UpdateCourseUser10Table extends Migration
     public function up()
     {
         Schema::table('course_user', function (Blueprint $table) {
-            $table->timestamp('assigned_date')->change();
-            $table->timestamp('start_date')->change();
-            $table->timestamp('completed_date')->change();
+            $table->dateTime('assigned_date')->change();
+            $table->dateTime('start_date')->change();
+            $table->dateTime('completed_date')->change();
         });
     }
 
