@@ -433,7 +433,7 @@ class SfCourseController extends Controller
                 //set progress bar to 25
                 $course_user->progress_bar = 25;
                 $course_user->status_id = Status::getId('in-progress');
-                $course_user->start_date = date('Y-m-d');
+                $course_user->start_date = date('Y-m-d H:i:s');
                 $course_user->save();
             }
 
