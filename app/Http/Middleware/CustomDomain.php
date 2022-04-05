@@ -21,7 +21,7 @@ class CustomDomain
         $sub = explode('.', $domain)[0];
 
         if ($domain == "lms.fcmb.com") {
-            $tenant = Company::where('domain', 'fcmb')->first();
+            $tenant = Company::where('domain', 'fcmblms')->first();
 
             if (is_object($tenant)) {
                 $request->merge([
