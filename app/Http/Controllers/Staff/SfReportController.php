@@ -122,7 +122,7 @@ class SfReportController extends Controller
 
 //                if(is_object($item->status))
 //                {
-//                    $array['status'] = $item->status->name;
+                    $array['status'] = $item->status->name;
 //                } else {
 //                    $array['status'] = '';
 //                }
