@@ -9,6 +9,7 @@ use App\Jobs\SendEmail;
 use App\Models\Access;
 use App\Models\Access_user;
 use App\Models\Card;
+use App\Models\Certificate;
 use App\Models\Country;
 use App\Models\Coursedev;
 use App\Models\Email_notification;
@@ -564,11 +565,14 @@ class HrSettingController extends Controller
     {
         try {
 
+            //get certificate
+            $certificate = Certificate::where('slug',$request->input('certificate_type'))->first();
+
             $company = $request->tenant;
 
             $company->color = $request->input('company_color');
             $company->design = $request->input('page_design');
-            $company->certificate_id = $request->input('certificate_type');
+            $company->certificate_id = $certificate->id;
 
                 if ($request->hasFile('logo')) {
                     if ($request->file('logo')->isValid()) {
