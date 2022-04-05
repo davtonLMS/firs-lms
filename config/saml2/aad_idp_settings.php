@@ -38,7 +38,7 @@ return $settings = array(
 
         // Identifier (URI) of the SP entity.
         // Leave blank to use the '{idpName}_metadata' route, e.g. 'test_metadata'.
-        'entityId' => env('SAML2_'.$this_idp_env_id.'_SP_ENTITYID',''),
+        'entityId' => env('SAML2_'.$this_idp_env_id.'_SP_ENTITYID','https://sts.windows.net/1c3b06c3-5c40-4e52-bb79-f3fdf2d9ae66/'),
 
         // Specifies info about where and how the <AuthnResponse> message MUST be
         // returned to the requester, in this case our SP.
@@ -62,19 +62,19 @@ return $settings = array(
     // Identity Provider Data that we want connect with our SP
     'idp' => array(
         // Identifier of the IdP entity  (must be a URI)
-        'entityId' => env('SAML2_'.$this_idp_env_id.'_IDP_ENTITYID', $idp_host . '/saml2/idp/metadata.php'),
+        'entityId' => env('SAML2_'.$this_idp_env_id.'_IDP_ENTITYID', 'https://sts.windows.net/1c3b06c3-5c40-4e52-bb79-f3fdf2d9ae66/'),
 //        'entityId' => 'http://lms.fcmb.com/federationmetadata/LMS.xml',
         // SSO endpoint info of the IdP. (Authentication Request protocol)
         'singleSignOnService' => array(
             // URL Target of the IdP where the SP will send the Authentication Request Message,
             // using HTTP-Redirect binding.
-            'url' => env('SAML2_'.$this_idp_env_id.'_IDP_SSO_URL', $idp_host . '/saml2/idp/SSOService.php'),
+            'url' => env('SAML2_'.$this_idp_env_id.'_IDP_SSO_URL',  'https://login.microsoftonline.com/1c3b06c3-5c40-4e52-bb79-f3fdf2d9ae66/saml2'),
         ),
         // SLO endpoint info of the IdP.
         'singleLogoutService' => array(
             // URL Location of the IdP where the SP will send the SLO Request,
             // using HTTP-Redirect binding.
-            'url' => env('SAML2_'.$this_idp_env_id.'_IDP_SL_URL', $idp_host . '/saml2/idp/SingleLogoutService.php'),
+            'url' => env('SAML2_'.$this_idp_env_id.'_IDP_SL_URL', 'https://login.microsoftonline.com/1c3b06c3-5c40-4e52-bb79-f3fdf2d9ae66/saml2'),
         ),
         // Public x509 certificate of the IdP
         'x509cert' => env('SAML2_'.$this_idp_env_id.'_IDP_x509', "MIIC8DCCAdigAwIBAgIQLlMjV7jNLKxBZY+1ipqwqDANBgkqhkiG9w0BAQsFADA0MTIwMAYDVQQDEylNaWNyb3NvZnQgQXp1cmUgRmVkZXJhdGVkIFNTTyBDZXJ0aWZpY2F0ZTAeFw0yMjAyMTQxNzMyMTRaFw0yNTAyMTQxNzMyMDdaMDQxMjAwBgNVBAMTKU1pY3Jvc29mdCBBenVyZSBGZWRlcmF0ZWQgU1NPIENlcnRpZmljYXRlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxs0/TgAkY2Y5y619Oc1OnXbzrngXm9fFi1/PSC7O9f7Ty627/t2GPd511K/3oUsDWfFMpeiV7fHrY/UG7U3FN7fkh7IWGqu1ENuYvnIZUxleBacGDEkJI3+zhmFF7gr7mr7eCVXNW0xtt/ir3VPzfeV9omFGRHx04cx87MjgfcEdKk3x7St05Fj09FbJ3Cpdo/u1/k7rzaaFNE9pD8Gr/kqLhdded7UvwLPNYSfnewaApK/PWMu/DlZsD4UP1WkAqvcMgfNKBpNt4Aiyn4CU74ETb9nNvQeo03QfqIpmkdFn+Nasu/+WeEJKbCYYmrXu2W4jWHpm3Yr7qRL28cu5OQIDAQABMA0GCSqGSIb3DQEBCwUAA4IBAQBErhWN6Tv8lngYRA+KqMwquuPZx0x8dyxlTr9QbW+9FUHD8OBoKFlbHose/th+W2uYHkWxiLbKHuUYQDKDzPrM6MQ/be0sPgftV6/0jGre7XzuMqd6ecVZDN+XfHAvGL6UFJdBmZ2Fr7ePz84f00wXna4bBVjpjV1KbVWAuGt0G4yKpaavt2mqF5LOpiwaNPiJFMaJqt/fTMZFtUheoxsxUZJqDgeLjwyTHeOUpc9ZYvXzVfUAUyO1eLXV+TBQZG8Xa33oAwsmqeqy6i1Sbs/G52veMFuc1oAjIombr26zuW/feVjPO9OuEeCBEpkMaA2UwfXi6J2kbe4dr3ii0epU"),
