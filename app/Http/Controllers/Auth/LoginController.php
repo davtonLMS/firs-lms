@@ -61,7 +61,7 @@ class LoginController extends Controller
 
         if ($request->getHost() == "lms.fcmb.com") {
 
-            $company = Company::where('domain', "fcmb")->first();
+            $company = Company::where('domain', "fcmblms")->first();
             if(!is_object($company)){
                 return redirect(config('app.url'))->with('error','Company not found');
             }

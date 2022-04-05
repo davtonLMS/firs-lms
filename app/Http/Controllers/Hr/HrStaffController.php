@@ -365,7 +365,7 @@ class HrStaffController extends Controller
                     if($request->getHost() == "lms.fcmb.com" ) {
                         $url = 'https://lms.fcmb.com';
                     } else {
-                        $url = 'http://' . $company->domain . '.' .config('app.domain');
+                        $url = 'https://' . $company->domain . '.' .config('app.domain');
                     }
 
                     $uploadStaff = new UploadStaff();

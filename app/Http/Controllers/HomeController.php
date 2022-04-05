@@ -42,9 +42,9 @@ class HomeController extends Controller
 
             if ($request->getHost() == "lms.fcmb.com"){
                 if($role->slug == 'staff'){
-                    $url = 'http://' . $request->getHost() . '/sf/dashboard';
+                    $url = 'https://' . $request->getHost() . '/sf/dashboard';
                 } elseif ($role->slug == 'hr'){
-                    $url = 'http://' . $request->getHost() . '/hr/dashboard';
+                    $url = 'https://' . $request->getHost() . '/hr/dashboard';
                 }
                 return Redirect::to($url);
             }
