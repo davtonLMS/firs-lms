@@ -78,6 +78,10 @@ class SfCourseController extends Controller
 
             $user_id = Auth::id();
 
+            $uncompletedID = Status::getId('uncompleted');
+            $completedID = Status::getId('completed');
+            $requestedID = CourseMode::getId('requested');
+
             $this->data['company'] = $company = $request->tenant;
             $this->data['inprogress_status_id'] = Status::getId('in-progress');
 
@@ -95,9 +99,9 @@ class SfCourseController extends Controller
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
-                ->where('course_mode_id','!=',CourseMode::getId('requested'))
-                ->where('status_id','!=',Status::getId('uncompleted'))
-                ->where('status_id','!=',Status::getId('completed'))
+                ->where('course_mode_id','!=',$requestedID)
+                ->where('status_id','!=',$uncompletedID)
+                ->where('status_id','!=',$completedID)
                 ->orderBy('id','desc')
                 ->whereNull('visible')
                 ->get();
@@ -105,9 +109,9 @@ class SfCourseController extends Controller
 
             $this->data['user_requested_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
-                ->where('course_mode_id',CourseMode::getId('requested'))
-                ->where('status_id','!=',Status::getId('uncompleted'))
-                ->where('status_id','!=',Status::getId('completed'))
+                ->where('course_mode_id',$requestedID)
+                ->where('status_id','!=',$uncompletedID)
+                ->where('status_id','!=',$completedID)
                 ->orderBy('id','desc')
                 ->whereNull('visible')
                 ->get();
@@ -116,6 +120,8 @@ class SfCourseController extends Controller
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
+                ->where('status_id','!=',$uncompletedID)
+                ->where('status_id','!=',$completedID)
                 ->where('course_assignment_type_id',$self_enrolled_id)
                 ->get();
 
