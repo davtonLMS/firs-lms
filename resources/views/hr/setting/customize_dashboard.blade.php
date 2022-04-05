@@ -108,7 +108,7 @@
 
                                                 <div class="col">
                                                     <div class="custom-control custom-radio">
-                                                        <input type="radio" id="home_style_a" value="style_a" @if($company->design == 'style_a'){{ 'checked="checked"' }}@endif name="page_design" class="custom-control-input">
+                                                        <input type="radio" id="home_style_a" value="style-a" @if($company->design == 'style_a'){{ 'checked="checked"' }}@endif name="page_design" class="custom-control-input">
                                                         <label class="custom-control-label small" for="home_style_a">Style A</label>
                                                     </div>
                                                     <img src="{{ asset('hr/img/login2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
@@ -116,7 +116,7 @@
 
                                                 <div class="col">
                                                     <div class="custom-control custom-radio">
-                                                        <input type="radio" id="home_style_b" value="style_b" @if($company->design == 'style_b'){{ 'checked="checked"' }}@endif name="page_design" class="custom-control-input">
+                                                        <input type="radio" id="home_style_b" value="style-b" @if($company->design == 'style_b'){{ 'checked="checked"' }}@endif name="page_design" class="custom-control-input">
                                                         <label class="custom-control-label small" for="home_style_b">Style B</label>
                                                     </div>
                                                     <img src="{{ asset('hr/img/login3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
