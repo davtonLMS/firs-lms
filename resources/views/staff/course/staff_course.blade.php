@@ -273,7 +273,7 @@
 
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
-                                            @foreach($requested_course as $req)
+                                            @foreach($user_requested_courses as $req)
                                                 @if(is_object($req->course))
                                                     <div data-filter-item data-filter-name="apple">
                                                         <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
@@ -299,7 +299,7 @@
                                                             <div class="col-lg-3">
                                                                 <div class="show_button mt-lg-4">
                                                                     <div class="mb-3">
-                                                                        <a href="{{ url('sf/course/detail/'.$req->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">Preview Course</a>
+                                                                        <a href="{{ url('sf/course/play/'.$req->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">Continue Course</a>
                                                                     </div>
                                                                 </div>
                                                             </div>

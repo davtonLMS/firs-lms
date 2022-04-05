@@ -103,6 +103,16 @@ class SfCourseController extends Controller
                 ->get();
 
 
+            $this->data['user_requested_courses'] = Course_user::where('user_id',$user_id)
+                ->with('course')
+                ->where('course_mode_id',CourseMode::getId('requested'))
+                ->where('status_id','!=',Status::getId('uncompleted'))
+                ->where('status_id','!=',Status::getId('completed'))
+                ->orderBy('id','desc')
+                ->whereNull('visible')
+                ->get();
+
+
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
