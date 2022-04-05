@@ -567,7 +567,7 @@ class HrSettingController extends Controller
 
             //get certificate
             $certificate = Certificate::where('slug',$request->input('certificate_type'))->dd();
-dd($certificate);
+//dd($certificate);
 
             $company = $request->tenant;
 
