@@ -23,6 +23,8 @@ use App\Models\Subsidiary;
 use App\Models\Webinar;
 use App\User;
 use Carbon\Carbon;
+use DateTime;
+use DateTimeZone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -1774,7 +1776,7 @@ class ExportController extends Controller
     {
         $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
 
-        date_default_timezone_set('Africa/Lagos');
+//        date_default_timezone_set('Africa/Lagos');
 
         $courseStaffs = array();
         for($i=0; $i<count($courseUserRecords); $i++)
@@ -1819,7 +1821,17 @@ class ExportController extends Controller
             if($date_assigned == "1970 01 01"){
                 $date_assigned = "";
             } else {
-                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
+
+                $tz = 'Africa/Lagos';
+                $timestamp = time();
+                try {
+                    $dt = new DateTime($item->assigned_date, new DateTimeZone($tz));
+                } catch (\Exception $e) {
+                } //first argument "must" be a string
+                $dt->setTimestamp($timestamp); //adjust the object to correct timestamp
+                $date_assigned = $dt->format('Y m d H:i:s');
+
+//                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
             }
 
             if($date_completed == "1970 01 01"){
