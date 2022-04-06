@@ -1776,7 +1776,7 @@ class ExportController extends Controller
     {
         $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
 
-//        date_default_timezone_set('Africa/Lagos');
+        $tz = 'Africa/Lagos';
 
         $courseStaffs = array();
         for($i=0; $i<count($courseUserRecords); $i++)
@@ -1822,27 +1822,21 @@ class ExportController extends Controller
                 $date_assigned = "";
             } else {
 
-                $tz = 'Africa/Lagos';
                 try {
                     $dt = new DateTime($item->assigned_date, new DateTimeZone($tz));
                 } catch (\Exception $e) {}
-//                $dt->setTimestamp($item->assigned_date); //adjust the object to correct timestamp
-                $date_assigned = $dt->format('Y m d H:i:s');
-
-//                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
+                $dt->setTimezone(new DateTimeZone($tz)); //adjust the object to correct timestamp
+                $date_assigned = $dt->format('Y-m-d g:ia');
             }
 
             if($date_completed == "1970 01 01"){
                 $date_completed = "";
             } else {
-//                $date_completed = date('Y m d H:i:s',strtotime($item->completed_date));
-
-                $tz = 'Africa/Lagos';
                 try {
                     $dt = new DateTime($item->completed_date, new DateTimeZone($tz));
                 } catch (\Exception $e) {}
-//                $dt->setTimestamp($item->completed_date); //adjust the object to correct timestamp
-                $date_completed = $dt->format('Y m d H:i:s');
+                $dt->setTimezone(new DateTimeZone($tz)); //adjust the object to correct timestamp
+                $date_completed = $dt->format('Y-m-d g:ia');
             }
 
 
