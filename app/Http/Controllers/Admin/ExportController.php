@@ -1823,12 +1823,10 @@ class ExportController extends Controller
             } else {
 
                 $tz = 'Africa/Lagos';
-                $timestamp = time();
                 try {
                     $dt = new DateTime($item->assigned_date, new DateTimeZone($tz));
-                } catch (\Exception $e) {
-                } //first argument "must" be a string
-                $dt->setTimestamp($timestamp); //adjust the object to correct timestamp
+                } catch (\Exception $e) {}
+                $dt->setTimestamp($item->assigned_date); //adjust the object to correct timestamp
                 $date_assigned = $dt->format('Y m d H:i:s');
 
 //                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
@@ -1837,7 +1835,14 @@ class ExportController extends Controller
             if($date_completed == "1970 01 01"){
                 $date_completed = "";
             } else {
-                $date_completed = date('Y m d H:i:s',strtotime($item->completed_date));
+//                $date_completed = date('Y m d H:i:s',strtotime($item->completed_date));
+
+                $tz = 'Africa/Lagos';
+                try {
+                    $dt = new DateTime($item->completed_date, new DateTimeZone($tz));
+                } catch (\Exception $e) {}
+                $dt->setTimestamp($item->completed_date); //adjust the object to correct timestamp
+                $date_completed = $dt->format('Y m d H:i:s');
             }
 
 
