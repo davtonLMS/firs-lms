@@ -120,8 +120,9 @@ class SfCourseController extends Controller
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
-                ->where('status_id','!=',$uncompletedID)
-                ->where('status_id','!=',$completedID)
+                ->whereNull('status_id')
+//                ->where('status_id','!=',$uncompletedID)
+//                ->where('status_id','!=',$completedID)
                 ->where('course_assignment_type_id',$self_enrolled_id)
                 ->get();
 
