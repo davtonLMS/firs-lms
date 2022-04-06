@@ -1774,6 +1774,8 @@ class ExportController extends Controller
     {
         $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
 
+        $userTimezone = 'Africa/Lagos';
+
         $courseStaffs = array();
         for($i=0; $i<count($courseUserRecords); $i++)
         {
@@ -1808,33 +1810,7 @@ class ExportController extends Controller
 
             $array['course_mode'] = is_object($item->courseMode) ? $item->courseMode->name : '';
             $array['course_name'] = is_object($item->course) ? $item->course->name : '';
-//
-//            $quiz_results = Quiz_result::where('company_id', $company_id)
-//                ->where('user_id',$item->user_id)
-//                ->where('course_id',$item->course_id)
-//                ->has('company')
-//                ->has('quiz')
-//                ->has('course')
-//                ->has('user')
-//                ->orderBy('percent','desc')
-//                ->groupBy('quiz_id')
-//                ->get();
-//
-//
-//            $totalScore = 0;
-//            foreach ($quiz_results as $qui)
-//            {
-//                $totalScore = $totalScore + $qui->percent;
-//            }
-//
-//            $resultCount = count($quiz_results);
-//
-//            if($resultCount == 0)
-//            {
-//                $array['course_score'] = 'Nil';
-//            } else {
-//                $array['course_score'] = $totalScore / $resultCount;
-//            }
+
 
             $array['course_score'] = $item->score;
 
@@ -1844,7 +1820,11 @@ class ExportController extends Controller
             if($date_assigned == "1970 01 01"){
                 $date_assigned = "";
             } else {
-                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
+
+
+//                echo $your_db_result->created_at->setTimezone($userTimezone);
+                $old_date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
+                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date->setTimezone($userTimezone)));
             }
 
             if($date_completed == "1970 01 01"){
@@ -1855,6 +1835,7 @@ class ExportController extends Controller
 
 
 
+            $array['old_date_assigned']  = $old_date_assigned;
             $array['date_assigned']  = $date_assigned;
             $array['date_completed'] = $date_completed;
 
@@ -1907,6 +1888,7 @@ class ExportController extends Controller
                 'Course Mode',
                 'Course Name',
                 'Course Score',
+                'Old Date Assigned',
                 'Date Assigned',
                 'Date Completed',
                 'Gender',
@@ -1928,6 +1910,7 @@ class ExportController extends Controller
                     $item['course_mode'],
                     $item['course_name'],
                     $item['course_score'],
+                    $item['old_date_assigned'],
                     $item['date_assigned'],
                     $item['date_completed'],
                     $item['gender'],
