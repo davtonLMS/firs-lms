@@ -1647,7 +1647,7 @@ class HrCourseController extends Controller
                 $course_user = new Course_user();
                 $course_user->user_id = $user_id;
                 $course_user->course_id = $course_id;
-                $course_user->assigned_date = date('Y-m-d');
+                $course_user->assigned_date = date('Y-m-d H:i:s');
                 $course_user->status_id = Status::getId('not-started');
                 $course_user->company_id = $company->id;
                 $course_user->course_duration_id = $course_duration->id;
@@ -1985,7 +1985,7 @@ class HrCourseController extends Controller
             $course_user->user_id = $user_id;
             $course_user->course_id = $course_id;
             $course_user->company_id = $company->id;
-            $course_user->assigned_date = date('Y-m-d');
+            $course_user->assigned_date = date('Y-m-d H:i:s');
             $course_user->status_id = Status::getId('not-started');
             $course_user->course_duration_id = $duration->id;
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
@@ -2043,7 +2043,7 @@ class HrCourseController extends Controller
                     $course_user->company_id = $company->id;
                     $course_user->status_id = Status::getId('not-started');
                     $course_user->course_duration_id = $duration_id;
-                    $course_user->assigned_date = date('Y-m-d');
+                    $course_user->assigned_date = date('Y-m-d H:i:s');
                     $course_user->course_assignment_type_id = Course_assignment_type::getId('all-staff');
                     $course_user->department_id = $item->department_id;
                     $course_user->save();
