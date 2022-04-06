@@ -778,14 +778,14 @@ if(!function_exists('saveScormQuizResultToCourse')) {
     {
         $allQuiz = Quiz::where('course_id', $course_user->course_id)->count();
 
-            $quizResult = Quiz_result::where('course_id', $course_user->course_id)
-                ->where('company_id', $course_user->company_id)
-                ->where('user_id', $course_user->user_id)
-                ->where('active', 1)
-                ->has('company')
-                ->has('course')
-                ->has('user')
-                ->sum('percent');
+        $quizResult = Quiz_result::where('course_id', $course_user->course_id)
+            ->where('company_id', $course_user->company_id)
+            ->where('user_id', $course_user->user_id)
+            ->where('active', 1)
+            ->has('company')
+            ->has('course')
+            ->has('user')
+            ->sum('percent');
 
 
         //check if course has quiz attached
