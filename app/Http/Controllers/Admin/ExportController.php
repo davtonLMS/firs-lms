@@ -1822,9 +1822,7 @@ class ExportController extends Controller
                 $date_assigned = "";
             } else {
 
-                try {
-                    $dt = new DateTime($item->assigned_date, new DateTimeZone($tz));
-                } catch (\Exception $e) {}
+                $dt = new DateTime($item->assigned_date, new DateTimeZone($tz));
                 $dt->setTimezone(new DateTimeZone($tz)); //adjust the object to correct timestamp
                 $date_assigned = $dt->format('Y-m-d g:ia');
             }
@@ -1832,9 +1830,7 @@ class ExportController extends Controller
             if($date_completed == "1970 01 01"){
                 $date_completed = "";
             } else {
-                try {
-                    $dt = new DateTime($item->completed_date, new DateTimeZone($tz));
-                } catch (\Exception $e) {}
+                $dt = new DateTime($item->completed_date, new DateTimeZone($tz));
                 $dt->setTimezone(new DateTimeZone($tz)); //adjust the object to correct timestamp
                 $date_completed = $dt->format('Y-m-d g:ia');
             }
