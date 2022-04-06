@@ -1774,6 +1774,8 @@ class ExportController extends Controller
     {
         $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
 
+        date_default_timezone_set('Africa/Lagos');
+
         $courseStaffs = array();
         for($i=0; $i<count($courseUserRecords); $i++)
         {
