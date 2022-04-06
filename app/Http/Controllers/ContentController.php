@@ -49,6 +49,8 @@ class ContentController extends Controller
         try
         {
 
+
+
             if ($request->getHost() == "lms.fcmb.com") {
                     return redirect("/login");
             }

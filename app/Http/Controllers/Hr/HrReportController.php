@@ -119,8 +119,6 @@ class HrReportController extends Controller
                        $totalScore += $acc->score;
                    }
 
-//                   $averageScore = $totalScore/$array['completed_courses'];
-
                     $array['incomplete_courses'] = Course_user::where('company_id',$company->id)
                         ->where('user_id',$item->id)
                         ->where('status_id',$incomplete_status_id)
@@ -128,25 +126,6 @@ class HrReportController extends Controller
 
                     $array['created_at'] = $item->created_at;
 
-//                    $quiz_results = Quiz_result::where('company_id', $company->id)
-//                        ->where('user_id',$item->id)
-//                        ->has('company')
-//                        ->has('quiz')
-//                        ->has('course')
-//                        ->has('user')
-//                        ->orderBy('percent','desc')
-//                        ->groupBy('quiz_id')
-//                        ->get();
-//
-//
-//                    $totalScore = 0;
-//                    foreach ($quiz_results as $qui)
-//                    {
-//                        $totalScore = $totalScore + $qui->percent;
-//                    }
-//
-//                    $resultCount = count($quiz_results);
-//
                     if($array['completed_courses'] == 0)
                     {
                         $array['aggregate_score'] = 0;
@@ -158,7 +137,6 @@ class HrReportController extends Controller
                         }
                     }
 
-//                $array['aggregate_score'] = $item->score;
                 array_push($courseStaffs, $array);
             }
 
