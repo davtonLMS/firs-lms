@@ -1774,8 +1774,6 @@ class ExportController extends Controller
     {
         $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
 
-        $userTimezone = 'Africa/Lagos';
-
         $courseStaffs = array();
         for($i=0; $i<count($courseUserRecords); $i++)
         {
@@ -1811,7 +1809,6 @@ class ExportController extends Controller
             $array['course_mode'] = is_object($item->courseMode) ? $item->courseMode->name : '';
             $array['course_name'] = is_object($item->course) ? $item->course->name : '';
 
-
             $array['course_score'] = $item->score;
 
             $date_assigned = date('Y m d',strtotime($item->assigned_date));
@@ -1820,11 +1817,7 @@ class ExportController extends Controller
             if($date_assigned == "1970 01 01"){
                 $date_assigned = "";
             } else {
-
-
-//                echo $your_db_result->created_at->setTimezone($userTimezone);
-                $old_date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
-                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date->setTimezone($userTimezone)));
+                $date_assigned = date('Y m d H:i:s',strtotime($item->assigned_date));
             }
 
             if($date_completed == "1970 01 01"){
@@ -1835,7 +1828,6 @@ class ExportController extends Controller
 
 
 
-            $array['old_date_assigned']  = $old_date_assigned;
             $array['date_assigned']  = $date_assigned;
             $array['date_completed'] = $date_completed;
 
@@ -1888,7 +1880,6 @@ class ExportController extends Controller
                 'Course Mode',
                 'Course Name',
                 'Course Score',
-                'Old Date Assigned',
                 'Date Assigned',
                 'Date Completed',
                 'Gender',
@@ -1910,7 +1901,6 @@ class ExportController extends Controller
                     $item['course_mode'],
                     $item['course_name'],
                     $item['course_score'],
-                    $item['old_date_assigned'],
                     $item['date_assigned'],
                     $item['date_completed'],
                     $item['gender'],
