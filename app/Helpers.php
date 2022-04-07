@@ -619,6 +619,85 @@ if(!function_exists('generateCertificate')) {
 }
 
 
+if(!function_exists('updateMarkScormCourse')) {
+    function updateMarkScormCourse($course_user)
+    {
+
+        //get max score
+        $max_score_model = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.score.max')
+            ->orderBy('id','desc')
+            ->first();
+
+        $total_mark_obtainable = 0;
+        if(is_object($max_score_model))
+        {
+            $total_mark_obtainable = $max_score_model->value;
+        }
+
+        //get user score
+        $user_score = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.score.raw')
+            ->max('value');
+
+
+        //get time spent
+        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.session_time')
+            ->get();
+
+        $unix_time = 0;
+        for($i=0; $i<count($time_spent); $i++)
+        {
+            $item = $time_spent[$i];
+
+            $comp_array = explode(':', $item->value);
+
+            $req_time = substr($comp_array[0], -2);
+            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+
+            $unix_time += strtotime($newtime);
+        }
+
+        $formatted_time =  date('H:i:s', $unix_time);
+
+        try {
+            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
+        } catch (\Exception $e) {
+        }
+        $seconds_spent = (int)$dt->getTimestamp();
+
+        $totalObtainable = $total_mark_obtainable;
+        $totalScored = $user_score;
+
+        if ($totalScored > 0) {
+            $percentScore = ($totalScored * 100) / $totalObtainable;
+        } else {
+            $percentScore = 0;
+        }
+
+        $quizResult = Quiz_result::where('company_id',$course_user->company_id)
+            ->where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->order('id desc')
+            ->first();
+
+
+        $quizResult->wrong = $total_mark_obtainable - $user_score;
+        $quizResult->score = $user_score;
+        $quizResult->total = $total_mark_obtainable;
+        $quizResult->percent = $percentScore;
+        $quizResult->save();
+
+        $updatedCourseUser = updateScormQuizResultToCourse($course_user);
+        return $updatedCourseUser;
+    }
+}
+
+
 if(!function_exists('markScormCourse')) {
     function markScormCourse($course_user)
     {
@@ -695,6 +774,8 @@ if(!function_exists('markScormCourse')) {
         return $updatedCourseUser;
     }
 }
+
+
 
 if(!function_exists('markScormCourseTest')) {
     function markScormCourseTest($course_user)
@@ -801,6 +882,40 @@ if(!function_exists('saveScormQuizResultToCourse')) {
         $course_user->progress_bar = 100;
         $course_user->completed_date = date('Y-m-d H:i:s');
         $course_user->status_id = Status::getId('completed');;
+        $course_user->passmark = $course_user->course->passmark;
+        $course_user->score = $averageScore;
+        $course_user->save();
+
+
+        return $course_user;
+    }
+}
+
+if(!function_exists('updateScormQuizResultToCourse')) {
+    function updateScormQuizResultToCourse($course_user)
+    {
+        $allQuiz = Quiz::where('course_id', $course_user->course_id)->count();
+
+        $quizResult = Quiz_result::where('course_id', $course_user->course_id)
+            ->where('company_id', $course_user->company_id)
+            ->where('user_id', $course_user->user_id)
+            ->where('active', 1)
+            ->has('company')
+            ->has('course')
+            ->has('user')
+            ->sum('percent');
+
+
+        //check if course has quiz attached
+        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
+
+        $averageScore = $quizResult / $allQuiz;
+
+        if ($attachedQuizCount == 0 && $allQuiz == 0) {
+            $averageScore = 0;
+        }
+
+        //check
         $course_user->passmark = $course_user->course->passmark;
         $course_user->score = $averageScore;
         $course_user->save();

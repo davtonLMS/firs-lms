@@ -169,16 +169,24 @@ class ScormController extends Controller
                         ->first();
 
                     if($course_user->status->slug == "completed"){
+
+                        $updatedCourseUser = updateMarkScormCourse($course_user);
+
                         return response()->json(['status'=>true], 200);
+
+                        //update course_user
+                    } else {
+
+
+
+                        $updatedCourseUser = markScormCourse($course_user);
+
+                        //generate certificate
+                        $company = Company::find($course_user->company_id);
+                        generateCertificate($company, $updatedCourseUser);
                     }
 
 
-                    $updatedCourseUser = markScormCourse($course_user);
-                    //
-
-                    //generate certificate
-                    $company = Company::find($course_user->company_id);
-                    generateCertificate($company, $updatedCourseUser);
 
                 }
             }
