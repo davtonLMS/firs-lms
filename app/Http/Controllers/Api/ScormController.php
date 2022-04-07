@@ -174,7 +174,7 @@ class ScormController extends Controller
 
 
                     $updatedCourseUser = markScormCourse($course_user);
-
+                    //
 
                     //generate certificate
                     $company = Company::find($course_user->company_id);
