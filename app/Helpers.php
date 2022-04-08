@@ -682,7 +682,7 @@ if(!function_exists('updateMarkScormCourse')) {
         $quizResult = Quiz_result::where('company_id',$course_user->company_id)
             ->where('course_id',$course_user->course_id)
             ->where('user_id',$course_user->user_id)
-            ->order('id desc')
+            ->orderBy('id', 'desc')
             ->first();
 
 
