@@ -86,7 +86,7 @@ class HrReportController extends Controller
             }
 
 
-            $staffs = $staffRecords->get();
+            $staffs = $staffRecords->paginate(30);
 
             $complete_status_id = Status::getId('completed');
             $incomplete_status_id = Status::getId('uncompleted');
