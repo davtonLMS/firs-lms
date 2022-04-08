@@ -182,7 +182,7 @@
                                             @endforeach
                                             </tbody>
 
-                                            {{ $staffs->links() }}
+
                                         </table>
 
 
@@ -209,7 +209,7 @@
                                                 </div>
                                             </ul>
                                         </nav>
-
+                                        {{ $staffs->links() }}
                                     </div>
 
                                 </div>
