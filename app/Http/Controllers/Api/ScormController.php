@@ -170,7 +170,7 @@ class ScormController extends Controller
 
                     if($course_user->status->slug == "completed"){
 
-                        $updatedCourseUser = updateMarkScormCourse($course_user);
+                        updateMarkScormCourse($course_user);
 
                         return response()->json(['status'=>true], 200);
 
@@ -184,6 +184,8 @@ class ScormController extends Controller
                         //generate certificate
                         $company = Company::find($course_user->company_id);
                         generateCertificate($company, $updatedCourseUser);
+
+                        return response()->json(['status'=>true], 200);
                     }
 
 
