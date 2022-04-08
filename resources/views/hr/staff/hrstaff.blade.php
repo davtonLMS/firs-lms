@@ -181,6 +181,8 @@
                                                 <?php $i++; ?>
                                             @endforeach
                                             </tbody>
+
+                                            {{ $staffs->links() }}
                                         </table>
 
 
