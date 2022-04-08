@@ -692,7 +692,7 @@ if(!function_exists('updateMarkScormCourse')) {
         $quizResult->percent = $percentScore;
         $quizResult->save();
 
-        $updatedCourseUser = updateScormQuizResultToCourse($course_user);
+        $updatedCourseUser = updateScormQuizResultToCourse($course_user, $quizResult->id);
         return $updatedCourseUser;
     }
 }
@@ -770,7 +770,7 @@ if(!function_exists('markScormCourse')) {
         $result->percent = $percentScore;
         $result->save();
 
-        $updatedCourseUser = saveScormQuizResultToCourse($course_user);
+        $updatedCourseUser = saveScormQuizResultToCourse($course_user, $result->id);
         return $updatedCourseUser;
     }
 }
@@ -855,26 +855,17 @@ if(!function_exists('markScormCourseTest')) {
 
 
 if(!function_exists('saveScormQuizResultToCourse')) {
-    function saveScormQuizResultToCourse($course_user)
+    function saveScormQuizResultToCourse($course_user, $quiz_result_id)
     {
-        $allQuiz = Quiz::where('course_id', $course_user->course_id)->count();
 
-        $quizResult = Quiz_result::where('course_id', $course_user->course_id)
-            ->where('company_id', $course_user->company_id)
-            ->where('user_id', $course_user->user_id)
-            ->where('active', 1)
-            ->has('company')
-            ->has('course')
-            ->has('user')
-            ->sum('percent');
-
+        $quizResult = Quiz_result::where('id', $quiz_result_id)->first();
 
         //check if course has quiz attached
         $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
 
-        $averageScore = $quizResult / $allQuiz;
+        $averageScore = $quizResult->percent;
 
-        if ($attachedQuizCount == 0 && $allQuiz == 0) {
+        if ($attachedQuizCount == 0) {
             $averageScore = 0;
         }
 
@@ -892,26 +883,17 @@ if(!function_exists('saveScormQuizResultToCourse')) {
 }
 
 if(!function_exists('updateScormQuizResultToCourse')) {
-    function updateScormQuizResultToCourse($course_user)
+    function updateScormQuizResultToCourse($course_user, $quiz_result_id)
     {
-        $allQuiz = Quiz::where('course_id', $course_user->course_id)->count();
 
-        $quizResult = Quiz_result::where('course_id', $course_user->course_id)
-            ->where('company_id', $course_user->company_id)
-            ->where('user_id', $course_user->user_id)
-            ->where('active', 1)
-            ->has('company')
-            ->has('course')
-            ->has('user')
-            ->sum('percent');
-
+        $quizResult = Quiz_result::where('id', $quiz_result_id)->first();
 
         //check if course has quiz attached
         $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
 
-        $averageScore = $quizResult / $allQuiz;
+        $averageScore = $quizResult->percent;
 
-        if ($attachedQuizCount == 0 && $allQuiz == 0) {
+        if ($attachedQuizCount == 0) {
             $averageScore = 0;
         }
 
