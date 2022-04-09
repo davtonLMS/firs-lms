@@ -1733,7 +1733,7 @@ class HrCourseController extends Controller
             $course_user->status_id = Status::getId('not-started');
             $course_user->course_mode_id = CourseMode::getId('assigned');
             $course_user->course_duration_id = $oldCourseUser->course_duration_id;
-            $course_user->course_assignment_type_id = $oldCourseUser->course_assignment_type_id;
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $oldCourseUser->department_id;
             $course_user->save();
 
