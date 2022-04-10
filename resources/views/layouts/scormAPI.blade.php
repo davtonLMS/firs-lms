@@ -375,7 +375,7 @@
             delete data['Initialized'];
             data = JSON.stringify(data);
 
-            console.log("moduleId: " + moduleId)
+            console.log("Commit Value: " + data)
 
             let append = { data,
                 userId: userId,
@@ -384,7 +384,10 @@
                 session:session,
                 status: status }
 
-            console.log(data)
+            // console.log(data)
+
+
+            console.log("Commit Append: " + append)
 
             let _return = true;
 
