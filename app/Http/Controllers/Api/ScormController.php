@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
 
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Validator;
 
 use App\Models\Card;
@@ -55,7 +56,20 @@ class ScormController extends Controller
             //log quiz_result
         }
 
+        Log::warning($request->input('data'));
+        Log::warning($log);
+
         foreach ($log as $key => $value){
+
+            $scorm_log = new Scorm_log();
+            $scorm_log->user_id = $user_id;
+            $scorm_log->course_id = $course_id;
+            $scorm_log->module_id = $module_id;
+            $scorm_log->key = $key;
+            $scorm_log->value = $value;
+            $scorm_log->session = $session;
+            $scorm_log->save();
+
 
             if($key == 'cmi.core.score.min' && $value == '0'){
                 $scorm_log = Scorm_log::where(
@@ -215,6 +229,8 @@ class ScormController extends Controller
 
 
         }
+
+
         return response()->json(['status'=>true], 200);
     }
 
