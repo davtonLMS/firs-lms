@@ -77,16 +77,37 @@ class ScormController extends Controller
                 }
             }
 
-            if($key == 'cmi.core.score.raw' && $value == 0){
+//            if($key == 'cmi.core.score.raw' && $value == 0){
+//
+//                $scorm_log = Scorm_log::where(
+//                    ['key' =>  $key,
+//                        'user_id' =>  $user_id,
+//                        'course_id' =>  $course_id,
+//                        'session' =>  $session,
+//                        'value' => $value])->first();
+//
+//                if(!is_object($scorm_log)){
+//                    $scorm_log = new Scorm_log();
+//                    $scorm_log->user_id = $user_id;
+//                    $scorm_log->course_id = $course_id;
+//                    $scorm_log->module_id = $module_id;
+//                    $scorm_log->key = $key;
+//                    $scorm_log->value = $value;
+//                    $scorm_log->session = $session;
+//                    $scorm_log->save();
+//                }
+//            }
 
-                $scorm_log = Scorm_log::where(
-                    ['key' =>  $key,
-                        'user_id' =>  $user_id,
-                        'course_id' =>  $course_id,
-                        'session' =>  $session,
-                        'value' => $value])->first();
+            if($key == 'cmi.core.score.raw'){
 
-                if(!is_object($scorm_log)){
+//                $scorm_log = Scorm_log::where(
+//                    ['key' =>  $key,
+//                        'user_id' =>  $user_id,
+//                        'course_id' =>  $course_id,
+//                        'session' =>  $session,
+//                        'value' => $value])->first();
+
+//                if(!is_object($scorm_log)){
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
@@ -95,29 +116,28 @@ class ScormController extends Controller
                     $scorm_log->value = $value;
                     $scorm_log->session = $session;
                     $scorm_log->save();
-                }
+//                }
             }
-
-            if($key == 'cmi.core.score.raw' && $value != 0){
-
-                $scorm_log = Scorm_log::where(
-                    ['key' =>  $key,
-                        'user_id' =>  $user_id,
-                        'course_id' =>  $course_id,
-                        'session' =>  $session,
-                        'value' => $value])->first();
-
-                if(!is_object($scorm_log)){
-                    $scorm_log = new Scorm_log();
-                    $scorm_log->user_id = $user_id;
-                    $scorm_log->course_id = $course_id;
-                    $scorm_log->module_id = $module_id;
-                    $scorm_log->key = $key;
-                    $scorm_log->value = $value;
-                    $scorm_log->session = $session;
-                    $scorm_log->save();
-                }
-            }
+//            if($key == 'cmi.core.score.raw' && $value != 0){
+//
+//                $scorm_log = Scorm_log::where(
+//                    ['key' =>  $key,
+//                        'user_id' =>  $user_id,
+//                        'course_id' =>  $course_id,
+//                        'session' =>  $session,
+//                        'value' => $value])->first();
+//
+//                if(!is_object($scorm_log)){
+//                    $scorm_log = new Scorm_log();
+//                    $scorm_log->user_id = $user_id;
+//                    $scorm_log->course_id = $course_id;
+//                    $scorm_log->module_id = $module_id;
+//                    $scorm_log->key = $key;
+//                    $scorm_log->value = $value;
+//                    $scorm_log->session = $session;
+//                    $scorm_log->save();
+//                }
+//            }
 
             if($key == 'cmi.core.score.max'){
                 $scorm_log = Scorm_log::where(
