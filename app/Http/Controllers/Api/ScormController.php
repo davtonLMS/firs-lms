@@ -56,9 +56,6 @@ class ScormController extends Controller
             //log quiz_result
         }
 
-        Log::warning($request->input('data'));
-        Log::warning($log);
-
         foreach ($log as $key => $value){
 
             $scorm_log = new Scorm_log();
