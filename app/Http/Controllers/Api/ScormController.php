@@ -56,7 +56,7 @@ class ScormController extends Controller
             //log quiz_result
         }
 
-        dd($log);
+//        dd($log);
 
         foreach ($log as $key => $value){
 
