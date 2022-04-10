@@ -69,6 +69,49 @@ class ScormController extends Controller
             $scorm_log->session = $session;
             $scorm_log->save();
 
+            if ($key == 'cmi.core.lesson_status') {
+//                $scorm_log = new Scorm_log();
+//                $scorm_log->user_id = $user_id;
+//                $scorm_log->course_id = $course_id;
+//                $scorm_log->module_id = $module_id;
+//                $scorm_log->session = $session;
+//                $scorm_log->key = $key;
+//                $scorm_log->value = $value;
+//                $scorm_log->save();
+
+                if ($value == "passed" || $value == "completed") {
+
+                    $course_user = Course_user::where('course_id', $course_id)
+                        ->where('user_id', $user_id)
+                        ->has('course')
+                        ->orderBy('id', 'desc')
+                        ->first();
+
+                    if ($course_user->status->slug == "completed") {
+
+                        $updatedCourseUser = updateMarkScormCourse($course_user);
+
+                        return response()->json(['status' => true], 200);
+
+                        //update course_user
+                    } else {
+
+
+                        $updatedCourseUser = markScormCourse($course_user);
+
+                        //generate certificate
+                        $company = Company::find($course_user->company_id);
+                        generateCertificate($company, $updatedCourseUser);
+
+                        return response()->json(['status' => true], 200);
+                    }
+
+
+                }
+            }
+
+
+
             if(12 ==123) {
 
 
