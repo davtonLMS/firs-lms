@@ -56,8 +56,6 @@ class ScormController extends Controller
             //log quiz_result
         }
 
-//        dd($log);
-
         foreach ($log as $key => $value){
 
             $scorm_log = new Scorm_log();
@@ -70,16 +68,8 @@ class ScormController extends Controller
             $scorm_log->save();
 
             if ($key == 'cmi.core.lesson_status') {
-//                $scorm_log = new Scorm_log();
-//                $scorm_log->user_id = $user_id;
-//                $scorm_log->course_id = $course_id;
-//                $scorm_log->module_id = $module_id;
-//                $scorm_log->session = $session;
-//                $scorm_log->key = $key;
-//                $scorm_log->value = $value;
-//                $scorm_log->save();
 
-                if ($value == "passed" || $value == "completed") {
+                if($value == "passed" || $value == "completed") {
 
                     $course_user = Course_user::where('course_id', $course_id)
                         ->where('user_id', $user_id)
