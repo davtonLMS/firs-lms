@@ -3,14 +3,14 @@
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=8">
 		<title>Certificate</title>
-		<meta name="" content="">
+		<meta name="generator" content="">
 		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Roboto&family=Sansita+Swashed&display=swap" rel="stylesheet">
 
 		<style type="text/css">
 			body {margin-top: 0px;margin-left: 0px;}
-			#page_1 {position:relative; overflow: hidden;margin: 0px 0px 0px 0px;padding: 0px;border: none;width: 1040px;height: 720px;margin: 0 auto;text-align: center;}
-			#page_1 #p1dimg1 {position:absolute;top:0px;left:0px;z-index:-1;width:1040px;height:720px;}
-			#page_1 #p1dimg1 #p1img1 {width:1040px;height:720px;}
+			#page_1 {position:relative; overflow: hidden;margin: 0px 0px 0px 0px;padding: 0px;border: none;width: 1040px;height: 740px;margin: 0 auto;text-align: center;}
+			#page_1 #p1dimg1 {position:absolute;top:0px;left:0px;z-index:-1;}
+			#page_1 #p1dimg1 #p1img1 {width:100%;height:100%;}
 			.dclr {clear:both;float:none;height:1px;margin:0px;padding:0px;overflow:hidden;}
 			.w0{
 				font-style: normal;
@@ -100,13 +100,17 @@
 				max-height: 60px;
 				max-width: 200px;
 			}
+			@media print {
+				@page {size: landscape; margin: 0 0 0 0;}
+				#page_1 #p1dimg1 #p1img1 {width:100%;height:100%;}
+		    }
 		</style>
 	</head>
 
 	<body style="background-color: #eee">
 		<div id="page_1">
 			<div id="p1dimg1">
-				<img src="{{ asset('certs/cert3.png') }}" id="p1img1">
+				<img src="cert3.png" id="p1img1">
 			</div>
 
 			<div class="dclr"></div>
