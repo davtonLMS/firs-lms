@@ -266,6 +266,7 @@
     var moduleId = "<?php echo $module_id; ?>";
     var session = "<?php echo $session; ?>";
     var storeName = 'scormData_' + courseId
+    var quizStoreName = 'scormQuizData_' + courseId
 
 
 
@@ -351,6 +352,46 @@
          */
         function LMSSetValue(CMIElement, value) {
 
+            if(CMIElement === "cmi.core.score.min"){
+                if (!_isInitialized()) {
+                    _setError(301);
+                    return false;
+                }
+                setQuizItem(CMIElement, value);
+            }
+
+            if(CMIElement === "cmi.core.score.raw"){
+                if (!_isInitialized()) {
+                    _setError(301);
+                    return false;
+                }
+                setQuizItem(CMIElement, value);
+            }
+
+            if(CMIElement === "cmi.core.score.max"){
+                if (!_isInitialized()) {
+                    _setError(301);
+                    return false;
+                }
+                setQuizItem(CMIElement, value);
+            }
+
+            if(CMIElement === "cmi.core.session_time"){
+                if (!_isInitialized()) {
+                    _setError(301);
+                    return false;
+                }
+                setQuizItem(CMIElement, value);
+            }
+
+            if(CMIElement === "cmi.core.lesson_status"){
+                if (!_isInitialized()) {
+                    _setError(301);
+                    return false;
+                }
+                setQuizItem(CMIElement, value);
+            }
+
 
             console.log("Set Key: " + CMIElement + " Value: " + value);
 
@@ -369,10 +410,10 @@
          */
         function LMSCommit() {
 
-            let data = getAll();
+            let data = getQuiz();
             // let userId =
-            delete data['errors'];
-            delete data['Initialized'];
+            // delete data['errors'];
+            // delete data['Initialized'];
             data = JSON.stringify(data);
 
             console.log("Commit Data: " + data)
@@ -387,8 +428,8 @@
             // console.log(data)
 
 
-            console.log("Commit moduleId: " + moduleId)
-            console.log("Commit Append: " + append)
+            // console.log("Commit moduleId: " + moduleId)
+            // console.log("Commit Append: " + append)
 
             let _return = true;
 
@@ -743,8 +784,29 @@
             window.localStorage.setItem(storeName, JSON.stringify(item));
         }
 
+        function setQuizItem(element, value) {
+            let item = window.localStorage.getItem(quizStoreName);
+            if (!item) {
+                window.localStorage.setItem(quizStoreName, '{}');
+            }
+            item = window.localStorage.getItem(quizStoreName);
+            item = JSON.parse(item);
+            item[element] = value;
+            window.localStorage.setItem(quizStoreName, JSON.stringify(item));
+        }
+
         function getItem(element) {
             let item = window.localStorage.getItem(storeName);
+            if (!item) {
+                return null;
+            }
+            item = JSON.parse(item);
+            let _return = item[element] || null;
+            return _return;
+        }
+
+        function getQuizItem(element) {
+            let item = window.localStorage.getItem(quizStoreName);
             if (!item) {
                 return null;
             }
@@ -756,6 +818,16 @@
         function getAll() {
 
             let item = window.localStorage.getItem(storeName);
+            if (!item) {
+                return "";
+            }
+            item = JSON.parse(item);
+            return item || "";
+        }
+
+        function getQuiz() {
+
+            let item = window.localStorage.getItem(quizStoreName);
             if (!item) {
                 return "";
             }
