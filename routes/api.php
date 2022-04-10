@@ -22,6 +22,8 @@ Route::get('get/gender', [DataController::class,'getGender']);
 Route::any('getlms', [DataController::class,'getGender']);
 Route::post('savescormlms', [ScormController::class,'saveLog']);
 
+Route::post('savescormlmstest', [ScormController::class,'saveLogTest']);
+
 
 //Route::middleware('auth:api')->get('/user', function (Request $request) {
 //    return $request->user();

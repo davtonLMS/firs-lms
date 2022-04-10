@@ -119,14 +119,14 @@ class ScormController extends Controller
 //                        'value' => $value])->first();
 
 //                if(!is_object($scorm_log)){
-                    $scorm_log = new Scorm_log();
-                    $scorm_log->user_id = $user_id;
-                    $scorm_log->course_id = $course_id;
-                    $scorm_log->module_id = $module_id;
-                    $scorm_log->key = $key;
-                    $scorm_log->value = $value;
-                    $scorm_log->session = $session;
-                    $scorm_log->save();
+                $scorm_log = new Scorm_log();
+                $scorm_log->user_id = $user_id;
+                $scorm_log->course_id = $course_id;
+                $scorm_log->module_id = $module_id;
+                $scorm_log->key = $key;
+                $scorm_log->value = $value;
+                $scorm_log->session = $session;
+                $scorm_log->save();
 //                }
             }
 //            if($key == 'cmi.core.score.raw' && $value != 0){
@@ -171,14 +171,14 @@ class ScormController extends Controller
             }
 
             if($key == 'cmi.core.session_time'){
-                    $scorm_log = new Scorm_log();
-                    $scorm_log->user_id = $user_id;
-                    $scorm_log->course_id = $course_id;
-                    $scorm_log->module_id = $module_id;
-                    $scorm_log->key = $key;
-                    $scorm_log->value = $value;
-                    $scorm_log->session = $session;
-                    $scorm_log->save();
+                $scorm_log = new Scorm_log();
+                $scorm_log->user_id = $user_id;
+                $scorm_log->course_id = $course_id;
+                $scorm_log->module_id = $module_id;
+                $scorm_log->key = $key;
+                $scorm_log->value = $value;
+                $scorm_log->session = $session;
+                $scorm_log->save();
             }
 
             if($key == 'cmi.core.lesson_status'){
@@ -224,6 +224,23 @@ class ScormController extends Controller
                 }
             }
 
+
+        }
+
+
+        return response()->json(['status'=>true], 200);
+    }
+
+    public function saveLogTest(Request $request)
+    {
+
+        $log = json_decode($request->input('data'));
+
+        dd($log);
+
+        foreach ($log as $key => $value){
+
+            echo "Key: ".$key."  Value:".$value."<br><br>";
 
         }
 
