@@ -69,26 +69,28 @@ class ScormController extends Controller
             $scorm_log->session = $session;
             $scorm_log->save();
 
+            if(12 ==123) {
 
-            if($key == 'cmi.core.score.min' && $value == '0'){
-                $scorm_log = Scorm_log::where(
-                    ['key' =>  $key,
-                        'user_id' =>  $user_id,
-                        'course_id' =>  $course_id,
-                        'session' =>  $session,
-                        'value' => $value])->first();
 
-                if(!is_object($scorm_log)){
-                    $scorm_log = new Scorm_log();
-                    $scorm_log->user_id = $user_id;
-                    $scorm_log->course_id = $course_id;
-                    $scorm_log->module_id = $module_id;
-                    $scorm_log->key = $key;
-                    $scorm_log->value = $value;
-                    $scorm_log->session = $session;
-                    $scorm_log->save();
+                if ($key == 'cmi.core.score.min' && $value == '0') {
+                    $scorm_log = Scorm_log::where(
+                        ['key' => $key,
+                            'user_id' => $user_id,
+                            'course_id' => $course_id,
+                            'session' => $session,
+                            'value' => $value])->first();
+
+                    if (!is_object($scorm_log)) {
+                        $scorm_log = new Scorm_log();
+                        $scorm_log->user_id = $user_id;
+                        $scorm_log->course_id = $course_id;
+                        $scorm_log->module_id = $module_id;
+                        $scorm_log->key = $key;
+                        $scorm_log->value = $value;
+                        $scorm_log->session = $session;
+                        $scorm_log->save();
+                    }
                 }
-            }
 
 //            if($key == 'cmi.core.score.raw' && $value == 0){
 //
@@ -111,7 +113,7 @@ class ScormController extends Controller
 //                }
 //            }
 
-            if($key == 'cmi.core.score.raw'){
+                if ($key == 'cmi.core.score.raw') {
 
 //                $scorm_log = Scorm_log::where(
 //                    ['key' =>  $key,
@@ -121,16 +123,16 @@ class ScormController extends Controller
 //                        'value' => $value])->first();
 
 //                if(!is_object($scorm_log)){
-                $scorm_log = new Scorm_log();
-                $scorm_log->user_id = $user_id;
-                $scorm_log->course_id = $course_id;
-                $scorm_log->module_id = $module_id;
-                $scorm_log->key = $key;
-                $scorm_log->value = $value;
-                $scorm_log->session = $session;
-                $scorm_log->save();
+                    $scorm_log = new Scorm_log();
+                    $scorm_log->user_id = $user_id;
+                    $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
+                    $scorm_log->key = $key;
+                    $scorm_log->value = $value;
+                    $scorm_log->session = $session;
+                    $scorm_log->save();
 //                }
-            }
+                }
 //            if($key == 'cmi.core.score.raw' && $value != 0){
 //
 //                $scorm_log = Scorm_log::where(
@@ -152,15 +154,27 @@ class ScormController extends Controller
 //                }
 //            }
 
-            if($key == 'cmi.core.score.max'){
-                $scorm_log = Scorm_log::where(
-                    ['key' =>  $key,
-                        'user_id' =>  $user_id,
-                        'course_id' =>  $course_id,
-                        'session' =>  $session,
-                        'value' => $value])->first();
+                if ($key == 'cmi.core.score.max') {
+                    $scorm_log = Scorm_log::where(
+                        ['key' => $key,
+                            'user_id' => $user_id,
+                            'course_id' => $course_id,
+                            'session' => $session,
+                            'value' => $value])->first();
 
-                if(!is_object($scorm_log)){
+                    if (!is_object($scorm_log)) {
+                        $scorm_log = new Scorm_log();
+                        $scorm_log->user_id = $user_id;
+                        $scorm_log->course_id = $course_id;
+                        $scorm_log->module_id = $module_id;
+                        $scorm_log->key = $key;
+                        $scorm_log->value = $value;
+                        $scorm_log->session = $session;
+                        $scorm_log->save();
+                    }
+                }
+
+                if ($key == 'cmi.core.session_time') {
                     $scorm_log = new Scorm_log();
                     $scorm_log->user_id = $user_id;
                     $scorm_log->course_id = $course_id;
@@ -170,63 +184,49 @@ class ScormController extends Controller
                     $scorm_log->session = $session;
                     $scorm_log->save();
                 }
-            }
 
-            if($key == 'cmi.core.session_time'){
-                $scorm_log = new Scorm_log();
-                $scorm_log->user_id = $user_id;
-                $scorm_log->course_id = $course_id;
-                $scorm_log->module_id = $module_id;
-                $scorm_log->key = $key;
-                $scorm_log->value = $value;
-                $scorm_log->session = $session;
-                $scorm_log->save();
-            }
+                if ($key == 'cmi.core.lesson_status') {
+                    $scorm_log = new Scorm_log();
+                    $scorm_log->user_id = $user_id;
+                    $scorm_log->course_id = $course_id;
+                    $scorm_log->module_id = $module_id;
+                    $scorm_log->session = $session;
+                    $scorm_log->key = $key;
+                    $scorm_log->value = $value;
+                    $scorm_log->save();
 
-            if($key == 'cmi.core.lesson_status'){
-                $scorm_log = new Scorm_log();
-                $scorm_log->user_id = $user_id;
-                $scorm_log->course_id = $course_id;
-                $scorm_log->module_id = $module_id;
-                $scorm_log->session = $session;
-                $scorm_log->key = $key;
-                $scorm_log->value = $value;
-                $scorm_log->save();
+                    if ($value == "passed" || $value == "completed") {
 
-                if($value =="passed" || $value == "completed"){
+                        $course_user = Course_user::where('course_id', $course_id)
+                            ->where('user_id', $user_id)
+                            ->has('course')
+                            ->orderBy('id', 'desc')
+                            ->first();
 
-                    $course_user = Course_user::where('course_id', $course_id)
-                        ->where('user_id',$user_id)
-                        ->has('course')
-                        ->orderBy('id','desc')
-                        ->first();
+                        if ($course_user->status->slug == "completed") {
 
-                    if($course_user->status->slug == "completed"){
+                            $updatedCourseUser = updateMarkScormCourse($course_user);
 
-                        $updatedCourseUser = updateMarkScormCourse($course_user);
+                            return response()->json(['status' => true], 200);
 
-                        return response()->json(['status'=>true], 200);
-
-                        //update course_user
-                    } else {
+                            //update course_user
+                        } else {
 
 
+                            $updatedCourseUser = markScormCourse($course_user);
 
-                        $updatedCourseUser = markScormCourse($course_user);
+                            //generate certificate
+                            $company = Company::find($course_user->company_id);
+                            generateCertificate($company, $updatedCourseUser);
 
-                        //generate certificate
-                        $company = Company::find($course_user->company_id);
-                        generateCertificate($company, $updatedCourseUser);
+                            return response()->json(['status' => true], 200);
+                        }
 
-                        return response()->json(['status'=>true], 200);
+
                     }
-
-
-
                 }
+
             }
-
-
         }
 
 
