@@ -240,7 +240,12 @@ class ScormController extends Controller
 
         foreach ($log as $key => $value){
 
-            echo "Key: ".$key."  Value:".$value."<br><br>";
+            if($key == 'cmi.core.score.raw' && $value != 0){
+                echo "Key Yes: ".$key."  Value Yes: ".$value."<br><br>";
+
+            }
+
+            echo "Key: ".$key."  Value: ".$value."<br><br>";
 
         }
 
