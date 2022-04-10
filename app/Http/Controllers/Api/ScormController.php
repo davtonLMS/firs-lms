@@ -236,7 +236,7 @@ class ScormController extends Controller
 
         $log = json_decode($request->input('data'));
 
-        dd($log);
+//        dd($log);
 
         foreach ($log as $key => $value){
 
