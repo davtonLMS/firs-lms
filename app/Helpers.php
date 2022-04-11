@@ -619,8 +619,8 @@ if(!function_exists('generateCertificate')) {
 }
 
 
-if(!function_exists('markScormCourse')) {
-    function markScormCourse($course_user)
+if(!function_exists('updateMarkScormCourse')) {
+    function updateMarkScormCourse($course_user)
     {
 
         //get max score
@@ -709,6 +709,84 @@ if(!function_exists('markScormCourse')) {
 
 
         $updatedCourseUser = updateScormQuizResultToCourse($course_user, $quizResult->id);
+        return $updatedCourseUser;
+    }
+}
+
+
+if(!function_exists('markScormCourse')) {
+    function markScormCourse($course_user)
+    {
+
+        //get max score
+        $max_score_model = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.score.max')
+            ->orderBy('id','desc')
+            ->first();
+
+        $total_mark_obtainable = 0;
+        if(is_object($max_score_model))
+        {
+            $total_mark_obtainable = $max_score_model->value;
+        }
+
+        //get user score
+        $user_score = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.score.raw')
+            ->max('value');
+
+
+        //get time spent
+        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
+            ->where('user_id',$course_user->user_id)
+            ->where('key','cmi.core.session_time')
+            ->get();
+
+        $unix_time = 0;
+        for($i=0; $i<count($time_spent); $i++)
+        {
+            $item = $time_spent[$i];
+
+            $comp_array = explode(':', $item->value);
+
+            $req_time = substr($comp_array[0], -2);
+            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+
+            $unix_time += strtotime($newtime);
+        }
+
+        $formatted_time =  date('H:i:s', $unix_time);
+
+        try {
+            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
+        } catch (\Exception $e) {
+        }
+        $seconds_spent = (int)$dt->getTimestamp();
+
+        $totalObtainable = $total_mark_obtainable;
+        $totalScored = $user_score;
+
+        if ($totalScored > 0) {
+            $percentScore = ($totalScored * 100) / $totalObtainable;
+        } else {
+            $percentScore = 0;
+        }
+
+        $result = new Quiz_result();
+        $result->company_id = $course_user->company_id;
+        $result->course_id = $course_user->course_id;
+        $result->user_id = $course_user->user_id;
+        $result->correct = $user_score;
+        $result->active = 1;
+        $result->wrong = $total_mark_obtainable - $user_score;
+        $result->score = $user_score;
+        $result->total = $total_mark_obtainable;
+        $result->percent = $percentScore;
+        $result->save();
+
+        $updatedCourseUser = saveScormQuizResultToCourse($course_user, $result->id);
         return $updatedCourseUser;
     }
 }
