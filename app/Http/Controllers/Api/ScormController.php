@@ -193,32 +193,4 @@ class ScormController extends Controller
         return response()->json(['status'=>true], 200);
     }
 
-    public function saveLogTest(Request $request)
-    {
-
-        $log = json_decode($request->input('data'));
-
-//        dd($log);
-
-        foreach ($log as $key => $value){
-
-            if($key == 'cmi.core.score.raw' && $value != 0){
-                echo "Key Yes: ".$key."  Value Yes: ".$value."<br><br>";
-
-            }
-
-            echo "Key: ".$key."  Value: ".$value."<br><br>";
-
-        }
-
-
-        return response()->json(['status'=>true], 200);
-    }
-
-
-
-
-
-
-
 }
