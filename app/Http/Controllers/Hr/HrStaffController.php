@@ -117,7 +117,7 @@ class HrStaffController extends Controller
 
             if(isset($_GET['s'])) {
                 $searchTerm = $_GET['s'];
-                $staffs->whereRaw( "MATCH (`firstname`,`lastname`) AGAINST ('".$searchTerm."')");
+                $staffs->whereRaw( "MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('".$searchTerm."')");
             }
 
             $this->data['staffs'] = $staffs->paginate(30);
