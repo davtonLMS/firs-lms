@@ -876,13 +876,13 @@ if(!function_exists('saveScormQuizResultToCourse')) {
         $quizResult = Quiz_result::where('id', $quiz_result_id)->first();
 
         //check if course has quiz attached
-        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
+//        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
 
         $averageScore = $quizResult->percent;
 
-        if ($attachedQuizCount == 0) {
-            $averageScore = 0;
-        }
+//        if ($attachedQuizCount == 0) {
+//            $averageScore = 0;
+//        }
 
         //check
         $course_user->progress_bar = 100;
