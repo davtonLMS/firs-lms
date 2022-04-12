@@ -875,21 +875,12 @@ if(!function_exists('saveScormQuizResultToCourse')) {
 
         $quizResult = Quiz_result::where('id', $quiz_result_id)->first();
 
-        //check if course has quiz attached
-//        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
-
-        $averageScore = $quizResult->percent;
-
-//        if ($attachedQuizCount == 0) {
-//            $averageScore = 0;
-//        }
-
         //check
         $course_user->progress_bar = 100;
         $course_user->completed_date = date('Y-m-d H:i:s');
         $course_user->status_id = Status::getId('completed');;
         $course_user->passmark = $course_user->course->passmark;
-        $course_user->score = $averageScore;
+        $course_user->score = $quizResult->percent;
         $course_user->save();
 
 
@@ -905,17 +896,17 @@ if(!function_exists('updateScormQuizResultToCourse')) {
         $quizResult = Quiz_result::where('id', $quiz_result_id)->first();
 
         //check if course has quiz attached
-        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
+//        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
 
-        $averageScore = $quizResult->percent;
+//        $averageScore = $quizResult->percent;
 
-        if ($attachedQuizCount == 0) {
-            $averageScore = 0;
-        }
+//        if ($attachedQuizCount == 0) {
+//            $averageScore = 0;
+//        }
 
         //check
         $course_user->passmark = $course_user->course->passmark;
-        $course_user->score = $averageScore;
+        $course_user->score = $quizResult->percent;;
         $course_user->save();
 
 
