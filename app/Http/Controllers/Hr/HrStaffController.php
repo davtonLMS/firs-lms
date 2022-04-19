@@ -71,7 +71,7 @@ class HrStaffController extends Controller
 
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
-            $this->data['departments'] = Department::where('company_id',$company->id)->get();
+            $this->data['departments'] = Department::where('company_id',$company->id)->order('name asc')->get();
             $this->data['staff_tab'] = false;
             $this->data['group_tab'] = false;
             $active_tab = session()->pull('active_tab');
