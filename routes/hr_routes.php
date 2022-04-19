@@ -87,10 +87,10 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
 
 
     //payment route
-    Route::any('hr/course/addcard/{id}',  [PaymentController::class, 'hrCourseAddCard']);
-    Route::any('hr/course/buy/{cid}/{coid}',  [PaymentController::class, 'hrCourseChargeCard']);
-    Route::get('hr/payment/addcard',  [PaymentController::class, 'hrAddCard']);
-    Route::get('hr/payment/chargecard/{id}',  [PaymentController::class, 'hrSubscriptionChargeCard']);
+    Route::any('hr/course/addcard/{id}',  [PaymentControllers::class, 'hrCourseAddCard']);
+    Route::any('hr/course/buy/{cid}/{coid}',  [PaymentControllers::class, 'hrCourseChargeCard']);
+    Route::get('hr/payment/addcard',  [PaymentControllers::class, 'hrAddCard']);
+    Route::get('hr/payment/chargecard/{id}',  [PaymentControllers::class, 'hrSubscriptionChargeCard']);
 
 
 
@@ -194,9 +194,9 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
 
 
 //payment routes 2
-Route::get('hr/payment/course/callback',  [PaymentController::class, 'hrCourseCallBack']);
-Route::get('hr/payment/callback',  [PaymentController::class, 'hrCallBack']);
-Route::get('hr/payment/cardcallback',  [PaymentController::class, 'hrCardCallBack']);
+Route::get('hr/payment/course/callback',  [PaymentControllers::class, 'hrCourseCallBack']);
+Route::get('hr/payment/callback',  [PaymentControllers::class, 'hrCallBack']);
+Route::get('hr/payment/cardcallback',  [PaymentControllers::class, 'hrCardCallBack']);
 
 //
 
