@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Hr;
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Jobs\CreateWebinarZoom;
+use App\Jobs\NewWebinarNotification;
 use App\Jobs\SendEmail;
 use App\Models\Category;
 use App\Models\Email_notification;
@@ -146,9 +147,11 @@ class HrWebinarController extends Controller
             $date = date('Y-m-d', strtotime($request->input('date')));
             $start_time = date('g:i a', strtotime($request->input('start_time')));
             $end_time = date('g:i a', strtotime($request->input('end_time')));
-            $period = $start_time.' - '.$end_time;
+//            $period = $start_time.' - '.$end_time;
 
             if(!is_object($is_exist)){
+
+                $invitedStaff = implode( ',', $request->input('staffs') );
 
                 $webinar = new Webinar();
                 $webinar->name = $request->input('name');
@@ -165,6 +168,8 @@ class HrWebinarController extends Controller
                 $webinar->description = $request->input('description');
                 $webinar->speaker = $request->input('speaker');
                 $webinar->speaker_bio = $request->input('speaker_bio');
+                $webinar->send_to = $request->input('send_to_all');
+                $webinar->invited_staffs = $invitedStaff;
 
                 if ($request->hasFile('image')) {
                     if ($request->file('image')->isValid()) {
@@ -175,64 +180,14 @@ class HrWebinarController extends Controller
 
                 $webinar->save();
 
-                $email_notification = Email_notification::getId('assign-webinar');
-                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+                NewWebinarNotification::dispatch($webinar);
 
-
-                if($webinar)
-                {
-                    //map staffs to webinar
-                    if($request->input('send_to_all') == 'yes')
-                    {
-                        //get all staffs
-//                        $all_hrs = User::where('role_id',Role::getId('hr'))
-//                            ->whereNotNull('company_id')
-//                            ->get();
-                        $staff_role_id = Role::getId('staff');
-                        $staffs = User::where('company_id',$company->id)
-                            ->where('role_id',$staff_role_id)
-                            ->get();
-                    } else {
-                        $staffs = User::whereIn('id', $request->input('staffs'))
-                            ->where('company_id',$company->id)
-                            ->get();
-                    }
-
-                    $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-
-                    foreach ($staffs as $staff)
-                    {
-                        $webinar_hr = new Webinar_hr();
-                        $webinar_hr->webinar_id = $webinar->id;
-                        $webinar_hr->company_id = $staff->company_id;
-                        $webinar_hr->user_id = $staff->id;
-                        $webinar_hr->save();
-
-                        $msg = Emailcontent::getContent('webinar-to-staff');
-                        $msg = str_replace('{{username}}', $staff->firstname.' '.$staff->lastname, $msg);
-                        $msg = str_replace('{{name}}', $webinar->name, $msg);
-                        $msg = str_replace('{{date}}', $webinar->date, $msg);
-                        $msg = str_replace('{{time}}', $period, $msg);
-                        $msg = str_replace('{{link}}', $url, $msg);
-                        $msg = str_replace('{{login}}', $loginUrl, $msg);
-
-
-                        $mail = new Mail;
-                        $mail->subject = 'New Webinar';
-                        $mail->to = $staff->email;
-                        $mail->user_id = $staff->id;
-                        $mail->email_notification_id = $email_notification_id;
-                        $mail->content = $msg;
-                        $mail->save();
-
-                        SendEmail::dispatch($mail);
-                    }
-
-                    return redirect('hr/webinar')->with('success','Webinar created successfully!');
-                }
+                return redirect('hr/webinar')->with('success','Webinar created successfully!');
 
             } else {
+
                 return redirect('hr/webinar')->with('success','Webinar Exists!');
+
             }
 
         } catch (\Exception $e){
