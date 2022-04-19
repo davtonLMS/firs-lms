@@ -307,6 +307,12 @@ class HrStaffController extends Controller
 
             $user = User::find($request->input('user_id'));
 
+            $changeEmail = false;
+
+            if($user->email != $request->input('email')){
+                $changeEmail = true;
+            }
+
             $email = $request->input('email');
             $firstname = $request->input('firstname');
             $lastname = $request->input('lastname');
@@ -332,6 +338,24 @@ class HrStaffController extends Controller
             $user->staffid = $staff_id;
             $user->stafflevel = $staff_level;
             $user->save();
+
+            if($changeEmail == true){
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Update Profile';
+                $mail->to = $email;
+
+
+                $content = 'Hello '.$user->firstname.' '.$user->lastname.',<br><br>';
+                $content .= "Your profile has just been updated on " . config('app.name') . ", See details below...<br><br>";
+                $content .= 'Portal: <b>{{url}}</b><br>';
+                $content .= 'Username: <b>{{email}}</b><br>';
+
+                $mail->content = $content;
+                $mail->save();
+                SendEmail::dispatch($mail);
+            }
 
             return redirect('hr/staff')->with('success','Staff record edited!');
         } catch (\Exception $e){
@@ -517,7 +541,7 @@ class HrStaffController extends Controller
 //                                            $mail->content = $msg;
 //                                            $mail->save();
 //
-////                                            SendEmail::dispatch($mail);
+////                                          SendEmail::dispatch($mail);
 //
 //                                            $m++;
 //                                    }
