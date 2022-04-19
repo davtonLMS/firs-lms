@@ -114,10 +114,10 @@ class HrSettingController extends Controller
                 ->where('company_id',$company->id)
                 ->first();
 
-            if(is_object($subscription))
-            {
-                return back()->with('error','you have an active subscription in place');
-            }
+//            if(is_object($subscription))
+//            {
+//                return back()->with('error','you have an active subscription in place');
+//            }
 
             session([
                 'success'=>'Add or select a card to charge',
