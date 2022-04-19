@@ -131,10 +131,6 @@
 
 <script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>
 <script src="{{ asset('staff/js/utility.js') }}"></script>
-{{--<script src="https://vjs.zencdn.net/7.5.5/video.js"></script>--}}
-{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>--}}
-{{--<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>--}}
-
 <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
 
@@ -327,8 +323,6 @@
 </script>
 
 
-{{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
-{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
 <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
 </body>
 @include('layouts.notify')

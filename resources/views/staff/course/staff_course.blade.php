@@ -26,7 +26,6 @@
 
                 <div class="col-sm-12">
 {{--                    <div class="d-flex" style="align-items: center;justify-content: space-between;">--}}
-
 {{--                        <div class="ml-auto my-4">--}}
 {{--                            <input type="text" placeholder="Search Courses" class="form-control form-control-sm font-13" data-search >--}}
 {{--                        </div>--}}
@@ -477,98 +476,4 @@
         </div>
     </div>
     <!-- Learning path End -->
-
-    <!-- Modal -->
-{{--    <div class="modal fade" id="learning_path_draft" tabindex="-1" role="dialog" aria-labelledby="learning_path_draft_title" aria-hidden="true">--}}
-{{--        <div class="modal-dialog modal-dialog-centered" role="document">--}}
-{{--            <div class="modal-content">--}}
-{{--                <div class="modal-header">--}}
-{{--                    <h6 class="modal-title text-cente mx-auto" id="">Staff Learning Path</h6>--}}
-{{--                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">--}}
-{{--                        <span aria-hidden="true">&times;</span>--}}
-{{--                    </button>--}}
-{{--                </div>--}}
-
-{{--                <div class="modal-body text-center">--}}
-
-{{--                    <div class="position-relative">--}}
-{{--                        <img src="img/learning_path_draft.png" alt="learning path" class="img-fluid my-5" />--}}
-
-
-{{--                        <img src="img/path_done.png" alt="learning path finished" class="img-fluid position-absolute" style="top:40px; left: 15px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-{{--                        <img src="img/path_done.png" alt="learning path finished" class="img-fluid position-absolute" style="top:85px; right: 30px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-{{--                        <img src="img/path_done.png" alt="learning path finished" class="img-fluid position-absolute" style="top:104px; left: 190px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-{{--                        <img src="img/path_undone.png" alt="learning path finished" class="img-fluid position-absolute" style="top:175px; left: 100px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-{{--                        <img src="img/path_undone.png" alt="learning path finished" class="img-fluid position-absolute" style="top:215px; right: 30px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-{{--                        <img src="img/path_undone.png" alt="learning path finished" class="img-fluid position-absolute" style="top:270px; left: 30px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-{{--                        <img src="img/path_undone.png" alt="learning path finished" class="img-fluid position-absolute" style="bottom: 38px; left: 195px;" data-toggle="tooltip" data-placement="bottom" title="Level" />--}}
-
-
-{{--                        <img src="img/path_finished.svg" alt="learning path finished" class="img-fluid position-absolute" style="bottom:35px;" />--}}
-
-{{--                    </div>--}}
-{{--                    <!-- <div class="row">--}}
-{{--                        <div class="col-lg-12 text-center">--}}
-{{--                            <a href="staff_course_library.html" class="btn btn-green text-uppercase btn-sm my-3 mt-lg-5 px-4 py-2">Start Course</a>--}}
-{{--                        </div>--}}
-{{--                    </div> -->--}}
-{{--                </div>--}}
-
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
-
-    <!-- Modal -->
-{{--    <div class="modal fade" id="rateCourseModal" tabindex="-1" role="dialog" aria-labelledby="rate_course_title" aria-hidden="true">--}}
-{{--        <div class="modal-dialog modal-dialog-centered" role="document">--}}
-{{--            <div class="modal-content">--}}
-
-{{--                <div class="modal-body text-center">--}}
-{{--                    <form action="" method="post"  id="rateForm">--}}
-{{--                        @csrf--}}
-{{--                        <h1 class="modal-title text_primary font-weight-bold text_primary my-4" style="font-weight: 900;" id="rate_course_title">Rate This Course</h1>--}}
-
-
-{{--                        <div class="stars mr-2">--}}
-{{--                            <input class="star star-1" id="star-1" type="radio" name="star" value="5" />--}}
-{{--                            <label class="star star-1" for="star-1"></label>--}}
-
-{{--                            <input class="star star-2" id="star-2" type="radio" name="star" value="4" />--}}
-{{--                            <label class="star star-2" for="star-2"></label>--}}
-
-{{--                            <input class="star star-3" id="star-3" type="radio" name="star" value="3" />--}}
-{{--                            <label class="star star-3" for="star-3"></label>--}}
-
-{{--                            <input class="star star-4" id="star-4" type="radio" name="star" value="2" />--}}
-{{--                            <label class="star star-4" for="star-4"></label>--}}
-
-{{--                            <input class="star star-5" id="star-5" type="radio" name="star" value="1" />--}}
-{{--                            <label class="star star-5" for="star-5"></label>--}}
-{{--                        </div>--}}
-
-
-{{--                        <div class="px-lg-5 mt-3">--}}
-{{--                            <p class="weight-semi-bold mb-0">Level 1 completed, Proceed to Level 2</p>--}}
-{{--                        </div>--}}
-
-{{--                        <p class="font-13">Download your report or click view report to view score.</p>--}}
-
-{{--                        <div class="row justify-content-center">--}}
-{{--                            <div class="col-lg-6">--}}
-{{--                                <button class="btn btn-green text-uppercase btn-block btn-sm my-3 mt-lg-5 px-4 py-2" type="submit">Submit</button>--}}
-{{--                            </div>--}}
-{{--                        </div>--}}
-
-{{--                    </form>--}}
-{{--                </div>--}}
-
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
 @endsection

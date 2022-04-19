@@ -156,6 +156,7 @@ class SfCourseController extends Controller
         }
     }
 
+
     public function inprogress(Request $request)
     {
         try {
@@ -334,6 +335,8 @@ class SfCourseController extends Controller
                             // Attempt to fetch primary content from course_progress_tracker table else use Mr koredes code
                             $this->data['primary_content'] = $this->maybe_has_last_content($primary_content);
 
+                            dd($primary_content->category->slug);
+
                             if(is_object($primary_content->category)) {
                                 if ($primary_content->category->slug == 'text') {
                                     $this->data['primary_content'] = asset($primary_content->content);
@@ -384,12 +387,11 @@ class SfCourseController extends Controller
         }
 
     }
+
+
     public function Sprout(Request $request)
     {
         try {
-
-
-
 
             return view('staff.course.sprout')->with($this->data);
         } catch (\Exception $e){

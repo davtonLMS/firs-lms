@@ -61,12 +61,6 @@ class SfReportController extends Controller
             ->where('user_id',$user_id)
             ->has('course');
 
-//            if(isset($_GET['fromDate']) && isset($_GET['toDate'])){
-//                if(!empty($_GET['fromDate']) && !empty($_GET['toDate']))
-//                    $staffRecords->whereBetween('created_at',[$_GET['fromDate'], $_GET['toDate']]);
-//            }
-
-
             $staffs = $staffRecords->get();
 
             $complete_status_id = Status::getId('completed');
@@ -83,33 +77,6 @@ class SfReportController extends Controller
 
                 $array['created_at'] = $item->created_at;
 
-//                $quiz_results = Quiz_result::where('company_id', $company->id)
-//                    ->where('course_id',$item->course_id)
-//                    ->where('user_id',$user_id)
-//                    ->has('company')
-//                    ->has('quiz')
-//                    ->has('course')
-//                    ->has('user')
-//                    ->orderBy('percent','desc')
-//                    ->groupBy('quiz_id')
-//                    ->get();
-//
-//
-//                $totalScore = 0;
-//                foreach ($quiz_results as $qui)
-//                {
-//                    $totalScore = $totalScore + $qui->percent;
-//                }
-//
-//                $resultCount = count($quiz_results);
-//
-//                if($resultCount == 0)
-//                {
-//                    $array['score'] = 'Nil';
-//                } else {
-//                    $array['score'] = $totalScore / $resultCount;
-//                }
-
                 $array['score'] = $item->score;
 
 
@@ -120,12 +87,7 @@ class SfReportController extends Controller
                     $array['grade'] = 'Pass';
                 }
 
-//                if(is_object($item->status))
-//                {
-                    $array['status'] = is_object($item->status) ? $item->status->name : '';
-//                } else {
-//                    $array['status'] = '';
-//                }
+                $array['status'] = is_object($item->status) ? $item->status->name : '';
 
                 array_push($courseStaffs, $array);
             }
