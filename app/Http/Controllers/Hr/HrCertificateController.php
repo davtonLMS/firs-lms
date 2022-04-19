@@ -58,36 +58,27 @@ class HrCertificateController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-//            if(count($_GET) > 0) {
-//                $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
-//                $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
+            if(count($_GET) > 0) {
+                $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
+                $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
 
-                $certs = Certificate_user::orderBy('id','desc')
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
                     ->where('company_id',$company->id)
                     ->has('user')
                     ->has('course')
                     ->with('user')
-                    ->with('course');
-
-                    if(count($_GET) > 0) {
-                        $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
-                        $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
-                        $certs->whereBetween('created_at', [$fromDate, $toDate]);
-                    }
-
-
-                $certs->paginate($this->page_count);
-
-                $this->data['certs'] = $certs;
-//            } else {
-//                $this->data['certs'] = Certificate_user::orderBy('id','desc')
-//                    ->where('company_id',$company->id)
-//                    ->has('user')
-//                    ->has('course')
-//                    ->with('user')
-//                    ->with('course')
-//                    ->paginate($this->page_count);
-//            }
+                    ->with('course')
+                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->paginate($this->page_count);
+            } else {
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->where('company_id',$company->id)
+                    ->has('user')
+                    ->has('course')
+                    ->with('user')
+                    ->with('course')
+                    ->paginate($this->page_count);
+            }
 
 
 
