@@ -425,9 +425,10 @@ class CompanyController extends Controller
             $role_id = Role::getId('staff');
 
             if(count($_GET) > 0) {
-                $fromDate = $_GET['sd'];
-                $toDate = $_GET['ed'];
+                $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
+                $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
 
+//                if($fromDate != '' &&)
                 $this->data['staffs'] = User::where('company_id',$company_id)
                     ->where('role_id',$role_id)
                     ->whereBetween('created_at',[$fromDate, $toDate])
