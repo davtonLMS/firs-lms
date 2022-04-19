@@ -673,7 +673,7 @@ class PaymentControllers extends Controller
 
     }
 
-    public function hrSubscriptionChargeCard(Request $request, $domain, $card_id)
+    public function hrSubscriptionChargeCard(Request $request, $card_id)
     {
         //check if user has added a card
         $company = $request->tenant;
