@@ -126,16 +126,6 @@
                     <form action="{{ url('hr/division/save') }}" method="post">
                         @csrf
                         <div class="form-row">
-                        <div class="form-group col-sm-12">
-                            <select name="subsidiary_id" class="custom-select select2 font-14 w-100" required>
-                                <option value="">Select Subsidiary</option>
-                                @foreach($subsidiary as $cat)
-                                    <option value="{{ $cat->id }}">{{ $cat->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        </div>
-                        <div class="form-row">
                             <div class="form-group col-lg-12">
                                 <input id="departmentModalInput" type="text" required placeholder="division name" name="name" class="form-control">
                             </div>

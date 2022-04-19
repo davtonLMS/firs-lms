@@ -61,7 +61,7 @@ class HrDivisionController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)->get();
+//            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)->get();
             $this->data['department_page'] = 'yes';
             $this->data['pagename'] = 'division';
 
