@@ -355,7 +355,7 @@ class PaymentControllers extends Controller
         return view('payment.paystatus')->with($data);
     }
 
-    public function hrCardCallBack()
+    public function hrCardCallBack(Request $request)
     {
         $reference = isset($_GET['reference']) ? $_GET['reference'] : '';
 
