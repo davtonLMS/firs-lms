@@ -335,7 +335,7 @@ class SfCourseController extends Controller
                             // Attempt to fetch primary content from course_progress_tracker table else use Mr koredes code
                             $this->data['primary_content'] = $this->maybe_has_last_content($primary_content);
 
-                            dd($primary_content->category->slug);
+
 
                             if(is_object($primary_content->category)) {
                                 if ($primary_content->category->slug == 'text') {
@@ -343,7 +343,9 @@ class SfCourseController extends Controller
                                 }
                             }
 
-//                            $this->data['primary_content'] = asset($primary_content->content);
+                            dd($this->data['primary_content']);
+
+//                          $this->data['primary_content'] = asset($primary_content->content);
                         } else {
                             $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                         }
