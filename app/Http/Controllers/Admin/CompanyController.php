@@ -428,11 +428,19 @@ class CompanyController extends Controller
                 $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
                 $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
 
-//                if($fromDate != '' &&)
-                $this->data['staffs'] = User::where('company_id',$company_id)
-                    ->where('role_id',$role_id)
-                    ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->paginate($this->page_count);
+                if($fromDate != '' && $toDate != '')
+                {
+                    $this->data['staffs'] = User::where('company_id',$company_id)
+                        ->where('role_id',$role_id)
+                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+                }   else {
+                    $this->data['staffs'] = User::where('company_id',$company_id)
+                        ->where('role_id',$role_id)
+//                        ->whereBetween('created_at',[$fromDate, $toDate])
+                        ->paginate($this->page_count);
+                }
+
 
 
                 $this->data['groups'] = Group::where('company_id',$company_id)
