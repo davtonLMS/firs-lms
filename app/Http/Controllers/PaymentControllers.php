@@ -188,7 +188,7 @@ class PaymentControllers extends Controller
         return view('payment.paystatus')->with($data);
     }
 
-    public function hrAddCard(Request $request, $domain)
+    public function hrAddCard(Request $request)
     {
         $company = $request->tenant;
         //add user card
