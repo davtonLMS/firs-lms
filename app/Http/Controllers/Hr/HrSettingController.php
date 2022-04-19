@@ -109,10 +109,10 @@ class HrSettingController extends Controller
             $company = $request->tenant;
 
             //check if user has an active subscription
-            $today = date('Y-m-d');
-            $subscription = Subscription::where(DB::raw("DATEDIFF(enddate,'".$today."')"),'>','0')
-                ->where('company_id',$company->id)
-                ->first();
+//            $today = date('Y-m-d');
+//            $subscription = Subscription::where(DB::raw("DATEDIFF(enddate,'".$today."')"),'>','0')
+//                ->where('company_id',$company->id)
+//                ->first();
 
 //            if(is_object($subscription))
 //            {

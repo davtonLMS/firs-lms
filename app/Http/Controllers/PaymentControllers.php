@@ -764,6 +764,23 @@ class PaymentControllers extends Controller
 
     protected function setSubscription(Transaction $transaction)
     {
+
+        $today = date('Y-m-d');
+        $company = Company::find($transaction->company_id);
+        $subscription = Subscription::where(DB::raw("DATEDIFF(enddate,'".$today."')"),'>','0')
+            ->where('company_id',$transaction->company_id)
+            ->orderBy('id','desc')
+            ->first();
+
+        $days_left = 0;
+
+        if(is_object($subscription))
+        {
+            $days_left = days_between(date('Y-m-d'), $subscription->enddate);
+        }
+
+
+
         $user = Auth::user();
         $subscription = new Subscription();
         $subscription->company_id   = $transaction->company_id;
@@ -777,15 +794,18 @@ class PaymentControllers extends Controller
         switch ($transaction->frequency)
         {
             case 'annual':
-                $enddate = CarbonImmutable::now()->add(365, 'day');
+                $days = 365 + $days_left;
+                $enddate = CarbonImmutable::now()->add($days, 'day');
                 break;
 
             case 'biannual':
-                $enddate = CarbonImmutable::now()->add(182, 'day');
+                $days = 182 + $days_left;
+                $enddate = CarbonImmutable::now()->add($days, 'day');
                 break;
 
             case 'quarter':
-                $enddate = CarbonImmutable::now()->add(90, 'day');
+                $days = 90 + $days_left;
+                $enddate = CarbonImmutable::now()->add($days, 'day');
                 break;
         }
 
