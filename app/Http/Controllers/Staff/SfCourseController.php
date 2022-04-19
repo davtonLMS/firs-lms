@@ -343,35 +343,17 @@ class SfCourseController extends Controller
                                 }
                             }
 
-                            dd($this->data['primary_content']);
-
 //                          $this->data['primary_content'] = asset($primary_content->content);
                         } else {
                             $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                         }
 
 
-
-//                        if (is_object($primary_content)) {
-//
-//                            $this->data['primary_content'] = $primary_content->content;
-//                            if(is_object($primary_content->category)) {
-//                                if ($primary_content->category->slug == 'text') {
-//                                    $this->data['primary_content'] = asset($primary_content->content);
-//                                }
-//                            }
-//
-////                            $this->data['primary_content'] = asset($primary_content->content);
-//                        } else {
-//                            $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
-//                        }
                     } else {
                         session(['error'=>'Course module has no topics attached!']);
                         return back();
                     }
 
-//                    dd(count($module->topics));
-//                    dd($this->data['primary_content']);
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                 }
