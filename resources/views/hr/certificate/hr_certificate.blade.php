@@ -63,6 +63,7 @@
                                             <td class="text-dark">{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
                                             <td class="text-dark" style="min-width: 100px">
                                                 <a target="_blank" href="{{ asset('certhrview/'.$item->id) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">View Certificate</a>
+                                                <a download="" href="{{ asset($item->path) }}" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">Download Certificate</a>
                                             </td>
                                         </tr>
                                             <?php $i++; ?>
