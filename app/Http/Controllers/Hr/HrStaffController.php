@@ -349,8 +349,8 @@ class HrStaffController extends Controller
 
                 $content = 'Hello '.$user->firstname.' '.$user->lastname.',<br><br>';
                 $content .= "Your profile has just been updated on " . config('app.name') . ", See details below...<br><br>";
-                $content .= 'Portal: <b>{{url}}</b><br>';
-                $content .= 'Username: <b>{{email}}</b><br>';
+//                $content .= 'Portal: <b>{{url}}</b><br>';
+                $content .= 'Username: <b>'.$email.'</b><br>';
 
                 $mail->content = $content;
                 $mail->save();
