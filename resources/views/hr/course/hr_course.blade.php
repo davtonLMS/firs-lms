@@ -382,7 +382,7 @@
                                 <input type="hidden" id="cid" name="course_id">
                                 <input
                                     oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
-                                    type="number" pattern="\d*" class="form-control font-14" name="duration" placeholder="Set Course Duration(Days)" maxlength="2" min="0">
+                                    type="number" pattern="\d*" class="form-control font-14" name="duration" placeholder="Set Course Duration(Days)" maxlength="10" min="0">
                             </div>
                             <div class="form-group col-lg-6">
                                 <button id="departmentSubmit" class="btn btn-success btn-modal btn-block font-14" type="submit" style="height: 35px;">Set</button>
