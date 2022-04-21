@@ -34,7 +34,7 @@
                             <div class="col-md-5 border-right pr-0">
                                 <div class="px-3 mt-4"></div>
 
-
+                                <form action="" method="post">
                                 <div class="form-group px-3 mt-4">
                                     <label>Total Quiz Duration(in seconds)</label>
                                     <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
@@ -44,7 +44,7 @@
                                 <div class="form-group px-3 mt-4">
                                     <button type="submit" class="btn btn-green font-12 px-4 text-uppercase ml-md-5">Save</button>
                                 </div>
-
+                                </form>
                             </div>
 
 
