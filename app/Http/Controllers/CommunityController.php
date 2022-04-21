@@ -46,7 +46,6 @@ class CommunityController extends Controller
             $user = Auth::user();
 
             $this->data['userImage'] = showImg($user->image);
-//            exit;
 
 
             $this->data['community_page'] = 'yes';

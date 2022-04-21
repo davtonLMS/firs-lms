@@ -119,7 +119,6 @@
                                         <div class="like-share row my-3 px-4">
                                             <?php $like = App\Models\Like::where(['user_id'=>Auth::id(),'community_id'=>$item->id])->first();
 
-                                            //                                    dd($like);
                                             if(!is_object($like)) {
                                                 $like_btn = 'fa-thumbs-up';
                                                 $like_txt = 'Like';
@@ -152,6 +151,12 @@
                                                 </span>
 
                                             </div>
+                                            <div class=" col text-left">
+                                                    <a class="like" onclick="return confirm('Are you sure?')" href="/community/post/delete/<?php echo $item->id; ?>" >
+                                                        <span class="icon" id="icon-trash"><i class="fa trash"></i></span>
+                                                        <span class="like-unlike" >Delete</span>
+                                                    </a>
+                                                </div>
                                         </div>
 
                                         <hr>
