@@ -23,7 +23,6 @@ Route::any('hr/json/getstaff/{id}',  [HrStaffController::class, 'getJsonStaff'])
 //HR ROUTES
 Route::middleware(['hr_route','company_role','timespent_tracker'])->group(function () {
     Route::get('home',  [HrDashboardController::class, 'index']);
-
     Route::get('hr',  [HrDashboardController::class, 'index']);
     Route::get('hr/dashboard',  [HrDashboardController::class, 'index']);
     Route::any('hr/staff',  [HrStaffController::class, 'index']);
