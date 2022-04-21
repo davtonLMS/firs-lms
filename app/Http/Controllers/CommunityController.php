@@ -240,6 +240,20 @@ class CommunityController extends Controller
         }
     }
 
+    public function deletePost(Request $request, $post_id)
+    {
+
+        $community = Community::find($post_id);
+
+        if(is_object($community)) {
+            $community->delete();
+
+        }
+
+        session(['success'=>'Post saved successfully!']);
+        return redirect('sf/community');
+    }
+
     public function savepostmedia(Request $request)
     {
 

@@ -38,8 +38,6 @@ Route::get('/about',  [ContentController::class, 'about']);
 Route::get('sprout/test', [SfCourseController::class,'Sprout']);
 Route::get('course/setcomplete/{id}', [SfCourseController::class,'companyCompleteCourse']);
 
-//Route::get('/team',  [ContentController::class, 'team']);
-//Route::get('/become',  [ContentController::class, 'become']);
 Route::get('/terms',  [ContentController::class, 'terms']);
 Route::any('/contact',  [ContentController::class, 'contact']);
 Route::any('/content',  [ContentController::class, 'content']);
@@ -76,6 +74,7 @@ Route::post('onboarding/save', [VerificationController::class, 'verifySave']);
 Route::get('logs', [LogViewerController::class, 'index']);
 
 Route::any('community/individual', [CommunityController::class,'individual']);
+Route::any('community/post/delete/{id}', [CommunityController::class,'deletePost']);
 Route::post('savecommunity', [CommunityController::class,'savecommunity']);
 Route::post('savepost', [CommunityController::class,'savepost']);
 Route::post('likepost', [CommunityController::class,'likepost']);
