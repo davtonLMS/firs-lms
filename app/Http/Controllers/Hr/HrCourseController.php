@@ -1096,14 +1096,15 @@ class HrCourseController extends Controller
     {
         try
         {
-            $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
             if(isset($_POST) && !empty($_POST))
             {
                 $quiz = Quiz::find($quiz_id);
                 $quiz->duration = $request->input('duration') ?? 0;
                 $quiz->save();
-                $quiz_id = $quiz->id;
+
+                return redirect('hr/course/quizzes/'.$quiz->course_id)->with('success','Duration saved');
             }
 
            return view('hr.course.hr_course_editquiz')->with($this->data);
