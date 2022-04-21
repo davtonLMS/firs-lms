@@ -244,14 +244,8 @@ class CommunityController extends Controller
     {
 
         $community = Community::find($post_id);
-
-        if(is_object($community)) {
-            $community->delete();
-
-        }
-
-        session(['success'=>'Post saved successfully!']);
-        return redirect('sf/community');
+        $community->delete();
+        return redirect('sf/community')->with('success','Post saved successfully!');
     }
 
     public function savepostmedia(Request $request)
