@@ -96,7 +96,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/course/report/{id}',  [HrReportController::class, 'courseReport']);
     Route::any('hr/course/quizzes/{id}',  [HrCourseController::class, 'quizzes']);
     Route::get('hr/course/addquiz/{id}',  [HrCourseController::class, 'addquiz']);
-    Route::get('hr/quiz/edit/{id}',  [HrCourseController::class, 'editQuiz']);
+    Route::any('hr/quiz/edit/{id}',  [HrCourseController::class, 'editQuiz']);
     Route::post('hr/course/addquiz/{id}',  [HrCourseController::class, 'saveQuiz']);
 
     Route::get('hr/course/addquiz/batch/{id}',  [HrCourseController::class, 'addBatchQuiz']);
