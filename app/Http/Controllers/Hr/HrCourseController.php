@@ -778,10 +778,6 @@ class HrCourseController extends Controller
             if(isset($_GET['m'])){
                 $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
 
-//                if(!is_object($module)){
-//                    return redirect('sf/course/playscorm/'.$course->slug)->with('error','Module not found');
-//                }
-
                 $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$module->slug.DIRECTORY_SEPARATOR.'index_lms.html';
                 $this->data['course_name'] = $module->name;
                 $this->data['module_id'] =  $module->id;
@@ -1030,66 +1026,87 @@ class HrCourseController extends Controller
                     $quiz->name = "Module Quiz: ".$module->name;
                 }
 
-                    $quiz->duration = $request->input('duration') ?? 0;
-                    $quiz->save();
-                    $quiz_id = $quiz->id;
+                $quiz->duration = $request->input('duration') ?? 0;
+                $quiz->save();
+                $quiz_id = $quiz->id;
             }
 
-                //add question
-                $question = new Question();
-                $question->quiz_id = $quiz_id;
-                $question->question = $request->input('question');
+            //add question
+            $question = new Question();
+            $question->quiz_id = $quiz_id;
+            $question->question = $request->input('question');
+            $question->save();
+
+            //save the options
+            $inputdata = [
+                [
+                    'question_id'=>$question->id,
+                    'key'=> 'option_a',
+                    'value'=>$request->input('option_a'),
+                    'created_at'=>date('Y-m-d h:i:s'),
+                    'updated_at'=>date('Y-m-d h:i:s'),
+                ],
+
+                [
+                    'question_id'=>$question->id,
+                    'key'=> 'option_b',
+                    'value'=>$request->input('option_b'),
+                    'created_at'=>date('Y-m-d h:i:s'),
+                    'updated_at'=>date('Y-m-d h:i:s'),
+                ],
+
+                [
+                    'question_id'=>$question->id,
+                    'key'=> 'option_c',
+                    'value'=>$request->input('option_c'),
+                    'created_at'=>date('Y-m-d h:i:s'),
+                    'updated_at'=>date('Y-m-d h:i:s'),
+                ],
+
+                [
+                    'question_id'=>$question->id,
+                    'key'=> 'option_d',
+                    'value'=>$request->input('option_d'),
+                    'created_at'=>date('Y-m-d h:i:s'),
+                    'updated_at'=>date('Y-m-d h:i:s'),
+                ],
+
+            ];
+
+            Option::insert($inputdata);
+
+            //update question with correct option
+            $correct_option = Option::where('question_id',$question->id)
+                ->where('key',$request->input('correct_option'))
+                ->first();
+
+            if(is_object($correct_option)){
+                $question->option_id = $correct_option->id;
                 $question->save();
+            }
 
-                //save the options
-                $inputdata = [
-                    [
-                        'question_id'=>$question->id,
-                        'key'=> 'option_a',
-                        'value'=>$request->input('option_a'),
-                        'created_at'=>date('Y-m-d h:i:s'),
-                        'updated_at'=>date('Y-m-d h:i:s'),
-                    ],
+            return redirect('hr/course/addquiz/'.$course_id.'?qid='.$quiz_id)->with('success','Question saved, add more');
 
-                    [
-                        'question_id'=>$question->id,
-                        'key'=> 'option_b',
-                        'value'=>$request->input('option_b'),
-                        'created_at'=>date('Y-m-d h:i:s'),
-                        'updated_at'=>date('Y-m-d h:i:s'),
-                    ],
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
 
-                    [
-                        'question_id'=>$question->id,
-                        'key'=> 'option_c',
-                        'value'=>$request->input('option_c'),
-                        'created_at'=>date('Y-m-d h:i:s'),
-                        'updated_at'=>date('Y-m-d h:i:s'),
-                    ],
+    public function editQuiz(Request $request, $quiz_id)
+    {
+        try
+        {
+            $company = $request->tenant;
 
-                    [
-                        'question_id'=>$question->id,
-                        'key'=> 'option_d',
-                        'value'=>$request->input('option_d'),
-                        'created_at'=>date('Y-m-d h:i:s'),
-                        'updated_at'=>date('Y-m-d h:i:s'),
-                    ],
+            if(isset($_POST) && !empty($_POST))
+            {
+                $quiz = Quiz::find($quiz_id);
+                $quiz->duration = $request->input('duration') ?? 0;
+                $quiz->save();
+                $quiz_id = $quiz->id;
+            }
 
-                ];
-
-                Option::insert($inputdata);
-
-                //update question with correct option
-                $correct_option = Option::where('question_id',$question->id)
-                    ->where('key',$request->input('correct_option'))
-                    ->first();
-
-                if(is_object($correct_option)){
-                    $question->option_id = $correct_option->id;
-                    $question->save();
-                }
-
-        return redirect('hr/course/addquiz/'.$course_id.'?qid='.$quiz_id)->with('success','Question saved, add more');
+           return view('hr.course.hr_course_editquiz')->with($this->data);
 
         } catch (\Exception $e){
             throw new PageException($e);

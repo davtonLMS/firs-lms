@@ -124,6 +124,8 @@
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12 d-lg-none" href="">Edit</a>
 
+                                        <a class="dropdown-item font-12" href="{{ url('hr/quiz/edit/'.$qui->id) }}">Edit </a>
+
                                         @if($canEdit == true)
                                         <a onclick="return confirm('Are you sure?')"
                                             class="dropdown-item font-12" href="{{ url('delete/quiz/'.$qui->id) }}">Delete</a>
