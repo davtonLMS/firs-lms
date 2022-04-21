@@ -242,7 +242,7 @@ class CommunityController extends Controller
 
     public function deletePost(Request $request, $post_id)
     {
-
+        dd($post_id);
         $community = Community::find($post_id);
         $community->delete();
         return redirect('sf/community')->with('success','Post saved successfully!');
