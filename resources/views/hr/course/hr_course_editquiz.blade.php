@@ -32,13 +32,7 @@
                     <div class="card--dashboard">
                         <div class="row">
                             <div class="col-md-5 border-right pr-0">
-                                <div class="px-3 mt-4">
-                                    <p class="font-1 text-uppercase text-green weight-semi-bold">
-                                        <a href="{{ url('hr/course/addquiz/batch/'.$course->id) }}">Click Here for Batch upload
-                                            <img src="{{ asset('hr/img/plus.png') }}" class="img-fluid mb-1" alt="click for batch upload" />
-                                        </a>
-                                    </p>
-                                </div>
+                                <div class="px-3 mt-4"></div>
 
 
                                 <div class="form-group px-3 mt-4">
