@@ -157,6 +157,8 @@ class HrWebinarController extends Controller
                     $invitedStaff = '';
                 }
 
+                //
+
 
                 $webinar = new Webinar();
                 $webinar->name = $request->input('name');
