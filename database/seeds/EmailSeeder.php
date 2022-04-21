@@ -165,6 +165,7 @@ class EmailSeeder extends Seeder
         $content .= 'Name: <b>{{name}}</b><br>';
         $content .= 'Date: <b>{{date}}</b><br>';
         $content .= 'Time: <b>{{time}}</b><br>';
+        $content .= 'Link: <b>{{link}}</b><br>';
 
         $exist = Emailcontent::where('slug','webinar-to-staff')->first();
         if(!is_object($exist)){
