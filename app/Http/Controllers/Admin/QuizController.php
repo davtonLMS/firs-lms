@@ -259,6 +259,8 @@ class QuizController extends Controller
                 }
             }
 
+            return back()->with('success','Quiz uploaded');
+
         } catch (\Exception $e){
             throw new PageException($e);
         }

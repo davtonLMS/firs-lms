@@ -994,6 +994,8 @@ class HrCourseController extends Controller
                 }
             }
 
+
+
         } catch (\Exception $e){
             throw new PageException($e);
         }
