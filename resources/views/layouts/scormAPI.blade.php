@@ -320,6 +320,11 @@
             let status = 'end'
             let _return = LMSCommit(status);
             setItem('Initialized', false);
+
+            quizAttempt = getQuizItem("quiz_attempt");
+            setQuizItem("quiz_attempt", quizAttempt + 1);
+
+
             // clearAll();
             return _return;
         }

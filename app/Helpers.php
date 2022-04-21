@@ -644,31 +644,31 @@ if(!function_exists('updateMarkScormCourse')) {
 
 
         //get time spent
-        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
-            ->where('user_id',$course_user->user_id)
-            ->where('key','cmi.core.session_time')
-            ->get();
-
-        $unix_time = 0;
-        for($i=0; $i<count($time_spent); $i++)
-        {
-            $item = $time_spent[$i];
-
-            $comp_array = explode(':', $item->value);
-
-            $req_time = substr($comp_array[0], -2);
-            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
-
-            $unix_time += strtotime($newtime);
-        }
-
-        $formatted_time =  date('H:i:s', $unix_time);
-
-        try {
-            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
-        } catch (\Exception $e) {
-        }
-        $seconds_spent = (int)$dt->getTimestamp();
+//        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
+//            ->where('user_id',$course_user->user_id)
+//            ->where('key','cmi.core.session_time')
+//            ->get();
+//
+//        $unix_time = 0;
+//        for($i=0; $i<count($time_spent); $i++)
+//        {
+//            $item = $time_spent[$i];
+//
+//            $comp_array = explode(':', $item->value);
+//
+//            $req_time = substr($comp_array[0], -2);
+//            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+//
+//            $unix_time += strtotime($newtime);
+//        }
+//
+//        $formatted_time =  date('H:i:s', $unix_time);
+//
+//        try {
+//            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
+//        } catch (\Exception $e) {
+//        }
+//        $seconds_spent = (int)$dt->getTimestamp();
 
         $totalObtainable = $total_mark_obtainable;
         $totalScored = $user_score;
@@ -739,31 +739,31 @@ if(!function_exists('markScormCourse')) {
 
 
         //get time spent
-        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
-            ->where('user_id',$course_user->user_id)
-            ->where('key','cmi.core.session_time')
-            ->get();
-
-        $unix_time = 0;
-        for($i=0; $i<count($time_spent); $i++)
-        {
-            $item = $time_spent[$i];
-
-            $comp_array = explode(':', $item->value);
-
-            $req_time = substr($comp_array[0], -2);
-            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
-
-            $unix_time += strtotime($newtime);
-        }
-
-        $formatted_time =  date('H:i:s', $unix_time);
-
-        try {
-            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
-        } catch (\Exception $e) {
-        }
-        $seconds_spent = (int)$dt->getTimestamp();
+//        $time_spent = Scorm_log::where('course_id',$course_user->course_id)
+//            ->where('user_id',$course_user->user_id)
+//            ->where('key','cmi.core.session_time')
+//            ->get();
+//
+//        $unix_time = 0;
+//        for($i=0; $i<count($time_spent); $i++)
+//        {
+//            $item = $time_spent[$i];
+//
+//            $comp_array = explode(':', $item->value);
+//
+//            $req_time = substr($comp_array[0], -2);
+//            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+//
+//            $unix_time += strtotime($newtime);
+//        }
+//
+//        $formatted_time =  date('H:i:s', $unix_time);
+//
+//        try {
+//            $dt = new DateTime("1970-01-01 $formatted_time", new DateTimeZone('UTC'));
+//        } catch (\Exception $e) {
+//        }
+//        $seconds_spent = (int)$dt->getTimestamp();
 
         $totalObtainable = $total_mark_obtainable;
         $totalScored = $user_score;

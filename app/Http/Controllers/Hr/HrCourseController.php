@@ -193,15 +193,6 @@ class HrCourseController extends Controller
                 ->paginate($this->page_count);
 
 
-//            $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
-//                ->with('course')
-//                ->where('course_assignment_type_id',$type_self_id)
-//                ->dd();
-
-//            dd($this->data['self_enrolled_courses']);
-
-
-
             $this->data['completed_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
