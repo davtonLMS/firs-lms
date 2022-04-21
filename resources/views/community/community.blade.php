@@ -153,7 +153,7 @@
                                             </div>
                                             <div class=" col text-left">
                                                     <a class="like" onclick="return confirm('Are you sure?')" href="/community/post/delete/<?php echo $item->id; ?>" >
-                                                        <span class="icon" id="icon-trash"><i class="fa trash"></i></span>
+                                                        <span class="icon" id="icon-trash"><i class="fa fa-trash"></i></span>
                                                         <span class="like-unlike" >Delete</span>
                                                     </a>
                                                 </div>
