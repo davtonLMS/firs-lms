@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
 //        $this->call(RoleSeeder::class);
 //        $this->call(StatusSeeder::class);
 //        $this->call(SettingSeeder::class);
-//        $this->call(EmailSeeder::class);
+        $this->call(EmailSeeder::class);
 //        $this->call(VideotypeSeeder::class);
 //        $this->call(CourseAssignmentTypeSeeder::class);
 //        $this->call(GenderSeeder::class);
@@ -30,6 +30,6 @@ class DatabaseSeeder extends Seeder
 //        $this->call(CourseTypeSeeder::class);
 //        $this->call(ScormTypeSeeder::class);
 //        $this->call(CertificateSeeder::class);
-//        $this->call(EmailNotificationSeeder::class);
+        $this->call(EmailNotificationSeeder::class);
     }
 }
