@@ -900,7 +900,7 @@ class HrCourseController extends Controller
 
                 $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
 
-                dd($rows[0]);
+//                dd($rows[0]);
                 if(is_array($rows[0])){
                     $i=0; foreach ($rows[0] as $item) {
                         # code...
@@ -989,9 +989,10 @@ class HrCourseController extends Controller
 
                             }
                         }
-                $i++;}
 
-//                    return redirect('hr/course/quizzes/'.$course_id)->with('success','quiz saved');
+                    $i++;}
+
+                    return redirect('hr/course/quizzes/'.$course_id)->with('success','quiz saved');
                 }
             }
 
