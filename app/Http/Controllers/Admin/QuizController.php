@@ -162,6 +162,8 @@ class QuizController extends Controller
 
                 $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
 
+                dd($rows[0]);
+
                 if(is_array($rows[0])){
                     $i=0; foreach ($rows[0] as $item) {
                         # code...
@@ -176,7 +178,6 @@ class QuizController extends Controller
 
                             if(!in_array(strtolower($answer), array('a','b','c','d'))){
                                 continue;
-//                                return back()->with('error','the answer must be a,b,c or d');
                             }
 
                             if(!is_null($questionString))
