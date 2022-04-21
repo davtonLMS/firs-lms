@@ -40,6 +40,11 @@
                                     <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
                                 </div>
 
+
+                                <div class="form-group px-3 mt-4">
+                                    <button type="submit" class="btn btn-green font-12 px-4 text-uppercase ml-md-5">Save</button>
+                                </div>
+
                             </div>
 
 
