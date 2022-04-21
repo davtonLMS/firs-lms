@@ -151,7 +151,12 @@ class HrWebinarController extends Controller
 
             if(!is_object($is_exist)){
 
-                $invitedStaff = implode( ',', $request->input('staffs') );
+                if($request->input('send_to_all') == ''){
+                    $invitedStaff = implode( ',', $request->input('staffs') );
+                } else {
+                    $invitedStaff = '';
+                }
+
 
                 $webinar = new Webinar();
                 $webinar->name = $request->input('name');

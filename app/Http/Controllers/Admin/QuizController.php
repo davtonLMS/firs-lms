@@ -259,7 +259,7 @@ class QuizController extends Controller
                 }
             }
 
-            return back()->with('success','Quiz uploaded');
+            return redirect('course/quiz/'.$course_id)->with('success','quiz saved');
 
         } catch (\Exception $e){
             throw new PageException($e);
