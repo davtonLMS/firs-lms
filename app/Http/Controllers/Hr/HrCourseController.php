@@ -874,6 +874,8 @@ class HrCourseController extends Controller
     {
         try {
 
+            dd($course_id);
+
             $company = $request->tenant;
 //            $course = Course::find($course_id);
 
