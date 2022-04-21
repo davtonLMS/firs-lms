@@ -35,6 +35,7 @@
                                 <div class="px-3 mt-4"></div>
 
                                 <form action="" method="post">
+                                    @csrf
                                 <div class="form-group px-3 mt-4">
                                     <label>Total Quiz Duration(in seconds)</label>
                                     <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
