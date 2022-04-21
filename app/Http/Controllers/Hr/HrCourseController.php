@@ -874,8 +874,6 @@ class HrCourseController extends Controller
     {
         try {
 
-            dd($course_id);
-
             $company = $request->tenant;
 //            $course = Course::find($course_id);
 
@@ -902,6 +900,7 @@ class HrCourseController extends Controller
 
                 $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
 
+                dd($rows[0]);
                 if(is_array($rows[0])){
                     $i=0; foreach ($rows[0] as $item) {
                         # code...
