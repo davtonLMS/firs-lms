@@ -152,9 +152,8 @@
 
                                             </div>
                                             <div class=" col text-left">
-                                                    <a class="like" onclick="return confirm('Are you sure?')" href="{{ url('/community/post/delete/'.$item->id) }}" >
-                                                        <span class="icon" id="icon-trash"><i class="fa fa-trash"></i></span>
-                                                        <span class="like-unlike" >Delete</span>
+                                                    <a onclick="return confirm('Are you sure?')" href="{{ url('/community/post/delete/'.$item->id) }}" >
+                                                        <span class="icon" id="icon-trash"><i class="fa fa-trash"></i>Delete</span>
                                                     </a>
                                                 </div>
                                         </div>
