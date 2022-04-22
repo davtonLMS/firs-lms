@@ -14,8 +14,8 @@ class UpdateQuizResult2Table extends Migration
     public function up()
     {
         Schema::table('quiz_result', function (Blueprint $table) {
-            $table->integer('module_id')->after('course_id')->nullable();
-            $table->integer('topic_id')->after('module_id')->nullable();
+            $table->integer('module_id')->after('course_id');
+            $table->integer('topic_id')->after('module_id');
         });
     }
 

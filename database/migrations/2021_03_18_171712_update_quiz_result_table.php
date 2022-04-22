@@ -14,7 +14,7 @@ class UpdateQuizResultTable extends Migration
     public function up()
     {
         Schema::table('quiz_result', function (Blueprint $table) {
-            $table->integer('percent')->after('total')->nullable();
+            $table->float('percent')->after('total');
         });
     }
 

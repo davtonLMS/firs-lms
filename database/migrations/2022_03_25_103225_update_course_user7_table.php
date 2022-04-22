@@ -15,7 +15,7 @@ class UpdateCourseUser7Table extends Migration
     {
         Schema::table('course_user', function (Blueprint $table) {
             $table->integer('passmark')->after('progress_bar')->nullable();
-            $table->integer('score')->after('passmark')->nullable();
+            $table->float('score')->after('passmark');
         });
     }
 

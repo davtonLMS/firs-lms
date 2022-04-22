@@ -20,10 +20,10 @@ class CreateQuizResultsTable extends Migration
             $table->integer('department_id')->nullable();
             $table->integer('course_id')->nullable();
             $table->integer('user_id');
-            $table->integer('correct')->nullable();
-            $table->integer('wrong')->nullable();
-            $table->integer('score')->nullable();
-            $table->integer('total')->nullable();
+            $table->float('correct');
+            $table->float('wrong');
+            $table->float('score');
+            $table->float('total');
             $table->timestamps();
         });
     }
