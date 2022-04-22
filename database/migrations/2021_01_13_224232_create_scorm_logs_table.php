@@ -20,6 +20,7 @@ class CreateScormLogsTable extends Migration
             $table->string('session');
             $table->string('key');
             $table->string('value');
+            $table->float('value_score');
             $table->timestamps();
         });
     }
