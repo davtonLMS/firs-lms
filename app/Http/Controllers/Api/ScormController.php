@@ -71,6 +71,7 @@ class ScormController extends Controller
                     $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
+                    $scorm_log->value_score = $value;
                     $scorm_log->session = $session;
                     $scorm_log->save();
                 }
@@ -92,6 +93,7 @@ class ScormController extends Controller
                     $scorm_log->module_id = $module_id;
                     $scorm_log->key = $key;
                     $scorm_log->value = $value;
+                    $scorm_log->value_score = $value;
                     $scorm_log->session = $session;
                     $scorm_log->save();
                 }
@@ -132,6 +134,7 @@ class ScormController extends Controller
                         $scorm_log->module_id = $module_id;
                         $scorm_log->key = $key;
                         $scorm_log->value = $value;
+                        $scorm_log->value_score = $value;
                         $scorm_log->session = $session;
                         $scorm_log->save();
                     }

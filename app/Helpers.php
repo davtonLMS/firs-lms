@@ -633,14 +633,14 @@ if(!function_exists('updateMarkScormCourse')) {
         $total_mark_obtainable = 0;
         if(is_object($max_score_model))
         {
-            $total_mark_obtainable = $max_score_model->value;
+            $total_mark_obtainable = $max_score_model->value_score;
         }
 
         //get user score
         $user_score = Scorm_log::where('course_id',$course_user->course_id)
             ->where('user_id',$course_user->user_id)
             ->where('key','cmi.core.score.raw')
-            ->max('value');
+            ->max('value_score');
 
 
         //get time spent
@@ -728,14 +728,14 @@ if(!function_exists('markScormCourse')) {
         $total_mark_obtainable = 0;
         if(is_object($max_score_model))
         {
-            $total_mark_obtainable = $max_score_model->value;
+            $total_mark_obtainable = $max_score_model->value_score;
         }
 
         //get user score
         $user_score = Scorm_log::where('course_id',$course_user->course_id)
             ->where('user_id',$course_user->user_id)
             ->where('key','cmi.core.score.raw')
-            ->max('value');
+            ->max('value_score');
 
 
         //get time spent
