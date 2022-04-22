@@ -244,7 +244,7 @@ class CommunityController extends Controller
     {
         $community = Community::find($post_id);
         $community->delete();
-        return redirect('sf/community')->with('success','Post saved successfully!');
+        return back()->with('success','Post deleted successfully!');
     }
 
     public function savepostmedia(Request $request)
