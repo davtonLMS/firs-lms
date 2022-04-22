@@ -132,8 +132,6 @@
         });
     });
 </script>
-
-
-    </body>
-
+</body>
+@include('layouts.notify')
 </html>
