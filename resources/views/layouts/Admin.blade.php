@@ -207,9 +207,6 @@
                     table.search( this.value ).draw();
                 } );
 
-                // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-                // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
                 $('#min').datepick({dateFormat: 'yyyy-mm-dd'});
                 $('#max').datepick({dateFormat: 'yyyy-mm-dd'});
 

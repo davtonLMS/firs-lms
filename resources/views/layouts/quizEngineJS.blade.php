@@ -15,15 +15,14 @@
 
     var questions = JSON.parse('<?php echo json_encode($script, true); ?>');
 
-console.log(questions)
-
 var course_id = '<?php echo $course_id; ?>';
 var module_id = '<?php echo $module_id; ?>';
 var topic_id = '<?php echo $topic_id; ?>';
 var quiz_id = '<?php echo $quiz_id; ?>';
 var user_id = '<?php echo $user_id; ?>';
 var allowedAttempt = '<?php echo $allowed_quiz_attempt; ?>';
-var attempt = '<?php echo $quiz_attempt; ?>';
+    var attempt = '<?php echo $quiz_attempt; ?>';
+    var passmark = '<?php echo $passmark; ?>';
 
 var questionCounter = 0; //Tracks question number
 var selections = []; //Array containing user choices
@@ -245,6 +244,8 @@ var timer;
                 "wrong": wrong,
                 "user_id": user_id,
                 "course_id": course_id,
+                "allowed_attempt": allowedAttempt,
+                "passmark": passmark,
                 "module_id": module_id,
                 "topic_id": topic_id,
                 "quiz_id": quiz_id

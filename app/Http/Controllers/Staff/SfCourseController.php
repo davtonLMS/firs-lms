@@ -1803,6 +1803,8 @@ class SfCourseController extends Controller
 
             $company = $request->tenant;
             $course_id = $request->input('course_id');
+            $allowed_attempt = $request->input('allowed_attempt');
+            $passmark = $request->input('passmark');
             $user_id = $request->input('user_id');
             $user = User::find($user_id);
 
@@ -1832,6 +1834,11 @@ class SfCourseController extends Controller
             $totalScored = $request->input('score');
 
             $percentScore = ($totalScored * 100) / $totalObtainable;
+
+            //check if quiz_attempt is equal to allowed_attempt
+            if(($currentQuizAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
+                return response()->json(array('status'=>true), 201);
+            }
 
             $result->quiz_id = $request->input('quiz_id');
             $result->course_id = $course_id;
