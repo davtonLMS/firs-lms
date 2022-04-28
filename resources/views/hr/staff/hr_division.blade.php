@@ -92,7 +92,7 @@
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12" href="{{ url('hr/division/staff/'.$dep->id) }}">View Staff</a>
-                                        <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group" data-id="{{ $gro->id }}">Assign Course</a>
+                                        <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group" data-id="{{ $dep->id }}">Assign Course</a>
                                         <a class="dropdown-item font-12" href="{{ url('hr/division/delete/'.$dep->id) }}" onclick="return confirm('Are you sure')"> Delete</a>
                                     </div>
                                 </td>
