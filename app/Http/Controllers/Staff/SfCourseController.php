@@ -259,9 +259,7 @@ class SfCourseController extends Controller
             $this->data['course_id'] = $course->id;
 
             //get number of views
-            $view_count = Course_view::where('user_id',Auth::id())
-                ->where('course_id',$course->id)
-                ->count();
+            $view_count = Course_view::where('course_user_id',$course_user_id)->count();
 
             $course_user = Course_user::where('id',$course_user_id)->first();
 
