@@ -1809,8 +1809,8 @@ class SfCourseController extends Controller
                 //this is the first quiz attempt, set progress bar to 75
                 if(is_object($course_user)){
 //                    $course_user->progress_bar = 75;
-                    $course_user->status_id = Status::getId('uncompleted');
-                    $course_user->save();
+//                    $course_user->status_id = Status::getId('uncompleted');
+//                    $course_user->save();
                 }
 
             }
