@@ -1806,11 +1806,12 @@ class SfCourseController extends Controller
             $allowed_attempt = $request->input('allowed_attempt');
             $passmark = $request->input('passmark');
             $user_id = $request->input('user_id');
+            $quiz_id = $request->input('quiz_id');
             $user = User::find($user_id);
 
             //get number of quizzes attempted
             $currentQuizAttempt = Quiz_result::where('user_id',$user_id)
-                ->where('quiz_id',$request->input('quiz_id'))
+                ->where('quiz_id',$quiz_id)
                 ->count();
 
             $course_user = Course_user::where('course_id',$course_id)
@@ -1835,10 +1836,7 @@ class SfCourseController extends Controller
 
             $percentScore = ($totalScored * 100) / $totalObtainable;
 
-            //check if quiz_attempt is equal to allowed_attempt
-            if(($currentQuizAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
-                return response()->json(array('status'=>true), 201);
-            }
+
 
             $result->quiz_id = $request->input('quiz_id');
             $result->course_id = $course_id;
@@ -1861,12 +1859,17 @@ class SfCourseController extends Controller
                 ->where('id','!=',$result->id)
                 ->update(['active' => 0]);
 
+
+            //check if quiz_attempt is equal to allowed_attempt
+            $userAttempt = Quiz_result::where('user_id',$user_id)->where('quiz_id',$quiz_id)->count();
+            if(($userAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
+                return response()->json(array('status'=>true), 201);
+            }
+
             //get all course quizes
-//            $course = Course::find($result->course_id);
             $quizzes = Quiz::where('course_id',$result->course_id)->get();
 
             $courseStatus = false;
-//            $totalResultArray = array();
             foreach ($quizzes as $item){
                 //get each quiz_attempt
                 $quiz_attempt = Quiz_result::where('user_id',$user_id)
@@ -1876,12 +1879,7 @@ class SfCourseController extends Controller
 
                 if($quiz_attempt > 0){
                     $courseStatus = true;
-//                    $quizResult = Quiz_result::where('user_id',$user_id)
-//                        ->where('quiz_id',$item->id)
-//                        ->orderBy('correct','desc')
-//                        ->first();
-//                    $singleArrayRes['score'] = $quizResult->score;
-//                    array_push($totalResultArray, $singleArrayRes);
+
                 } else {
                     $courseStatus = false;
                     break;
@@ -1891,7 +1889,6 @@ class SfCourseController extends Controller
 
             if($courseStatus == true){
                 //save user's complete status
-//                $updatedCourseUser = $this->saveQuizResultToCourse($company, $course_user, 'non-scorm');
                 $updatedCourseUser = saveQuizResultToCourse($course_user);
 
                 //check
