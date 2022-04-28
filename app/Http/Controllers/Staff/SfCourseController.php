@@ -1863,7 +1863,7 @@ class SfCourseController extends Controller
             //check if quiz_attempt is equal to allowed_attempt
             $userAttempt = Quiz_result::where('user_id',$user_id)->where('quiz_id',$quiz_id)->count();
             if(($userAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
-                return response()->json(array('status'=>true), 201);
+                return response()->json(array('status'=>true), 200);
             }
 
             //get all course quizes
