@@ -266,6 +266,17 @@
             $('#edit').show();
             $('#submit').hide();
         });
+
+        $('.assignToDepartment').click(function() {
+            var id = $(this).attr("data-id");
+
+            console.log("this is id")
+            console.log(id)
+
+            $('#ass_dept_id').val(id);
+            $('#assign_course_to_dept').modal('show');
+        });
+
     });
 </script>
 
@@ -977,13 +988,7 @@
 
 
 
-            $('.assignToDepartment').click(function() {
-                var id = $(this).attr("data-id");
 
-                $('#ass_dept_id').val(id);
-
-                // $('#editWebinar').modal('show');
-            });
 
 
             $('.chat-conversation').hide();

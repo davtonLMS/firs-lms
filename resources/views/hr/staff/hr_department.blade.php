@@ -86,7 +86,7 @@
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12" href="{{ url('hr/department/staff/'.$dep->id) }}">View Staff</a>
-                                        <a class="dropdown-item font-12 assignToDepartment" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group" data-id="{{ $dep->id }}">Assign Course</a>
+                                        <a class="dropdown-item font-12 assignToDepartment" href="#" data-id="{{ $dep->id }}">Assign Course</a>
                                         <a class="dropdown-item font-12" href="{{ url('hr/department/delete/'.$dep->id) }}" onclick="return confirm('Are you sure')"> Delete</a>
                                     </div>
                                 </td>
@@ -170,7 +170,7 @@
 
 
     <!-- Assign Course to Department -->
-    <div class="modal fade" id="assign_course_to_staff_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal fade" id="assign_course_to_dept" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
