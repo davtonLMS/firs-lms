@@ -1837,8 +1837,7 @@ class SfCourseController extends Controller
             $result->save();
 
             //update previous quiz attempt active field to 0
-            Quiz_result::where('user_id',$user_id)
-                ->where('course_user_id',$course_user_id)
+            Quiz_result::where('course_user_id',$course_user_id)
                 ->where('quiz_id',$request->input('quiz_id'))
                 ->where('id','!=',$result->id)
                 ->update(['active' => 0]);
@@ -1856,7 +1855,7 @@ class SfCourseController extends Controller
             $courseStatus = false;
             foreach ($quizzes as $item){
                 //get each quiz_attempt
-                $quiz_attempt = Quiz_result::where('user_id',$user_id)
+                $quiz_attempt = Quiz_result::where('course_user_id',$course_user_id)
                     ->where('quiz_id',$item->id)
                     ->where('active',1)
                     ->count();
