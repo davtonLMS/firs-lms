@@ -4,34 +4,10 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
-use App\Import\ExcelImport;
 
-use App\Jobs\AssignDepartmentCoursesToStaff;
-use App\Jobs\DeleteDepartmentCourses;
-use App\Jobs\DisableAssignedGroupCourses;
-use App\Jobs\DisableAssignedUserDepartmentCourses;
-use App\Jobs\EnableAssignedGroupCourses;
-use App\Jobs\SendEmail;
-
-//use App\Models\Company_staff;
 use App\Models\Certificate_user;
-use App\Models\Course;
-use App\Models\Course_company;
-use App\Models\Course_group;
-use App\Models\Department;
-use App\Models\Emailcontent;
-use App\Models\Gender;
-use App\Models\Group;
-use App\Models\Group_Staff;
-use App\Models\Mail;
-use App\Models\Role;
-use App\Models\Status;
-use App\User;
-use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
-use Maatwebsite\Excel\Facades\Excel;
 
 class HrCertificateController extends Controller
 {
@@ -48,10 +24,13 @@ class HrCertificateController extends Controller
         $this->data['t'] = setRow($this->page_count);
         $this->data['pagename'] = 'certificate';
     }
+
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @param Request $request
+     * @return Renderable
+     * @throws PageException
      */
     public function index(Request $request)
     {

@@ -4,38 +4,13 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
-use App\Import\ExcelImport;
 
-use App\Jobs\AssignDepartmentCoursesToStaff;
-use App\Jobs\DeleteDepartmentCourses;
-use App\Jobs\DisableAssignedGroupCourses;
-use App\Jobs\DisableAssignedUserDepartmentCourses;
-use App\Jobs\EnableAssignedGroupCourses;
-use App\Jobs\SendEmail;
-
-//use App\Models\Company_staff;
-use App\Models\Company;
-use App\Models\Course;
 use App\Models\Course_company;
-use App\Models\Course_group;
-use App\Models\Department;
 use App\Models\Division;
-use App\Models\Email_notification;
-use App\Models\Emailcontent;
-use App\Models\Gender;
-use App\Models\Group;
-use App\Models\Group_staff;
-use App\Models\Mail;
-use App\Models\Role;
-use App\Models\Status;
-use App\Models\Subsidiary;
 use App\User;
-use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Maatwebsite\Excel\Facades\Excel;
 
 class HrDivisionController extends Controller
 {
@@ -56,14 +31,14 @@ class HrDivisionController extends Controller
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @param Request $request
+     * @return Renderable
      * @throws PageException
      */
     public function division(Request $request)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-//            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)->get();
             $this->data['department_page'] = 'yes';
             $this->data['pagename'] = 'division';
 

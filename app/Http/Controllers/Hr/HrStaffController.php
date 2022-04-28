@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Hr;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
-use App\Import\ExcelImport;
 
+use App\Jobs\AssignCoursesToDepartment;
 use App\Jobs\AssignDepartmentCoursesToStaff;
 use App\Jobs\DeleteDepartmentCourses;
 use App\Jobs\DisableAssignedGroupCourses;
@@ -13,13 +13,10 @@ use App\Jobs\DisableAssignedUserDepartmentCourses;
 use App\Jobs\EnableAssignedGroupCourses;
 use App\Jobs\SendEmail;
 
-//use App\Models\Company_staff;
-use App\Models\Company;
-use App\Models\Course;
 use App\Models\Course_company;
+use App\Models\Course_department;
 use App\Models\Course_group;
 use App\Models\Department;
-use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
@@ -28,16 +25,14 @@ use App\Models\Group_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
-use App\Models\Subsidiary;
 use App\Models\UploadStaff;
 use App\User;
-use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
-use Maatwebsite\Excel\Facades\Excel;
 
 class HrStaffController extends Controller
 {
@@ -54,10 +49,13 @@ class HrStaffController extends Controller
         $this->data['t'] = setRow($this->page_count);
         $this->data['pagename'] = 'staff';
     }
+
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @param Request $request
+     * @return Renderable
+     * @throws PageException
      */
     public function index(Request $request)
     {
@@ -897,25 +895,51 @@ class HrStaffController extends Controller
                 ->where('course_id',$course_id)
                 ->first();
 
-                if(!is_object($is_exist))
-                {
-                    $course_group = new Course_group();
-                    $course_group->company_id = $company->id;
-                    $course_group->group_id = $group_id;
-                    $course_group->course_id = $course_id;
-                    $course_group->save();
+            if(!is_object($is_exist))
+            {
+                $course_group = new Course_group();
+                $course_group->company_id = $company->id;
+                $course_group->group_id = $group_id;
+                $course_group->course_id = $course_id;
+                $course_group->save();
 
-                    if($course_group){
-                        session(['success'=>'Course assigned to group!']);
-                    } else {
-                        session(['error'=>'Unable to assign course!']);
-                    }
-
+                if($course_group){
+                    session(['success'=>'Course assigned to group!']);
                 } else {
-                    session(['error'=>'Course assigned already!']);
+                    session(['error'=>'Unable to assign course!']);
                 }
 
+            } else {
+                session(['error'=>'Course assigned already!']);
+            }
+
             return back();
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function assignCourseToDepartment(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $course_id = $request->input('course_id');
+            $department_id = $request->input('ass_dept_id');
+
+            $course_department = new Course_department();
+            $course_department->company_id = $company->id;
+            $course_department->course_id = $course_id;
+            $course_department->department_id = $department_id;
+            $course_department->save();
+
+            AssignCoursesToDepartment::dispatch($course_department);
+
+
+            return back()->with('success','Course assigned to department successfully!');
 
         } catch (\Exception $e){
             throw new PageException($e);

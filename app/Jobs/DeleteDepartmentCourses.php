@@ -2,13 +2,10 @@
 
 namespace App\Jobs;
 
-use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_department;
 use App\Models\Course_user;
 use App\Models\Department;
-use App\Models\Status;
-use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -42,8 +39,7 @@ class DeleteDepartmentCourses implements ShouldQueue
         $type_id = Course_assignment_type::getId('department');
 
         //delete all courses from department
-        Course_department::where('department_id', $department->id)
-            ->delete();
+        Course_department::where('department_id', $department->id)->delete();
 
         //delete all courses from department assigned to users
         Course_user::where('department_id',$department->id)

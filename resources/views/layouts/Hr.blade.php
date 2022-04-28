@@ -976,6 +976,16 @@
             });
 
 
+
+            $('.assignToDepartment').click(function() {
+                var id = $(this).attr("data-id");
+
+                $('#ass_dept_id').val(id);
+
+                $('#editWebinar').modal('show');
+            });
+
+
             $('.chat-conversation').hide();
 
             function formatRepo (repo) {
@@ -1277,6 +1287,7 @@
                 templateSelection: formatRepoSelection
 
             })
+
             $('.select-cat').select2({
                 placeholder: "Select Categories",
                 dropdownParent: $("#create-webinar"),

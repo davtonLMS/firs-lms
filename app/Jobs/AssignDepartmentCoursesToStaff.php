@@ -4,9 +4,7 @@ namespace App\Jobs;
 
 use App\Models\Course_assignment_type;
 use App\Models\Course_department;
-use App\Models\Course_group;
 use App\Models\Course_user;
-use App\Models\Department;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -38,7 +36,6 @@ class AssignDepartmentCoursesToStaff implements ShouldQueue
     public function handle()
     {
         $user = $this->user;
-//        $user = User::find($group_staff->user_id);
         //get department courses
         $courses = Course_department::where('department_id',$user->department_id)->get();
 

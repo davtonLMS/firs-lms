@@ -3,13 +3,9 @@
 namespace App\Jobs;
 
 use App\Models\Course_assignment_type;
-use App\Models\Course_department;
 use App\Models\Course_group;
 use App\Models\Course_user;
 use App\Models\Group;
-use App\Models\Group_staff;
-use App\Models\Status;
-use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
