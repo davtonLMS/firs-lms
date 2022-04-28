@@ -166,4 +166,42 @@
         </div>
     </div>
     <!-- Department Modal End -->
+
+
+
+    <!-- Assign Course to Department -->
+    <div class="modal fade" id="assign_course_to_staff_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Assign Course to Department</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('hr/assigncourse/department') }}" method="post">
+                        @csrf
+                        <div class="form-row">
+                            <div class="form-group col-lg-9">
+                                <input type="" >
+                                <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
+                                    <option value="">Select Course</option>
+                                    @foreach($company_courses as $coc)
+                                        <option value="{{ $coc->course_id }}">{{ $coc->course->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="form-group col-lg-3">
+                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Assign</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Assign Course to Learning Group Modal End -->
 @endsection
