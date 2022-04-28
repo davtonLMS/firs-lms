@@ -1717,7 +1717,7 @@ class SfCourseController extends Controller
             $this->data['url'] = 'sf/course/play/'.$course->slug;
 
             if($quiz_attempt == $course->quiz_attempt){
-                return redirect('sf/course/play/'.$course->slug)->with('success','Quiz attempt reached');
+                return back()->with('success','Quiz attempt reached');
             }
 
             //get quiz
