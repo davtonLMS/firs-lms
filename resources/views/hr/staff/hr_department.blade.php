@@ -186,7 +186,7 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
-                                <input type="" >
+                                <input type="hidden" id="ass_dept_id" name="ass_dept_id" >
                                 <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
                                     <option value="">Select Course</option>
                                     @foreach($company_courses as $coc)
