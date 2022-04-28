@@ -52,10 +52,12 @@ class HrDivisionController extends Controller
         $this->data['t'] = setRow($this->page_count);
         $this->data['pagename'] = 'staff';
     }
+
     /**
      * Show the application dashboard.
      *
      * @return \Illuminate\Contracts\Support\Renderable
+     * @throws PageException
      */
     public function division(Request $request)
     {
@@ -109,6 +111,11 @@ class HrDivisionController extends Controller
 
 
             }
+
+            $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+                ->has('course')
+                ->has('company')
+                ->get();
 
             return view('hr.staff.hr_division')->with($this->data);
         } catch (\Exception $e){

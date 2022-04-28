@@ -612,6 +612,11 @@ class HrStaffController extends Controller
 
             }
 
+            $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+                ->has('course')
+                ->has('company')
+                ->get();
+
             return view('hr.staff.hr_department')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
