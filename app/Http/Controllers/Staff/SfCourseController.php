@@ -80,6 +80,7 @@ class SfCourseController extends Controller
 
             $uncompletedID = Status::getId('uncompleted');
             $completedID = Status::getId('completed');
+            $inProgressID = Status::getId('in-progress');
             $requestedID = CourseMode::getId('requested');
 
             $this->data['company'] = $company = $request->tenant;
@@ -105,6 +106,7 @@ class SfCourseController extends Controller
                 })
                 ->where('status_id','!=',$uncompletedID)
                 ->where('status_id','!=',$completedID)
+                ->where('status_id','!=',$inProgressID)
                 ->orderBy('id','desc')
                 ->whereNull('visible')
                 ->get();
