@@ -185,13 +185,16 @@ class HrSubsidiaryController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
-                $user_id = $request->input('user_id');
+                $user_ids = $request->input('user_id');
 
-                $user = User::find($user_id);
-                $user->subsidiary_id = $subsidiary_id;
-                $user->save();
+                foreach ($user_ids as $user_id){
+                    $user = User::find($user_id);
+                    $user->subsidiary_id = $subsidiary_id;
+                    $user->save();
+                }
 
-                if($user)
+
+                if(count($user_ids) > 0)
                 {
                     //assign department courses to staff
 //                    AssignDepartmentCoursesToStaff::dispatch($user);
