@@ -1717,7 +1717,7 @@ class SfCourseController extends Controller
 //            $this->data['url'] = 'sf/course/play/'.$course->slug;url()->previous();
             $this->data['url'] = url()->previous();
 
-            dd($this->data['url']);
+//            dd($this->data['url']);
 
             if($quiz_attempt == $course->quiz_attempt){
                 return back()->with('success','Quiz attempt reached');
