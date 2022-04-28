@@ -99,7 +99,6 @@ class SfCourseController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
-//                ->where('course_assignment_type_id','!=',$self_enrolled_id)
                 ->where(function($query) {
                     $query->where('course_mode_id',NULL)
                         ->orWhere('course_mode_id','!=',CourseMode::getId('requested'));
@@ -126,15 +125,12 @@ class SfCourseController extends Controller
                 ->with('course')
                 ->whereNull('visible')
                 ->whereNull('status_id')
-//                ->where('status_id','!=',$uncompletedID)
-//                ->where('status_id','!=',$completedID)
                 ->where('course_assignment_type_id',$self_enrolled_id)
                 ->get();
 
 
             $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
-//                ->whereNull('visible')
                 ->orderBy('id','desc')
                 ->where('status_id',Status::getId('completed','course'))
                 ->paginate($this->page_count);
@@ -142,7 +138,6 @@ class SfCourseController extends Controller
 
             $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
-//                ->whereNull('visible')
                 ->where('status_id',Status::getId('uncompleted','course'))
                 ->paginate($this->page_count);
 
@@ -219,7 +214,7 @@ class SfCourseController extends Controller
         }
     }
 
-    public function takeCourse(Request $request, $slug)
+    public function takeCourse(Request $request, $course_user_id, $slug)
     {
         try {
 
@@ -268,10 +263,7 @@ class SfCourseController extends Controller
                 ->where('course_id',$course->id)
                 ->count();
 
-            $course_user = Course_user::where('course_id',$course->id)
-                ->where('user_id',Auth::id())
-                ->orderBy('id', 'desc')
-                ->first();
+            $course_user = Course_user::where('id',$course_user_id)->first();
 
             if(is_object($course_user)) {
                 $this->data['course_user_id'] = $course_user->id;
