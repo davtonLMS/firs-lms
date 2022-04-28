@@ -982,7 +982,7 @@
 
                 $('#ass_dept_id').val(id);
 
-                $('#editWebinar').modal('show');
+                // $('#editWebinar').modal('show');
             });
 
 
