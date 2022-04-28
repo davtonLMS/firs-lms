@@ -37,9 +37,21 @@ class GeneralMail extends Mailable
                 ->subject($this->data['subject'])
                 ->with([ 'msg' => $this->data['msg']]);
         } else {
-            return $this->view($this->data['template'])
-                ->subject($this->data['subject'])
-                ->with([ 'msg' => $this->data['msg']]);
+            if(isset($this->data['company'])){
+                return $this->view($this->data['template'])
+                    ->from('info@davton.com')
+                    ->subject($this->data['subject'])
+                    ->with([ 'msg' => $this->data['msg']]);
+            } else {
+                return $this->view($this->data['template'])
+                    ->subject($this->data['subject'])
+                    ->with([ 'msg' => $this->data['msg']]);
+            }
+
+
+
+//            return $this->from('example@example.com', 'Example')
+//                ->view('emails.orders.shipped');
         }
 
     }

@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Models\Email_notification;
 use App\Models\Email_notification_user;
 use Illuminate\Bus\Queueable;
+use Illuminate\Http\Request;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -38,13 +39,23 @@ class SendEmail implements ShouldQueue
     /**
      * Execute the job.
      *
+     * @param Request $request
      * @return void
      */
-    public function handle()
+    public function handle(Request $request)
     {
+
+        $company = $request->tenant;
+
+
+
         $mailer = Mailer::find($this->mail->id);
+
         $emaildata['subject'] = $mailer->subject;
+
         $emaildata['msg'] = $mailer->content;
+
+        $emaildata['company'] = $company->domain;
 
         $emaildata['template'] = "emails.default";
         if($mailer->template != ""){
