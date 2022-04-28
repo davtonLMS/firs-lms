@@ -1714,6 +1714,7 @@ class SfCourseController extends Controller
             $this->data['allowed_quiz_attempt'] = $course->quiz_attempt;
             $this->data['quiz_attempt'] = $quiz_attempt;
             $this->data['passmark']     = $course->passmark;
+            $this->data['course_user_id']     = $course_user_id;
 
 //            $this->data['url'] = 'sf/course/play/'.$course->slug;url()->previous();
             $this->data['url'] = url()->previous();
@@ -1787,6 +1788,7 @@ class SfCourseController extends Controller
             $course_id = $request->input('course_id');
             $allowed_attempt = $request->input('allowed_attempt');
             $passmark = $request->input('passmark');
+            $course_user_id = $request->input('course_user_id');
             $user_id = $request->input('user_id');
             $quiz_id = $request->input('quiz_id');
             $user = User::find($user_id);
@@ -1796,9 +1798,7 @@ class SfCourseController extends Controller
                 ->where('quiz_id',$quiz_id)
                 ->count();
 
-            $course_user = Course_user::where('course_id',$course_id)
-                ->where('user_id',$user_id)
-                ->first();
+            $course_user = Course_user::where('id',$course_user_id)->first();
 
             if($currentQuizAttempt == 0)
             {
@@ -1822,6 +1822,7 @@ class SfCourseController extends Controller
 
             $result->quiz_id = $request->input('quiz_id');
             $result->course_id = $course_id;
+            $result->course_user_id = $course_user_id;
             $result->module_id = $request->input('module_id');
             $result->topic_id = $request->input('topic_id');
             $result->company_id = $user->company_id;
@@ -1837,13 +1838,14 @@ class SfCourseController extends Controller
 
             //update previous quiz attempt active field to 0
             Quiz_result::where('user_id',$user_id)
+                ->where('course_user_id',$course_user_id)
                 ->where('quiz_id',$request->input('quiz_id'))
                 ->where('id','!=',$result->id)
                 ->update(['active' => 0]);
 
 
             //check if quiz_attempt is equal to allowed_attempt
-            $userAttempt = Quiz_result::where('user_id',$user_id)->where('quiz_id',$quiz_id)->count();
+            $userAttempt = Quiz_result::where('course_user_id',$course_user_id)->where('quiz_id',$quiz_id)->count();
             if(($userAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
                 return response()->json(array('status'=>true), 200);
             }

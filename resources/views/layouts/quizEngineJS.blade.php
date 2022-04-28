@@ -16,6 +16,7 @@
     var questions = JSON.parse('<?php echo json_encode($script, true); ?>');
 
 var course_id = '<?php echo $course_id; ?>';
+var course_user_id = '<?php echo $course_user_id; ?>';
 var module_id = '<?php echo $module_id; ?>';
 var topic_id = '<?php echo $topic_id; ?>';
 var quiz_id = '<?php echo $quiz_id; ?>';
@@ -244,6 +245,7 @@ var timer;
                 "wrong": wrong,
                 "user_id": user_id,
                 "course_id": course_id,
+                "course_user_id": course_user_id,
                 "allowed_attempt": allowedAttempt,
                 "passmark": passmark,
                 "module_id": module_id,
