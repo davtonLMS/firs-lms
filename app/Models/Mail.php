@@ -22,4 +22,9 @@ class Mail extends Model implements Auditable {
         return $this->belongsTo('App\Models\Mailertype','mailertype_id');
     }
 
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
+
 }

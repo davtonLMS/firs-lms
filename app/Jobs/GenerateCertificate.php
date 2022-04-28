@@ -57,6 +57,7 @@ class GenerateCertificate implements ShouldQueue
         $mail = new Mail;
         $mail->subject = 'Certificate of Completion';
         $mail->to = $user->email;
+        $mail->company_id = $company->id;
         $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
         $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
         $message .= "Course: ".$course->name." <br>";

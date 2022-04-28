@@ -211,6 +211,7 @@ class RegisterController extends Controller
             $mail = new Mail;
             $mail->subject = 'Welcome to '.getConfig('app.name');
             $mail->to = $data['email'];
+            $mail->company_id = $company->id;
             $mail->template = 'signup';
             $verify_link = url('email/verify',$verify_token);
             $user_name =  $data['name'];

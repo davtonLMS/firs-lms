@@ -80,6 +80,7 @@ class AssignCoursesToDepartment implements ShouldQueue
             $mail = new Mail;
             $mail->subject = 'Course Department Assignment';
             $mail->to = $user->email;
+            $mail->company_id = $course_department->company->id;
             $mail->user_id = $user->id;
             $mail->email_notification_id = $email_notification_id;
 

@@ -842,6 +842,7 @@ class PaymentControllers extends Controller
         $mail->subject = 'New Subscription';
         $mail->to = $user->email;
         $mail->content =  $msg;
+        $mail->company_id = $company->id;
         $mail->save();
         SendEmail::dispatch($mail);
 
@@ -861,6 +862,7 @@ class PaymentControllers extends Controller
         $mail->subject = 'New Subscription';
         $mail->to = Setting::getValue('admin_email');
         $mail->content =  $msg;
+        $mail->company_id = $company->id;
         $mail->save();
         SendEmail::dispatch($mail);
 
@@ -890,6 +892,7 @@ class PaymentControllers extends Controller
         $mail->subject = 'Free Subscription';
         $mail->to = Setting::getValue('admin_email');
         $mail->content =  $msg;
+        $mail->company_id = $company->id;
         $mail->save();
         SendEmail::dispatch($mail);
 

@@ -1682,6 +1682,7 @@ class HrCourseController extends Controller
                     $mail->subject = 'Course Assignment';
                     $mail->to = $staff->email;
                     $mail->user_id = $staff->id;
+                    $mail->company_id = $company->id;
                     $mail->email_notification_id = $email_notification_id;
                     $user_name =  $staff->firstname.' '.$staff->lastname;
 
@@ -1768,6 +1769,7 @@ class HrCourseController extends Controller
                 $mail->subject = 'Course Re-Assignment';
                 $mail->to = $staff->email;
                 $mail->user_id = $staff->id;
+                $mail->company_id = $company->id;
                 $mail->email_notification_id = $email_notification_id;
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
@@ -1908,6 +1910,7 @@ class HrCourseController extends Controller
             $mailer->subject = 'Course Request: Approved';
             $mailer->to = $course_request->user->email;
             $mailer->content = $emailContent;
+            $mail->company_id = $company->id;
             $mailer->save();
             SendEmail::dispatch($mailer);
 
@@ -1951,6 +1954,7 @@ class HrCourseController extends Controller
             $mailer->subject = 'Course Request: Declined';
             $mailer->to = $course_request->user->email;
             $mailer->content = $emailContent;
+            $mail->company_id = $company->id;
             $mailer->save();
             SendEmail::dispatch($mailer);
 
@@ -2073,6 +2077,7 @@ class HrCourseController extends Controller
                         $mail->subject = 'Course Assignment';
                         $mail->to = $item->email;
                         $mail->user_id = $item->id;
+                        $mail->company_id = $company->id;
                         $mail->email_notification_id = $email_notification_id;
                         $user_name =  $item->firstname.' '.$item->lastname;
 
@@ -2246,6 +2251,7 @@ class HrCourseController extends Controller
                                 $mail = new Mail;
                                 $mail->subject = 'Learning Path Course Assignment';
                                 $mail->to = $userStaff->email;
+                                $mail->company_id = $company->id;
                                 $mail->user_id = $userStaff->id;
                                 $mail->email_notification_id = $email_notification_id;
                                 $user_name =  $userStaff->firstname.' '.$userStaff->lastname;
@@ -2392,6 +2398,7 @@ class HrCourseController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Learning Path Assignment';
                 $mail->to = $staff->email;
+                $mail->company_id = $company->id;
                 $mail->user_id = $staff->id;
                 $mail->email_notification_id = $email_notification_id;
                 $user_name =  $staff->firstname.' '.$staff->lastname;

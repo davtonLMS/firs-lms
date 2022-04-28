@@ -161,6 +161,7 @@ class WebinarController extends Controller
 
             $slug = Str::slug($request->input('name'));
             $medium = $request->input('medium');
+            $company = $request->tenant;
 
             $category = Category::where('slug',$medium)->first();
 
@@ -250,6 +251,7 @@ class WebinarController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';
                         $mail->to = $item_hr->email;
+                        $mail->company_id = $company->id;
                         $mail->user_id = $item_hr->id;
                         $mail->email_notification_id = $email_notification_id;
                         $mail->content = $msg;

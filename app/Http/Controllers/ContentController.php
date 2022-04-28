@@ -190,7 +190,7 @@ class ContentController extends Controller
     {
         try
         {
-
+            $company = $request->tenant;
             if(isset($_POST) && !empty($_POST))
             {
 
@@ -210,6 +210,7 @@ class ContentController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Contact Us';
                 $mail->to = $admin;
+                $mail->company_id = $company->id;
 
                 $message = "Hello Admin,<br>";
                 $message .= "You have a new contact request, see details below...<br><br>";
@@ -240,7 +241,7 @@ class ContentController extends Controller
     {
         try
         {
-
+            $company = $request->tenant;
             $validator = Validator::make($request->all(), [
                 'g-recaptcha-response' => 'recaptcha',
             ]);
@@ -258,6 +259,7 @@ class ContentController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Callback Request';
                 $mail->to = $admin;
+                $mail->company_id = $company->id;
 
                 $message = "Hello Admin,<br>";
                 $message .= "You have a new callback request, see details below...<br><br>";
@@ -285,6 +287,7 @@ class ContentController extends Controller
         try
         {
             $this->data['contentpage'] = 'yes';
+            $company = $request->tenant;
 
             if(isset($_POST) && !empty($_POST))
             {
@@ -304,6 +307,7 @@ class ContentController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Course Development Request';
                 $mail->to = $admin;
+                $mail->company_id = $company->id;
 
                 $message = "Hello Admin,<br>";
                 $message .= "A company has just requested for course development, see details below...<br><br>";

@@ -377,6 +377,7 @@ class CommunityController extends Controller
 
     public function sendmessage(Request $request)
     {
+        $company = $request->tenant;
         $recipient_id = $request->input('recipient_id');
         //check if conversation exist
         $is_sent = Inbox::where(['recipient_id'=>$recipient_id,'sender_id'=>Auth::id()])
@@ -426,6 +427,7 @@ class CommunityController extends Controller
             $mailer = new Mailer;
             $mailer->subject = 'New Message on Alpherwoman';
             $mailer->to = $recipient->email;
+            $mailer->company_id = $company->id;
 
             $sender = Auth::user()->firstname.' '.Auth::user()->lastname;
 
@@ -447,6 +449,7 @@ class CommunityController extends Controller
 
     public function replymessage(Request $request)
     {
+        $company = $request->tenant;
         $recipient_id = $request->input('recipient_id');
         $msg_inbox = Inbox::where('thread',@$_GET['t'])->first();
 
@@ -469,8 +472,9 @@ class CommunityController extends Controller
             if($inbox){
                 //send email to user
                 $mailer = new Mailer;
-                $mailer->subject = 'New Message on Alpherwoman';
+                $mailer->subject = 'New Message';
                 $mailer->to = $recipient->email;
+                $mailer->company_id = $company->id;
 
                 $sender = Auth::user()->firstname.' '.Auth::user()->lastname;
 
@@ -590,8 +594,9 @@ class CommunityController extends Controller
                     if($inbox){
                         //send email to user
                         $mailer = new Mailer;
-                        $mailer->subject = 'New Message on Alpherwoman';
+                        $mailer->subject = 'New Message';
                         $mailer->to = $recip->email;
+//                        $mailer->company_id = $company->id;
                         $sender = Auth::user()->firstname.' '.Auth::user()->lastname;
                         $msg = "Hi ".$recip_name.", <br> You have a new message on alpherwoman from ".$sender;
                         $mailer->content = $msg;

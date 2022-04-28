@@ -1536,6 +1536,7 @@ class SfCourseController extends Controller
             $mail = new Mail;
             $mail->subject = 'Certificate of Completion';
             $mail->to = $user->email;
+            $mail->company_id = $company->id;
 
             $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
             $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
@@ -2024,6 +2025,7 @@ class SfCourseController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Course Request';
                 $mail->to = $email;
+                $mail->company_id = $company->id;
                 $mail->content = $msg;
                 $mail->save();
 

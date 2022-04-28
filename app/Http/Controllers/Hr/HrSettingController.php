@@ -354,6 +354,7 @@ class HrSettingController extends Controller
                      $mail = new Mail;
                      $mail->subject = 'Welcome to '.getConfig('app.name');
                      $mail->to = $user->email;
+                     $mail->company_id = $company->id;
 
                      $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
@@ -636,6 +637,7 @@ class HrSettingController extends Controller
                     $mail = new Mail;
                     $mail->subject = 'Course Development Request';
                     $mail->to = $admin;
+                    $mail->company_id = $company->id;
 
                     $message = "Hello Admin,<br>";
                     $message .= "A company has just requested for course development, see details below...<br><br>";

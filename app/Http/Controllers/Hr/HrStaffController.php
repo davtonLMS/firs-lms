@@ -250,6 +250,7 @@ class HrStaffController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Welcome to '.getConfig('app.name');
                 $mail->to = $email;
+                $mail->company_id = $company->id;
                 $user_name =  $user->firstname.' '.$user->lastname;
 
                 $url = 'https://' . $company->domain . '.' .config('app.domain');
@@ -343,6 +344,7 @@ class HrStaffController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Update Profile';
                 $mail->to = $email;
+                $mail->company_id = $company->id;
 
 
                 $content = 'Hello '.$user->firstname.' '.$user->lastname.',<br><br>';
@@ -816,6 +818,7 @@ class HrStaffController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'Learning Group';
                         $mail->to = $staff->email;
+                        $mail->company_id = $company->id;
                         $mail->user_id = $staff->email;
                         $mail->email_notification_id = $email_notification_id;
                         $user_name =  $staff->firstname.' '.$staff->lastname;

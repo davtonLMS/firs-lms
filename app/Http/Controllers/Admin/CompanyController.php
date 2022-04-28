@@ -166,6 +166,7 @@ class CompanyController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'Welcome to '.config('app.name');
                         $mail->to = $email;
+                        $mail->company_id = $company->id;
                         $mail->content = $msg;
                         $mail->save();
 
@@ -325,6 +326,7 @@ class CompanyController extends Controller
             $mail->subject = 'New Subscription';
             $mail->to = $company->email;
             $mail->content =  $msg;
+            $mail->company_id = $company->id;
             $mail->save();
             SendEmail::dispatch($mail);
 
@@ -344,6 +346,7 @@ class CompanyController extends Controller
             $mail->subject = 'New Subscription';
             $mail->to = Setting::getValue('admin_email');
             $mail->content =  $msg;
+            $mail->company_id = $company->id;
             $mail->save();
             SendEmail::dispatch($mail);
 
@@ -650,6 +653,7 @@ class CompanyController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Welcome to '.getConfig('app.name');
                 $mail->to = $email;
+                $mail->company_id = $company->id;
                 $user_name =  $user->firstname.' '.$user->lastname;
 
                 $url = 'http://' . $company->domain . '.' .config('app.domain');
@@ -745,6 +749,7 @@ class CompanyController extends Controller
                                         $mail = new Mail;
                                         $mail->subject = 'Welcome to '.getConfig('app.name');
                                         $mail->to = $email;
+                                        $mail->company_id = $company->id;
                                         $user_name =  $user->firstname.' '.$user->lastname;
                                         $url = 'http://' . $company->domain . '.' .config('app.domain');
                                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';

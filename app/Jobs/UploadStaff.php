@@ -166,6 +166,7 @@ class UploadStaff implements ShouldQueue
                             $mail = new Mail;
                             $mail->subject = 'Welcome to '.getConfig('app.name');
                             $mail->to = $email;
+                            $mail->company_id = $company_id;
                             $user_name =  $user->firstname.' '.$user->lastname;
                             $loginUrl = $url.'/login';
 

@@ -102,6 +102,7 @@ class NewWebinarNotification implements ShouldQueue
                 $mail->subject = 'New Webinar';
                 $mail->to = $staff->email;
                 $mail->user_id = $staff->id;
+                $mail->company_id = $company->id;
                 $mail->email_notification_id = $email_notification_id;
                 $mail->content = $msg;
                 $mail->save();
