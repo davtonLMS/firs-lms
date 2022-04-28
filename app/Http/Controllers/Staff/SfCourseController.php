@@ -1688,7 +1688,7 @@ class SfCourseController extends Controller
         }
     }
 
-    public function takeQuiz(Request $request,  $quiz_id, $slug )
+    public function takeQuiz(Request $request,  $quiz_id, $course_user_id, $slug )
     {
         try {
 
@@ -1707,6 +1707,7 @@ class SfCourseController extends Controller
 
             //get quiz attempt for user
             $quiz_attempt = Quiz_result::where('user_id',Auth::id())
+                ->where('course_user_id',$course_user_id)
                 ->where('quiz_id',$quiz->id)
                 ->count();
 

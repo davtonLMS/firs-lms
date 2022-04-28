@@ -18,6 +18,7 @@ class UpdateCourseUserTable extends Migration
             $table->date('start_date')->after('assigned_date')->nullable();
             $table->date('completed_date')->after('start_date')->nullable();
             $table->integer('progress_bar')->after('completed_date')->nullable();
+            $table->integer('course_user_id')->after('course_id');
         });
     }
 

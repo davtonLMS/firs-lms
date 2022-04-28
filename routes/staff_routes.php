@@ -42,7 +42,7 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
 
 
 
-    Route::get('sf/quiz/{id}/{slug}', [SfCourseController::class,'takeQuiz']);
+    Route::get('sf/quiz/{id}/{cid}/{slug}', [SfCourseController::class,'takeQuiz']);
 
     Route::get('sf/course/library', [SfCourseController::class,'library']);
     Route::get('sf/course/request/{id}', [SfCourseController::class,'requestCourse']);
