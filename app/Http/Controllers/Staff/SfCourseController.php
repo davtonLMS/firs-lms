@@ -1447,16 +1447,6 @@ class SfCourseController extends Controller
             $result->save();
 
 
-
-
-
-
-
-
-
-
-
-
             $course_user = Course_user::where('course_id', $course->id)
                 ->where('user_id',Auth::id())
                 ->first();
@@ -1515,7 +1505,6 @@ class SfCourseController extends Controller
 
             }
 
-            //check
             //generate certificate
             //get certificate type
             if(is_object($company->certificate)){
@@ -1690,9 +1679,6 @@ class SfCourseController extends Controller
             } else {
                 $certificate_type = Certificate::where('slug','default')->first();
             }
-//
-//            return view($certificate_type->path)->with($this->data);
-
 
 
             $certificate_path = $certificate_type->path;
