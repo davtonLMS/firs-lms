@@ -26,4 +26,8 @@ class Course_department extends Model implements Auditable {
         return $this->belongsTo('App\Models\Course');
     }
 
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
 }
