@@ -6,6 +6,8 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 
 use App\Jobs\AssignCoursesToDepartment;
+use App\Jobs\AssignCoursesToDivision;
+use App\Jobs\AssignCoursesToSubsidiary;
 use App\Jobs\AssignDepartmentCoursesToStaff;
 use App\Jobs\DeleteDepartmentCourses;
 use App\Jobs\DisableAssignedGroupCourses;
@@ -15,7 +17,9 @@ use App\Jobs\SendEmail;
 
 use App\Models\Course_company;
 use App\Models\Course_department;
+use App\Models\Course_division;
 use App\Models\Course_group;
+use App\Models\Course_subsidiary;
 use App\Models\Department;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
@@ -949,6 +953,59 @@ class HrStaffController extends Controller
         }
 
     }
+
+    public function assignCourseToSubsidiary(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $course_id = $request->input('course_id');
+            $subsidiary_id = $request->input('ass_dept_id');
+
+            $course_subsidiary = new Course_subsidiary();
+            $course_subsidiary->company_id = $company->id;
+            $course_subsidiary->course_id = $course_id;
+            $course_subsidiary->subsidiary_id = $subsidiary_id;
+            $course_subsidiary->save();
+
+            AssignCoursesToSubsidiary::dispatch($course_subsidiary);
+
+
+            return back()->with('success','Course assigned to subsidiary successfully!');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function assignCourseToDivision(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            //check if user is assigned
+            $course_id = $request->input('course_id');
+            $division_id = $request->input('ass_dept_id');
+
+            $course_division = new Course_division();
+            $course_division->company_id = $company->id;
+            $course_division->course_id = $course_id;
+            $course_division->division_id = $division_id;
+            $course_division->save();
+
+            AssignCoursesToDivision::dispatch($course_division);
+
+
+            return back()->with('success','Course assigned to division successfully!');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
 
     public function assignStaffGroupRaw(Request $request)
     {

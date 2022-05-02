@@ -203,5 +203,5 @@
             </div>
         </div>
     </div>
-    <!-- Assign Course to Learning Group Modal End -->
+    <!-- Assign Course to Department Modal End -->
 @endsection

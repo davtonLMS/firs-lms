@@ -92,7 +92,7 @@
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         <a class="dropdown-item font-12" href="{{ url('hr/division/staff/'.$dep->id) }}">View Staff</a>
-                                        <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff_group" data-id="{{ $dep->id }}">Assign Course</a>
+                                        <a class="dropdown-item font-12 assignToDivision" href="#" data-id="{{ $dep->id }}">Assign Course</a>
                                         <a class="dropdown-item font-12" href="{{ url('hr/division/delete/'.$dep->id) }}" onclick="return confirm('Are you sure')"> Delete</a>
                                     </div>
                                 </td>
@@ -174,7 +174,7 @@
     <!-- Department Modal End -->
 
     <!-- Assign Course to Division -->
-    <div class="modal fade" id="assign_course_to_staff_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal fade" id="assign_course_to_divs" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -190,6 +190,7 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
+                                <input type="hidden" id="ass_dept_id" name="ass_dept_id" value="" >
                                 <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
                                     <option value="">Select Course</option>
                                     @foreach($company_courses as $coc)
@@ -206,5 +207,5 @@
             </div>
         </div>
     </div>
-    <!-- Assign Course to Division End -->
+    <!-- Assign Course to Division Modal End -->
 @endsection

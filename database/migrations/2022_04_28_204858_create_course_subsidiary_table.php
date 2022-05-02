@@ -16,7 +16,7 @@ class CreateCourseSubsidiaryTable extends Migration
         Schema::create('course_subsidiary', function (Blueprint $table) {
             $table->id();
             $table->integer('company_id');
-            $table->integer('division_id');
+            $table->integer('subsidiary_id');
             $table->integer('course_id');
             $table->timestamps();
         });

@@ -277,6 +277,20 @@
             $('#assign_course_to_dept').modal('show');
         });
 
+        $('.assignToSubsidiary').click(function() {
+            var id = $(this).attr("data-id");
+
+            $('#ass_dept_id').val(id);
+            $('#assign_course_to_subs').modal('show');
+        });
+
+        $('.assignToDivision').click(function() {
+            var id = $(this).attr("data-id");
+
+            $('#ass_dept_id').val(id);
+            $('#assign_course_to_divs').modal('show');
+        });
+
     });
 </script>
 
