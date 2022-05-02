@@ -75,7 +75,7 @@ class AssignCoursesToDivision implements ShouldQueue
 
             //send email
             $mail = new Mail;
-            $mail->subject = 'Course Subsidiary Assignment';
+            $mail->subject = 'Course Division Assignment';
             $mail->to = $user->email;
             $mail->company_id = $course_division->company->id;
             $mail->user_id = $user->id;
