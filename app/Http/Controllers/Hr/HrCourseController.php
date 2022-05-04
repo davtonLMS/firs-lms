@@ -275,27 +275,12 @@ class HrCourseController extends Controller
 
     }
 
-    function deleteDir($path) {
-        return is_file($path) ?
-            @unlink($path) :
-            array_map(__FUNCTION__, glob($path.'/*')) == @rmdir($path);
-    }
-
     public function changeScormFile(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;
 
-//            $this->data['add_course'] = 'yes';
-
-//            $this->data['save_url'] = 'hr/course/addscorm';
-
-//            $this->data['scorm_type'] = Scorm_type::all();
             $this->data['course'] = $course = Course::find($course_id);
-//            $this->data['category'] = Category::where('group','course')
-//                ->where('company_id',$company->id)
-//                ->get();
-
 
 
             if(isset($_POST) && !empty($_POST))
@@ -310,12 +295,11 @@ class HrCourseController extends Controller
                     if ($request->file('zipfile')->isValid()) {
                         $deleteZipPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip';
                         $deleteFolderPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
-                        unlink($deleteZipPath);
-                        $this->deleteDir($deleteFolderPath);
-//                        dd($deleteFolderPath);
+//                        unlink($deleteZipPath);
+                        shell_exec("rm -rf '$deleteFolderPath'");
+
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
 
-//                        dd($request->file('zipfile'));
 
                         $zip = new ZipArchive;
                         $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
