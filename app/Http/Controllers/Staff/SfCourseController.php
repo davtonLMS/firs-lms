@@ -659,7 +659,7 @@ class SfCourseController extends Controller
 //        $filePath = $path.
 
 dd($url);
-        PDF::loadFile($url)->save($file_name);
+        PDF::loadFile($url)->setPaper('a4')->setOrientation('landscape')->setOption('margin-bottom', 0)->save($file_name);
         chmod($file_name,0777);
 
 
