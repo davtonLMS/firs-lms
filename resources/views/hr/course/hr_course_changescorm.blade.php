@@ -43,18 +43,16 @@
                                                     <input type="text" name="name" placeholder="Enter Course Title" class="form-control" value="{{ $course->name ?? '' }}" />
                                                 </div>
                                             </div>
-
                                         </div>
-                                    </div>
 
-                                    <div class="px-3 py-2">
+                                        <div class="px-3 py-2">
                                             <p class="weight-semi-bold">Set Course Parameters</p>
 
                                             <div class="form-check mt-1">
-                                              <label class="form-check-labels weight-semi-bold font-16" for="sendall">
-                                                  <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free">
-                                                  Enable Staff Self Enrollment
-                                              </label>
+                                                <label class="form-check-labels weight-semi-bold font-16" for="sendall">
+                                                    <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free">
+                                                    Enable Staff Self Enrollment
+                                                </label>
                                             </div>
 
                                             <div class="form-group ">
@@ -65,6 +63,9 @@
                                             </div>
 
                                         </div>
+                                    </div>
+
+
                                 </div>
 
                                 <div class="form-row mt-1 text-center">
