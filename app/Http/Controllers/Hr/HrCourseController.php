@@ -275,6 +275,73 @@ class HrCourseController extends Controller
 
     }
 
+    public function changeScormFile(Request $request, $course_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['add_course'] = 'yes';
+
+            $this->data['save_url'] = 'hr/course/addscorm';
+
+            $this->data['scorm_type'] = Scorm_type::all();
+            $this->data['course'] = $course = Course::find($course_id);
+            $this->data['category'] = Category::where('group','course')
+                ->where('company_id',$company->id)
+                ->get();
+
+
+
+            if(isset($_POST) && !empty($_POST))
+            {
+
+                $zippath = '';
+
+                $slug = Str::slug($course->name);
+
+
+                if ($request->hasFile('zipfile')) {
+
+                    if ($request->file('zipfile')->isValid()) {
+                        $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
+                        $course->zippath = 'scorm_zip/'.$zippath;
+
+                        $zip = new ZipArchive;
+                        $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                        chmod($zip_file,0777);
+                        $zip->open($zip_file);
+
+                        $xml_exist = false;
+                        for( $i = 0; $i < $zip->numFiles; $i++ ){
+                            $stat = $zip->statIndex( $i );
+                            if(basename( $stat['name']) == 'imsmanifest.xml')
+                            {
+                                $xml_exist = true;
+                            }
+                        }
+
+
+                        if ($xml_exist == false) {
+                            //delete zip folder
+                            unlink($zippath);
+                            return back()->with('error','zip file is not a valid scorm package');
+                        }
+                    }
+
+                }
+
+
+                return redirect('hr/courses')->with('success','scorm file is replaced successfully!');
+            }
+
+
+            return view('hr.course.hr_course_changescorm')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
     //post method
     public function addScorm(Request $request)
     {
