@@ -657,34 +657,19 @@ class SfCourseController extends Controller
         $url = $company->domain.'.'.config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
-//        $filePath = $path.
-
-//        dd($url);
         PDF::loadFile($url)->setPaper('a4')->setOrientation('landscape')->setOption('margin-bottom', 0)->download($file_name);
         chmod($file_name,0777);
+
+        dd($file_name);
 
 
         $headers = ['Content-Type: application/pdf'];
 
         if (file_exists($file_name)) {
-//            return \Response::download($file_name, 'plugin.jpg', $headers);
             return response()->download($file_name, $file_name, $headers);
         } else {
             echo('File not found.');
         }
-
-
-//        $certificate_user = new Certificate_user();
-//        $certificate_user->company_id = $company->id;
-//        $certificate_user->certificate_id = $certificate_type->id;
-//        $certificate_user->course_id = $course_user->course->id;
-//        $certificate_user->user_id = $course_user->user_id;
-//        $certificate_user->url = $url;
-//        $certificate_user->filename = $file_name;
-//        $certificate_user->path = $certificate_path;
-//        $certificate_user->save();
-
-//        GenerateCertificate::dispatch($certificate_user);
     }
 
     private function markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff, $course_user)
