@@ -36,7 +36,6 @@
                             <form action="" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row">
-                                    <div class="col-lg-6 my-2 border-right">
                                         <div class="px-3 py-2">
                                             <div class="form-row">
                                                 <div class="form-group col-lg-11">
@@ -69,11 +68,7 @@
                                                 <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 my-2">Save</button>
                                             </div>
                                         </div>
-                                    </div>
-
-
                                 </div>
-
                             </form>
                         </div>
                     </div>
