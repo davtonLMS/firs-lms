@@ -299,9 +299,8 @@ class HrCourseController extends Controller
 
                 $slug = Str::slug($course->name);
 
-
                 if ($request->hasFile('zipfile')) {
-
+                    dd($request->file('zipfile'));
                     if ($request->file('zipfile')->isValid()) {
                         unlink(public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip');
 
@@ -328,7 +327,6 @@ class HrCourseController extends Controller
                             return back()->with('error','zip file is not a valid scorm package');
                         }
                     }
-
                 }
 
 
