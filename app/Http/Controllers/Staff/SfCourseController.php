@@ -652,14 +652,14 @@ class SfCourseController extends Controller
         //check if file exists
         $path = base_path('public/certs/');
         $reference = $course_user->id.strtotime($course_user->created_at);
-        $file_name = $path.$reference.'kore.pdf';
-        $url = "http://testdavtonlms.davtonlms.tech/certview/".$course_user->id."?t=now";
+        $file_name = $path.$reference.'.pdf';
+        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
 //        $filePath = $path.
 
-//dd($url);
-        PDF::loadFile($url)->setPaper('a4')->setOrientation('landscape')->setOption('margin-bottom', 0)->save($file_name);
+//        dd($url);
+        PDF::loadFile($url)->setPaper('a4')->setOrientation('landscape')->setOption('margin-bottom', 0)->download($file_name);
         chmod($file_name,0777);
 
 
