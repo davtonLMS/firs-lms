@@ -300,16 +300,20 @@ class HrCourseController extends Controller
                 $slug = Str::slug($course->name);
 
                 if ($request->hasFile('zipfile')) {
-                    dd($request->file('zipfile'));
+
                     if ($request->file('zipfile')->isValid()) {
                         unlink(public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip');
 
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
 
+//                        dd($request->file('zipfile'));
+
                         $zip = new ZipArchive;
                         $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
                         chmod($zip_file,0777);
                         $zip->open($zip_file);
+
+                        dd($zip);
 
                         $xml_exist = false;
                         for( $i = 0; $i < $zip->numFiles; $i++ ){
