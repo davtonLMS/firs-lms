@@ -36,39 +36,24 @@
                             <form action="" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row">
-                                        <div class="px-3 py-2">
-                                            <div class="form-row">
-                                                <div class="form-group col-lg-11">
-                                                    <input type="text" name="name" placeholder="Enter Course Title" class="form-control" value="{{ $course->name ?? '' }}" />
-                                                </div>
-                                            </div>
-                                        </div>
+                                    <div class="form-group col-lg-11">
+                                        <input type="text" name="name" placeholder="Enter Course Title" class="form-control" value="{{ $course->name ?? '' }}" />
+                                    </div>
+                                </div>
 
-                                        <div class="px-3 py-2">
-                                            <p class="weight-semi-bold">Set Course Parameters</p>
 
-                                            <div class="form-check mt-1">
-                                                <label class="form-check-labels weight-semi-bold font-16" for="sendall">
-                                                    <input class="form-check-inputs views form-check" type="checkbox" name="staff_enrollment" value="1" id="free">
-                                                    Enable Staff Self Enrollment
-                                                </label>
-                                            </div>
+                                <div class="form-group ">
+                                    <label for="file-upload" class="custom-file-upload font-13">
+                                        Browse File (Zip Only)
+                                    </label>
+                                    <input name="zipfile" class="form-control" type="file" accept=".zip" required="">
+                                </div>
 
-                                            <div class="form-group ">
-                                                <label for="file-upload" class="custom-file-upload font-13">
-                                                    Browse File (Zip Only)
-                                                </label>
-                                                <input name="zipfile" class="form-control" type="file" accept=".zip" required="">
-                                            </div>
-
-                                        </div>
-
-                                        <div class="form-group col-lg-8 mx-auto">
+                                <div class="form-group col-lg-8 mx-auto">
                                             <div class="px-3 py-2">
                                                 <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 my-2">Save</button>
                                             </div>
                                         </div>
-                                </div>
                             </form>
                         </div>
                     </div>
