@@ -159,6 +159,14 @@
                                                     @if(is_object($cou->course))
                                                         @if(!is_null($cou->course->company_id))
                                                             <a href="{{ url('hr/course/edit/'.$cou->course_id) }}" class="dropdown-item font-12">Edit Detail</a>
+
+                                                            @if(is_object($cou->course->type))
+                                                                @if($cou->course->type->slug == 'scorm')
+                                                                    <a class="dropdown-item font-12" href="{{ url('hr/course/changescormfile/'.$cou->course_id) }}">Change Scorm File</a>
+                                                                @endif
+                                                            @endif
+
+
                                                         @endif
                                                     @endif
 

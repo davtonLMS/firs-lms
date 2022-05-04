@@ -65,11 +65,11 @@ class HrCourseController extends Controller
     }
 
 
-
     /**
      * Show the application dashboard.
      *
      * @return \Illuminate\Contracts\Support\Renderable
+     * @throws PageException
      */
     public function index(Request $request)
     {
