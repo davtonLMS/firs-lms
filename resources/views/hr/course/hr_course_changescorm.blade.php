@@ -47,8 +47,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-5 my-2">
-                                        <div class="px-3 py-2">
+                                    <div class="px-3 py-2">
                                             <p class="weight-semi-bold">Set Course Parameters</p>
 
                                             <div class="form-check mt-1">
@@ -66,7 +65,6 @@
                                             </div>
 
                                         </div>
-                                    </div>
                                 </div>
 
                                 <div class="form-row mt-1 text-center">
