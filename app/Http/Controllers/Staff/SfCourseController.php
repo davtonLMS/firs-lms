@@ -652,7 +652,7 @@ class SfCourseController extends Controller
         $company = $course_user->company;
         //check if file exists
         $path = base_path('public/certs/');
-        $reference = 'koriz';
+        $reference = 'korede';
         $file_name = $path.$reference.'.pdf';
         $url = $company->domain.'.'.config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
