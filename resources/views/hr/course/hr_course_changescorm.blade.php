@@ -49,11 +49,9 @@
                                     <input name="zipfile" class="form-control" type="file" accept=".zip" required="">
                                 </div>
 
-                                <div class="form-group col-lg-8 mx-auto">
-                                            <div class="px-3 py-2">
-                                                <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 my-2">Save</button>
-                                            </div>
-                                        </div>
+                                <div class="form-group">
+                                        <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 my-2">Save</button>
+                                </div>
                             </form>
                         </div>
                     </div>
