@@ -644,12 +644,12 @@ class SfCourseController extends Controller
     public function generatePdfCertificate(Request $request, $course_user_id)
     {
         //get certificate type
-        $company = $request->tenant;
+//        $company = $request->tenant;
         $certificate_type = Certificate::where('id',1)->first();
 
         $course_user = Course_user::find($course_user_id);
 
-
+        $company = $course_user->company;
         //check if file exists
         $path = base_path('public/certs/');
         $reference = $course_user->id.strtotime($course_user->created_at);
