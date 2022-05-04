@@ -297,7 +297,6 @@ class HrCourseController extends Controller
                         $deleteFolderPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
                         shell_exec("rm -rf '$deleteZipPath'");
                         shell_exec("rm -rf '$deleteFolderPath'");
-                        dd('yes');
 
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
 
