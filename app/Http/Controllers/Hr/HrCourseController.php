@@ -303,8 +303,9 @@ class HrCourseController extends Controller
                 if ($request->hasFile('zipfile')) {
 
                     if ($request->file('zipfile')->isValid()) {
+                        unlink(public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip');
+
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
-                        $course->zippath = 'scorm_zip/'.$zippath;
 
                         $zip = new ZipArchive;
                         $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
