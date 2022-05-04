@@ -641,6 +641,51 @@ class SfCourseController extends Controller
         }
     }
 
+    public function generatePdfCertificate(Request $request, $course_user_id)
+    {
+        //get certificate type
+        $certificate_type = Certificate::where('id',1)->first();
+
+        $course_user = Course_user::find($course_user_id);
+
+
+        //check if file exists
+        $path = base_path('public/certs/');
+        $reference = $course_user->id.strtotime($course_user->created_at);
+        $file_name = $path.$reference.'.pdf';
+        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
+        $certificate_path = 'certs/'.$reference.'.pdf';
+
+//        $filePath = $path.
+
+
+        PDF::loadFile($url)->save($file_name);
+        chmod($file_name,0777);
+
+
+        $headers = ['Content-Type: application/pdf'];
+
+        if (file_exists($file_name)) {
+//            return \Response::download($file_name, 'plugin.jpg', $headers);
+            return response()->download($file_name, $file_name, $headers);
+        } else {
+            echo('File not found.');
+        }
+
+
+//        $certificate_user = new Certificate_user();
+//        $certificate_user->company_id = $company->id;
+//        $certificate_user->certificate_id = $certificate_type->id;
+//        $certificate_user->course_id = $course_user->course->id;
+//        $certificate_user->user_id = $course_user->user_id;
+//        $certificate_user->url = $url;
+//        $certificate_user->filename = $file_name;
+//        $certificate_user->path = $certificate_path;
+//        $certificate_user->save();
+
+//        GenerateCertificate::dispatch($certificate_user);
+    }
+
     private function markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff, $course_user)
     {
         //get course assigned date
