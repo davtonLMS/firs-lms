@@ -280,15 +280,15 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['add_course'] = 'yes';
+//            $this->data['add_course'] = 'yes';
 
-            $this->data['save_url'] = 'hr/course/addscorm';
+//            $this->data['save_url'] = 'hr/course/addscorm';
 
-            $this->data['scorm_type'] = Scorm_type::all();
+//            $this->data['scorm_type'] = Scorm_type::all();
             $this->data['course'] = $course = Course::find($course_id);
-            $this->data['category'] = Category::where('group','course')
-                ->where('company_id',$company->id)
-                ->get();
+//            $this->data['category'] = Category::where('group','course')
+//                ->where('company_id',$company->id)
+//                ->get();
 
 
 

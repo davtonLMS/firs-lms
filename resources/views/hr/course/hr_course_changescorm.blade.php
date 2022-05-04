@@ -27,7 +27,7 @@
                 <div class="card--dashboard">
                     <div class="d-flex border-bottom px-lg-4 px-1">
                         <div class="col">
-                            <p class="my-2 text-uppercase text-green">Create Course</p>
+                            <p class="my-2 text-uppercase text-green">Change Scorm File</p>
                         </div>
                     </div>
 
