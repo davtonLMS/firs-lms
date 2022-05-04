@@ -660,9 +660,6 @@ class SfCourseController extends Controller
         PDF::loadFile($url)->setPaper('a4')->setOrientation('landscape')->setOption('margin-bottom', 0)->inline($file_name);
         chmod($file_name,0777);
 
-        dd($file_name);
-
-
         $headers = ['Content-Type: application/pdf'];
 
         if (file_exists($file_name)) {
