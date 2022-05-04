@@ -652,7 +652,7 @@ class SfCourseController extends Controller
         //check if file exists
         $path = base_path('public/certs/');
         $reference = $course_user->id.strtotime($course_user->created_at);
-        $file_name = $path.$reference.'.pdf';
+        $file_name = $path.$reference.'kore.pdf';
         $url = "http://testdavtonlms.davtonlms.tech/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
