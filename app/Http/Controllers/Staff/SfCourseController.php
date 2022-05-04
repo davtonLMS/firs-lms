@@ -652,13 +652,15 @@ class SfCourseController extends Controller
         $company = $course_user->company;
         //check if file exists
         $path = base_path('public/certs/');
-        $reference = $course_user->id.strtotime($course_user->created_at);
+        $reference = 'koredede';
         $file_name = $path.$reference.'.pdf';
         $url = $company->domain.'.'.config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
         PDF::loadFile($url)->setPaper('a4')->setOrientation('portrait')->setOption('margin-bottom', 0)->inline($file_name);
         chmod($file_name,0777);
+
+        dd($file_name);
 
 //        $headers = ['Content-Type: application/pdf'];
 //
