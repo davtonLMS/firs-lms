@@ -295,13 +295,13 @@ class HrCourseController extends Controller
                     if ($request->file('zipfile')->isValid()) {
                         $deleteZipPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip';
                         $deleteFolderPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
-//                        if(is_file($deleteZipPath)){
-//                            shell_exec("rm $deleteZipPath");
-//                        }
+                        if(is_file($deleteZipPath)){
+                            shell_exec("rm $deleteZipPath");
+                        }
 
-//                        if(is_dir($deleteFolderPath)){
-//                            shell_exec("rm -rf $deleteFolderPath");
-//                        }
+                        if(is_dir($deleteFolderPath)){
+                            shell_exec("rm -rf $deleteFolderPath");
+                        }
 
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
 
@@ -328,6 +328,20 @@ class HrCourseController extends Controller
                             unlink($deleteZipPath);
                             return back()->with('error','zip file is not a valid scorm package');
                         }
+
+
+
+
+
+                        $zip = new ZipArchive;
+                        $zip_file = public_path('scorm_zip').DIRECTORY_SEPARATOR.$zippath;
+                        if ($zip->open($zip_file) === TRUE) {
+                            $unzip_path = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
+                            $zip->extractTo($unzip_path);
+                            $zip->close();
+                        }
+
+
                     }
                 }
 
