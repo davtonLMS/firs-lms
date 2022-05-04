@@ -275,6 +275,12 @@ class HrCourseController extends Controller
 
     }
 
+    function deleteDir($path) {
+        return is_file($path) ?
+            @unlink($path) :
+            array_map(__FUNCTION__, glob($path.'/*')) == @rmdir($path);
+    }
+
     public function changeScormFile(Request $request, $course_id)
     {
         try {
@@ -304,8 +310,8 @@ class HrCourseController extends Controller
                     if ($request->file('zipfile')->isValid()) {
                         $deleteZipPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip';
                         $deleteFolderPath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug;
-//                        unlink($deleteZipPath);
-//                        unlink($deleteFolderPath);
+                        unlink($deleteZipPath);
+                        $this->deleteDir($deleteFolderPath);
 //                        dd($deleteFolderPath);
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
 
