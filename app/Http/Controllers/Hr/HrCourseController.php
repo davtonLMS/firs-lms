@@ -302,8 +302,9 @@ class HrCourseController extends Controller
                 if ($request->hasFile('zipfile')) {
 
                     if ($request->file('zipfile')->isValid()) {
-                        unlink(public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip');
-
+                        $deletePath = public_path('scorm_zip').DIRECTORY_SEPARATOR.$slug.'.zip';
+                        unlink($deletePath);
+                        dd($deletePath);
                         $zippath = $request->file('zipfile')->storeAs( '',$slug.'.zip', 'scorm');
 
 //                        dd($request->file('zipfile'));
@@ -313,7 +314,7 @@ class HrCourseController extends Controller
                         chmod($zip_file,0777);
                         $zip->open($zip_file);
 
-                        dd($zip);
+
 
                         $xml_exist = false;
                         for( $i = 0; $i < $zip->numFiles; $i++ ){
