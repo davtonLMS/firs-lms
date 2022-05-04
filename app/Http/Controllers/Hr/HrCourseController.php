@@ -336,7 +336,7 @@ class HrCourseController extends Controller
 
                         if ($xml_exist == false) {
                             //delete zip folder
-                            unlink($zippath);
+                            unlink($deleteZipPath);
                             return back()->with('error','zip file is not a valid scorm package');
                         }
                     }
