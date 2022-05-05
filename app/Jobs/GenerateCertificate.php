@@ -49,7 +49,7 @@ class GenerateCertificate implements ShouldQueue
         $company = $certUser->company;
 
         if(!is_file($file_name)){
-            PDF::loadFile($url)->save($file_name);
+            PDF::loadFile($url)->setPaper('a4')->setOption('page-offset', 0)->setOrientation('landscape')->setOption('margin-bottom', 0)->save($file_name);
             chmod($file_name,0777);
         }
 

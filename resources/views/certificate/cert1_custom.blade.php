@@ -8,7 +8,10 @@
 
 		<style type="text/css">
 			html, body {margin: 0 0 0 0;}
-			#page_1 {position:relative; overflow: hidden;margin: 0px 0px 0px 0px;padding: 0px;border: none;width: 1068px;height: 825px;margin: 0 auto;text-align: center;}
+			#page_1 {position:relative; overflow: hidden;margin: 0px 0px 0px 0px;
+                padding: 0px;border: none;
+                /*width: 1068px;*/
+                height: 825px;margin: 0 auto;text-align: center;}
 			#page_1 #p1dimg1 {position:absolute;top:0px;left:0px;z-index:-1;}
 			#page_1 #p1dimg1 #p1img1 {width:100%;height:100%;}
 			.dclr {clear:both;float:none;height:1px;margin:0px;padding:0px;overflow:hidden;}
