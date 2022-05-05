@@ -141,7 +141,7 @@
                                             @if(is_object($mod->quiz))
                                                 @foreach($mod->quiz as $quiz)
                                                         <li class="py-2 border-bottom">
-                                                            <a href="{{ url('sf/quiz/'.(int) $quiz->id.'/'.$course->slug).'/'.$course_user_id }}" class="d-flex justify-contents-between align-items-center cursor">
+                                                            <a href="{{ url('sf/quiz/'.(int) $quiz->id.'/'.$course_user_id.'/'.$course->slug) }}" class="d-flex justify-contents-between align-items-center cursor">
                                                                 <i class="fa fa-clock mr-3"></i>
                                                                 <span>{{ $quiz->name }}</span>
                                                             </a>
