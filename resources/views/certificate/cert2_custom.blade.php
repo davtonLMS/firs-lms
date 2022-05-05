@@ -5,9 +5,28 @@
 		<title>Certificate</title>
 		<meta name="generator" content="">
 		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@700&family=Roboto&family=Sansita+Swashed&display=swap" rel="stylesheet">
+        <style>
+            body, html {
+                height: 100%;
+                margin: 0;
+            }
+
+            .bg {
+                /* The image used */
+                background-image: url("{{ asset('certs/cert2.png') }}");
+
+                /* Full height */
+                height: 100%;
+
+                /* Center and scale the image nicely */
+                background-position: center;
+                background-repeat: no-repeat;
+                background-size: cover;
+            }
+        </style>
 
 		<style type="text/css">
-			html, body {margin: 0 0 0 0;}
+			/*html, body {margin: 0 0 0 0;}*/
 			#page_1 {
                 position:relative; overflow: hidden;
                 margin: 0px 0px 0px 0px;padding: 0px;
@@ -110,10 +129,10 @@
 	</head>
 
 	<body style="background-color: #eee">
-		<div id="page_1">
-			<div id="p1dimg1">
-				<img src="{{ asset('certs/cert2.png') }}" id="p1img1">
-			</div>
+		<div class="bg" id="page_1">
+{{--			<div id="p1dimg1">--}}
+{{--				<img src="{{ asset('certs/cert2.png') }}" id="p1img1">--}}
+{{--			</div>--}}
 
 			<div class="dclr"></div>
 			<p class="w0">CERTIFICATE</p>
