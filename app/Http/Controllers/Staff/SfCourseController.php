@@ -1711,8 +1711,9 @@ class SfCourseController extends Controller
     {
         try {
 
-            $validator = Validator::make(['quiz_id' => $quiz_id,'slug' => $slug], [
+            $validator = Validator::make(['quiz_id' => $quiz_id,'course_user_id'=>$course_user_id,'slug' => $slug], [
                 'quiz_id' => 'required|exists:quiz,id',
+                'course_user_id' => 'required|exists:course_user,id',
                 'slug' => 'required'
             ]);
 
@@ -1733,7 +1734,7 @@ class SfCourseController extends Controller
             $this->data['allowed_quiz_attempt'] = $course->quiz_attempt;
             $this->data['quiz_attempt'] = $quiz_attempt;
             $this->data['passmark']     = $course->passmark;
-            $this->data['course_user_id']     = $course_user_id;
+            $this->data['course_user_id'] = $course_user_id;
 
 //            $this->data['url'] = 'sf/course/play/'.$course->slug;url()->previous();
             $this->data['url'] = url()->previous();
