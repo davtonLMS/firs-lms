@@ -643,34 +643,20 @@ class SfCourseController extends Controller
 
     public function generatePdfCertificate(Request $request, $course_user_id)
     {
-        //get certificate type
-//        $company = $request->tenant;
-        $certificate_type = Certificate::where('id',1)->first();
-
         $course_user = Course_user::find($course_user_id);
 
         $company = $course_user->company;
         //check if file exists
         $path = base_path('public/certs/');
-        $reference = 'korede1';
+        $reference = 'info';
         $file_name = $path.$reference.'.pdf';
         $url = $company->domain.'.'.config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
 
-        PDF::loadFile($url)->setPaper('a4')->setOption('page-offset', 0)->setOrientation('landscape')->setOption('margin-bottom', 0)->save($file_name);
+        PDF::loadFile("https://codeking12.github.io/Statistics-UI/sources/info.html")->setPaper('a4')->setOption('page-offset', 0)->setOrientation('landscape')->setOption('margin-bottom', 0)->save($file_name);
         dd($file_name);
         chmod($file_name,0777);
-
-        dd($file_name);
-
-//        $headers = ['Content-Type: application/pdf'];
-//
-//        if (file_exists($file_name)) {
-//            return response()->download($file_name, $file_name, $headers);
-//        } else {
-//            echo('File not found.');
-//        }
     }
 
     private function markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff, $course_user)
