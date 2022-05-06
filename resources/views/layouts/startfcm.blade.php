@@ -1,4 +1,8 @@
 <script src="https://www.gstatic.com/firebasejs/8.3.2/firebase.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js"></script>
+{{--importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js');--}}
+{{--importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js');--}}
 
 <script>
         var firebaseConfig = {
@@ -54,8 +58,6 @@
         });
 
 
-        importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js');
-        importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js');
 
 
         // const messaging = firebase.messaging();
