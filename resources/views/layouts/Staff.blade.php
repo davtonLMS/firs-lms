@@ -218,6 +218,7 @@
 {{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
 <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
 @include('layouts.firebasepush')
+<script src="{{ asset('/firebase-messaging-sw.js') }}"></script>
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')
