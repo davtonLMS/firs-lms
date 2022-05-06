@@ -737,6 +737,7 @@
         </script>
     @endif
 
+    @include('layouts.firebasepush')
 </body>
 @include('layouts.notify')
 @include('layouts.drift')

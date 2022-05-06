@@ -1806,6 +1806,7 @@
 {{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
 {{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
 <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
+@include('layouts.firebasepush')
 </body>
 @include('layouts.notify')
 </html>

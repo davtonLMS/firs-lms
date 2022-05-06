@@ -132,6 +132,7 @@
         });
     });
 </script>
+    @include('layouts.firebasepush')
 </body>
 @include('layouts.notify')
 </html>

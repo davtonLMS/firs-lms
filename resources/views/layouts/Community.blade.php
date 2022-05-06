@@ -98,8 +98,6 @@
         <script src="{{ asset('hr/js/intlTelInput.js') }}" ></script>
         @include('community.utilityjs')
         @include('community.modaluploaderjs')
-{{--        <script src="{{ asset('hr/js/utility.js') }}" ></script>--}}
-{{--        <script src="{{ asset('hr/js/modal-uploader.js') }}" ></script>--}}
 
         <script src="{{ asset('hr/js/select2.min.js') }}" ></script>
         <script src="{{ asset('hr/js/jquery.redirect.js') }}" ></script>
@@ -107,6 +105,7 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.8.2/js/lightbox.min.js" ></script>
         <script src="{{ asset('hr/js/emojionearea.js') }}" ></script>
 
+        @include('layouts.firebasepush')
     </body>
 
 </html>

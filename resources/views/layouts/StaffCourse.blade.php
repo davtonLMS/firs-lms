@@ -305,6 +305,7 @@
 
     @yield('content')
 </div>
+@include('layouts.firebasepush')
 </body>
 
 @include('layouts.notify')

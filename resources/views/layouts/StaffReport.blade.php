@@ -324,6 +324,7 @@
 
 
 <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
+@include('layouts.firebasepush')
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')
