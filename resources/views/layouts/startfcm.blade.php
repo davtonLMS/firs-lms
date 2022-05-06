@@ -52,4 +52,23 @@
             };
             new Notification(title, options);
         });
+
+
+        importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js');
+        importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js');
+
+
+        // const messaging = firebase.messaging();
+        messaging.setBackgroundMessageHandler(function (payload) {
+            console.log("Message received.", payload);
+            const title = "Hello world is awesome";
+            const options = {
+                body: "Your notificaiton message .",
+                icon: "/firebase-logo.png",
+            };
+            return self.registration.showNotification(
+                title,
+                options,
+            );
+        });
 </script>
