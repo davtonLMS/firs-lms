@@ -1,6 +1,6 @@
 <script src="https://www.gstatic.com/firebasejs/8.3.2/firebase.js"></script>
-{{--<script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js"></script>--}}
-{{--<script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js"></script>--}}
+<script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js"></script>
 {{--importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-app.js');--}}
 {{--importScripts('https://www.gstatic.com/firebasejs/8.3.2/firebase-messaging.js');--}}
 
@@ -58,21 +58,4 @@
             };
             new Notification(title, options);
         });
-
-
-
-
-        // const messaging = firebase.messaging();
-        // messaging.setBackgroundMessageHandler(function (payload) {
-        //     console.log("Message received.", payload);
-        //     const title = "Hello world is awesome";
-        //     const options = {
-        //         body: "Your notificaiton message .",
-        //         icon: "/firebase-logo.png",
-        //     };
-        //     return self.registration.showNotification(
-        //         title,
-        //         options,
-        //     );
-        // });
 </script>
