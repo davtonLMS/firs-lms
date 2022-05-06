@@ -27,6 +27,8 @@ class WebNotificationController extends Controller
     public function sendWebNotification(Request $request)
     {
         $url = 'https://fcm.googleapis.com/fcm/send';
+
+        dd($url);
         $FcmToken = User::whereNotNull('device_key')->pluck('device_key')->all();
 
         $serverKey = getConfig('app.pushKey');
