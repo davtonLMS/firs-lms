@@ -49,6 +49,7 @@
         }
 
         messaging.onMessage(function (payload) {
+            console.log("Message received.", payload);
             const title = payload.notification.title;
             const options = {
                 body: payload.notification.body,
@@ -61,16 +62,16 @@
 
 
         // const messaging = firebase.messaging();
-        messaging.setBackgroundMessageHandler(function (payload) {
-            console.log("Message received.", payload);
-            const title = "Hello world is awesome";
-            const options = {
-                body: "Your notificaiton message .",
-                icon: "/firebase-logo.png",
-            };
-            return self.registration.showNotification(
-                title,
-                options,
-            );
-        });
+        // messaging.setBackgroundMessageHandler(function (payload) {
+        //     console.log("Message received.", payload);
+        //     const title = "Hello world is awesome";
+        //     const options = {
+        //         body: "Your notificaiton message .",
+        //         icon: "/firebase-logo.png",
+        //     };
+        //     return self.registration.showNotification(
+        //         title,
+        //         options,
+        //     );
+        // });
 </script>
