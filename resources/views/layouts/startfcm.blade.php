@@ -43,7 +43,7 @@
                 alert(error);
             });
         }
-        
+
         messaging.onMessage(function (payload) {
             const title = payload.notification.title;
             const options = {

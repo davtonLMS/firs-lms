@@ -14,7 +14,7 @@ firebase.initializeApp({
     storageBucket: 'davtonlms-6d1b2.appspot.com',
     messagingSenderId: '21210826075',
     appId: '1:21210826075:web:cbe24f718b53fae574c67e',
-    measurementId: 'G-measurement-id',
+    // measurementId: 'G-measurement-id',
 });
 
 // Retrieve an instance of Firebase Messaging so that it can handle background
