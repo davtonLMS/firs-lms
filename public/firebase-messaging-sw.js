@@ -9,7 +9,7 @@ Initialize the Firebase app in the service worker by passing in the messagingSen
 firebase.initializeApp({
     apiKey: 'AIzaSyDoqWSNFiu9-Rhf7x0CnzIz2B9X80vTdB0',
     authDomain: 'davtonlms-6d1b2.firebaseapp.com',
-    // databaseURL: 'https://project-id.firebaseio.com',
+    databaseURL: 'https://davtonlms-6d1b2.firebaseio.com',
     projectId: 'davtonlms-6d1b2',
     storageBucket: 'davtonlms-6d1b2.appspot.com',
     messagingSenderId: '21210826075',
