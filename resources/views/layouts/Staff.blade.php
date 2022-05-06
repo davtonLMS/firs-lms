@@ -72,6 +72,7 @@
 
                         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                             <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
+                            <a class="dropdown-item font-12" href="#" onclick="startFCM()">Allow notification</a>
                             <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
                         </div>
                     </li>

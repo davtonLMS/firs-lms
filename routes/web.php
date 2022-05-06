@@ -13,6 +13,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PayController;
 use App\Http\Controllers\PaymentControllers;
 use App\Http\Controllers\Staff\SfCourseController;
+use App\Http\Controllers\WebNotificationController;
 use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -94,6 +95,11 @@ Route::get('hr/info',  [ContentController::class, 'info']);
 Route::get('generatepdf/{id}', [SfCourseController::class,'generatePdfCertificate']);
 Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
+
+
+Route::get('/push-notificaiton', [WebNotificationController::class, 'index'])->name('push-notificaiton');
+Route::post('/store-token', [WebNotificationController::class, 'storeToken'])->name('store.token');
+Route::post('/send-web-notification', [WebNotificationController::class, 'sendWebNotification'])->name('send.web-notification');
 
 
 Route::middleware(['auth'])->group(function () {

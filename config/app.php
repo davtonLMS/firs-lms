@@ -53,6 +53,17 @@ return [
     */
 
     'url' => env('APP_URL', 'https://davtonlms.com'),
+    'pushKey' => 'AAAABPBDhVs:APA91bHdcEE-5h10lDKHX_vId2Yr7_GDy4yzkH9vkdEAZfeLq6CD674dc8nZ5uPzUbO7arxcEm8Zdim4XPnMSkaMtaowLBQ9GdquSlSdKfi5oy5pStjNJ_FpbOljvF_EMfwvGfHjMUaw',
+
+
+    'firebaseApiKey' => 'AIzaSyDoqWSNFiu9-Rhf7x0CnzIz2B9X80vTdB0',
+    'firebaseAuthDomain' => 'davtonlms-6d1b2.firebaseapp.com',
+    'firebaseProjectId' => 'davtonlms-6d1b2',
+    'firebaseStorageBucket' => 'davtonlms-6d1b2.appspot.com',
+    'firebaseMessagingSenderId' => '21210826075',
+    'firebaseAppId' => '1:21210826075:web:cbe24f718b53fae574c67e',
+
+
     'domain' => env('APP_DOMAIN', 'davtonlms.com'),
     'password' => '123456',
     'control_email' => 'oluwafemikorede@gmail.com',
