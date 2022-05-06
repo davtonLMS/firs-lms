@@ -17,7 +17,7 @@
         };
         firebase.initializeApp(firebaseConfig);
         const messaging = firebase.messaging();
-        console.log(messaging)
+        // console.log(messaging)
         function startFCM() {
             messaging
                 .requestPermission()
@@ -50,7 +50,6 @@
         }
 
         messaging.onMessage(function (payload) {
-            console.log("Message received.", payload);
             const title = payload.notification.title;
             const options = {
                 body: payload.notification.body,
