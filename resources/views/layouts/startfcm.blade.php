@@ -8,7 +8,7 @@
         var firebaseConfig = {
             apiKey: "{{ getConfig('app.firebaseApiKey') }}",
             authDomain: "{{ getConfig('app.firebaseAuthDomain') }}",
-            // databaseURL: 'https://project-id.firebaseio.com',
+            databaseURL: 'https://davtonlms-6d1b2.firebaseio.com',
             projectId: "{{ getConfig('app.firebaseProjectId') }}",
             storageBucket: "{{ getConfig('app.firebaseStorageBucket') }}",
             messagingSenderId: "{{ getConfig('app.firebaseMessagingSenderId') }}",
