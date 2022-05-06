@@ -42,6 +42,7 @@ class VerifyCsrfToken extends Middleware
         'saml2/aad/sls',
         'saml2/aad/acs',
         'saml2/aad/metadata',
+        'store-token',
 
     ];
 }
