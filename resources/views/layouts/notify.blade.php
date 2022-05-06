@@ -1,6 +1,8 @@
 
-@include('layouts.firebasepush')
+{{--@include('layouts.firebasepush')--}}
+
 @include('layouts.startfcm')
+
 
 @if(config('app.env') == "local")
     <script src="{{ asset('js/notify.js') }}"></script>
