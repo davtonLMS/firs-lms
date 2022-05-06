@@ -9,7 +9,7 @@
             storageBucket: "{{ getConfig('app.firebaseStorageBucket') }}",
             messagingSenderId: "{{ getConfig('app.firebaseMessagingSenderId') }}",
             appId: "{{ getConfig('app.firebaseAppId') }}",
-            measurementId: 'G-measurement-id',
+            // measurementId: 'G-measurement-id',
         };
         firebase.initializeApp(firebaseConfig);
         const messaging = firebase.messaging();
@@ -43,6 +43,7 @@
                 alert(error);
             });
         }
+        
         messaging.onMessage(function (payload) {
             const title = payload.notification.title;
             const options = {
