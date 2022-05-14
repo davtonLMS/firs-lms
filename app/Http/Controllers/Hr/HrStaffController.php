@@ -801,43 +801,45 @@ class HrStaffController extends Controller
 
             //add staff to group
             if(isset($_POST) && !empty($_POST)){
-                $user_id = $request->input('user_id');
-                $staff = User::find($user_id);
-                $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
+//                $user_id = $request->input('user_id');
+                foreach ($request->input('user_id') as $user_id){
+                    $staff = User::find($user_id);
+                    $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
 
 
-                $email_notification = Email_notification::getId('add-group');
-                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+                    $email_notification = Email_notification::getId('add-group');
+                    $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
-                if(!is_object($is_exist))
-                {
-                    $groupStaff = new Group_staff();
-                    $groupStaff->group_id = $group_id;
-                    $groupStaff->user_id = $user_id;
-                    $groupStaff->save();
+                    if(!is_object($is_exist))
+                    {
+                        $groupStaff = new Group_staff();
+                        $groupStaff->group_id = $group_id;
+                        $groupStaff->user_id = $user_id;
+                        $groupStaff->save();
 
-                    if($groupStaff){
+                        if($groupStaff){
 
-                        //send email
-                        $mail = new Mail;
-                        $mail->subject = 'Learning Group';
-                        $mail->to = $staff->email;
-                        $mail->company_id = $company->id;
-                        $mail->user_id = $staff->email;
-                        $mail->email_notification_id = $email_notification_id;
-                        $user_name =  $staff->firstname.' '.$staff->lastname;
+                            //send email
+                            $mail = new Mail;
+                            $mail->subject = 'Learning Group';
+                            $mail->to = $staff->email;
+                            $mail->company_id = $company->id;
+                            $mail->user_id = $staff->email;
+                            $mail->email_notification_id = $email_notification_id;
+                            $user_name =  $staff->firstname.' '.$staff->lastname;
 
 
-                        $msg = Emailcontent::getContent('add-group');
-                        $msg = str_replace('{{group}}', $group->name, $msg);
-                        $msg = str_replace('{{name}}', $user_name, $msg);
-                        $mail->content = $msg;
-                        $mail->save();
+                            $msg = Emailcontent::getContent('add-group');
+                            $msg = str_replace('{{group}}', $group->name, $msg);
+                            $msg = str_replace('{{name}}', $user_name, $msg);
+                            $mail->content = $msg;
+                            $mail->save();
 
-                        SendEmail::dispatch($mail);
+                            SendEmail::dispatch($mail);
 
-                        session(['success'=>'Staff added to group']);
-                        return back();
+                            session(['success'=>'Staff added to group']);
+                            return back();
+                        }
                     }
                 }
             }
