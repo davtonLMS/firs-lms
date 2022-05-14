@@ -47,6 +47,7 @@ class AssignStaffsToGroup implements ShouldQueue
 
         $user_array = explode(',', $this->groupStaffJob->users);
 
+        $emailNotificationMessage = Emailcontent::getContent('add-group');
         $email_notification = Email_notification::getId('add-group');
         $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
@@ -77,7 +78,7 @@ class AssignStaffsToGroup implements ShouldQueue
                     $user_name =  $staff->firstname.' '.$staff->lastname;
 
 
-                    $msg = $email_notification;
+                    $msg = $emailNotificationMessage;
                     $msg = str_replace('{{group}}', $group->name, $msg);
                     $msg = str_replace('{{name}}', $user_name, $msg);
                     $mail->content = $msg;
