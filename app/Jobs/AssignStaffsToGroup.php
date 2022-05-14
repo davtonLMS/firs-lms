@@ -9,6 +9,9 @@ use App\Models\Course_user;
 use App\Models\CourseMode;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
+use App\Models\Group;
+use App\Models\Group_staff;
+use App\Models\Group_staff_job;
 use App\Models\Mail;
 use App\Models\Status;
 use App\User;
@@ -27,11 +30,11 @@ class AssignStaffsToGroup implements ShouldQueue
      *
      * @return void
      */
-    protected $course_subsidiary;
+    protected $groupStaffJob;
 
-    public function __construct(Course_subsidiary $course_subsidiary)
+    public function __construct(Group_staff_job $groupStaffJob)
     {
-        $this->course_subsidiary = $course_subsidiary;
+        $this->groupStaffJob = $groupStaffJob;
     }
 
     /**
@@ -41,61 +44,49 @@ class AssignStaffsToGroup implements ShouldQueue
      */
     public function handle()
     {
-        $course_subsidiary = $this->course_subsidiary;
-        //get users
-        $users = User::where('subsidiary_id', $course_subsidiary->subsidiary_id)->get();
 
-        $status_id = Status::getId('not-started');
-        $mode_id = CourseMode::getId('assigned');
-        $assignment_type_id = Course_assignment_type::getId('staff');
+        $user_array = explode(',', $this->groupStaffJob->users);
 
-        $email_notification = Email_notification::getId('assign-course');
+        $email_notification = Email_notification::getId('add-group');
         $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
+        $group_id = $this->groupStaffJob->group_id;
+        $group = Group::find($this->groupStaffJob->group_id);
+        $company_id = $this->groupStaffJob->company_id;
 
-        $courseDuration = Course_duration::where('course_id',$course_subsidiary->course_id)->orderBy('id','desc')->first();
-        $duration = is_object($courseDuration) ? $courseDuration->duration : '';
-        $daysLeft = $duration. " day(s)";
-        $rawMsg = Emailcontent::getContent('add-course');
+        foreach ($user_array as $user_id){
+            $staff = User::find($user_id);
+            $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
 
-        //assign courses to user
-        foreach ($users as $user)
-        {
-            $course_user = new Course_user();
-            $course_user->company_id = $course_subsidiary->company_id;
-            $course_user->department_id = $course_subsidiary->department_id;
-            $course_user->assigned_date = date('Y-m-d');
-            $course_user->course_id = $course_subsidiary->course_id;
-            $course_user->status_id = $status_id;
-            $course_user->course_mode_id = $mode_id;
-            $course_user->course_assignment_type_id = $assignment_type_id;
-            $course_user->user_id = $user->id;
-            $course_user->save();
+            if(!is_object($is_exist))
+            {
+                $groupStaff = new Group_staff();
+                $groupStaff->group_id = $group_id;
+                $groupStaff->user_id = $user_id;
+                $groupStaff->save();
 
+                if($groupStaff){
 
-            //send email
-            $mail = new Mail;
-            $mail->subject = 'Course Subsidiary Assignment';
-            $mail->to = $user->email;
-            $mail->company_id = $course_subsidiary->company->id;
-            $mail->user_id = $user->id;
-            $mail->email_notification_id = $email_notification_id;
-
-            $loginUrl = 'https://' . $course_subsidiary->company->domain . '.' . config('app.domain') . '/login';
+                    //send email
+                    $mail = new Mail;
+                    $mail->subject = 'Learning Group';
+                    $mail->to = $staff->email;
+                    $mail->company_id = $company_id;
+                    $mail->user_id = $staff->email;
+                    $mail->email_notification_id = $email_notification_id;
+                    $user_name =  $staff->firstname.' '.$staff->lastname;
 
 
-            $msg = $rawMsg;
-            $msg = str_replace('{{course}}', $course_subsidiary->course->name, $msg);
-            $msg = str_replace('{{name}}', $user->firstname.' '.$user->lastname, $msg);
-            $msg = str_replace('{{login}}', $loginUrl, $msg);
-            $msg = str_replace('{{duration}}', $daysLeft, $msg);
-            $msg = str_replace('{{companyName}}', $course_subsidiary->company->name, $msg);
+                    $msg = $email_notification;
+                    $msg = str_replace('{{group}}', $group->name, $msg);
+                    $msg = str_replace('{{name}}', $user_name, $msg);
+                    $mail->content = $msg;
+                    $mail->save();
 
-            $mail->template = 'company';
-            $mail->content = $msg;
-            $mail->save();
-
-            SendEmail::dispatch($mail);
+                    SendEmail::dispatch($mail);
+                }
+            }
         }
+
     }
 }

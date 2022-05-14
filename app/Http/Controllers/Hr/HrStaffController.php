@@ -9,6 +9,7 @@ use App\Jobs\AssignCoursesToDepartment;
 use App\Jobs\AssignCoursesToDivision;
 use App\Jobs\AssignCoursesToSubsidiary;
 use App\Jobs\AssignDepartmentCoursesToStaff;
+use App\Jobs\AssignStaffsToGroup;
 use App\Jobs\DeleteDepartmentCourses;
 use App\Jobs\DisableAssignedGroupCourses;
 use App\Jobs\DisableAssignedUserDepartmentCourses;
@@ -26,6 +27,7 @@ use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Group;
 use App\Models\Group_staff;
+use App\Models\Group_staff_job;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
@@ -802,46 +804,58 @@ class HrStaffController extends Controller
             //add staff to group
             if(isset($_POST) && !empty($_POST)){
 //                $user_id = $request->input('user_id');
-                foreach ($request->input('user_id') as $user_id){
-                    $staff = User::find($user_id);
-                    $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
 
+                $groupStaffJob = new Group_staff_job();
 
-                    $email_notification = Email_notification::getId('add-group');
-                    $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+                $groupStaffJob->company_id = $company->id;
+                $groupStaffJob->group_id = $group_id;
+                $groupStaffJob->users = implode(', ', $request->input('user_id'));
+                $groupStaffJob->save();
 
-                    if(!is_object($is_exist))
-                    {
-                        $groupStaff = new Group_staff();
-                        $groupStaff->group_id = $group_id;
-                        $groupStaff->user_id = $user_id;
-                        $groupStaff->save();
+                AssignStaffsToGroup::dispatch($groupStaffJob);
 
-                        if($groupStaff){
-
-                            //send email
-                            $mail = new Mail;
-                            $mail->subject = 'Learning Group';
-                            $mail->to = $staff->email;
-                            $mail->company_id = $company->id;
-                            $mail->user_id = $staff->email;
-                            $mail->email_notification_id = $email_notification_id;
-                            $user_name =  $staff->firstname.' '.$staff->lastname;
-
-
-                            $msg = Emailcontent::getContent('add-group');
-                            $msg = str_replace('{{group}}', $group->name, $msg);
-                            $msg = str_replace('{{name}}', $user_name, $msg);
-                            $mail->content = $msg;
-                            $mail->save();
-
-                            SendEmail::dispatch($mail);
-
-                            session(['success'=>'Staff added to group']);
-                            return back();
-                        }
-                    }
-                }
+//                session(['success'=>'Staff added to group']);
+                return back()->with('success','Staff added to group');
+//                foreach ($request->input('user_id') as $user_id){
+//                    $staff = User::find($user_id);
+//                    $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
+//
+//
+//                    $email_notification = Email_notification::getId('add-group');
+//                    $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+//
+//                    if(!is_object($is_exist))
+//                    {
+//                        $groupStaff = new Group_staff();
+//                        $groupStaff->group_id = $group_id;
+//                        $groupStaff->user_id = $user_id;
+//                        $groupStaff->save();
+//
+//                        if($groupStaff){
+//
+//                            //send email
+//                            $mail = new Mail;
+//                            $mail->subject = 'Learning Group';
+//                            $mail->to = $staff->email;
+//                            $mail->company_id = $company->id;
+//                            $mail->user_id = $staff->email;
+//                            $mail->email_notification_id = $email_notification_id;
+//                            $user_name =  $staff->firstname.' '.$staff->lastname;
+//
+//
+//                            $msg = Emailcontent::getContent('add-group');
+//                            $msg = str_replace('{{group}}', $group->name, $msg);
+//                            $msg = str_replace('{{name}}', $user_name, $msg);
+//                            $mail->content = $msg;
+//                            $mail->save();
+//
+//                            SendEmail::dispatch($mail);
+//
+//                            session(['success'=>'Staff added to group']);
+//                            return back();
+//                        }
+//                    }
+//                }
             }
 
 
