@@ -656,8 +656,28 @@ class SfCourseController extends Controller
 
 //        dd($url);
 
+//        $globaloptions = array(
+//            'page-size' => 'A4',
+//            'margin-top' => '0',
+//            'margin-right' => '0',
+//            'margin-bottom' => '0',
+//            'margin-left' => '0',
+//            'encoding' => "UTF-8",
+//            'no-outline',
+//            'orientation' => 'Landscape',
+//            'enable-javascript',
+//        );
 
-        PDF::loadFile($url)->setPaper('a4')->setOption('page-offset', 30)->setOrientation('landscape')->setOption('margin-bottom', 0)->save($file_name);
+
+        $name = PDF::loadFile($url);
+        $name->setPaper('a4');
+        $name->setOption('page-offset', 0);
+        $name->setOrientation('landscape');
+        $name->setOption('encoding', 'UTF-8');
+        $name->setOption('margin-top', 0);
+        $name->setOption('margin-bottom', 0);
+        $name->save($file_name);
+
         dd($file_name);
         chmod($file_name,0777);
     }
