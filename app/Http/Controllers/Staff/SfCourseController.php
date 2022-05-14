@@ -654,7 +654,7 @@ class SfCourseController extends Controller
         $url = $company->domain.'.'.config('app.domain')."/certview/".$course_user->id."?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
-        dd($url);
+//        dd($url);
 
 
         PDF::loadFile($url)->setPaper('a4')->setOption('page-offset', 0)->setOrientation('portrait')->setOption('margin-bottom', 0)->save($file_name);
