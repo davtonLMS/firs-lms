@@ -34,7 +34,7 @@
                 padding: 0px;
                 border: none;
                 /*width: 1068px;*/
-                height: 976px;
+                height: 986px;
                 /*height: 825px;*/
                 margin: 0 auto;
                 text-align: center;}
