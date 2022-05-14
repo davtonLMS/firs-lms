@@ -31,6 +31,7 @@
                 position:relative; overflow: hidden;
                 margin: 0px 0px 0px 0px;padding: 0px;
                 border: none;
+                height: 100%;
                 /*width: 1068px;*/
                 /*height: 825px;*/
                 margin: 0 auto;text-align: center;}
