@@ -655,7 +655,7 @@ class SfCourseController extends Controller
         $certificate_path = 'certs/'.$reference.'.pdf';
 
 
-        PDF::loadFile("https://codeking12.github.io/Statistics-UI/sources/info.html")->setPaper('a4')->setOption('page-offset', 0)->setOrientation('portrait')->setOption('margin-bottom', 0)->save($file_name);
+        PDF::loadFile($url)->setPaper('a4')->setOption('page-offset', 0)->setOrientation('portrait')->setOption('margin-bottom', 0)->save($file_name);
         dd($file_name);
         chmod($file_name,0777);
     }
