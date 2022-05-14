@@ -675,6 +675,7 @@ class SfCourseController extends Controller
         $name->setOrientation('landscape');
         $name->setOption('encoding', 'UTF-8');
         $name->setOption('margin-top', 0);
+//        $name->setOption('viewport-size', '1280x1024');
         $name->setOption('margin-bottom', 0);
         $name->save($file_name);
 
