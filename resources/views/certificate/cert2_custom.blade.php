@@ -32,7 +32,7 @@
                 margin: 0px 0px 0px 0px;padding: 0px;
                 border: none;
                 /*width: 1068px;*/
-                height: 525px;
+                height: 1490px;
                 /*height: 825px;*/
                 margin: 0 auto;text-align: center;}
 			#page_1 #p1dimg1 {position:absolute;top:0px;left:0px;z-index:-1;}
