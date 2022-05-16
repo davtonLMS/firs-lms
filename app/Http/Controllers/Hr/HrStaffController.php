@@ -804,10 +804,8 @@ class HrStaffController extends Controller
 
             //add staff to group
             if(isset($_POST) && !empty($_POST)){
-//                $user_id = $request->input('user_id');
 
                 $groupStaffJob = new Group_staff_job();
-
                 $groupStaffJob->company_id = $company->id;
                 $groupStaffJob->group_id = $group_id;
                 $groupStaffJob->users = implode(', ', $request->input('user_id'));

@@ -107,6 +107,7 @@ class CourseReminder extends Command
                     //send email
                     $mailer = new Mail();
                     $mailer->subject = 'Course Reminder';
+                    $mailer->company_id = $company->id;
                     $mailer->to = $user->email;
                     $mailer->content = $msg;
                     $mailer->template = 'company';

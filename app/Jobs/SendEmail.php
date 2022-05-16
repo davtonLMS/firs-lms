@@ -51,7 +51,9 @@ class SendEmail implements ShouldQueue
 
         $emaildata['msg'] = $mailer->content;
 
-        $emaildata['company'] = $company->domain;
+        if(is_object($company)) {
+            $emaildata['company'] = $company->domain;
+        }
 
         $emaildata['template'] = "emails.default";
         if($mailer->template != ""){
@@ -75,7 +77,6 @@ class SendEmail implements ShouldQueue
             $this->mail->status = 1;
             $this->mail->save();
         }
-
 
 
     }
