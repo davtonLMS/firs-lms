@@ -48,7 +48,7 @@ class AssignCourseToGroup implements ShouldQueue
     {
         $course_group = $this->course_group;
         //get users
-        $users = Group_staff::where('group_id',$course_group->group_id)->get();
+        $group_staffs = Group_staff::where('group_id',$course_group->group_id)->has('user')->get();
         $company = Company::find($course_group->company_id);
 
         $status_id = Status::getId('not-started');
@@ -65,7 +65,7 @@ class AssignCourseToGroup implements ShouldQueue
         $rawMsg = Emailcontent::getContent('add-course');
 
         //assign courses to user
-        foreach ($users as $user)
+        foreach ($group_staffs as $groupStaff)
         {
             $course_user = new Course_user();
             $course_user->company_id = $course_group->company_id;
@@ -74,16 +74,16 @@ class AssignCourseToGroup implements ShouldQueue
             $course_user->status_id = $status_id;
             $course_user->course_mode_id = $mode_id;
             $course_user->course_assignment_type_id = $assignment_type_id;
-            $course_user->user_id = $user->id;
+            $course_user->user_id = $groupStaff->user_id;
             $course_user->save();
 
 
             //send email
             $mail = new Mail;
             $mail->subject = 'Learning Group Course Assignment';
-            $mail->to = $user->email;
+            $mail->to = $groupStaff->user->email;
             $mail->company_id = $course_group->company_id;
-            $mail->user_id = $user->id;
+            $mail->user_id = $groupStaff->user_id;
             $mail->email_notification_id = $email_notification_id;
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
@@ -91,7 +91,7 @@ class AssignCourseToGroup implements ShouldQueue
 
             $msg = $rawMsg;
             $msg = str_replace('{{course}}', $course_group->course->name, $msg);
-            $msg = str_replace('{{name}}', $user->firstname.' '.$user->lastname, $msg);
+            $msg = str_replace('{{name}}', $groupStaff->user->firstname.' '.$groupStaff->user->lastname, $msg);
             $msg = str_replace('{{login}}', $loginUrl, $msg);
             $msg = str_replace('{{duration}}', $daysLeft, $msg);
             $msg = str_replace('{{companyName}}', $company->name, $msg);
