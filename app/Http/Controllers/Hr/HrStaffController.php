@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\AssignCoursesToDepartment;
 use App\Jobs\AssignCoursesToDivision;
 use App\Jobs\AssignCoursesToSubsidiary;
+use App\Jobs\AssignCourseToGroup;
 use App\Jobs\AssignDepartmentCoursesToStaff;
 use App\Jobs\AssignStaffsToGroup;
 use App\Jobs\DeleteDepartmentCourses;
@@ -928,6 +929,7 @@ class HrStaffController extends Controller
 
                 if($course_group){
                     session(['success'=>'Course assigned to group!']);
+                    AssignCourseToGroup::dispatch($course_group);
                 } else {
                     session(['error'=>'Unable to assign course!']);
                 }
