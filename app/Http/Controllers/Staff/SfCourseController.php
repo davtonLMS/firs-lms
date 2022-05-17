@@ -297,6 +297,7 @@ class SfCourseController extends Controller
             $course_view = new Course_view();
             $course_view->user_id = Auth::id();
             $course_view->course_id = $course->id;
+            $course_view->course_user_id = $course_user_id;
             $course_view->save();
 
 
@@ -1888,7 +1889,8 @@ class SfCourseController extends Controller
 
 
             //check if quiz_attempt is equal to allowed_attempt
-            $userAttempt = Quiz_result::where('course_user_id',$course_user_id)->where('quiz_id',$quiz_id)->count();
+//            $userAttempt = Quiz_result::where('course_user_id',$course_user_id)->where('quiz_id',$quiz_id)->count();
+            $userAttempt = $currentQuizAttempt + 1;
             if(($userAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
                 return response()->json(array('status'=>true), 200);
             }
@@ -1905,6 +1907,7 @@ class SfCourseController extends Controller
                     ->count();
 
                 if($quiz_attempt > 0){
+
                     $courseStatus = true;
 
                 } else {

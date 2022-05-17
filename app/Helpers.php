@@ -942,7 +942,7 @@ if(!function_exists('saveQuizResultToCourse')) {
         }
 
         //check if course has quiz attached
-        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
+//        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)->count();
 
         if ($allQuiz > 0) {
             $averageScore = $quizResult / $allQuiz;
@@ -958,7 +958,7 @@ if(!function_exists('saveQuizResultToCourse')) {
             $courseStatusID = Status::getId('uncompleted');
         }
 
-        if ($attachedQuizCount == 0 && $allQuiz == 0) {
+        if ($allQuiz == 0) {
             $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
