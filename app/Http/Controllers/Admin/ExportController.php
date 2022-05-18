@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
+use App\Jobs\GenerateMasterReport;
 use App\Models\Certificate;
 use App\Models\Certificate_user;
 use App\Models\Community;
@@ -1778,8 +1779,9 @@ class ExportController extends Controller
 
         $report = new Report();
         $report->company_id = $company_id;
-//        $report->filepath = $company_id;
         $report->save();
+
+        GenerateMasterReport::dispatch($report);
 
         return back()->with('success',"Report is being compiled and will be available in your email in few minutes");
 
