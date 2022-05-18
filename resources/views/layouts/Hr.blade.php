@@ -385,6 +385,20 @@
 
                 $('#edit-staff-group').modal('show');
             });
+
+
+            $('.assignCourseToGroupModal').click(function() {
+                // var name = $(this).attr("data-name");
+                var groupID = $(this).attr("data-id");
+
+                // $('#groupName').val(name);
+                $('#assignCourseGroupId').val(groupID);
+
+                $('#assign_course_to_staff_group').modal('show');
+            });
+
+
+
         });
     </script>
 @endif
