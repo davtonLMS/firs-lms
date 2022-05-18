@@ -291,7 +291,7 @@
                                                         <a class="dropdown-item font-12 editLearningGroup" data-toggle="modal" data-name="{{ $gro->name }}" data-id="{{ $gro->id }}">Edit Detail</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/group/report/'.$gro->id) }}">View report</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/group/staff/'.$gro->id) }}">View Staff</a>
-                                                        <a class="dropdown-item font-12 assignCourseToGroupModal" href="#" data-id="{{ $gro->id }}">Assign Course</a>
+                                                        <a class="dropdown-item font-12 assignCourseToGroupModal" data-toggle="modal" data-id="{{ $gro->id }}">Assign Course</a>
 
                                                         @if(is_object($gro->status))
                                                             @if($gro->status->slug == 'inactive')
