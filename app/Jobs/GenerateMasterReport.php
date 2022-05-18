@@ -1,0 +1,212 @@
+<?php
+
+namespace App\Jobs;
+
+use App\Models\Course_user;
+use App\Models\Email_notification;
+use App\Models\Emailcontent;
+use App\Models\Mail;
+use App\Models\Report;
+use App\User;
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Queue\SerializesModels;
+
+class GenerateMasterReport implements ShouldQueue
+{
+    use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    /**
+     * Create a new job instance.
+     *
+     * @return void
+     */
+    protected $report;
+
+    public function __construct(Report $report)
+    {
+        $this->report = $report;
+    }
+
+    /**
+     * Execute the job.
+     *
+     * @return void
+     */
+    public function handle()
+    {
+
+        $company_id = $this->report->company_id;
+
+        $report = Report::find($this->report->id);
+
+        $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
+
+        $tz = 'Africa/Lagos';
+
+        $courseStaffs = array();
+        for($i=0; $i<count($courseUserRecords); $i++)
+        {
+            $item = $courseUserRecords[$i];
+
+            $array['i'] = $i+1;
+            $array['id'] = $item->id;
+            $array['staffid'] = is_object($item->user) ? $item->user->staffid : '';
+            $array['staff_name'] = is_object($item->user) ? $item->user->firstname.' '.$item->user->lastname : '';
+            $array['staff_email'] = is_object($item->user) ? $item->user->email : '';
+            $array['staff_level'] = is_object($item->user) ? $item->user->stafflevel : '';
+            $array['department'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->department)){
+                    $array['department'] = $item->user->department->name;
+                }
+            }
+
+            $array['division'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->division)){
+                    $array['division'] = $item->user->division->name;
+                }
+            }
+
+            $array['subsidiary'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->subsidiary)){
+                    $array['subsidiary'] = $item->user->subsidiary->name;
+                }
+            }
+
+            $array['course_mode'] = is_object($item->courseMode) ? $item->courseMode->name : '';
+            $array['course_name'] = is_object($item->course) ? $item->course->name : '';
+
+            $array['course_score'] = $item->score;
+
+            $date_assigned = date('Y m d',strtotime($item->assigned_date));
+            $date_completed = date('Y m d',strtotime($item->completed_date));
+
+            if($date_assigned == "1970 01 01"){
+                $date_assigned = "";
+            } else {
+
+                try {
+                    $dt = new DateTime($item->assigned_date, new DateTimeZone('UTC'));
+                } catch (\Exception $e) {
+                }
+                $dt->setTimezone(new DateTimeZone($tz)); //adjust the object to correct timestamp
+                $date_assigned = $dt->format('Y-m-d g:ia');
+            }
+
+            if($date_completed == "1970 01 01"){
+                $date_completed = "";
+            } else {
+                try {
+                    $dt = new DateTime($item->completed_date, new DateTimeZone('UTC'));
+                } catch (\Exception $e) {
+                }
+                $dt->setTimezone(new DateTimeZone($tz)); //adjust the object to correct timestamp
+                $date_completed = $dt->format('Y-m-d g:ia');
+            }
+
+
+
+            $array['date_assigned']  = $date_assigned;
+            $array['date_completed'] = $date_completed;
+
+            $array['gender'] = '';
+            if(is_object($item->user)){
+                if(is_object($item->user->gender)){
+                    $array['gender'] = $item->user->gender->name;
+                }
+            }
+
+            $array['course_status'] = '';
+            if(is_object($item->status)){
+                $array['course_status'] = $item->status->name;
+            }
+
+            array_push($courseStaffs, $array);
+        }
+
+        $path = base_path('public/report_exports/');
+        $filename = $path.uniqid().'master_reports.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+//        header("Content-Type: application/force-download");
+//        header("Content-Type: application/octet-stream");
+//        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+        // output the column headings
+        fputcsv($output,
+            array(
+                'S/No',
+                'Staff ID',
+                'Staff Name',
+                'Staff Email Address',
+                'Staff Level/Grade',
+                'Department',
+                'Division',
+                'Subsidiary',
+                'Course Mode',
+                'Course Name',
+                'Course Score',
+                'Date Assigned',
+                'Date Completed',
+                'Gender',
+                'Course Status',
+            ));
+
+        $i = 1;
+        foreach ($courseStaffs as $item) {
+            fputcsv($output,
+                array(
+                    $i,
+                    $item['staffid'],
+                    $item['staff_name'],
+                    $item['staff_email'],
+                    $item['staff_level'],
+                    $item['department'],
+                    $item['division'],
+                    $item['subsidiary'],
+                    $item['course_mode'],
+                    $item['course_name'],
+                    $item['course_score'],
+                    $item['date_assigned'],
+                    $item['date_completed'],
+                    $item['gender'],
+                    $item['course_status'],
+                ));
+            $i++;
+        }
+
+        fclose($output);
+
+        $report->filepath = $filename;
+        $report->save();
+
+
+        $mail = new Mail;
+        $mail->subject = 'Master Report';
+        $mail->to = 'oluwafemikorede@gmail.com';
+        $mail->company_id = $company_id;
+        $mail->content = "Hello HR, Your report has been generated. Find File attached";
+        $mail->template = $filename;
+        $mail->save();
+
+        SendAttachment::dispatch($mail);
+        exit;
+    }
+}
