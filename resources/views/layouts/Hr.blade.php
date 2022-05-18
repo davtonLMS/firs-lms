@@ -311,6 +311,7 @@
         });
     </script>
 @endif
+
 @if(isset($course_page) && $course_page == 'yes')
     <script>
         $(document).ready(function (){
@@ -386,21 +387,6 @@
                 $('#edit-staff-group').modal('show');
             });
 
-
-            $('.assignCourseToGroupModal').click(function() {
-                console.log('assign_course_to_staff_group')
-                // var name = $(this).attr("data-name");
-                var groupID = $(this).attr("data-id");
-                console.log(groupID)
-
-                // $('#groupName').val(name);
-                $('#assignCourseGroupId').val(groupID);
-
-                $('#assign_course_to_staff_group').modal('show');
-            });
-
-
-
         });
     </script>
 @endif
@@ -467,14 +453,22 @@
             } );
 
 
-            // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-            // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
             // Event listener to the two range filtering inputs to redraw on input
             $('#min, #max').change(function () {
                 table.draw();
             });
 
+            $('.assignCourseToGroupModal').click(function() {
+                console.log('assign_course_to_staff_group')
+                // var name = $(this).attr("data-name");
+                var groupID = $(this).attr("data-id");
+                console.log(groupID)
+
+                // $('#groupName').val(name);
+                $('#assignCourseGroupId').val(groupID);
+
+                $('#assign_course_to_staff_group').modal('show');
+            });
 
 
         });
