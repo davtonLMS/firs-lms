@@ -718,7 +718,6 @@ class HrStaffController extends Controller
             $course_id = $request->input('course_id');
             $group_id = $request->input('assign_course_to_staff_group_id');
             $group_id = $request->input('group_id');
-            dd($group_id);
 
             $is_exist = Course_group::where('group_id',$group_id)
                 ->where('course_id',$course_id)

@@ -459,10 +459,7 @@
             });
 
             $('.assignCourseToGroupModal').click(function() {
-                console.log('assign_course_to_staff_group')
-                // var name = $(this).attr("data-name");
                 var groupID = $(this).attr("data-id");
-                console.log(groupID)
 
                 // $('#groupName').val(name);
                 $('#assignCourseGroupId').val(groupID);
