@@ -1776,7 +1776,7 @@ class ExportController extends Controller
 
     public function hrMasterReports(Request $request, $company_id)
     {
-        phpinfo();
+//        phpinfo();
         $report = new Report();
         $report->company_id = $company_id;
         $report->save();
