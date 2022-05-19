@@ -117,11 +117,11 @@ class GenerateMasterReport implements ShouldQueue
             $array['date_completed'] = $date_completed;
 
             $array['gender'] = '';
-            if(is_object($item->user)){
-                if(is_object($item->user->gender)){
-                    $array['gender'] = $item->user->gender->name;
-                }
-            }
+//            if(is_object($item->user)){
+//                if(is_object($item->user->gender)){
+//                    $array['gender'] = $item->user->gender->name;
+//                }
+//            }
 
             $array['course_status'] = '';
             if(is_object($item->status)){
