@@ -44,7 +44,12 @@ class GenerateMasterReport implements ShouldQueue
 
         $report = Report::find($this->report->id);
 
-        $courseUserRecords = Course_user::where('company_id',$company_id)->orderBy('id','desc')->get();
+        $courseUserRecords = Course_user::where('company_id',$company_id)
+            ->has('courseMode')
+            ->has('course')
+            ->has('user')
+            ->orderBy('id','desc')
+            ->get();
 
         $tz = 'Africa/Lagos';
 
