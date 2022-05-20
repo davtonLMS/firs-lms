@@ -1827,7 +1827,7 @@ class SfCourseController extends Controller
 
             $user_array = array();
             foreach($staffid_array as $sid){
-                $user_id = User::where('staffid',$sid)->pluck('id')->get();
+                $user_id = User::where('staffid',$sid)->first()->pluck('id');
 
                 array_push($user_array,$user_id);
             }
