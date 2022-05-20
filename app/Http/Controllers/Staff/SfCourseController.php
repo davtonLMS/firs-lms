@@ -1833,9 +1833,9 @@ class SfCourseController extends Controller
             }
 
 
-            Course_user::whereIn('user_id', $user_array)
-                ->where('score','>','74')
-                ->update(['status_id' => 10]);
+//            Course_user::whereIn('user_id', $user_array)
+//                ->where('score','>','74')
+//                ->update(['status_id' => 10]);
 
             dd($user_array);
 
