@@ -117,7 +117,7 @@
 	<body style="background-color: #eee">
 		<div id="page_1">
 			<div id="p1dimg1">
-				<img src="cert1.png" id="p1img1">
+				<img src="{{ asset('certs/cert1.png') }}" id="p1img1">
 			</div>
 
 			<div class="dclr"></div>
