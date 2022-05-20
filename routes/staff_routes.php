@@ -20,7 +20,7 @@ Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
 //Route::get('certview/{id}', [SfCourseController::class,'certview']);
 
 
-Route::get('fcmbupdate', [SfCourseController::class,'markCourseCompleteFCMB']);
+
 Route::post('sf/savequiz', [SfCourseController::class,'saveQuiz']);
 
 //HR ROUTES

@@ -29,7 +29,7 @@ use Rap2hpoutre\LaravelLogViewer\LogViewerController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
+Route::get('fcmbupdate', [SfCourseController::class,'markCourseCompleteFCMB']);
 Route::get('/', [ContentController::class, 'index']);
 Route::get('/home',  [ContentController::class, 'index']);
 Route::get('/partner',  [ContentController::class, 'partner']);
