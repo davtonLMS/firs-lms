@@ -1810,6 +1810,40 @@ class SfCourseController extends Controller
         }
     }
 
+    public function markCourseCompleteFCMB(Request $request)
+    {
+        try {
+
+            $staffids = '18578,12444,18539,8928,18522,18496,18420,17098,16792,16788,17836,';
+            $staffids .= '16794,16635,16050,16027,16026,16019,16000,15593,15563,14101,14084,';
+            $staffids .= '14035,13840,13768,12860,12265,11986,11956,11590,11138,11094,10865,';
+            $staffids .= '8978,8836,8751,8352,7462,6200,5201,17575,16538,16287,16130,16105,16023,';
+            $staffids .= '15819,13477,13468,13250,12825,12716,12712,12152,11805,10274,10258,9617,';
+            $staffids .= '9295,9256,8997,8491,8448,8044,7076,6882,5861,5571,4515,4189,3583,3424,2854,';
+            $staffids .= '13627,13012,12152,12927,12444,10371,9617,6778,7523,15941,7169,8735,3948,';
+            $staffids .= '13020,9395,14124,16023,15534,2279';
+
+            $staffid_array = explode(',', $staffids);
+
+            $user_array = array();
+            foreach($staffid_array as $sid){
+                $user_id = User::where('staffid',$sid)->pluck('id')->get();
+
+                array_push($user_array,$user_id);
+            }
+
+            dd($user_array);
+
+            $course_id = 90;
+
+            return response()->json(array('status'=>true), 201);
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+
     public function saveQuiz(Request $request)
     {
         try {
