@@ -43,12 +43,12 @@ class ContentController extends Controller
      * Show the application dashboard.
      *
      * @return \Illuminate\Contracts\Support\Renderable
+     * @throws PageException
      */
     public function index(Request $request)
     {
         try
         {
-
 
 
             if ($request->getHost() == "lms.fcmb.com") {
@@ -66,7 +66,7 @@ class ContentController extends Controller
 
             $this->data['learner_count'] = '50,000';
 
-            return view('site.home')->with($this->data);
+            return view('site.home_new')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
