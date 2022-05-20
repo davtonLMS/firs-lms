@@ -1832,9 +1832,13 @@ class SfCourseController extends Controller
                 array_push($user_array,$user_id);
             }
 
+
+            Course_user::whereIn('user_id', $user_array)
+                ->where('score','>','74')
+                ->update(['status_id' => 10]);
+
             dd($user_array);
 
-            $course_id = 90;
 
             return response()->json(array('status'=>true), 201);
 
