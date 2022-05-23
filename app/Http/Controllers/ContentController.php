@@ -66,7 +66,7 @@ class ContentController extends Controller
 
             $this->data['learner_count'] = '50,000';
 
-            return view('site.home_new')->with($this->data);
+            return view('site.home')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
