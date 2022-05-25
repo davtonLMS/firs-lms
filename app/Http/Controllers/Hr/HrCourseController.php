@@ -1724,6 +1724,10 @@ class HrCourseController extends Controller
             //check if user is assigned
             $userIds = $request->input('user_id');
 
+            if(!is_array($userIds)){
+                return back()->with('error','operation denied');
+            }
+
             foreach ($userIds as $user_id){
 
                 $course = Course::find($course_id);
