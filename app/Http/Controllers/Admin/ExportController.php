@@ -1273,8 +1273,8 @@ class ExportController extends Controller
                 $array['date_completed'] = $item->completed_date;
                 $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
                 $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
-                $array['division'] = is_object($item->user->division) ? $item->division->department->name : '';
-                $array['subsidiary'] = is_object($item->user->subsidiary) ? $item->subsidiary->department->name : '';
+                $array['division'] = is_object($item->user->division) ? $item->user->division->name : '';
+                $array['subsidiary'] = is_object($item->user->subsidiary) ? $item->user->subsidiary->name : '';
                 $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
                 $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
                 $array['created_at'] = $item->created_at;
