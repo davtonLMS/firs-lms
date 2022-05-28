@@ -117,7 +117,7 @@ class ConnectedOrganization extends Entity
 
     /**
     * Gets the displayName
-    * The display name of the connected organization.
+    * The display name of the connected organization. Supports $filter (eq).
     *
     * @return string|null The displayName
     */
@@ -132,7 +132,7 @@ class ConnectedOrganization extends Entity
 
     /**
     * Sets the displayName
-    * The display name of the connected organization.
+    * The display name of the connected organization. Supports $filter (eq).
     *
     * @param string $val The displayName
     *
@@ -147,6 +147,7 @@ class ConnectedOrganization extends Entity
 
      /**
      * Gets the identitySources
+    * The identity sources in this connected organization, one of azureActiveDirectoryTenant, domainIdentitySource or externalDomainFederation. Read-only. Nullable. Supports $select and $filter(eq). To filter by the derived types, you must declare the resource using its full OData cast, for example, $filter=identitySources/any(is:is/microsoft.graph.azureActiveDirectoryTenant/tenantId eq 'bcfdfff4-cbc3-43f2-9000-ba7b7515054f').
      *
      * @return array|null The identitySources
      */
@@ -161,6 +162,7 @@ class ConnectedOrganization extends Entity
 
     /**
     * Sets the identitySources
+    * The identity sources in this connected organization, one of azureActiveDirectoryTenant, domainIdentitySource or externalDomainFederation. Read-only. Nullable. Supports $select and $filter(eq). To filter by the derived types, you must declare the resource using its full OData cast, for example, $filter=identitySources/any(is:is/microsoft.graph.azureActiveDirectoryTenant/tenantId eq 'bcfdfff4-cbc3-43f2-9000-ba7b7515054f').
     *
     * @param IdentitySource[] $val The identitySources
     *

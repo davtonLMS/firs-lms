@@ -154,6 +154,37 @@ class PolicyRoot implements \JsonSerializable
         return $this;
     }
 
+    /**
+    * Gets the deviceRegistrationPolicy
+    *
+    * @return DeviceRegistrationPolicy|null The deviceRegistrationPolicy
+    */
+    public function getDeviceRegistrationPolicy()
+    {
+        if (array_key_exists("deviceRegistrationPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["deviceRegistrationPolicy"], "\Beta\Microsoft\Graph\Model\DeviceRegistrationPolicy") || is_null($this->_propDict["deviceRegistrationPolicy"])) {
+                return $this->_propDict["deviceRegistrationPolicy"];
+            } else {
+                $this->_propDict["deviceRegistrationPolicy"] = new DeviceRegistrationPolicy($this->_propDict["deviceRegistrationPolicy"]);
+                return $this->_propDict["deviceRegistrationPolicy"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the deviceRegistrationPolicy
+    *
+    * @param DeviceRegistrationPolicy $val The deviceRegistrationPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setDeviceRegistrationPolicy($val)
+    {
+        $this->_propDict["deviceRegistrationPolicy"] = $val;
+        return $this;
+    }
+
 
      /**
      * Gets the activityBasedTimeoutPolicies
@@ -275,6 +306,39 @@ class PolicyRoot implements \JsonSerializable
     }
 
     /**
+    * Gets the crossTenantAccessPolicy
+    * The custom rules that define an access scenario when interacting with external Azure AD tenants.
+    *
+    * @return CrossTenantAccessPolicy|null The crossTenantAccessPolicy
+    */
+    public function getCrossTenantAccessPolicy()
+    {
+        if (array_key_exists("crossTenantAccessPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["crossTenantAccessPolicy"], "\Beta\Microsoft\Graph\Model\CrossTenantAccessPolicy") || is_null($this->_propDict["crossTenantAccessPolicy"])) {
+                return $this->_propDict["crossTenantAccessPolicy"];
+            } else {
+                $this->_propDict["crossTenantAccessPolicy"] = new CrossTenantAccessPolicy($this->_propDict["crossTenantAccessPolicy"]);
+                return $this->_propDict["crossTenantAccessPolicy"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the crossTenantAccessPolicy
+    * The custom rules that define an access scenario when interacting with external Azure AD tenants.
+    *
+    * @param CrossTenantAccessPolicy $val The crossTenantAccessPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setCrossTenantAccessPolicy($val)
+    {
+        $this->_propDict["crossTenantAccessPolicy"] = $val;
+        return $this;
+    }
+
+    /**
     * Gets the defaultAppManagementPolicy
     * The tenant-wide policy that enforces app management restrictions for all applications and service principals.
     *
@@ -304,6 +368,37 @@ class PolicyRoot implements \JsonSerializable
     public function setDefaultAppManagementPolicy($val)
     {
         $this->_propDict["defaultAppManagementPolicy"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the externalIdentitiesPolicy
+    *
+    * @return ExternalIdentitiesPolicy|null The externalIdentitiesPolicy
+    */
+    public function getExternalIdentitiesPolicy()
+    {
+        if (array_key_exists("externalIdentitiesPolicy", $this->_propDict)) {
+            if (is_a($this->_propDict["externalIdentitiesPolicy"], "\Beta\Microsoft\Graph\Model\ExternalIdentitiesPolicy") || is_null($this->_propDict["externalIdentitiesPolicy"])) {
+                return $this->_propDict["externalIdentitiesPolicy"];
+            } else {
+                $this->_propDict["externalIdentitiesPolicy"] = new ExternalIdentitiesPolicy($this->_propDict["externalIdentitiesPolicy"]);
+                return $this->_propDict["externalIdentitiesPolicy"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the externalIdentitiesPolicy
+    *
+    * @param ExternalIdentitiesPolicy $val The externalIdentitiesPolicy
+    *
+    * @return PolicyRoot
+    */
+    public function setExternalIdentitiesPolicy($val)
+    {
+        $this->_propDict["externalIdentitiesPolicy"] = $val;
         return $this;
     }
 
@@ -795,7 +890,7 @@ class PolicyRoot implements \JsonSerializable
     *
     * @return array The list of properties
     */
-    public function jsonSerialize()
+    public function jsonSerialize(): array
     {
         $serializableProperties = $this->getProperties();
         foreach ($serializableProperties as $property => $val) {

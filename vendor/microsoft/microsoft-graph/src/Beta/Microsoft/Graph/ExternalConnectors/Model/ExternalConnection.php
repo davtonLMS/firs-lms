@@ -116,6 +116,35 @@ class ExternalConnection extends \Beta\Microsoft\Graph\Model\Entity
     }
 
     /**
+    * Gets the ingestedItemsCount
+    * The number of items ingested into a connection. This value is refreshed every 15 minutes. If the connection state is draft, then ingestedItemsCount will be null.
+    *
+    * @return int|null The ingestedItemsCount
+    */
+    public function getIngestedItemsCount()
+    {
+        if (array_key_exists("ingestedItemsCount", $this->_propDict)) {
+            return $this->_propDict["ingestedItemsCount"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the ingestedItemsCount
+    * The number of items ingested into a connection. This value is refreshed every 15 minutes. If the connection state is draft, then ingestedItemsCount will be null.
+    *
+    * @param int $val The ingestedItemsCount
+    *
+    * @return ExternalConnection
+    */
+    public function setIngestedItemsCount($val)
+    {
+        $this->_propDict["ingestedItemsCount"] = intval($val);
+        return $this;
+    }
+
+    /**
     * Gets the name
     * The display name of the connection to be displayed in the Microsoft 365 admin center. Maximum length of 128 characters. Required.
     *
@@ -179,7 +208,7 @@ class ExternalConnection extends \Beta\Microsoft\Graph\Model\Entity
 
     /**
     * Gets the state
-    * Indicates the current state of the connection. Possible values are: draft, ready, obsolete, limitExceeded, unknownFutureValue.
+    * Indicates the current state of the connection. Possible values are draft, ready, obsolete, and limitExceeded. Required.
     *
     * @return ConnectionState|null The state
     */
@@ -198,7 +227,7 @@ class ExternalConnection extends \Beta\Microsoft\Graph\Model\Entity
 
     /**
     * Sets the state
-    * Indicates the current state of the connection. Possible values are: draft, ready, obsolete, limitExceeded, unknownFutureValue.
+    * Indicates the current state of the connection. Possible values are draft, ready, obsolete, and limitExceeded. Required.
     *
     * @param ConnectionState $val The state
     *
@@ -297,6 +326,39 @@ class ExternalConnection extends \Beta\Microsoft\Graph\Model\Entity
     public function setOperations($val)
     {
         $this->_propDict["operations"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the quota
+    * Read-only. Nullable.
+    *
+    * @return ConnectionQuota|null The quota
+    */
+    public function getQuota()
+    {
+        if (array_key_exists("quota", $this->_propDict)) {
+            if (is_a($this->_propDict["quota"], "\Beta\Microsoft\Graph\ExternalConnectors\Model\ConnectionQuota") || is_null($this->_propDict["quota"])) {
+                return $this->_propDict["quota"];
+            } else {
+                $this->_propDict["quota"] = new ConnectionQuota($this->_propDict["quota"]);
+                return $this->_propDict["quota"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the quota
+    * Read-only. Nullable.
+    *
+    * @param ConnectionQuota $val The quota
+    *
+    * @return ExternalConnection
+    */
+    public function setQuota($val)
+    {
+        $this->_propDict["quota"] = $val;
         return $this;
     }
 

@@ -27,6 +27,7 @@
                     });
                     $.ajax({
                         url: '{{ route("store.token") }}',
+                        {{--url: '{{ url("/store/token") }}',--}}
                         type: 'POST',
                         data: {
                             token: response

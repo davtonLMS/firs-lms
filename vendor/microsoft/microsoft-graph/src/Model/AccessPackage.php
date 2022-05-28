@@ -88,7 +88,7 @@ class AccessPackage extends Entity
 
     /**
     * Gets the displayName
-    * The display name of the access package.
+    * The display name of the access package. Supports $filter (eq, contains).
     *
     * @return string|null The displayName
     */
@@ -103,7 +103,7 @@ class AccessPackage extends Entity
 
     /**
     * Sets the displayName
-    * The display name of the access package.
+    * The display name of the access package. Supports $filter (eq, contains).
     *
     * @param string $val The displayName
     *
@@ -177,8 +177,39 @@ class AccessPackage extends Entity
         return $this;
     }
 
+
+     /**
+     * Gets the assignmentPolicies
+    * Read-only. Nullable.
+     *
+     * @return array|null The assignmentPolicies
+     */
+    public function getAssignmentPolicies()
+    {
+        if (array_key_exists("assignmentPolicies", $this->_propDict)) {
+           return $this->_propDict["assignmentPolicies"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the assignmentPolicies
+    * Read-only. Nullable.
+    *
+    * @param AccessPackageAssignmentPolicy[] $val The assignmentPolicies
+    *
+    * @return AccessPackage
+    */
+    public function setAssignmentPolicies($val)
+    {
+        $this->_propDict["assignmentPolicies"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the catalog
+    * Read-only. Nullable.
     *
     * @return AccessPackageCatalog|null The catalog
     */
@@ -197,6 +228,7 @@ class AccessPackage extends Entity
 
     /**
     * Sets the catalog
+    * Read-only. Nullable.
     *
     * @param AccessPackageCatalog $val The catalog
     *

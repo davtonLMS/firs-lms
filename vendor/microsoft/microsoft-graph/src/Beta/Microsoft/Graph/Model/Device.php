@@ -26,7 +26,7 @@ class Device extends DirectoryObject
 {
     /**
     * Gets the accountEnabled
-    * true if the account is enabled; otherwise, false. Required. Default is true.  Supports $filter (eq, ne, not, in). Only callers in Global Administrator and Cloud Device Administrator roles can set this property.
+    * true if the account is enabled; otherwise, false. Default is true.  Supports $filter (eq, ne, not, in). Only callers in Global Administrator and Cloud Device Administrator roles can set this property.
     *
     * @return bool|null The accountEnabled
     */
@@ -41,7 +41,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the accountEnabled
-    * true if the account is enabled; otherwise, false. Required. Default is true.  Supports $filter (eq, ne, not, in). Only callers in Global Administrator and Cloud Device Administrator roles can set this property.
+    * true if the account is enabled; otherwise, false. Default is true.  Supports $filter (eq, ne, not, in). Only callers in Global Administrator and Cloud Device Administrator roles can set this property.
     *
     * @param bool $val The accountEnabled
     *
@@ -180,7 +180,7 @@ class Device extends DirectoryObject
 
     /**
     * Gets the deviceId
-    * Unique identifier set by Azure Device Registration Service at the time of registration. Supports $filter (eq, ne, not, startsWith).
+    * Identifier set by Azure Device Registration Service at the time of registration. Supports $filter (eq, ne, not, startsWith).
     *
     * @return string|null The deviceId
     */
@@ -195,7 +195,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the deviceId
-    * Unique identifier set by Azure Device Registration Service at the time of registration. Supports $filter (eq, ne, not, startsWith).
+    * Identifier set by Azure Device Registration Service at the time of registration. Supports $filter (eq, ne, not, startsWith).
     *
     * @param string $val The deviceId
     *
@@ -531,6 +531,33 @@ class Device extends DirectoryObject
     }
 
     /**
+    * Gets the isManagementRestricted
+    *
+    * @return bool|null The isManagementRestricted
+    */
+    public function getIsManagementRestricted()
+    {
+        if (array_key_exists("isManagementRestricted", $this->_propDict)) {
+            return $this->_propDict["isManagementRestricted"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the isManagementRestricted
+    *
+    * @param bool $val The isManagementRestricted
+    *
+    * @return Device
+    */
+    public function setIsManagementRestricted($val)
+    {
+        $this->_propDict["isManagementRestricted"] = boolval($val);
+        return $this;
+    }
+
+    /**
     * Gets the isRooted
     * true if device is rooted; false if device is jail-broken. This can only be updated by Intune.
     *
@@ -585,6 +612,35 @@ class Device extends DirectoryObject
     public function setManagementType($val)
     {
         $this->_propDict["managementType"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the mdmAppId
+    * Application identifier used to register device into MDM. Read-only. Supports $filter (eq, ne, not, startsWith).
+    *
+    * @return string|null The mdmAppId
+    */
+    public function getMdmAppId()
+    {
+        if (array_key_exists("mdmAppId", $this->_propDict)) {
+            return $this->_propDict["mdmAppId"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the mdmAppId
+    * Application identifier used to register device into MDM. Read-only. Supports $filter (eq, ne, not, startsWith).
+    *
+    * @param string $val The mdmAppId
+    *
+    * @return Device
+    */
+    public function setMdmAppId($val)
+    {
+        $this->_propDict["mdmAppId"] = $val;
         return $this;
     }
 
@@ -681,7 +737,7 @@ class Device extends DirectoryObject
 
     /**
     * Gets the operatingSystemVersion
-    * The version of the operating system on the device. Required. Supports $filter (eq, ne, not, ge, le, startsWith, and eq on null values).
+    * Operating system version of the device. Required. Supports $filter (eq, ne, not, ge, le, startsWith, and eq on null values).
     *
     * @return string|null The operatingSystemVersion
     */
@@ -696,7 +752,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the operatingSystemVersion
-    * The version of the operating system on the device. Required. Supports $filter (eq, ne, not, ge, le, startsWith, and eq on null values).
+    * Operating system version of the device. Required. Supports $filter (eq, ne, not, ge, le, startsWith, and eq on null values).
     *
     * @param string $val The operatingSystemVersion
     *
@@ -710,7 +766,7 @@ class Device extends DirectoryObject
 
     /**
     * Gets the physicalIds
-    * For internal use only. Not nullable. Supports $filter (eq, not, ge, le, startsWith).
+    * For internal use only. Not nullable. Supports $filter (eq, not, ge, le, startsWith, and counting empty collections).
     *
     * @return string|null The physicalIds
     */
@@ -725,7 +781,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the physicalIds
-    * For internal use only. Not nullable. Supports $filter (eq, not, ge, le, startsWith).
+    * For internal use only. Not nullable. Supports $filter (eq, not, ge, le, startsWith, and counting empty collections).
     *
     * @param string $val The physicalIds
     *
@@ -801,7 +857,7 @@ class Device extends DirectoryObject
 
     /**
     * Gets the systemLabels
-    * List of labels applied to the device by the system.
+    * List of labels applied to the device by the system. Supports $filter (eq when counting empty collections).
     *
     * @return string|null The systemLabels
     */
@@ -816,7 +872,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the systemLabels
-    * List of labels applied to the device by the system.
+    * List of labels applied to the device by the system. Supports $filter (eq when counting empty collections).
     *
     * @param string $val The systemLabels
     *
@@ -830,7 +886,7 @@ class Device extends DirectoryObject
 
     /**
     * Gets the trustType
-    * Type of trust for the joined device. Read-only. Possible values:  Workplace (indicates bring your own personal devices), AzureAd (Cloud only joined devices), ServerAd (on-premises domain joined devices joined to Azure AD). For more details, see Introduction to device management in Azure Active Directory
+    * Type of trust for the joined device. Read-only. Possible values: Workplace (indicates bring your own personal devices), AzureAd (Cloud only joined devices), ServerAd (on-premises domain joined devices joined to Azure AD). For more details, see Introduction to device management in Azure Active Directory
     *
     * @return string|null The trustType
     */
@@ -845,7 +901,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the trustType
-    * Type of trust for the joined device. Read-only. Possible values:  Workplace (indicates bring your own personal devices), AzureAd (Cloud only joined devices), ServerAd (on-premises domain joined devices joined to Azure AD). For more details, see Introduction to device management in Azure Active Directory
+    * Type of trust for the joined device. Read-only. Possible values: Workplace (indicates bring your own personal devices), AzureAd (Cloud only joined devices), ServerAd (on-premises domain joined devices joined to Azure AD). For more details, see Introduction to device management in Azure Active Directory
     *
     * @param string $val The trustType
     *
@@ -1064,7 +1120,7 @@ class Device extends DirectoryObject
 
      /**
      * Gets the memberOf
-    * Groups that this device is a member of. Read-only. Nullable. Supports $expand.
+    * Groups and administrative units that this device is a member of. Read-only. Nullable. Supports $expand.
      *
      * @return array|null The memberOf
      */
@@ -1079,7 +1135,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the memberOf
-    * Groups that this device is a member of. Read-only. Nullable. Supports $expand.
+    * Groups and administrative units that this device is a member of. Read-only. Nullable. Supports $expand.
     *
     * @param DirectoryObject[] $val The memberOf
     *
@@ -1154,7 +1210,7 @@ class Device extends DirectoryObject
 
      /**
      * Gets the transitiveMemberOf
-    * Groups that the device is a member of. This operation is transitive. Supports $expand.
+    * Groups and administrative units that this device is a member of. This operation is transitive. Supports $expand.
      *
      * @return array|null The transitiveMemberOf
      */
@@ -1169,7 +1225,7 @@ class Device extends DirectoryObject
 
     /**
     * Sets the transitiveMemberOf
-    * Groups that the device is a member of. This operation is transitive. Supports $expand.
+    * Groups and administrative units that this device is a member of. This operation is transitive. Supports $expand.
     *
     * @param DirectoryObject[] $val The transitiveMemberOf
     *

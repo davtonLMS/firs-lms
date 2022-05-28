@@ -50,7 +50,6 @@ class ContentController extends Controller
         try
         {
 
-
             if ($request->getHost() == "lms.fcmb.com") {
                     return redirect("/login");
             }
@@ -63,8 +62,8 @@ class ContentController extends Controller
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();
             $this->data['testimony'] = Content::where('type','testimony')->orderBy('order','asc')->get();
-
             $this->data['learner_count'] = '50,000';
+
 
             return view('site.home')->with($this->data);
         } catch (\Exception $e){

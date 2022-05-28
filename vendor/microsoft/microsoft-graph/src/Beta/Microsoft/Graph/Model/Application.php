@@ -59,7 +59,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the appId
-    * The unique identifier for the application that is assigned to an application by Azure AD. Not nullable. Read-only.
+    * The unique identifier for the application that is assigned by Azure AD. Not nullable. Read-only.
     *
     * @return string|null The appId
     */
@@ -74,7 +74,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the appId
-    * The unique identifier for the application that is assigned to an application by Azure AD. Not nullable. Read-only.
+    * The unique identifier for the application that is assigned by Azure AD. Not nullable. Read-only.
     *
     * @param string $val The appId
     *
@@ -113,6 +113,39 @@ class Application extends DirectoryObject
     public function setAppRoles($val)
     {
         $this->_propDict["appRoles"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the certification
+    * Specifies the certification status of the application.
+    *
+    * @return Certification|null The certification
+    */
+    public function getCertification()
+    {
+        if (array_key_exists("certification", $this->_propDict)) {
+            if (is_a($this->_propDict["certification"], "\Beta\Microsoft\Graph\Model\Certification") || is_null($this->_propDict["certification"])) {
+                return $this->_propDict["certification"];
+            } else {
+                $this->_propDict["certification"] = new Certification($this->_propDict["certification"]);
+                return $this->_propDict["certification"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the certification
+    * Specifies the certification status of the application.
+    *
+    * @param Certification $val The certification
+    *
+    * @return Application
+    */
+    public function setCertification($val)
+    {
+        $this->_propDict["certification"] = $val;
         return $this;
     }
 
@@ -180,7 +213,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the description
-    * An optional description of the application. Supports $filter (eq, ne, not, ge, le, startsWith) and $search.
+    * Free text field to provide a description of the application object to end users. The maximum allowed size is 1024 characters. Returned by default. Supports $filter (eq, ne, not, ge, le, startsWith) and $search.
     *
     * @return string|null The description
     */
@@ -195,7 +228,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the description
-    * An optional description of the application. Supports $filter (eq, ne, not, ge, le, startsWith) and $search.
+    * Free text field to provide a description of the application object to end users. The maximum allowed size is 1024 characters. Returned by default. Supports $filter (eq, ne, not, ge, le, startsWith) and $search.
     *
     * @param string $val The description
     *
@@ -267,7 +300,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the groupMembershipClaims
-    * Configures the groups claim issued in a user or OAuth 2.0 access token that the application expects. To set this attribute, use one of the following valid string values: None, SecurityGroup (for security groups and Azure AD roles), All (this gets all of the security groups, distribution groups, and Azure AD directory roles that the signed-in user is a member of).
+    * Configures the groups claim issued in a user or OAuth 2.0 access token that the application expects. To set this attribute, use one of the following string values: None, SecurityGroup (for security groups and Azure AD roles), All (this gets all security groups, distribution groups, and Azure AD directory roles that the signed-in user is a member of).
     *
     * @return string|null The groupMembershipClaims
     */
@@ -282,7 +315,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the groupMembershipClaims
-    * Configures the groups claim issued in a user or OAuth 2.0 access token that the application expects. To set this attribute, use one of the following valid string values: None, SecurityGroup (for security groups and Azure AD roles), All (this gets all of the security groups, distribution groups, and Azure AD directory roles that the signed-in user is a member of).
+    * Configures the groups claim issued in a user or OAuth 2.0 access token that the application expects. To set this attribute, use one of the following string values: None, SecurityGroup (for security groups and Azure AD roles), All (this gets all security groups, distribution groups, and Azure AD directory roles that the signed-in user is a member of).
     *
     * @param string $val The groupMembershipClaims
     *
@@ -325,7 +358,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the info
-    * Basic profile information of the application such as  app's marketing, support, terms of service and privacy statement URLs. The terms of service and privacy statement are surfaced to users through the user consent experience. For more info, see How to: Add Terms of service and privacy statement for registered Azure AD apps. Supports $filter (eq, ne, not, ge, le, and eq on null values).
+    * Basic profile information of the application, such as it's marketing, support, terms of service, and privacy statement URLs. The terms of service and privacy statement are surfaced to users through the user consent experience. For more information, see How to: Add Terms of service and privacy statement for registered Azure AD apps. Supports $filter (eq, ne, not, ge, le, and eq on null values).
     *
     * @return InformationalUrl|null The info
     */
@@ -344,7 +377,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the info
-    * Basic profile information of the application such as  app's marketing, support, terms of service and privacy statement URLs. The terms of service and privacy statement are surfaced to users through the user consent experience. For more info, see How to: Add Terms of service and privacy statement for registered Azure AD apps. Supports $filter (eq, ne, not, ge, le, and eq on null values).
+    * Basic profile information of the application, such as it's marketing, support, terms of service, and privacy statement URLs. The terms of service and privacy statement are surfaced to users through the user consent experience. For more information, see How to: Add Terms of service and privacy statement for registered Azure AD apps. Supports $filter (eq, ne, not, ge, le, and eq on null values).
     *
     * @param InformationalUrl $val The info
     *
@@ -387,7 +420,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the isFallbackPublicClient
-    * Specifies the fallback application type as public client, such as an installed application running on a mobile device. The default value is false which means the fallback application type is confidential client such as a web app. There are certain scenarios where Azure AD cannot determine the client application type. For example, the ROPC flow where it is configured without specifying a redirect URI. In those cases Azure AD interprets the application type based on the value of this property.
+    * Specifies the fallback application type as public client, such as an installed application running on a mobile device. The default value is false which means the fallback application type is confidential client such as a web app. There are certain scenarios where Azure AD cannot determine the client application type. For example, the ROPC flow where the application is configured without specifying a redirect URI. In those cases Azure AD interprets the application type based on the value of this property.
     *
     * @return bool|null The isFallbackPublicClient
     */
@@ -402,7 +435,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the isFallbackPublicClient
-    * Specifies the fallback application type as public client, such as an installed application running on a mobile device. The default value is false which means the fallback application type is confidential client such as a web app. There are certain scenarios where Azure AD cannot determine the client application type. For example, the ROPC flow where it is configured without specifying a redirect URI. In those cases Azure AD interprets the application type based on the value of this property.
+    * Specifies the fallback application type as public client, such as an installed application running on a mobile device. The default value is false which means the fallback application type is confidential client such as a web app. There are certain scenarios where Azure AD cannot determine the client application type. For example, the ROPC flow where the application is configured without specifying a redirect URI. In those cases Azure AD interprets the application type based on the value of this property.
     *
     * @param bool $val The isFallbackPublicClient
     *
@@ -637,7 +670,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the publisherDomain
-    * The verified publisher domain for the application. Read-only. For more information, see How to: Configure an application's publisher domain. Supports $filter (eq, ne, ge, le, startsWith).
+    * The verified publisher domain for the application. Read-only. Supports $filter (eq, ne, ge, le, startsWith).
     *
     * @return string|null The publisherDomain
     */
@@ -652,7 +685,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the publisherDomain
-    * The verified publisher domain for the application. Read-only. For more information, see How to: Configure an application's publisher domain. Supports $filter (eq, ne, ge, le, startsWith).
+    * The verified publisher domain for the application. Read-only. Supports $filter (eq, ne, ge, le, startsWith).
     *
     * @param string $val The publisherDomain
     *
@@ -691,6 +724,35 @@ class Application extends DirectoryObject
     public function setRequiredResourceAccess($val)
     {
         $this->_propDict["requiredResourceAccess"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the serviceManagementReference
+    * References application or service contact information from a Service or Asset Management database. Nullable.
+    *
+    * @return string|null The serviceManagementReference
+    */
+    public function getServiceManagementReference()
+    {
+        if (array_key_exists("serviceManagementReference", $this->_propDict)) {
+            return $this->_propDict["serviceManagementReference"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the serviceManagementReference
+    * References application or service contact information from a Service or Asset Management database. Nullable.
+    *
+    * @param string $val The serviceManagementReference
+    *
+    * @return Application
+    */
+    public function setServiceManagementReference($val)
+    {
+        $this->_propDict["serviceManagementReference"] = $val;
         return $this;
     }
 
@@ -758,7 +820,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the tags
-    * Custom strings that can be used to categorize and identify the application. Not nullable. Supports $filter (eq, not, ge, le, startsWith).
+    * Custom strings that can be used to categorize and identify the application. Not nullable.Supports $filter (eq, not, ge, le, startsWith).
     *
     * @return string|null The tags
     */
@@ -773,7 +835,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the tags
-    * Custom strings that can be used to categorize and identify the application. Not nullable. Supports $filter (eq, not, ge, le, startsWith).
+    * Custom strings that can be used to categorize and identify the application. Not nullable.Supports $filter (eq, not, ge, le, startsWith).
     *
     * @param string $val The tags
     *
@@ -845,7 +907,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the verifiedPublisher
-    * Specifies the verified publisher of the application.
+    * Specifies the verified publisher of the application. For more information about how publisher verification helps support application security, trustworthiness, and compliance, see Publisher verification.
     *
     * @return VerifiedPublisher|null The verifiedPublisher
     */
@@ -864,7 +926,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the verifiedPublisher
-    * Specifies the verified publisher of the application.
+    * Specifies the verified publisher of the application. For more information about how publisher verification helps support application security, trustworthiness, and compliance, see Publisher verification.
     *
     * @param VerifiedPublisher $val The verifiedPublisher
     *
@@ -906,6 +968,39 @@ class Application extends DirectoryObject
     public function setWeb($val)
     {
         $this->_propDict["web"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the windows
+    * Specifies settings for apps running Microsoft Windows and published in the Microsoft Store or Xbox games store.
+    *
+    * @return WindowsApplication|null The windows
+    */
+    public function getWindows()
+    {
+        if (array_key_exists("windows", $this->_propDict)) {
+            if (is_a($this->_propDict["windows"], "\Beta\Microsoft\Graph\Model\WindowsApplication") || is_null($this->_propDict["windows"])) {
+                return $this->_propDict["windows"];
+            } else {
+                $this->_propDict["windows"] = new WindowsApplication($this->_propDict["windows"]);
+                return $this->_propDict["windows"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the windows
+    * Specifies settings for apps running Microsoft Windows and published in the Microsoft Store or Xbox games store.
+    *
+    * @param WindowsApplication $val The windows
+    *
+    * @return Application
+    */
+    public function setWindows($val)
+    {
+        $this->_propDict["windows"] = $val;
         return $this;
     }
 
@@ -1008,7 +1103,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the extensionProperties
-    * Read-only. Nullable.
+    * Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
      *
      * @return array|null The extensionProperties
      */
@@ -1023,7 +1118,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the extensionProperties
-    * Read-only. Nullable.
+    * Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
     *
     * @param ExtensionProperty[] $val The extensionProperties
     *
@@ -1038,7 +1133,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the federatedIdentityCredentials
-    * Federated identities for applications. This object can only be retrieved on a single GET request (GET /applications/{id}/federatedIdentityCredentials).
+    * Federated identities for applications. Supports $expand and $filter (eq when counting empty collections).
      *
      * @return array|null The federatedIdentityCredentials
      */
@@ -1053,7 +1148,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the federatedIdentityCredentials
-    * Federated identities for applications. This object can only be retrieved on a single GET request (GET /applications/{id}/federatedIdentityCredentials).
+    * Federated identities for applications. Supports $expand and $filter (eq when counting empty collections).
     *
     * @param FederatedIdentityCredential[] $val The federatedIdentityCredentials
     *

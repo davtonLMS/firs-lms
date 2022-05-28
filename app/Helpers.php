@@ -930,9 +930,9 @@ if(!function_exists('saveQuizResultToCourse')) {
                 ->has('user')
                 ->sum('percent');
         } else {
-            $quizResult = Quiz_result::where('course_id', $course_user->course_id)
-                ->where('company_id', $course_user->company_id)
-                ->where('user_id', $course_user->user_id)
+            $quizResult = Quiz_result::where('course_user_id', $course_user->id)
+//                ->where('company_id', $course_user->company_id)
+//                ->where('user_id', $course_user->user_id)
                 ->where('active', 1)
                 ->has('company')
                 ->has('quiz')

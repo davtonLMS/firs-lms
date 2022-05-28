@@ -56,6 +56,36 @@ class ManagedTenant extends \Beta\Microsoft\Graph\Model\Entity
 
 
      /**
+     * Gets the auditEvents
+    * The collection of audit events across managed tenants.
+     *
+     * @return array|null The auditEvents
+     */
+    public function getAuditEvents()
+    {
+        if (array_key_exists("auditEvents", $this->_propDict)) {
+           return $this->_propDict["auditEvents"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the auditEvents
+    * The collection of audit events across managed tenants.
+    *
+    * @param AuditEvent[] $val The auditEvents
+    *
+    * @return ManagedTenant
+    */
+    public function setAuditEvents($val)
+    {
+        $this->_propDict["auditEvents"] = $val;
+        return $this;
+    }
+
+
+     /**
      * Gets the cloudPcConnections
     * The collection of cloud PC connections across managed tenants.
      *
@@ -495,6 +525,34 @@ class ManagedTenant extends \Beta\Microsoft\Graph\Model\Entity
     public function setManagementTemplateStepVersions($val)
     {
         $this->_propDict["managementTemplateStepVersions"] = $val;
+        return $this;
+    }
+
+
+     /**
+     * Gets the myRoles
+     *
+     * @return array|null The myRoles
+     */
+    public function getMyRoles()
+    {
+        if (array_key_exists("myRoles", $this->_propDict)) {
+           return $this->_propDict["myRoles"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the myRoles
+    *
+    * @param MyRole[] $val The myRoles
+    *
+    * @return ManagedTenant
+    */
+    public function setMyRoles($val)
+    {
+        $this->_propDict["myRoles"] = $val;
         return $this;
     }
 

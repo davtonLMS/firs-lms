@@ -54,29 +54,91 @@ class Security extends Entity
 
 
      /**
-     * Gets the incidents
+     * Gets the subjectRightsRequests
      *
-     * @return array|null The incidents
+     * @return array|null The subjectRightsRequests
      */
-    public function getIncidents()
+    public function getSubjectRightsRequests()
     {
-        if (array_key_exists("incidents", $this->_propDict)) {
-           return $this->_propDict["incidents"];
+        if (array_key_exists("subjectRightsRequests", $this->_propDict)) {
+           return $this->_propDict["subjectRightsRequests"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the incidents
+    * Sets the subjectRightsRequests
     *
-    * @param Incident[] $val The incidents
+    * @param SubjectRightsRequest[] $val The subjectRightsRequests
     *
     * @return Security
     */
-    public function setIncidents($val)
+    public function setSubjectRightsRequests($val)
     {
-        $this->_propDict["incidents"] = $val;
+        $this->_propDict["subjectRightsRequests"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the cases
+    *
+    * @return \Beta\Microsoft\Graph\SecurityNamespace\Model\CasesRoot|null The cases
+    */
+    public function getCases()
+    {
+        if (array_key_exists("cases", $this->_propDict)) {
+            if (is_a($this->_propDict["cases"], "\Beta\Microsoft\Graph\SecurityNamespace\Model\CasesRoot") || is_null($this->_propDict["cases"])) {
+                return $this->_propDict["cases"];
+            } else {
+                $this->_propDict["cases"] = new \Beta\Microsoft\Graph\SecurityNamespace\Model\CasesRoot($this->_propDict["cases"]);
+                return $this->_propDict["cases"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the cases
+    *
+    * @param \Beta\Microsoft\Graph\SecurityNamespace\Model\CasesRoot $val The cases
+    *
+    * @return Security
+    */
+    public function setCases($val)
+    {
+        $this->_propDict["cases"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the informationProtection
+    *
+    * @return \Beta\Microsoft\Graph\SecurityNamespace\Model\InformationProtection|null The informationProtection
+    */
+    public function getInformationProtection()
+    {
+        if (array_key_exists("informationProtection", $this->_propDict)) {
+            if (is_a($this->_propDict["informationProtection"], "\Beta\Microsoft\Graph\SecurityNamespace\Model\InformationProtection") || is_null($this->_propDict["informationProtection"])) {
+                return $this->_propDict["informationProtection"];
+            } else {
+                $this->_propDict["informationProtection"] = new \Beta\Microsoft\Graph\SecurityNamespace\Model\InformationProtection($this->_propDict["informationProtection"]);
+                return $this->_propDict["informationProtection"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the informationProtection
+    *
+    * @param \Beta\Microsoft\Graph\SecurityNamespace\Model\InformationProtection $val The informationProtection
+    *
+    * @return Security
+    */
+    public function setInformationProtection($val)
+    {
+        $this->_propDict["informationProtection"] = $val;
         return $this;
     }
 
@@ -116,7 +178,7 @@ class Security extends Entity
 
      /**
      * Gets the alerts
-    * Read-only. Nullable.
+    * Notifications for suspicious or potential security issues in a customer’s tenant.
      *
      * @return array|null The alerts
      */
@@ -131,7 +193,7 @@ class Security extends Entity
 
     /**
     * Sets the alerts
-    * Read-only. Nullable.
+    * Notifications for suspicious or potential security issues in a customer’s tenant.
     *
     * @param Alert[] $val The alerts
     *

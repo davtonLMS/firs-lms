@@ -7,6 +7,8 @@
  * @author   Taylor Otwell <taylor@laravel.com>
  */
 
+
+
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
 

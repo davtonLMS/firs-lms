@@ -59,7 +59,7 @@ class DeviceManagement extends Entity
 
     /**
     * Gets the intuneAccountId
-    * Intune Account Id for given tenant
+    * Intune Account ID for given tenant
     *
     * @return string|null The intuneAccountId
     */
@@ -74,7 +74,7 @@ class DeviceManagement extends Entity
 
     /**
     * Sets the intuneAccountId
-    * Intune Account Id for given tenant
+    * Intune Account ID for given tenant
     *
     * @param string $val The intuneAccountId
     *
@@ -2492,6 +2492,36 @@ class DeviceManagement extends Entity
 
 
      /**
+     * Gets the oemWarrantyInformationOnboarding
+    * List of OEM Warranty Statuses
+     *
+     * @return array|null The oemWarrantyInformationOnboarding
+     */
+    public function getOemWarrantyInformationOnboarding()
+    {
+        if (array_key_exists("oemWarrantyInformationOnboarding", $this->_propDict)) {
+           return $this->_propDict["oemWarrantyInformationOnboarding"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the oemWarrantyInformationOnboarding
+    * List of OEM Warranty Statuses
+    *
+    * @param OemWarrantyInformationOnboarding[] $val The oemWarrantyInformationOnboarding
+    *
+    * @return DeviceManagement
+    */
+    public function setOemWarrantyInformationOnboarding($val)
+    {
+        $this->_propDict["oemWarrantyInformationOnboarding"] = $val;
+        return $this;
+    }
+
+
+     /**
      * Gets the remoteActionAudits
     * The list of device remote action audits with the tenant.
      *
@@ -2517,6 +2547,39 @@ class DeviceManagement extends Entity
     public function setRemoteActionAudits($val)
     {
         $this->_propDict["remoteActionAudits"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the tenantAttachRBAC
+    * TenantAttach RBAC Enablement
+    *
+    * @return TenantAttachRBAC|null The tenantAttachRBAC
+    */
+    public function getTenantAttachRBAC()
+    {
+        if (array_key_exists("tenantAttachRBAC", $this->_propDict)) {
+            if (is_a($this->_propDict["tenantAttachRBAC"], "\Beta\Microsoft\Graph\Model\TenantAttachRBAC") || is_null($this->_propDict["tenantAttachRBAC"])) {
+                return $this->_propDict["tenantAttachRBAC"];
+            } else {
+                $this->_propDict["tenantAttachRBAC"] = new TenantAttachRBAC($this->_propDict["tenantAttachRBAC"]);
+                return $this->_propDict["tenantAttachRBAC"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the tenantAttachRBAC
+    * TenantAttach RBAC Enablement
+    *
+    * @param TenantAttachRBAC $val The tenantAttachRBAC
+    *
+    * @return DeviceManagement
+    */
+    public function setTenantAttachRBAC($val)
+    {
+        $this->_propDict["tenantAttachRBAC"] = $val;
         return $this;
     }
 
@@ -3189,6 +3252,69 @@ class DeviceManagement extends Entity
         return $this;
     }
 
+    /**
+    * Gets the userExperienceAnalyticsDeviceScope
+    * The user experience analytics device scope entity endpoint to trigger on the service to either START or STOP computing metrics data based on a device scope configuration.
+    *
+    * @return UserExperienceAnalyticsDeviceScope|null The userExperienceAnalyticsDeviceScope
+    */
+    public function getUserExperienceAnalyticsDeviceScope()
+    {
+        if (array_key_exists("userExperienceAnalyticsDeviceScope", $this->_propDict)) {
+            if (is_a($this->_propDict["userExperienceAnalyticsDeviceScope"], "\Beta\Microsoft\Graph\Model\UserExperienceAnalyticsDeviceScope") || is_null($this->_propDict["userExperienceAnalyticsDeviceScope"])) {
+                return $this->_propDict["userExperienceAnalyticsDeviceScope"];
+            } else {
+                $this->_propDict["userExperienceAnalyticsDeviceScope"] = new UserExperienceAnalyticsDeviceScope($this->_propDict["userExperienceAnalyticsDeviceScope"]);
+                return $this->_propDict["userExperienceAnalyticsDeviceScope"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the userExperienceAnalyticsDeviceScope
+    * The user experience analytics device scope entity endpoint to trigger on the service to either START or STOP computing metrics data based on a device scope configuration.
+    *
+    * @param UserExperienceAnalyticsDeviceScope $val The userExperienceAnalyticsDeviceScope
+    *
+    * @return DeviceManagement
+    */
+    public function setUserExperienceAnalyticsDeviceScope($val)
+    {
+        $this->_propDict["userExperienceAnalyticsDeviceScope"] = $val;
+        return $this;
+    }
+
+
+     /**
+     * Gets the userExperienceAnalyticsDeviceScopes
+    * The user experience analytics device scope entity contains device scope configuration use to apply filtering on the endpoint analytics reports.
+     *
+     * @return array|null The userExperienceAnalyticsDeviceScopes
+     */
+    public function getUserExperienceAnalyticsDeviceScopes()
+    {
+        if (array_key_exists("userExperienceAnalyticsDeviceScopes", $this->_propDict)) {
+           return $this->_propDict["userExperienceAnalyticsDeviceScopes"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the userExperienceAnalyticsDeviceScopes
+    * The user experience analytics device scope entity contains device scope configuration use to apply filtering on the endpoint analytics reports.
+    *
+    * @param UserExperienceAnalyticsDeviceScope[] $val The userExperienceAnalyticsDeviceScopes
+    *
+    * @return DeviceManagement
+    */
+    public function setUserExperienceAnalyticsDeviceScopes($val)
+    {
+        $this->_propDict["userExperienceAnalyticsDeviceScopes"] = $val;
+        return $this;
+    }
+
 
      /**
      * Gets the userExperienceAnalyticsDeviceScores
@@ -3680,6 +3806,36 @@ class DeviceManagement extends Entity
 
 
      /**
+     * Gets the userExperienceAnalyticsWorkFromAnywhereModelPerformance
+    * The user experience analytics work from anywhere model performance
+     *
+     * @return array|null The userExperienceAnalyticsWorkFromAnywhereModelPerformance
+     */
+    public function getUserExperienceAnalyticsWorkFromAnywhereModelPerformance()
+    {
+        if (array_key_exists("userExperienceAnalyticsWorkFromAnywhereModelPerformance", $this->_propDict)) {
+           return $this->_propDict["userExperienceAnalyticsWorkFromAnywhereModelPerformance"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the userExperienceAnalyticsWorkFromAnywhereModelPerformance
+    * The user experience analytics work from anywhere model performance
+    *
+    * @param UserExperienceAnalyticsWorkFromAnywhereModelPerformance[] $val The userExperienceAnalyticsWorkFromAnywhereModelPerformance
+    *
+    * @return DeviceManagement
+    */
+    public function setUserExperienceAnalyticsWorkFromAnywhereModelPerformance($val)
+    {
+        $this->_propDict["userExperienceAnalyticsWorkFromAnywhereModelPerformance"] = $val;
+        return $this;
+    }
+
+
+     /**
      * Gets the windowsMalwareInformation
     * The list of affected malware in the tenant.
      *
@@ -3983,61 +4139,94 @@ class DeviceManagement extends Entity
 
 
      /**
-     * Gets the managementConditions
-    * The management conditions associated with device management of the company.
+     * Gets the zebraFotaArtifacts
+    * The Collection of ZebraFotaArtifacts.
      *
-     * @return array|null The managementConditions
+     * @return array|null The zebraFotaArtifacts
      */
-    public function getManagementConditions()
+    public function getZebraFotaArtifacts()
     {
-        if (array_key_exists("managementConditions", $this->_propDict)) {
-           return $this->_propDict["managementConditions"];
+        if (array_key_exists("zebraFotaArtifacts", $this->_propDict)) {
+           return $this->_propDict["zebraFotaArtifacts"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the managementConditions
-    * The management conditions associated with device management of the company.
+    * Sets the zebraFotaArtifacts
+    * The Collection of ZebraFotaArtifacts.
     *
-    * @param ManagementCondition[] $val The managementConditions
+    * @param ZebraFotaArtifact[] $val The zebraFotaArtifacts
     *
     * @return DeviceManagement
     */
-    public function setManagementConditions($val)
+    public function setZebraFotaArtifacts($val)
     {
-        $this->_propDict["managementConditions"] = $val;
+        $this->_propDict["zebraFotaArtifacts"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the zebraFotaConnector
+    * The singleton ZebraFotaConnector associated with account.
+    *
+    * @return ZebraFotaConnector|null The zebraFotaConnector
+    */
+    public function getZebraFotaConnector()
+    {
+        if (array_key_exists("zebraFotaConnector", $this->_propDict)) {
+            if (is_a($this->_propDict["zebraFotaConnector"], "\Beta\Microsoft\Graph\Model\ZebraFotaConnector") || is_null($this->_propDict["zebraFotaConnector"])) {
+                return $this->_propDict["zebraFotaConnector"];
+            } else {
+                $this->_propDict["zebraFotaConnector"] = new ZebraFotaConnector($this->_propDict["zebraFotaConnector"]);
+                return $this->_propDict["zebraFotaConnector"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the zebraFotaConnector
+    * The singleton ZebraFotaConnector associated with account.
+    *
+    * @param ZebraFotaConnector $val The zebraFotaConnector
+    *
+    * @return DeviceManagement
+    */
+    public function setZebraFotaConnector($val)
+    {
+        $this->_propDict["zebraFotaConnector"] = $val;
         return $this;
     }
 
 
      /**
-     * Gets the managementConditionStatements
-    * The management condition statements associated with device management of the company.
+     * Gets the zebraFotaDeployments
+    * Collection of ZebraFotaDeployments associated with account.
      *
-     * @return array|null The managementConditionStatements
+     * @return array|null The zebraFotaDeployments
      */
-    public function getManagementConditionStatements()
+    public function getZebraFotaDeployments()
     {
-        if (array_key_exists("managementConditionStatements", $this->_propDict)) {
-           return $this->_propDict["managementConditionStatements"];
+        if (array_key_exists("zebraFotaDeployments", $this->_propDict)) {
+           return $this->_propDict["zebraFotaDeployments"];
         } else {
             return null;
         }
     }
 
     /**
-    * Sets the managementConditionStatements
-    * The management condition statements associated with device management of the company.
+    * Sets the zebraFotaDeployments
+    * Collection of ZebraFotaDeployments associated with account.
     *
-    * @param ManagementConditionStatement[] $val The managementConditionStatements
+    * @param ZebraFotaDeployment[] $val The zebraFotaDeployments
     *
     * @return DeviceManagement
     */
-    public function setManagementConditionStatements($val)
+    public function setZebraFotaDeployments($val)
     {
-        $this->_propDict["managementConditionStatements"] = $val;
+        $this->_propDict["zebraFotaDeployments"] = $val;
         return $this;
     }
 

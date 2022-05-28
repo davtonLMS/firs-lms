@@ -1,7 +1,7 @@
 <?php
 /**
 * Copyright (c) Microsoft Corporation.  All Rights Reserved.  Licensed under the MIT License.  See License in the project root for license information.
-*
+* 
 * AttendanceRecord File
 * PHP version 7
 *
@@ -27,7 +27,7 @@ class AttendanceRecord extends Entity
 
      /**
      * Gets the attendanceIntervals
-    * List of time periods between joining and leaving.
+    * List of time periods between joining and leaving a meeting.
      *
      * @return array|null The attendanceIntervals
      */
@@ -42,7 +42,7 @@ class AttendanceRecord extends Entity
 
     /**
     * Sets the attendanceIntervals
-    * List of time periods between joining and leaving.
+    * List of time periods between joining and leaving a meeting.
     *
     * @param AttendanceInterval[] $val The attendanceIntervals
     *
@@ -53,9 +53,10 @@ class AttendanceRecord extends Entity
         $this->_propDict["attendanceIntervals"] = $val;
         return $this;
     }
+
     /**
     * Gets the emailAddress
-    * Email address.
+    * Email address of the user associated with this atttendance record.
     *
     * @return string|null The emailAddress
     */
@@ -70,7 +71,7 @@ class AttendanceRecord extends Entity
 
     /**
     * Sets the emailAddress
-    * Email address.
+    * Email address of the user associated with this atttendance record.
     *
     * @param string $val The emailAddress
     *
@@ -84,7 +85,7 @@ class AttendanceRecord extends Entity
 
     /**
     * Gets the identity
-    * Identifier, such as display name.
+    * Identity of the user associated with this atttendance record.
     *
     * @return Identity|null The identity
     */
@@ -103,7 +104,7 @@ class AttendanceRecord extends Entity
 
     /**
     * Sets the identity
-    * Identifier, such as display name.
+    * Identity of the user associated with this atttendance record.
     *
     * @param Identity $val The identity
     *
@@ -114,9 +115,39 @@ class AttendanceRecord extends Entity
         $this->_propDict["identity"] = $val;
         return $this;
     }
+
+    /**
+    * Gets the registrantId
+    * Unique identifier of a meetingRegistrant. Presents when the participant has registered for the meeting.
+    *
+    * @return string|null The registrantId
+    */
+    public function getRegistrantId()
+    {
+        if (array_key_exists("registrantId", $this->_propDict)) {
+            return $this->_propDict["registrantId"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the registrantId
+    * Unique identifier of a meetingRegistrant. Presents when the participant has registered for the meeting.
+    *
+    * @param string $val The registrantId
+    *
+    * @return AttendanceRecord
+    */
+    public function setRegistrantId($val)
+    {
+        $this->_propDict["registrantId"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the role
-    * Role of the attendee. Possible values are None, Attendee, Presenter, and Organizer.
+    * Role of the attendee. Possible values are: None, Attendee, Presenter, and Organizer.
     *
     * @return string|null The role
     */
@@ -131,7 +162,7 @@ class AttendanceRecord extends Entity
 
     /**
     * Sets the role
-    * Role of the attendee. Possible values are None, Attendee, Presenter, and Organizer.
+    * Role of the attendee. Possible values are: None, Attendee, Presenter, and Organizer.
     *
     * @param string $val The role
     *
@@ -142,6 +173,7 @@ class AttendanceRecord extends Entity
         $this->_propDict["role"] = $val;
         return $this;
     }
+
     /**
     * Gets the totalAttendanceInSeconds
     * Total duration of the attendances in seconds.
@@ -170,4 +202,5 @@ class AttendanceRecord extends Entity
         $this->_propDict["totalAttendanceInSeconds"] = intval($val);
         return $this;
     }
+
 }

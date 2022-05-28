@@ -27,6 +27,7 @@ class EntitlementManagement extends Entity
 
      /**
      * Gets the accessPackageAssignmentApprovals
+    * Approval stages for assignment requests.
      *
      * @return array|null The accessPackageAssignmentApprovals
      */
@@ -41,6 +42,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the accessPackageAssignmentApprovals
+    * Approval stages for assignment requests.
     *
     * @param Approval[] $val The accessPackageAssignmentApprovals
     *
@@ -55,6 +57,7 @@ class EntitlementManagement extends Entity
 
      /**
      * Gets the accessPackages
+    * Represents access package objects.
      *
      * @return array|null The accessPackages
      */
@@ -69,6 +72,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the accessPackages
+    * Represents access package objects.
     *
     * @param AccessPackage[] $val The accessPackages
     *
@@ -82,7 +86,38 @@ class EntitlementManagement extends Entity
 
 
      /**
+     * Gets the assignmentPolicies
+    * Access package assignment policies.
+     *
+     * @return array|null The assignmentPolicies
+     */
+    public function getAssignmentPolicies()
+    {
+        if (array_key_exists("assignmentPolicies", $this->_propDict)) {
+           return $this->_propDict["assignmentPolicies"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the assignmentPolicies
+    * Access package assignment policies.
+    *
+    * @param AccessPackageAssignmentPolicy[] $val The assignmentPolicies
+    *
+    * @return EntitlementManagement
+    */
+    public function setAssignmentPolicies($val)
+    {
+        $this->_propDict["assignmentPolicies"] = $val;
+        return $this;
+    }
+
+
+     /**
      * Gets the assignmentRequests
+    * Represents access package assignment requests created by or on behalf of a user.
      *
      * @return array|null The assignmentRequests
      */
@@ -97,6 +132,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the assignmentRequests
+    * Represents access package assignment requests created by or on behalf of a user.
     *
     * @param AccessPackageAssignmentRequest[] $val The assignmentRequests
     *
@@ -111,6 +147,7 @@ class EntitlementManagement extends Entity
 
      /**
      * Gets the assignments
+    * Represents the grant of an access package to a subject (user or group).
      *
      * @return array|null The assignments
      */
@@ -125,6 +162,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the assignments
+    * Represents the grant of an access package to a subject (user or group).
     *
     * @param AccessPackageAssignment[] $val The assignments
     *
@@ -139,6 +177,7 @@ class EntitlementManagement extends Entity
 
      /**
      * Gets the catalogs
+    * Represents a collection of access packages.
      *
      * @return array|null The catalogs
      */
@@ -153,6 +192,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the catalogs
+    * Represents a collection of access packages.
     *
     * @param AccessPackageCatalog[] $val The catalogs
     *
@@ -167,6 +207,7 @@ class EntitlementManagement extends Entity
 
      /**
      * Gets the connectedOrganizations
+    * Represents references to a directory or domain of another organization whose users can request access.
      *
      * @return array|null The connectedOrganizations
      */
@@ -181,6 +222,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the connectedOrganizations
+    * Represents references to a directory or domain of another organization whose users can request access.
     *
     * @param ConnectedOrganization[] $val The connectedOrganizations
     *
@@ -194,6 +236,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Gets the settings
+    * Represents the settings that control the behavior of Azure AD entitlement management.
     *
     * @return EntitlementManagementSettings|null The settings
     */
@@ -212,6 +255,7 @@ class EntitlementManagement extends Entity
 
     /**
     * Sets the settings
+    * Represents the settings that control the behavior of Azure AD entitlement management.
     *
     * @param EntitlementManagementSettings $val The settings
     *

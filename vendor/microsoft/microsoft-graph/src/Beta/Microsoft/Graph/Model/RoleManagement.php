@@ -121,7 +121,7 @@ class RoleManagement implements \JsonSerializable
 
     /**
     * Gets the entitlementManagement
-    * The RbacApplication for Entitlement Management
+    * Container for roles and assignments for entitlement management resources.
     *
     * @return RbacApplication|null The entitlementManagement
     */
@@ -140,7 +140,7 @@ class RoleManagement implements \JsonSerializable
 
     /**
     * Sets the entitlementManagement
-    * The RbacApplication for Entitlement Management
+    * Container for roles and assignments for entitlement management resources.
     *
     * @param RbacApplication $val The entitlementManagement
     *
@@ -217,7 +217,7 @@ class RoleManagement implements \JsonSerializable
     *
     * @return array The list of properties
     */
-    public function jsonSerialize()
+    public function jsonSerialize(): array
     {
         $serializableProperties = $this->getProperties();
         foreach ($serializableProperties as $property => $val) {

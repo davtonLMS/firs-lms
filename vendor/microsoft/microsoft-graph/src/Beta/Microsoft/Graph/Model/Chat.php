@@ -249,7 +249,7 @@ class Chat extends Entity
 
     /**
     * Gets the webUrl
-    * A hyperlink that will go to the chat in Microsoft Teams. This URL should be treated as an opaque blob, and not parsed. Read-only.
+    * The URL for the chat in Microsoft Teams. The URL should be treated as an opaque blob, and not parsed. Read-only.
     *
     * @return string|null The webUrl
     */
@@ -264,7 +264,7 @@ class Chat extends Entity
 
     /**
     * Sets the webUrl
-    * A hyperlink that will go to the chat in Microsoft Teams. This URL should be treated as an opaque blob, and not parsed. Read-only.
+    * The URL for the chat in Microsoft Teams. The URL should be treated as an opaque blob, and not parsed. Read-only.
     *
     * @param string $val The webUrl
     *
@@ -461,7 +461,38 @@ class Chat extends Entity
 
 
      /**
+     * Gets the pinnedMessages
+    * A collection of all the pinned messages in the chat. Nullable.
+     *
+     * @return array|null The pinnedMessages
+     */
+    public function getPinnedMessages()
+    {
+        if (array_key_exists("pinnedMessages", $this->_propDict)) {
+           return $this->_propDict["pinnedMessages"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the pinnedMessages
+    * A collection of all the pinned messages in the chat. Nullable.
+    *
+    * @param PinnedChatMessageInfo[] $val The pinnedMessages
+    *
+    * @return Chat
+    */
+    public function setPinnedMessages($val)
+    {
+        $this->_propDict["pinnedMessages"] = $val;
+        return $this;
+    }
+
+
+     /**
      * Gets the tabs
+    * A collection of all the tabs in the chat. Nullable.
      *
      * @return array|null The tabs
      */
@@ -476,6 +507,7 @@ class Chat extends Entity
 
     /**
     * Sets the tabs
+    * A collection of all the tabs in the chat. Nullable.
     *
     * @param TeamsTab[] $val The tabs
     *
