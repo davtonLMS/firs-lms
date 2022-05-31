@@ -59,20 +59,6 @@
                                         </div>
                                     </div>
                                 </div>
-
-{{--                                <div class="text-right">--}}
-{{--                                    <div class="col-lg-3 my-4 text-right dropleft ml-auto">--}}
-{{--                                        <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block"   id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add New Course </button>--}}
-{{--                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
-{{--                                            <a href="{{ url('hr/course/add') }}" class="btn dropdown-item font-12">Add Regular Course</a>--}}
-{{--                                            <a href="{{ url('hr/course/addscorm') }}" class="btn dropdown-item font-12">Add Scorm Course</a>--}}
-{{--                                            <hr class="p-0 m-0">--}}
-{{--                                            <a href="{{ url('hr/librarycourse') }}" class="btn dropdown-item font-12" >Add Courses From Library</a>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-
-
                                 @if(isset($courses) && $courses->count() == 0)
                                 <div class="card--dashboard">
                                     <div class="px-4 py-5 mt-5 text-center">
@@ -116,7 +102,11 @@
                                                     {{ $cou->user->firstname." ".$cou->user->lastname }}
                                                 @endif
                                             </td>
-                                            <td class="">{{ $cou->course->name }}</td>
+                                            <td class="">
+                                            @if(is_object($cou->course))
+                                                {{ $cou->course->name }}
+                                            @endif
+                                            </td>
                                             <td class="">{{ date('Y-m-d', strtotime($cou->created_at)) }}</td>
 
                                             <td class="" style="min-width: 100px">
