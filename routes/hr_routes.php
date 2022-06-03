@@ -38,6 +38,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup']);
 
     Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload']);
+    Route::post('hr/group/uploadbatch', [HrStaffController::class, 'uploadLearningGroupBatch']);
     Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport'] );
     Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff']);
 

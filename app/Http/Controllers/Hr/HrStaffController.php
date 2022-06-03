@@ -15,6 +15,7 @@ use App\Jobs\DeleteDepartmentCourses;
 use App\Jobs\DisableAssignedGroupCourses;
 use App\Jobs\DisableAssignedUserDepartmentCourses;
 use App\Jobs\EnableAssignedGroupCourses;
+use App\Jobs\OnboardStaffsToGroup;
 use App\Jobs\SendEmail;
 
 use App\Models\Course_company;
@@ -30,9 +31,11 @@ use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Group_staff_job;
 use App\Models\Mail;
+use App\Models\Onboardgroup;
 use App\Models\Role;
 use App\Models\Status;
 use App\Models\UploadStaff;
+use App\ThirdParty\Goservice;
 use App\User;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -407,6 +410,42 @@ class HrStaffController extends Controller
             }
 
             return redirect('hr/staff')->with('success', 'Excel uploaded for processing!');
+
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function uploadLearningGroupBatch(Request $request)
+    {
+        try {
+            $company = $request->tenant;
+
+            if ($request->hasFile('excel')) {
+                if ($request->file('excel')->isValid()) {
+
+                    $onboard = new Onboardgroup();
+                    $path = $request->file('excel')->store('');
+                    $onboard->filepath = public_path('images/'.$path);
+                    $onboard->company_id = $company->id;
+                    $onboard->group_id = $request->input('group_id');
+                    $onboard->save();
+
+
+                    $service = new Goservice();
+                    $response = $service->onboardGroup($onboard->id);
+
+                    if($response->status == true){
+                        return back()->with('success',"Excel uploaded for processing!");
+                    } else {
+                        return back()->with('false',"Unable to generate report");
+                    }
+
+                }
+            }
+
+            return back()->with('success', 'Excel uploaded for processing!');
 
         } catch (\Exception $e){
             throw new PageException($e);

@@ -49,6 +49,62 @@ class Goservice
         return json_decode($response);
     }
 
+    public function sendExportMasterReport($url)
+    {
+        $curl = \curl_init();
+
+        $url = $this->base_url . $url;
+
+        $headers = ["Content-Type: application/json", "cache-control: no-cache"];
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => $headers,
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+
+            return $this->exception($err);
+        }
+
+        return json_decode($response);
+    }
+
+    public function onboardGroup($id)
+    {
+        $curl = \curl_init();
+
+        $url = $this->base_url . "onboard/groupmembers/".$id;
+
+        $headers = ["Content-Type: application/json", "cache-control: no-cache"];
+
+        curl_setopt_array($curl, array(
+            CURLOPT_URL => $url,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_CUSTOMREQUEST => "GET",
+            CURLOPT_HTTPHEADER => $headers,
+        ));
+
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+        curl_close($curl);
+
+        if ($err) {
+
+            return $this->exception($err);
+        }
+
+        return json_decode($response);
+    }
+
     public function getRequest($url)
     {
         $curl = \curl_init();
