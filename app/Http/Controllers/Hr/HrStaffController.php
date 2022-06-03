@@ -436,12 +436,7 @@ class HrStaffController extends Controller
                     $service = new Goservice();
                     $response = $service->onboardGroup($onboard->id);
 
-                    if($response->status == true){
-                        return back()->with('success',"Excel uploaded for processing!");
-                    } else {
-                        return back()->with('false',"Unable to generate report");
-                    }
-
+                    return back()->with('success',"Excel uploaded for processing!");
                 }
             }
 
