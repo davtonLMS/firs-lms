@@ -21,12 +21,19 @@
 </IfModule>
 
 
+<IfModule mod_headers.c>
+  # Prevent click jacking
+  Header set X-Frame-Options SAMEORIGIN
+  Header set Content-Security-Policy "frame-ancestors 'self'"
+  Header set X-Content-Type-Options nosniff
+</IfModule>
+
 Header add Access-Control-Allow-Origin "*"
 Header add Access-Control-Allow-Headers "origin, x-requested-with, content-type"
 Header add Access-Control-Allow-Methods "PUT, GET, POST, DELETE, OPTIONS"
 #Header append X-Frame-Options: "SAMEORIGIN"
 
-Header add X-Content-Type-Options nosniff
-Header add X-Frame-Options "SAMEORIGIN"
-Header add Content-Security-Policy "frame-ancestors 'self'"
+#Header add X-Content-Type-Options "nosniff"
+#Header add X-Frame-Options "SAMEORIGIN"
+#Header add Content-Security-Policy "frame-ancestors 'self'"
 
