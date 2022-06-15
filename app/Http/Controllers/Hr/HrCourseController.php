@@ -812,6 +812,7 @@ class HrCourseController extends Controller
 
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
+            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
             $this->data['course'] = $course = Course::where('slug',$slug)->with('scorm_type')->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
@@ -851,13 +852,13 @@ class HrCourseController extends Controller
             if(isset($_GET['m'])){
                 $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
 
-                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$module->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['scorm_link'] = $baseDomain.'/scorm_zip/'.$module->slug.'/index_lms.html';
                 $this->data['course_name'] = $module->name;
                 $this->data['module_id'] =  $module->id;
                 $this->data['created_at'] = $module->created_at;
             } else {
 
-                $this->data['scorm_link'] = '\scorm_zip'.DIRECTORY_SEPARATOR.$course->slug.DIRECTORY_SEPARATOR.'index_lms.html';
+                $this->data['scorm_link'] = $baseDomain.'/scorm_zip/'.$course->slug.'/index_lms.html';
                 $this->data['course_name'] = $course->name;
                 $this->data['created_at'] = $course->created_at;
             }
