@@ -741,7 +741,7 @@ class HrCourseController extends Controller
         {
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
-
+            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
 
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['course_id'] = $course->id;
@@ -783,7 +783,7 @@ class HrCourseController extends Controller
                         $this->data['primary_content'] = $primary_content;
                         if(is_object($primary_content->category)) {
                             if ($primary_content->category->slug == 'text') {
-                                $this->data['primary_content'] = asset($primary_content->content);
+                                $this->data['primary_content'] = $baseDomain.$primary_content->content;
                             }
                         }
                     } else {
