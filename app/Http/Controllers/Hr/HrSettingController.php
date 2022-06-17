@@ -573,7 +573,10 @@ class HrSettingController extends Controller
 
             $company->color = $request->input('company_color');
             $company->design = $request->input('page_design');
-            $company->certificate_id = $certificate->id;
+            if(is_object($certificate)){
+                $company->certificate_id = $certificate->id;
+            }
+
 
                 if ($request->hasFile('logo')) {
                     if ($request->file('logo')->isValid()) {
