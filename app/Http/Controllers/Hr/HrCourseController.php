@@ -741,7 +741,9 @@ class HrCourseController extends Controller
         {
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
-            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            $baseDomain = url('/').'/';
+
+//            dd($baseDomain);
 
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['course_id'] = $course->id;
@@ -812,7 +814,7 @@ class HrCourseController extends Controller
 
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
-            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            $baseDomain = url('/').'/';
             $this->data['course'] = $course = Course::where('slug',$slug)->with('scorm_type')->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
