@@ -201,7 +201,7 @@ class LoginController extends Controller
 //                            if($user->password_update == 0) {
 //                                return Redirect::to($url . '/sf/changepassword')->with('success','Please change your password before continuing');
 //                            } else {
-                                return Redirect::to($url . '/sf/dashboard');
+                                return Redirect::to($url . '/sf/dashview');
 //                            }
 
                         } elseif ($role->slug == 'hr'){

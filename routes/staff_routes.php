@@ -17,15 +17,12 @@ Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
 
 
 
-//Route::get('certview/{id}', [SfCourseController::class,'certview']);
-
-
-
 Route::post('sf/savequiz', [SfCourseController::class,'saveQuiz']);
 
 //HR ROUTES
 Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf', [SfDashboardController::class,'index']);
+    Route::get('sf/dashview', [SfDashboardController::class,'dashview']);
     Route::get('sf/dashboard', [SfDashboardController::class,'index']);
     Route::get('sf/course', [SfCourseController::class,'index']);
     Route::get('sf/courses/inprogress', [SfCourseController::class,'inprogress']);
