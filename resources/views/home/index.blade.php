@@ -34,18 +34,18 @@
                 <div class="gap-2 items-center xl:flex hidden">
                     <p class="px-2 py-[3px] bg-[#FF4F6D] text-white rounded">M</p>
                     <a class="font-medium flex items-center cursor-pointer text-[15px]" onclick="showDropdown()">
-                        Hr247@asanta.com
+                        {{ Auth::user()->email }}
                         <span class="material-symbols-outlined !text-[17px]">
                             expand_more
                         </span>
                     </a>
                 </div>
                 <div class="bg-white py-5 px-10 flex flex-col gap-4 absolute top-[65px] right-px-5 right:px-12 lg:right-[67px] -translate-y-16 invisible opacity-0 profileDropdown duration-[250ms] ease-in">
-                    <a class="flex gap-3">
+                    <a href="{{ url('dashboard') }}" class="flex gap-3">
                         <img src="{{ asset('netflix/images/dashboard.svg') }}">
                         Dashboard
                     </a>
-                    <a class="flex gap-3 -ml-1">
+                    <a href="{{ url('logout') }}" class="flex gap-3 -ml-1">
                         <img src="{{ asset('netflix/images/logout.svg') }}">
                         Logout
                     </a>
