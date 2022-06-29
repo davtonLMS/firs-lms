@@ -132,236 +132,268 @@
             <div class="relative">
                 <h3 class="font-bold text-xl mb-6 ml-12 relative w-auto">Courses In Progress</h3>
                 <div class="all-course-sliders course-slider-1">
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
+
+
+                    @foreach($course_in_progress as $ass)
+                        @if(is_object($ass->course))
+                            <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
+                                <div class="relative">
+                                    <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
+                                    <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
+                                    <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">{{ $ass->course->name }}</h4>
+                                </div>
+                                <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
+                                    <div class="flex justify-between items-center mb-5">
+                                        <h4 class="uppercase text-[15px] font-semibold">{{ $ass->course->name }}</h4>
+                                        <div class="flex gap-7 items-center">
+                                            <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3 mb-[14px]">
+                                        <img src="{{ asset('netflix/images/clock.svg') }}">
+                                        <p class="text-xs text-[13px]">Days left: 16 days</p>
+                                    </div>
+                                    <div class="flex items-center gap-3 mb-[14px]">
+                                        <img src="{{ asset('netflix/images/calendar.svg') }}">
+                                        <p class="text-xs text-[13px]">Date assigned: {{ date('d-m-Y', strtotime($ass->assigned_date)) }}</p>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">
-                        <div class="relative">
-                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">
-                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">
-                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>
-                        </div>
-                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">
-                            <div class="flex justify-between items-center mb-5">
-                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>
-                                <div class="flex gap-7 items-center">
-                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">
-                                </div>
-                            </div>
-                            <div class="flex gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/clock.svg') }}">
-                                <p class="text-xs text-[13px]">Days left: 16 days</p>
-                            </div>
-                            <div class="flex items-center gap-3 mb-[14px]">
-                                <img src="{{ asset('netflix/images/calendar.svg') }}">
-                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>
-                            </div>
-                        </div>
-                    </div>
+                        @endif
+                    @endforeach
+
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                    <div onmouseenter="openCard(this)" onmouseleave="closeCard(this)" class="relative mr-2 drop-shadow-[0px_4px_20px_rgba(0,0,0,0.8)] card transition-all duration-200 ease-linear z-20 w-[290px]">--}}
+{{--                        <div class="relative">--}}
+{{--                            <img class="absolute !w-auto top-4 left-3" src="{{ asset('netflix/images/davton-logo.svg') }}">--}}
+{{--                            <img class="!w-full object-cover image h-40" src="{{ asset('netflix/images/course-img.png') }}">--}}
+{{--                            <h4 class="leading-6 uppercase absolute font-bold text-lg bottom-4 w-min text-white left-3">Project Management</h4>--}}
+{{--                        </div>--}}
+{{--                        <div class="bg-[#141414] invisible opacity-0 w-0 h-0 absolute bottom-0">--}}
+{{--                            <div class="flex justify-between items-center mb-5">--}}
+{{--                                <h4 class="uppercase text-[15px] font-semibold">Project Management</h4>--}}
+{{--                                <div class="flex gap-7 items-center">--}}
+{{--                                    <img class="w-6 cursor-pointer" src="{{ asset('netflix/images/info.svg') }}">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/clock.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Days left: 16 days</p>--}}
+{{--                            </div>--}}
+{{--                            <div class="flex items-center gap-3 mb-[14px]">--}}
+{{--                                <img src="{{ asset('netflix/images/calendar.svg') }}">--}}
+{{--                                <p class="text-xs text-[13px]">Date assigned: 22nd May, 2022</p>--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--               --}}
+
                 </div>
                 <div class="slider-nav-div-1 absolute top-0 right-0 z-10 flex gap-2 pr-[67px]">
                 </div>

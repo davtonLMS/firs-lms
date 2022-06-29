@@ -110,35 +110,6 @@ class SfDashboardController extends Controller
             $this->data['pagename'] = 'dashboard';
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
-//            $this->data['staff_count'] = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->count();
-//            $this->data['course_count'] = Course_user::where('company_id',$company->id)->count();
-//
-//            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
-//                ->where('course_assignment_type_id','!=',$self_enrolled_id)
-////                ->where('status_id','!=',Status::getId('inactive'))
-//                ->where('status_id','!=',Status::getId('uncompleted'))
-//                ->where('status_id','!=',Status::getId('completed'))
-//                ->has('course')
-//                ->count();
-//
-//
-//            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
-//                ->has('course')
-//                ->where('status_id',Status::getId('completed'))
-//                ->count();
-//
-//
-//            $this->data['incomplete_courses'] = Course_user::where('user_id',$user_id)
-//                ->has('course')
-//                ->where('status_id',Status::getId('uncompleted'))
-//                ->count();
-//
-//
-//            $this->data['requested_course'] = Course_request::where('user_id',$user_id)
-//                ->has('course')
-//                ->count();
-
-
             $inprogress_status_id = Status::getId('in-progress');
             $this->data['course_in_progress'] = Course_user::where('user_id',$user_id)
                 ->where('status_id',$inprogress_status_id)
@@ -151,7 +122,7 @@ class SfDashboardController extends Controller
 
 //            $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
-            return view('home.index')->with($this->data);
+            return view('staff.dashboard.dashview')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
