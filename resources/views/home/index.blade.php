@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Davton Learning | Home</title>
+    <title>Davton Learning | Home </title>
     <link rel="stylesheet" href="{{ asset('netflix/css/plyr.css') }}" />
     <link href="{{ asset('netflix/css/slick.css') }}" rel="stylesheet" type="text/css">
     <link href="{{ asset('netflix/css/styles.css') }}" rel="stylesheet" type="text/css">
