@@ -64,7 +64,7 @@ class StaffController extends Controller
                     ->where('role_id',Role::getId('staff'))
                     ->has('company')
                     ->whereBetween('created_at',[$fromDate, $toDate])
-                    ->get();
+                    ->paginate($this->page_count);
 
                 $this->data['company'] = Company::orderBy('id','desc')
                     ->where('status_id',Status::getId('active'))
@@ -83,7 +83,7 @@ class StaffController extends Controller
                 $this->data['staffs'] = User::orderBy('id','desc')
                     ->where('role_id',Role::getId('staff'))
                     ->has('company')
-                    ->get();
+                    ->paginate($this->page_count);
 
                 $this->data['company'] = Company::orderBy('id','desc')
                     ->where('status_id',Status::getId('active'))

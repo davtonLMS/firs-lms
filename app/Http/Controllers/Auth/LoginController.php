@@ -198,7 +198,6 @@ class LoginController extends Controller
 
                         if($role->slug == 'staff'){
                              return Redirect::to($url . '/sf/dashboard');
-
                         } elseif ($role->slug == 'hr'){
                             $url = $url . '/hr/dashboard';
                         }
