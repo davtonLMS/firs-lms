@@ -121,6 +121,8 @@
                             @endforeach
                             </tbody>
                         </table>
+
+                        {{ $staff->links() }}
                     </div>
                     @endif
 

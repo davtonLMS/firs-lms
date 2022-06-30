@@ -91,7 +91,7 @@
                                     </div>
 
                                     <div class="card--dashboard mt-4 p-3">
-                                        <table id="staff" class="data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
+                                        <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
                                             <div class="row text-center mb-3">
                                                 <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
@@ -253,10 +253,12 @@
                                         <p class="mb-0 font-weight-light font-13">Click “+ New Group” to create new Group.</p> <img src="{{ asset('hr/img/Arrow.png') }}" alt="pointer to add staff button" class="position-absolute arrow_position d-none d-lg-block" />
                                     </div>
                                     @else
-                                        <div class="card--dashboard mt-4 p-3">
-                                        <table id="staff_group" class="data_table table-responsive-lg text-center leaders dataTables_wrapper table table-striped" style="width:100%">
+                                      <div class="card--dashboard mt-4 p-3">
+                                        <table id="staff_group" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                            <a href="{{ url('hr/export/group') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
+                                            <a href="{{ url('hr/export/group') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" >
+                                                <i class="fa fa-file-code mr-1"></i> Export Table
+                                            </a>
                                             <thead class="border-top--0">
                                             <tr>
                                                 <th class="text-dark">#</th>

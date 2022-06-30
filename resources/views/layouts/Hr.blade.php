@@ -432,7 +432,7 @@
 @if(isset($staff_page) && $staff_page == 'yes')
     <script>
         $(document).ready( function () {
-            var table = $('#staff').DataTable({
+            var table = $('.staff_table').DataTable({
                 initComplete: function () {
                     this.api().columns('.select-filter').every( function () {
                         var column = this;
@@ -444,6 +444,7 @@
                 },
                 lengthMenu: [5, 10, 20, 50, 100, 200, 500],
             });
+
             $('.searchitem').on('keyup', function () {
                 table.column(1).search( this.value ).draw();
                 $('.export-table').show();

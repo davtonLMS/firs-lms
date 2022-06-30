@@ -71,7 +71,6 @@ class HrStaffController extends Controller
     {
         try {
 
-
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['staff_page'] = 'yes';
