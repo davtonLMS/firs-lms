@@ -55,7 +55,7 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Staffs';
 
-            if(count($_GET) > 0) {
+            if( (count($_GET) > 0) && isset($_GET['sd']) && isset($_GET['ed']) ) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
