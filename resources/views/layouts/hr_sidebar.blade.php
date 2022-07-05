@@ -85,6 +85,12 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'pushmsg'); ?>">
+            <a href="{{ url('hr/pushmsg') }}">
+                <img src="{{ asset('hr/img/webinar.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Push Messages
+            </a>
+        </li>
+
         <li class="<?php echo setActivePage($pagename,'development'); ?>">
             <a href="{{ url('hr/development') }}">
                 <img src="{{ asset('hr/img/courses.svg') }}" alt="Blog" class="mb-1 mr-3 img-fluid" width="15" /> Course Development

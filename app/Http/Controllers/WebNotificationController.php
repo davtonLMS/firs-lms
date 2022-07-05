@@ -28,7 +28,7 @@ class WebNotificationController extends Controller
     {
         $url = 'https://fcm.googleapis.com/fcm/send';
 
-        dd($url);
+//        dd($url);
         $FcmToken = User::whereNotNull('device_key')->pluck('device_key')->all();
 
         $serverKey = getConfig('app.pushKey');
@@ -36,7 +36,7 @@ class WebNotificationController extends Controller
         $data = [
             "registration_ids" => $FcmToken,
             "notification" => [
-                "title" => $request->title,
+                "title" => $request->name,
                 "body" => $request->body,
             ]
         ];
@@ -65,7 +65,9 @@ class WebNotificationController extends Controller
         }
         // Close connection
         curl_close($ch);
+
+        return redirect('hr/pushmsg')->with('success','Message sent');
         // FCM response
-        dd($result);
+//        dd($result);
     }
 }

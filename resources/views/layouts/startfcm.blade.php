@@ -34,6 +34,7 @@
                         },
                         dataType: 'JSON',
                         success: function (response) {
+                            console.log(response)
                             alert('Token stored.');
                         },
                         error: function (error) {

@@ -8,6 +8,7 @@ use App\Http\Controllers\Hr\HrCertificateController;
 use App\Http\Controllers\Hr\HrCourseController;
 use App\Http\Controllers\Hr\HrDashboardController;
 use App\Http\Controllers\Hr\HrDivisionController;
+use App\Http\Controllers\Hr\HrPushController;
 use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
@@ -73,6 +74,12 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/assigncourse/department',  [HrStaffController::class, 'assignCourseToDepartment'])->middleware('check_subscription');
     Route::post('hr/assigncourse/division',  [HrStaffController::class, 'assignCourseToDivision'])->middleware('check_subscription');
     Route::post('hr/assigncourse/subsidiary',  [HrStaffController::class, 'assignCourseToSubsidiary'])->middleware('check_subscription');
+
+
+    //PUSH MESSAGES
+    Route::get('hr/pushmsg',  [HrPushController::class, 'index']);
+    Route::post('hr/pushmsg/send',  [HrPushController::class, 'sendPush']);
+
 
     Route::any('hr/courses',  [HrCourseController::class, 'index']);
     Route::get('hr/course/add',  [HrCourseController::class, 'add']);

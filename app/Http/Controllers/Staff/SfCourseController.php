@@ -121,6 +121,9 @@ class SfCourseController extends Controller
                 ->get();
 
 
+//            dd($this->data['user_requested_courses']);
+
+
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
