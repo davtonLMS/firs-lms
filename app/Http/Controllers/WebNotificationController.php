@@ -35,7 +35,7 @@ class WebNotificationController extends Controller
         $model->save();
 
 
-        $FcmToken = User::whereNotNull('device_key')->pluck('device_key')->all();
+        $FcmToken = User::whereNotNull('device_key')->where('company_id',$request->company_id)->pluck('device_key')->all();
 
         $serverKey = getConfig('app.pushKey');
 
