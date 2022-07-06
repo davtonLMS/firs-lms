@@ -74,8 +74,7 @@ class HrPushController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['staff_page'] = 'yes';
-            $this->data['ajax_url'] = url('hr/json/getstaff/'.$company->id);
+            $this->data['company_id'] = $company->id;
 
             $this->data['list'] = Pushmsg::where('company_id',$company->id)
                 ->orderBy('id','desc')->paginate(30);

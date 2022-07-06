@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pushmsg;
 use Illuminate\Http\Request;
 use App\User;
 
@@ -26,9 +27,14 @@ class WebNotificationController extends Controller
 
     public function sendWebNotification(Request $request)
     {
-        $url = 'https://fcm.googleapis.com/fcm/send';
 
-//        dd($url);
+        $model = new Pushmsg();
+        $model->company_id = $request->company_id;
+        $model->name = $request->name;
+        $model->body = $request->body;
+        $model->save();
+
+
         $FcmToken = User::whereNotNull('device_key')->pluck('device_key')->all();
 
         $serverKey = getConfig('app.pushKey');
@@ -42,14 +48,11 @@ class WebNotificationController extends Controller
         ];
         $encodedData = json_encode($data);
 
-        $headers = [
-            'Authorization:key=' . $serverKey,
-            'Content-Type: application/json',
-        ];
+        $headers = ['Authorization:key='.$serverKey,'Content-Type: application/json',];
 
         $ch = curl_init();
 
-        curl_setopt($ch, CURLOPT_URL, $url);
+        curl_setopt($ch, CURLOPT_URL, 'https://fcm.googleapis.com/fcm/send');
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -67,7 +70,5 @@ class WebNotificationController extends Controller
         curl_close($ch);
 
         return redirect('hr/pushmsg')->with('success','Message sent');
-        // FCM response
-//        dd($result);
     }
 }

@@ -77,7 +77,7 @@
                                 <td class="text-dark">{{ $item->body }}</td>
                                 <td class="text-dark">{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
                                 <td class="text-dark" style="min-width: 100px">
-                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline editDept" data-toggle="modal" data-name="{{ $dep->name }}" data-id="{{ $dep->id }}">Edit Detail</button>
+                                    <button class="btn btn-outline--green py-1 font-11 bg-trans d-none d-lg-inline editDept" data-toggle="modal" data-name="{{ $company_id }}" data-id="{{ $company_id }}">Edit Detail</button>
                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <i class="fa fa-caret-down"></i>
                                     </a>
@@ -122,6 +122,7 @@
                         <div class="form-row">
                             <div class="form-group col-lg-12">
                                 <input id="departmentModalInput" type="text" required placeholder="Message" name="body" class="form-control">
+                                <input type="hidden" name="company_id" value="{{ $company_id }}">
                             </div>
                         </div>
                         <div class="row mt-5">
