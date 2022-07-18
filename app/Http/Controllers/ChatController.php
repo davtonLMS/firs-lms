@@ -276,8 +276,6 @@ class ChatController extends Controller
 
     }
 
-
-
     public function likecomment($post_id)
     {
 

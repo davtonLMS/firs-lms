@@ -34,6 +34,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         '801c31d8ed748cfa537fa45402288c95' => __DIR__ . '/..' . '/psy/psysh/src/functions.php',
         'e39a8b23c42d4e1452234d762b03835a' => __DIR__ . '/..' . '/ramsey/uuid/src/functions.php',
         '2c102faa651ef8ea5874edb585946bce' => __DIR__ . '/..' . '/swiftmailer/swiftmailer/lib/swift_required.php',
+        'cf44199717bf3055b6c87791a4b20b22' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/helpers.php',
         '5f2edeb18ca19ebd9ee6da72dc9f4292' => __DIR__ . '/..' . '/biscolab/laravel-recaptcha/src/helpers.php',
         'ed962a97bd972bc82007176b647d4e36' => __DIR__ . '/..' . '/facade/ignition/src/helpers.php',
         '265b4faa2b3a9766332744949e83bf97' => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Collections/helpers.php',
@@ -218,6 +219,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
             'Brick\\Math\\' => 11,
             'Biscolab\\ReCaptcha\\' => 19,
             'Beta\\Microsoft\\Graph\\' => 21,
+            'Bepsvpt\\SecureHeaders\\' => 22,
             'Barryvdh\\Snappy\\' => 16,
         ),
         'A' => 
@@ -667,6 +669,10 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         array (
             0 => __DIR__ . '/..' . '/microsoft/microsoft-graph/src/Beta/Microsoft/Graph',
         ),
+        'Bepsvpt\\SecureHeaders\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/bepsvpt/secure-headers/src',
+        ),
         'Barryvdh\\Snappy\\' => 
         array (
             0 => __DIR__ . '/..' . '/barryvdh/laravel-snappy/src',
@@ -947,7 +953,9 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Http\\Middleware\\CompanyRolesAuth' => __DIR__ . '/../..' . '/app/Http/Middleware/CompanyRolesAuth.php',
         'App\\Http\\Middleware\\CustomDomain' => __DIR__ . '/../..' . '/app/Http/Middleware/CustomDomain.php',
         'App\\Http\\Middleware\\EncryptCookies' => __DIR__ . '/../..' . '/app/Http/Middleware/EncryptCookies.php',
+        'App\\Http\\Middleware\\HSTS' => __DIR__ . '/../..' . '/app/Http/Middleware/HSTS.php',
         'App\\Http\\Middleware\\HrRoute' => __DIR__ . '/../..' . '/app/Http/Middleware/HrRoute.php',
+        'App\\Http\\Middleware\\HttpRedirect' => __DIR__ . '/../..' . '/app/Http/Middleware/HttpRedirect.php',
         'App\\Http\\Middleware\\PreventRequestsDuringMaintenance' => __DIR__ . '/../..' . '/app/Http/Middleware/PreventRequestsDuringMaintenance.php',
         'App\\Http\\Middleware\\RedirectIfAuthenticated' => __DIR__ . '/../..' . '/app/Http/Middleware/RedirectIfAuthenticated.php',
         'App\\Http\\Middleware\\RolesAuth' => __DIR__ . '/../..' . '/app/Http/Middleware/RolesAuth.php',
@@ -1050,6 +1058,7 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'App\\Models\\Plan_item' => __DIR__ . '/../..' . '/app/Models/Plan_item.php',
         'App\\Models\\Post' => __DIR__ . '/../..' . '/app/Models/Post.php',
         'App\\Models\\Post_like' => __DIR__ . '/../..' . '/app/Models/Post_like.php',
+        'App\\Models\\Pushmsg' => __DIR__ . '/../..' . '/app/Models/Pushmsg.php',
         'App\\Models\\Question' => __DIR__ . '/../..' . '/app/Models/Question.php',
         'App\\Models\\Quiz' => __DIR__ . '/../..' . '/app/Models/Quiz.php',
         'App\\Models\\Quiz_result' => __DIR__ . '/../..' . '/app/Models/Quiz_result.php',
@@ -1102,6 +1111,15 @@ class ComposerStaticInitf234f12e3eab3dee3370c90ca7614803
         'Barryvdh\\Snappy\\PdfFaker' => __DIR__ . '/..' . '/barryvdh/laravel-snappy/src/PdfFaker.php',
         'Barryvdh\\Snappy\\PdfWrapper' => __DIR__ . '/..' . '/barryvdh/laravel-snappy/src/PdfWrapper.php',
         'Barryvdh\\Snappy\\ServiceProvider' => __DIR__ . '/..' . '/barryvdh/laravel-snappy/src/ServiceProvider.php',
+        'Bepsvpt\\SecureHeaders\\Builders\\Builder' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/Builders/Builder.php',
+        'Bepsvpt\\SecureHeaders\\Builders\\ClearSiteDataBuilder' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/Builders/ClearSiteDataBuilder.php',
+        'Bepsvpt\\SecureHeaders\\Builders\\ContentSecurityPolicyBuilder' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/Builders/ContentSecurityPolicyBuilder.php',
+        'Bepsvpt\\SecureHeaders\\Builders\\ExceptCTBuilder' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/Builders/ExceptCTBuilder.php',
+        'Bepsvpt\\SecureHeaders\\Builders\\PermissionsPolicyBuilder' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/Builders/PermissionsPolicyBuilder.php',
+        'Bepsvpt\\SecureHeaders\\Builders\\StrictTransportSecurityBuilder' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/Builders/StrictTransportSecurityBuilder.php',
+        'Bepsvpt\\SecureHeaders\\SecureHeaders' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/SecureHeaders.php',
+        'Bepsvpt\\SecureHeaders\\SecureHeadersMiddleware' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/SecureHeadersMiddleware.php',
+        'Bepsvpt\\SecureHeaders\\SecureHeadersServiceProvider' => __DIR__ . '/..' . '/bepsvpt/secure-headers/src/SecureHeadersServiceProvider.php',
         'Beta\\Microsoft\\Graph\\CallRecords\\Model\\CallRecord' => __DIR__ . '/..' . '/microsoft/microsoft-graph/src/Beta/Microsoft/Graph/CallRecords/Model/CallRecord.php',
         'Beta\\Microsoft\\Graph\\CallRecords\\Model\\CallType' => __DIR__ . '/..' . '/microsoft/microsoft-graph/src/Beta/Microsoft/Graph/CallRecords/Model/CallType.php',
         'Beta\\Microsoft\\Graph\\CallRecords\\Model\\ClientPlatform' => __DIR__ . '/..' . '/microsoft/microsoft-graph/src/Beta/Microsoft/Graph/CallRecords/Model/ClientPlatform.php',

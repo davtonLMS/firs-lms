@@ -5,7 +5,7 @@
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '20141a6cf084db30485169ceb7ebbabbe66a66da',
+        'reference' => 'a8e52923febb8fd426d7155730321abb824e5d96',
         'name' => 'laravel/laravel',
         'dev' => true,
     ),
@@ -53,6 +53,15 @@
             'install_path' => __DIR__ . '/../barryvdh/laravel-snappy',
             'aliases' => array(),
             'reference' => '1903ab84171072b6bff8d98eb58d38b2c9aaf645',
+            'dev_requirement' => false,
+        ),
+        'bepsvpt/secure-headers' => array(
+            'pretty_version' => '7.2.0',
+            'version' => '7.2.0.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../bepsvpt/secure-headers',
+            'aliases' => array(),
+            'reference' => 'e02d80065aae06a66220693e9c321787657fb20b',
             'dev_requirement' => false,
         ),
         'biscolab/laravel-recaptcha' => array(
@@ -582,7 +591,7 @@
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '20141a6cf084db30485169ceb7ebbabbe66a66da',
+            'reference' => 'a8e52923febb8fd426d7155730321abb824e5d96',
             'dev_requirement' => false,
         ),
         'laravel/serializable-closure' => array(
@@ -1101,8 +1110,8 @@
         'psr/log-implementation' => array(
             'dev_requirement' => false,
             'provided' => array(
-                0 => '1.0|2.0',
-                1 => '1.0.0 || 2.0.0 || 3.0.0',
+                0 => '1.0.0 || 2.0.0 || 3.0.0',
+                1 => '1.0|2.0',
             ),
         ),
         'psr/simple-cache' => array(
