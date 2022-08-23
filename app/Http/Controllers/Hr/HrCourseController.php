@@ -2043,7 +2043,7 @@ class HrCourseController extends Controller
             $mailer->subject = 'Course Request: Declined';
             $mailer->to = $course_request->user->email;
             $mailer->content = $emailContent;
-            $mail->company_id = $company->id;
+            $mailer->company_id = $company->id;
             $mailer->save();
             SendEmail::dispatch($mailer);
 
