@@ -17,7 +17,6 @@ namespace OneLogin\Saml2;
 
 use RobRichards\XMLSecLibs\XMLSecurityKey;
 use RobRichards\XMLSecLibs\XMLSecEnc;
-use Illuminate\Support\Facades\Log;
 
 use DOMDocument;
 use DOMNodeList;
@@ -416,7 +415,6 @@ class Response
                 $fingerprint = $idpData['certFingerprint'];
                 $fingerprintalg = $idpData['certFingerprintAlgorithm'];
 
-
                 $multiCerts = null;
                 $existsMultiX509Sign = isset($idpData['x509certMulti']) && isset($idpData['x509certMulti']['signing']) && !empty($idpData['x509certMulti']['signing']);
 
@@ -435,10 +433,10 @@ class Response
                 // If find a Signature on the Assertion (decrypted assertion if was encrypted)
                 $documentToCheckAssertion = $this->encrypted ? $this->decryptedDocument : $this->document;
                 if ($hasSignedAssertion && !Utils::validateSign($documentToCheckAssertion, $cert, $fingerprint, $fingerprintalg, Utils::ASSERTION_SIGNATURE_XPATH, $multiCerts)) {
-//                    throw new ValidationError(
-//                        "Signature validation failed. SAML Response rejected",
-//                        ValidationError::INVALID_SIGNATURE
-//                    );
+                    throw new ValidationError(
+                        "Signature validation failed. SAML Response rejected",
+                        ValidationError::INVALID_SIGNATURE
+                    );
                 }
             }
             return true;

@@ -14,6 +14,8 @@ use Illuminate\Http\Request;
 
 define('LARAVEL_START', microtime(true));
 
+
+
 if (file_exists(__DIR__.'/../storage/framework/maintenance.php')) {
     require __DIR__.'/../storage/framework/maintenance.php';
 }
@@ -64,7 +66,7 @@ $kernel = $app->make(Kernel::class);
 //    $request = Illuminate\Http\Request::capture()
 //);
 
-
+//phpinfo();
 $response = tap($kernel->handle(
     $request = Request::capture()
 ))->send();
@@ -72,3 +74,21 @@ $response = tap($kernel->handle(
 //$response->send();
 
 $kernel->terminate($request, $response);
+
+
+
+
+
+
+
+
+//
+//$kernel = $app->make(Illuminate\Contracts\Http\Kernel::class);
+//
+//$response = $kernel->handle(
+//    $request = Illuminate\Http\Request::capture()
+//);
+//
+//$response->send();
+//
+//$kernel->terminate($request, $response);

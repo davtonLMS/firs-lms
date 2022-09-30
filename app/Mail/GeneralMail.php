@@ -52,6 +52,12 @@ class GeneralMail extends Mailable
                         ->subject($this->data['subject'])
                         ->with([ 'msg' => $this->data['msg']]);
 
+                } elseif($this->data['company'] == 'armacademy') {
+                    return $this->view($this->data['template'])
+                        ->from('armacademy@arm.com.ng')
+                        ->subject($this->data['subject'])
+                        ->with([ 'msg' => $this->data['msg']]);
+
                 } else {
                     return $this->view($this->data['template'])
                         ->subject($this->data['subject'])

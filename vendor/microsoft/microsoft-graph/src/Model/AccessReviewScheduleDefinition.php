@@ -399,6 +399,36 @@ class AccessReviewScheduleDefinition extends Entity
         return $this;
     }
 
+
+     /**
+     * Gets the stageSettings
+    * Required only for a multi-stage access review to define the stages and their settings. You can break down each review instance into up to three sequential stages, where each stage can have a different set of reviewers, fallback reviewers, and settings. Stages will be created sequentially based on the dependsOn property. Optional.  When this property is defined, its settings are used instead of the corresponding settings in the accessReviewScheduleDefinition object and its settings, reviewers, and fallbackReviewers properties.
+     *
+     * @return array|null The stageSettings
+     */
+    public function getStageSettings()
+    {
+        if (array_key_exists("stageSettings", $this->_propDict)) {
+           return $this->_propDict["stageSettings"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the stageSettings
+    * Required only for a multi-stage access review to define the stages and their settings. You can break down each review instance into up to three sequential stages, where each stage can have a different set of reviewers, fallback reviewers, and settings. Stages will be created sequentially based on the dependsOn property. Optional.  When this property is defined, its settings are used instead of the corresponding settings in the accessReviewScheduleDefinition object and its settings, reviewers, and fallbackReviewers properties.
+    *
+    * @param AccessReviewStageSettings[] $val The stageSettings
+    *
+    * @return AccessReviewScheduleDefinition
+    */
+    public function setStageSettings($val)
+    {
+        $this->_propDict["stageSettings"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the status
     * This read-only field specifies the status of an access review. The typical states include Initializing, NotStarted, Starting, InProgress, Completing, Completed, AutoReviewing, and AutoReviewed.  Supports $select, $orderby, and $filter (eq only). Read-only.
@@ -431,7 +461,7 @@ class AccessReviewScheduleDefinition extends Entity
 
      /**
      * Gets the instances
-    * Set of access reviews instances for this access review series. Access reviews that do not recur will only have one instance; otherwise, there is an instance for each recurrence.
+    * If the accessReviewScheduleDefinition is a recurring access review, instances represent each recurrence. A review that does not recur will have exactly one instance. Instances also represent each unique resource under review in the accessReviewScheduleDefinition. If a review has multiple resources and multiple instances, each resource will have a unique instance for each recurrence.
      *
      * @return array|null The instances
      */
@@ -446,7 +476,7 @@ class AccessReviewScheduleDefinition extends Entity
 
     /**
     * Sets the instances
-    * Set of access reviews instances for this access review series. Access reviews that do not recur will only have one instance; otherwise, there is an instance for each recurrence.
+    * If the accessReviewScheduleDefinition is a recurring access review, instances represent each recurrence. A review that does not recur will have exactly one instance. Instances also represent each unique resource under review in the accessReviewScheduleDefinition. If a review has multiple resources and multiple instances, each resource will have a unique instance for each recurrence.
     *
     * @param AccessReviewInstance[] $val The instances
     *

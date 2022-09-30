@@ -59,7 +59,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the appId
-    * The unique identifier for the application that is assigned by Azure AD. Not nullable. Read-only.
+    * The unique identifier for the application that is assigned by Azure AD. Not nullable. Read-only. Supports $filter (eq).
     *
     * @return string|null The appId
     */
@@ -74,7 +74,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the appId
-    * The unique identifier for the application that is assigned by Azure AD. Not nullable. Read-only.
+    * The unique identifier for the application that is assigned by Azure AD. Not nullable. Read-only. Supports $filter (eq).
     *
     * @param string $val The appId
     *
@@ -697,6 +697,39 @@ class Application extends DirectoryObject
         return $this;
     }
 
+    /**
+    * Gets the requestSignatureVerification
+    * Specifies whether this application requires Azure AD to verify the signed authentication requests.
+    *
+    * @return RequestSignatureVerification|null The requestSignatureVerification
+    */
+    public function getRequestSignatureVerification()
+    {
+        if (array_key_exists("requestSignatureVerification", $this->_propDict)) {
+            if (is_a($this->_propDict["requestSignatureVerification"], "\Beta\Microsoft\Graph\Model\RequestSignatureVerification") || is_null($this->_propDict["requestSignatureVerification"])) {
+                return $this->_propDict["requestSignatureVerification"];
+            } else {
+                $this->_propDict["requestSignatureVerification"] = new RequestSignatureVerification($this->_propDict["requestSignatureVerification"]);
+                return $this->_propDict["requestSignatureVerification"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the requestSignatureVerification
+    * Specifies whether this application requires Azure AD to verify the signed authentication requests.
+    *
+    * @param RequestSignatureVerification $val The requestSignatureVerification
+    *
+    * @return Application
+    */
+    public function setRequestSignatureVerification($val)
+    {
+        $this->_propDict["requestSignatureVerification"] = $val;
+        return $this;
+    }
+
 
      /**
      * Gets the requiredResourceAccess
@@ -724,6 +757,35 @@ class Application extends DirectoryObject
     public function setRequiredResourceAccess($val)
     {
         $this->_propDict["requiredResourceAccess"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the samlMetadataUrl
+    * The URL where the service exposes SAML metadata for federation. This property is valid only for single-tenant applications. Nullable.
+    *
+    * @return string|null The samlMetadataUrl
+    */
+    public function getSamlMetadataUrl()
+    {
+        if (array_key_exists("samlMetadataUrl", $this->_propDict)) {
+            return $this->_propDict["samlMetadataUrl"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the samlMetadataUrl
+    * The URL where the service exposes SAML metadata for federation. This property is valid only for single-tenant applications. Nullable.
+    *
+    * @param string $val The samlMetadataUrl
+    *
+    * @return Application
+    */
+    public function setSamlMetadataUrl($val)
+    {
+        $this->_propDict["samlMetadataUrl"] = $val;
         return $this;
     }
 
@@ -1069,7 +1131,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the createdOnBehalfOf
-    * Read-only.
+    * Supports $filter (eq when counting empty collections). Read-only.
     *
     * @return DirectoryObject|null The createdOnBehalfOf
     */
@@ -1088,7 +1150,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the createdOnBehalfOf
-    * Read-only.
+    * Supports $filter (eq when counting empty collections). Read-only.
     *
     * @param DirectoryObject $val The createdOnBehalfOf
     *
@@ -1103,7 +1165,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the extensionProperties
-    * Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
+    * Read-only. Nullable. Supports $expand and $filter (eq and ne when counting empty collections and only with advanced query parameters).
      *
      * @return array|null The extensionProperties
      */
@@ -1118,7 +1180,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the extensionProperties
-    * Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
+    * Read-only. Nullable. Supports $expand and $filter (eq and ne when counting empty collections and only with advanced query parameters).
     *
     * @param ExtensionProperty[] $val The extensionProperties
     *
@@ -1191,7 +1253,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the owners
-    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand.
+    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
      *
      * @return array|null The owners
      */
@@ -1206,7 +1268,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the owners
-    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand.
+    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
     *
     * @param DirectoryObject[] $val The owners
     *

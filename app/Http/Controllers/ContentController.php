@@ -49,10 +49,11 @@ class ContentController extends Controller
     {
         try
         {
-            if(isset($_GET['inf'])) {
-                phpinfo();
-                exit;
-            }
+//            dd('here');
+//            if(isset($_GET['inf'])) {
+//                phpinfo();
+//                exit;
+//            }
 
             if ($request->getHost() == "lms.fcmb.com") {
                     return redirect("/login");
