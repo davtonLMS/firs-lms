@@ -29,6 +29,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('command:setinvoice')->daily();
         $schedule->command('command:courseReminder')->daily();
+        $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->daily();
     }
 

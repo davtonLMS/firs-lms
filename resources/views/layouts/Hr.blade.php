@@ -37,6 +37,10 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
 
+
+    <link href="{{ asset('datetimepicker/datetimepicker.css') }}" rel="stylesheet">
+
+
     <style>
         #nav-home-tab.active {
             border-radius: 0px;
@@ -173,6 +177,34 @@
 
 <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
+
+
+<script src="{{ asset('datetimepicker/datetimepicker.js') }}"></script>
+{{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
+<script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
+<script>
+    // $('#picker').dateTimePicker();
+    $('#startDateTimePicker').dateTimePicker({
+        dateFormat: "YYYY-MM-DD HH:mm",
+        locale: 'en',
+        showTime: true,
+        selectData: "now",
+        positionShift: { top: 20, left: 0},
+        title: "Select Date and Time",
+        buttonTitle: "Select"
+    });
+
+    $('#endDateTimePicker').dateTimePicker({
+        dateFormat: "YYYY-MM-DD HH:mm",
+        locale: 'en',
+        showTime: true,
+        selectData: "now",
+        positionShift: { top: 20, left: 0},
+        title: "Select Date and Time",
+        buttonTitle: "Select"
+    });
+</script>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 

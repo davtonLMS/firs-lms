@@ -14,6 +14,7 @@ use App\Models\Company;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
 use App\Models\Course_company;
+use App\Models\Course_duration;
 use App\Models\Course_rating;
 use App\Models\Course_request;
 use App\Models\Course_user;
@@ -228,6 +229,13 @@ class SfCourseController extends Controller
 
             $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
 
+            //get course duration
+            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();;
+            if(date("Y-m-d", strtotime($courseDuration->start)) < date("Y-m-d")){
+                return back()->with('error','Course not active yet!');
+            }
+
+
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');
             }
@@ -364,6 +372,7 @@ class SfCourseController extends Controller
 
             return view('staff.course.take_course')->with($this->data);
         } catch (\Exception $e){
+            dd($e);
             throw new PageException($e);
         }
 
@@ -394,6 +403,12 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
+
+            //get course duration
+            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();;
+            if(date("Y-m-d", strtotime($courseDuration->start)) < date("Y-m-d")){
+                return back()->with('error','Course not active yet!');
+            }
 
             //get retake count
             if(!is_object($course)){

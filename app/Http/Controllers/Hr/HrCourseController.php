@@ -522,23 +522,32 @@ class HrCourseController extends Controller
 
     }
 
-    public function setDuration(Request $request)
+    public function setDuration(Request $request, $course_id)
     {
         try {
             $company = $request->tenant;
 
-            $course_id = $request->input('course_id');
 
-            $courseDuration = new Course_duration();
 
-            $courseDuration->company_id = $company->id;
-            $courseDuration->course_id = $course_id;
-            $courseDuration->duration = $request->input('duration');
-            $courseDuration->save();
+            if(isset($_POST) && !empty($_POST))
+            {
+                $courseDuration = new Course_duration();
 
-            return redirect('hr/courses')->with('success','course duration set');
+                $courseDuration->company_id = $company->id;
+                $courseDuration->course_id = $course_id;
+                $courseDuration->start = $request->input('start');
+                $courseDuration->end = $request->input('end');
+                $courseDuration->save();
+
+                return redirect('hr/courses')->with('success','course duration set');
+            }
+
+
+
+            return view('hr.course.set_duration')->with($this->data);
 
         } catch (\Exception $e){
+//            dd($e);
             throw new PageException($e);
         }
 

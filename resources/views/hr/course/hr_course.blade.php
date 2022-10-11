@@ -170,7 +170,8 @@
                                                         @endif
                                                     @endif
 
-                                                        <a class="dropdown-item font-12 setDuration set_duration" data-cid="{{ $cou->course_id }}" href="#" >Set Course Duration</a>
+{{--                                                        <a class="dropdown-item font-12 setDuration set_duration" data-cid="{{ $cou->course_id }}" href="#" >Set Course Duration</a>--}}
+                                                        <a class="dropdown-item font-12" href="{{ url('hr/course/setduration/'.$cou->course_id) }}" >Set Course Duration</a>
 
                                                         <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
                                                     <a class="dropdown-item font-12" href="{{ url('hr/course/report/'.$cou->course_id) }}">View Report</a>
@@ -379,7 +380,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Set Course Duration</h6>
+                    <h6 class="modal-title text-center mx-auto">Set Course Durationhhh</h6>
                     <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
                 </div>
                 <div class="modal-body">
@@ -388,6 +389,11 @@
                         <div class="form-row">
                             <div class="form-group col-lg-6">
                                 <input type="hidden" id="cid" name="course_id">
+
+                                <div id="picker"> </div>
+                                <input type="hidden" id="result" value="">
+
+
                                 <input
                                     oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
                                     type="number" pattern="\d*" class="form-control font-14" name="duration" placeholder="Set Course Duration(Days)" maxlength="10" min="0">
