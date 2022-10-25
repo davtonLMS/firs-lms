@@ -216,8 +216,6 @@
                 });
             });
 
-
-
             const actualBtn = document.getElementById('pdf-upload');
 
             const fileChosen = document.getElementById('pdf-chosen');
