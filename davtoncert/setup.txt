@@ -1,0 +1,4 @@
+1. Generate a csr file inside /var/www/cert/davtoncert
+2. When csr is generated, a private key is generated at the same location
+3. use your csr to get a new certificate
+4. install the certificate using the instructions in the file provided by the certificate provider

@@ -230,8 +230,16 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();;
-            if(date("Y-m-d", strtotime($courseDuration->start)) < date("Y-m-d")){
+            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
+            $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+            $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+            $today = date("Y-m-d");
+
+            if($courseStartDate > $today){
+                return back()->with('error','Course not active yet!');
+            }
+
+            if($courseEndDate < $today){
                 return back()->with('error','Course not active yet!');
             }
 
