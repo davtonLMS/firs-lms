@@ -415,17 +415,17 @@ class SfCourseController extends Controller
             //get course duration
             $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();;
             if(date("Y-m-d", strtotime($courseDuration->start)) < date("Y-m-d")){
-                return back()->with('error','Course not active yet!');
+                return redirect("sf/course")->with('error','Course not active yet!');
             }
 
             //get retake count
             if(!is_object($course)){
-                return back()->with('error','Course does not exist!');
+                return redirect("sf/course")->with('error','Course does not exist!');
             }
 
             //determine course type
             if(!is_object($course->type)) {
-                return back()->with('error','Invalid Course type');
+                return redirect("sf/course")->with('error','Invalid Course type');
             }
 
             if($course->type->slug != "scorm"){
