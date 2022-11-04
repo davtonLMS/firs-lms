@@ -93,9 +93,10 @@
                                                                 <?php
                                                                 if(is_object($ass->duration))
                                                                     {
-                                                                        $duration = $ass->duration->duration;
+//                                                                $duration = $ass->duration->duration;
+                                                                    $duration = days_between($ass->duration->start, $ass->duration->end);
 
-                                                                    $date_assigned = date('Y-m-d', strtotime($ass->created_at));
+                                                                    $date_assigned = date('Y-m-d', strtotime($ass->duration->start));
                                                                     $today = date('Y-m-d');
 
                                                                     $days_between = days_between($date_assigned, $today);
