@@ -176,7 +176,9 @@ class SfCourseController extends Controller
                 ->whereNull('visible')
                 ->get();
 
-
+            foreach ($this->data['courses'] as $item){
+                dd($item->course);
+            }
 
 
             dd($this->data['courses']);
