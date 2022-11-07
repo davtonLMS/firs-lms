@@ -240,7 +240,7 @@ class SfCourseController extends Controller
             }
 
             if($courseEndDate < $today){
-                return back()->with('error','Course not active yet!');
+                return back()->with('error','Course duration has expired!');
             }
 
 
@@ -413,10 +413,29 @@ class SfCourseController extends Controller
             $this->data['scormlog_url'] = url('api/savescormlms');
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();;
-            if(date("Y-m-d", strtotime($courseDuration->start)) < date("Y-m-d")){
+//            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
+//            if(date("Y-m-d", strtotime($courseDuration->start)) < date("Y-m-d")){
+//                return redirect("sf/course")->with('error','Course not active yet!');
+//            }
+
+
+            //get course duration
+            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
+            $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+            $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+            $today = date("Y-m-d");
+
+            if($courseStartDate > $today){
                 return redirect("sf/course")->with('error','Course not active yet!');
             }
+
+            if($courseEndDate < $today){
+                return redirect("sf/course")->with('error','Course duration has expired!');
+            }
+
+
+
+
 
             //get retake count
             if(!is_object($course)){
