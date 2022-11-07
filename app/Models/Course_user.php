@@ -24,8 +24,13 @@ class Course_user extends Model implements Auditable {
     }
 
     public function duration(){
-        return $this->belongsTo('App\Models\Course_duration', 'course_duration_id');
+        return $this->hasOne('App\Models\Course_duration')->latest();
     }
+
+//    public function phone()
+//    {
+//        return $this->hasOne('App\Model\PhoneNumber')->latest();
+//    }
 
     public function status(){
         return $this->belongsTo('App\Models\Status', 'status_id');
