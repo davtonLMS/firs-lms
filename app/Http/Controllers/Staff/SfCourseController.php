@@ -236,11 +236,11 @@ class SfCourseController extends Controller
             $today = date("Y-m-d");
 
             if($courseStartDate > $today){
-                return back()->with('error','Course not active yet!!');
+                return back()->with('error','Course not active yet!');
             }
 
             if($courseEndDate < $today){
-                return back()->with('error','Course duration has expired!!!');
+                return back()->with('error','Course duration has expired!');
             }
 
 
@@ -426,11 +426,11 @@ class SfCourseController extends Controller
             $today = date("Y-m-d");
 
             if($courseStartDate > $today){
-                return redirect("sf/course")->with('error','Course not active yet!!!!');
+                return redirect("sf/course")->with('error','Course not active yet!');
             }
 
             if($courseEndDate < $today){
-                return redirect("sf/course")->with('error','Course duration has expired!!!!!');
+                return redirect("sf/course")->with('error','Course duration has expired!');
             }
 
 

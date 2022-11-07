@@ -1612,33 +1612,6 @@ class HrCourseController extends Controller
                     $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
                     $array['created_at'] = $item->created_at;
 
-//                    $quiz_results = Quiz_result::where('company_id', $company->id)
-//                        ->where('course_id',$course_id)
-//                        ->where('user_id',$item->user_id)
-//                        ->has('company')
-//                        ->has('quiz')
-//                        ->has('course')
-//                        ->has('user')
-//                        ->orderBy('percent','desc')
-//                        ->groupBy('quiz_id')
-//                        ->get();
-
-
-//                    $totalScore = 0;
-//                     foreach ($quiz_results as $qui)
-//                     {
-//                         $totalScore = $totalScore + $qui->percent;
-//                     }
-//
-//                    $resultCount = count($quiz_results);
-//
-//                    if($resultCount == 0)
-//                    {
-//                        $array['aggregate_score'] = 'Nil';
-//                    } else {
-//                        $array['aggregate_score'] = $totalScore / $resultCount;
-//                    }
-
                     $array['aggregate_score'] = $item->score;
                     $array['status'] = is_object($item->status) ? $item->status->name : '';
                     $array['status_id'] = $item->status_id;
