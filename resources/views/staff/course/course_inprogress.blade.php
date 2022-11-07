@@ -91,11 +91,11 @@
 
 
                                                                 <?php
-                                                                if(is_object($ass->course->duration))
+                                                                if(is_object($ass->course->courseDuration))
                                                                     {
 //                                                                $duration = $ass->duration->duration;
-                                                                $courseStartDate = date("Y-m-d", strtotime($ass->course->duration->start));
-                                                                $courseEndDate = date("Y-m-d", strtotime($ass->course->duration->end));
+                                                                $courseStartDate = date("Y-m-d", strtotime($ass->course->courseDuration->start));
+                                                                $courseEndDate = date("Y-m-d", strtotime($ass->course->courseDuration->end));
                                                                     $duration = days_between($courseStartDate, $courseEndDate);
 
 //                                                                    $date_assigned = date('Y-m-d', strtotime($ass->duration->start));
@@ -105,7 +105,7 @@
 //                                                                $days_between = days_between($date_assigned, $today);
                                                                     if($days_between > $duration)
                                                                         {
-                                                                            $days_left = $ass->course->duration->id."  0 day left";
+                                                                            $days_left = "0 day left";
                                                                         } else {
                                                                             $days_left = $duration - $days_between." day(s) left";
                                                                         }

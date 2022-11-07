@@ -171,15 +171,9 @@ class SfCourseController extends Controller
             $this->data['courses'] = Course_user::where('user_id',$user_id)
                 ->where('status_id',$inprogress_status_id)
                 ->with(['course','course.courseDuration'])
-//                ->has('course.duration')
                 ->orderBy('id','desc')
                 ->whereNull('visible')
                 ->get();
-
-            foreach ($this->data['courses'] as $item){
-                $course = $item->course->courseDuration;
-                dd($course->start);
-            }
 
 
 
