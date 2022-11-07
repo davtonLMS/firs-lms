@@ -91,11 +91,11 @@
 
 
                                                                 <?php
-                                                                if(is_object($ass->duration))
+                                                                if(is_object($ass->course->duration))
                                                                     {
 //                                                                $duration = $ass->duration->duration;
-                                                                $courseStartDate = date("Y-m-d", strtotime($ass->duration->start));
-                                                                $courseEndDate = date("Y-m-d", strtotime($ass->duration->end));
+                                                                $courseStartDate = date("Y-m-d", strtotime($ass->course->duration->start));
+                                                                $courseEndDate = date("Y-m-d", strtotime($ass->course->duration->end));
                                                                     $duration = days_between($courseStartDate, $courseEndDate);
 
 //                                                                    $date_assigned = date('Y-m-d', strtotime($ass->duration->start));
@@ -105,7 +105,7 @@
 //                                                                $days_between = days_between($date_assigned, $today);
                                                                     if($days_between > $duration)
                                                                         {
-                                                                            $days_left = $ass->duration->id."  0 day left";
+                                                                            $days_left = $ass->course->duration->id."  0 day left";
                                                                         } else {
                                                                             $days_left = $duration - $days_between." day(s) left";
                                                                         }
