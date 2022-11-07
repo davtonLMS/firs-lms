@@ -179,6 +179,9 @@ class SfCourseController extends Controller
             foreach ($this->data['courses'] as $item){
                 $course = $item->course;
 
+                foreach ($course->duration as $ite){
+                    dd($ite);
+                }
 
                 dd($course->duration->start);
             }
