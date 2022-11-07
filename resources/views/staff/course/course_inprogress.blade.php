@@ -91,8 +91,8 @@
 
 
                                                                 <?php
-                                                                //if(is_object($ass->course->duration))
-                                                                   // {
+                                                                if(is_object($ass->course->duration))
+                                                                    {
 //                                                                $duration = $ass->duration->duration;
                                                                 $courseStartDate = date("Y-m-d", strtotime($ass->course->duration->start));
                                                                 $courseEndDate = date("Y-m-d", strtotime($ass->course->duration->end));
@@ -112,7 +112,7 @@
 
                                                                 ?>
                                                             <span>{{ $days_left }}</span>
-                                                                <?php //} ?>
+                                                                <?php } ?>
                                                         </div>
 
                                                         <p class="font-12">{{ $ass->course->synopsis }}</p>
