@@ -99,7 +99,7 @@ class SfCourseController extends Controller
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
-                ->with('course')
+                ->with(['course','course.courseDuration'])
                 ->where(function($query) {
                     $query->where('course_mode_id',NULL)
                         ->orWhere('course_mode_id','!=',CourseMode::getId('requested'));
@@ -113,7 +113,7 @@ class SfCourseController extends Controller
 
 
             $this->data['user_requested_courses'] = Course_user::where('user_id',$user_id)
-                ->with('course')
+                ->with(['course','course.courseDuration'])
                 ->where('course_mode_id',$requestedID)
                 ->where('status_id','!=',$uncompletedID)
                 ->where('status_id','!=',$completedID)
@@ -126,7 +126,7 @@ class SfCourseController extends Controller
 
 
             $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
-                ->with('course')
+                ->with(['course','course.courseDuration'])
                 ->whereNull('visible')
                 ->whereNull('status_id')
                 ->where('course_assignment_type_id',$self_enrolled_id)
