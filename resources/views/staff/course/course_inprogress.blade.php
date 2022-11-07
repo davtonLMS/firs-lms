@@ -105,7 +105,7 @@
 //                                                                $days_between = days_between($date_assigned, $today);
                                                                     if($days_between > $duration)
                                                                         {
-                                                                            $days_left = "0 day left";
+                                                                            $days_left = $duration."  0 day left";
                                                                         } else {
                                                                             $days_left = $duration - $days_between." day(s) left";
                                                                         }
