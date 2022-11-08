@@ -93,26 +93,27 @@
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Workflow</p>
                                         <p class="font-13">This gives you access to integrate with your organisation's active directory. </p>
-                                    </div>
-                                </div>
-                            </a>
-
-
-
-                            <a href="/course-assignment.html">
-                                <div class="col-lg-4 col-md-6">
-                                    <div class="assignment-card">
-                                        <div class="icon-wrap text-center">
-                                            <img
-                                                src="{{ asset('hr/img/course_assignment.svg') }}"
-                                                alt="course-assignment"
-                                            />
-                                        </div>
-                                        <p>Course Assignments</p>
                                         <button class="btn">View Course Assignments</button>
                                     </div>
                                 </div>
                             </a>
+
+
+
+{{--                            <a href="/course-assignment.html">--}}
+{{--                                <div class="col-lg-4 col-md-6">--}}
+{{--                                    <div class="assignment-card">--}}
+{{--                                        <div class="icon-wrap text-center">--}}
+{{--                                            <img--}}
+{{--                                                src="{{ asset('hr/img/course_assignment.svg') }}"--}}
+{{--                                                alt="course-assignment"--}}
+{{--                                            />--}}
+{{--                                        </div>--}}
+{{--                                        <p>Course Assignments</p>--}}
+{{--                                        <button class="btn">View Course Assignments</button>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
+{{--                            </a>--}}
 
 
                         </div>
