@@ -88,7 +88,7 @@
                             <a href="/hr/workflow">
                                 <div class="settings-card px-3 py-2 d-flex">
                                     <div class="col-2 px-0">
-                                        <img src="{{ asset('hr/img/course_assignment.svg') }}" alt="Notifications" class="img-fluid mt-4" />
+                                        <img src="{{ asset('hr/img/settings_notifications.svg') }}" alt="Notifications" class="img-fluid mt-4" />
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Workflow</p>
