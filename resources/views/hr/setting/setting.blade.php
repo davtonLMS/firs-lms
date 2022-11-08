@@ -92,8 +92,8 @@
                                     </div>
                                     <div class="col-10 px-0">
                                         <p class="font-14 mb-1 weight-semi-bold">Workflow</p>
-                                        <p class="font-13">Course Assignments</p>
-                                        <button class="btn">View Course Assignments</button>
+                                        <p class="font-13">View Course Assignments</p>
+{{--                                        <button class="btn">View Course Assignments</button>--}}
                                     </div>
                                 </div>
                             </a>
