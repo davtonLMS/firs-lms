@@ -146,21 +146,20 @@
                                                                 @endif
 
                                                                 <?php
-                                                                if(is_object($ass->duration))
+                                                                    if(is_object($ass->course->courseDuration))
                                                                     {
-                                                                        $duration = $ass->duration->duration;
-
-                                                                    $date_assigned = date('Y-m-d', strtotime($ass->created_at));
+                                                                    $courseStartDate = date("Y-m-d", strtotime($ass->course->courseDuration->start));
+                                                                    $courseEndDate = date("Y-m-d", strtotime($ass->course->courseDuration->end));
+                                                                    $duration = days_between($courseStartDate, $courseEndDate);
                                                                     $today = date('Y-m-d');
 
-                                                                    $days_between = days_between($date_assigned, $today);
+                                                                    $days_between = days_between($courseStartDate, $today);
                                                                     if($days_between > $duration)
-                                                                        {
-                                                                            $days_left = "0 day left";
-                                                                        } else {
-                                                                            $days_left = $duration - $days_between." day(s) left";
-                                                                        }
-
+                                                                    {
+                                                                        $days_left = "0 day left";
+                                                                    } else {
+                                                                        $days_left = $duration - $days_between." day(s) left";
+                                                                    }
                                                                 ?>
                                                             <span>{{ $days_left }}</span>
                                                                 <?php } ?>
