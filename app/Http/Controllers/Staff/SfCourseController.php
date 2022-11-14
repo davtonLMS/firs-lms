@@ -423,20 +423,20 @@ class SfCourseController extends Controller
 
             //get course duration
             $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
-            $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-            $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
-            $today = date("Y-m-d");
 
-            if($courseStartDate > $today){
-                return redirect("sf/course")->with('error','Course not active yet!');
+            if(is_object($courseDuration)){
+                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                $today = date("Y-m-d");
+
+                if($courseStartDate > $today){
+                    return redirect("sf/course")->with('error','Course not active yet!');
+                }
+
+                if($courseEndDate < $today){
+                    return redirect("sf/course")->with('error','Course duration has expired!');
+                }
             }
-
-            if($courseEndDate < $today){
-                return redirect("sf/course")->with('error','Course duration has expired!');
-            }
-
-
-
 
 
             //get retake count
