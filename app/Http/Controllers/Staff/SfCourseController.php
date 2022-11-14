@@ -233,6 +233,10 @@ class SfCourseController extends Controller
 
             //get course duration
             $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
+
+            if(!is_object($courseDuration)){
+                return redirect("sf/course")->with('error','Course duration not set!');
+            }
             $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
             $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
             $today = date("Y-m-d");
