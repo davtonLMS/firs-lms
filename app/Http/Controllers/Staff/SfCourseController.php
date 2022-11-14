@@ -234,21 +234,20 @@ class SfCourseController extends Controller
             //get course duration
             $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
 
-            if(!is_object($courseDuration)){
-                return redirect("sf/course")->with('error','Please set course duration first!');
-            }
-            $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-            $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
-            $today = date("Y-m-d");
+            if(is_object($courseDuration)){
+//              return redirect("sf/course")->with('error','Please set course duration first!');
+                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                $today = date("Y-m-d");
 
-            if($courseStartDate > $today){
-                return back()->with('error','Course not active yet!');
-            }
+                if($courseStartDate > $today){
+                    return back()->with('error','Course not active yet!');
+                }
 
-            if($courseEndDate < $today){
-                return back()->with('error','Course duration has expired!');
+                if($courseEndDate < $today){
+                    return back()->with('error','Course duration has expired!');
+                }
             }
-
 
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');
@@ -299,8 +298,6 @@ class SfCourseController extends Controller
                 //update course user
                 //this is the first time of taking course
                 //set progress bar to 25
-
-
                 if(is_object($course_user)){
 //                    $course_user->progress_bar = 25;
                     $course_user->status_id = Status::getId('in-progress');
