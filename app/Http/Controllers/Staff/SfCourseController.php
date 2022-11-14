@@ -278,7 +278,7 @@ class SfCourseController extends Controller
             }
 
             if($course->type->slug == "scorm"){
-                return redirect("sf/course/playscorm/".$course->slug);
+                return redirect("sf/course/playscorm/".$course_user_id."/".$course->slug);
             }
 
             $this->data['course_id'] = $course->id;
@@ -400,7 +400,7 @@ class SfCourseController extends Controller
 
     }
 
-    public function takeScormCourse(Request $request, $slug)
+    public function takeScormCourse(Request $request, $course_user_id, $slug)
     {
         try {
 
@@ -413,6 +413,8 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
+
+            $course_user = Course_user::where('id',$course_user_id)->first();
 
             //get course duration
 //            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
@@ -458,11 +460,11 @@ class SfCourseController extends Controller
                 return redirect("sf/course")->with('error','unknown scorm type');
             }
 
-            //
-            $course_user = Course_user::where('course_id',$course->id)
-                ->where('user_id',Auth::id())
-                ->orderBy('id','desc')
-                ->first();
+
+//            $course_user = Course_user::where('course_id',$course->id)
+//                ->where('user_id',Auth::id())
+//                ->orderBy('id','desc')
+//                ->first();
 
             if(!is_object($course_user)){
                 return redirect("sf/course")->with('error','Course not yet assigned to you');
