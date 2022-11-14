@@ -37,6 +37,7 @@ use App\Models\Resource;
 use App\Models\Videotype;
 use App\User;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
@@ -85,7 +86,7 @@ class HrCourseController extends Controller
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
                 if(!empty($_GET['sd']) && !empty($_GET['ed']))
-                $courses->whereBetween('created_at', [$fromDate, $toDate]);
+                    $courses->whereBetween('created_at', [$fromDate, $toDate]);
             }
 
             if(isset($_GET['cid'])) {
@@ -97,26 +98,26 @@ class HrCourseController extends Controller
             }
 
             $this->data['courses'] = $courses->groupBy('course_id')
-                    ->orderBy('id','desc')
-                    ->get();
+                ->orderBy('id','desc')
+                ->get();
 
 
-                $learning_paths = Learning_path::where('company_id',$company->id);
-                    if(isset($_GET['sd']) && isset($_GET['ed'])) {
-                        $fromDate = $_GET['sd'];
-                        $toDate = $_GET['ed'];
-                        if(!empty($_GET['sd']) && !empty($_GET['ed']))
-                            $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
-                    }
+            $learning_paths = Learning_path::where('company_id',$company->id);
+            if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+                if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                    $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
+            }
             $this->data['learning_paths'] = $learning_paths->get();
 
             $categories = Category::where('group','course')->where('company_id',$company->id);
-                if(isset($_GET['sd']) && isset($_GET['ed'])) {
-                    $fromDate = $_GET['sd'];
-                    $toDate = $_GET['ed'];
-                    if(!empty($_GET['sd']) && !empty($_GET['ed']))
-                        $categories->whereBetween('created_at', [$fromDate, $toDate]);
-                }
+            if(isset($_GET['sd']) && isset($_GET['ed'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+                if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                    $categories->whereBetween('created_at', [$fromDate, $toDate]);
+            }
             $this->data['categories'] = $categories->get();
 
 
@@ -133,6 +134,29 @@ class HrCourseController extends Controller
         }
 
     }
+
+    public function hrWorkflow(Request $request)
+    {
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+//            $this->data['courses'] = Course_user::where('company_id',$company->id)
+//                ->groupBy('course_id')
+            $this->data['courses'] = DB::table('course_user')
+//                ->with(['course','course.courseDuration'])
+                ->selectRaw('count(user_id) as user_count')
+                ->where('company_id', '=', $company->id)
+                ->groupBy('status')
+                ->paginate($this->page_count);
+
+            return view('hr.course.hr_course_workflow')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
 
     public function libraryCourses(Request $request)
     {

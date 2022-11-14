@@ -191,7 +191,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->middleware('check_subscription');
     Route::get('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
     Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave']);
-    Route::get('hr/workflow',  [HrSettingController::class, 'hrWorkflow']);
+    Route::get('hr/workflow',  [HrCourseController::class, 'hrWorkflow']);
 //    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
 
 

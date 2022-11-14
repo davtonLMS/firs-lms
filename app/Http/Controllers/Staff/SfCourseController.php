@@ -382,7 +382,6 @@ class SfCourseController extends Controller
 
             return view('staff.course.take_course')->with($this->data);
         } catch (\Exception $e){
-            dd($e);
             throw new PageException($e);
         }
 
