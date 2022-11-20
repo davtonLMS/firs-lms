@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+
+class CourseAssignHistory extends Model
+{
+    protected $table = 'course_assign_history';
+    use HasFactory;
+
+    public function SaveAssignment(int $course_id,int $company_id,int $staffCount,string $startDate,string $endDate,string $section){
+        $this->course_id = $course_id;
+        $this->company_id = $company_id;
+        $this->staff_count = $staffCount;
+        $this->duration_start = $startDate;
+        $this->duration_end = $endDate;
+        $this->section = $section;
+        $this->save();
+    }
+}

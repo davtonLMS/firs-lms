@@ -6,6 +6,7 @@ use App\Models\Course_assignment_type;
 use App\Models\Course_division;
 use App\Models\Course_duration;
 use App\Models\Course_user;
+use App\Models\CourseAssignHistory;
 use App\Models\CourseMode;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
@@ -59,6 +60,7 @@ class AssignCoursesToDivision implements ShouldQueue
         $rawMsg = Emailcontent::getContent('add-course');
 
         //assign courses to user
+        $staffCount = 0;
         foreach ($users as $user)
         {
             $course_user = new Course_user();
@@ -96,6 +98,14 @@ class AssignCoursesToDivision implements ShouldQueue
             $mail->save();
 
             SendEmail::dispatch($mail);
+            $staffCount++;
         }
+
+
+        $course_assign = new CourseAssignHistory();
+        $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
+        $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
+        $course_assign->SaveAssignment($course_division->course_id,$course_division->company_id,$staffCount,$startDate,$endDate,'division');
+
     }
 }

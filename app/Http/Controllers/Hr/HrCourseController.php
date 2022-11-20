@@ -15,6 +15,7 @@ use App\Models\Course_request;
 use App\Models\Course_type;
 use App\Models\Course_user;
 use App\Models\Course_view;
+use App\Models\CourseAssignHistory;
 use App\Models\CourseMode;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
@@ -1737,6 +1738,7 @@ class HrCourseController extends Controller
                 return back()->with('error','operation denied');
             }
 
+            $assignedCount = 0;
             foreach ($userIds as $user_id){
 
                 $course = Course::find($course_id);
@@ -1799,7 +1801,20 @@ class HrCourseController extends Controller
 
                     SendEmail::dispatch($mail);
                 }
+                $assignedCount++;
             }
+
+            $course_assign = new CourseAssignHistory();
+            $startDate = date('Y-m-d H:i:s',strtotime($course_duration->start));
+            $endDate = date('Y-m-d H:i:s',strtotime($course_duration->end));
+            $course_assign->SaveAssignment($course_id,$company->id,$assignedCount,$startDate,$endDate,'staff');
+//            $course_assign->course_id = $course_id;
+//            $course_assign->company_id = $company->id;
+//            $course_assign->staff_count = $assignedCount;
+//            $course_assign->duration_start = date('Y-m-d H:i:s',strtotime($course_duration->start));
+//            $course_assign->duration_end = date('Y-m-d H:i:s',strtotime($course_duration->end));
+//            $course_assign->section = 'staff';
+//            $course_assign->save();
 
             return back()->with('success','operation successful');
 
@@ -1845,6 +1860,13 @@ class HrCourseController extends Controller
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $oldCourseUser->department_id;
             $course_user->save();
+
+            $course_assign = new CourseAssignHistory();
+            $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
+            $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
+            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,1,$startDate,$endDate,'staff');
+
+
 
             $email_notification = Email_notification::getId('assign-course');
             $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
