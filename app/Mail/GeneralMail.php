@@ -45,7 +45,6 @@ class GeneralMail extends Mailable
                         ->from('training.academy@fcmb.com')
                         ->subject($this->data['subject'])
                         ->with([ 'msg' => $this->data['msg']]);
-
                 } elseif($this->data['company'] == 'etranzactng') {
                     return $this->view($this->data['template'])
                         ->from('hr@etranzactng.com')
