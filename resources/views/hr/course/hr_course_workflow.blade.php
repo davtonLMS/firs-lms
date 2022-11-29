@@ -28,7 +28,7 @@
                             <div class="row">
 
                                 <div class="col-lg-12 px-3 my-4">
-                                    <span class="text-green text-uppercase mb-0">{{ @$course->name }} Staff</span>
+                                    <span class="text-green text-uppercase mb-0">Course Assignment History</span>
                                 </div>
 
                                 <div class="col-lg-2 my-2">
@@ -37,38 +37,8 @@
 
                                 <div class="col-lg-12">
                                     <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                                    <form id="filters-area" class="row justify-content-end">
-
-                                        <div class="col-lg-2 col-md-4 mb-2">
-                                            <select name="score" class="custom-select select2 filter font-18 w-100" name="department_filter">
-                                                <option value="">Score</option>
-                                                <option value="0">0</option>
-                                                <option value="1">1 - 49</option>
-                                                <option value="2">50 -  59</option>
-                                                <option value="3">60 - 69</option>
-                                                <option value="4">70 - 79</option>
-                                                <option value="5">80 - 100</option>
-                                            </select>
-                                        </div>
-
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                            <input name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
-                                        </div>
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                            <input name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
-                                        </div>
-                                        <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                            <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Filter</button>
-                                        </div>
-                                    </form>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="text-right">
-                        <div class="col-lg-3 my-4 text-right ml-auto">
-                            <button class="text-white btn btn-green btn-sm font-13 btn-block"  data-toggle="modal" data-target="#assign_staff_to_group"> Add Staff to Course</button>
                         </div>
                     </div>
 
@@ -85,7 +55,7 @@
 
                             <hr>
 
-                            <a href="{{ @$exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
+{{--                            <a href="{{ @$exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>--}}
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
@@ -94,6 +64,7 @@
                                 <th class="text-dark select-filter">Section</th>
                                 <th class="text-dark select-filter">Course Start Date</th>
                                 <th class="text-dark select-filter">Course End Date</th>
+                                <th class="text-dark select-filter">Actions</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -106,6 +77,7 @@
                                     <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_start)) }}</td>
                                     <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_end)) }}</td>
                                     <td class="text-dark" style="min-width: 100px">
+
                                         <?php
 
                                         ?>
