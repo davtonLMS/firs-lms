@@ -55,8 +55,8 @@ class AssignCoursesToSubsidiary implements ShouldQueue
 
 
         $courseDuration = Course_duration::where('course_id',$course_subsidiary->course_id)->orderBy('id','desc')->first();
-        $duration = is_object($courseDuration) ? $courseDuration->duration : '';
-        $daysLeft = $duration. " day(s)";
+        $duration = days_between($courseDuration->start, $courseDuration->end);
+        $daysLeft =  $duration. " day(s)";
         $rawMsg = Emailcontent::getContent('add-course');
 
         //assign courses to user

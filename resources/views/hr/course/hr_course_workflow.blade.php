@@ -28,7 +28,7 @@
                             <div class="row">
 
                                 <div class="col-lg-12 px-3 my-4">
-                                    <span class="text-green text-uppercase mb-0">{{ $course->name }} Staff</span>
+                                    <span class="text-green text-uppercase mb-0">{{ @$course->name }} Staff</span>
                                 </div>
 
                                 <div class="col-lg-2 my-2">
@@ -85,29 +85,31 @@
 
                             <hr>
 
-                            <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
+                            <a href="{{ @$exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
                                 <th class="text-dark">Course Name</th>
                                 <th class="text-dark select-filter">Staffs Assigned</th>
+                                <th class="text-dark select-filter">Section</th>
                                 <th class="text-dark select-filter">Course Start Date</th>
                                 <th class="text-dark select-filter">Course End Date</th>
                             </tr>
                             </thead>
                             <tbody>
-                            @foreach($courses as $item)
+                            @foreach($history as $item)
                                 <tr>
                                     <td class="text-dark text-center">{{ $item->id }}</td>
                                     <td class="text-dark">{{ $item->course->name }}</td>
-                                    <td class="text-dark">{{ $item->user_count }}</td>
-                                    <td class="text-dark">{{  date('Y-m-d', strtotime($item->course->courseDuration->start)) }}</td>
-                                    <td class="text-dark">{{  date('Y-m-d', strtotime($item->course->courseDuration->end)) }}</td>
+                                    <td class="text-dark">{{ $item->staff_count }}</td>
+                                    <td class="text-dark">{{ $item->section }}</td>
+                                    <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_start)) }}</td>
+                                    <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_end)) }}</td>
                                     <td class="text-dark" style="min-width: 100px">
                                         <?php
 
                                         ?>
-                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
+                                        <a style="color: {{ @$hexValue }}" href="{{ @$url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ @$title }}</a>
                                     </td>
                                 </tr>
                             @endforeach
@@ -133,15 +135,13 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post">
+                    <form action="{{ url('hr/staff/course/assign/'.@$course_id) }}" method="post">
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
                                 <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
                                     <option value="">Select Staff</option>
-                                    @foreach($all_staffs as $user)
-                                            <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} {{ $user->staffid }}</option>
-                                    @endforeach
+
                                 </select>
                             </div>
                             <div class="form-group col-lg-3">

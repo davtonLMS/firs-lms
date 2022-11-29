@@ -11,6 +11,17 @@ class CourseAssignHistory extends Model
     protected $table = 'course_assign_history';
     use HasFactory;
 
+
+    public function course()
+    {
+        return $this->belongsTo('App\Models\Course');
+    }
+
+    public function company()
+    {
+        return $this->belongsTo('App\Models\Company');
+    }
+
     public function SaveAssignment(int $course_id,int $company_id,int $staffCount,string $startDate,string $endDate,string $section){
         $this->course_id = $course_id;
         $this->company_id = $company_id;
