@@ -239,6 +239,7 @@ return array(
     'App\\Http\\Middleware\\TrustProxies' => $baseDir . '/app/Http/Middleware/TrustProxies.php',
     'App\\Http\\Middleware\\VerifyCsrfToken' => $baseDir . '/app/Http/Middleware/VerifyCsrfToken.php',
     'App\\Import\\ExcelImport' => $baseDir . '/app/Import/ExcelImport.php',
+    'App\\Jobs\\AssignCourseToAllStaff' => $baseDir . '/app/Jobs/AssignCourseToAllStaff.php',
     'App\\Jobs\\AssignCourseToGroup' => $baseDir . '/app/Jobs/AssignCourseToGroup.php',
     'App\\Jobs\\AssignCoursesToDepartment' => $baseDir . '/app/Jobs/AssignCoursesToDepartment.php',
     'App\\Jobs\\AssignCoursesToDivision' => $baseDir . '/app/Jobs/AssignCoursesToDivision.php',

@@ -78,10 +78,13 @@
                                     <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_end)) }}</td>
                                     <td class="text-dark" style="min-width: 100px">
 
-                                        <?php
+                                        <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                            Options <i class="fa fa-caret-down"></i>
+                                        </a>
 
-                                        ?>
-                                        <a style="color: {{ @$hexValue }}" href="{{ @$url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ @$title }}</a>
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                            <a class="dropdown-item font-12" href="{{ url('hr/course/seteditduration/'.$item->id) }}">Edit Duration</a>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

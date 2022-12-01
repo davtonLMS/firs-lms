@@ -944,6 +944,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Http\\Middleware\\TrustProxies' => __DIR__ . '/../..' . '/app/Http/Middleware/TrustProxies.php',
         'App\\Http\\Middleware\\VerifyCsrfToken' => __DIR__ . '/../..' . '/app/Http/Middleware/VerifyCsrfToken.php',
         'App\\Import\\ExcelImport' => __DIR__ . '/../..' . '/app/Import/ExcelImport.php',
+        'App\\Jobs\\AssignCourseToAllStaff' => __DIR__ . '/../..' . '/app/Jobs/AssignCourseToAllStaff.php',
         'App\\Jobs\\AssignCourseToGroup' => __DIR__ . '/../..' . '/app/Jobs/AssignCourseToGroup.php',
         'App\\Jobs\\AssignCoursesToDepartment' => __DIR__ . '/../..' . '/app/Jobs/AssignCoursesToDepartment.php',
         'App\\Jobs\\AssignCoursesToDivision' => __DIR__ . '/../..' . '/app/Jobs/AssignCoursesToDivision.php',

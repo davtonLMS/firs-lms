@@ -109,7 +109,7 @@ class AssignCoursesToDepartment implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-        $course_assign->SaveAssignment($course_department->course_id,$course_department->company_id,$staffCount,$startDate,$endDate,'department');
+        $course_assign->SaveAssignment($course_department->course_id,$course_department->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'department');
 
     }
 }

@@ -106,7 +106,7 @@ class AssignCoursesToSubsidiary implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-        $course_assign->SaveAssignment($course_subsidiary->course_id,$course_subsidiary->company_id,$staffCount,$startDate,$endDate,'subsidiary');
+        $course_assign->SaveAssignment($course_subsidiary->course_id,$course_subsidiary->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'subsidiary');
 
     }
 }

@@ -587,6 +587,44 @@ class HrCourseController extends Controller
 
     }
 
+    public function setEditDuration(Request $request, $courseAssignHistory_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            //get course duration
+            $this->data['courseAssignHistory'] = $courseAssignHistory = CourseAssignHistory::find($courseAssignHistory_id);
+            if(!is_object($courseAssignHistory)){
+                return back()->with('error','Record not found');
+            }
+
+            $this->data['courseDuration'] = $courseDuration = Course_duration::find($courseAssignHistory->course_duration_id);
+
+            if(isset($_POST) && !empty($_POST))
+            {
+                $courseDuration->start = $request->input('start');
+                $courseDuration->end = $request->input('end');
+                $courseDuration->save();
+
+                //edit
+                $courseAssignHistory->duration_start = $request->input('start');
+                $courseAssignHistory->duration_end = $request->input('end');
+                $courseAssignHistory->save();
+
+                return redirect('hr/workflow')->with('success','course duration set');
+            }
+
+
+
+            return view('hr.course.set_duration')->with($this->data);
+
+        } catch (\Exception $e){
+//            dd($e);
+            throw new PageException($e);
+        }
+
+    }
+
     public function editScorm(Request $request, $course_id)
     {
         try {
@@ -1816,7 +1854,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($course_duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($course_duration->end));
-            $course_assign->SaveAssignment($course_id,$company->id,$assignedCount,$startDate,$endDate,'staff');
+            $course_assign->SaveAssignment($course_id,$company->id,$course_duration->id,$assignedCount,$startDate,$endDate,'staff');
 //            $course_assign->course_id = $course_id;
 //            $course_assign->company_id = $company->id;
 //            $course_assign->staff_count = $assignedCount;
@@ -1873,7 +1911,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,1,$startDate,$endDate,'staff');
+            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$duration->id,1,$startDate,$endDate,'staff');
 
 
 
@@ -2141,7 +2179,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-            $course_assign->SaveAssignment($course_id,$company->id,1,$startDate,$endDate,'staff');
+            $course_assign->SaveAssignment($course_id,$company->id,$duration->id,1,$startDate,$endDate,'staff');
 
 
             return back()->with('success','Staff attached to course');

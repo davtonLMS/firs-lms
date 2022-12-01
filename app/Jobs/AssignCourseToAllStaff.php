@@ -137,6 +137,6 @@ class AssignCourseToAllStaff implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-        $course_assign->SaveAssignment($course_id,$company_id,$staffCount,$startDate,$endDate,'All Staff');
+        $course_assign->SaveAssignment($course_id,$company_id,$duration->id,$staffCount,$startDate,$endDate,'All Staff');
     }
 }

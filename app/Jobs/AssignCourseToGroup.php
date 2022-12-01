@@ -109,6 +109,6 @@ class AssignCourseToGroup implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-        $course_assign->SaveAssignment($course_group->course_id,$course_group->company_id,$staffCount,$startDate,$endDate,'group');
+        $course_assign->SaveAssignment($course_group->course_id,$course_group->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'group');
     }
 }
