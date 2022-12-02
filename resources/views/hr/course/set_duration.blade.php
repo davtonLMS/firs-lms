@@ -27,7 +27,7 @@
                 <div class="card--dashboard">
                     <div class="d-flex border-bottom px-lg-4 px-1">
                         <div class="col">
-                            <p class="my-2 text-uppercase text-green">Edit Course Duration</p>
+                            <p class="my-2 text-uppercase text-green">Set Course Duration</p>
                         </div>
                     </div>
 
@@ -42,14 +42,14 @@
                                             <div class="form-group row">
                                                 <div class="form-group col-lg-12">
                                                     <p class="weight-semi-bold">Start Date and Time</p>
-                                                    <input name="start" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime($courseDuration->start)) }}" data-zdp_readonly_element="false">
+                                                    <input name="start" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime(@$courseDuration->start)) }}" data-zdp_readonly_element="false">
                                                 </div>
                                             </div>
 
                                             <div class="form-group row">
                                                 <div class="form-group col-lg-12">
                                                     <p class="weight-semi-bold">End Date and Time</p>
-                                                    <input name="end" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime($courseDuration->end)) }}" data-zdp_readonly_element="false">
+                                                    <input name="end" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime(@$courseDuration->end)) }}" data-zdp_readonly_element="false">
                                                 </div>
                                             </div>
                                         </div>
