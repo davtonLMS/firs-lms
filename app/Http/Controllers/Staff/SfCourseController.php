@@ -239,12 +239,13 @@ class SfCourseController extends Controller
 
             if(is_object($courseDuration)){
                 Log::notice($courseDuration->id);
-
-
-//              return redirect("sf/course")->with('error','Please set course duration first!');
                 $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
                 $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
                 $today = date("Y-m-d");
+
+                Log::notice("start_date: ".$courseStartDate);
+                Log::notice("end_date: ".$courseEndDate);
+                Log::notice("today: ".$today);
 
                 if($courseStartDate > $today){
                     return back()->with('error','Course not active yet!');
