@@ -236,6 +236,8 @@ class SfCourseController extends Controller
 
             if(is_object($courseDuration)){
                 Log::notice($courseDuration->id);
+
+
 //              return redirect("sf/course")->with('error','Please set course duration first!');
                 $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
                 $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
