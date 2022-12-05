@@ -42,6 +42,7 @@ use App\User;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -228,18 +229,31 @@ class HrCourseController extends Controller
 
 
             $this->data['completed_course'] = Course_user::where('user_id',$user_id)
-                ->with('course')
-                ->whereNull('visible')
                 ->where('company_id',$company->id)
                 ->where('status_id',Status::getId('completed','course'))
-                ->paginate($this->page_count);
-
-            $this->data['uncompleted_course'] = Course_user::where('user_id',$user_id)
                 ->with('course')
                 ->whereNull('visible')
+                ->paginate($this->page_count);
+
+            Log::notice(Course_user::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->where('status_id',Status::getId('completed','course'))
+                ->with('course')
+                ->whereNull('visible')->toSql());
+
+            $this->data['uncompleted_course'] = Course_user::where('user_id',$user_id)
                 ->where('company_id',$company->id)
                 ->where('status_id',Status::getId('uncompleted','course'))
+                ->with('course')
+                ->whereNull('visible')
                 ->paginate($this->page_count);
+
+
+            Log::notice(Course_user::where('user_id',$user_id)
+                ->where('company_id',$company->id)
+                ->where('status_id',Status::getId('uncompleted','course'))
+                ->with('course')
+                ->whereNull('visible')->toSql());
 
             return view('hr.course.hr_staff_courses')->with($this->data);
         } catch (\Exception $e){
