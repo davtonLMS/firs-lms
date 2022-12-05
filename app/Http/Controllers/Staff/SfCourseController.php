@@ -229,11 +229,12 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
 
-            $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
+            $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
+            $this->data['course'] = $course = $course_user->course;
 
             //get course duration
-            Log::notice($course->id);
-            Log::notice($company->id);
+            Log::notice("course_id: ".$course->id);
+            Log::notice("compnay_id: ".$company->id);
             $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
 
             if(is_object($courseDuration)){
