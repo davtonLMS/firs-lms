@@ -232,7 +232,7 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = Course::where('slug',$slug)->with('type')->first();
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id',$course->id)->latest()->first();
+            $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
 
             if(is_object($courseDuration)){
                 Log::notice($courseDuration->id);
