@@ -27,7 +27,7 @@ class ReCaptcha implements Rule
     public function passes($attribute, $value)
     {
         $response = Http::get("https://www.google.com/recaptcha/api/siteverify",[
-            'secret' => env('GOOGLE_RECAPTCHA_SECRET'),
+            'secret' => config('app.GOOGLE_RECAPTCHA_SECRET'),
             'response' => $value
         ]);
 
