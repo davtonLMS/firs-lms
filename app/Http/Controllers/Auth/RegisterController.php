@@ -62,9 +62,7 @@ class RegisterController extends Controller
             $data['title'] = 'Signup';
 
             $data['signuppage'] = 'yes';
-            $data['google_recaptcha_key'] = config('GOOGLE_RECAPTCHA_KEY');
-
-            dd($data['google_recaptcha_key']);
+            $data['google_recaptcha_key'] = config('app.GOOGLE_RECAPTCHA_KEY');
 
             return view('auth.register')->with($data);
         } catch (\Exception $e){
