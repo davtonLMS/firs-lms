@@ -11,6 +11,7 @@ use App\Models\Mail;
 use App\Models\Otp;
 use App\Models\Role;
 use App\Providers\RouteServiceProvider;
+use App\Rules\ReCaptcha;
 use App\User;
 
 use Illuminate\Auth\Events\Registered;
@@ -18,8 +19,10 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class RegisterController extends Controller
 {
@@ -59,6 +62,9 @@ class RegisterController extends Controller
             $data['title'] = 'Signup';
 
             $data['signuppage'] = 'yes';
+            $data['google_recaptcha_key'] = config('GOOGLE_RECAPTCHA_KEY');
+
+            dd($data['google_recaptcha_key']);
 
             return view('auth.register')->with($data);
         } catch (\Exception $e){
@@ -69,22 +75,25 @@ class RegisterController extends Controller
     /**
      * Get a validator for an incoming registration request.
      *
-     * @param  array  $data
+     * @param array $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
 //    protected function validator(array $data)
 //    {
 //        return Validator::make($data, [
-//            'name' => ['required', 'string', 'max:255'],
+//            'name' => ['required', 'string', 'max:30'],
 //            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-////            'phone' => ['required', 'string', 'phone', 'unique:users'],
-//            'password' => ['required', 'string', 'min:6'],
+//            'password' => ['required', 'string', 'min:6','confirmed'],
+//            'domain' => ['required','single_word'],
+//            'g-recaptcha-response' => ['required', new ReCaptcha]
 //        ]);
 //    }
 
 
     protected function validator(array $data)
     {
+
+
         $messages = [
             'email.required' => 'The email is required.',
             'email.email' => 'The email needs to have a valid format.',
@@ -93,24 +102,39 @@ class RegisterController extends Controller
 
 
         $validator = Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:6','confirmed'],
-            'domain' => ['required','single_word'],
+//            'name' => ['required', 'string', 'max:30'],
+//            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+//            'password' => ['required', 'string', 'min:6','confirmed'],
+//            'domain' => ['required','single_word'],
+            'g-recaptcha-response' => ['required', new ReCaptcha],
+            'captcha' => 'required|captcha'
 
         ], $messages);
+
+
+        dd($data['g-recaptcha-response']);
 
 
         if ($validator->fails()) {
 
             $errors = $validator->errors();
 
-            $error_msg = 'Error Occured';
+//            dd($errors);
+
+            $error_msg = 'Error Occurred';
 
 //            if($errors->has('g-recaptcha-response') == true){
-//                $error_msg = $errors->first('captcha');
 //                $error_msg = 'Invalid Captcha, try again';
 //            }
+
+//            $request->validate([
+//                'name' => 'required',
+//                'email' => 'required|email',
+//                'username' => 'required',
+//                'captcha' => 'required|captcha'
+//            ]);
+
+
 
             if($errors->has('email') == true){
                 $error_msg = $errors->first('email');
@@ -129,9 +153,16 @@ class RegisterController extends Controller
                 $error_msg = $errors->first('name');
             }
 
+            if($errors->has('captcha') == true){
+                $error_msg = 'Invalid Captcha, try again';
+            }
+
 
             session(['error' =>$error_msg]);
             return $validator;
+
+//            throw ValidationException::withMessages($validator->errors()->toArray())
+//                ->redirectTo('/signup');
         }
 
         return $validator;
@@ -238,6 +269,7 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
+
         $this->validator($request->all())->validate();
 
         event(new Registered($user = $this->create($request->all())));

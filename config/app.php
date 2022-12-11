@@ -62,6 +62,8 @@ return [
     'firebaseStorageBucket' => 'davtonlms-6d1b2.appspot.com',
     'firebaseMessagingSenderId' => '21210826075',
     'firebaseAppId' => '1:21210826075:web:cbe24f718b53fae574c67e',
+    'GOOGLE_RECAPTCHA_KEY'=>'6LdKVnAjAAAAAFzMeba2yE0sdwHv9Hdzh5JIRMU4',
+    'GOOGLE_RECAPTCHA_SECRET'=>'6LdKVnAjAAAAANpoELkzWMmh18MYOm3LqbiFM95g',
 
 
     'domain' => env('APP_DOMAIN', 'davtonlms.com'),
@@ -188,6 +190,7 @@ return [
         Biscolab\ReCaptcha\ReCaptchaServiceProvider::class,
         Adldap\Laravel\AdldapServiceProvider::class,
         Aacotroneo\Saml2\Saml2ServiceProvider::class,
+        Mews\Captcha\CaptchaServiceProvider::class,
 
         /*
          * Package Service Providers...
@@ -260,7 +263,8 @@ return [
         'SnappyImage' => Barryvdh\Snappy\Facades\SnappyImage::class,
         'Image' => Intervention\Image\Facades\Image::class,
         'ReCaptcha' => Biscolab\ReCaptcha\Facades\ReCaptcha::class,
-        'Adldap' => Adldap\Laravel\Facades\Adldap::class
+        'Adldap' => Adldap\Laravel\Facades\Adldap::class,
+        'Captcha' => Mews\Captcha\Facades\Captcha::class,
 
     ],
 

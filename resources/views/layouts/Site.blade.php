@@ -12,7 +12,13 @@
     <link rel="stylesheet" href="{{ asset('site/css/davton.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/css/custom.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/vendors/ionicons/dist/css/ionicons.min.css') }}" />
+    <script src='https://www.google.com/recaptcha/api.js'></script>
 
+{{--    <script src='https://www.google.com/recaptcha/api.js?--}}
+{{--onload=onloadCallback--}}
+{{--&render=explicit--}}
+{{--&hl=en' async defer>--}}
+{{--//     </script>--}}
     @if(isset($blogpage) && $blogpage='yes')
 
         <link rel="stylesheet" href="{{ asset('site/css/modal-video.min.css') }}">
@@ -362,6 +368,17 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
+    <script type="text/javascript">
+        $('#reload').click(function () {
+            $.ajax({
+                type: 'GET',
+                url: 'reload-captcha',
+                success: function (data) {
+                    $(".captcha span").html(data.captcha);
+                }
+            });
+        });
+    </script>
     <script>
         $('input:radio[name="have_promo_code"]').change(
             function(){

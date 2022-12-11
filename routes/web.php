@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\CaptchaServiceController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ContentController;
@@ -68,6 +69,8 @@ Route::get('password/reset/{token}', [ResetPasswordController::class, 'showReset
 
 
 Route::get('logout', [LoginController::class, 'logout']);
+Route::post('/captcha-validation', [CaptchaServiceController::class, 'capthcaFormValidate']);
+Route::get('/reload-captcha', [CaptchaServiceController::class, 'reloadCaptcha']);
 Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
 Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);

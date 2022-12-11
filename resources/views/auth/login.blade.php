@@ -32,6 +32,27 @@
                                 <a href="#" class="mt-3 reset-password--color" id="forgot-pwd">Forgot Password?</a>
                             </p>
 
+
+
+
+
+
+
+                            <div class="form-group mt-4 mb-4">
+                                <div class="captcha">
+                                    <span>{!! captcha_img() !!}</span>
+                                    <button type="button" class="btn btn-danger" class="reload" id="reload">
+                                        &#x21bb;
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group mb-4">
+                                <input id="captcha" type="text" class="form-control" placeholder="Enter Captcha" name="captcha">
+                            </div>
+
+
+
+
 {{--                            <a href="../dash/index.html" class="btn btn-primary btn-block mb-4">Sign In</a>--}}
                             <button type="submit" class="btn btn-primary btn-block mb-4">Sign In</button>
                         </form>
