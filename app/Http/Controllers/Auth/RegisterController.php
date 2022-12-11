@@ -19,10 +19,12 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Http;
+//use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+
+//use Illuminate\Validation\ValidationException;
 
 class RegisterController extends Controller
 {
@@ -105,12 +107,12 @@ class RegisterController extends Controller
 //            'password' => ['required', 'string', 'min:6','confirmed'],
 //            'domain' => ['required','single_word'],
             'g-recaptcha-response' => ['required', new ReCaptcha],
-            'captcha' => 'required|captcha'
+//            'captcha' => 'required|captcha'
 
         ], $messages);
 
 
-        dd($data['g-recaptcha-response']);
+//        dd($data['g-recaptcha-response']);
 
 
         if ($validator->fails()) {
@@ -121,17 +123,9 @@ class RegisterController extends Controller
 
             $error_msg = 'Error Occurred';
 
-//            if($errors->has('g-recaptcha-response') == true){
-//                $error_msg = 'Invalid Captcha, try again';
-//            }
-
-//            $request->validate([
-//                'name' => 'required',
-//                'email' => 'required|email',
-//                'username' => 'required',
-//                'captcha' => 'required|captcha'
-//            ]);
-
+            if($errors->has('g-recaptcha-response') == true){
+                $error_msg = 'Invalid Captcha, try again';
+            }
 
 
             if($errors->has('email') == true){
@@ -151,16 +145,8 @@ class RegisterController extends Controller
                 $error_msg = $errors->first('name');
             }
 
-            if($errors->has('captcha') == true){
-                $error_msg = 'Invalid Captcha, try again';
-            }
-
-
             session(['error' =>$error_msg]);
             return $validator;
-
-//            throw ValidationException::withMessages($validator->errors()->toArray())
-//                ->redirectTo('/signup');
         }
 
         return $validator;
@@ -267,8 +253,12 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
+        try {
+            $this->validator($request->all())->validate();
+        } catch (ValidationException $e) {
+            throw new PageException($e);
+        }
 
-        $this->validator($request->all())->validate();
 
         event(new Registered($user = $this->create($request->all())));
 
