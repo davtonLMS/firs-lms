@@ -124,27 +124,10 @@
                                     <div class="col-md-12">
                                         <div class="form-group">
                                             <strong>ReCaptcha:</strong>
-                                            <div class="g-recaptcha" data-sitekey="{{ $google_recaptcha_key }}"></div>
-{{--                                            @if ($errors->has('g-recaptcha-response'))--}}
-{{--                                                <span class="text-danger">{{ $errors->first('g-recaptcha-response') }}</span>--}}
-{{--                                            @endif--}}
+                                            <div class="g-recaptcha" data-sitekey="{{ config('app.GOOGLE_RECAPTCHA_KEY')  }}"></div>
                                         </div>
                                     </div>
                                 </div>
-
-
-{{--                                <div class="form-group mt-4 mb-4">--}}
-{{--                                    <div class="captcha">--}}
-{{--                                        <span>{!! captcha_img() !!}</span>--}}
-{{--                                        <button type="button" class="btn btn-danger reload" id="reload">--}}
-{{--                                            &#x21bb;--}}
-{{--                                        </button>--}}
-{{--                                    </div>--}}
-{{--                                </div>--}}
-{{--                                <div class="form-group mb-4">--}}
-{{--                                    <input id="captcha" type="text" class="form-control" placeholder="Enter Captcha" name="captcha">--}}
-{{--                                </div>--}}
-
 
 
                                 <div class="form-group pt-4">
