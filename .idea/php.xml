@@ -150,6 +150,7 @@
       <path value="$PROJECT_DIR$/vendor/classiebit/addchat-laravel" />
       <path value="$PROJECT_DIR$/vendor/mews/captcha" />
       <path value="$PROJECT_DIR$/vendor/josiasmontag/laravel-recaptchav3" />
+      <path value="$PROJECT_DIR$/vendor/google/recaptcha" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="7.2" />

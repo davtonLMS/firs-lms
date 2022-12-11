@@ -11,7 +11,7 @@ use App\Models\Mail;
 use App\Models\Otp;
 use App\Models\Role;
 use App\Providers\RouteServiceProvider;
-use App\Rules\ReCaptcha;
+use App\Rules\Captcha;
 use App\User;
 
 use Illuminate\Auth\Events\Registered;
@@ -82,61 +82,63 @@ class RegisterController extends Controller
     {
 
 
-        $messages = [
-            'email.required' => 'The email is required.',
-            'email.email' => 'The email needs to have a valid format.',
-            'email.exists' => 'The email is not registered in the system.',
-        ];
+        return Validator::make($data, [
+            'name' => ['required', 'string', 'max:30'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:6','confirmed'],
+            'domain' => ['required','single_word'],
+            'g-recaptcha-response' => new Captcha(),
+        ]);
 
 
-        $validator = Validator::make($data, [
+//        $messages = [
+//            'email.required' => 'The email is required.',
+//            'email.email' => 'The email needs to have a valid format.',
+//            'email.exists' => 'The email is not registered in the system.',
+//        ];
+//
+//
+//        $validator = Validator::make($data, [
 //            'name' => ['required', 'string', 'max:30'],
 //            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
 //            'password' => ['required', 'string', 'min:6','confirmed'],
 //            'domain' => ['required','single_word'],
-            'g-recaptcha-response' => ['required', new ReCaptcha],
-
-        ], $messages);
-
-
-//        dd($data['g-recaptcha-response']);
-
-
-        if ($validator->fails()) {
-
-            $errors = $validator->errors();
-
-//            dd($errors);
-
-            $error_msg = 'Error Occurred';
-
-            if($errors->has('g-recaptcha-response') == true){
-                $error_msg = 'Invalid Captcha, try again';
-            }
-
-
-            if($errors->has('email') == true){
-                $error_msg = $errors->first('email');
-            }
-
-            if($errors->has('domain') == true){
-                $error_msg = 'Sub domains only allows the use of a single word';
-            }
-
-            if($errors->has('password') == true){
-                $error_msg = $errors->first('password');
-            }
-
-
-            if($errors->has('name') == true){
-                $error_msg = $errors->first('name');
-            }
-
-            session(['error' =>$error_msg]);
-            return $validator;
-        }
-
-        return $validator;
+//            'g-recaptcha-response' => new Captcha(),
+//
+//        ], $messages);
+//
+//
+//        if ($validator->fails()) {
+//
+//            $errors = $validator->errors();
+//
+//            if($errors->has('g-recaptcha-response') == true){
+//                $error_msg = $errors->first('g-recaptcha-response');
+//            }
+//
+//
+//            if($errors->has('email') == true){
+//                $error_msg = $errors->first('email');
+//            }
+//
+//            if($errors->has('domain') == true){
+//                $error_msg = 'Sub domains only allows the use of a single word';
+//            }
+//
+//            if($errors->has('password') == true){
+//                $error_msg = $errors->first('password');
+//            }
+//
+//
+//            if($errors->has('name') == true){
+//                $error_msg = $errors->first('name');
+//            }
+//
+//            session(['error' =>$error_msg]);
+////            return $validator;
+//        }
+//
+//        return $validator;
     }
 
 
@@ -146,15 +148,6 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \App\User
      */
-//    protected function create(array $data)
-//    {
-//        return User::create([
-//            'name' => $data['name'],
-//            'email' => $data['email'],
-//            'password' => Hash::make($data['password']),
-//        ]);
-//    }
-
     protected function create(array $data)
     {
 
@@ -240,11 +233,48 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        try {
-            $this->validator($request->all())->validate();
-        } catch (ValidationException $e) {
-            throw new PageException($e);
+        $validate = Validator::make($request->all(), [
+            'name' => ['required', 'string', 'max:30'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:6','confirmed'],
+            'domain' => ['required','single_word'],
+            'g-recaptcha-response' => new Captcha(),
+        ],[
+            'email.required' => 'The email is required.',
+            'email.email' => 'The email needs to have a valid format.',
+            'email.exists' => 'The email is not registered in the system.',
+            'name.required' => 'Name is required.',
+            'name.max' => 'Name must have a maximum of 30 characters.',
+        ]);
+        if($validate->fails()){
+            $errors = $validate->errors();
+
+            if($errors->has('g-recaptcha-response') == true){
+                $error_msg = $errors->first('g-recaptcha-response');
+            }
+
+            if($errors->has('email') == true){
+                $error_msg = $errors->first('email');
+            }
+
+            if($errors->has('domain') == true){
+                $error_msg = 'Sub domains only allows the use of a single word';
+            }
+
+            if($errors->has('password') == true){
+                $error_msg = $errors->first('password');
+            }
+
+
+            if($errors->has('name') == true){
+                $error_msg = $errors->first('name');
+            }
+
+
+            return back()->with('error',$error_msg)->withInput();
+//            return back()->withErrors($validate->errors())->withInput();
         }
+
 
 
         event(new Registered($user = $this->create($request->all())));

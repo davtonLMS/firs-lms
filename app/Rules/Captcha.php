@@ -3,9 +3,11 @@
 namespace App\Rules;
 
 use Illuminate\Contracts\Validation\Rule;
-use Illuminate\Support\Facades\Http;
+use ReCaptcha\ReCaptcha;
 
-class ReCaptcha implements Rule
+
+
+class Captcha implements Rule
 {
     /**
      * Create a new rule instance.
@@ -26,12 +28,9 @@ class ReCaptcha implements Rule
      */
     public function passes($attribute, $value)
     {
-        $response = Http::get("https://www.google.com/recaptcha/api/siteverify",[
-            'secret' => config('app.GOOGLE_RECAPTCHA_SECRET'),
-            'response' => $value
-        ]);
-
-        return $response->json()["success"];
+        $recaptcha = new Recaptcha(config('app.GOOGLE_RECAPTCHA_SECRET'));
+        $response = $recaptcha->verify($value, $_SERVER['REMOTE_ADDR']);
+        return $response->isSuccess();
     }
 
     /**
@@ -41,6 +40,6 @@ class ReCaptcha implements Rule
      */
     public function message()
     {
-        return 'The validation error message.';
+        return 'Please complete the recaptcha to submit the form';
     }
 }

@@ -5,7 +5,7 @@
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'reference' => '7ddd22016b7e03865ea949e2873918ae29660f73',
+        'reference' => '71e4f1012872648f89ceda98a63d78c3fc84ad82',
         'name' => 'laravel/laravel',
         'dev' => true,
     ),
@@ -257,6 +257,15 @@
             ),
             'reference' => '5ffe7db6c80f441f150fc88008d64e64af66634b',
             'dev_requirement' => true,
+        ),
+        'google/recaptcha' => array(
+            'pretty_version' => '1.2.4',
+            'version' => '1.2.4.0',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../google/recaptcha',
+            'aliases' => array(),
+            'reference' => '614f25a9038be4f3f2da7cbfd778dc5b357d2419',
+            'dev_requirement' => false,
         ),
         'graham-campbell/result-type' => array(
             'pretty_version' => 'v1.1.0',
@@ -579,7 +588,7 @@
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
-            'reference' => '7ddd22016b7e03865ea949e2873918ae29660f73',
+            'reference' => '71e4f1012872648f89ceda98a63d78c3fc84ad82',
             'dev_requirement' => false,
         ),
         'laravel/serializable-closure' => array(

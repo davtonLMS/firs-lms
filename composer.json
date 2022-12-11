@@ -22,6 +22,7 @@
         "fideloper/proxy": "^4.2",
         "firebase/php-jwt": "^5.2",
         "fruitcake/laravel-cors": "^2.0",
+        "google/recaptcha": "~1.2.2",
         "guzzlehttp/guzzle": "^7.0.1",
         "h4cc/wkhtmltoimage-amd64": "0.12.x",
         "h4cc/wkhtmltopdf-amd64": "0.12.x",
