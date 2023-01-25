@@ -66,7 +66,7 @@ $kernel = $app->make(Kernel::class);
 //    $request = Illuminate\Http\Request::capture()
 //);
 
-//phpinfo();
+phpinfo();
 $response = tap($kernel->handle(
     $request = Request::capture()
 ))->send();
