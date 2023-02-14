@@ -54,6 +54,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapTenantRoutes();
 //        $this->mapFCMBRoutes();
         $this->mapWebRoutes();
+        $this->mapAuthsRoutes();
 
 //        $this->mapTenantRoutes();
 
