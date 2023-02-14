@@ -60,12 +60,12 @@ Route::any('fetchcomments',  [ChatController::class, 'fetchcomment']);
 Route::any('likecomment/{any}', [ChatController::class, 'likecomment']);
 
 
-Auth::routes();
-
-// Password Reset Routes...
-Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm']);
-Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail']);
-Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+//Auth::routes();
+//
+//// Password Reset Routes...
+//Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm']);
+//Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail']);
+//Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 
 
 Route::get('logout', [LoginController::class, 'logout']);
