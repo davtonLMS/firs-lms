@@ -52,9 +52,9 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
         $this->mapTenantRoutes();
-//        $this->mapFCMBRoutes();
+        $this->mapProvidusRoutes();
         $this->mapWebRoutes();
-        $this->mapAuthsRoutes();
+//        $this->mapAuthsRoutes();
 
 //        $this->mapTenantRoutes();
 
@@ -139,6 +139,24 @@ class RouteServiceProvider extends ServiceProvider
     {
 
         Route::domain('lms.fcmb.com')
+            ->middleware(['web', 'auth', 'domain'])
+            ->namespace("$this->namespace")
+            ->name('tenant.')
+            ->group(base_path('routes/company.php'));
+
+    }
+
+    protected function mapProvidusRoutes()
+    {
+
+        Route::domain('lms.providusbank.com')
+            ->middleware(['web', 'auth', 'domain'])
+            ->namespace("$this->namespace")
+            ->name('tenant.')
+            ->group(base_path('routes/web.php'));
+
+
+        Route::domain('lms.providusbank.com')
             ->middleware(['web', 'auth', 'domain'])
             ->namespace("$this->namespace")
             ->name('tenant.')
