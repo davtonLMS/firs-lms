@@ -76,13 +76,13 @@ class RouteServiceProvider extends ServiceProvider
             ->group(base_path('routes/web.php'));
     }
 
-    protected function mapAuthsRoutes()
-    {
-        Route::middleware(['web', 'domain'])
-            ->namespace($this->namespace)
-            ->name('tenant.')
-            ->group(base_path('routes/auths.php'));
-    }
+//    protected function mapAuthsRoutes()
+//    {
+//        Route::middleware(['web', 'domain'])
+//            ->namespace($this->namespace)
+//            ->name('tenant.')
+//            ->group(base_path('routes/auths.php'));
+//    }
 
     /**
      * Define the "api" routes for the application.
