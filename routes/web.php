@@ -68,6 +68,21 @@ Route::any('likecomment/{any}', [ChatController::class, 'likecomment']);
 //Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 
 
+
+Auth::routes();
+// Password Reset Routes...
+Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm']);
+Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail']);
+Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+
+Route::any('login', [LoginController::class, 'login']);
+Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
+Route::post('password/reset', [ResetPasswordController::class, 'reset']);
+Route::any('signup', [RegisterController::class, 'signup']);
+
+
+
+
 Route::get('logout', [LoginController::class, 'logout']);
 Route::post('/captcha-validation', [CaptchaServiceController::class, 'capthcaFormValidate']);
 Route::get('/reload-captcha', [CaptchaServiceController::class, 'reloadCaptcha']);
