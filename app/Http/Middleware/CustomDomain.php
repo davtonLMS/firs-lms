@@ -32,7 +32,7 @@ class CustomDomain
             }
 
         } elseif ($domain == "lms.providusbank.com") {
-            $tenant = Company::where('domain', 'providus')->first();
+            $tenant = Company::where('domain', 'providusacademy')->first();
 
             if (is_object($tenant)) {
                 $request->merge([
