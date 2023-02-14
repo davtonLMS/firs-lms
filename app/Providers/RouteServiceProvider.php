@@ -71,6 +71,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware(['web', 'domain'])
             ->namespace($this->namespace)
+            ->name('tenant.')
             ->group(base_path('routes/web.php'));
     }
 
