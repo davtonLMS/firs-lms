@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'https://davtonlms.com'),
+    'url' => env('APP_URL', 'https://lms.providusbank.com'),
     'pushKey' => 'AAAABPBDhVs:APA91bHdcEE-5h10lDKHX_vId2Yr7_GDy4yzkH9vkdEAZfeLq6CD674dc8nZ5uPzUbO7arxcEm8Zdim4XPnMSkaMtaowLBQ9GdquSlSdKfi5oy5pStjNJ_FpbOljvF_EMfwvGfHjMUaw',
 
 
