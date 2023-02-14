@@ -112,8 +112,6 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapTenantRoutes()
     {
-//        $domain =URL::current();
-//        dd($domain);
         Route::middleware(['web', 'auth', 'domain'])
             ->namespace("$this->namespace")
             ->name('tenant.')

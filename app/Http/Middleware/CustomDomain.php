@@ -31,6 +31,17 @@ class CustomDomain
                 $request->merge(['company' => false]);
             }
 
+        } elseif ($domain == "lms.providusbank.com") {
+            $tenant = Company::where('domain', 'providus')->first();
+
+            if (is_object($tenant)) {
+                $request->merge([
+                    'company' => true, 'subscription' => $tenant->currentSubscription(), 'tenant' => $tenant
+                ]);
+            } else {
+                $request->merge(['company' => false]);
+            }
+
         } else {
 
             if ($sub != 'admin') {
@@ -41,10 +52,6 @@ class CustomDomain
                     $request->merge([
                         'company' => true, 'subscription' => $tenant->currentSubscription(), 'tenant' => $tenant
                     ]);
-
-                    // Share tenant data with your views for easier customization across the board
-//            View::share('tenantColor', $tenant->color);
-//            View::share('tenantName', $tenant->name);
 
                 } else {
                     //check if tenant is fcmb
