@@ -38,3 +38,7 @@ Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestF
 Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail']);
 Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
 
+Route::any('login', [LoginController::class, 'login']);
+Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
+Route::post('password/reset', [ResetPasswordController::class, 'reset']);
+Route::any('signup', [RegisterController::class, 'signup']);
