@@ -150,9 +150,9 @@ class RouteServiceProvider extends ServiceProvider
     {
 
         Route::domain('lms.providusbank.com')
-            ->middleware(['web', 'domain'])
+            ->middleware(['web'])
             ->namespace("$this->namespace")
-            ->name('tenant.')
+//            ->name('tenant.')
             ->group(base_path('routes/web.php'));
 
 
