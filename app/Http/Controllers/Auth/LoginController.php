@@ -75,19 +75,16 @@ class LoginController extends Controller
             if(!is_object($company)){
                 return redirect(config('app.url'))->with('error','Company not found');
             }
-//            $data['company'] = $company;
-//            return view('auth.login_fcmb')->with($data);
-
-
 
             $data['company'] = $company;
 
             if(is_null($company->design)){
                 $view = 'auth.company.login_default';
             } else {
-
                 $view = 'auth.company.login_' . $company->design;
             }
+
+            return view($view)->with($data);
         }
 
 
