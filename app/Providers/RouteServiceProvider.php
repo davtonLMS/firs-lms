@@ -52,7 +52,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
         $this->mapTenantRoutes();
-        $this->mapProvidusRoutes();
+//        $this->mapProvidusRoutes();
         $this->mapWebRoutes();
 //        $this->mapAuthsRoutes();
 
