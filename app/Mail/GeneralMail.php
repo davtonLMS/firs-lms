@@ -62,6 +62,11 @@ class GeneralMail extends Mailable
                         ->subject($this->data['subject'])
                         ->with([ 'msg' => $this->data['msg']]);
 
+                } elseif($this->data['company'] == 'providusacademy') {
+                    return $this->view($this->data['template'])
+                        ->from($address = 'hrm@providusbank.com', $name = 'Providus Academy')
+                        ->subject($this->data['subject'])
+                        ->with([ 'msg' => $this->data['msg']]);
                 } else {
                     return $this->view($this->data['template'])
                         ->subject($this->data['subject'])
