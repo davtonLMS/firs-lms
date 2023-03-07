@@ -64,6 +64,7 @@ class AssignCourseToAllStaff implements ShouldQueue
 
 
         //get all company staff
+        $hr = User::where('company_id',$company_id)->where('role_id',Role::getId('hr'))->first();
         $staff = User::where('company_id',$company_id)->where('role_id',Role::getId('staff'))->get();
 
 
@@ -104,7 +105,7 @@ class AssignCourseToAllStaff implements ShouldQueue
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
-                $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
+                $hrName = $hr->firstname.' '.$hr->lastname;
 
                 if(is_object($course_user))
                 {
