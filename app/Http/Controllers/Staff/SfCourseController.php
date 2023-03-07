@@ -803,6 +803,20 @@ class SfCourseController extends Controller
     {
         $allQuiz = Quiz::where('course_id',$course_user->course_id)->count();
 
+        //THE LINES OF CODE BELOW GIVES A MARK OF 100 OVER 100 FOR COURSES THAT
+        //HAS NO QUIZ ATTACHED
+        if($allQuiz == 0){
+            //check
+            $course_user->progress_bar = 100;
+            $course_user->completed_date = date('Y-m-d');
+            $course_user->status_id = Status::getId('completed');
+            $course_user->passmark = $course_user->course->passmark;
+            $course_user->score = $course_user->course->passmark;
+            $course_user->save();
+
+            return $course_user;
+        }
+
         if($course_type == 'scorm')
         {
             $quizResult = Quiz_result::where('course_id',$course_user->course_id)
@@ -824,7 +838,7 @@ class SfCourseController extends Controller
         }
 
         //check if course has quiz attached
-        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)->count();
+//        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)->count();
 
         if($allQuiz > 0){
             $averageScore = $quizResult / $allQuiz;
@@ -840,10 +854,10 @@ class SfCourseController extends Controller
             $courseStatusID = Status::getId('uncompleted');
         }
 
-        if($attachedQuizCount == 0 && $allQuiz == 0){
-            $averageScore = 0;
-            $courseStatusID = Status::getId('completed');
-        }
+//        if($allQuiz == 0){
+//            $averageScore = 0;
+//            $courseStatusID = Status::getId('completed');
+//        }
 
         //check
         $course_user->progress_bar = 100;
