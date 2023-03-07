@@ -307,13 +307,15 @@ class SfCourseController extends Controller
             }
 
             //check if course has any quiz
-            $hasQuiz = Quiz::where('course_id',$course->id)->count();
+//            $hasQuiz = Quiz::where('course_id',$course->id)->count();
 
-            if($hasQuiz == 0 ){
-                $this->data['showCompleteBtn'] = true;
-            } else {
-                $this->data['showCompleteBtn'] = false;
-            }
+//            if($hasQuiz == 0 ){
+//                $this->data['showCompleteBtn'] = true;
+//            } else {
+//                $this->data['showCompleteBtn'] = false;
+//            }
+
+            $this->data['showCompleteBtn'] = true;
 
 
             //log course view
