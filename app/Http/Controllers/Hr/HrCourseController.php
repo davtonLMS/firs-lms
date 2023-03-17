@@ -575,6 +575,10 @@ class HrCourseController extends Controller
         try {
             $company = $request->tenant;
 
+            //get previous duration
+            $this->data['previous_duration'] =  Course_duration::where('company_id',$company->id)
+                ->where('course_id',$course_id)->latest()->first();
+
 
 
             if(isset($_POST) && !empty($_POST))

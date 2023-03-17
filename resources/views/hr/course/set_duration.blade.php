@@ -39,6 +39,10 @@
                                     <div class="col-lg-12 my-2">
                                         <div class="px-3 py-2">
 
+                                            <p>Current Start Date: {{ date('Y-m-d', strtotime(@$previous_duration->start)) }}</p>
+                                            <p>Current Start Date: {{ date('Y-m-d', strtotime(@$previous_duration->end)) }}</p>
+
+
                                             <div class="form-group row">
                                                 <div class="form-group col-lg-12">
                                                     <p class="weight-semi-bold">Start Date and Time</p>
