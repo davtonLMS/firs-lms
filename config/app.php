@@ -189,6 +189,9 @@ return [
         OwenIt\Auditing\AuditingServiceProvider::class,
         Biscolab\ReCaptcha\ReCaptchaServiceProvider::class,
 //        Adldap\Laravel\AdldapServiceProvider::class,
+
+        Adldap\Laravel\AdldapServiceProvider::class,
+        Adldap\Laravel\AdldapAuthServiceProvider::class,
         Aacotroneo\Saml2\Saml2ServiceProvider::class,
         Mews\Captcha\CaptchaServiceProvider::class,
 

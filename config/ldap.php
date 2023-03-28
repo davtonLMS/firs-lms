@@ -198,7 +198,7 @@ return [
                 |
                 */
 
-                'username' => env('LDAP_USERNAME', 'cn=username,ou=my group,dc=mycomany,dc=com'),
+                'username' => env('LDAP_USERNAME', 'uid=einstein'),
                 'password' => env('LDAP_PASSWORD', 'password'),
 
                 /*
