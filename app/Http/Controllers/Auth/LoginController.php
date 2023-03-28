@@ -158,7 +158,7 @@ class LoginController extends Controller
 
             $url = 'http://' . $request->getHost();
 
-            $search = Adldap::search()->where('uid', '=', $request->input('email'))->get(); //Here uid is DN
+//            $search = Adldap::search()->where('uid', '=', $request->input('email'))->get(); //Here uid is DN
 
 
 
