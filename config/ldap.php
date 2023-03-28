@@ -50,7 +50,7 @@ return [
             |
             */
 
-            'auto_connect' => env('LDAP_AUTO_CONNECT', false),
+            'auto_connect' => env('LDAP_AUTO_CONNECT', true),
 
             /*
             |--------------------------------------------------------------------------
@@ -65,7 +65,7 @@ return [
             |
             */
 
-//            'connection' => Adldap\Connections\Ldap::class,
+            'connection' => Adldap\Connections\Ldap::class,
 
             /*
             |--------------------------------------------------------------------------
@@ -101,7 +101,7 @@ return [
                 |
                 */
 
-//                'schema' => Adldap\Schemas\ActiveDirectory::class,
+                'schema' => Adldap\Schemas\ActiveDirectory::class,
 
                 /*
                 |--------------------------------------------------------------------------
@@ -143,7 +143,7 @@ return [
                 |
                 */
 
-                'hosts' => explode(' ', env('LDAP_HOSTS', 'corp-dc1.corp.acme.org corp-dc2.corp.acme.org')),
+                'hosts' => explode(' ', env('LDAP_HOSTS', 'corp-dc1.corp.acme.org ldap.forumsys.com')),
 
                 /*
                 |--------------------------------------------------------------------------
@@ -183,7 +183,7 @@ return [
                 |
                 */
 
-                'base_dn' => env('LDAP_BASE_DN', 'dc=corp,dc=acme,dc=org'),
+                'base_dn' => env('LDAP_BASE_DN', 'cn=read-only-admin,dc=example,dc=com'),
 
                 /*
                 |--------------------------------------------------------------------------
@@ -198,8 +198,8 @@ return [
                 |
                 */
 
-                'username' => env('LDAP_USERNAME', 'username'),
-                'password' => env('LDAP_PASSWORD', 'secret'),
+                'username' => env('LDAP_USERNAME', 'einstein'),
+                'password' => env('LDAP_PASSWORD', 'password'),
 
                 /*
                 |--------------------------------------------------------------------------
@@ -228,7 +228,7 @@ return [
                 |
                 | One of these options are definitely recommended if you
                 | have the ability to connect to your server securely.
-                | ..
+                |
                 */
 
                 'use_ssl' => env('LDAP_USE_SSL', false),

@@ -56,6 +56,39 @@ class Admin implements \JsonSerializable
     }
 
     /**
+    * Gets the edge
+    * A container for Microsoft Edge resources. Read-only.
+    *
+    * @return Edge|null The edge
+    */
+    public function getEdge()
+    {
+        if (array_key_exists("edge", $this->_propDict)) {
+            if (is_a($this->_propDict["edge"], "\Beta\Microsoft\Graph\Model\Edge") || is_null($this->_propDict["edge"])) {
+                return $this->_propDict["edge"];
+            } else {
+                $this->_propDict["edge"] = new Edge($this->_propDict["edge"]);
+                return $this->_propDict["edge"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the edge
+    * A container for Microsoft Edge resources. Read-only.
+    *
+    * @param Edge $val The edge
+    *
+    * @return Admin
+    */
+    public function setEdge($val)
+    {
+        $this->_propDict["edge"] = $val;
+        return $this;
+    }
+
+    /**
     * Gets the sharepoint
     * A container for administrative resources to manage tenant-level settings for SharePoint and OneDrive.
     *
@@ -156,17 +189,17 @@ class Admin implements \JsonSerializable
 
     /**
     * Gets the windows
-    * A container for all Windows Update for Business deployment service functionality. Read-only.
+    * A container for all Windows administrator functionalities. Read-only.
     *
-    * @return \Beta\Microsoft\Graph\WindowsUpdates\Model\Windows|null The windows
+    * @return AdminWindows|null The windows
     */
     public function getWindows()
     {
         if (array_key_exists("windows", $this->_propDict)) {
-            if (is_a($this->_propDict["windows"], "\Beta\Microsoft\Graph\WindowsUpdates\Model\Windows") || is_null($this->_propDict["windows"])) {
+            if (is_a($this->_propDict["windows"], "\Beta\Microsoft\Graph\Model\AdminWindows") || is_null($this->_propDict["windows"])) {
                 return $this->_propDict["windows"];
             } else {
-                $this->_propDict["windows"] = new \Beta\Microsoft\Graph\WindowsUpdates\Model\Windows($this->_propDict["windows"]);
+                $this->_propDict["windows"] = new AdminWindows($this->_propDict["windows"]);
                 return $this->_propDict["windows"];
             }
         }
@@ -175,9 +208,9 @@ class Admin implements \JsonSerializable
 
     /**
     * Sets the windows
-    * A container for all Windows Update for Business deployment service functionality. Read-only.
+    * A container for all Windows administrator functionalities. Read-only.
     *
-    * @param \Beta\Microsoft\Graph\WindowsUpdates\Model\Windows $val The windows
+    * @param AdminWindows $val The windows
     *
     * @return Admin
     */
@@ -230,6 +263,8 @@ class Admin implements \JsonSerializable
                 $serializableProperties[$property] = $val->value();
             } else if (is_a($val, "\Entity")) {
                 $serializableProperties[$property] = $val->jsonSerialize();
+            } else if (is_a($val, "\GuzzleHttp\Psr7\Stream")) {
+                $serializableProperties[$property] = (string) $val;
             }
         }
         return $serializableProperties;

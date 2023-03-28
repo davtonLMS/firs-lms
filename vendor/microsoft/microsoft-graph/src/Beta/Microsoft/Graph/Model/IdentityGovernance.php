@@ -58,15 +58,15 @@ class IdentityGovernance implements \JsonSerializable
     /**
     * Gets the lifecycleWorkflows
     *
-    * @return \Beta\Microsoft\Graph\IdentityGovernance\Model\LifecycleWorkflowsContainer|null The lifecycleWorkflows
+    * @return \Beta\Microsoft\Graph\IdentityGovernanceNamespace\Model\LifecycleWorkflowsContainer|null The lifecycleWorkflows
     */
     public function getLifecycleWorkflows()
     {
         if (array_key_exists("lifecycleWorkflows", $this->_propDict)) {
-            if (is_a($this->_propDict["lifecycleWorkflows"], "\Beta\Microsoft\Graph\IdentityGovernance\Model\LifecycleWorkflowsContainer") || is_null($this->_propDict["lifecycleWorkflows"])) {
+            if (is_a($this->_propDict["lifecycleWorkflows"], "\Beta\Microsoft\Graph\IdentityGovernanceNamespace\Model\LifecycleWorkflowsContainer") || is_null($this->_propDict["lifecycleWorkflows"])) {
                 return $this->_propDict["lifecycleWorkflows"];
             } else {
-                $this->_propDict["lifecycleWorkflows"] = new \Beta\Microsoft\Graph\IdentityGovernance\Model\LifecycleWorkflowsContainer($this->_propDict["lifecycleWorkflows"]);
+                $this->_propDict["lifecycleWorkflows"] = new \Beta\Microsoft\Graph\IdentityGovernanceNamespace\Model\LifecycleWorkflowsContainer($this->_propDict["lifecycleWorkflows"]);
                 return $this->_propDict["lifecycleWorkflows"];
             }
         }
@@ -76,7 +76,7 @@ class IdentityGovernance implements \JsonSerializable
     /**
     * Sets the lifecycleWorkflows
     *
-    * @param \Beta\Microsoft\Graph\IdentityGovernance\Model\LifecycleWorkflowsContainer $val The lifecycleWorkflows
+    * @param \Beta\Microsoft\Graph\IdentityGovernanceNamespace\Model\LifecycleWorkflowsContainer $val The lifecycleWorkflows
     *
     * @return IdentityGovernance
     */
@@ -211,6 +211,68 @@ class IdentityGovernance implements \JsonSerializable
     }
 
     /**
+    * Gets the privilegedAccess
+    *
+    * @return PrivilegedAccessRoot|null The privilegedAccess
+    */
+    public function getPrivilegedAccess()
+    {
+        if (array_key_exists("privilegedAccess", $this->_propDict)) {
+            if (is_a($this->_propDict["privilegedAccess"], "\Beta\Microsoft\Graph\Model\PrivilegedAccessRoot") || is_null($this->_propDict["privilegedAccess"])) {
+                return $this->_propDict["privilegedAccess"];
+            } else {
+                $this->_propDict["privilegedAccess"] = new PrivilegedAccessRoot($this->_propDict["privilegedAccess"]);
+                return $this->_propDict["privilegedAccess"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the privilegedAccess
+    *
+    * @param PrivilegedAccessRoot $val The privilegedAccess
+    *
+    * @return IdentityGovernance
+    */
+    public function setPrivilegedAccess($val)
+    {
+        $this->_propDict["privilegedAccess"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the roleManagementAlerts
+    *
+    * @return RoleManagementAlert|null The roleManagementAlerts
+    */
+    public function getRoleManagementAlerts()
+    {
+        if (array_key_exists("roleManagementAlerts", $this->_propDict)) {
+            if (is_a($this->_propDict["roleManagementAlerts"], "\Beta\Microsoft\Graph\Model\RoleManagementAlert") || is_null($this->_propDict["roleManagementAlerts"])) {
+                return $this->_propDict["roleManagementAlerts"];
+            } else {
+                $this->_propDict["roleManagementAlerts"] = new RoleManagementAlert($this->_propDict["roleManagementAlerts"]);
+                return $this->_propDict["roleManagementAlerts"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the roleManagementAlerts
+    *
+    * @param RoleManagementAlert $val The roleManagementAlerts
+    *
+    * @return IdentityGovernance
+    */
+    public function setRoleManagementAlerts($val)
+    {
+        $this->_propDict["roleManagementAlerts"] = $val;
+        return $this;
+    }
+
+    /**
     * Gets the ODataType
     *
     * @return string|null The ODataType
@@ -253,6 +315,8 @@ class IdentityGovernance implements \JsonSerializable
                 $serializableProperties[$property] = $val->value();
             } else if (is_a($val, "\Entity")) {
                 $serializableProperties[$property] = $val->jsonSerialize();
+            } else if (is_a($val, "\GuzzleHttp\Psr7\Stream")) {
+                $serializableProperties[$property] = (string) $val;
             }
         }
         return $serializableProperties;

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Adldap\Laravel\Facades\Adldap;
 use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
@@ -134,13 +135,38 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-        $emailExist = User::where('email',$request->input('email'))->first();
 
-        if(!is_object($emailExist)){
-            $this->guard()->logout();
-            $request->session()->invalidate();
-            return redirect('login')->with('error','account does not exist!');
+        if ($request->getHost() == "lms.providusbank.com") {
+
+            $url = 'http://' . $request->getHost();
+
+            $search = Adldap::search()->where('uid', '=', 'curie')->get(); //Here uid is DN
+
+            dd($search);
+
+        } else {
+
+            $emailExist = User::where('email',$request->input('email'))->first();
+
+            if(!is_object($emailExist)){
+                $this->guard()->logout();
+                $request->session()->invalidate();
+                return redirect('login')->with('error','account does not exist!');
+            }
+
         }
+
+
+
+
+
+//        $emailExist = User::where('email',$request->input('email'))->first();
+//
+//        if(!is_object($emailExist)){
+//            $this->guard()->logout();
+//            $request->session()->invalidate();
+//            return redirect('login')->with('error','account does not exist!');
+//        }
 
 
         $login = $this->attemptLogin($request);
@@ -196,7 +222,9 @@ class LoginController extends Controller
 
                         if ($request->getHost() == "lms.fcmb.com") {
                             $url = 'http://' . $request->getHost();
-                        } elseif ($request->getHost() == "lms.providusbank.com") {
+                        }
+
+                        if ($request->getHost() == "lms.providusbank.com") {
                             $url = 'http://' . $request->getHost();
                         } else {
                             $url = 'http://' . $company->domain . '.' . config('app.domain');

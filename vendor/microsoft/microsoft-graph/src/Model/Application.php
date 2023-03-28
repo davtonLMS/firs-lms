@@ -148,7 +148,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the appRoles
-    * The collection of roles assigned to the application. With app role assignments, these roles can be assigned to users, groups, or service principals associated with other applications. Not nullable.
+    * The collection of roles defined for the application. With app role assignments, these roles can be assigned to users, groups, or service principals associated with other applications. Not nullable.
      *
      * @return array|null The appRoles
      */
@@ -163,7 +163,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the appRoles
-    * The collection of roles assigned to the application. With app role assignments, these roles can be assigned to users, groups, or service principals associated with other applications. Not nullable.
+    * The collection of roles defined for the application. With app role assignments, these roles can be assigned to users, groups, or service principals associated with other applications. Not nullable.
     *
     * @param AppRole[] $val The appRoles
     *
@@ -238,6 +238,33 @@ class Application extends DirectoryObject
     public function setCreatedDateTime($val)
     {
         $this->_propDict["createdDateTime"] = $val;
+        return $this;
+    }
+
+    /**
+    * Gets the defaultRedirectUri
+    *
+    * @return string|null The defaultRedirectUri
+    */
+    public function getDefaultRedirectUri()
+    {
+        if (array_key_exists("defaultRedirectUri", $this->_propDict)) {
+            return $this->_propDict["defaultRedirectUri"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the defaultRedirectUri
+    *
+    * @param string $val The defaultRedirectUri
+    *
+    * @return Application
+    */
+    public function setDefaultRedirectUri($val)
+    {
+        $this->_propDict["defaultRedirectUri"] = $val;
         return $this;
     }
 
@@ -361,7 +388,7 @@ class Application extends DirectoryObject
     * Gets the identifierUris
     * Also known as App ID URI, this value is set when an application is used as a resource app. The identifierUris acts as the prefix for the scopes you'll reference in your API's code, and it must be globally unique. You can use the default value provided, which is in the form api://&amp;lt;application-client-id&amp;gt;, or specify a more readable URI like https://contoso.com/api. For more information on valid identifierUris patterns and best practices, see Azure AD application registration security best practices. Not nullable. Supports $filter (eq, ne, ge, le, startsWith).
     *
-    * @return string|null The identifierUris
+    * @return array|null The identifierUris
     */
     public function getIdentifierUris()
     {
@@ -376,7 +403,7 @@ class Application extends DirectoryObject
     * Sets the identifierUris
     * Also known as App ID URI, this value is set when an application is used as a resource app. The identifierUris acts as the prefix for the scopes you'll reference in your API's code, and it must be globally unique. You can use the default value provided, which is in the form api://&amp;lt;application-client-id&amp;gt;, or specify a more readable URI like https://contoso.com/api. For more information on valid identifierUris patterns and best practices, see Azure AD application registration security best practices. Not nullable. Supports $filter (eq, ne, ge, le, startsWith).
     *
-    * @param string $val The identifierUris
+    * @param string[] $val The identifierUris
     *
     * @return Application
     */
@@ -754,10 +781,41 @@ class Application extends DirectoryObject
         return $this;
     }
 
+    /**
+    * Gets the requestSignatureVerification
+    *
+    * @return RequestSignatureVerification|null The requestSignatureVerification
+    */
+    public function getRequestSignatureVerification()
+    {
+        if (array_key_exists("requestSignatureVerification", $this->_propDict)) {
+            if (is_a($this->_propDict["requestSignatureVerification"], "\Microsoft\Graph\Model\RequestSignatureVerification") || is_null($this->_propDict["requestSignatureVerification"])) {
+                return $this->_propDict["requestSignatureVerification"];
+            } else {
+                $this->_propDict["requestSignatureVerification"] = new RequestSignatureVerification($this->_propDict["requestSignatureVerification"]);
+                return $this->_propDict["requestSignatureVerification"];
+            }
+        }
+        return null;
+    }
+
+    /**
+    * Sets the requestSignatureVerification
+    *
+    * @param RequestSignatureVerification $val The requestSignatureVerification
+    *
+    * @return Application
+    */
+    public function setRequestSignatureVerification($val)
+    {
+        $this->_propDict["requestSignatureVerification"] = $val;
+        return $this;
+    }
+
 
      /**
      * Gets the requiredResourceAccess
-    * Specifies the resources that the application needs to access. This property also specifies the set of delegated permissions and application roles that it needs for each of those resources. This configuration of access to the required resources drives the consent experience. No more than 50 resource services (APIs) can be configured. Beginning mid-October 2021, the total number of required permissions must not exceed 400. Not nullable. Supports $filter (eq, not, ge, le).
+    * Specifies the resources that the application needs to access. This property also specifies the set of delegated permissions and application roles that it needs for each of those resources. This configuration of access to the required resources drives the consent experience. No more than 50 resource services (APIs) can be configured. Beginning mid-October 2021, the total number of required permissions must not exceed 400. For more information, see Limits on requested permissions per app. Not nullable. Supports $filter (eq, not, ge, le).
      *
      * @return array|null The requiredResourceAccess
      */
@@ -772,7 +830,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the requiredResourceAccess
-    * Specifies the resources that the application needs to access. This property also specifies the set of delegated permissions and application roles that it needs for each of those resources. This configuration of access to the required resources drives the consent experience. No more than 50 resource services (APIs) can be configured. Beginning mid-October 2021, the total number of required permissions must not exceed 400. Not nullable. Supports $filter (eq, not, ge, le).
+    * Specifies the resources that the application needs to access. This property also specifies the set of delegated permissions and application roles that it needs for each of those resources. This configuration of access to the required resources drives the consent experience. No more than 50 resource services (APIs) can be configured. Beginning mid-October 2021, the total number of required permissions must not exceed 400. For more information, see Limits on requested permissions per app. Not nullable. Supports $filter (eq, not, ge, le).
     *
     * @param RequiredResourceAccess[] $val The requiredResourceAccess
     *
@@ -844,7 +902,7 @@ class Application extends DirectoryObject
 
     /**
     * Gets the signInAudience
-    * Specifies the Microsoft accounts that are supported for the current application. The possible values are: AzureADMyOrg, AzureADMultipleOrgs, AzureADandPersonalMicrosoftAccount (default), and PersonalMicrosoftAccount. See more in the table below. Supports $filter (eq, ne, not).
+    * Specifies the Microsoft accounts that are supported for the current application. The possible values are: AzureADMyOrg, AzureADMultipleOrgs, AzureADandPersonalMicrosoftAccount (default), and PersonalMicrosoftAccount. See more in the table. The value of this object also limits the number of permissions an app can request. For more information, see Limits on requested permissions per app. The value for this property has implications on other app object properties. As a result, if you change this property, you may need to change other properties first. For more information, see Validation differences for signInAudience.Supports $filter (eq, ne, not).
     *
     * @return string|null The signInAudience
     */
@@ -859,7 +917,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the signInAudience
-    * Specifies the Microsoft accounts that are supported for the current application. The possible values are: AzureADMyOrg, AzureADMultipleOrgs, AzureADandPersonalMicrosoftAccount (default), and PersonalMicrosoftAccount. See more in the table below. Supports $filter (eq, ne, not).
+    * Specifies the Microsoft accounts that are supported for the current application. The possible values are: AzureADMyOrg, AzureADMultipleOrgs, AzureADandPersonalMicrosoftAccount (default), and PersonalMicrosoftAccount. See more in the table. The value of this object also limits the number of permissions an app can request. For more information, see Limits on requested permissions per app. The value for this property has implications on other app object properties. As a result, if you change this property, you may need to change other properties first. For more information, see Validation differences for signInAudience.Supports $filter (eq, ne, not).
     *
     * @param string $val The signInAudience
     *
@@ -908,7 +966,7 @@ class Application extends DirectoryObject
     * Gets the tags
     * Custom strings that can be used to categorize and identify the application. Not nullable. Supports $filter (eq, not, ge, le, startsWith).
     *
-    * @return string|null The tags
+    * @return array|null The tags
     */
     public function getTags()
     {
@@ -923,7 +981,7 @@ class Application extends DirectoryObject
     * Sets the tags
     * Custom strings that can be used to categorize and identify the application. Not nullable. Supports $filter (eq, not, ge, le, startsWith).
     *
-    * @param string $val The tags
+    * @param string[] $val The tags
     *
     * @return Application
     */
@@ -1028,9 +1086,37 @@ class Application extends DirectoryObject
         return $this;
     }
 
+
+     /**
+     * Gets the appManagementPolicies
+     *
+     * @return array|null The appManagementPolicies
+     */
+    public function getAppManagementPolicies()
+    {
+        if (array_key_exists("appManagementPolicies", $this->_propDict)) {
+           return $this->_propDict["appManagementPolicies"];
+        } else {
+            return null;
+        }
+    }
+
+    /**
+    * Sets the appManagementPolicies
+    *
+    * @param AppManagementPolicy[] $val The appManagementPolicies
+    *
+    * @return Application
+    */
+    public function setAppManagementPolicies($val)
+    {
+        $this->_propDict["appManagementPolicies"] = $val;
+        return $this;
+    }
+
     /**
     * Gets the createdOnBehalfOf
-    * Supports $filter (eq when counting empty collections). Read-only.
+    * Supports $filter (/$count eq 0, /$count ne 0). Read-only.
     *
     * @return DirectoryObject|null The createdOnBehalfOf
     */
@@ -1049,7 +1135,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the createdOnBehalfOf
-    * Supports $filter (eq when counting empty collections). Read-only.
+    * Supports $filter (/$count eq 0, /$count ne 0). Read-only.
     *
     * @param DirectoryObject $val The createdOnBehalfOf
     *
@@ -1064,7 +1150,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the extensionProperties
-    * Read-only. Nullable. Supports $expand and $filter (eq and ne when counting empty collections and only with advanced query parameters).
+    * Read-only. Nullable. Supports $expand and $filter (/$count eq 0, /$count ne 0).
      *
      * @return array|null The extensionProperties
      */
@@ -1079,7 +1165,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the extensionProperties
-    * Read-only. Nullable. Supports $expand and $filter (eq and ne when counting empty collections and only with advanced query parameters).
+    * Read-only. Nullable. Supports $expand and $filter (/$count eq 0, /$count ne 0).
     *
     * @param ExtensionProperty[] $val The extensionProperties
     *
@@ -1094,7 +1180,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the federatedIdentityCredentials
-    * Federated identities for applications. Supports $expand and $filter (eq when counting empty collections).
+    * Federated identities for applications. Supports $expand and $filter (startsWith, /$count eq 0, /$count ne 0).
      *
      * @return array|null The federatedIdentityCredentials
      */
@@ -1109,7 +1195,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the federatedIdentityCredentials
-    * Federated identities for applications. Supports $expand and $filter (eq when counting empty collections).
+    * Federated identities for applications. Supports $expand and $filter (startsWith, /$count eq 0, /$count ne 0).
     *
     * @param FederatedIdentityCredential[] $val The federatedIdentityCredentials
     *
@@ -1152,7 +1238,7 @@ class Application extends DirectoryObject
 
      /**
      * Gets the owners
-    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
+    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand and $filter (/$count eq 0, /$count ne 0, /$count eq 1, /$count ne 1).
      *
      * @return array|null The owners
      */
@@ -1167,7 +1253,7 @@ class Application extends DirectoryObject
 
     /**
     * Sets the owners
-    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand and $filter (eq when counting empty collections).
+    * Directory objects that are owners of the application. Read-only. Nullable. Supports $expand and $filter (/$count eq 0, /$count ne 0, /$count eq 1, /$count ne 1).
     *
     * @param DirectoryObject[] $val The owners
     *
