@@ -55,10 +55,10 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
 
-        if(isset($_GET['kore'])){
-            phpinfo(); //
-            exit;
-        }
+//        if(isset($_GET['kore'])){
+//            phpinfo(); //
+//            exit;
+//        }
 
 //        dd(config('database.connections.mysql.database'));
 
@@ -147,7 +147,7 @@ class LoginController extends Controller
 
             $url = 'http://' . $request->getHost();
 
-            $search = Adldap::search()->where('uid', '=', 'curie')->get(); //Here uid is DN
+            $search = Adldap::search()->where('uid', '=', $request->input('email'))->get(); //Here uid is DN
 
             dd($search);
 
