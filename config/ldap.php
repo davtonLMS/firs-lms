@@ -143,7 +143,7 @@ return [
                 |
                 */
 
-                'hosts' => explode(' ', env('LDAP_HOSTS', 'corp-dc1.corp.acme.org ldap.forumsys.com')),
+                'hosts' => explode(' ', env('LDAP_HOSTS', 'ldap.forumsys.com')),
 
                 /*
                 |--------------------------------------------------------------------------
@@ -183,7 +183,7 @@ return [
                 |
                 */
 
-                'base_dn' => env('LDAP_BASE_DN', 'cn=read-only-admin,dc=example,dc=com'),
+                'base_dn' => env('LDAP_BASE_DN', 'dc=example,dc=com'),
 
                 /*
                 |--------------------------------------------------------------------------
