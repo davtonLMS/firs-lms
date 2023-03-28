@@ -156,16 +156,18 @@ class LoginController extends Controller
         if ($request->getHost() == "lms.providusbank.com") {
             Config::set('auth.driver', 'ldap');
 
+            log("auth driver set");
+
             $url = 'http://' . $request->getHost();
 
 //            $search = Adldap::search()->where('uid', '=', $request->input('email'))->get(); //Here uid is DN
 
 
 
-//            $username= $request->input('email');
-//            $password= $request->input('password');
+            $username= $request->input('email');
+            $password= $request->input('password');
 
-            $login = Auth::attempt(['email' => $request->input('email'), 'password' => $request->input('password')]);
+            $login = Auth::attempt(['email' => $username, 'password' => $password]);
 
             dd($login);
 //            $user_format = env('ADLDAP_USER_FORMAT', "uid=%s,'.'dc=example,dc=com");
