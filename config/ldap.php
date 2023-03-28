@@ -114,7 +114,7 @@ return [
                 |
                 */
 
-                'account_prefix' => env('LDAP_ACCOUNT_PREFIX', ''),
+                'account_prefix' => env('LDAP_ACCOUNT_PREFIX', 'uid='),
 
                 /*
                 |--------------------------------------------------------------------------
@@ -198,7 +198,7 @@ return [
                 |
                 */
 
-                'username' => env('LDAP_USERNAME', 'uid=einstein'),
+                'username' => env('LDAP_USERNAME', 'read-only-admin'),
                 'password' => env('LDAP_PASSWORD', 'password'),
 
                 /*
