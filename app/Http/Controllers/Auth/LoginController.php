@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Adldap\Auth\BindException;
+use Adldap\Auth\PasswordRequiredException;
+use Adldap\Auth\UsernameRequiredException;
+use Adldap\Connections\ConnectionException;
 use Adldap\Laravel\Facades\Adldap;
 use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
@@ -156,18 +160,28 @@ class LoginController extends Controller
             $user_format = env('ADLDAP_USER_FORMAT', "uid=%s,'.'dc=example,dc=com");
             //change DN and base dn as per the requirement
             $userdn = sprintf($user_format, $username);
-            Adldap::auth()->bind($userdn, $password);
-            if(Adldap::auth()->attempt($userdn, $password, $bindAsUser = true))
-            {
-                dd('Login successful');
+
+            try {
+                Adldap::auth()->bind($userdn, $password);
+            } catch (BindException $e) {
+                dd($e);
+            } catch (ConnectionException $e) {
+                dd($e);
             }
-            else
-            {
-                 dd('password invalid');
+
+            try {
+                if (Adldap::auth()->attempt($userdn, $password, $bindAsUser = true)) {
+                    dd('Login successful');
+                } else {
+                    dd('password invalid');
+                }
+            } catch (BindException $e) {
+                dd($e);
+            } catch (PasswordRequiredException $e) {
+                dd($e);
+            } catch (UsernameRequiredException $e) {
+                dd($e);
             }
-
-
-
 
 
             dd($search);
