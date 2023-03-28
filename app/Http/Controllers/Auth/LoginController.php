@@ -17,6 +17,7 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
@@ -51,6 +52,11 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
+    }
+
+    public function username()
+    {
+        return 'username';
     }
 
     public function showLoginForm(Request $request)
@@ -148,6 +154,7 @@ class LoginController extends Controller
 
 
         if ($request->getHost() == "lms.providusbank.com") {
+            Config::set('auth.driver', 'ldap');
 
             $url = 'http://' . $request->getHost();
 
@@ -155,33 +162,37 @@ class LoginController extends Controller
 
 
 
-            $username= $request->input('email');
-            $password= $request->input('password');
-            $user_format = env('ADLDAP_USER_FORMAT', "uid=%s,'.'dc=example,dc=com");
+//            $username= $request->input('email');
+//            $password= $request->input('password');
+
+            $login = Auth::attempt(['email' => $request->input('email'), 'password' => $request->input('password')]);
+
+            dd($login);
+//            $user_format = env('ADLDAP_USER_FORMAT', "uid=%s,'.'dc=example,dc=com");
             //change DN and base dn as per the requirement
-            $userdn = sprintf($user_format, $username);
+//            $userdn = sprintf($user_format, $username);
 
-            try {
-                Adldap::auth()->bind($userdn, $password);
-            } catch (BindException $e) {
-                dd($e);
-            } catch (ConnectionException $e) {
-                dd($e);
-            }
-
-            try {
-                if (Adldap::auth()->attempt($userdn, $password, $bindAsUser = true)) {
-                    dd('Login successful');
-                } else {
-                    dd('password invalid');
-                }
-            } catch (BindException $e) {
-                dd($e);
-            } catch (PasswordRequiredException $e) {
-                dd($e);
-            } catch (UsernameRequiredException $e) {
-                dd($e);
-            }
+//            try {
+//                Adldap::auth()->bind($userdn, $password);
+//            } catch (BindException $e) {
+//                dd($e);
+//            } catch (ConnectionException $e) {
+//                dd($e);
+//            }
+//
+//            try {
+//                if (Adldap::auth()->attempt($userdn, $password, $bindAsUser = true)) {
+//                    dd('Login successful');
+//                } else {
+//                    dd('password invalid');
+//                }
+//            } catch (BindException $e) {
+//                dd($e);
+//            } catch (PasswordRequiredException $e) {
+//                dd($e);
+//            } catch (UsernameRequiredException $e) {
+//                dd($e);
+//            }
 
 
             dd($search);
@@ -210,7 +221,7 @@ class LoginController extends Controller
 //            return redirect('login')->with('error','account does not exist!');
 //        }
 
-
+        Config::set('auth.driver', 'eloquent');
         $login = $this->attemptLogin($request);
 
 

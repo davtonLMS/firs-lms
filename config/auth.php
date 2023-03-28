@@ -71,10 +71,10 @@ return [
             'model' => App\User::class,
         ],
 
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+         'ldapusers' => [
+             'driver' => 'ldap',
+             'table' => App\User::class,
+         ],
     ],
 
     /*
