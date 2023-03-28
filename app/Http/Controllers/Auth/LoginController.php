@@ -149,6 +149,27 @@ class LoginController extends Controller
 
             $search = Adldap::search()->where('uid', '=', $request->input('email'))->get(); //Here uid is DN
 
+
+
+            $username= $request->input('email');
+            $password= $request->input('password');
+            $user_format = env('ADLDAP_USER_FORMAT', "uid=%s,’.’dc=example,dc=com");
+            //change DN and base dn as per the requirement
+            $userdn = sprintf($user_format, $username);
+            Adldap::auth()->bind($userdn, $password);
+            if(Adldap::auth()->attempt($userdn, $password, $bindAsUser = true))
+            {
+                dd('Login successful');
+            }
+            else
+            {
+                 dd('password invalid');
+            }
+
+
+
+
+
             dd($search);
 
         } else {
