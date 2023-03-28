@@ -56,7 +56,7 @@ class LoginController extends Controller
         $view = 'auth.login';
 
         if(isset($_GET['kore'])){
-            phpinfo();
+            phpinfo(); //
             exit;
         }
 
