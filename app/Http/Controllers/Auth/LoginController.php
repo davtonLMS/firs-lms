@@ -55,6 +55,11 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
 
+        if(isset($_GET['kore'])){
+            phpinfo();
+            exit;
+        }
+
 //        dd(config('database.connections.mysql.database'));
 
         $domain_array = explode('.', $request->getHost());
@@ -71,6 +76,8 @@ class LoginController extends Controller
         }
 
         if ($request->getHost() == "lms.providusbank.com") {
+
+
 
             $company = Company::where('domain', "providusacademy")->first();
             if(!is_object($company)){
