@@ -142,7 +142,7 @@ class Goservice
     {
         report($ex);
         $data['api_status'] = false;
-        $data['msg'] = 'Unable to perform action at this time.'. $ex->getMessage();
+        $data['msg'] = 'Unable to perform action at this time.'. $ex;
 
         return (object) $data;
     }
