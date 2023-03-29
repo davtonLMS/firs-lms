@@ -43,7 +43,7 @@ class Goservice
 
         if ($err) {
 
-            return $this->exception($err);
+            return $this->exceptionTest($err);
         }
 
         return json_decode($response);
