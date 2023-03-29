@@ -6,6 +6,7 @@ use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
+use App\Models\Role;
 use App\Providers\RouteServiceProvider;
 use App\ThirdParty\Goservice;
 use App\User;
@@ -14,6 +15,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
@@ -147,21 +149,48 @@ class LoginController extends Controller
 
         if ($request->getHost() == "lms.providusbank.com") {
 
-            $company = Company::where('domain','providusacademy')->first();
-            $payload['company_id'] = $company->id;
-            $payload['username'] = $request->input('email');
-            $payload['password'] = $request->input('password');
+            //check if user exists
+            $userExist = User::where("email",$request->input('email'))->first();
+
+            if(is_object($userExist)){
+                //user exists on db, login normally
+//                $emailExist = User::where('email',$request->input('email'))->first();
+                $login = $this->attemptLogin($request);
+                if($login) {
+                    $user = User::find(Auth::id());
+                }
 
 
-            $service = new Goservice();
-            $response = $service->loginWithAD($payload, 'ldap/login');
+            } else {
+                //user does not exist, try login with AD
 
-            if($response->status == false){
-                return redirect('login')->with('error',$response->message);
+                $company = Company::where('domain','providusacademy')->first();
+                $payload['company_id'] = $company->id;
+                $payload['username'] = $request->input('email');
+                $payload['password'] = $request->input('password');
+
+
+                $service = new Goservice();
+                $response = $service->loginWithAD($payload, 'ldap/login');
+
+                if($response->status == false){
+                    return redirect('login')->with('error',$response->message);
+                }
+
+                $login = true;
+                Auth::loginUsingId($response->data->user_id);
+                if($login) {
+                    $user = User::find(Auth::id());
+                }
+
+                if($user->password == ""){
+                    //update user password
+                    $user->company_id = $company->id;
+                    $user->password = Hash::make($request->input('password'));
+                    $user->save();
+                }
             }
 
-            $login = true;
-            Auth::loginUsingId($response->data->user_id);
 
 
         } else {
@@ -175,13 +204,16 @@ class LoginController extends Controller
             }
 
             $login = $this->attemptLogin($request);
+            if($login) {
+                $user = User::find(Auth::id());
+            }
 
         }
 
 
 
         if($login) {
-            $user = User::find(Auth::id());
+//            $user = User::find(Auth::id());
 
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
