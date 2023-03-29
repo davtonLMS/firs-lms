@@ -118,6 +118,20 @@
 
                         </div>
 
+                        <div class="col-lg-4 my-3">
+                            <a href="{{ url('hr/company/adsetting') }}">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="{{ asset('hr/img/company_profile.svg') }}" alt="company profile" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Manage LDAP Settings</p>
+                                        <p class="font-13">Module enables onboarding via LDAP</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
                     </div>
                 </div>
             </div>

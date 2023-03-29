@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\SendEmail;
 use App\Models\Access;
 use App\Models\Access_user;
+use App\Models\ActiveDirectorySetting;
 use App\Models\Card;
 use App\Models\Certificate;
 use App\Models\Country;
@@ -427,6 +428,34 @@ class HrSettingController extends Controller
             $this->data['country'] = Country::all();
 
             return view('hr.setting.company_profile')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function adSetting(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['setting'] = $setting = ActiveDirectorySetting::where('company_id',$company->id)->first();
+
+            if(isset($_POST) && !empty($_POST)){
+
+                $setting->host = $request->input('host');
+                $setting->port = $request->input('port');
+                $setting->basedn = $request->input('basedn');
+                $setting->username = $request->input('username');
+                $setting->password = $request->input('password');
+                $setting->save();
+
+                if($setting){
+                    return redirect('hr/settings')->with('success','LDAP settings updated!');
+                }
+            }
+
+            return view('hr.setting.ldap_setting')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
