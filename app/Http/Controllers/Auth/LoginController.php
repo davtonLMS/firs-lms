@@ -169,7 +169,7 @@ class LoginController extends Controller
                 $payload['username'] = $request->input('email');
                 $payload['password'] = $request->input('password');
 
-                dd($payload);
+//                dd($payload);
 
 
                 $service = new Goservice();
