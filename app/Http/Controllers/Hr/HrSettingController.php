@@ -443,6 +443,7 @@ class HrSettingController extends Controller
 
             if(isset($_POST) && !empty($_POST)){
 
+                //update settings
                 $setting->host = $request->input('host');
                 $setting->port = $request->input('port');
                 $setting->basedn = $request->input('basedn');
