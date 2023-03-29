@@ -50,7 +50,7 @@
 
                                     <div class="form-group col-md-4">
                                         <label for="mobile_no" class="text-grey small">BASE DN</label>
-                                        <input name="base_dn" type="text" class="form-control mb-2"  required value="{{ @$setting->basedn }}">
+                                        <input name="basedn" type="text" class="form-control mb-2"  required value="{{ @$setting->basedn }}">
                                     </div>
 
                                     <div class="form-group col-md-6">
