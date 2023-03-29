@@ -451,7 +451,7 @@ class HrSettingController extends Controller
                 $setting->save();
 
                 if($setting){
-                    return redirect('hr/settings')->with('success','LDAP settings updated!');
+                    return redirect('hr/setting')->with('success','LDAP settings updated!');
                 }
             }
 
