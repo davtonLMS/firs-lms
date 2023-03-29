@@ -157,7 +157,7 @@ class LoginController extends Controller
 
         if ($request->getHost() == "lms.providusbank.com") {
 
-            $company = Company::where('domain','providusacademy')->find();
+            $company = Company::where('domain','providusacademy')->first();
             $payload['company_id'] = $company->id;
             $payload['username'] = $request->input('email');
             $payload['password'] = $request->input('password');
