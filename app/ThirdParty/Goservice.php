@@ -146,4 +146,13 @@ class Goservice
 
         return (object) $data;
     }
+
+    public function exceptionTest($ex)
+    {
+        report($ex);
+        $data['status'] = false;
+        $data['message'] = 'Unable to perform action at this time.'. $ex;
+
+        return (object) $data;
+    }
 }
