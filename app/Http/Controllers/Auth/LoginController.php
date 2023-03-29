@@ -153,7 +153,7 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-        dd($request->getHost());
+        dd($request);
 
         if ($request->getHost() == "lms.providusbank.com") {
 
