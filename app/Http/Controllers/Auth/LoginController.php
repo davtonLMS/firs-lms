@@ -12,6 +12,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
 use App\Providers\RouteServiceProvider;
+use App\ThirdParty\Goservice;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\JsonResponse;
@@ -154,50 +155,23 @@ class LoginController extends Controller
 
 
         if ($request->getHost() == "lms.providusbank.com") {
-//            Config::set('auth.driver', 'ldap');
 
-            log("auth driver set");
-
-            $url = 'http://' . $request->getHost();
-
-//            $search = Adldap::search()->where('uid', '=', $request->input('email'))->get(); //Here uid is DN
-
-dd($request);
-
-            $username= $request->input('email');
-            $password= $request->input('password');
-
-            $login = Auth::attempt(['email' => $username, 'password' => $password]);
-
-            dd($login);
-//            $user_format = env('ADLDAP_USER_FORMAT', "uid=%s,'.'dc=example,dc=com");
-            //change DN and base dn as per the requirement
-//            $userdn = sprintf($user_format, $username);
-
-//            try {
-//                Adldap::auth()->bind($userdn, $password);
-//            } catch (BindException $e) {
-//                dd($e);
-//            } catch (ConnectionException $e) {
-//                dd($e);
-//            }
-//
-//            try {
-//                if (Adldap::auth()->attempt($userdn, $password, $bindAsUser = true)) {
-//                    dd('Login successful');
-//                } else {
-//                    dd('password invalid');
-//                }
-//            } catch (BindException $e) {
-//                dd($e);
-//            } catch (PasswordRequiredException $e) {
-//                dd($e);
-//            } catch (UsernameRequiredException $e) {
-//                dd($e);
-//            }
+            $company = Company::where('domain','providusacademy')->find();
+            $payload['company_id'] = $company->id;
+            $payload['username'] = $request->input('email');
+            $payload['password'] = $request->input('password');
 
 
-            dd($search);
+            $service = new Goservice();
+            $response = $service->loginWithAD($payload, 'ldap/login');
+
+            if($response->status == false){
+                return redirect('login')->with('error',$response->message);
+            }
+
+            $login = true;
+            Auth::loginUsingId($response->data->user_id);
+
 
         } else {
 
@@ -209,22 +183,10 @@ dd($request);
                 return redirect('login')->with('error','account does not exist!');
             }
 
+            $login = $this->attemptLogin($request);
+
         }
 
-
-
-
-
-//        $emailExist = User::where('email',$request->input('email'))->first();
-//
-//        if(!is_object($emailExist)){
-//            $this->guard()->logout();
-//            $request->session()->invalidate();
-//            return redirect('login')->with('error','account does not exist!');
-//        }
-
-        Config::set('auth.driver', 'eloquent');
-        $login = $this->attemptLogin($request);
 
 
         if($login) {

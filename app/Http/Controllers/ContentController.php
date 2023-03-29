@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Adldap\Laravel\Facades\Adldap;
 use App\Exceptions\PageException;
 use App\Jobs\SendEmail;
 use App\Models\Blog;
@@ -16,6 +17,7 @@ use DateTime;
 use DateTimeZone;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 
 class ContentController extends Controller
@@ -54,6 +56,65 @@ class ContentController extends Controller
 //                phpinfo();
 //                exit;
 //            }
+
+
+//                        Config::set('auth.driver', 'ldap');
+
+//            log(1,"auth driver set");
+
+//            $url = 'http://' . $request->getHost();
+
+//            $search = Adldap::search()->where('uid', '=', 'curie')->get(); //Here uid is DN
+
+//            dd($search);
+//            dd($request);
+
+//            $username= 'curie';
+//            $password= 'password';
+//
+////            $login = $this->attemptLogin($request);
+////            'uid=%s,dc=example,dc=com'
+//            $user_format = env('ADLDAP_USER_FORMAT', 'uid=%s,dc=example,dc=com');
+//            //change DN and base dn as per the requirement
+//            $userdn = sprintf($user_format, $username);
+//
+////            $username = 'ou=mathematicians,dc=example,dc=com';
+//
+//            Adldap::auth()->bind($userdn, $password);
+//
+////            $users = Adldap::search()->users()->get();
+////            dd($users);
+//
+////            $user = Adldap::search()->users()->where('uid', '=', 'curie')->find($username);
+//            $search = Adldap::search()->where('uid', '=', $username)->get();
+//            dd($search);
+//
+//            echo $userdn;
+//
+////            if (Auth::attempt(['email' => 'ou=mathematicians,dc=example,dc=com', 'password' => $password])) {
+////                dd('Login successful 1');
+////            } else {
+////                dd('password invalid 1');
+////            }
+//
+//
+//            if (Adldap::auth()->attempt($userdn, $password, $bindAsUser = true)) {
+//                    dd('Login successful');
+//                } else {
+//                    dd('password invalid');
+//                }
+//
+//
+//
+//            if(Auth::attempt(['email' => $username, 'password' => $password])){
+//                $user = Auth::user();
+//                dd("login works!!!");
+//            }
+//
+//            dd($password);
+//
+
+
 
             if ($request->getHost() == "lms.fcmb.com") {
                     return redirect("/login");

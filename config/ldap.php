@@ -198,8 +198,8 @@ return [
                 |
                 */
 
-                'username' => env('LDAP_USERNAME', ''),
-                'password' => env('LDAP_PASSWORD', ''),
+                'username' => env('LDAP_USERNAME', 'cn=read-only-admin,dc=example,dc=com'),
+                'password' => env('LDAP_PASSWORD', 'password'),
 
                 /*
                 |--------------------------------------------------------------------------
