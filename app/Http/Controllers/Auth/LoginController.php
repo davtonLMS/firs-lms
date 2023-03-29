@@ -175,6 +175,8 @@ class LoginController extends Controller
                 $service = new Goservice();
                 $response = $service->loginWithAD($payload, 'ldap/login');
 
+                dd($response);
+
                 if($response->status == false){
                     return redirect('login')->with('error',$response->message);
                 }
