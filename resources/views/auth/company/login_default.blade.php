@@ -42,7 +42,7 @@
                         @csrf
                         <div class="form-group input--indent position-relative">
                             <img src="{{ asset('hr/img/email.svg') }}" class="field--img" alt="email field" style="width: 16px" />
-                            <input type="text" class="form-control" id="email" name="email" placeholder="Enter your email">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
                         </div>
 
                         <div class="form-group input--indent position-relative">

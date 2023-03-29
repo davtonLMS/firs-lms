@@ -2,11 +2,6 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Adldap\Auth\BindException;
-use Adldap\Auth\PasswordRequiredException;
-use Adldap\Auth\UsernameRequiredException;
-use Adldap\Connections\ConnectionException;
-use Adldap\Laravel\Facades\Adldap;
 use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
@@ -55,10 +50,6 @@ class LoginController extends Controller
         $this->middleware('guest')->except('logout');
     }
 
-    public function username()
-    {
-        return 'username';
-    }
 
     public function showLoginForm(Request $request)
     {
@@ -128,6 +119,7 @@ class LoginController extends Controller
             }
         }
 
+
         return view($view)->with($data);
     }
 
@@ -152,8 +144,6 @@ class LoginController extends Controller
 
             return $this->sendLockoutResponse($request);
         }
-
-        dd($request);
 
         if ($request->getHost() == "lms.providusbank.com") {
 
@@ -192,6 +182,8 @@ class LoginController extends Controller
 
         if($login) {
             $user = User::find(Auth::id());
+
+            dd($user);
 
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
