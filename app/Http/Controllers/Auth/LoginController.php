@@ -169,6 +169,8 @@ class LoginController extends Controller
                 $payload['username'] = $request->input('email');
                 $payload['password'] = $request->input('password');
 
+                dd($payload);
+
 
                 $service = new Goservice();
                 $response = $service->loginWithAD($payload, 'ldap/login');
