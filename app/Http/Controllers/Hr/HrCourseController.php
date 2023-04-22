@@ -881,7 +881,7 @@ class HrCourseController extends Controller
 
 
                     if (is_object($primary_content)) {
-                        $this->data['primary_content'] = $primary_content;
+                        $this->data['primary_content'] = $primary_content->content;
                         if(is_object($primary_content->category)) {
                             if ($primary_content->category->slug == 'text') {
                                 $this->data['primary_content'] = $baseDomain.$primary_content->content;
