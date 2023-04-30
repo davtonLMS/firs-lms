@@ -27,7 +27,7 @@
             <div class="col-lg-6 text-center mb-3 border-right-lg">
                 <div class="p-lg-5 pt-4">
                     <img src="{{ asset($company->logo) }}" class="img-fluid" alt="davton learn" />
-                    <h3 class="pt-5 login-learn" style="color:#202020; font-weight:600">PRODEMY</h3>
+                    <h3 class="pt-5 login-learn"  style="color:#202020; font-weight:600">PRODEMY</h3>
                     <h3 class="pt-5 pt-lg-4 login-learn" style="color:#202020; font-weight:600">{{ $company->headline }}</h3>
 
                     <div class="font-weight-light d-none d-lg-block">
