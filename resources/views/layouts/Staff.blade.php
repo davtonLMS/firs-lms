@@ -122,7 +122,7 @@
 @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
     <script type="text/javascript">
-        let userName = "Welcome "+{{Auth::user()->firstname}}
+        let userName = "Welcome {{Auth::user()->firstname}}"
         Swal.fire({
             title: userName,
             html: 'Please change your password before continuing',
