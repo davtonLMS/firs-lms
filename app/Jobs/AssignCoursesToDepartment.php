@@ -13,6 +13,7 @@ use App\Models\Department;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Mail;
+use App\Models\Role;
 use App\Models\Status;
 use App\User;
 use Illuminate\Bus\Queueable;
@@ -56,6 +57,10 @@ class AssignCoursesToDepartment implements ShouldQueue
         $email_notification = Email_notification::getId('assign-course');
         $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
+        //newly added
+        $hr = User::where('company_id',$course_department->company_id)->where('role_id',Role::getId('hr'))->first();
+        $hrName = $hr->firstname.' '.$hr->lastname;
+
 
         $courseDuration = Course_duration::where('course_id',$course_department->course_id)->orderBy('id','desc')->first();
         $duration = days_between($courseDuration->start, $courseDuration->end);
@@ -96,6 +101,7 @@ class AssignCoursesToDepartment implements ShouldQueue
             $msg = str_replace('{{name}}', $user->firstname.' '.$user->lastname, $msg);
             $msg = str_replace('{{login}}', $loginUrl, $msg);
             $msg = str_replace('{{duration}}', $daysLeft, $msg);
+            $msg = str_replace('{{hrName}}', $hrName, $msg);
             $msg = str_replace('{{companyName}}', $course_department->company->name, $msg);
 
             $mail->template = 'company';
