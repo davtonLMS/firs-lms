@@ -2204,8 +2204,7 @@ class HrCourseController extends Controller
             $templateMessage = Emailcontent::getContent('add-course');
             $email_notification = Email_notification::getId('assign-course');
             $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
-            $duration = days_between($duration->start, $duration->end);
-            $daysLeft = $duration. " day(s)";
+            $daysLeft = days_between($duration->start, $duration->end). " day(s)";
             $hr = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->first();
 
 
