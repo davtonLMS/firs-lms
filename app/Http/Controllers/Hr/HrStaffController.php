@@ -794,6 +794,18 @@ class HrStaffController extends Controller
             $course_id = $request->input('course_id');
             $department_id = $request->input('ass_dept_id');
 
+            //check if course has been assigned to department previously
+            $isCourseExist = Course_department::where('company_id',$company->id)
+                ->where('course_id',$course_id)
+                ->where('department_id',$department_id)
+                ->first();
+
+            if(is_object($isCourseExist)){
+                return back()->with('error','Course already assigned to department!');
+            }
+
+
+
             $course_department = new Course_department();
             $course_department->company_id = $company->id;
             $course_department->course_id = $course_id;
