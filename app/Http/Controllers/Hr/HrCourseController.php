@@ -2162,6 +2162,7 @@ class HrCourseController extends Controller
 
             //check if user is assigned
             $course_id = $request->input('course_id');
+            $course = Course::find($course_id);
 
             //check if duration has been set for course
             $duration = Course_duration::where('company_id',$company->id)
@@ -2198,6 +2199,44 @@ class HrCourseController extends Controller
             $course_user->course_mode_id = CourseMode::getId('assigned');
             $course_user->department_id = $staff->department_id;
             $course_user->save();
+
+
+            $templateMessage = Emailcontent::getContent('add-course');
+            $email_notification = Email_notification::getId('assign-course');
+            $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+            $duration = days_between($duration->start, $duration->end);
+            $daysLeft = $duration. " day(s)";
+            $hr = User::where('company_id',$company->id)->where('role_id',Role::getId('hr'))->first();
+
+
+            if(is_object($course_user))
+            {
+
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                $hrName = $hr->firstname.' '.$hr->lastname;
+
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Course Assignment';
+                $mail->to = $staff->email;
+                $mail->user_id = $staff->id;
+                $mail->company_id = $company->id;
+                $mail->email_notification_id = $email_notification_id;
+                $user_name =  $staff->firstname.' '.$staff->lastname;
+
+                $msg = $templateMessage;
+                $msg = str_replace('{{course}}', $course->name, $msg);
+                $msg = str_replace('{{name}}', $user_name, $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
+                $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                $msg = str_replace('{{hrName}}', $hrName, $msg);
+                $msg = str_replace('{{companyName}}', $company->name, $msg);
+                $mail->template = 'company';
+                $mail->content = $msg;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+            }
 
 
             $course_assign = new CourseAssignHistory();
