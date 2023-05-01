@@ -1960,9 +1960,12 @@ class HrCourseController extends Controller
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
-                $duration = is_object($courseDuration) ? $courseDuration->duration : '';
+//                $duration = is_object($courseDuration) ? $courseDuration->duration : '';
 
-                $daysLeft = $duration. " day(s)";
+                $duration = days_between($courseDuration->start, $courseDuration->end);
+                $daysLeft =  $duration. " day(s)";
+
+//                $daysLeft = $duration. " day(s)";
 
                 $msg = Emailcontent::getContent('add-course');
                 $msg = str_replace('{{course}}', $course->name, $msg);
