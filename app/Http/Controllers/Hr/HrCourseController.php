@@ -1848,7 +1848,10 @@ class HrCourseController extends Controller
                     $mail->email_notification_id = $email_notification_id;
                     $user_name =  $staff->firstname.' '.$staff->lastname;
 
-                    $daysLeft = $course_duration->duration. " day(s)";
+//                    $daysLeft = $course_duration->duration. " day(s)";
+
+                    $duration = days_between($course_duration->start, $course_duration->end);
+                    $daysLeft =  $duration. " day(s)";
 
                     $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
 
