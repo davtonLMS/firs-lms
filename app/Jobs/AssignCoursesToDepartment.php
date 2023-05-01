@@ -78,6 +78,7 @@ class AssignCoursesToDepartment implements ShouldQueue
             $course_user->department_id = $course_department->department_id;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->course_id = $course_department->course_id;
+            $course_user->course_duration_id = $courseDuration->id;
             $course_user->status_id = $status_id;
             $course_user->course_mode_id = $mode_id;
             $course_user->course_assignment_type_id = $assignment_type_id;
