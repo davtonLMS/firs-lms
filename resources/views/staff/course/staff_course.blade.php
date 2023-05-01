@@ -146,10 +146,10 @@
                                                                 @endif
 
                                                                 <?php
-                                                                    if(is_object($ass->course->courseDuration))
+                                                                    if(is_object($ass->duration))
                                                                     {
-                                                                    $courseStartDate = date("Y-m-d", strtotime($ass->course->courseDuration->start));
-                                                                    $courseEndDate = date("Y-m-d", strtotime($ass->course->courseDuration->end));
+                                                                    $courseStartDate = date("Y-m-d", strtotime($ass->duration->start));
+                                                                    $courseEndDate = date("Y-m-d", strtotime($ass->duration->end));
                                                                     $duration = days_between($courseStartDate, $courseEndDate);
                                                                     $today = date('Y-m-d');
 
