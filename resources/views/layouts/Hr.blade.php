@@ -333,9 +333,11 @@
             $('.editTopicModal').click(function() {
                 var name = $(this).attr("data-name");
                 var id = $(this).attr("data-id");
+                var position = $(this).attr("data-position");
 
                 $('#topic_name').val(name);
                 $('#topic_id').val(id);
+                $('#topic_position').val(position);
 
                 $('#edit_topic').modal('show');
             });

@@ -89,6 +89,7 @@
                                 <tr>
                                     <th class="text-dark text-center">#</th>
                                     <th class="text-dark select-filter">Topic Name</th>
+                                    <th class="text-dark select-filter">Order Number</th>
 {{--                                    <th class="text-dark select-filter">SCORM Resource</th>--}}
                                     <th class="text-dark select-filter">Resource</th>
 {{--                                    <th class="text-dark select-filter">PDF Resource</th>--}}
@@ -102,6 +103,7 @@
                             <tr>
                                 <td class="text-dark text-center">{{ $i }}</td>
                                 <td class="text-dark select-filter">{{ $top->name }}</td>
+                                <td class="text-dark select-filter">{{ $top->position }}</td>
                                 <td class="text-dark select-filter">
                                     @if(is_object($top->resources))
                                         {{ $top->resources->count() }}
@@ -117,7 +119,7 @@
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                         @if($davtonCourse == false)
-                                            <a class="dropdown-item font-12 editTopicModal" href="#" data-id="{{ $top->id }}" data-name="{{ $top->name }}" data-toggle="modal">Edit Detail</a>
+                                            <a class="dropdown-item font-12 editTopicModal" href="#" data-id="{{ $top->id }}" data-name="{{ $top->name }}" data-position="{{ $top->position }}" data-toggle="modal">Edit Detail</a>
                                         @endif
                                         <a class="dropdown-item font-12" href="{{ url('hr/topic/resources/'.$top->id) }}">View Resources</a>
                                         <a class="dropdown-item font-12 d-lg-none edit_id" href="#" data-toggle="modal" data-target="#edit_topic">Edit</a>
@@ -195,6 +197,9 @@
                             <div class="form-group col-lg-12">
                                 <input id="topic_name" name="name" type="text" class="form-control">
                                 <input id="topic_id" name="id" type="hidden" >
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <input id="topic_position" name="position" type="number" min="1" class="form-control" placeholder="Enter order number">
                             </div>
                         </div>
                         <div class="row mt-5">
