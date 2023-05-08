@@ -254,6 +254,9 @@ class HrStaffController extends Controller
                 //send email
                 $mail = new Mail;
                 $mail->subject = 'Welcome to '.getConfig('app.name');
+                if($company->domain == "providusacademy") {
+                    $mail->subject = "Welcome to PRODEMY";
+                }
                 $mail->to = $email;
                 $mail->company_id = $company->id;
                 $user_name =  $user->firstname.' '.$user->lastname;
@@ -273,6 +276,11 @@ class HrStaffController extends Controller
                 } else {
                     $msg = str_replace('{{password}}', $password, $msg);
                 }
+
+                if($company->domain == "providusacademy") {
+                    $mail->template = "providus";
+                }
+
                 $mail->content = $msg;
                 $mail->save();
 
