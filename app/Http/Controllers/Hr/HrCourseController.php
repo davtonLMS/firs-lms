@@ -570,6 +570,36 @@ class HrCourseController extends Controller
 
     }
 
+    public function assignments(Request $request, $course_id)
+    {
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+//            $this->data['courses'] = Course_user::where('company_id',$company->id)
+////                ->groupBy('course_id')
+//            $this->data['courses'] = DB::table('course_user')
+////                ->with(['course','course.courseDuration'])
+//                ->selectRaw('count(user_id) as user_count')
+//                ->where('company_id', '=', $company->id)
+//                ->groupBy('status')
+//                ->paginate($this->page_count);
+
+
+            $this->data['history'] = CourseAssignHistory::where('company_id',$company->id)
+                ->where('course_id',$course_id)
+                ->orderBy('id','desc')
+//                ->whereBetween('created_at',[$fromDate, $toDate])
+                ->paginate($this->page_count);
+
+            return view('hr.course.hr_course_workflow')->with($this->data);
+        } catch (\Exception $e){
+            dd($e);
+            throw new PageException($e);
+        }
+
+    }
+
     public function setDuration(Request $request, $course_id)
     {
         try {
