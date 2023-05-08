@@ -40,6 +40,7 @@ use App\Models\Resource;
 use App\Models\Videotype;
 use App\User;
 
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
@@ -576,16 +577,6 @@ class HrCourseController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-//            $this->data['courses'] = Course_user::where('company_id',$company->id)
-////                ->groupBy('course_id')
-//            $this->data['courses'] = DB::table('course_user')
-////                ->with(['course','course.courseDuration'])
-//                ->selectRaw('count(user_id) as user_count')
-//                ->where('company_id', '=', $company->id)
-//                ->groupBy('status')
-//                ->paginate($this->page_count);
-
-
             $this->data['history'] = CourseAssignHistory::where('company_id',$company->id)
                 ->where('course_id',$course_id)
                 ->orderBy('id','desc')
@@ -650,6 +641,14 @@ class HrCourseController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
+
+                //check if start and end date is in the past
+                $startdate = Carbon::parse($request->input('start'));
+                $enddate = Carbon::parse($request->input('end'));
+
+                if(($startdate->isPast()) || ($enddate->isPast())) {
+                    return back()->with('error','Date is in the past!, Please use a future date');
+                }
                 $courseDuration->start = $request->input('start');
                 $courseDuration->end = $request->input('end');
                 $courseDuration->save();
@@ -1834,6 +1833,13 @@ class HrCourseController extends Controller
             }
 
             $assignedCount = 0;
+
+            do {
+                $reference = "cus".$course_id.time();
+                $is_exist = Course_user::where('reference', $reference)->first();
+            } while(!is_null($is_exist));
+
+
             foreach ($userIds as $user_id){
 
                 $course = Course::find($course_id);
@@ -1852,6 +1858,7 @@ class HrCourseController extends Controller
                 $course_user = new Course_user();
                 $course_user->user_id = $user_id;
                 $course_user->course_id = $course_id;
+                $course_user->reference = $reference;
                 $course_user->assigned_date = date('Y-m-d H:i:s');
                 $course_user->status_id = Status::getId('not-started');
                 $course_user->company_id = $company->id;
@@ -1905,14 +1912,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($course_duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($course_duration->end));
-            $course_assign->SaveAssignment($course_id,$company->id,$course_duration->id,$assignedCount,$startDate,$endDate,'staff');
-//            $course_assign->course_id = $course_id;
-//            $course_assign->company_id = $company->id;
-//            $course_assign->staff_count = $assignedCount;
-//            $course_assign->duration_start = date('Y-m-d H:i:s',strtotime($course_duration->start));
-//            $course_assign->duration_end = date('Y-m-d H:i:s',strtotime($course_duration->end));
-//            $course_assign->section = 'staff';
-//            $course_assign->save();
+            $course_assign->SaveAssignment($course_id, $company->id, $course_duration->id, $assignedCount, $startDate, $endDate,'staff',$reference);
 
             return back()->with('success','operation successful');
 
@@ -1946,10 +1946,16 @@ class HrCourseController extends Controller
                 return back()->with('error','Please set a duration for this course, before assigning');
             }
 
+            do {
+                $reference = "cus".$oldCourseUser->course_id.time();
+                $is_exist = Course_user::where('reference', $reference)->first();
+            } while(!is_null($is_exist));
+
 
             $course_user = new Course_user();
             $course_user->user_id = $oldCourseUser->user_id;
             $course_user->course_id = $oldCourseUser->course_id;
+            $course_user->reference = $reference;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->company_id = $oldCourseUser->company_id;
             $course_user->status_id = Status::getId('not-started');
@@ -1962,7 +1968,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$duration->id,1,$startDate,$endDate,'staff');
+            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$duration->id,1,$startDate,$endDate,'staff',$reference);
 
 
 
@@ -2218,9 +2224,15 @@ class HrCourseController extends Controller
 
             $staff = User::find($user_id);
 
+            do {
+                $reference = "cus".$course_id.time();
+                $is_exist = Course_user::where('reference', $reference)->first();
+            } while(!is_null($is_exist));
+
             $course_user = new Course_user();
             $course_user->user_id = $user_id;
             $course_user->course_id = $course_id;
+            $course_user->reference = $reference;
             $course_user->company_id = $company->id;
             $course_user->assigned_date = date('Y-m-d H:i:s');
             $course_user->status_id = Status::getId('not-started');
@@ -2271,7 +2283,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-            $course_assign->SaveAssignment($course_id,$company->id,$duration->id,1,$startDate,$endDate,'staff');
+            $course_assign->SaveAssignment($course_id,$company->id,$duration->id,1,$startDate,$endDate,'staff',$reference);
 
 
             return back()->with('success','Staff attached to course');

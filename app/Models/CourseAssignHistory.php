@@ -22,7 +22,7 @@ class CourseAssignHistory extends Model
         return $this->belongsTo('App\Models\Company');
     }
 
-    public function SaveAssignment(int $course_id, $company_id, $course_duration_id, $staffCount,string $startDate,string $endDate,string $section){
+    public function SaveAssignment(int $course_id, $company_id, $course_duration_id, $staffCount,string $startDate,string $endDate,string $section, string $reference){
         $this->course_id = $course_id;
         $this->company_id = $company_id;
         $this->course_duration_id = $course_duration_id;
@@ -30,6 +30,7 @@ class CourseAssignHistory extends Model
         $this->duration_start = $startDate;
         $this->duration_end = $endDate;
         $this->section = $section;
+        $this->reference = $reference;
         $this->save();
     }
 }

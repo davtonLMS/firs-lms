@@ -271,6 +271,7 @@ return array(
     'App\\Models\\Access' => $baseDir . '/app/Models/Access.php',
     'App\\Models\\Access_routes' => $baseDir . '/app/Models/Access_routes.php',
     'App\\Models\\Access_user' => $baseDir . '/app/Models/Access_user.php',
+    'App\\Models\\ActiveDirectorySetting' => $baseDir . '/app/Models/ActiveDirectorySetting.php',
     'App\\Models\\Audits' => $baseDir . '/app/Models/Audits.php',
     'App\\Models\\Bank' => $baseDir . '/app/Models/Bank.php',
     'App\\Models\\Blog' => $baseDir . '/app/Models/Blog.php',

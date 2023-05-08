@@ -65,6 +65,11 @@ class AssignCourseToGroup implements ShouldQueue
         $daysLeft = $duration. " day(s)";
         $rawMsg = Emailcontent::getContent('add-course');
 
+        do {
+            $reference = "cus".$course_group->course_id.time();
+            $is_exist = Course_user::where('reference', $reference)->first();
+        } while(!is_null($is_exist));
+
         //assign courses to user
         $staffCount=0;
         foreach ($group_staffs as $groupStaff)
@@ -73,6 +78,7 @@ class AssignCourseToGroup implements ShouldQueue
             $course_user->company_id = $course_group->company_id;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->course_id = $course_group->course_id;
+            $course_user->reference = $reference;
             $course_user->status_id = $status_id;
             $course_user->course_mode_id = $mode_id;
             $course_user->course_assignment_type_id = $assignment_type_id;
@@ -109,6 +115,6 @@ class AssignCourseToGroup implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-        $course_assign->SaveAssignment($course_group->course_id,$course_group->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'group');
+        $course_assign->SaveAssignment($course_group->course_id,$course_group->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'group',$reference);
     }
 }

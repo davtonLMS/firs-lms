@@ -1007,6 +1007,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Models\\Access' => __DIR__ . '/../..' . '/app/Models/Access.php',
         'App\\Models\\Access_routes' => __DIR__ . '/../..' . '/app/Models/Access_routes.php',
         'App\\Models\\Access_user' => __DIR__ . '/../..' . '/app/Models/Access_user.php',
+        'App\\Models\\ActiveDirectorySetting' => __DIR__ . '/../..' . '/app/Models/ActiveDirectorySetting.php',
         'App\\Models\\Audits' => __DIR__ . '/../..' . '/app/Models/Audits.php',
         'App\\Models\\Bank' => __DIR__ . '/../..' . '/app/Models/Bank.php',
         'App\\Models\\Blog' => __DIR__ . '/../..' . '/app/Models/Blog.php',

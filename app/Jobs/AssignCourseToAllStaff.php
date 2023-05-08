@@ -18,6 +18,7 @@ use App\Models\Group_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
+use App\Models\Transaction;
 use App\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -79,6 +80,10 @@ class AssignCourseToAllStaff implements ShouldQueue
         $daysLeft = $duration. " day(s)";
 
 
+        do {
+            $reference = "cus".$course_id.time();
+            $is_exist = Course_user::where('reference', $reference)->first();
+        } while(!is_null($is_exist));
 
 
         $staffCount = 0;
@@ -96,6 +101,7 @@ class AssignCourseToAllStaff implements ShouldQueue
                 $course_user->user_id = $user_id;
                 $course_user->course_id = $course_id;
                 $course_user->company_id = $company->id;
+                $course_user->reference = $reference;
                 $course_user->status_id = Status::getId('not-started');
                 $course_user->course_duration_id = $duration_id;
                 $course_user->assigned_date = date('Y-m-d H:i:s');
@@ -138,6 +144,6 @@ class AssignCourseToAllStaff implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-        $course_assign->SaveAssignment($course_id,$company_id,$duration->id,$staffCount,$startDate,$endDate,'All Staff');
+        $course_assign->SaveAssignment($course_id,$company_id,$duration->id,$staffCount,$startDate,$endDate,'All Staff', $reference);
     }
 }

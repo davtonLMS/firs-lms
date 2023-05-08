@@ -60,8 +60,10 @@
                             <tr>
                                 <th class="text-dark text-center">#</th>
                                 <th class="text-dark">Course Name</th>
+                                <th class="text-dark select-filter">Reference</th>
                                 <th class="text-dark select-filter">Staffs Assigned</th>
                                 <th class="text-dark select-filter">Section</th>
+                                <th class="text-dark select-filter">Assigned Date</th>
                                 <th class="text-dark select-filter">Course Start Date</th>
                                 <th class="text-dark select-filter">Course End Date</th>
                                 <th class="text-dark select-filter">Actions</th>
@@ -71,9 +73,11 @@
                             @foreach($history as $item)
                                 <tr>
                                     <td class="text-dark text-center">{{ $item->id }}</td>
+                                    <td class="text-dark">{{ $item->reference }}</td>
                                     <td class="text-dark">{{ $item->course->name }}</td>
                                     <td class="text-dark">{{ $item->staff_count }}</td>
                                     <td class="text-dark">{{ $item->section }}</td>
+                                    <td class="text-dark">{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
                                     <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_start)) }}</td>
                                     <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_end)) }}</td>
                                     <td class="text-dark" style="min-width: 100px">

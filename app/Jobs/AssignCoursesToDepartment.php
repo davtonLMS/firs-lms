@@ -71,10 +71,18 @@ class AssignCoursesToDepartment implements ShouldQueue
 
         //assign courses to user
         $staffCount=0;
+
+        do {
+            $reference = "cus".$course_department->course_id.time();
+            $is_exist = Course_user::where('reference', $reference)->first();
+        } while(!is_null($is_exist));
+
+
         foreach ($users as $user)
         {
             $course_user = new Course_user();
             $course_user->company_id = $course_department->company_id;
+            $course_user->reference = $reference;
             $course_user->department_id = $course_department->department_id;
             $course_user->assigned_date = date('Y-m-d');
             $course_user->course_id = $course_department->course_id;
@@ -116,7 +124,7 @@ class AssignCoursesToDepartment implements ShouldQueue
         $course_assign = new CourseAssignHistory();
         $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
         $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-        $course_assign->SaveAssignment($course_department->course_id,$course_department->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'department');
+        $course_assign->SaveAssignment($course_department->course_id,$course_department->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'department',$reference);
 
     }
 }
