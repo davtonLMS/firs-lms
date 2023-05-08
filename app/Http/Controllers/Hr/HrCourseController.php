@@ -1473,6 +1473,7 @@ class HrCourseController extends Controller
 
             $topic = Topic::find($request->input('id'));
             $topic->name = $request->input('name');
+            $topic->position = $request->input('position');
             $topic->slug = Str::slug($request->input('name'));
             $topic->save();
 
