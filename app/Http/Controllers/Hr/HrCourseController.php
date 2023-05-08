@@ -604,6 +604,15 @@ class HrCourseController extends Controller
 
             if(isset($_POST) && !empty($_POST))
             {
+
+                $startdate = Carbon::parse($request->input('start'));
+                $enddate = Carbon::parse($request->input('end'));
+
+                if(($startdate->isPast()) || ($enddate->isPast())) {
+                    return back()->with('error','Date is in the past!, Please use a future date');
+                }
+
+
                 $courseDuration = new Course_duration();
 
                 $courseDuration->company_id = $company->id;
