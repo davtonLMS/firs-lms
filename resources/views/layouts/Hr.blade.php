@@ -182,6 +182,9 @@
 <script src="{{ asset('datetimepicker/datetimepicker.js') }}"></script>
 {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
 <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
+<script src="{{ asset('pdfjs/lib/webviewer.min.js') }}"></script>
+
+
 <script>
     // $('#picker').dateTimePicker();
     $('#startDateTimePicker').dateTimePicker({
@@ -811,6 +814,7 @@
     <script>
         $(document).ready(function(){
             $('.play-item').on('click', function(){
+                var categoryType = $(this).attr('categoryType');
                 id = $(this).attr('id');
                 $('.play-item').css('color','black')
                 $(this).css('color','#00923a')

@@ -55,11 +55,14 @@
                                                         <li class="py-2 border-bottom">
                                                             <?php
 
+                                                            $categorySlug = '';
+
                                                             if(is_object($topic->pryResource))
                                                             {
                                                                 $pryResource = $topic->pryResource->content;
 
                                                                 if(is_object($topic->pryResource->category)){
+                                                                    $categorySlug = $topic->pryResource->category->slug;
                                                                     if($topic->pryResource->category->slug == 'text'){
                                                                         $pryResource = asset($topic->pryResource->content);
                                                                     } else {
@@ -70,7 +73,7 @@
                                                                 $pryResource = '';
                                                             }
                                                             ?>
-                                                            <a id="{{ $pryResource }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                            <a id="{{ $pryResource }}" data-cateoryType="{{ $categorySlug }}" class="play-item d-flex justify-contents-between align-items-center cursor">
                                                                 <i class="fa fa-play mr-3"></i>
                                                                 <span>{{ $topic->name }}</span>
                                                             </a>
@@ -98,7 +101,7 @@
                                                                                 }
                                                                                 ?>
 
-                                                                                <a id="{{ $resContent }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
+                                                                                <a id="{{ $resContent }}" data-cateoryType="{{ $res->category->slug }}" class="play-item d-flex justify-contents-between align-items-center cursor font-14 border-bottom p-2">
                                                                                     <span>{{ $res->name }}</span>
                                                                                 </a>
                                                                             @endforeach
@@ -140,6 +143,31 @@
                                     <div class="player">
                                         <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
                                     </div>
+
+                                    <div id='viewer' style="width:1024px; height:600px; margin:0 auto"></div>
+                                    <script>
+                                        WebViewer({
+                                            path: '/pdfjs', // path to the PDF.js Express'lib' folder on your server
+                                            licenseKey: 'kNpZh89X0dJyvaCVQ46C',
+                                            initialDoc: 'https://pdftron.s3.amazonaws.com/downloads/pl/webviewer-demo.pdf',
+                                            // initialDoc: '/path/to/my/file.pdf',  // You can also use documents on your server
+                                        }, document.getElementById('viewer'))
+                                            .then(instance => {
+                                                // now you can access APIs through the WebViewer instance
+                                                const { Core, UI } = instance;
+
+                                                // adding an event listener for when a document is loaded
+                                                Core.documentViewer.addEventListener('documentLoaded', () => {
+                                                    console.log('document loaded');
+                                                });
+
+                                                // adding an event listener for when the page number has changed
+                                                Core.documentViewer.addEventListener('pageNumberUpdated', (pageNumber) => {
+                                                    console.log(`Page number is: ${pageNumber}`);
+                                                });
+                                            });
+                                    </script>
+
 
 {{--                                    <h6 class="mt-4 text-dark">{{ $course->name }} </h6>--}}
 
