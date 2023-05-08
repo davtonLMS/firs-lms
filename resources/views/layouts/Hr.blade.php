@@ -182,7 +182,7 @@
 <script src="{{ asset('datetimepicker/datetimepicker.js') }}"></script>
 {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
 <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
-<script src="{{ asset('pdfjs/lib/webviewer.min.js') }}"></script>
+<script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
 
 
 <script>

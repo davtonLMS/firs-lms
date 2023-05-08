@@ -144,29 +144,29 @@
                                         <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
                                     </div>
 
-                                    <div id='viewer' style="width:1024px; height:600px; margin:0 auto"></div>
-                                    <script>
-                                        WebViewer({
-                                            path: '/pdfjs', // path to the PDF.js Express'lib' folder on your server
-                                            licenseKey: 'kNpZh89X0dJyvaCVQ46C',
-                                            initialDoc: 'https://pdftron.s3.amazonaws.com/downloads/pl/webviewer-demo.pdf',
-                                            // initialDoc: '/path/to/my/file.pdf',  // You can also use documents on your server
-                                        }, document.getElementById('viewer'))
-                                            .then(instance => {
-                                                // now you can access APIs through the WebViewer instance
-                                                const { Core, UI } = instance;
+{{--                                    <div id='viewer' style="width:1024px; height:600px; margin:0 auto"></div>--}}
+{{--                                    <script>--}}
+{{--                                        WebViewer({--}}
+{{--                                            path: '/pdfjs', // path to the PDF.js Express'lib' folder on your server--}}
+{{--                                            licenseKey: 'kNpZh89X0dJyvaCVQ46C',--}}
+{{--                                            initialDoc: 'https://pdftron.s3.amazonaws.com/downloads/pl/webviewer-demo.pdf',--}}
+{{--                                            // initialDoc: '/path/to/my/file.pdf',  // You can also use documents on your server--}}
+{{--                                        }, document.getElementById('viewer'))--}}
+{{--                                            .then(instance => {--}}
+{{--                                                // now you can access APIs through the WebViewer instance--}}
+{{--                                                const { Core, UI } = instance;--}}
 
-                                                // adding an event listener for when a document is loaded
-                                                Core.documentViewer.addEventListener('documentLoaded', () => {
-                                                    console.log('document loaded');
-                                                });
+{{--                                                // adding an event listener for when a document is loaded--}}
+{{--                                                Core.documentViewer.addEventListener('documentLoaded', () => {--}}
+{{--                                                    console.log('document loaded');--}}
+{{--                                                });--}}
 
-                                                // adding an event listener for when the page number has changed
-                                                Core.documentViewer.addEventListener('pageNumberUpdated', (pageNumber) => {
-                                                    console.log(`Page number is: ${pageNumber}`);
-                                                });
-                                            });
-                                    </script>
+{{--                                                // adding an event listener for when the page number has changed--}}
+{{--                                                Core.documentViewer.addEventListener('pageNumberUpdated', (pageNumber) => {--}}
+{{--                                                    console.log(`Page number is: ${pageNumber}`);--}}
+{{--                                                });--}}
+{{--                                            });--}}
+{{--                                    </script>--}}
 
 
 {{--                                    <h6 class="mt-4 text-dark">{{ $course->name }} </h6>--}}
