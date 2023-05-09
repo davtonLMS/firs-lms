@@ -144,7 +144,7 @@
                                         <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
                                     </div>
 
-                                    {{--                                    --}}
+                                    {{--         y                           --}}
 
                                     <object data='{{ $primary_content }}'
                                             type='application/pdf'
