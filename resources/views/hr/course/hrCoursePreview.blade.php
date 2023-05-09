@@ -141,16 +141,12 @@
                                     </a>
 
                                     <div class="player">
-                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>
+{{--                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen></iframe>--}}
+                                        <object data="https://davtonlms.com/images/Q8ayb9ZCxefu96c7sms0NVaQWXWkKRTQ8oehfgME.pdf" type="application/pdf" width="100%" height="400px"></object>
                                     </div>
 
-                                    {{--         y                           --}}
+                                    {{--                                    --}}
 
-
-                                    <iframe class="vid-player" src="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen=""></iframe>
-
-
-                                    <object data="https://davtonlms.com/images/Q8ayb9ZCxefu96c7sms0NVaQWXWkKRTQ8oehfgME.pdf" type="application/pdf" width="100%" height="400px">
 
 {{--                                    <div id='viewer' style="width:1024px; height:600px; margin:0 auto"></div>--}}
 {{--                                    <script>--}}
