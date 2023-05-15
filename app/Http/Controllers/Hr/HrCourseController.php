@@ -901,7 +901,7 @@ class HrCourseController extends Controller
 
             if(is_object($course_type)){
                 if($course_type->slug == 'scorm'){
-                    return redirect('hr/scormcourse/preview/'.$course->slug);
+                    return redirect('hr/scormcourse/preview/'.$course->id);
                 }
             }
 
@@ -943,24 +943,19 @@ class HrCourseController extends Controller
         }
     }
 
-    public function scormPreview(Request $request, $slug)
+    public function scormPreview(Request $request, $id)
     {
         try {
 
 
-            Log::error($slug);
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
             $baseDomain = url('/').'/';
-            $this->data['course'] = $course = Course::where('slug',$slug)->with('scorm_type')->with('type')->first();
+            $this->data['course'] = $course = Course::where('id',$id)->with('scorm_type')->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
 
-            Log::error($course);
-            Log::error($course->scorm_type->slug);
-
             //get retake count
-
             if(!is_object($course)){
                 return back()->with('error','Course does not exist!');
             }
