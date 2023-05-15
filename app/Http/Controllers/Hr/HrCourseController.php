@@ -968,14 +968,14 @@ class HrCourseController extends Controller
 
 
 
-//            if($course->type->slug != "scorm"){
-//                return redirect("hr/courses")->with('error','unknown scorm type');
-//            }
+            if($course->type->slug != "scorm"){
+                return redirect("hr/courses")->with('error','unknown scorm type');
+            }
 //
-//            if(!is_object($course->scorm_type)){
-//                return redirect("hr/courses")->with('error','unknown scorm type');
-//            }
-
+            if(!is_object($course->scorm_type)){
+                return redirect("hr/courses")->with('error','unknown scorm type');
+            }
+//
             //get course modules
             $this->data['module_page'] = false;
             if($course->scorm_type->slug == "module"){
