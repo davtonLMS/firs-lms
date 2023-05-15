@@ -948,12 +948,16 @@ class HrCourseController extends Controller
         try {
 
 
+            Log::error($slug);
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
             $baseDomain = url('/').'/';
             $this->data['course'] = $course = Course::where('slug',$slug)->with('scorm_type')->with('type')->first();
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
+
+            Log::error($course);
+            Log::error($course->scorm_type->slug);
 
             //get retake count
 
@@ -973,7 +977,7 @@ class HrCourseController extends Controller
             }
 //
             if(!is_object($course->scorm_type)){
-                return redirect("hr/courses")->with('error','unknown scorm type');
+                return redirect("hr/courses")->with('error','unknown scorm type.');
             }
 //
             //get course modules
