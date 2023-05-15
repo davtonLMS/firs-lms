@@ -101,7 +101,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/course/detail/{id}',  [HrCourseController::class, 'detail']);
     Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
     Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
-    Route::any('hr/scormcourse/preview/{id}',  [HrCourseController::class, 'scormPreview']);
+    Route::any('hr/scormcourse/preview/{slug}',  [HrCourseController::class, 'scormPreview']);
     Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
     Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
 
