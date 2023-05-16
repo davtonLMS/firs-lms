@@ -75,7 +75,7 @@
                                     </a>
 
                                     <div class="player">
-                                        <iframe class="vid-player"  src="{{ $scorm_link }}"  width="100%" height="400" allowfullscreen></iframe>
+                                        <iframe class="vid-player"  src="{{ $scorm_link }}"  width="100%" height="100%" allowfullscreen></iframe>
                                     </div>
 
                                     <h6 class="mt-4 text-dark">{{ $course_name }} </h6>
