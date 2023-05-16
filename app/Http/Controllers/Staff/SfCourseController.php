@@ -410,7 +410,12 @@ class SfCourseController extends Controller
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
 
-            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            if($company->domain == "providusacademy") {
+                $baseDomain = 'https://lms.providusbank.com/';
+            } else {
+                $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            }
+
 
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
