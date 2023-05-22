@@ -1851,7 +1851,7 @@
 <!-- Modern browsers -->
 {{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
 {{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
-<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>
+{{--DISABLE 2023-05-22<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
 @include('layouts.firebasepush')
 </body>
 @include('layouts.notify')
