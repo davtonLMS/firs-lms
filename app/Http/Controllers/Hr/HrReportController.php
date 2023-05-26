@@ -575,14 +575,26 @@ class HrReportController extends Controller
                 }
 
                 //get grade status
-                if($item->course->passmark > $array['score']){
-                    $array['grade'] = 'Failed';
-                } else {
-                    $array['grade'] = 'Pass';
-                }
+//                if($item->course->passmark > $array['score']){
+//                    $array['grade'] = 'Failed';
+//                } else {
+//                    $array['grade'] = 'Pass';
+//                }
+//
+//                if($array['score'] == 'Nil'){
+//                    $array['grade'] = 'Nil';
+//                }
 
-                if($array['score'] == 'Nil'){
-                    $array['grade'] = 'Nil';
+
+                if ($array['status'] == 'Completed'){
+                    //get grade status
+                    if($item->course->passmark > $array['score']){
+                        $array['grade'] = 'Failed';
+                    } else {
+                        $array['grade'] = 'Pass';
+                    }
+                } else {
+                    $array['grade'] = '';
                 }
 
                 array_push($courseSummary, $array);
