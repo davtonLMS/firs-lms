@@ -80,14 +80,21 @@ class SfReportController extends Controller
                 $array['score'] = $item->score;
 
 
-                //get grade status
-                if($item->passmark > $item->score){
-                    $array['grade'] = 'Failed';
-                } else {
-                    $array['grade'] = 'Pass';
-                }
+
 
                 $array['status'] = is_object($item->status) ? $item->status->name : '';
+
+                if ($array['status'] == 'Completed'){
+                    //get grade status
+                    if($item->passmark > $item->score){
+                        $array['grade'] = 'Failed';
+                    } else {
+                        $array['grade'] = 'Pass';
+                    }
+                } else {
+                    $array['grade'] = '';
+                }
+
 
                 array_push($courseStaffs, $array);
             }
