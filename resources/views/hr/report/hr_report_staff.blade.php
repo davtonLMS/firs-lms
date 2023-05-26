@@ -143,7 +143,7 @@
                                                 <div class="col-lg-4 my-2">
                                                     <div class="report-card py-3">
                                                         <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
-                                                        <h1 class="font-weight-900 font-60 text_primary">{{ $learning_hours }}Hrs</h1>
+                                                        <h1 class="font-weight-900 font-60 text_primary">{{ $learning_hours }}Min</h1>
                                                         <p class="font-12 text-dim mb-0 font-weight-light">
                                                             Shows the time spent on course (s) assigned to you by your HR.
                                                         </p>
