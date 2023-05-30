@@ -305,8 +305,317 @@
 
     @yield('content')
 </div>
-@include('layouts.firebasepush')
+
+
+
+
+
+<script src="{{ asset('hr/js/jquery.min.js') }}"></script>
+<script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
+<script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
+
+
+
+
+
+<script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>
+
+<script src="{{ asset('hr/js/select2.min.js') }}"></script>
+<script src="{{ asset('hr/js/typeahead.js') }}"></script>
+<script src="{{ asset('hr/js/modal.js') }}"></script>
+<script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
+<script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
+<script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
+<script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
+<script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
+
+<script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
+<script type="text/javascript" src="{{ asset('js/jquery.datepick.js') }}"></script>
+
+
+<script src="{{ asset('datetimepicker/datetimepicker.js') }}"></script>
+{{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
+<script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
+<script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
+
+
+<script>
+    // $('#picker').dateTimePicker();
+    $('#startDateTimePicker').dateTimePicker({
+        dateFormat: "YYYY-MM-DD HH:mm",
+        locale: 'en',
+        showTime: true,
+        selectData: "now",
+        positionShift: { top: 20, left: 0},
+        title: "Select Date and Time",
+        buttonTitle: "Select"
+    });
+
+    $('#endDateTimePicker').dateTimePicker({
+        dateFormat: "YYYY-MM-DD HH:mm",
+        locale: 'en',
+        showTime: true,
+        selectData: "now",
+        positionShift: { top: 20, left: 0},
+        title: "Select Date and Time",
+        buttonTitle: "Select"
+    });
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+
+
+
+
+
+
+<script type="text/javascript">
+    const actualBtn = document.getElementById('xlsx-upload');
+
+    const fileChosen = document.getElementById('xlsx-chosen');
+
+    actualBtn.addEventListener('change', function(){
+        fileChosen.textContent = this.files[0].name
+    })
+</script>
+<script type="text/javascript">
+    $(document).on('click', '.help .dropdown-menu', function (e) {
+        e.stopPropagation();
+    });
+
+    $(document).ready(function () {
+
+        $('#toggle_fullscreen').on('click', function(){
+            // if already full screen; exit
+            // else go fullscreen
+            if (
+                document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.mozFullScreenElement ||
+                document.msFullscreenElement
+            ) {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                    document.mozCancelFullScreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            } else {
+                element = $('.vid-player').get(0);
+                if (element.requestFullscreen) {
+                    element.requestFullscreen();
+                } else if (element.mozRequestFullScreen) {
+                    element.mozRequestFullScreen();
+                } else if (element.webkitRequestFullscreen) {
+                    element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
+                } else if (element.msRequestFullscreen) {
+                    element.msRequestFullscreen();
+                }
+            }
+        });
+
+        $('.inputdatepicker').datepick({dateFormat: 'yyyy-mm-dd'});
+
+        $('.js-example-basic-multiple').select2();
+
+        // TinyMCE editor Script
+        tinymce.init({
+            selector: ".tinymce",
+            menubar: false,
+            skin: 'light',
+            plugins: [
+                "advlist autolink link image lists charmap print preview hr anchor pagebreak code  ",
+                "searchreplace wordcount visualblocks visualchars insertdatetime nonbreaking spellchecker",
+                "fullscreen table contextmenu directionality emoticons paste textcolor  "
+            ],
+            image_advtab: true,
+            toolbar1: "bold italic underline | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | insertdatetime nonbreaking spellchecker contextmenu directionality paste textcolor codemirror | image | link unlink anchor | print preview |  forecolor backcolor | hr anchor pagebreak searchreplace wordcount visualblocks visualchars | code | fullscreen |  styleselect | fontselect fontsizeselect | table | cut copy paste",
+            image_advtab: true,
+        });
+
+        const actualBtn = document.getElementById('pdf-upload');
+
+        const fileChosen = document.getElementById('pdf-chosen');
+
+        actualBtn.addEventListener('change', function(){
+            fileChosen.textContent = this.files[0].name
+        })
+    });
+
+
+    $(document).ready( function () {
+        $(".view").attr('disabled','disabled');
+        $('#edit').on('click', function () {
+            $(".view").removeAttr('disabled');
+            $('#edit').hide();
+            $('#submit').show();
+        } );
+        $('#edit-single-staff').on('hidden.bs.modal', function (event) {
+            $(".view").attr('disabled','disabled');
+            $('#edit').show();
+            $('#submit').hide();
+        });
+
+        $('.assignToDepartment').click(function() {
+            var id = $(this).attr("data-id");
+
+            console.log("this is id")
+            console.log(id)
+
+            $('#ass_dept_id').val(id);
+            $('#assign_course_to_dept').modal('show');
+        });
+
+        $('.assignToSubsidiary').click(function() {
+            var id = $(this).attr("data-id");
+
+            $('#ass_dept_id').val(id);
+            $('#assign_course_to_subs').modal('show');
+        });
+
+        $('.assignToDivision').click(function() {
+            var id = $(this).attr("data-id");
+
+            $('#ass_dept_id').val(id);
+            $('#assign_course_to_divs').modal('show');
+        });
+
+    });
+</script>
+
+@if(isset($comment_page) && $comment_page =='yes')
+    <script type="text/javascript">
+        $(function() {
+            $('#comments-container').comments({
+                <?php
+
+                    $user_id = Auth::id();
+
+
+                    $chat_image =  asset('hr/img/user.png');
+
+                    ?>
+
+                profilePictureURL: "<?php echo $chat_image; ?>",
+                currentUserId: "<?php echo $user_id; ?>",
+                roundProfilePictures: true,
+                enablePinging: false,
+                enableAttachments: false,
+
+
+                getComments: function(success, error) {
+                    var course_id = "<?php echo $course_id; ?>";
+                    var post_url = "<?php echo url('fetchcomments'); ?>";
+                    setTimeout(function() {
+
+                        $.ajaxSetup({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            }
+                        });
+                        $.post( post_url, {'id': course_id}, function(data){
+                            console.log(data);
+                            success(data);
+                        }, "json");
+                    }, 500);
+
+
+
+                },
+
+                postComment: function(data, success, error) {
+
+                    console.log(data['created']);
+                    // console.log(data['content']);
+                    if(isNaN(data['id']) && isNaN(data['parent'])){
+                        var url =  "<?php echo url('postcomment?jqcid=yes'); ?>";
+                    }else{
+                        var url =  "<?php echo url('postcomment'); ?>";
+
+                    }
+
+                    setTimeout(function() {
+                        $.ajaxSetup({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            }
+                        });
+
+                        $.post( url, {
+                                'course_id': "<?php echo $course_id; ?>",
+                                'content':data['content'],
+                                // 'content_pings':ping_data,
+                                'parent':data['parent'],
+                                'jqcid': data['id'],
+                                'parent_jqcid': data['parent'],
+                                'raw_created': data['created']},
+
+                            success(data)
+                        );
+                    }, 500);
+
+
+                },
+
+                upvoteComment: function(commentJSON, success, error) {
+                    console.log(commentJSON);
+                    if(isNaN(commentJSON.id)){
+                        console.log('not a number');
+
+                        var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id?>";
+
+                        var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+
+                    }else{
+
+                        console.log('a number');
+                        var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id;
+                        var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
+                        console.log(downvotesURL);
+                    }
+
+
+                    console.log(commentJSON.user_has_upvoted);
+
+                    if(commentJSON.user_has_upvoted) {
+                        $.ajax({
+                            type: 'post',
+                            url: upvotesURL,
+                            data: {
+                                comment: commentJSON.id
+                            },
+
+                            success: function() {
+                                success(commentJSON)
+                            },
+
+                            error: error
+                        });
+
+                    } else {
+
+                        $.ajax({
+                            type: 'post',
+                            url: downvotesURL,
+                            success: function() {
+                                success(commentJSON)
+                            },
+
+                            error: error
+                        });
+                    }
+                },
+
+            });
+        });
+    </script>
+@endif
 </body>
+@include('layouts.firebasepush')
 
 @include('layouts.notify')
 @include('layouts.courseTrackerJS')
