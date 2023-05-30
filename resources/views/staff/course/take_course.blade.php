@@ -70,12 +70,15 @@
 
                                                     <?php
 
+                                                    $categorySlug = '';
+
                                                     if(is_object($topic->pryResource))
                                                     {
                                                         $resid = $topic->pryResource->id;
                                                         $pryResource = $topic->pryResource->content;
 
                                                         if(is_object($topic->pryResource->category)){
+                                                            $categorySlug = $topic->pryResource->category->slug;
                                                             if($topic->pryResource->category->slug == 'text'){
                                                                 $pryResource = asset($topic->pryResource->content);
                                                             } else {
@@ -88,7 +91,7 @@
                                                     }
                                                     ?>
 
-                                                        <a id="{{ $pryResource }}" data-resid="{{ $resid }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                        <a id="{{ $pryResource }}" data-resid="{{ $resid }}" data-cateoryType="{{ $categorySlug }}" class="play-item d-flex justify-contents-between align-items-center cursor">
                                                             <i class="fa fa-play mr-3"></i>
                                                             <span>{{ $topic->name }}</span>
                                                         </a>
