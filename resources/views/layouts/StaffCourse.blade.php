@@ -318,15 +318,14 @@
 
 
 
-<script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>
-
-<script src="{{ asset('hr/js/select2.min.js') }}"></script>
-<script src="{{ asset('hr/js/typeahead.js') }}"></script>
-<script src="{{ asset('hr/js/modal.js') }}"></script>
-<script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>
-<script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>
-<script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>
-<script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>
+{{--<script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>--}}
+{{--<script src="{{ asset('hr/js/select2.min.js') }}"></script>--}}
+{{--<script src="{{ asset('hr/js/typeahead.js') }}"></script>--}}
+{{--<script src="{{ asset('hr/js/modal.js') }}"></script>--}}
+{{--<script type="text/javascript" src="{{ asset('tinymce/tinymce.min.js') }}"></script>--}}
+{{--<script src="{{ asset('hr/js/pick-a-color-1.2.3.min.js') }}"></script>--}}
+{{--<script src="{{ asset('hr/js/tinycolor-0.9.15.min.js') }}"></script>--}}
+{{--<script src="{{ asset('hr/js/jquery.minicolors.js') }}"></script>--}}
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 
 <script type="text/javascript" src="{{ asset('js/jquery.plugin.js') }}"></script>
@@ -487,7 +486,7 @@
     });
 </script>
 
-@if(isset($comment_page) && $comment_page =='yes')
+{{--@if(isset($comment_page) && $comment_page =='yes')--}}
     <script type="text/javascript">
         $(function() {
             $('#comments-container').comments({
@@ -508,7 +507,7 @@
 
 
                 getComments: function(success, error) {
-                    var course_id = "<?php echo $course_id; ?>";
+                    var course_id = "<?php echo $course->id; ?>";
                     var post_url = "<?php echo url('fetchcomments'); ?>";
                     setTimeout(function() {
 
@@ -546,7 +545,7 @@
                         });
 
                         $.post( url, {
-                                'course_id': "<?php echo $course_id; ?>",
+                                'course_id': "<?php echo $course->id; ?>",
                                 'content':data['content'],
                                 // 'content_pings':ping_data,
                                 'parent':data['parent'],
@@ -566,7 +565,7 @@
                     if(isNaN(commentJSON.id)){
                         console.log('not a number');
 
-                        var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id?>";
+                        var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course->id?>";
 
                         var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
 
@@ -613,7 +612,7 @@
             });
         });
     </script>
-@endif
+{{--@endif--}}
 </body>
 @include('layouts.firebasepush')
 
