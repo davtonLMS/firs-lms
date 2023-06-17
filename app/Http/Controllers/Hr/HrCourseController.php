@@ -1816,7 +1816,7 @@ class HrCourseController extends Controller
 
     }
 
-    public function assignStaffCourse(Request $request, $course_id)
+    public function    assignStaffCourse(Request $request, $course_id)
     {
         try {
             $this->data['company'] = $company = $request->tenant;

@@ -1759,7 +1759,7 @@ class SfCourseController extends Controller
             $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
-            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->created_at));
+            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
 
 
             if(is_object($company->certificate)){
