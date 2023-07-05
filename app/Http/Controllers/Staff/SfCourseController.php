@@ -410,6 +410,8 @@ class SfCourseController extends Controller
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
 
+            $user_id = Auth::id();
+
             if($company->domain == "providusacademy") {
                 $baseDomain = 'https://lms.providusbank.com/';
             } else {
@@ -420,7 +422,13 @@ class SfCourseController extends Controller
             $this->data['session'] = 'uc_'.Auth::id().time();
             $this->data['scormlog_url'] = url('api/savescormlms');
 
-            $course_user = Course_user::where('id',$course_user_id)->first();
+            $course_user = Course_user::where('id',$course_user_id)
+                ->where('user_id',$user_id)
+                ->first();
+
+            if(!is_object($course_user)){
+                return redirect("sf/course")->with('error','Invalid course selected!');
+            }
 
             $this->data['course'] = $course = $course_user->course;
 
