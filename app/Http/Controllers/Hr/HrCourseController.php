@@ -2231,6 +2231,7 @@ class HrCourseController extends Controller
             }
 
             $staff = User::find($user_id);
+            $staff_department_id = is_object($staff) ? $staff->department_id : 0;
 
             do {
                 $reference = "cus".$course_id.time();
@@ -2247,7 +2248,7 @@ class HrCourseController extends Controller
             $course_user->course_duration_id = $duration->id;
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->course_mode_id = CourseMode::getId('assigned');
-            $course_user->department_id = $staff->department_id;
+            $course_user->department_id = $staff_department_id;
             $course_user->save();
 
 
