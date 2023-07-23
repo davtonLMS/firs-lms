@@ -22,8 +22,8 @@ var topic_id = '<?php echo $topic_id; ?>';
 var quiz_id = '<?php echo $quiz_id; ?>';
 var user_id = '<?php echo $user_id; ?>';
 var allowedAttempt = '<?php echo $allowed_quiz_attempt; ?>';
-    var attempt = '<?php echo $quiz_attempt; ?>';
-    var passmark = '<?php echo $passmark; ?>';
+var attempt = '<?php echo $quiz_attempt; ?>';
+var passmark = '<?php echo $passmark; ?>';
 
 var questionCounter = 0; //Tracks question number
 var selections = []; //Array containing user choices
@@ -69,6 +69,8 @@ var timer;
             console.log(questionCounter)
             console.log(selections)
         if (selections[questionCounter] === "") {
+            alert('Please make a selection!');
+        } else if (selections[questionCounter] === undefined) {
             alert('Please make a selection!');
         } else {
             questionCounter++;
