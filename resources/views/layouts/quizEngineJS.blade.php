@@ -152,7 +152,10 @@ var timer;
     function choose() {
         answerHere = $('input[name="answer"]:checked').val()
         // len = selections.length
-        selections.push(answerHere);
+
+        if(answerHere !== undefined){
+            selections.push(answerHere);
+        }
         // selections[questionCounter] = + answerHere;
     }
 
