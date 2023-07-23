@@ -66,8 +66,8 @@ var timer;
         choose();
 
         // If no user selection, progress is stopped
-        //     console.log(questionCounter)
-        //     console.log(selections)
+            console.log(questionCounter)
+            console.log(selections)
         if (selections[questionCounter] === "") {
             alert('Please make a selection!');
         } else {
@@ -131,7 +131,7 @@ var timer;
 
     // Creates a list of the answer choices as radio inputs
     function createRadios(index) {
-    var radioList = $('<ul class="list-unstyled">');
+        var radioList = $('<ul class="list-unstyled">');
         var item;
         var input = '';
         for (var i = 0; i < questions[index].choices.length; i++) {
