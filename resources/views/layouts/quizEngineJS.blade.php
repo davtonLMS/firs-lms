@@ -91,6 +91,7 @@ var timer;
         }
         choose();
         questionCounter--;
+        selections.pop();
         displayNext();
     });
 
