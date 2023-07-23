@@ -65,12 +65,16 @@ var timer;
         }
         choose();
 
+        checkAnswer = $('input[name="answer"]:checked').val()
+
         // If no user selection, progress is stopped
             console.log(questionCounter)
             console.log(selections)
         if (selections[questionCounter] === "") {
             alert('Please make a selection!');
         } else if (selections[questionCounter] === undefined) {
+            alert('Please make a selection!');
+        } else if(checkAnswer === undefined) {
             alert('Please make a selection!');
         } else {
             questionCounter++;
