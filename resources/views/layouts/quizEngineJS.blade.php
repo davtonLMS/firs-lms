@@ -105,7 +105,7 @@ var timer;
 
         if(document.readyState === "complete") {
             // Fully loaded!
-             tob = document.getElementById(selectedID)
+             tob = document.getElementById("0Post-meetingactionslesslikelytobecompleted")
             console.log(tob)
             tob.checked = true
         }
