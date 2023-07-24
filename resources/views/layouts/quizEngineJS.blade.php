@@ -98,7 +98,7 @@ var timer;
         selectedAnswerHtml = "'input[name=answer][value="+selectedAnswer+"]'"
         document.querySelectorAll(selectedAnswerHtml).checked = true
 
-        answerHere = $('input[name="answer"]:checked').val()
+        // answerHere = $('input[name="answer"]:checked').val()
         // selections.pop();
         displayNext();
     });
