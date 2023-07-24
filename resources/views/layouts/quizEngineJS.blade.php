@@ -253,9 +253,12 @@
                 if (questionCounter < questions.length) {
                     var nextQuestion = createQuestionElement(questionCounter);
                     quiz.append(nextQuestion).fadeIn();
-                    if (!(isNaN(selectedAnswer))) {
-                        $('input[value=' + selectedAnswer + ']').prop('checked', true);
-                    }
+
+                    // if (!(isNaN(selectedAnswer))) {
+                    console.log("got here for checked true")
+                    console.log('input[value="' + selectedAnswer + '"]')
+                    $('input[value="' + selectedAnswer + '"]').prop('checked', true);
+                    // }
 
                     // Controls display of 'prev' button
                     if (questionCounter === 1) {
