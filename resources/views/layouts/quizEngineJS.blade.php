@@ -94,6 +94,8 @@ var timer;
         saveToStorage(questionCounter)
         questionCounter--;
         selectedAnswer = getSelection(questionCounter)
+        console.log(questionCounter)
+        console.log(selectedAnswer)
         // str = selectedAnswer
         selectedID = questionCounter+selectedAnswer.replace(/\s+/g, '');
         // selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
