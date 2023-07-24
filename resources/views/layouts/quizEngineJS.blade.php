@@ -105,7 +105,9 @@ var timer;
 
         if(document.readyState === "complete") {
             // Fully loaded!
-            document.getElementById(selectedID).checked = true
+             tob = document.getElementById(selectedID)
+            console.log(tob)
+            tob.checked = true
         }
 
         // answerHere = $('input[name="answer"]:checked').val()
