@@ -100,7 +100,12 @@ var timer;
         selectedID = questionCounter+selectedAnswer.replace(/\s+/g, '');
         console.log(selectedID)
         // selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
-        document.getElementById(selectedID).checked = true
+
+
+        if(document.readyState === "complete") {
+            // Fully loaded!
+            document.getElementById(selectedID).checked = true
+        }
 
         // answerHere = $('input[name="answer"]:checked').val()
         // selections.pop();
