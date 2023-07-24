@@ -96,7 +96,7 @@ var timer;
         selectedAnswer = getSelection(questionCounter)
 
         selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
-        document.querySelectorAll(selectedAnswerHtml).checked = true
+        document.querySelector(selectedAnswerHtml).checked = true
 
         // answerHere = $('input[name="answer"]:checked').val()
         // selections.pop();
