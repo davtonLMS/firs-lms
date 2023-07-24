@@ -42,7 +42,7 @@
         $('.result').hide();
 
         // Display initial question
-        displayNext();
+        displayNext("");
 
         //Retake
         $('#retake').on('click', function(e) {
@@ -55,7 +55,7 @@
 
             total_seconds = "<?php echo $duration; ?>" * 60;
             timer = setTimeout(CheckTime, 1000);
-            displayNext();
+            displayNext("");
 
         })
 
@@ -69,6 +69,7 @@
             }
             choose();
             saveToStorage(questionCounter)
+            selectedAnswer = getSelection(questionCounter)
 
             checkAnswer = $('input[name="answer"]:checked').val()
 
@@ -83,7 +84,7 @@
                 alert('Please make a selection!');
             } else {
                 questionCounter++;
-                displayNext();
+                displayNext(selectedAnswer);
             }
         });
 
@@ -112,7 +113,7 @@
             // answerHere = $('input[name="answer"]:checked').val()
             // selections.pop();
             // displayNext();
-            displayPrevious(selectedAnswer)
+            displayNext(selectedAnswer)
 
             // if(document.readyState === "complete") {
             // // Fully loaded!
@@ -133,7 +134,7 @@
             }
             questionCounter = 0;
             selections = [];
-            displayNext();
+            displayNext("");
             $('#start').hide();
         });
 
@@ -210,7 +211,7 @@
 
 
         // Displays next requested element
-        function displayNext() {
+        function displayNext(selectedAnswer) {
             quiz.fadeOut(function() {
                 $('#question').remove();
 
@@ -220,6 +221,18 @@
                     if (!(isNaN(selections[questionCounter]))) {
                         $('input[value=' + selections[questionCounter] + ']').prop('checked', true);
                     }
+
+
+                    if (selectedAnswer !== undefined) {
+                        if (selectedAnswer !== "") {
+                            console.log("got here for checked true")
+                            console.log('input[value="' + selectedAnswer + '"]')
+                            $('input[value="' + selectedAnswer + '"]').prop('checked', true);
+                        }
+                    }
+
+
+
 
                     // Controls display of 'prev' button
                     if (questionCounter === 1) {
