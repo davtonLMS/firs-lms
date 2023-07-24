@@ -98,6 +98,7 @@ var timer;
         console.log(selectedAnswer)
         // str = selectedAnswer
         selectedID = questionCounter+selectedAnswer.replace(/\s+/g, '');
+        console.log(selectedID)
         // selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
         document.getElementById(selectedID).checked = true
 
