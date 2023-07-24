@@ -64,6 +64,7 @@ var timer;
             return false;
         }
         choose();
+        saveToStorage(questionCounter)
 
         checkAnswer = $('input[name="answer"]:checked').val()
 
@@ -90,8 +91,15 @@ var timer;
             return false;
         }
         choose();
+        saveToStorage(questionCounter)
         questionCounter--;
-        selections.pop();
+        selectedAnswer = getSelection(questionCounter)
+
+        selectedAnswerHtml = "'input[name=answer][value="+selectedAnswer+"]'"
+        document.querySelectorAll(selectedAnswerHtml).checked = true
+
+        answerHere = $('input[name="answer"]:checked').val()
+        // selections.pop();
         displayNext();
     });
 
@@ -163,6 +171,20 @@ var timer;
         }
         // selections[questionCounter] = + answerHere;
     }
+
+    function saveToStorage(questionCounter) {
+        answerHere = $('input[name="answer"]:checked').val()
+
+        if(answerHere !== undefined){
+            localStorage.setItem("davton"+questionCounter, answerHere);
+        }
+    }
+
+    function getSelection(questionCounter) {
+        return localStorage.getItem("davton"+questionCounter);
+    }
+
+
 
     // Displays next requested element
     function displayNext() {
