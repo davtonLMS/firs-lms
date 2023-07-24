@@ -107,18 +107,21 @@
             // selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
 
 
-            // if(document.readyState === "complete") {
-                // Fully loaded!
 
-            // }
 
             // answerHere = $('input[name="answer"]:checked').val()
             // selections.pop();
-            displayNext();
+            // displayNext();
+            displayPrevious(selectedAnswer)
 
-            tob = document.getElementById(selectedID)
-            console.log(tob)
-            tob.checked = true
+            // if(document.readyState === "complete") {
+            // // Fully loaded!
+            //         tob = document.getElementById(selectedID)
+            //         console.log(tob)
+            //         tob.checked = true
+            // }
+
+
         });
 
         // Click handler for the 'Start Over' button
@@ -216,6 +219,42 @@
                     quiz.append(nextQuestion).fadeIn();
                     if (!(isNaN(selections[questionCounter]))) {
                         $('input[value=' + selections[questionCounter] + ']').prop('checked', true);
+                    }
+
+                    // Controls display of 'prev' button
+                    if (questionCounter === 1) {
+                        $('#prev').show();
+                    } else if (questionCounter === 0) {
+                        $('#prev').hide();
+                        $('#next').show();
+                    }
+                    if (questionCounter === questions.length - 1) {
+                        $('#next').text('Submit');
+                    } else {
+                        $('#next').text('Next');
+                    }
+                } else {
+                    clearInterval(timer);
+                    $('.test').hide();
+                    $('.result').show();
+                    $('.quiz-ended').hide();
+                    $('.quiz-submitted').show();
+                    attempt++
+                    displayScore();
+                    submitScore();
+                }
+            });
+        }
+
+        function displayPrevious(selectedAnswer) {
+            quiz.fadeOut(function() {
+                $('#question').remove();
+
+                if (questionCounter < questions.length) {
+                    var nextQuestion = createQuestionElement(questionCounter);
+                    quiz.append(nextQuestion).fadeIn();
+                    if (!(isNaN(selectedAnswer))) {
+                        $('input[value=' + selectedAnswer + ']').prop('checked', true);
                     }
 
                     // Controls display of 'prev' button
