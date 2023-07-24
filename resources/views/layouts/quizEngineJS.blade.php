@@ -109,14 +109,16 @@
 
             // if(document.readyState === "complete") {
                 // Fully loaded!
-            tob = document.getElementById(selectedID)
-            console.log(tob)
-            tob.checked = true
+
             // }
 
             // answerHere = $('input[name="answer"]:checked').val()
             // selections.pop();
             displayNext();
+
+            tob = document.getElementById(selectedID)
+            console.log(tob)
+            tob.checked = true
         });
 
         // Click handler for the 'Start Over' button
