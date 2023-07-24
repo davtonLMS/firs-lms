@@ -153,7 +153,9 @@ var timer;
         item = $('<li class="my-3">');
         answerHere = questions[index].choices[i]
             // input = '<input class="mr-3" type="radio" name="answer" value=' + i + ' />';
-            input = '<input class="mr-3" type="radio" name="answer" value="' + answerHere + '" id="' + index+answerHere + '" />';
+            str = answerHere
+            str = index+str.replace(/\s+/g, '');
+            input = '<input class="mr-3" type="radio" name="answer" value="' + answerHere + '" id="' + str + '" />';
             input += questions[index].choices[i];
             item.append(input);
             radioList.append(item);
