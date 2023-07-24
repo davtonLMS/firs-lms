@@ -69,7 +69,7 @@
             }
             choose();
             saveToStorage(questionCounter)
-            selectedAnswer = getSelection(questionCounter)
+
 
             checkAnswer = $('input[name="answer"]:checked').val()
 
@@ -84,6 +84,7 @@
                 alert('Please make a selection!');
             } else {
                 questionCounter++;
+                selectedAnswer = getSelection(questionCounter)
                 displayNext(selectedAnswer);
             }
         });
