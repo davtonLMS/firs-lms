@@ -94,9 +94,10 @@ var timer;
         saveToStorage(questionCounter)
         questionCounter--;
         selectedAnswer = getSelection(questionCounter)
-
-        selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
-        document.querySelector(selectedAnswerHtml).checked = true
+        // str = selectedAnswer
+        selectedID = questionCounter+selectedAnswer.replace(/\s+/g, '');
+        // selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
+        document.getElementById(selectedID).checked = true
 
         // answerHere = $('input[name="answer"]:checked').val()
         // selections.pop();
