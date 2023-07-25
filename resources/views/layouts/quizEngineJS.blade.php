@@ -133,6 +133,7 @@
             if (quiz.is(':animated')) {
                 return false;
             }
+            clearAnswers()
             questionCounter = 0;
             selections = [];
             displayNext("");
@@ -209,6 +210,12 @@
             return localStorage.getItem("davton"+questionCounter);
         }
 
+        function clearAnswers() {
+            for (var i = 0; i < questions.length; i++) {
+                localStorage.removeItem("davton"+i);
+            }
+        }
+
 
 
         // Displays next requested element
@@ -234,45 +241,6 @@
 
 
 
-
-                    // Controls display of 'prev' button
-                    if (questionCounter === 1) {
-                        $('#prev').show();
-                    } else if (questionCounter === 0) {
-                        $('#prev').hide();
-                        $('#next').show();
-                    }
-                    if (questionCounter === questions.length - 1) {
-                        $('#next').text('Submit');
-                    } else {
-                        $('#next').text('Next');
-                    }
-                } else {
-                    clearInterval(timer);
-                    $('.test').hide();
-                    $('.result').show();
-                    $('.quiz-ended').hide();
-                    $('.quiz-submitted').show();
-                    attempt++
-                    displayScore();
-                    submitScore();
-                }
-            });
-        }
-
-        function displayPrevious(selectedAnswer) {
-            quiz.fadeOut(function() {
-                $('#question').remove();
-
-                if (questionCounter < questions.length) {
-                    var nextQuestion = createQuestionElement(questionCounter);
-                    quiz.append(nextQuestion).fadeIn();
-
-                    // if (!(isNaN(selectedAnswer))) {
-                    console.log("got here for checked true")
-                    console.log('input[value="' + selectedAnswer + '"]')
-                    $('input[value="' + selectedAnswer + '"]').prop('checked', true);
-                    // }
 
                     // Controls display of 'prev' button
                     if (questionCounter === 1) {
@@ -368,6 +336,8 @@
                     console.log(errorThrown);
                 }
             });
+
+            clearAnswers()
         }
 
         function CheckTime() {
