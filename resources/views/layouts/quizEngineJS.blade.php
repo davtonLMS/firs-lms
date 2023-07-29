@@ -17,6 +17,7 @@
 
     $(document).ready(function() {
 
+
         var questions = JSON.parse('<?php echo json_encode($script, true); ?>');
 
         var course_id = '<?php echo $course_id; ?>';
@@ -37,6 +38,9 @@
         var c_minutes = parseInt(total_seconds / 60);
         var c_seconds = parseInt(total_seconds % 60);
         var timer;
+
+        clearAnswers()
+
 
 
         $('.result').hide();
