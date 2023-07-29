@@ -277,7 +277,17 @@
             // alert(score)
 
             var numCorrect = 0;
+            console.log("selections.length")
+            console.log(selections.length)
+            console.log("questions.length")
+            console.log(questions.length)
             for (var i = 0; i < selections.length; i++) {
+                console.log("i")
+                console.log(i)
+                console.log("selections[i]")
+                console.log(selections[i])
+                console.log("questions[i]")
+                console.log(questions[i])
                 if (selections[i] === questions[i].correctAnswer) {
                     numCorrect++;
                 }
