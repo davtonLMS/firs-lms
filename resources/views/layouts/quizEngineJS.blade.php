@@ -67,7 +67,7 @@
             if (quiz.is(':animated')) {
                 return false;
             }
-            choose();
+            choose(questionCounter);
             saveToStorage(questionCounter)
 
 
@@ -98,7 +98,7 @@
             if (quiz.is(':animated')) {
                 return false;
             }
-            choose();
+            // choose();
             saveToStorage(questionCounter)
             questionCounter--;
             selectedAnswer = getSelection(questionCounter)
@@ -191,12 +191,14 @@
         }
 
         // Reads the user selection and pushes the value to an array
-        function choose() {
+        function choose(questionCounter) {
             answerHere = $('input[name="answer"]:checked').val()
             // len = selections.length
 
             if(answerHere !== undefined){
-                selections.push(answerHere);
+                // selections.push(answerHere);
+
+                selections[questionCounter - 1] = answerHere
             }
             // selections[questionCounter] = + answerHere;
         }
