@@ -198,7 +198,7 @@
             if(answerHere !== undefined){
                 // selections.push(answerHere);
 
-                selections[questionCounter - 1] = answerHere
+                selections[questionCounter] = answerHere
             }
             // selections[questionCounter] = + answerHere;
         }
