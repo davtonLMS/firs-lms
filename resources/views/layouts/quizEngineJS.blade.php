@@ -102,29 +102,14 @@
             saveToStorage(questionCounter)
             questionCounter--;
             selectedAnswer = getSelection(questionCounter)
-            console.log(questionCounter)
-            console.log(selectedAnswer)
+            // console.log(questionCounter)
+            // console.log(selectedAnswer)
             // str = selectedAnswer
-            selectedID = questionCounter+selectedAnswer.replace(/\s+/g, '');
-            selectedID = '"'+selectedID+'"'
-            console.log(selectedID)
-            // selectedAnswerHtml = 'input[name="answer"][value="'+selectedAnswer+'"]'
+            // selectedID = questionCounter+selectedAnswer.replace(/\s+/g, '');
+            // selectedID = '"'+selectedID+'"'
+            // console.log(selectedID)
 
-
-
-
-            // answerHere = $('input[name="answer"]:checked').val()
-            // selections.pop();
-            // displayNext();
             displayNext(selectedAnswer)
-
-            // if(document.readyState === "complete") {
-            // // Fully loaded!
-            //         tob = document.getElementById(selectedID)
-            //         console.log(tob)
-            //         tob.checked = true
-            // }
-
 
         });
 
@@ -193,14 +178,10 @@
         // Reads the user selection and pushes the value to an array
         function choose(questionCounter) {
             answerHere = $('input[name="answer"]:checked').val()
-            // len = selections.length
 
             if(answerHere !== undefined){
-                // selections.push(answerHere);
-
                 selections[questionCounter] = answerHere
             }
-            // selections[questionCounter] = + answerHere;
         }
 
         function saveToStorage(questionCounter) {
