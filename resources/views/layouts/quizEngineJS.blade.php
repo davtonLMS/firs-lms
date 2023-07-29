@@ -83,6 +83,8 @@
             } else if(checkAnswer === undefined) {
                 alert('Please make a selection!');
             } else {
+                console.log("the questions json")
+                console.log(questions)
                 questionCounter++;
                 selectedAnswer = getSelection(questionCounter)
                 displayNext(selectedAnswer);
@@ -133,6 +135,7 @@
             if (quiz.is(':animated')) {
                 return false;
             }
+            console.log("quiz started")
             clearAnswers()
             questionCounter = 0;
             selections = [];
