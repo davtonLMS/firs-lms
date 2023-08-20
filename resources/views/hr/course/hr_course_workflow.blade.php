@@ -73,8 +73,8 @@
                             @foreach($history as $item)
                                 <tr>
                                     <td class="text-dark text-center">{{ $item->id }}</td>
+                                    <td class="text-dark">{{ $item->course->name  }}</td>
                                     <td class="text-dark">{{ $item->reference }}</td>
-                                    <td class="text-dark">{{ $item->course->name }}</td>
                                     <td class="text-dark">{{ $item->staff_count }}</td>
                                     <td class="text-dark">{{ $item->section }}</td>
                                     <td class="text-dark">{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
