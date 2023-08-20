@@ -581,6 +581,9 @@ class HrCourseController extends Controller
 //                ->whereBetween('created_at',[$fromDate, $toDate])
                 ->paginate($this->page_count);
 
+
+            dd($this->data['history']);
+
             return view('hr.course.hr_course_workflow')->with($this->data);
         } catch (\Exception $e){
             dd($e);
