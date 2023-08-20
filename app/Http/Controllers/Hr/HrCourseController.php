@@ -169,7 +169,6 @@ class HrCourseController extends Controller
 
     }
 
-
     public function libraryCourses(Request $request)
     {
         try {
@@ -193,7 +192,6 @@ class HrCourseController extends Controller
         }
 
     }
-
 
     public function staffCourses(Request $request, $user_id)
     {
