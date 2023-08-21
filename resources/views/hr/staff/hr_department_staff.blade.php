@@ -90,6 +90,8 @@
                             </div>
                             @endif
 
+                            {{ $staff->links() }}
+
                         </div>
                     </div>
                 </div>
