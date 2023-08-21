@@ -45,7 +45,7 @@
 
 
                     <div class="card--dashboard mt-4 p-3">
-                        <table id="staff" class="table-responsive-lgg leaders dataTables_wrapperr table table-striped" style="width:100%">
+                        <table id="staff" class="table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
                             <div class="row text-center mb-3">
                                 <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
@@ -73,7 +73,7 @@
                             @foreach($history as $item)
                                 <tr>
                                     <td class="text-dark text-center">{{ $item->id }}</td>
-                                    <td class="text-dark">{{ $item->course->name  }}</td>
+                                    <td class="text-dark">{{ @$item->course->name  }}</td>
                                     <td class="text-dark">{{ $item->reference }}</td>
                                     <td class="text-dark">{{ $item->staff_count }}</td>
                                     <td class="text-dark">{{ $item->section }}</td>
@@ -82,7 +82,7 @@
                                     <td class="text-dark">{{  date('Y-m-d', strtotime($item->duration_end)) }}</td>
                                     <td class="text-dark" style="min-width: 100px">
 
-                                        <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <a href="#" class="dropdown-togger btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                             Options <i class="fa fa-caret-down"></i>
                                         </a>
 
