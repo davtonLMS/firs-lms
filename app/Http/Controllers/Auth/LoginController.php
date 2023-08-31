@@ -204,20 +204,18 @@ class LoginController extends Controller
                 return redirect('login')->with('error','account does not exist!');
             }
 
-//            $login = $this->attemptLogin($request);
-//            if($login) {
-            Auth::login($emailExist);
-//            $user = User::find(Auth::id());
+            $login = $this->attemptLogin($request);
+            if($login) {
+//            Auth::login($emailExist);
             $user = User::find(Auth::id());
-//            }
+            }
 
         }
 
 
 
-//        if($login) {
-            if(1==1) {
-//            $user = User::find(Auth::id());
+        if($login) {
+//            if(1==1) {
 
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
