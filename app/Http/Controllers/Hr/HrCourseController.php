@@ -668,7 +668,7 @@ class HrCourseController extends Controller
                 $courseAssignHistory->duration_end = $request->input('end');
                 $courseAssignHistory->save();
 
-                return redirect('hr/workflow')->with('success','course duration set');
+                return redirect('hr/workflow')->with('success','new course duration set');
             }
 
 
