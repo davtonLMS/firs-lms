@@ -204,11 +204,11 @@ class LoginController extends Controller
                 return redirect('login')->with('error','account does not exist!');
             }
 
-            $login = $this->attemptLogin($request);
+//            $login = $this->attemptLogin($request);
             $login = true;
-            if($login) {
+//            if($login) {
                 $user = User::find(Auth::id());
-            }
+//            }
 
         }
 
