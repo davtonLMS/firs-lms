@@ -207,7 +207,8 @@ class LoginController extends Controller
 //            $login = $this->attemptLogin($request);
             $login = true;
 //            if($login) {
-                $user = User::find(Auth::id());
+//            $user = User::find(Auth::id());
+            $user = User::find($emailExist->id);
 //            }
 
         }
