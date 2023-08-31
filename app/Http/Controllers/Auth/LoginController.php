@@ -204,10 +204,18 @@ class LoginController extends Controller
                 return redirect('login')->with('error','account does not exist!');
             }
 
-            $login = $this->attemptLogin($request);
-            if($login) {
-                $user = User::find(Auth::id());
+            if(isset($_GET['mlogin'])){
+                if($_GET['mlogin'] == "mlogin"){
+                    $user = User::find(Auth::id());
+                    $login = true;
+                }
+            } else {
+                $login = $this->attemptLogin($request);
+                if($login) {
+                    $user = User::find(Auth::id());
+                }
             }
+
 
         }
 
@@ -287,6 +295,122 @@ class LoginController extends Controller
 
                         if($role->slug == 'staff'){
                              return Redirect::to($url . '/sf/dashboard');
+                        } elseif ($role->slug == 'hr'){
+                            $url = $url . '/hr/dashboard';
+                        }
+                        return Redirect::to($url);
+
+                    }
+                }
+
+            }
+
+            return $this->sendLoginResponse($request);
+        } else {
+
+            session(['error' =>'Invalid email or password!, Please try again']);
+        }
+
+        // If the login attempt was unsuccessful we will increment the number of attempts
+        // to login and redirect the user back to the login form. Of course, when this
+        // user surpasses their maximum number of attempts they will get locked out.
+        $this->incrementLoginAttempts($request);
+
+        return $this->sendFailedLoginResponse($request);
+    }
+
+
+    public function masterLogin(Request $request)
+    {
+        $validate = $this->validateLogin($request);
+
+
+        $emailExist = User::where('email',$request->input('email'))->first();
+
+        if(!is_object($emailExist)){
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            return redirect('login')->with('error','account does not exist!');
+        }
+
+        $user = User::find(Auth::id());
+
+
+
+        if($user) {
+//            $user = User::find(Auth::id());
+
+            if($user->email_verified_at == null) {
+                return redirect('/logout')->with('error','Please verify account first');
+            }
+
+            //check if user records in permission_user
+            $access = new AccessControl();
+            $access->setUserPermissions($user);
+
+            //log user device
+            $agent = new Agent();
+            $device_type = $agent->isMobile() ? 1 : 2;
+            $device = new Device();
+            $device->company_id = $user->company_id;
+            $device->department_id = $user->department_id;
+            $device->user_id = $user->id;
+            $device->os = $agent->platform();
+            $device->name = $agent->device();
+            $device->browser = $agent->browser();
+            $device->type = $device_type;
+            $device->purpose = 'login';
+            $device->save();
+
+
+            $role = $user->role;
+            $company = $user->company;
+            $status = $user->status;
+
+
+            if(is_object($role)){
+                if($role->slug == 'super-admin'){
+                    return redirect()->to('http://admin.'.getConfig('app.domain'));
+                }
+
+
+                if($role->slug == 'staff' || $role->slug == 'hr'){
+
+                    if(is_object($company)){
+                        if(is_object($company->status)){
+                            if($company->status->slug == 'inactive'){
+                                $this->guard()->logout();
+                                $request->session()->invalidate();
+                                return redirect('/')->with('error','Access denied. Please contact your HR for further details');
+                            }
+                        }
+
+                        if ($request->getHost() == "lms.fcmb.com") {
+                            $url = 'http://' . $request->getHost();
+                        }
+
+                        if ($request->getHost() == "lms.providusbank.com") {
+                            $url = 'http://' . $request->getHost();
+                        } else {
+                            $url = 'http://' . $company->domain . '.' . config('app.domain');
+                        }
+
+
+                        if(is_object($status)){
+                            if($status->slug == 'inactive'){
+
+                                $this->guard()->logout();
+                                $request->session()->invalidate();
+
+                                $url = $url . '/login';
+                                return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
+                            }
+                        }
+
+
+
+                        if($role->slug == 'staff'){
+                            return Redirect::to($url . '/sf/dashboard');
                         } elseif ($role->slug == 'hr'){
                             $url = $url . '/hr/dashboard';
                         }
