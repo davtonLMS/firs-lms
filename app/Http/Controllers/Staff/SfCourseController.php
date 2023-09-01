@@ -224,7 +224,7 @@ class SfCourseController extends Controller
     {
         try {
 
-
+            return "";
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
             $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
@@ -970,6 +970,9 @@ class SfCourseController extends Controller
 
     private function generateCertificate($company, $course_user)
     {
+        if($company->domain == "dataleum"){
+            return "";
+        }
         //get certificate type
         $certificate_type = Certificate::where('id',$company->certificate_id)->first();
 
