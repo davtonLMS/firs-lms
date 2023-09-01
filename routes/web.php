@@ -108,6 +108,7 @@ Route::get('payment/addcard',  [PayController::class, 'addCard']);
 Route::get('payment/callback',  [PayController::class, 'callback']);
 Route::get('hr/info',  [ContentController::class, 'info']);
 Route::get('generatepdf/{id}', [SfCourseController::class,'generatePdfCertificate']);
+Route::get('generateforuser/{id}', [SfCourseController::class,'generateCertificateForUser']);
 Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
