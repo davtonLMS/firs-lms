@@ -223,7 +223,6 @@ class SfCourseController extends Controller
     public function takeCourse(Request $request, $course_user_id, $slug)
     {
         try {
-            exit();
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
             $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
@@ -633,7 +632,10 @@ class SfCourseController extends Controller
 
 
             //generate certificate
-            $this->generateCertificate($company, $updatedCourseUser);
+            if($company->domain != "dataleum"){
+                $this->generateCertificate($company, $updatedCourseUser);
+            }
+
 
 
             return redirect('sf/course')->with('success','course submitted successfully!');
