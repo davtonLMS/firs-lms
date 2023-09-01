@@ -380,7 +380,7 @@
         // var elem = document.body;
         // requestFullScreen(elem);
 
-        var video = document.getElementsByClassName('sproutvideo-player');
+        var video = document.getElementById('videoPlayer');
         video.style.height = window.innerHeight;
     }
 </script>

@@ -168,7 +168,7 @@
                                     </a>
 
 
-                                    <div class="player">
+                                    <div class="player" id="videoPlayer">
                                             @if(is_object($primary_content))
                                                 <iframe class="sproutvideo-player"
                                                         data-resource_id="{{ $primary_content->id }}"
@@ -194,9 +194,8 @@
                                                         style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
                                                         allowfullscreen></iframe>
                                             @endif
-
-                                        <button onclick="makeFullScreen()">Make Full Screen</button>
                                     </div>
+                                    <button onclick="makeFullScreen()">Make Full Screen</button>
 
 
                                     <h6 class="mt-4 text-dark">{{ $course->name }} </h6>
