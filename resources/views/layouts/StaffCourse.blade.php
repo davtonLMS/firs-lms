@@ -375,7 +375,7 @@
     }
 
     function makeFullScreen() {
-        document.getElementsByTagName("iframe")[0].className = "fullScreen";
+        document.getElementsByClassName("sproutvideo-player");
         var elem = document.body;
         requestFullScreen(elem);
     }
