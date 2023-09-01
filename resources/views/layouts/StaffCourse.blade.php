@@ -375,9 +375,13 @@
     }
 
     function makeFullScreen() {
-        document.getElementsByClassName("sproutvideo-player");
-        var elem = document.body;
-        requestFullScreen(elem);
+
+        // document.getElementsByClassName("sproutvideo-player");
+        // var elem = document.body;
+        // requestFullScreen(elem);
+
+        var video = document.getElementsByClassName('sproutvideo-player');
+        video.style.height = window.innerHeight;
     }
 </script>
 
