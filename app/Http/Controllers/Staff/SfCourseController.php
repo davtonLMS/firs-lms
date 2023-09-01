@@ -1000,7 +1000,7 @@ class SfCourseController extends Controller
         GenerateCertificate::dispatch($certificate_user);
     }
 
-    private function generateCertificateForUser(Request $request, $course_user_id)
+    public function generateCertificateForUser(Request $request, $course_user_id)
     {
 
         $course_user = Course_user::find($course_user_id);

@@ -284,7 +284,7 @@ class ContentController extends Controller
                 $mail = new Mail;
                 $mail->subject = 'Contact Us';
                 $mail->to = $admin;
-                $mail->company_id = $company->id;
+                $mail->company_id = @$company->id;
 
                 $message = "Hello Admin,<br>";
                 $message .= "You have a new contact request, see details below...<br><br>";
