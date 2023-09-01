@@ -381,7 +381,9 @@
         // requestFullScreen(elem);
 
         var video = document.getElementById('videoPlayer');
-        video.style.height = window.innerHeight;
+        // video.style.height = window.innerHeight;
+        var elem = document.body;
+        requestFullScreen(elem);
     }
 </script>
 
