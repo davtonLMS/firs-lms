@@ -195,7 +195,7 @@
                                                         allowfullscreen></iframe>
                                             @endif
                                     </div>
-                                    <button onclick="makeFullScreen()">Make Full Screen</button>
+{{--                                    <button onclick="makeFullScreen()">Make Full Screen</button>--}}
 
 
                                     <h6 class="mt-4 text-dark">{{ $course->name }} </h6>
