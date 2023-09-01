@@ -85,7 +85,7 @@
 
                                                                 <div class="col-lg-7 pt-1">
                                                                     <div class="progress">
-                                                                        <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                        <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ @$ass->progress_bar }}%;" aria-valuenow="{{ @$progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ @$ass->progress_bar }}% Completed</div>
                                                                     </div>
                                                                 </div>
 
