@@ -56,10 +56,10 @@ class HrCertificateController extends Controller
                 $lastword = @$words[1];
 
                 $staff = User::where('company_id',$company->id)
-                    ->orWhere('firstname', 'LIKE', '%'. $firstword .'%')
-                    ->orWhere('lastname', 'LIKE', '%'. $lastword .'%')
+                    ->where('firstname', 'LIKE', '%'. $firstword .'%')
+                    ->where('lastname', 'LIKE', '%'. $lastword .'%')
                     ->select('id')
-                    ->dd();
+                    ->first();
 
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
                     ->where('company_id',$company->id)
