@@ -37,7 +37,7 @@ class HrCertificateController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            if(isset($_GET['sd']) &&  isset($_GET['ed'])) {
+            if(isset($_GET['sd']) &&  isset($_GET['ed']) && $_GET['sd'] != '' && $_GET['ed'] != '') {
                 $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
                 $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
 
