@@ -53,7 +53,7 @@ class HrCertificateController extends Controller
             } else if(isset($_GET['name'])) {
                 $words = explode(' ', $_GET['name']);
                 $firstword = $words[0];
-                $lastword = $words[1];
+                $lastword = @$words[1];
 
                 $staff = User::where('company_id',$company->id)
                     ->orWhere('firstname', 'LIKE', '%'. $firstword .'%')
