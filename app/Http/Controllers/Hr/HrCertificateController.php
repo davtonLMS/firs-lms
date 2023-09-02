@@ -59,8 +59,7 @@ class HrCertificateController extends Controller
                     ->orWhere('firstname', 'LIKE', '%'. $firstword .'%')
                     ->orWhere('lastname', 'LIKE', '%'. $lastword .'%')
                     ->select('id')
-                    ->first();
-                dd($staff);
+                    ->dd();
 
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
                     ->where('company_id',$company->id)
