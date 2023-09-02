@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 
 use App\Models\Certificate_user;
+use App\User;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 
