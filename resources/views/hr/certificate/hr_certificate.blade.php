@@ -28,10 +28,10 @@
                                     <input name="name" class=" w-100 form-control font-13 form-border-default" type="text" placeholder="Search By Name">
                                 </div>
                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                    <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
+                                    <input  name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
                                 </div>
                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                    <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
+                                    <input  name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
                                 </div>
                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                     <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
