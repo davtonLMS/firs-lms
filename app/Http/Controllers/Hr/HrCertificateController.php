@@ -49,6 +49,19 @@ class HrCertificateController extends Controller
                     ->with('course')
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->paginate($this->page_count);
+            } else if(isset($_GET['name'])) {
+                $staff = User::orWhere('firstname', 'LIKE', '%'. $_GET['name'] .'%')
+                    ->orWhere('lastname', 'LIKE', '%'. $_GET['name'] .'%')
+                    ->first();
+
+                $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->where('company_id',$company->id)
+                    ->where('user_id',$staff->id)
+                    ->has('user')
+                    ->has('course')
+                    ->with('user')
+                    ->with('course')
+                    ->paginate($this->page_count);
             } else {
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
                     ->where('company_id',$company->id)
