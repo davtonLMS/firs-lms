@@ -51,11 +51,15 @@ class HrCertificateController extends Controller
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->paginate($this->page_count);
             } else if(isset($_GET['name'])) {
+                $words = explode(' ', $_GET['name']);
+                $firstword = $words[0];
+                $lastword = $words[1];
+
                 $staff = User::where('company_id',$company->id)
-                    ->orWhere('firstname', 'LIKE', '%'. $_GET['name'] .'%')
-                    ->orWhere('lastname', 'LIKE', '%'. $_GET['name'] .'%')
+                    ->orWhere('firstname', 'LIKE', '%'. $firstword .'%')
+                    ->orWhere('lastname', 'LIKE', '%'. $lastword .'%')
                     ->select('id')
-                    ->get();
+                    ->first();
                 dd($staff);
 
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
