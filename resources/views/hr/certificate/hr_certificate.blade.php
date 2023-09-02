@@ -69,8 +69,9 @@
                                             <?php $i++; ?>
                                         @endforeach
                                         </tbody>
-                                        {{ $certs->links() }}
+
                                     </table>
+                                    {{ $certs->links() }}
                                 </div>
                             </div>
                         </section>
