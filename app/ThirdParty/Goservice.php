@@ -75,6 +75,7 @@ class Goservice
         curl_close($curl);
 
         if ($err) {
+            dd($err);
 
             return $this->exception($err);
         }
