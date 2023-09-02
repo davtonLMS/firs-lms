@@ -37,7 +37,7 @@ class HrCertificateController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            if(count($_GET) > 0) {
+            if(isset($_GET['sd']) &&  isset($_GET['ed'])) {
                 $fromDate = isset($_GET['sd']) ? $_GET['sd'] : '';
                 $toDate = isset($_GET['ed']) ? $_GET['ed'] : '';
 
@@ -52,8 +52,8 @@ class HrCertificateController extends Controller
             } else {
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
                     ->where('company_id',$company->id)
-//                    ->has('user')
-//                    ->has('course')
+                    ->has('user')
+                    ->has('course')
                     ->with('user')
                     ->with('course')
                     ->paginate($this->page_count);
