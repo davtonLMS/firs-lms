@@ -64,7 +64,7 @@ class HrCertificateController extends Controller
                     ->with('course')
                     ->paginate($this->page_count);
 
-                dd($staff);
+//                dd($staff);
             } else {
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
                     ->where('company_id',$company->id)
