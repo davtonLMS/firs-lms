@@ -73,13 +73,13 @@ class SetCourseUserStatus extends Command
 
 
                 //get course duration
-                $courseDuration = Course_duration::where('course_id', $item->course_id)->latest()->first();
+//                $courseDuration = Course_duration::where('course_id', $item->course_id)->latest()->first();
 //                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
 
 
-                if (is_object($courseDuration))
+                if (is_object($item->duration))
                 {
-                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $courseEndDate = date("Y-m-d", strtotime($item->duration->end));
                     $updateToIncomplete = false;
                     if($courseEndDate < $today){
                         $updateToIncomplete = true;
