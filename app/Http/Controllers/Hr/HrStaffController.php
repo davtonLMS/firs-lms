@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Hr;
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 
+use App\Import\ExcelImport;
 use App\Jobs\AssignCoursesToDepartment;
 use App\Jobs\AssignCoursesToDivision;
 use App\Jobs\AssignCoursesToSubsidiary;
@@ -24,6 +25,7 @@ use App\Models\Course_division;
 use App\Models\Course_group;
 use App\Models\Course_subsidiary;
 use App\Models\Department;
+use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
@@ -34,6 +36,7 @@ use App\Models\Mail;
 use App\Models\Onboardgroup;
 use App\Models\Role;
 use App\Models\Status;
+use App\Models\Subsidiary;
 use App\Models\UploadStaff;
 use App\ThirdParty\Goservice;
 use App\User;
@@ -43,6 +46,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class HrStaffController extends Controller
 {
@@ -407,12 +411,157 @@ class HrStaffController extends Controller
 
                     $uploadStaff = new UploadStaff();
                     $path = $request->file('excel')->store('');
+
                     $uploadStaff->path = public_path('images/'.$path);
                     $uploadStaff->company_id = $company->id;
                     $uploadStaff->url = $url;
                     $uploadStaff->save();
+//
+//                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
 
-                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
+
+
+
+
+                    $gender_male = Gender::where('name','Male')->first();
+                    $gender_female = Gender::where('name','Female')->first();
+
+                    $staff_role_id = Role::getId('staff');
+                    $active_status_id = Status::getId('active');
+                    $today = date('Y-m-d');
+                    $mail_template = Emailcontent::getContent('welcome-staff');
+
+                    $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
+                    if(is_array($rows[0])){
+                        $i=0; $m=0; foreach ($rows[0] as $item) {
+                            # code...
+                            if($i > 0){
+
+                                $firstname = isset($item[0]) ? $item[0] : '';
+                                $lastname = isset($item[1]) ? $item[1] : '';
+                                $email   = isset($item[2]) ? $item[2] : '';
+                                $staff_id = isset($item[3]) ? $item[3] : '';
+                                $staff_phone = isset($item[4]) ? $item[4] : uniqid().time();
+                                $staff_level = isset($item[5]) ? $item[5] : '';
+                                $gender_name = isset($item[6]) ? $item[6] : '';
+                                $departmentName = isset($item[7]) ? $item[7] : '';
+                                $divisionName = isset($item[8]) ? $item[8] : '';
+                                $subsidiaryName = isset($item[9]) ? $item[9] : '';
+
+                                $departmentSlug = Str::slug($departmentName);
+
+                                if(isset($firstname) && isset($lastname) && isset($email)){
+
+                                    //check if department exist
+                                    if($departmentName != '')
+                                    {
+                                        $department = Department::where('slug',$departmentSlug)->where('company_id',$company_id)->first();
+                                    }
+
+
+                                    if($subsidiaryName != "")
+                                    {
+                                        $subsidiarySlug = Str::slug($subsidiaryName);
+                                        $subsidiary = Subsidiary::where('slug',$subsidiarySlug)->where('company_id',$company_id)->first();
+
+                                        if(!is_object($subsidiary)){
+                                            $subsidiary = new Subsidiary();
+                                            $subsidiary->company_id = $company_id;
+                                            $subsidiary->name = $subsidiaryName;
+                                            $subsidiary->slug = $subsidiarySlug;
+                                            $subsidiary->save();
+                                        }
+                                    }
+
+                                    if($divisionName != "")
+                                    {
+                                        $divisionSlug = Str::slug($divisionName);
+                                        $division = Division::where('slug',$divisionSlug)->where('company_id',$company_id)->first();
+
+                                        if(!is_object($division)){
+                                            $division = new Division();
+                                            $division->company_id = $company_id;
+                                            $division->name = $divisionName;
+                                            $division->slug = $divisionSlug;
+                                            $division->save();
+                                        }
+                                    }
+
+                                    if(!is_object($department)){
+                                        //department does not exist, create a new one
+                                        $department = new Department();
+                                        $department->company_id = $company_id;
+                                        $department->name = $departmentName;
+                                        $department->slug = $departmentSlug;
+                                        $department->save();
+                                    }
+
+
+
+
+                                    $gender_id = (strtolower($gender_name) == 'male') ? $gender_male->id : $gender_female->id;
+
+                                    //check if email exists in database
+//                        $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
+                                    $user_exist = User::where('email',$email)->first();
+
+                                    if(is_object($user_exist)){
+                                        $user = $user_exist;
+                                    } else {
+                                        //check if phone exists in database
+                                        $password = uniqid();
+                                        $user = new User();
+                                        $user->company_id = $company_id;
+                                        $user->subsidiary_id = $subsidiary->id ?? 0;
+                                        $user->division_id = $division->id ?? 0;
+                                        $user->department_id = $department->id ?? 0;
+                                        $user->staffid = $staff_id;
+                                        $user->stafflevel = $staff_level;
+                                        $user->firstname = $firstname;
+                                        $user->lastname = $lastname;
+                                        $user->email = $email;
+                                        $user->gender_id = $gender_id;
+                                        $user->phone = $staff_phone;
+                                        $user->role_id = $staff_role_id;
+                                        $user->email_verified_at = $today;
+                                        $user->status_id = $active_status_id;
+                                        $user->password = Hash::make($password);
+                                        $user->save();
+
+
+                                        //send email
+                                        $mail = new Mail;
+                                        $mail->subject = 'Welcome to '.getConfig('app.name');
+                                        $mail->to = $email;
+                                        $mail->company_id = $company_id;
+                                        $user_name =  $user->firstname.' '.$user->lastname;
+                                        $loginUrl = $url.'/login';
+
+
+                                        $msg = $mail_template;
+                                        $msg = str_replace('{{name}}', $user_name, $msg);
+                                        $msg = str_replace('{{url}}', $url, $msg);
+                                        $msg = str_replace('{{company}}', $uploadStaff->company->name, $msg);
+                                        $msg = str_replace('{{email}}', $email, $msg);
+                                        $msg = str_replace('{{login}}', $loginUrl, $msg);
+                                        if(is_object($user_exist)){
+                                            $msg = str_replace('{{password}}', "Use your existing password", $msg);
+                                        } else {
+                                            $msg = str_replace('{{password}}', $password, $msg);
+                                        }
+                                        $mail->content = $msg;
+                                        $mail->save();
+
+                                        SendEmail::dispatch($mail);
+
+                                        $m++;
+                                    }
+
+                                }
+                            }
+                            $i++;
+                        }
+                    }
                 }
             }
 
