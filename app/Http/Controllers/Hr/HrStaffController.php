@@ -455,18 +455,18 @@ class HrStaffController extends Controller
                                     //check if department exist
                                     if($departmentName != '')
                                     {
-                                        $department = Department::where('slug',$departmentSlug)->where('company_id',$company_id)->first();
+                                        $department = Department::where('slug',$departmentSlug)->where('company_id',$company->id)->first();
                                     }
 
 
                                     if($subsidiaryName != "")
                                     {
                                         $subsidiarySlug = Str::slug($subsidiaryName);
-                                        $subsidiary = Subsidiary::where('slug',$subsidiarySlug)->where('company_id',$company_id)->first();
+                                        $subsidiary = Subsidiary::where('slug',$subsidiarySlug)->where('company_id',$company->id)->first();
 
                                         if(!is_object($subsidiary)){
                                             $subsidiary = new Subsidiary();
-                                            $subsidiary->company_id = $company_id;
+                                            $subsidiary->company_id = $company->id;
                                             $subsidiary->name = $subsidiaryName;
                                             $subsidiary->slug = $subsidiarySlug;
                                             $subsidiary->save();
@@ -476,11 +476,11 @@ class HrStaffController extends Controller
                                     if($divisionName != "")
                                     {
                                         $divisionSlug = Str::slug($divisionName);
-                                        $division = Division::where('slug',$divisionSlug)->where('company_id',$company_id)->first();
+                                        $division = Division::where('slug',$divisionSlug)->where('company_id',$company->id)->first();
 
                                         if(!is_object($division)){
                                             $division = new Division();
-                                            $division->company_id = $company_id;
+                                            $division->company_id = $company->id;
                                             $division->name = $divisionName;
                                             $division->slug = $divisionSlug;
                                             $division->save();
@@ -490,7 +490,7 @@ class HrStaffController extends Controller
                                     if(!is_object($department)){
                                         //department does not exist, create a new one
                                         $department = new Department();
-                                        $department->company_id = $company_id;
+                                        $department->company_id = $company->id;
                                         $department->name = $departmentName;
                                         $department->slug = $departmentSlug;
                                         $department->save();
@@ -511,7 +511,7 @@ class HrStaffController extends Controller
                                         //check if phone exists in database
                                         $password = uniqid();
                                         $user = new User();
-                                        $user->company_id = $company_id;
+                                        $user->company_id = $company->id;
                                         $user->subsidiary_id = $subsidiary->id ?? 0;
                                         $user->division_id = $division->id ?? 0;
                                         $user->department_id = $department->id ?? 0;
@@ -533,7 +533,7 @@ class HrStaffController extends Controller
                                         $mail = new Mail;
                                         $mail->subject = 'Welcome to '.getConfig('app.name');
                                         $mail->to = $email;
-                                        $mail->company_id = $company_id;
+                                        $mail->company_id = $company->id;
                                         $user_name =  $user->firstname.' '.$user->lastname;
                                         $loginUrl = $url.'/login';
 
@@ -541,7 +541,7 @@ class HrStaffController extends Controller
                                         $msg = $mail_template;
                                         $msg = str_replace('{{name}}', $user_name, $msg);
                                         $msg = str_replace('{{url}}', $url, $msg);
-                                        $msg = str_replace('{{company}}', $uploadStaff->company->name, $msg);
+                                        $msg = str_replace('{{company}}', $company->name, $msg);
                                         $msg = str_replace('{{email}}', $email, $msg);
                                         $msg = str_replace('{{login}}', $loginUrl, $msg);
                                         if(is_object($user_exist)){
