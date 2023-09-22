@@ -136,7 +136,8 @@ class UploadStaff implements ShouldQueue
                         $gender_id = (strtolower($gender_name) == 'male') ? $gender_male->id : $gender_female->id;
 
                         //check if email exists in database
-                        $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
+//                        $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
+                        $user_exist = User::where('email',$email)->first();
 
                         if(is_object($user_exist)){
                             $user = $user_exist;
