@@ -122,6 +122,12 @@
                     return "Killing me won't bring her back...";
                 }
             });
+
+
+            localStorage.setItem("someVar","someValue");
+            window.onbeforeunload = function(){
+                localStorage.removeItem("someVar");
+            };
         </script>
     @endif
 
