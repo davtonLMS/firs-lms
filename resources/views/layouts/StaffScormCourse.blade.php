@@ -140,6 +140,11 @@
         return "Killing me won't bring her back...";
         localStorage.removeItem("someVar");
     };
+
+    document.addEventListener("visibilitychange", () => {
+        console.log("lost focus")
+        pop.style.display = "none";
+    });
 </script>
 
 <script type="text/javascript">
