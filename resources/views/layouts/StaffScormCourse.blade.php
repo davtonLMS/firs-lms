@@ -117,25 +117,26 @@
 <script src="{{ asset('staff/js/jquery.min.js') }}"></script>
 <script type="text/javascript" src="{{ asset('js/jquery-comments.js') }}"></script>
 <script>
-    var show_close_alert = true;
-
-    $("a").bind("mouseup", function() {
-        show_close_alert = false;
-    });
-
-    $("form").bind("submit", function() {
-        show_close_alert = false;
-    });
-
-    $(window).bind("beforeunload", function() {
-        if (show_close_alert) {
-            return "Killing me won't bring her back...";
-        }
-    });
+    // var show_close_alert = true;
+    //
+    // $("a").bind("mouseup", function() {
+    //     show_close_alert = false;
+    // });
+    //
+    // $("form").bind("submit", function() {
+    //     show_close_alert = false;
+    // });
+    //
+    // $(window).bind("beforeunload", function() {
+    //     if (show_close_alert) {
+    //         return "Killing me won't bring her back...";
+    //     }
+    // });
 
 
     localStorage.setItem("someVar","someValue");
     window.onbeforeunload = function(){
+        return "Killing me won't bring her back...";
         localStorage.removeItem("someVar");
     };
 </script>
