@@ -105,6 +105,24 @@
     @if(isset($scorm_page) && $scorm_page == 'yes')
             @include('layouts.scormAPI')
             <script src="{{ asset('scormjs/errors.js') }}"></script>
+
+        <script>
+            var show_close_alert = true;
+
+            $("a").bind("mouseup", function() {
+                show_close_alert = false;
+            });
+
+            $("form").bind("submit", function() {
+                show_close_alert = false;
+            });
+
+            $(window).bind("beforeunload", function() {
+                if (show_close_alert) {
+                    return "Killing me won't bring her back...";
+                }
+            });
+        </script>
     @endif
 
     @yield('content')
