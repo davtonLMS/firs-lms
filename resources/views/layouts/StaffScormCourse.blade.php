@@ -136,6 +136,7 @@
 
     localStorage.setItem("someVar","someValue");
     window.onbeforeunload = function(){
+        alert("don't close me");
         return "Killing me won't bring her back...";
         localStorage.removeItem("someVar");
     };
