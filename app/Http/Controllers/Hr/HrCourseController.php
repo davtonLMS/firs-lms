@@ -682,6 +682,8 @@ class HrCourseController extends Controller
 
             $this->data['courseStaffs'] = $courseStaffs;
 
+            dd($courseStaffs);
+
 
             $this->data['all_staffs'] = User::where('company_id',$company->id)
                 ->where('role_id',Role::getId('staff'))
