@@ -101,8 +101,8 @@
                                 <th class="text-dark select-filter">Gender</th>
                                 <th class="text-dark">Score(100%)</th>
                                 <th class="text-dark select-filter">Status</th>
-                                <th class="text-dark select-filter">Certificate</th>
-                                <th class="text-dark" style="min-width: 100px">ACTION</th>
+{{--                                <th class="text-dark select-filter">Certificate</th>--}}
+{{--                                <th class="text-dark" style="min-width: 100px">ACTION</th>--}}
                             </tr>
                             </thead>
                             <tbody>
@@ -115,31 +115,10 @@
                                     <td class="text-dark">{{ $item['gender'] }}</td>
                                     <td class="text-dark">{{ $item['aggregate_score'] }}</td>
                                     <td class="text-dark">{{ $item['status'] }}</td>
-                                    <td class="text-dark">{{ $item['status'] }}</td>
-                                    <td class="text-dark" style="min-width: 100px">
-                                        <?php
-
-//                                        $start_date = date('Y-m-d', strtotime($item['created_at']));
-                                        //get number of days between assigned date and today
-//                                        $daysElapsed = days_between($start_date, $today);
-
-//                                        if(is_object($item['duration']))
-//                                        {
-//                                            if($incomplete_status_id == $item['status_id'])
-//                                            {
-//                                                $url = url('hr/reassign/course_user/'.$item['id']);
-//                                                $title = "Re-assign";
-//                                                $hexValue = "#FFC200";
-//                                            } else {
-//                                                $url = url('hr/unassign/course_user/'.$item['id']);
-//                                                $title = "Un-assign";
-//                                                $hexValue = "";
-//                                            }
-//                                        }
-
-                                        ?>
-                                        <a style="color: {{ @$hexValue }}" href="{{ @$url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ @$title }}</a>
-                                    </td>
+{{--                                    <td class="text-dark">{{ $item['status'] }}</td>--}}
+{{--                                    <td class="text-dark" style="min-width: 100px">--}}
+{{--                                        <a style="color: {{ @$hexValue }}" href="{{ @$url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ @$title }}</a>--}}
+{{--                                    </td>--}}
                                 </tr>
                             @endfor
                             </tbody>
