@@ -682,7 +682,7 @@ class HrCourseController extends Controller
 
             $this->data['courseStaffs'] = $courseStaffs;
 
-            dd($courseStaffs);
+//            dd($courseStaffs);
 
 
             $this->data['all_staffs'] = User::where('company_id',$company->id)
