@@ -138,7 +138,7 @@
 //                                        }
 
                                         ?>
-                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
+                                        <a style="color: {{ @$hexValue }}" href="{{ @$url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ @$title }}</a>
                                     </td>
                                 </tr>
                             @endfor
