@@ -28,7 +28,7 @@
                             <div class="row">
 
                                 <div class="col-lg-12 px-3 my-4">
-                                    <span class="text-green text-uppercase mb-0">{{ $course->name }} Staff</span>
+                                    <span class="text-green text-uppercase mb-0">{{ @$course->name }} Staff</span>
                                 </div>
 
                                 <div class="col-lg-2 my-2">
@@ -92,7 +92,7 @@
 
                             <hr>
 
-                            <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
+                            <a href="{{ @$exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
@@ -107,7 +107,7 @@
                             </thead>
                             <tbody>
                             @for($i=0; $i<count($courseStaffs); $i++)
-                                <?php $item = $courseStaffs[$i]; ?>
+                                <?php $item = @$courseStaffs[$i]; ?>
                                 <tr>
                                     <td class="text-dark text-center">{{ $item['i'] }}</td>
                                     <td class="text-dark">{{ $item['user_name'] }} {{ $item['staffid'] }}</td>
@@ -119,22 +119,22 @@
                                     <td class="text-dark" style="min-width: 100px">
                                         <?php
 
-                                        $start_date = date('Y-m-d', strtotime($item['created_at']));
+//                                        $start_date = date('Y-m-d', strtotime($item['created_at']));
                                         //get number of days between assigned date and today
-                                        $daysElapsed = days_between($start_date, $today);
+//                                        $daysElapsed = days_between($start_date, $today);
 
 //                                        if(is_object($item['duration']))
 //                                        {
-                                            if($incomplete_status_id == $item['status_id'])
-                                            {
-                                                $url = url('hr/reassign/course_user/'.$item['id']);
-                                                $title = "Re-assign";
-                                                $hexValue = "#FFC200";
-                                            } else {
-                                                $url = url('hr/unassign/course_user/'.$item['id']);
-                                                $title = "Un-assign";
-                                                $hexValue = "";
-                                            }
+//                                            if($incomplete_status_id == $item['status_id'])
+//                                            {
+//                                                $url = url('hr/reassign/course_user/'.$item['id']);
+//                                                $title = "Re-assign";
+//                                                $hexValue = "#FFC200";
+//                                            } else {
+//                                                $url = url('hr/unassign/course_user/'.$item['id']);
+//                                                $title = "Un-assign";
+//                                                $hexValue = "";
+//                                            }
 //                                        }
 
                                         ?>
@@ -150,41 +150,6 @@
             </div>
         </div>
     </div>
-
-    <!-- Assign Staff to Group Modal -->
-    <div class="modal fade" id="assign_staff_to_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">
-                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
-                        </span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post">
-                        @csrf
-                        <div class="form-row">
-                            <div class="form-group col-lg-9">
-                                <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
-                                    <option value="">Select Staff</option>
-                                    @foreach($all_staffs as $user)
-                                            <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} {{ $user->staffid }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="form-group col-lg-3">
-                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Assign</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Assign Staff to Group Modal End -->
 
     @endsection
 
