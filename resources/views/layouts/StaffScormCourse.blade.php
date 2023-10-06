@@ -129,7 +129,7 @@
     //
     // $(window).bind("beforeunload", function() {
     //     if (show_close_alert) {
-    //         return "Killing me won't bring her back...";
+    //         return "close...";
     //     }
     // });
 
@@ -137,7 +137,7 @@
     localStorage.setItem("someVar","someValue");
     window.onbeforeunload = function(){
         alert("don't close me");
-        return "Killing me won't bring her back...";
+        return "close...";
         localStorage.removeItem("someVar");
     };
 

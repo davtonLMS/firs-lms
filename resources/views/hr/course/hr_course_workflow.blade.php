@@ -88,6 +88,7 @@
 
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                             <a class="dropdown-item font-12" href="{{ url('hr/course/seteditduration/'.$item->id) }}">Edit Duration</a>
+                                            <a class="dropdown-item font-12" href="{{ url('hr/course/assignment/staffs/'.$item->reference) }}">View Staffs</a>
                                         </div>
                                     </td>
                                 </tr>

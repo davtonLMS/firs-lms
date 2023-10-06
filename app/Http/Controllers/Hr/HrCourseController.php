@@ -582,8 +582,6 @@ class HrCourseController extends Controller
                 ->paginate($this->page_count);
 
 
-//            dd($this->data['history']);
-
             return view('hr.course.hr_course_workflow')->with($this->data);
         } catch (\Exception $e){
             dd($e);
@@ -591,6 +589,123 @@ class HrCourseController extends Controller
         }
 
     }
+
+
+    public function assignmentStaff(Request $request, $reference)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+
+            $records = Course_user::where('reference',$reference)
+                ->where('company_id',$company->id)
+                ->whereNull('visible');
+
+            if(isset($_GET['sd']) && isset($_GET['ed'])){
+                if(!empty($_GET['sd']) && !empty($_GET['ed']))
+                    $records->whereBetween('created_at',[$_GET['sd'], $_GET['ed']]);
+            }
+
+
+            $staffs = $records->has('user')->get();
+
+
+
+            $courseStaffs = array();
+            for($i=0; $i<count($staffs); $i++)
+            {
+                $item = $staffs[$i];
+
+                if(is_object($item->user))
+                {
+                    $array['i'] = $i+1;
+                    $array['id'] = $item->id;
+                    $array['staffid'] = $item->user->staffid;
+                    $array['user_name'] = $item->user->firstname.' '.$item->user->lastname;
+                    $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
+                    $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
+                    $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
+                    $array['created_at'] = $item->created_at;
+
+                    $array['aggregate_score'] = $item->score;
+                    $array['status'] = is_object($item->status) ? $item->status->name : '';
+                    $array['status_id'] = $item->status_id;
+                }
+
+                if(isset($_GET['score']) && !empty($_GET['score']))
+                {
+                    $filterScore = $_GET['score'];
+
+                    if($filterScore == 0){
+                        if($array['aggregate_score'] == 0){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 1){
+                        if($array['aggregate_score'] >= 1 && $array['aggregate_score'] <= 49){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 2){
+                        if($array['aggregate_score'] >= 50 && $array['aggregate_score'] <= 59){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 3){
+                        if($array['aggregate_score'] >= 60 && $array['aggregate_score'] <= 69){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                    if($filterScore == 4){
+                        if($array['aggregate_score'] >= 70 && $array['aggregate_score'] <= 79){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+
+                    if($filterScore == 5){
+                        if($array['aggregate_score'] >= 80 && $array['aggregate_score'] <= 100){
+                            array_push($courseStaffs, $array);
+                        }
+                    }
+
+                } else {
+                    array_push($courseStaffs, $array);
+                }
+
+
+            }
+
+            $this->data['courseStaffs'] = $courseStaffs;
+
+
+            $this->data['all_staffs'] = User::where('company_id',$company->id)
+                ->where('role_id',Role::getId('staff'))
+                ->get();
+
+//            $this->data['course_id'] = $course_id;
+            $this->data['completed_status_id'] = Status::getId('completed');
+            $this->data['incomplete_status_id'] = Status::getId('uncompleted');
+//            $this->data['course'] = Course::find($course_id);
+            $this->data['course_staffs_page'] = 'yes';
+            $this->data['today'] = date('Y-m-d');
+//            $this->data['exportUrl'] = url('hr/export/course/staff/'.$course_id);
+
+
+
+            return view('hr.course.hr_course_workflow_staffs')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+
+
 
     public function setDuration(Request $request, $course_id)
     {
@@ -1977,7 +2092,7 @@ class HrCourseController extends Controller
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
             $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$duration->id,1,$startDate,$endDate,'staff',$reference);
+            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$duration->id,1,$startDate,$endDate,'Re-Assign Staff',$reference);
 
 
 

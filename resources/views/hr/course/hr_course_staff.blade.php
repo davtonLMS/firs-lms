@@ -101,6 +101,7 @@
                                 <th class="text-dark select-filter">Gender</th>
                                 <th class="text-dark">Score(100%)</th>
                                 <th class="text-dark select-filter">Status</th>
+                                <th class="text-dark select-filter">Certificate</th>
                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                             </tr>
                             </thead>
@@ -113,6 +114,7 @@
                                     <td class="text-dark">{{ $item['department'] }}</td>
                                     <td class="text-dark">{{ $item['gender'] }}</td>
                                     <td class="text-dark">{{ $item['aggregate_score'] }}</td>
+                                    <td class="text-dark">{{ $item['status'] }}</td>
                                     <td class="text-dark">{{ $item['status'] }}</td>
                                     <td class="text-dark" style="min-width: 100px">
                                         <?php
