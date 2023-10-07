@@ -134,17 +134,17 @@
     // });
 
 
-    localStorage.setItem("someVar","someValue");
-    window.onbeforeunload = function(){
-        alert("don't close me");
-        return "close...";
-        localStorage.removeItem("someVar");
-    };
-
-    document.addEventListener("visibilitychange", () => {
-        console.log("lost focus")
-        pop.style.display = "none";
-    });
+    // localStorage.setItem("someVar","someValue");
+    // window.onbeforeunload = function(){
+    //     alert("don't close me");
+    //     return "close...";
+    //     localStorage.removeItem("someVar");
+    // };
+    //
+    // document.addEventListener("visibilitychange", () => {
+    //     console.log("lost focus")
+    //     pop.style.display = "none";
+    // });
 </script>
 
 <script type="text/javascript">
