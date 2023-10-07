@@ -1121,7 +1121,8 @@ document.addEventListener("visibilitychange", () => {
     // console.log("lost focus")
     // alert("don't close me");
 
-    let resumeData = getItem(storeName)
+    var storeName = 'scormData_' + "<?php echo $course_id; ?>";
+    let resumeData = getScormItem(storeName)
 
 
     console.log(resumeData)
@@ -1130,5 +1131,16 @@ document.addEventListener("visibilitychange", () => {
 
     return "close...";
 });
+
+
+function getScormItem(element) {
+    let item = window.localStorage.getItem(storeName);
+    if (!item) {
+        return null;
+    }
+    item = JSON.parse(item);
+    let _return = item[element] || null;
+    return _return;
+}
 
 </script>
