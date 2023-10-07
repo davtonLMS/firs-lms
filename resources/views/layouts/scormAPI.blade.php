@@ -1121,8 +1121,31 @@ document.addEventListener("visibilitychange", () => {
     // console.log("lost focus")
     // alert("don't close me");
 
+    var courseUserID = "<?php echo $course_user_id; ?>";
     var storeName = 'scormData_' + "<?php echo $course_id; ?>";
     let resumeData = getScormItem(storeName)
+
+
+    let append = {
+        userId: userId,
+        courseUserID: courseUserID,
+        log: resumeData }
+
+    let _return = true;
+
+    $.post({
+        url: "<?php echo url('api/saveuserscormlog'); ?>",
+        async: false,
+        data: append,
+        success: res => {
+            response = res;
+        },
+        error: () => {
+            _setError(101);
+            _return = false;
+        }
+    });
+
 
 
     console.log(resumeData)

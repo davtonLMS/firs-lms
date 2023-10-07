@@ -536,6 +536,7 @@ class SfCourseController extends Controller
 
             $this->data['preview_page'] = 'yes';
             $this->data['scorm_page'] = 'yes';
+            $this->data['course_user_id'] = $course_user->id;
 
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();

@@ -13,6 +13,7 @@ use App\Models\Group;
 use App\Models\Learning_path_course;
 use App\Models\Learning_path_staff;
 use App\Models\Scorm_log;
+use App\Models\Course_user_scormlog;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 
@@ -216,5 +217,22 @@ class ScormController extends Controller
 
         return response()->json(['status'=>true], 200);
     }
+
+    public function saveUserScormLog(Request $request)
+    {
+
+        $log = json_decode($request->input('data'));
+        $course_user_id = $request->input('course_user_id');
+
+        $scorm_log = new Course_user_scormlog();
+        $scorm_log->course_user_id = $course_user_id;
+        $scorm_log->log = $log;
+        $scorm_log->save();
+
+        return response()->json(['status'=>true], 200);
+    }
+
+
+
 
 }

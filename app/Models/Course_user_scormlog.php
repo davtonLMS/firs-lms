@@ -1,0 +1,19 @@
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use OwenIt\Auditing\Contracts\Auditable;
+
+class Course_user_scormlog extends Model implements Auditable {
+
+    use \OwenIt\Auditing\Auditable;
+
+    protected $table = 'course_user_scormlog';
+
+    function __construct(){
+        parent::__construct();
+    }
+
+
+}
