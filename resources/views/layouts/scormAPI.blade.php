@@ -303,7 +303,6 @@
         let resumeData = getItem(storeName)
 
         console.log("resumeData is here: "+resumeData)
-        console.log("previousDataState is here <?php echo $previous_state; ?>")
 
         loadFromJSON(resumeData);
 
