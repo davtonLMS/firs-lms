@@ -302,8 +302,8 @@
 
         let resumeData = getItem(storeName)
 
-        // console.log("resumeData is here: "+resumeData)
-        // console.log("previousDataState is here "+previousDataState)
+        console.log("resumeData is here: "+resumeData)
+        console.log("previousDataState is here "+previousDataState)
 
         loadFromJSON(resumeData);
 
