@@ -1126,10 +1126,7 @@ document.addEventListener("visibilitychange", () => {
     let resumeData = getScormItem(storeName)
 
 
-    let append = {
-        userId: userId,
-        courseUserID: courseUserID,
-        log: resumeData }
+    let append = {courseUserID: courseUserID, log: resumeData }
 
     let _return = true;
 
