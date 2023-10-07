@@ -265,8 +265,10 @@
     var courseId = "<?php echo $course_id; ?>";
     var moduleId = "<?php echo $module_id; ?>";
     var session = "<?php echo $session; ?>";
+    var previousDataState = "<?php echo $previous_state; ?>";
     var storeName = 'scormData_' + courseId
     var quizStoreName = 'scormQuizData_' + courseId
+
 
 
 
@@ -300,7 +302,14 @@
 
         let resumeData = getItem(storeName)
 
+        console.log("resumeData is here: "+resumeData)
+        console.log("previousDataState is here "+previousDataState)
+
         loadFromJSON(resumeData);
+
+        // function loadDataFromDB() {
+        //
+        // }
 
 
         function LMSInitialize() {
@@ -1113,24 +1122,11 @@
 // localStorage.setItem("someVar","someValue");
 window.onbeforeunload = function(){
     alert("don't close me");
-    return "close...";
-    // localStorage.removeItem("someVar");
-};
-
-document.addEventListener("visibilitychange", () => {
-    // console.log("lost focus")
-    // alert("don't close me");
 
     var courseUserID = "<?php echo $course_user_id; ?>";
     var storeName = 'scormData_' + "<?php echo $course_id; ?>";
     let resumeData = getScormItem(storeName)
-
-    console.log(courseUserID)
-    console.log(resumeData)
-
-
     let append = {courseUserID: courseUserID, log: resumeData }
-
     let _return = true;
 
     $.post({
@@ -1146,11 +1142,30 @@ document.addEventListener("visibilitychange", () => {
         }
     });
 
+    return "close...";
+    // localStorage.removeItem("someVar");
+};
 
+document.addEventListener("visibilitychange", () => {
 
-    console.log(resumeData)
+    var courseUserID = "<?php echo $course_user_id; ?>";
+    var storeName = 'scormData_' + "<?php echo $course_id; ?>";
+    let resumeData = getScormItem(storeName)
+    let append = {courseUserID: courseUserID, log: resumeData }
+    let _return = true;
 
-    // loadFromJSON(resumeData);
+    $.post({
+        url: "<?php echo url('api/saveuserscormlog'); ?>",
+        async: false,
+        data: append,
+        success: res => {
+            response = res;
+        },
+        error: () => {
+            _setError(101);
+            _return = false;
+        }
+    });
 
     return "close...";
 });
@@ -1161,8 +1176,6 @@ function getScormItem(storeName) {
     if (!item) {
         return null;
     }
-    // item = JSON.parse(item);
-    // let _return = item[element] || null;
     return JSON.parse(item);
 }
 

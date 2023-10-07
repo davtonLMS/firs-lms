@@ -18,6 +18,7 @@ use App\Models\Course_duration;
 use App\Models\Course_rating;
 use App\Models\Course_request;
 use App\Models\Course_user;
+use App\Models\Course_user_scormlog;
 use App\Models\Course_view;
 use App\Models\CourseMode;
 use App\Models\CourseProgressTracker;
@@ -537,6 +538,10 @@ class SfCourseController extends Controller
             $this->data['preview_page'] = 'yes';
             $this->data['scorm_page'] = 'yes';
             $this->data['course_user_id'] = $course_user->id;
+
+            $user_scormlog = Course_user_scormlog::where('course_user_id',$course_user->id)->last();
+
+            $this->data['previous_state'] = $user_scormlog->log;
 
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
