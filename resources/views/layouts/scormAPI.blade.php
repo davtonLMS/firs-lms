@@ -1125,6 +1125,9 @@ document.addEventListener("visibilitychange", () => {
     var storeName = 'scormData_' + "<?php echo $course_id; ?>";
     let resumeData = getScormItem(storeName)
 
+    console.log(courseUserID)
+    console.log(resumeData)
+
 
     let append = {courseUserID: courseUserID, log: resumeData }
 
