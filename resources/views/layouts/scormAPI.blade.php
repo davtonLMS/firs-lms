@@ -1156,14 +1156,14 @@ document.addEventListener("visibilitychange", () => {
 });
 
 
-function getScormItem(element) {
+function getScormItem(storeName) {
     let item = window.localStorage.getItem(storeName);
     if (!item) {
         return null;
     }
-    item = JSON.parse(item);
-    let _return = item[element] || null;
-    return _return;
+    // item = JSON.parse(item);
+    // let _return = item[element] || null;
+    return JSON.parse(item);
 }
 
 </script>
