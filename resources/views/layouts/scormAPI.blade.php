@@ -265,7 +265,7 @@
     var courseId = "<?php echo $course_id; ?>";
     var moduleId = "<?php echo $module_id; ?>";
     var session = "<?php echo $session; ?>";
-    var previousDataState = "<?php echo $previous_state; ?>";
+    var previousDataState = "";
     var storeName = 'scormData_' + courseId
     var quizStoreName = 'scormQuizData_' + courseId
 
@@ -303,7 +303,7 @@
         let resumeData = getItem(storeName)
 
         console.log("resumeData is here: "+resumeData)
-        console.log("previousDataState is here "+previousDataState)
+        console.log("previousDataState is here <?php echo $previous_state; ?>")
 
         loadFromJSON(resumeData);
 
