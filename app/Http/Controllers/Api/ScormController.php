@@ -26,7 +26,7 @@ use App\Models\Card;
 use App\Models\Transaction;
 use App\Models\Status;
 use App\User;
-
+use function Ramsey\Uuid\Lazy\toString;
 
 
 class ScormController extends Controller
@@ -221,7 +221,7 @@ class ScormController extends Controller
     public function saveUserScormLog(Request $request)
     {
 
-        $log = json_decode($request->input('log'));
+        $log = $request->input('log').toString();
         $course_user_id = $request->input('courseUserID');
 
         $scorm_log = new Course_user_scormlog();
