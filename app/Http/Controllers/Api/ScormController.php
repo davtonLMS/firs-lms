@@ -221,8 +221,8 @@ class ScormController extends Controller
     public function saveUserScormLog(Request $request)
     {
 
-        $log = json_decode($request->input('data'));
-        $course_user_id = $request->input('course_user_id');
+        $log = json_decode($request->input('log'));
+        $course_user_id = $request->input('courseUserID');
 
         $scorm_log = new Course_user_scormlog();
         $scorm_log->course_user_id = $course_user_id;
