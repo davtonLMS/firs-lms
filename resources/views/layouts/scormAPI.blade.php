@@ -1118,9 +1118,17 @@ window.onbeforeunload = function(){
 };
 
 document.addEventListener("visibilitychange", () => {
-    console.log("lost focus")
-    alert("don't close me");
-    // pop.style.display = "none";
+    // console.log("lost focus")
+    // alert("don't close me");
+
+    let resumeData = getItem(storeName)
+
+
+    console.log(resumeData)
+
+    // loadFromJSON(resumeData);
+
+    return "close...";
 });
 
 </script>
