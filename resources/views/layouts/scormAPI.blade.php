@@ -300,8 +300,9 @@
          * @returns {string} bool
          */
 
-        let resumeData = getItem(storeName)
+        var storeName = 'scormData_' + "<?php echo $course_id; ?>";
 
+        let resumeData = getItem(storeName)
         console.log("storeName is here")
         console.log(storeName)
         console.log("resumeData is here")
