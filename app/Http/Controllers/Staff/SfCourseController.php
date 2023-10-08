@@ -542,7 +542,9 @@ class SfCourseController extends Controller
             $user_scormlog = Course_user_scormlog::where('course_user_id',$course_user->id)->orderBy('id', 'DESC')->first();
 
             if(is_object($user_scormlog)){
-                $this->data['previous_state'] = @$user_scormlog->log;
+                $previousState = @$user_scormlog->log;
+
+                dd($previousState);
             }
 
 
