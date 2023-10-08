@@ -315,7 +315,6 @@
 
         var storeName = 'scormData_' + "<?php echo $course_id; ?>";
         var previousState = <?php echo json_encode(@$previous_state); ?>;
-        {{--var previousState = JSON.stringify(<?php echo @$previous_state; ?>);--}}
 
         if (previousState == null || previousState === 'undefined') {
             console.log("course_user has no previous state")
