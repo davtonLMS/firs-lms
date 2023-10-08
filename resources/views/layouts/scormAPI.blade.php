@@ -302,6 +302,8 @@
 
         let resumeData = getItem(storeName)
 
+        console.log("storeName is here")
+        console.log(storeName)
         console.log("resumeData is here")
         console.log(resumeData)
 
