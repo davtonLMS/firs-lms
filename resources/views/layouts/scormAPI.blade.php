@@ -1147,15 +1147,13 @@
 
 // localStorage.setItem("someVar","someValue");
 window.onbeforeunload = function(){
-    alert("don't close me");
     recordProgress()
+    console.log("dont't close me")
+    alert("don't close me");
     return "close...";
-    // localStorage.removeItem("someVar");
 };
 
 document.addEventListener("visibilitychange", () => {
-
-
     recordProgress()
     return "close...";
 });
