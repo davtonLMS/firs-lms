@@ -302,6 +302,7 @@
 
         let resumeData = getItem(storeName)
 
+        console.log("resumeData is here")
         console.log(resumeData)
 
         loadFromJSON(resumeData);
