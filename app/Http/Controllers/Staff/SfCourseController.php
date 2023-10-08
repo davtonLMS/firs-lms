@@ -51,7 +51,6 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Jenssegers\Agent\Agent;
 use PhpParser\Node\Expr\AssignOp\Mod;
-use function json_encode;
 
 //use Validator;
 
@@ -543,7 +542,7 @@ class SfCourseController extends Controller
             $user_scormlog = Course_user_scormlog::where('course_user_id',$course_user->id)->orderBy('id', 'DESC')->first();
 
             if(is_object($user_scormlog)){
-                $manage = json_encode($user_scormlog->log);
+                $manage = json_decode($user_scormlog->log, true);
                 dd($manage);
                 $this->data['previous_state'] = @$user_scormlog->log;
             }
