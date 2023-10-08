@@ -313,6 +313,20 @@
         //
         // }
 
+        var storeName = 'scormData_' + "<?php echo $course_id; ?>";
+        var previousState = "<?php echo @$previous_state; ?>";
+
+        if (previousState == null || previousState === 'undefined') {
+            console.log("course_user has no previous state")
+        } else {
+            // return " variable is properly defined and its value is " + variable;
+
+            window.localStorage.setItem(storeName, JSON.stringify(previousState));
+        }
+
+
+        // window.localStorage.setItem(storeName, JSON.stringify(item));
+
 
         function LMSInitialize() {
             setItem('Initialized', true);
@@ -810,8 +824,8 @@
 
         function getItem(element) {
             let item = window.localStorage.getItem(storeName);
-            console.log("getItem is here")
-            console.log(item)
+            // console.log("getItem is here")
+            // console.log(item)
             if (!item) {
                 return null;
             }
