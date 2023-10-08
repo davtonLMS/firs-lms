@@ -541,7 +541,7 @@ class SfCourseController extends Controller
 
             $user_scormlog = Course_user_scormlog::where('course_user_id',$course_user->id)->orderBy('id', 'DESC')->first();
 
-            $this->data['previous_state'] = @$user_scormlog->log;
+            $this->data['previous_state'] = $user_scormlog->log;
 
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
