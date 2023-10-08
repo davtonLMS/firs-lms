@@ -300,11 +300,11 @@
          * @returns {string} bool
          */
 
-        var storeName = 'scormData_' + "<?php echo $course_id; ?>";
+        {{--var storeName = 'scormData_' + "<?php echo $course_id; ?>";--}}
 
-        let resumeData = getItem(storeName)
-        console.log("storeName is here")
-        console.log(storeName)
+        let resumeData = getItem("cmi.suspend_data")
+        // console.log("storeName is here")
+        // console.log(storeName)
         console.log("resumeData is here")
         console.log(resumeData)
 
@@ -808,10 +808,13 @@
 
         function getItem(element) {
             let item = window.localStorage.getItem(storeName);
+            console.log("getItem is here")
+            console.log(item)
             if (!item) {
                 return null;
             }
             item = JSON.parse(item);
+
             let _return = item[element] || null;
             return _return;
         }
