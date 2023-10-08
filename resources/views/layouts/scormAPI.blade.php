@@ -302,13 +302,13 @@
 
         {{--var storeName = 'scormData_' + "<?php echo $course_id; ?>";--}}
 
-        let resumeData = getItem("cmi.suspend_data")
+        // let resumeData = getItem("cmi.suspend_data")
         // console.log("storeName is here")
         // console.log(storeName)
-        console.log("resumeData is here")
-        console.log(resumeData)
+        // console.log("resumeData is here")
+        // console.log(resumeData)
 
-        loadFromJSON(resumeData);
+        // loadFromJSON(resumeData);
 
         // function loadDataFromDB() {
         //
@@ -722,6 +722,9 @@
                 console.error("loadFromJSON can only be called before the call to LMSInitialize.");
                 return;
             }
+
+            console.log("loadFromJSON  here")
+            console.log(json, CMIElement)
 
             CMIElement = CMIElement || "cmi";
 
