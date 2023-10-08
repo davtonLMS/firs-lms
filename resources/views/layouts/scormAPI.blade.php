@@ -320,7 +320,7 @@
             console.log("course_user has no previous state")
         } else {
             // return " variable is properly defined and its value is " + variable;
-
+            console.log(JSON.stringify(previousState));
             window.localStorage.setItem(storeName, JSON.stringify(previousState));
         }
 
