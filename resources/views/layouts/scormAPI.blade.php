@@ -1148,32 +1148,19 @@
 // localStorage.setItem("someVar","someValue");
 window.onbeforeunload = function(){
     alert("don't close me");
-
-    var courseUserID = "<?php echo $course_user_id; ?>";
-    var storeName = 'scormData_' + "<?php echo $course_id; ?>";
-    let resumeData = getScormItem(storeName)
-    let append = {courseUserID: courseUserID, log: resumeData }
-    let _return = true;
-
-    $.post({
-        url: "<?php echo url('api/saveuserscormlog'); ?>",
-        async: false,
-        data: append,
-        success: res => {
-            response = res;
-        },
-        error: () => {
-            _setError(101);
-            _return = false;
-        }
-    });
-
+    recordProgress()
     return "close...";
     // localStorage.removeItem("someVar");
 };
 
 document.addEventListener("visibilitychange", () => {
 
+
+    recordProgress()
+    return "close...";
+});
+
+function recordProgress() {
     var courseUserID = "<?php echo $course_user_id; ?>";
     var storeName = 'scormData_' + "<?php echo $course_id; ?>";
     let resumeData = getScormItem(storeName)
@@ -1186,15 +1173,9 @@ document.addEventListener("visibilitychange", () => {
         data: append,
         success: res => {
             response = res;
-        },
-        error: () => {
-            _setError(101);
-            _return = false;
         }
     });
-
-    return "close...";
-});
+}
 
 
 function getScormItem(storeName) {
