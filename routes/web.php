@@ -87,7 +87,7 @@ Route::post('/captcha-validation', [CaptchaServiceController::class, 'capthcaFor
 Route::get('/reload-captcha', [CaptchaServiceController::class, 'reloadCaptcha']);
 Route::get('email/verify/{id}', [VerificationController::class, 'verify']);
 Route::post('onboarding/save', [VerificationController::class, 'verifySave']);
-Route::get('logs', [LogViewerController::class, 'index']);
+
 
 Route::any('community/individual', [CommunityController::class,'individual']);
 Route::any('community/post/delete/{id}', [CommunityController::class,'deletePost']);
@@ -120,6 +120,7 @@ Route::post('/send-web-notification', [WebNotificationController::class, 'sendWe
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard',  [HomeController::class, 'dashboard']);
+    Route::get('dev/view', [LogViewerController::class, 'index']);
 });
 
 
