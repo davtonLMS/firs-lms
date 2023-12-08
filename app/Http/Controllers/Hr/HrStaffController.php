@@ -613,7 +613,7 @@ class HrStaffController extends Controller
             $this->data['department_page'] = 'yes';
             $this->data['pagename'] = 'department';
 
-            if(count($_GET) > 0) {
+            if(isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
