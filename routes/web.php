@@ -87,7 +87,7 @@ Route::post('/captcha-validation', [CaptchaServiceController::class, 'capthcaFor
 Route::get('/reload-captcha', [CaptchaServiceController::class, 'reloadCaptcha']);
 Route::get('email/verify/{id}', [VerificationController::class, 'verify']);
 Route::post('onboarding/save', [VerificationController::class, 'verifySave']);
-//Route::get('logs', [LogViewerController::class, 'index']);
+Route::get('logs', [LogViewerController::class, 'index']);
 
 Route::any('community/individual', [CommunityController::class,'individual']);
 Route::any('community/post/delete/{id}', [CommunityController::class,'deletePost']);
