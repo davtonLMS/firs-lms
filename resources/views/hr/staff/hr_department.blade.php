@@ -95,7 +95,7 @@
                             @endforeach
                             </tbody>
                         </table>
-
+                            {{ $department->links() }}
                     </div>
                     @endif
 
