@@ -315,7 +315,7 @@ class ChatController extends Controller
         $channel = Blog::find($request->input('channel_id'));
 
         $comment = new Comment();
-        $comment->blog_id = $request->input('channel_id');
+//        $comment->blog_id = $request->input('channel_id');
         $comment->raw_jqcid = $request->input('jqcid');
         $comment->parent_jqcid = $request->input('parent_jqcid');
         $comment->raw_created = $request->input('raw_created');
