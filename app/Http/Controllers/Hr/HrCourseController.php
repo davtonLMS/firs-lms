@@ -2113,6 +2113,10 @@ class HrCourseController extends Controller
 
                 $courseDuration = Course_duration::find($oldCourseUser->course_duration_id);
 
+                if(!is_object($courseDuration)){
+                    return back()->with('error','exising course Duration not found');
+                }
+
 
                 //send email
                 $mail = new Mail;

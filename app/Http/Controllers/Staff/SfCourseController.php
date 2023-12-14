@@ -171,6 +171,9 @@ class SfCourseController extends Controller
 
             $this->data['courses'] = Course_user::where('user_id',$user_id)
                 ->where('status_id',$inprogress_status_id)
+                ->has('course')
+                ->has('course.courseDuration')
+                ->has('duration')
                 ->with(['course','course.courseDuration','duration'])
                 ->orderBy('id','desc')
                 ->whereNull('visible')
