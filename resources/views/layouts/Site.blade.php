@@ -757,5 +757,5 @@
     @include('layouts.firebasepush')
 </body>
 @include('layouts.notify')
-@include('layouts.drift')
+{{--@include('layouts.drift')--}}
 </html>
