@@ -132,8 +132,6 @@
     //         return "close...";
     //     }
     // });
-
-
     // localStorage.setItem("someVar","someValue");
     // window.onbeforeunload = function(){
     //     alert("don't close me");
