@@ -303,7 +303,9 @@
                     </div>
                 </div>
                 <div class="col-6 col-md-6 col-lg-6 text-center">
-                    <a href="tel:/+2348073914547" class="btn text-white"><i class="ion-md-call "></i><span class="d-none d-sm-inline">Call us<span class="d-none d-md-inline">: +2348073914547</span></span></a>
+                    <a href="tel:/+2348073914547" class="btn text-white"><i class="ion-md-call "></i>
+{{--                        <span class="d-none d-sm-inline">Call us<span class="d-none d-md-inline">: +2348073914547</span></span>--}}
+                    </a>
                 </div>
 {{--                <div class="col-4 col-md-4 col-lg-2 text-center">--}}
 {{--                    <a href="" class="btn chat">--}}
