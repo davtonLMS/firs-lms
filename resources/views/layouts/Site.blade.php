@@ -263,45 +263,45 @@
     <footer class="sub">
         <div class="container">
             <div class="row sub-links">
-                <div class="col-6 col-md-6 col-lg-2 text-center offset-lg-2">
-                    <div class="btn-group dropup">
-                        <a href="" class="btn dropdown-toggle d-flex text-white" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ion-ios-phone-portrait"></i><span class="d-none d-sm-inline">Request<span class="d-none d-md-inline"> a callback</span></span></a>
-                        <div class="callback dropdown-menu">
-                            <header class="request cursor-pointer">
-                                <button type="button" class="close text-white mt-2 mr-2" data-dismiss="modal">×</button>
-                                <h4 class="modal-title pr-4"> REQUEST A CALLBACK</h4>
-                            </header>
-                            <p class="px-4 pt-2 text-center">Leave your details and Our training consultant will get back to you</p>
-                            <form class="px-4 py-3" action="{{ url('callbackrequest') }}" method="post">
-                                @csrf
-                                <div class="form-group">
-                                    <input type="text" class="form-control" name="name" placeholder="Name">
-                                  </div>
-                                  <div class="form-group">
-                                    <input type="email" class="form-control" name="email" aria-describedby="emailHelp" placeholder="Email">
-                                  </div>
-                                <div class="form-group">
-                                    <input id="phone3" type="tel" name = "phone" class="form-control phone w-100" style="background:#fff" >
-                                  </div>
-                                  <div class="form-group">
-                                    <label for="reason">Reason for contact</label>
-                                    <select class="form-control" name="subject">
-                                        <option value="Services">Services</option>
-                                        <option value="In house training">In house training</option>
-                                        <option value="LMS deployment content digitization">LMS deployment content digitization</option>
-                                        <option value="Partnership">Partnership</option>
-                                        <option value="Payment options">Payment options</option>
-                                        <option value="Certification">Certification</option>
-                                        <option value="Become a Trainer">Become a Trainer</option>
-                                    </select>
-                                  </div>
+{{--                <div class="col-6 col-md-6 col-lg-2 text-center offset-lg-2">--}}
+{{--                    <div class="btn-group dropup">--}}
+{{--                        <a href="" class="btn dropdown-toggle d-flex text-white" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="ion-ios-phone-portrait"></i><span class="d-none d-sm-inline">Request<span class="d-none d-md-inline"> a callback</span></span></a>--}}
+{{--                        <div class="callback dropdown-menu">--}}
+{{--                            <header class="request cursor-pointer">--}}
+{{--                                <button type="button" class="close text-white mt-2 mr-2" data-dismiss="modal">×</button>--}}
+{{--                                <h4 class="modal-title pr-4"> REQUEST A CALLBACK</h4>--}}
+{{--                            </header>--}}
+{{--                            <p class="px-4 pt-2 text-center">Leave your details and Our training consultant will get back to you</p>--}}
+{{--                            <form class="px-4 py-3" action="{{ url('callbackrequest') }}" method="post">--}}
+{{--                                @csrf--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <input type="text" class="form-control" name="name" placeholder="Name">--}}
+{{--                                  </div>--}}
+{{--                                  <div class="form-group">--}}
+{{--                                    <input type="email" class="form-control" name="email" aria-describedby="emailHelp" placeholder="Email">--}}
+{{--                                  </div>--}}
+{{--                                <div class="form-group">--}}
+{{--                                    <input id="phone3" type="tel" name = "phone" class="form-control phone w-100" style="background:#fff" >--}}
+{{--                                  </div>--}}
+{{--                                  <div class="form-group">--}}
+{{--                                    <label for="reason">Reason for contact</label>--}}
+{{--                                    <select class="form-control" name="subject">--}}
+{{--                                        <option value="Services">Services</option>--}}
+{{--                                        <option value="In house training">In house training</option>--}}
+{{--                                        <option value="LMS deployment content digitization">LMS deployment content digitization</option>--}}
+{{--                                        <option value="Partnership">Partnership</option>--}}
+{{--                                        <option value="Payment options">Payment options</option>--}}
+{{--                                        <option value="Certification">Certification</option>--}}
+{{--                                        <option value="Become a Trainer">Become a Trainer</option>--}}
+{{--                                    </select>--}}
+{{--                                  </div>--}}
 
-                                {!! htmlFormSnippet() !!}
-                                  <button type="submit" class="btn btn-primary">Submit</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
+{{--                                {!! htmlFormSnippet() !!}--}}
+{{--                                  <button type="submit" class="btn btn-primary">Submit</button>--}}
+{{--                            </form>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
 {{--                <div class="col-6 col-md-6 col-lg-6 text-center">--}}
 {{--                    <a href="tel:/+2348073914547" class="btn text-white"><i class="ion-md-call "></i>--}}
 {{--                        <span class="d-none d-sm-inline">Call us<span class="d-none d-md-inline">: +2348073914547</span></span>--}}
