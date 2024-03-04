@@ -152,6 +152,17 @@ class RegisterController extends Controller
     {
 
         $company_name = $data['company_name'];
+        $names = explode(" ", $data['company_name']);
+//        if arra$names
+
+        $bannedName = array("gmail.com", "yahoo.com", "outlook.com", "hotmail.com");
+        if (in_array($names[1], $bannedName)) {
+            $msg = "Company registered email required! ".$names[1]." not allowed ";
+            session(['error'=>$msg]);
+            return back();
+        }
+
+
         $slug = Str::slug($company_name);
 
         $is_company_exist = Company::where('slug',$slug)->first();

@@ -1,13 +1,6 @@
 @extends('layouts.Site')
 @section('content')
-{{--    <style>--}}
-{{--        .container {--}}
-{{--            max-width: 500px;--}}
-{{--        }--}}
-{{--        .reload {--}}
-{{--            font-family: Lucida Sans Unicode--}}
-{{--        }--}}
-{{--    </style>--}}
+
     <div class="auth-container">
         <div class="container">
             <nav class="navbar">
