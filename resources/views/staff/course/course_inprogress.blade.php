@@ -81,7 +81,7 @@
                                                                 $progress_bar = 0;
                                                             }
                                                         ?>
-                                                            <div class="mb-2 row ">
+                                                        <div class="mb-2 row ">
 
                                                                 <div class="col-lg-7 pt-1">
                                                                     <div class="progress">

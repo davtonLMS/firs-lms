@@ -131,7 +131,22 @@
 
 
                                                                     <?php
-                                                                    if(is_object($ass->course->courseDuration))
+//                                                                    if(is_object($ass->course->courseDuration))
+//                                                                    {
+//                                                                    $courseStartDate = date("Y-m-d", strtotime($ass->duration->start));
+//                                                                    $courseEndDate = date("Y-m-d", strtotime($ass->duration->end));
+//                                                                    $duration = days_between($courseStartDate, $courseEndDate);
+//                                                                    $today = date('Y-m-d');
+//
+//                                                                    $days_between = days_between($courseStartDate, $today);
+//                                                                    if($days_between > $duration)
+//                                                                    {
+//                                                                        $days_left = "0 day left";
+//                                                                    } else {
+//                                                                        $days_left = $duration - $days_between." day(s) left";
+//                                                                    }
+
+                                                                    if(is_object($ass->duration))
                                                                     {
                                                                     $courseStartDate = date("Y-m-d", strtotime($ass->duration->start));
                                                                     $courseEndDate = date("Y-m-d", strtotime($ass->duration->end));

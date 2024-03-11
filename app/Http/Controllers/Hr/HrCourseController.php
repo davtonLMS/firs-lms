@@ -215,6 +215,7 @@ class HrCourseController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->has('course')
+                ->has('duration')
                 ->has('user')
                 ->where('company_id',$company->id)
                 ->whereIn('course_assignment_type_id',
@@ -796,7 +797,6 @@ class HrCourseController extends Controller
             return view('hr.course.set_duration')->with($this->data);
 
         } catch (\Exception $e){
-//            dd($e);
             throw new PageException($e);
         }
 
