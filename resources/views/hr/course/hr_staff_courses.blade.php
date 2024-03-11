@@ -153,8 +153,8 @@
                                                                     $duration = days_between($courseStartDate, $courseEndDate);
                                                                     $today = date('Y-m-d');
 
-                                                                    echo $duration;
-                                                                    echo $courseEndDate;
+//                                                                    echo $duration;
+                                                                    echo $courseStartDate;
                                                                     echo $courseEndDate;
 
                                                                     $days_between = days_between($courseStartDate, $today);
