@@ -2065,7 +2065,7 @@ class HrCourseController extends Controller
             }
 
             //check if duration has been set for course
-            $duration = Course_duration::find('id',$oldCourseUser->course_duration_id);
+            $duration = Course_duration::find($oldCourseUser->course_duration_id);
 //                ->where('course_id',$oldCourseUser->course_id)
 //                ->orderBy('id', 'desc')
 //                ->first();
