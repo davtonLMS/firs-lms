@@ -236,11 +236,11 @@ class HrCourseController extends Controller
                 ->whereNull('visible')
                 ->paginate($this->page_count);
 
-            Log::notice(Course_user::where('user_id',$user_id)
-                ->where('company_id',$company->id)
-                ->where('status_id',Status::getId('completed','course'))
-                ->with('course')
-                ->whereNull('visible')->toSql());
+//            Log::notice(Course_user::where('user_id',$user_id)
+//                ->where('company_id',$company->id)
+//                ->where('status_id',Status::getId('completed','course'))
+//                ->with('course')
+//                ->whereNull('visible')->toSql());
 
             $this->data['uncompleted_course'] = Course_user::where('user_id',$user_id)
                 ->where('company_id',$company->id)
@@ -250,11 +250,11 @@ class HrCourseController extends Controller
                 ->paginate($this->page_count);
 
 
-            Log::notice(Course_user::where('user_id',$user_id)
-                ->where('company_id',$company->id)
-                ->where('status_id',Status::getId('uncompleted','course'))
-                ->with('course')
-                ->whereNull('visible')->toSql());
+//            Log::notice(Course_user::where('user_id',$user_id)
+//                ->where('company_id',$company->id)
+//                ->where('status_id',Status::getId('uncompleted','course'))
+//                ->with('course')
+//                ->whereNull('visible')->toSql());
 
             return view('hr.course.hr_staff_courses')->with($this->data);
         } catch (\Exception $e){

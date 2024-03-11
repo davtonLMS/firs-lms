@@ -116,7 +116,7 @@ Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 Route::get('/push-notificaiton', [WebNotificationController::class, 'index'])->name('push-notificaiton');
 Route::post('/store-token', [WebNotificationController::class, 'storeToken'])->name('store.token');
 Route::post('/send-web-notification', [WebNotificationController::class, 'sendWebNotification'])->name('send.web-notification');
-Route::get('dev/view', [LogViewerController::class, 'index']);
+//Route::get('dev/view', [LogViewerController::class, 'index']);
 
 
 Route::middleware(['auth'])->group(function () {
