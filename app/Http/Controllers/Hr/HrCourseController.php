@@ -2065,10 +2065,10 @@ class HrCourseController extends Controller
             }
 
             //check if duration has been set for course
-            $duration = Course_duration::where('company_id',$company->id)
-                ->where('course_id',$oldCourseUser->course_id)
-                ->orderBy('id', 'desc')
-                ->first();
+            $duration = Course_duration::find('id',$oldCourseUser->course_duration_id);
+//                ->where('course_id',$oldCourseUser->course_id)
+//                ->orderBy('id', 'desc')
+//                ->first();
 
             if(!is_object($duration))
             {
@@ -2089,7 +2089,7 @@ class HrCourseController extends Controller
             $course_user->company_id = $oldCourseUser->company_id;
             $course_user->status_id = Status::getId('not-started');
             $course_user->course_mode_id = CourseMode::getId('assigned');
-            $course_user->course_duration_id = $oldCourseUser->course_duration_id;
+            $course_user->course_duration_id = $duration->id;
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $oldCourseUser->department_id;
             $course_user->save();
