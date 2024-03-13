@@ -80,6 +80,25 @@
                                 </div>
                             </div>
 
+                            <div class="col-lg-4 col-md-6 my-2">
+                                <div class="report-card py-3 h-100">
+                                    <h6 class="mb-2 font-18">Male</h6>
+                                    <h1 class="font-weight-900 font-60 text_primary">{{ $male_count }}</h1>
+{{--                                    <p class="font-12 text-dim mb-0 font-weight-light">--}}
+{{--                                        Shows all courses (both regular and scorm) available on DavtonLMS platform.--}}
+{{--                                    </p>--}}
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 my-2">
+                                <div class="report-card py-3 h-100">
+                                    <h6 class="mb-2 font-18">Female</h6>
+                                    <h1 class="font-weight-900 font-60 text_primary">{{ $female_count }}</h1>
+{{--                                    <p class="font-12 text-dim mb-0 font-weight-light">--}}
+{{--                                        Shows all courses (both regular and scorm) available on DavtonLMS platform.--}}
+{{--                                    </p>--}}
+                                </div>
+                            </div>
+
                             <div class="col-lg-6 col-md-6 my-2">
                                 <div class="report-card py-3 h-100">
                                     <h6 class="mb-2 font-18">Active Staff</h6>

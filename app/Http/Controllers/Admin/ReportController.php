@@ -83,6 +83,8 @@ class ReportController extends Controller
         $active_id = Status::getId('active','account');
         $success_status_id = Status::getId('success','txn');
         $this->data['staff_count'] = User::where('role_id',$staff_id)->count();
+        $this->data['male_count'] = User::where('gender_id',2)->count();
+        $this->data['female_count'] = User::where('gender_id',1)->count();
         $this->data['companies_count'] = Company::count();
         $this->data['active_companies_count'] = Company::where('status_id',$active_id)->count();
 
