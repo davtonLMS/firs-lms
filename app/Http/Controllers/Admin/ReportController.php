@@ -88,6 +88,21 @@ class ReportController extends Controller
         $this->data['companies_count'] = Company::count();
         $this->data['active_companies_count'] = Company::where('status_id',$active_id)->count();
 
+
+
+        //hours spent on learning in the past one week
+        $learning_hours = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->first();
+
+        $this->data['learning_hours'] = $learning_hours->user_timespent / 60;
+        $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+
+
+
+
+
         $this->data['course_revenue'] = Transaction::where('status_id',$success_status_id)
             ->has('course')
             ->sum('amount');
@@ -136,6 +151,18 @@ class ReportController extends Controller
         $this->data['staff_count'] = User::where('role_id',$staff_id)
             ->whereBetween('created_at',[$fromDate, $toDate])
             ->count();
+
+        //hours spent on learning in the past one week
+        $learning_hours = DB::table('course_tracker')
+            ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
+            ->whereBetween('created_at',[$fromDate, $toDate])
+            ->first();
+
+        $this->data['learning_hours'] = $learning_hours->user_timespent / 60;
+        $this->data['learning_hours'] = number_format($this->data['learning_hours'],2,'.',',');
+
+
+
 
         $this->data['male_count'] = User::where('gender_id',2)
             ->whereBetween('created_at',[$fromDate, $toDate])
