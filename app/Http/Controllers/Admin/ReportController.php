@@ -77,6 +77,7 @@ class ReportController extends Controller
             throw new PageException($e);
         }
     }
+
     protected function getReport(){
         $this->data['course_count'] = Course::count();
         $staff_id = Role::getId('staff');
@@ -136,6 +137,7 @@ class ReportController extends Controller
 
         }
     }
+
     protected function getFilteredReport($getData){
 
         $fromDate = $getData['fromDate'];

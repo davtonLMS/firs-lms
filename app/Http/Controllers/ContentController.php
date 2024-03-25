@@ -116,21 +116,29 @@ class ContentController extends Controller
 
 
 
-            if ($request->getHost() == "lms.fcmb.com") {
+            if (($request->getHost() != "davtonlms.com") || ($request->getHost() != "www.davtonlms.com") ){
                     return redirect("/login");
             }
 
-            if ($request->getHost() == "fcmblms.davtonlms.com") {
-                return redirect("/login");
-            }
-
-            if ($request->getHost() == "lms.providusbank.com") {
-                return redirect("/login");
-            }
-
-            if ($request->getHost() == "providusacademy.davtonlms.com") {
-                return redirect("/login");
-            }
+//            if ($request->getHost() == "lms.fcmb.com") {
+//                return redirect("/login");
+//            }
+//
+//            if ($request->getHost() == "fcmblms.davtonlms.com") {
+//                return redirect("/login");
+//            }
+//
+//            if ($request->getHost() == "lms.providusbank.com") {
+//                return redirect("/login");
+//            }
+//
+//            if ($request->getHost() == "providusacademy.davtonlms.com") {
+//                return redirect("/login");
+//            }
+//
+//            if ($request->getHost() == "armacademy.davtonlms.com") {
+//                return redirect("/login");
+//            }
 
 
             $this->data['clients'] = Content::where('type','client')->get();
