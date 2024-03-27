@@ -83,7 +83,7 @@
                                             <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Text</p>
                                             <div class="form-group row">
                                                 <div class="col-sm-7">
-                                                    <textarea name="welcome_text" >{{ $company->body }}</textarea>
+                                                    <textarea name="welcome_text" style="width: 100%;height: 100%;" >{{ $company->body }}</textarea>
                                                 </div>
                                             </div>
                                         </div>
