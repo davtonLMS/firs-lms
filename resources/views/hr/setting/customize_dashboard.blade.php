@@ -78,15 +78,13 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-6 my-2 border-md-right">
+                                    <div class="col-lg-12 my-2 border-md-right">
                                         <div class="px-3 py-2 text-center">
                                             <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Text</p>
                                             <div class="form-group row">
                                                 <div class="col-sm-7">
-                                                    <textarea name="welcome_text" id="" cols="30" rows="10">{{ $company->body }}</textarea>
-                                                    {{--                                                    <input type="text" name="domain" disabled value="{{ $company->domain }}" class="form-control" id="domain_url" value="{{ $company->domain }}">--}}
+                                                    <textarea name="welcome_text" >{{ $company->body }}</textarea>
                                                 </div>
-                                                {{--                                                <label for="domain_url" class="px-0 col-sm-2 col-form-label">.davtonlms.com</label>--}}
                                             </div>
                                         </div>
                                     </div>
