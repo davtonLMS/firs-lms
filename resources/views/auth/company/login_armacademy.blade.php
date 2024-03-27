@@ -87,7 +87,7 @@
         <img src="{{ asset('hr/img/footer.png') }}" class="img-fluid" alt="davton learn" />
     </div>
 
-    <footer class="py-0 login-bg" style="position: absolute;bottom: 0;width: 100%;z-index: 0">
+    <footer class="py-0 login-armacademy" style="position: absolute;bottom: 0;width: 100%;z-index: 0">
         <div class="container">
             <div class="row">
                 <div class="col-md-9 mx-auto">
