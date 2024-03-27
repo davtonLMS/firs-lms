@@ -59,12 +59,6 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
 
-//        if(isset($_GET['kore'])){
-//            phpinfo(); //
-//            exit;
-//        }
-
-//        dd(config('database.connections.mysql.database'));
 
         $domain_array = explode('.', $request->getHost());
 
@@ -90,11 +84,24 @@ class LoginController extends Controller
 
             $data['company'] = $company;
 
-//            if(is_null($company->design)){
             $view = 'auth.company.login_providus';
-//            } else {
-//                $view = 'auth.company.login_' . $company->design;
-//            }
+
+            return view($view)->with($data);
+        }
+
+
+        if ($request->getHost() == "armacademy.davtonlms.com") {
+
+
+
+            $company = Company::where('domain', "armacademy")->first();
+            if(!is_object($company)){
+                return redirect(config('app.url'))->with('error','Company not found');
+            }
+
+            $data['company'] = $company;
+
+            $view = 'auth.company.login_armacademy';
 
             return view($view)->with($data);
         }
