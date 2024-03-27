@@ -54,7 +54,7 @@
                             <a href="#" class="mt-3 reset-password--color font-13" id="forgot-pwd">Forgot Password?</a>
                         </p>
 
-                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Sign In</button>
+                        <button type="submit" style="background: #A41857 !important;" class="btn btn-block mt-5 mb-4">Sign In</button>
 
                     </form>
                 </div>
@@ -70,7 +70,7 @@
                             <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
                         </div>
 
-                        <button type="submit" style="background: #A41857 !important;" class="btn btn-block mt-5 mb-4">Submit</button>
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
 
                         <p class="text-center">
                             <a href="#" class="mt-3 reset-password--color" id="back-login">< Back to Login</a>
