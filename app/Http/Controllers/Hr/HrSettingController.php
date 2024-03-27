@@ -601,6 +601,7 @@ class HrSettingController extends Controller
 
             $company = $request->tenant;
 
+            $company->body = $request->input('welcome_text');
             $company->color = $request->input('company_color');
             $company->design = $request->input('page_design');
             if(is_object($certificate)){
