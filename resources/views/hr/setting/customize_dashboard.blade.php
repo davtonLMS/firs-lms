@@ -33,7 +33,7 @@
                             <form class="" method="post" action="" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-row">
-                                    <div class="col-lg-3 my-2 border-md-right">
+                                    <div class="col-lg-4 my-2 border-md-right">
                                         <div class="px-3 py-2 text-center">
                                             <div class="row">
                                                 <div class="col-5 pl-0">
@@ -53,7 +53,7 @@
                                     </div>
 
 
-                                    <div class="col-lg-3 my-2 border-md-right">
+                                    <div class="col-lg-4 my-2 border-md-right">
                                         <div class="px-3 py-2 text-center">
                                             <p class="font-13 mb-2 weight-semi-bold text-left">Domain Url</p>
                                             <div class="form-group row">
@@ -65,26 +65,28 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-3 my-2 border-md-right">
-                                        <div class="px-3 py-2 text-center">
-                                            <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Text</p>
-                                            <div class="form-group row">
-                                                <div class="col-sm-7">
-                                                    <textarea name="welcome_text" id="" cols="30" rows="10">{{ $company->body }}</textarea>
-{{--                                                    <input type="text" name="domain" disabled value="{{ $company->domain }}" class="form-control" id="domain_url" value="{{ $company->domain }}">--}}
-                                                </div>
-{{--                                                <label for="domain_url" class="px-0 col-sm-2 col-form-label">.davtonlms.com</label>--}}
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                    <div class="col-lg-3 my-2">
+
+                                    <div class="col-lg-4 my-2">
                                         <div class="px-3 py-2 text-center">
 
                                             <p class="font-13 mb-2 weight-semi-bold text-left">Select company color</p>
 
                                             <div class="form-group">
                                                 <input type="text" id="hue-demo" class="form-control demo font-13" name="company_color"  data-control="hue" value="{{ $company->color }}">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-lg-6 my-2 border-md-right">
+                                        <div class="px-3 py-2 text-center">
+                                            <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Text</p>
+                                            <div class="form-group row">
+                                                <div class="col-sm-7">
+                                                    <textarea name="welcome_text" id="" cols="30" rows="10">{{ $company->body }}</textarea>
+                                                    {{--                                                    <input type="text" name="domain" disabled value="{{ $company->domain }}" class="form-control" id="domain_url" value="{{ $company->domain }}">--}}
+                                                </div>
+                                                {{--                                                <label for="domain_url" class="px-0 col-sm-2 col-form-label">.davtonlms.com</label>--}}
                                             </div>
                                         </div>
                                     </div>
