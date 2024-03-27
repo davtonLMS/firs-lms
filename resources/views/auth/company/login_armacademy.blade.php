@@ -54,7 +54,7 @@
                             <a href="#" class="mt-3 reset-password--color font-13" id="forgot-pwd">Forgot Password?</a>
                         </p>
 
-                        <button type="submit" style="background: #A41857 !important;" class="btn btn-block mt-5 mb-4">Sign In</button>
+                        <button type="submit" style="background: #A41857 !important; color: #fff !important;" class="btn btn-block mt-5 mb-4">Sign In</button>
 
                     </form>
                 </div>
