@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ $title ?? 'Davton LMS' }}</title>
+    <link rel="shortcut icon" href="{{ asset('site/assets/img/favicon.png') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
+    <link rel="stylesheet" href="{{ asset('site/css/slick.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/css/intlTelInput.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/css/iziToast.css') }}">
+    <link rel="stylesheet" href="{{ asset('site/css/davton.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/css/custom.css') }}" />
+    <link rel="stylesheet" href="{{ asset('site/vendors/ionicons/dist/css/ionicons.min.css') }}" />
+    <script src='https://www.google.com/recaptcha/api.js'></script>
+    @if(isset($blogpage) && $blogpage='yes')
+
+        <link rel="stylesheet" href="{{ asset('site/css/modal-video.min.css') }}">
+        <link rel="stylesheet" type="text/css" href="{{ asset('site/css/jquery-comments.css') }}">
+        <link rel="stylesheet" href="{{ asset('site/css/socialfloating.css') }}" />
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+        <style type="">
+            .con {
+                position: relative;
+                width: 100%;
+            }
+
+            .image {
+                opacity: 1;
+                display: block;
+                width: 100%;
+                height: auto;
+                transition: .5s ease;
+                backface-visibility: hidden;
+            }
+
+            .middle {
+                transition: .5s ease;
+                opacity: 0;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                -ms-transform: translate(-50%, -50%);
+                text-align: center;
+            }
+
+            .con:hover .image {
+                opacity: 0.7;
+            }
+
+            .con:hover .middle {
+                opacity: 1;
+            }
+
+            .text {
+                background-color: #016fb2;
+                color: white;
+                padding: 10px 26px 10px 31px;
+                border-radius: 50%;
+            }
+        </style>
+    @endif
+
+@include('layouts.tag')
+{!! htmlScriptTagJsApi($configuration ?? []) !!}
+</head>
+
+<body>
+    <header>
+        <div class="navbar-fixed-top">
+            <div class="navbar navbar-expand-md navbar-light fixed-top d-block">
+                <div class="menu-container mx-0 px-0 px-lg-5">
+                    <div class="menu">
+                        <a class="logo py-1 logo" href="{{ url('home') }}" style="width: 224px;">
+                            <img src="{{ asset($company->logo) }}" class="w-100" alt="Logo"></a>
+                        <ul class="clearfix d-menu">
+                            <li><a href="{{ url('partner') }}">Become a Partner</a></li>
+                            <li class="menu-dropdown-icon"><a href="#">For Companies</a>
+                                <ul class="p-0" style="display: none;">
+                                    <li class="bg-grey p-4"><a href="#" class="d-none">Content 3</a>
+                                        <ul class="px-1">
+                                            <img src="{{ asset('assets/img/companies.svg') }}" class="w-100">
+                                            <div class="font-16 my-2">DavtonLMS gives you more than you can imagine</div>
+                                            <a href="{{ url('contact') }}" class="mt-4 text-pink border-0 text-transform-0 font-16">Contact Support <i class="ml-2 ion-md-arrow-forward"></i></a>
+                                        </ul>
+                                    </li>
+                                    <li class="p-4"><a href="#" class="d-none">Content 1</a>
+                                        <ul>
+                                            <li>
+                                                <a href="{{ url('companies') }}" class="d-flex border-bottom">
+                                                    <div class="d-block mr-4">
+                                                        <img src="{{ asset('assets/img/davtonlms.svg') }}" width="50">
+                                                    </div>
+                                                    <div class="d-block">
+                                                        <div class="font-16 text-dark text-transform-0">DavtonLMS</div>
+                                                        <div class="font-12 mb-4 text-dark">Take your learning online</div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ url('content') }}" class="d-flex border-bottom">
+                                                    <div class="d-block mr-4">
+                                                        <img src="{{ asset('assets/img/content.svg') }}" width="50">
+                                                    </div>
+                                                    <div class="d-block">
+                                                        <div class="font-16 text-dark text-transform-0">Content Development</div>
+                                                        <div class="font-12 mb-4 text-dark">Digitize your courses</div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ url('blog') }}" class="d-flex">
+                                                    <div class="d-block mr-4">
+                                                        <img src="{{ asset('assets/img/blog.svg') }}" width="50">
+                                                    </div>
+                                                    <div class="d-block">
+                                                        <div class="font-16 text-dark text-transform-0">Blog</div>
+                                                        <div class="font-12  text-dark">Latest news from us</div>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><a href="{{ url('pricing') }}">Pricing</a></li>
+                            @if(Auth::check())
+                                <li class="align-self-center"><a href="{{ url('dashboard') }}" class="btn btn-primary text-white btn-block py-2">My Acount</a>
+                            @else
+                                <li><a href="{{ url('login') }}">Sign In</a></li>
+                                <li class="align-self-center"><a href="{{ url('signup') }}" class="btn btn-primary text-white btn-block py-2">Sign Up</a>
+                            @endif
+                                </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    @yield('content')
+
+{{--    <div class="section pt-4" id="get-started" style="background-image: url({{ asset('site/assets/img/footer.png') }}); background-size: cover;padding-bottom: 200px">--}}
+{{--        <div class="container">--}}
+{{--            <div class="section-title mb-4 font-weight-normal">Get started for free today</div>--}}
+{{--            <div class="row">--}}
+{{--                <div class="col-md-6 col-xl-5 mx-auto">--}}
+{{--                    <p class="text-center mb-4">Launch online training in your company in just 30 mins! Try free for 14 days.</p>--}}
+{{--                    <div class="form-group">--}}
+{{--                        <form action="{{ url('signup') }}" method="get">--}}
+{{--                        <div class="input-group active">--}}
+{{--                            <input class="form-control" id="email" type="email" name="email" placeholder="Enter your email" required="required" /><span class="input-group-append">--}}
+{{--                            <button class="btn btn-primary" type="submit">Sign Up</button></span>--}}
+{{--                        </div>--}}
+{{--                        </form>--}}
+{{--                    </div>--}}
+{{--                    <p class="text-center text-secondary"><small>Get started for free. No credit card required.</small></p>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+
+    <footer class="main">
+        <div class="container-fluid">
+            <div class="row justify-content-center">
+                <div class="col-lg-2 col-md-4 col-sm-6 col-12 links mb-5 text-center text-sm-left follow">
+                  <h5>Follow us!</h5>
+                  <div class="container">
+                      <div class="row">
+                            <div class="w-100">
+                                <ul>
+                                    <li><a href="#" data-toggle="modal" data-target="#partnerModal" class="btn btn-outline-light py-1 px-2"><i class="mdi mdi-android"></i> <span>Refer and Earn</span> </a></li>
+                                </ul>
+                            </div>
+                            <a href="" class="col-lg-4 col-md-5 col-3 pl-0"><i class="btn btn-dark ion-logo-facebook social facebook"></i></a>
+                            <a href="https://twitter.com/DavtonLearn" class="col-lg-8 col-md-7 col-3 pl-0"><i class="btn btn-dark ion-logo-twitter social twitter"></i></a>
+                            <a href="https://www.instagram.com/davtonlearn_" class="col-lg-4 col-md-5 col-3 pl-0"><i class="btn btn-dark ion-logo-instagram social instagram"></i></a>
+                            <a href="https://www.linkedin.com/company/davtonlms" class="col-lg-8 col-md-7 col-3 pl-0"><i class="btn btn-dark ion-logo-linkedin social linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
+                  <h5>Company</h5>
+                  <ul>
+                    <li><a href="{{ url('about') }}">About us</a></li>
+{{--                    <li><a href="{{ url('team') }}">Our team</a></li>--}}
+                  </ul>
+                </div>
+{{--                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">--}}
+                {{--                  <h5>Work with us</h5>--}}
+                {{--                  <ul>--}}
+                {{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
+                {{--                  </ul>--}}
+                {{--                </div>  <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">--}}
+                {{--                  <h5>Work with us</h5>--}}
+                {{--                  <ul>--}}
+                {{--                    <li><a href="{{ url('become') }}">Become an instructor</a></li>--}}
+                {{--                  </ul>--}}
+                {{--                </div>--}}
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
+                  <h5>For Businesses</h5>
+                  <ul>
+                    <li><a href="{{ url('corporate') }}">Corporate training</a></li>
+                  </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
+                  <h5>Contact Us</h5>
+                  <ul>
+                    <li><a href="mailto:info@davtonlearn.com">info@davtonlearn.com</a></li>
+                    <li class="mt-2" style="color: #ccc">2nd Floor, <br>RockHaven Office Suites, <br>4 Hughes Avenue, Yaba, <br>Lagos, Nigeria</li>
+                  </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6 col-6 links mb-5">
+                  <h5>Our Partner</h5>
+                  <img src="{{ asset('site/assets/img/aep-logo.jpg') }}" style="width: 120px">
+                </div>
+            </div>
+
+            <div class="row pb-3 text-center">
+                <div class="col-5 col-sm-3 col-lg-2 offset-sm-3 offset-lg-4 terms">
+                  <a href="{{ url('terms') }}">Terms of Use</a>
+                </div>
+                <div class="seprator d-sm-inline"></div>
+                <div class="col-5 col-sm-3 col-lg-2 px-0 terms last">
+                  <a href="{{ url('terms') }}"> Privacy Policy </a>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <footer class="sub">
+        <div class="container"><div class="row sub-links"></div></div>
+
+        <!-- Modal -->
+        <div class="modal" id="partnerModal" role="dialog" aria-labelledby="partnerModal" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-dark" id="exampleModalLabel">Partner Sign Up</h5>
+                        <button type="button" class="btn btn-clear font-20 p-0 font-weight-bold" id="close-modal">
+                          <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="modal-body">
+                            <form>
+                                <div id="partner_form">
+                                    <div class="form-group">
+                                        <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-person"></span></span>
+                                            </span>
+                                            <input class="form-control" id="partner_fullname" type="text" placeholder="Fullname" required="" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-at"></span></span>
+                                            </span>
+                                            <input class="form-control" id="partner_email" type="text" placeholder="Email" required="" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="input-group">
+                                            <input type="tel" id="partner_phone" name="phone_number" class="form-control phone w-100" style="background:#fff" placeholder="Contact No." required="">
+                                        </div>
+                                    </div>
+                                    <div class="form-group pt-4">
+                                        <button id="partner_register" class="btn btn-primary btn-block" type="submit" disabled="">Register</button>
+                                    </div>
+                            </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ asset('site/vendors/jquery/dist/jquery.min.js') }}"></script>
+    <script src="{{ asset('site/vendors/bootstrap/dist/js/bootstrap.bundle.min.js') }}"></script>
+{{--    <script src="{{ asset('site/vendors/owl.carousel/dist/owl.carousel.min.js') }}"></script>--}}
+    <script src="{{ asset('site/js/davton.js') }}"></script>
+    <script src="{{ asset('site/js/intlTelInput.js') }}"></script>
+    <script src="{{ asset('site/js/iziToast.js') }}"></script>
+    <script src="{{ asset('site/js/slick.js') }}"></script>
+    <script src="{{ asset('site/js/nav.js') }}"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+
+    <script type="text/javascript">
+        $('#reload').click(function () {
+            $.ajax({
+                type: 'GET',
+                url: 'reload-captcha',
+                success: function (data) {
+                    $(".captcha span").html(data.captcha);
+                }
+            });
+        });
+    </script>
+    <script>
+        $('input:radio[name="have_promo_code"]').change(
+            function(){
+                if ($(this).is(':checked') && $(this).val() == 'yes') {
+                    // append goes here
+                    $("#codeBox").show();
+                } else {
+                    $("#codeBox").hide();
+                }
+            });
+    </script>
+
+
+    @if(isset($contentpage) && $contentpage == 'yes')
+        <script type="text/javascript">
+
+        // List of sentences
+        var _CONTENT = [ "converting your content to e-learning format", "digitizing your organization's policies & procedures"];
+
+        // Current sentence being processed
+        var _PART = 0;
+
+        // Character number of the current sentence being processed
+        var _PART_INDEX = 0;
+
+        // Holds the handle returned from setInterval
+        var _INTERVAL_VAL;
+
+        // Element that holds the text
+        var _ELEMENT = document.querySelector("#text");
+
+        // Implements typing effect
+        function Type() {
+            var text =  _CONTENT[_PART].substring(0, _PART_INDEX + 1);
+            _ELEMENT.innerHTML = "Start " + text;
+            _PART_INDEX++;
+
+            // If full sentence has been displayed then start to delete the sentence after some time
+            if(text === _CONTENT[_PART]) {
+                clearInterval(_INTERVAL_VAL);
+                setTimeout(function() {
+                    _INTERVAL_VAL = setInterval(Delete, 50);
+                }, 1000);
+            }
+        }
+
+        // Implements deleting effect
+        function Delete() {
+            var text =  _CONTENT[_PART].substring(0, _PART_INDEX - 1);
+            _ELEMENT.innerHTML = "Start " + text;
+            _PART_INDEX--;
+
+            // If sentence has been deleted then start to display the next sentence
+            if(text === '') {
+                clearInterval(_INTERVAL_VAL);
+
+                // If last sentence then display the first one, else move to the next
+                if(_PART == (_CONTENT.length - 1))
+                    _PART = 0;
+                else
+                    _PART++;
+                _PART_INDEX = 0;
+
+                // Start to display the next sentence after some time
+                setTimeout(function() {
+                    _INTERVAL_VAL = setInterval(Type, 100);
+                }, 200);
+            }
+        }
+
+        // Start the typing effect on load
+        _INTERVAL_VAL = setInterval(Type, 100);
+
+    </script>
+    @endif
+
+    @if(isset($pricingpage) && $pricingpage == 'yes')
+        <script>
+            $('.pricing-select').niceSelect();
+
+            $(document).ready(function() {
+                // cal_price();
+                function addCommas(nStr) {
+                    nStr += '';
+                    var x = nStr.split('.');
+                    var x1 = x[0];
+                    var x2 = x.length > 1 ? '.' + x[1] : '';
+                    var rgx = /(\d+)(\d{3})/;
+                    while (rgx.test(x1)) {
+                        x1 = x1.replace(rgx, '$1' + ',' + '$2');
+                    }
+                    return x1 + x2;
+                }
+
+                function cal_price(){
+                    var planArray = {!! str_replace('&quot;', '', $plan) !!};
+
+                    size = $('#staff-size').val();
+                    plan = $('#payment-plan').val();
+                    currency = $('#currency').val();
+                    cost = 0;
+                    sign = '&#x20A6;';
+                    ex = 1
+                    plan_id = 0;
+
+                    for (i = 0; i < planArray.length; i++) {
+
+                        if(size >= planArray[i].min && size <= planArray[i].max){
+                            annual_price = planArray[i].annual * size;
+                            biannual_price = planArray[i].biannual * size;
+                            quarter_price = planArray[i].quarter * size;
+                            plan_id = planArray[i].id;
+                        }
+
+                        if(plan === 'annual'){
+                            price = annual_price;
+                            term = 'annually'
+                        } else if(plan === 'biannual'){
+                            price = biannual_price;
+                            term = 'bi-annually'
+                        } else {
+                            price = quarter_price;
+                            term = 'quarterly'
+                        }
+                    }
+
+                    if (currency === '1') {
+                        sign = '&#x24;'
+                        ex = 0.0026
+                    }
+                    if (currency === '2'){
+                        sign = 'C&#x24;'
+                        ex = 0.0034
+                    }
+                    if (currency === '3'){
+                        sign = '&#x20A6;'
+                        ex = 1
+                    }
+
+                    cost = price * ex
+
+                    $('#plan_cost').val(cost)
+                    $('#plan_id').val(plan_id)
+                    $('.paying').val(cost)
+                    $('#total-cost').html('Your licence cost '+ sign + addCommas(cost) + ' ' + term)
+                }
+
+                $('#staff-size').on('input', function(){
+                    cal_price();
+                })
+
+                $('#payment-plan').on('change', function(){
+                    cal_price();
+                })
+
+                $('#currency').on('change', function(){
+                    cal_price();
+                })
+
+                $(".curr .current").on('DOMSubtreeModified', function () {
+                    $(this).addClass($(this).html())
+                    // if ($(this).html() == 'USD')
+                    //   (alert('uy'))
+                });
+
+
+            })
+        </script>
+    @endif
+
+    @if(isset($blogpage) && $blogpage=='yes')
+        <script src="{{ asset('site/js/jquery-modal-video.js') }}"></script>
+        <script src="{{ asset('site/js/jquery.socialfloating.js') }}"></script>
+        <script type="text/javascript">
+            const myButtons = [
+                [
+                    { icon: 'fa fa-facebook', enabled: true, link: 'https://www.facebook.com/jqueryscript/', color: '#3b5998' },
+                    { icon: 'fa fa-twitter', enabled: true, link: 'https://www.twitter.com/jqueryscript', color: '#00aced' },
+                    { icon: 'fa fa-linkedin', enabled: true, link: 'https://www.github.com/jqueryscript/', color: '#333333' },
+                    { icon: 'fa fa-whatsapp', enabled: true, link: 'https://www.github.com/jqueryscript/', color: '#20bd26' }
+                ]
+            ];
+            $.socialfloating({
+                buttons: myButtons
+            });
+        </script>
+        <script>
+            $(".js-modal-btn").modalVideo();
+            $(".js-video-button").modalVideo({
+                youtube:{
+                    controls:1,
+                    nocookie: true,
+                    loop: 1,
+                    autoplay: 1,
+                    rel : 0
+                }
+            });
+        </script>
+        <script type="text/javascript" src="{{ asset('site/js/jquery-comments.js') }}"></script>
+
+        <script type="text/javascript">
+            $(function() {
+                @if(isset($blog_id))
+                $('#comments-container').comments({
+                    <?php
+                        if(Auth::check()){
+
+                            $user_id = Auth::id();
+
+                            if(is_file(asset(Auth::user()->image)))
+                            {
+                                $chat_image =  asset(Auth::user()->image);
+                            } else {
+                                $chat_image =  asset('admin/img/avatar.png');
+                            }
+                        } else {
+                            $user_id = 0;
+                            $chat_image =  asset('admin/img/avatar.png');
+                        }
+
+
+                        ?>
+
+                    profilePictureURL: "<?php echo $chat_image; ?>",
+                    currentUserId: "<?php echo $user_id; ?>",
+                    roundProfilePictures: true,
+                    enablePinging: false,
+                    enableAttachments: false,
+
+
+                    getComments: function(success, error) {
+                        var blog_id = "<?php echo $blog_id; ?>";
+                        var post_url = "<?php echo url('fetchcomments'); ?>";
+                        setTimeout(function() {
+
+                            $.ajaxSetup({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                }
+                            });
+                            $.post( post_url, {'id': blog_id}, function(data){
+                                console.log(data);
+                                success(data);
+                            }, "json");
+                        }, 500);
+
+
+
+                    },
+
+
+
+                    postComment: function(data, success, error) {
+                        @if(!Auth::check())
+                        alert('Login required to post')
+                        @else
+
+                        console.log(data['created']);
+                        // console.log(data['content']);
+                        if(isNaN(data['id']) && isNaN(data['parent'])){
+                            var url =  "<?php echo url('postcomment?jqcid=yes'); ?>";
+                        }else{
+                            var url =  "<?php echo url('postcomment'); ?>";
+
+                        }
+
+                        setTimeout(function() {
+                            $.ajaxSetup({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                }
+                            });
+
+                            $.post( url, {
+                                    'channel_id': "<?php echo $blog_id; ?>",
+                                    'content':data['content'],
+                                    // 'content_pings':ping_data,
+                                    'parent':data['parent'],
+                                    'jqcid': data['id'],
+                                    'parent_jqcid': data['parent'],
+                                    'raw_created': data['created']},
+
+                                success(data)
+                            );
+                        }, 500);
+
+                        @endif
+                    },
+
+
+
+                    upvoteComment: function(commentJSON, success, error) {
+                        console.log(commentJSON);
+                        if(isNaN(commentJSON.id)){
+                            console.log('not a number');
+
+                            var upvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $blog_id?>";
+
+                            var downvotesURL =  "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+
+                        }else{
+
+                            console.log('a number');
+                            var upvotesURL =  "<?php echo url('forumlikecomment/'); ?>" + commentJSON.id;
+                            var downvotesURL =  "<?php echo url('forumlikecomment/'); ?>" + commentJSON.id + '?down=yes';
+                            console.log(downvotesURL);
+                        }
+
+
+                        console.log(commentJSON.user_has_upvoted);
+
+                        if(commentJSON.user_has_upvoted) {
+                            $.ajax({
+                                type: 'post',
+                                url: upvotesURL,
+                                data: {
+                                    comment: commentJSON.id
+                                },
+
+                                success: function() {
+                                    success(commentJSON)
+                                },
+
+                                error: error
+                            });
+
+                        } else {
+
+                            $.ajax({
+                                type: 'post',
+                                url: downvotesURL,
+                                success: function() {
+                                    success(commentJSON)
+                                },
+
+                                error: error
+                            });
+                        }
+                    },
+
+                });
+
+                @endif
+            });
+        </script>
+    @endif
+
+    @if(isset($loginpage) && $loginpage =='yes')
+        <script>
+            $("body").delegate("#forgot-pwd", "click", function(e){
+                e.preventDefault()
+                $('#forgot-part').show();
+                $('#login-part').hide();
+            })
+
+            $("body").delegate("#back-login", "click", function(e){
+                e.preventDefault()
+                $('#forgot-part').hide();
+                $('#login-part').show();
+            })
+        </script>
+    @endif
+
+    @if(isset($signuppage) && $signuppage =='yes')
+        <script>
+            $("body").delegate("#account-type", "change", function(e){
+                e.preventDefault()
+                $('#company_form').hide();
+                $('#partner_form').hide();
+                val = $(this).val()
+                $('#'+val+'_form').show()
+            })
+        </script>
+    @endif
+
+    @include('layouts.firebasepush')
+</body>
+@include('layouts.notify')
+{{--@include('layouts.drift')--}}
+</html>

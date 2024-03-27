@@ -4,11 +4,6 @@
 
     <div class="pt-lg-5 mt-lg-5">
         <div class="container">
-{{--            <nav class="navbar d-none">--}}
-{{--                <a class="navbar-brand mx-auto" href="dist/index.html">--}}
-{{--                    <img src="assets/img/davtonn.png" alt="" height="25"/>--}}
-{{--                </a>--}}
-{{--            </nav>--}}
             <div class="text-center">
                 <div class="section-title font-weight-normal mb-3">{{ __('Reset Password') }}</div>
                 <div class="row">
