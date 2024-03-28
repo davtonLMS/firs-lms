@@ -95,36 +95,20 @@
                 <h5 class="modal-title" id="exampleModalLabel">Master Report</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <form action="{{ url($master_report) }}" method="post">
-                    @csrf
-                    <div class="form-row">
-                        <div class="col-lg-6 my-2 border-right">
-                            <div class="px-3 py-2">
-                                <div class="form-row">
-                                    <div class="form-group col-lg-11">
-                                        <input type="text" value="" placeholder="Enter Emails" name="emails" class="form-control" />
-                                    </div>
-                                </div>
-                            </div>
+            <form action="{{ url($master_report) }}" method="post">
+                @csrf
+                <div class="modal-body">
+                    <div class="col-lg-12 my-2 border-right">
+                        <div class="form-row">
+                                <input type="text" value="" placeholder="Enter Emails" name="emails" class="form-control" />
                         </div>
                     </div>
-
-                    <div class="form-row mt-3">
-                        <div class="form-group col-lg-7">
-                            <div class="px-3 py-2">
-                                <button type="button" class="btn btn-outline--green ml-md-4 px-5 md-btn-block my-2">Cancel</button>
-                                <button type="submit" class="btn btn-green px-5 md-btn-block my-2">Save</button>
-                            </div>
-                        </div>
-                    </div>
-
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </div>
             </form>
-            </div>
-            <div class="modal-footer">
-{{--                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>--}}
-                <button type="button" class="btn btn-primary">Send</button>
-            </div>
         </div>
     </div>
 </div>
