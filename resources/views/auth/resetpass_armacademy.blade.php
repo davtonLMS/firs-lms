@@ -59,7 +59,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" class="btn btn-primary btn-block mb-4">Sign In</button>
+                            <button type="submit" style="background-color: #A41857 !important; border-color: #A41857 !important;" class="btn btn-primary btn-block mb-4">Sign In</button>
                         </form>
                     </div>
 
