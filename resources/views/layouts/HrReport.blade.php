@@ -29,13 +29,10 @@
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
 
 </head>
-
 <body class="dashboard-body">
-<!-- 2. AddChat widget -->
 <div id="addchat_app" data-baseurl="<?php echo url('') ?>" data-csrfname="<?php echo 'X-CSRF-Token' ?>"
      data-csrftoken="<?php echo csrf_token() ?>"
 ></div>
-
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
     <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
@@ -67,7 +64,6 @@
         </nav>
     </div>
 </div>
-
 <div class="wrapper">
     <div class="" style="margin-top: 65px;z-index: 99999;width: 100%;">
         @if(isset($subscription) && is_object($subscription))
@@ -91,6 +87,25 @@
     @yield('content')
 
 </div>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                ...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 
 
 <script src="{{ asset('hr/js/jquery.min.js') }}"></script>
