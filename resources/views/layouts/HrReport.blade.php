@@ -98,9 +98,9 @@
             <form action="{{ url($master_report) }}" method="post">
                 @csrf
                 <div class="modal-body">
-                    <div class="col-lg-12 my-2 border-right">
+                    <div class="col-lg-12 my-2">
                         <div class="form-row">
-                                <input type="text" value="" placeholder="Enter Emails" name="emails" class="form-control" />
+                            <input type="text" value="" placeholder="Enter Emails" name="emails" class="form-control" />
                         </div>
                     </div>
                 </div>
