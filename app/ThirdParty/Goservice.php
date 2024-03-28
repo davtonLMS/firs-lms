@@ -54,11 +54,11 @@ class Goservice
         return $this->postRequest($payload, $url);
     }
 
-    public function sendExportMasterReport($url)
+    public function sendExportMasterReport($url, $emails)
     {
         $curl = \curl_init();
 
-        $url = $this->base_url . $url;
+        $url = $this->base_url . $url."?email=".$emails;
 
         $headers = ["Content-Type: application/json", "cache-control: no-cache"];
 

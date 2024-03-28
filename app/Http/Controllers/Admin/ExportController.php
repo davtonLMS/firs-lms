@@ -1783,7 +1783,8 @@ class ExportController extends Controller
 
             $service = new Goservice();
             $url = "export/".$company_id;
-            $response = $service->sendExportMasterReport($url);
+            $emails = $request->input('emails');
+            $response = $service->sendExportMasterReport($url, $emails);
 
             if($response->status == true){
                 return back()->with('success',"Report is being compiled and will be available in your email in few minutes");
