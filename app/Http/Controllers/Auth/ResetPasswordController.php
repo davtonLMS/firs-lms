@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
 use App\Providers\RouteServiceProvider;
 use App\User;
 use Illuminate\Auth\Events\PasswordReset;
@@ -38,7 +39,21 @@ class ResetPasswordController extends Controller
         $data['title'] = 'Reset Password Here';
         $data['token'] = $token;
         $data['email'] = $request->email;
-        return view('auth.resetpass')->with($data);
+
+        $view = "auth.resetpass";
+
+        if ($request->getHost() == "armacademy.davtonlms.com") {
+            $company = Company::where('domain', "armacademy")->first();
+            if(!is_object($company)){
+                return redirect(config('app.url'))->with('error','Company not found');
+            }
+
+            $data['company'] = $company;
+
+            $view = 'auth.resetpass_armacademy';
+        }
+
+        return view($view)->with($data);
     }
 
     public function reset(Request $request)
