@@ -167,7 +167,7 @@
 
                                         <a href="{{ url($url) }}" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
 {{--                                        <a href="{{ url($master_report) }}" class="btn btn-primary float-left font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Master Report</a>--}}
-                                        <button type="button" class="btn btn-primary float-left font-14 mb-3 export-table" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                        <button type="button" class="btn btn-primary float-left font-14 mb-3 export-table sendMasterReport" data-bs-toggle="modal" data-bs-target="#exampleModal">
                                             <i class="fa fa-file-code mr-1"></i>  Master Report
                                         </button>
                                         <thead class="border-top--0">

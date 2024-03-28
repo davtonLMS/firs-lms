@@ -88,7 +88,7 @@
 
 </div>
 
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="sendReportToMaster" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -170,6 +170,17 @@
                 display: false
             },
         },
+    });
+
+
+    $('.sendMasterReport').click(function() {
+        var id = $(this).attr("data-id");
+
+        console.log("this is id")
+        console.log(id)
+
+        // $('#ass_dept_id').val(id);
+        $('#sendReportToMaster').modal('show');
     });
 </script>
 
