@@ -601,6 +601,7 @@ class HrSettingController extends Controller
 
             $company = $request->tenant;
 
+            $company->headline = $request->input('welcome_headline');
             $company->body = $request->input('welcome_text');
             $company->color = $request->input('company_color');
             $company->design = $request->input('page_design');

@@ -80,15 +80,15 @@
 
                                     <div class="col-lg-12 my-2 border-md-right">
                                         <div class="px-3 py-2 text-center">
-                                            <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Description</p>
+                                            <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Headline</p>
                                             <div class="form-group row">
                                                 <div class="col-sm-7">
-                                                    <textarea name="welcome_text" style="width: 100%;height: 100%;" >{{ $company->body }}</textarea>
+                                                    <textarea name="welcome_headline" style="width: 100%;height: 100%;" >{{ $company->headline }}</textarea>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="px-3 py-2 text-center">
-                                            <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Text</p>
+                                            <p class="font-13 mb-2 weight-semi-bold text-left">Welcome Body</p>
                                             <div class="form-group row">
                                                 <div class="col-sm-7">
                                                     <textarea name="welcome_text" style="width: 100%;height: 100%;" >{{ $company->body }}</textarea>
