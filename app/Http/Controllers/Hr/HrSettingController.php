@@ -206,71 +206,10 @@ class HrSettingController extends Controller
 
     public function setting(Request $request)
     {
-//        $ldap_con = ldap_connect("ldap.forumsys.com",389);
-//        $ldap_con = ldap_connect("ldap://davtonlms.onmicrosoft.com",389);
-
-//        $ldap_dn = "cn=read-only-admin,dc=example,dc=com";
-//        $username = 'tobi@davtonlms.onmicrosoft.com';
-//
-//        $ldap_dn = 'davtonlms.onmicrosoft' . "\\" . 'Tobi';
-//
-//        $ldap_ps = "password";
-//        $ldap_ps = "Davtonlms123";
-
-//        ldap_set_option($ldap_con, LDAP_OPT_PROTOCOL_VERSION, 3);
-//        ldap_set_option($ldap_con, LDAP_OPT_REFERRALS, 0);
-//
-//
-//        if (ldap_bind($ldap_con, $ldap_dn, $ldap_ps)){
-//            echo "Ldap binding successful";
-//
-//            /*@ Getting data START */
-//
-//            $filter = ("uid=newton");
-//
-//            $results = ldap_search($ldap_con, "dc=example,dc=com", $filter);
-//
-//            $search_result = ldap_get_entries($ldap_con, $results);
-//        } else {
-//            echo "Ldap binding not successful";
-//        }
-
-
-//
-//        $config = [
-//            // Mandatory Configuration Options
-//            'hosts'            => ['ldap.forumsys.com'],
-//            'base_dn'          => 'cn=read-only-admin,dc=example,dc=com',
-//            'username'         => 'cn=read-only-admin,dc=example,dc=com',
-//            'password'         => 'password',
-//
-//            // Optional Configuration Options
-////            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
-//        ];
-//
-//        $config = [
-//            // Mandatory Configuration Options
-//            'hosts'            => ['www.zflexldap.com'],
-//            'base_dn'          => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
-//            'username'         => 'cn=ro_admin,ou=sysadmins,dc=zflexsoftware,dc=com',
-//            'password'         => 'zflexpass',
-//
-//            // Optional Configuration Options
-////            'schema'           => \Adldap\Schemas\ActiveDirectory::class,
-//        ];
-//
-//        $ad = new \Adldap\Adldap();
-//
-//        $ad->addProvider($config);
-//
-//        $ad->connect();
-//
-//        $users = $ad->search()->users()->get();
-//
-//       dd($ad->search());
 
         try {
             $this->data['company'] = $company = $request->tenant;
+            $this->data['url'] = 'hr/mail/loginreminder/'.$company->id;
 
             return view('hr.setting.setting')->with($this->data);
         } catch (\Exception $e){

@@ -144,7 +144,7 @@
 {{--                                </div>--}}
 {{--                            </a>--}}
                             <div class="text-right mt-3">
-                                <a href="" class="btn btn-block btn-green py-1 font-13" >Send Login Reminder</a>
+                                <a href="{{ url($url) }}" class="btn btn-block btn-green py-1 font-13" >Send Login Reminder</a>
                             </div>
                         </div>
 

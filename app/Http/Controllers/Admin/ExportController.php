@@ -1798,5 +1798,26 @@ class ExportController extends Controller
 
     }
 
+    public function hrLoginReminder(Request $request, $company_id)
+    {
+
+        try {
+
+            $service = new Goservice();
+            $url = "login/reminder/".$company_id;
+            $response = $service->callLoginReminder($url);
+
+            if($response->status == true){
+                return back()->with('success',"Mail is being processed...");
+            } else {
+                return back()->with('false',"Unable to send mail");
+            }
+
+        } catch (\Exception $ex){
+            return $this->exception($ex);
+        }
+
+    }
+
 
 }
