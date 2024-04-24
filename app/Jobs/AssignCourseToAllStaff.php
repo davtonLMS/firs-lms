@@ -111,6 +111,10 @@ class AssignCourseToAllStaff implements ShouldQueue
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
+                if ($company->domain == "providusacademy") {
+                    $loginUrl = 'https://lms.providusbank.com/login';
+                }
+
                 $hrName = $hr->firstname.' '.$hr->lastname;
 
                 if(is_object($course_user))

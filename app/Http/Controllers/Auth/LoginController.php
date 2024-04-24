@@ -171,32 +171,6 @@ class LoginController extends Controller
             } else {
 
                 return redirect('login')->with('error',"Unable to login");
-                //user does not exist, try login with AD
-
-//                $company = Company::where('domain','providusacademy')->first();
-//                $payload['company_id'] = $company->id;
-//                $payload['username'] = $request->input('email');
-//                $payload['password'] = $request->input('password');
-//
-//                $service = new Goservice();
-//                $response = $service->loginWithAD($payload, 'ldap/login');
-//
-//                if($response->status == false){
-//                    return redirect('login')->with('error',$response->message);
-//                }
-//
-//                $login = true;
-//                Auth::loginUsingId($response->data->user_id);
-//                if($login) {
-//                    $user = User::find(Auth::id());
-//                }
-//
-//                if($user->password == ""){
-//                    //update user password
-//                    $user->company_id = $company->id;
-//                    $user->password = Hash::make($request->input('password'));
-//                    $user->save();
-//                }
             }
 
 

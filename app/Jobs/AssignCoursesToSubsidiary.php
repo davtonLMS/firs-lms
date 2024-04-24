@@ -92,6 +92,9 @@ class AssignCoursesToSubsidiary implements ShouldQueue
             $mail->email_notification_id = $email_notification_id;
 
             $loginUrl = 'https://' . $course_subsidiary->company->domain . '.' . config('app.domain') . '/login';
+            if ($course_subsidiary->company->domain == "providusacademy") {
+                $loginUrl = 'https://lms.providusbank.com/login';
+            }
 
 
             $msg = $rawMsg;
