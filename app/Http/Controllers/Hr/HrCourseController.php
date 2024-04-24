@@ -2001,6 +2001,9 @@ class HrCourseController extends Controller
                 $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                if ($company->domain == "providusacademy") {
+                    $loginUrl = 'https://lms.providusbank.com/login';
+                }
 
 
                 if($course_user){
@@ -2066,9 +2069,6 @@ class HrCourseController extends Controller
 
             //check if duration has been set for course
             $duration = Course_duration::find($oldCourseUser->course_duration_id);
-//                ->where('course_id',$oldCourseUser->course_id)
-//                ->orderBy('id', 'desc')
-//                ->first();
 
             if(!is_object($duration))
             {
@@ -2128,13 +2128,12 @@ class HrCourseController extends Controller
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-
-//                $duration = is_object($courseDuration) ? $courseDuration->duration : '';
+                if ($company->domain == "providusacademy") {
+                    $loginUrl = 'https://lms.providusbank.com/login';
+                }
 
                 $duration = days_between($courseDuration->start, $courseDuration->end);
                 $daysLeft =  $duration. " day(s)";
-
-//                $daysLeft = $duration. " day(s)";
 
                 $msg = Emailcontent::getContent('add-course');
                 $msg = str_replace('{{course}}', $course->name, $msg);
@@ -2389,6 +2388,9 @@ class HrCourseController extends Controller
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
                 $hrName = $hr->firstname.' '.$hr->lastname;
+                if ($company->domain == "providusacademy") {
+                    $loginUrl = 'https://lms.providusbank.com/login';
+                }
 
                 //send email
                 $mail = new Mail;
@@ -2583,6 +2585,9 @@ class HrCourseController extends Controller
                             $level_course->save();
 
                             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                            if ($company->domain == "providusacademy") {
+                                $loginUrl = 'https://lms.providusbank.com/login';
+                            }
 
 
                             //send emails to all attached staffs attached to level
@@ -2730,6 +2735,9 @@ class HrCourseController extends Controller
             $group_staff->save();
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+            if ($company->domain == "providusacademy") {
+                $loginUrl = 'https://lms.providusbank.com/login';
+            }
 
 
             if($group_staff){

@@ -2207,6 +2207,9 @@ class SfCourseController extends Controller
             $course_request->save();
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+            if ($company->domain == "providusacademy") {
+                $loginUrl = 'https://lms.providusbank.com/login';
+            }
 
 
             if($course_request)

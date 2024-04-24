@@ -155,6 +155,10 @@ class CompanyController extends Controller
 
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                        if ($company->domain == "providusacademy") {
+                            $full_domain = 'https://lms.providusbank.com';
+                            $loginUrl = 'https://lms.providusbank.com/login';
+                        }
 
                         $msg = Emailcontent::getContent('welcome-hr');
                         $msg = str_replace('{{company}}', $name, $msg);
@@ -311,6 +315,9 @@ class CompanyController extends Controller
             $transaction->save();
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+            if ($company->domain == "providusacademy") {
+                $loginUrl = 'https://lms.providusbank.com/login';
+            }
 
             //send mail to user
             $msg = Emailcontent::getContent('new-subscription');
@@ -658,6 +665,10 @@ class CompanyController extends Controller
 
                 $url = 'http://' . $company->domain . '.' .config('app.domain');
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                if ($company->domain == "providusacademy") {
+                    $url = 'https://lms.providusbank.com';
+                    $loginUrl = 'https://lms.providusbank.com/login';
+                }
 
                 $msg = Emailcontent::getContent('welcome-staff');
                 $msg = str_replace('{{name}}', $user_name, $msg);
@@ -753,6 +764,9 @@ class CompanyController extends Controller
                                         $user_name =  $user->firstname.' '.$user->lastname;
                                         $url = 'http://' . $company->domain . '.' .config('app.domain');
                                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                                        if ($company->domain == "providusacademy") {
+                                            $loginUrl = 'https://lms.providusbank.com/login';
+                                        }
 
                                         $msg = $mail_template;
                                         $msg = str_replace('{{name}}', $user_name, $msg);

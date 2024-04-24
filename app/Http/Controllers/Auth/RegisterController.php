@@ -223,6 +223,9 @@ class RegisterController extends Controller
             $user_name =  $data['name'];
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+            if ($company->domain == "providusacademy") {
+                $loginUrl = 'https://lms.providusbank.com/login';
+            }
 
 
             $msg = Emailcontent::getContent('welcome-email');

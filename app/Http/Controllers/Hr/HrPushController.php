@@ -191,6 +191,10 @@ class HrPushController extends Controller
 
                 $url = 'https://' . $company->domain . '.' .config('app.domain');
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                if ($company->domain == "providusacademy") {
+                    $url = 'https://lms.providusbank.com';
+                    $loginUrl = 'https://lms.providusbank.com/login';
+                }
 
 
                 $msg = Emailcontent::getContent('welcome-staff');

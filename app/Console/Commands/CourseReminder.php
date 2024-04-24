@@ -95,6 +95,9 @@ class CourseReminder extends Command
                     $user = $item->user;
 
                     $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                    if ($company->domain == "providusacademy") {
+                        $loginUrl = 'https://lms.providusbank.com/login';
+                    }
                     //send mail
                     $msg = Emailcontent::getContent('course-reminder');
                     $msg = str_replace('{{courseName}}', $course->name, $msg);
