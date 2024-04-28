@@ -42,7 +42,7 @@ class ResetPasswordController extends Controller
 
         $view = "auth.resetpass";
 
-        if ($request->getHost() == "armacademy.davtonlms.com") {
+        if ($request->getHost() == "lms.armacademy.com.ng") {
             $company = Company::where('domain', "armacademy")->first();
             if(!is_object($company)){
                 return redirect(config('app.url'))->with('error','Company not found');
