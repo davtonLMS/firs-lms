@@ -106,6 +106,22 @@ class LoginController extends Controller
             return view($view)->with($data);
         }
 
+        if ($request->getHost() == "lms.armacademy.com.ng") {
+
+
+
+            $company = Company::where('domain', "armacademy")->first();
+            if(!is_object($company)){
+                return redirect(config('app.url'))->with('error','Company not found');
+            }
+
+            $data['company'] = $company;
+
+            $view = 'auth.company.login_armacademy';
+
+            return view($view)->with($data);
+        }
+
 
         if(count($domain_array) > 2){
             //sub-domain detected
