@@ -264,7 +264,7 @@ class LoginController extends Controller
                             $url = 'http://' . $request->getHost();
                         } elseif ($request->getHost() == "lms.armacademy.com.ng") {
                             $url = 'https://' . $request->getHost();
-                            dd($url);
+
                         } else {
                             $url = 'http://' . $company->domain . '.' . config('app.domain');
                         }
@@ -284,11 +284,12 @@ class LoginController extends Controller
 
 
                         if($role->slug == 'staff'){
-                             return Redirect::to($url . '/sf/dashboard');
+                            $url = $url . '/sf/dashboard';
                         } elseif ($role->slug == 'hr'){
                             $url = $url . '/hr/dashboard';
-
                         }
+
+                        dd($url);
                         return Redirect::to($url);
 
                     }
