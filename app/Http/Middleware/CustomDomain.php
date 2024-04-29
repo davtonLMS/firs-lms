@@ -44,6 +44,19 @@ class CustomDomain
                 $request->merge(['company' => false]);
             }
 
+        } elseif ($domain == "lms.armacademy.com.ng") {
+            $tenant = Company::where('domain', 'armacademy')->first();
+
+//            log($tenant);
+
+            if (is_object($tenant)) {
+                $request->merge([
+                    'company' => true, 'subscription' => $tenant->currentSubscription(), 'tenant' => $tenant
+                ]);
+            } else {
+                $request->merge(['company' => false]);
+            }
+
         } else {
 
             if ($sub != 'admin') {

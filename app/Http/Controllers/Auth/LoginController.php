@@ -174,27 +174,19 @@ class LoginController extends Controller
 
             //check if user exists
             $userExist = User::where("email",$request->input('email'))->first();
-
             if(is_object($userExist)){
-                //user exists on db, login normally
-//                $emailExist = User::where('email',$request->input('email'))->first();
                 $login = $this->attemptLogin($request);
                 if($login) {
                     $user = User::find(Auth::id());
                 }
 
-
             } else {
-
                 return redirect('login')->with('error',"Unable to login");
             }
-
-
 
         } else {
 
             $emailExist = User::where('email',$request->input('email'))->first();
-
             if(!is_object($emailExist)){
                 $this->guard()->logout();
                 $request->session()->invalidate();
@@ -203,8 +195,7 @@ class LoginController extends Controller
 
             $login = $this->attemptLogin($request);
             if($login) {
-//            Auth::login($emailExist);
-            $user = User::find(Auth::id());
+                $user = User::find(Auth::id());
             }
 
         }

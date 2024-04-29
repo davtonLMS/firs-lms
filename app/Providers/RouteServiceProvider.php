@@ -52,11 +52,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
         $this->mapTenantRoutes();
-//        $this->mapProvidusRoutes();
         $this->mapWebRoutes();
-//        $this->mapAuthsRoutes();
-
-//        $this->mapTenantRoutes();
 
 
     }
@@ -72,17 +68,9 @@ class RouteServiceProvider extends ServiceProvider
     {
         Route::middleware(['web'])
             ->namespace($this->namespace)
-//            ->name('tenant.')
             ->group(base_path('routes/web.php'));
     }
 
-//    protected function mapAuthsRoutes()
-//    {
-//        Route::middleware(['web', 'domain'])
-//            ->namespace($this->namespace)
-//            ->name('tenant.')
-//            ->group(base_path('routes/auths.php'));
-//    }
 
     /**
      * Define the "api" routes for the application.
@@ -126,12 +114,6 @@ class RouteServiceProvider extends ServiceProvider
             ->namespace("$this->namespace")
             ->name('tenant.')
             ->group(base_path('routes/company.php'));
-
-//        Route::prefix('{slug}.' . config('app.domain'))
-//            ->middleware(['web', 'auth', 'domain'])
-//            ->namespace("$this->namespace")
-//            ->name('tenant.')
-//            ->group(base_path('routes/company.php'));
 
     }
 
