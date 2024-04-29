@@ -289,7 +289,6 @@ class LoginController extends Controller
                             $url = $url . '/hr/dashboard';
                         }
 
-                        dd($url);
                         return Redirect::to($url);
 
                     }
