@@ -90,21 +90,21 @@ class LoginController extends Controller
         }
 
 
-        if ($request->getHost() == "armacademy.davtonlms.com") {
-
-
-
-            $company = Company::where('domain', "armacademy")->first();
-            if(!is_object($company)){
-                return redirect(config('app.url'))->with('error','Company not found');
-            }
-
-            $data['company'] = $company;
-
-            $view = 'auth.company.login_armacademy';
-
-            return view($view)->with($data);
-        }
+//        if ($request->getHost() == "armacademy.davtonlms.com") {
+//
+//
+//
+//            $company = Company::where('domain', "armacademy")->first();
+//            if(!is_object($company)){
+//                return redirect(config('app.url'))->with('error','Company not found');
+//            }
+//
+//            $data['company'] = $company;
+//
+//            $view = 'auth.company.login_armacademy';
+//
+//            return view($view)->with($data);
+//        }
 
         if ($request->getHost() == "lms.armacademy.com.ng") {
 
@@ -212,7 +212,6 @@ class LoginController extends Controller
 
 
         if($login) {
-//            if(1==1) {
 
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
@@ -261,10 +260,10 @@ class LoginController extends Controller
 
                         if ($request->getHost() == "lms.fcmb.com") {
                             $url = 'http://' . $request->getHost();
-                        }
-
-                        if ($request->getHost() == "lms.providusbank.com") {
+                        } elseif ($request->getHost() == "lms.providusbank.com") {
                             $url = 'http://' . $request->getHost();
+                        } elseif ($request->getHost() == "lms.armacademy.com.ng") {
+                            $url = 'https://' . $request->getHost();
                         } else {
                             $url = 'http://' . $company->domain . '.' . config('app.domain');
                         }
