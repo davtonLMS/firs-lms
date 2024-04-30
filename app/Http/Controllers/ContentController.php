@@ -73,11 +73,6 @@ class ContentController extends Controller
 //            if ($request->getHost() == "providusacademy.davtonlms.com") {
 //                return redirect("/login");
 //            }
-//
-//            if ($request->getHost() == "armacademy.davtonlms.com") {
-//                return redirect("/login");
-//            }
-
 
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();

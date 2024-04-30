@@ -153,7 +153,7 @@ class RegisterController extends Controller
 
         $company_name = $data['company_name'];
         $names = explode(" ", $data['company_name']);
-//        if arra$names
+
 
         $bannedName = array("gmail.com", "yahoo.com", "outlook.com", "hotmail.com");
         if (in_array($names[1], $bannedName)) {
@@ -226,6 +226,9 @@ class RegisterController extends Controller
             if ($company->domain == "providusacademy") {
                 $loginUrl = 'https://lms.providusbank.com/login';
             }
+            if ($company->domain == "armacademy") {
+                $loginUrl = 'https://lms.armacademy.com.ng/login';
+            }
 
 
             $msg = Emailcontent::getContent('welcome-email');
@@ -286,7 +289,6 @@ class RegisterController extends Controller
 
 
             return back()->with('error',$error_msg)->withInput();
-//            return back()->withErrors($validate->errors())->withInput();
         }
 
 
