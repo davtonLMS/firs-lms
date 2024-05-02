@@ -273,6 +273,11 @@ class HrStaffController extends Controller
                     $loginUrl = 'https://lms.providusbank.com/login';
                 }
 
+                if($company->domain == "armacademy") {
+                    $url = 'https://lms.armacademy.com';
+                    $loginUrl = 'https://lms.armacademy.com.ng/login';
+                }
+
 
                 $msg = Emailcontent::getContent('welcome-staff');
                 $msg = str_replace('{{name}}', $user_name, $msg);
