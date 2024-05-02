@@ -261,6 +261,9 @@ class HrStaffController extends Controller
                 if($company->domain == "providusacademy") {
                     $mail->subject = "Welcome to PRODEMY";
                 }
+                if($company->domain == "armacademy") {
+                    $mail->subject = "Welcome to ARM Academy";
+                }
                 $mail->to = $email;
                 $mail->company_id = $company->id;
                 $user_name =  $user->firstname.' '.$user->lastname;
