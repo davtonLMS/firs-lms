@@ -130,14 +130,16 @@
 //                                            $modalCallUpClass = 'getCalendarForAssignmentModal';
                                             $title = "Re-assign";
                                             $hexValue = "#FFC200";
-                                            $fullLink = "<a style='color:".$hexValue."'  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
+                                            $styleColor = `style='color:"#FFC200"'`;
+                                            $fullLink = "<a $styleColor  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
+//                                            $fullLink = "<a style='color:".$hexValue."'  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
                                         } else {
                                             $url = url('hr/unassign/course_user/'.$item['id']);
                                             $title = "Un-assign";
                                             $hexValue = "";
 //                                            $modalCallUp = "";
 //                                            $modalCallUpClass = "";
-                                            $areYouSure = "return confirm('Are you sure!')";
+                                            $areYouSure = 'return confirm("Are you sure!")';
                                             $fullLink = "<a href='".$url."' onclick='".$areYouSure."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Un-assign</a>";
 
                                         }
