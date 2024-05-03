@@ -152,7 +152,13 @@ class RegisterController extends Controller
     {
 
         $company_name = $data['company_name'];
-        $names = explode(" ", $data['company_name']);
+        $names = explode("@", $data['email']);
+
+        if (count($names) == 1) {
+            $msg = "Valid email required!";
+            session(['error'=>$msg]);
+            return back();
+        }
 
 
         $bannedName = array("gmail.com", "yahoo.com", "outlook.com", "hotmail.com");
