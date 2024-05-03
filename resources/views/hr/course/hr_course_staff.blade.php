@@ -131,7 +131,7 @@
                                             $title = "Re-assign";
                                             $hexValue = "#FFC200";
                                             $styleColor = `style='color:"#FFC200"'`;
-                                            $fullLink = "<a ".$styleColor."  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
+                                            $fullLink = "<a ".$styleColor."    href='".$url."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
 //                                            $fullLink = "<a style='color:".$hexValue."'  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
                                         } else {
                                             $url = url('hr/unassign/course_user/'.$item['id']);
