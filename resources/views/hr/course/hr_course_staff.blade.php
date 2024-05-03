@@ -123,26 +123,27 @@
                                         //get number of days between assigned date and today
                                         $daysElapsed = days_between($start_date, $today);
 
-//                                        if(is_object($item['duration']))
-//                                        {
-                                            if($incomplete_status_id == $item['status_id'])
-                                            {
-                                                $url = url('hr/reassign/course_user/'.$item['id']);
-                                                $modalCallUp = 'data-toggle="modal"';
-                                                $modalCallUpClass = 'getCalendarForAssignmentModal';
-                                                $title = "Re-assign";
-                                                $hexValue = "#FFC200";
-                                            } else {
-                                                $url = url('hr/unassign/course_user/'.$item['id']);
-                                                $title = "Un-assign";
-                                                $hexValue = "";
-                                                $modalCallUp = "";
-                                                $modalCallUpClass = "";
-                                            }
-//                                        }
+                                        if($incomplete_status_id == $item['status_id'])
+                                        {
+                                            $url = url('hr/reassign/course_user/'.$item['id']);
+                                            $modalCallUp = 'data-toggle="modal"';
+                                            $modalCallUpClass = 'getCalendarForAssignmentModal';
+                                            $title = "Re-assign";
+                                            $hexValue = "#FFC200";
+                                            $fullLink = ' <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>'
+                                        } else {
+                                            $url = url('hr/unassign/course_user/'.$item['id']);
+                                            $title = "Un-assign";
+                                            $hexValue = "";
+                                            $modalCallUp = "";
+                                            $modalCallUpClass = "";
+                                            $fullLink = ' <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>'
+                                        }
+
+                                        echo $fullLink;
                                         ?>
 
-                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
+{{--                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>--}}
                                     </td>
                                 </tr>
                             @endfor
