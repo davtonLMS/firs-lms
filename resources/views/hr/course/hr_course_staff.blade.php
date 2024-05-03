@@ -130,24 +130,25 @@
 //                                            $modalCallUpClass = 'getCalendarForAssignmentModal';
                                             $title = "Re-assign";
                                             $hexValue = "#FFC200";
-                                            $styleColor = `style='color:"#FFC200"'`;
-                                            $fullLink = "<a ".$styleColor." target='_blank'   href='".$url."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
+                                            $styleColor = `target='_blank'`;
+//                                            $fullLink = "<a ".$styleColor." target='_blank'   href='".$url."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
 //                                            $fullLink = "<a style='color:".$hexValue."'  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
                                         } else {
                                             $url = url('hr/unassign/course_user/'.$item['id']);
                                             $title = "Un-assign";
                                             $hexValue = "";
+                                            $styleColor = "";
 //                                            $modalCallUp = "";
 //                                            $modalCallUpClass = "";
-                                            $areYouSure = 'return confirm("Are you sure!")';
-                                            $fullLink = "<a href='".$url."' onclick='".$areYouSure."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Un-assign</a>";
+//                                            $areYouSure = 'return confirm("Are you sure!")';
+//                                            $fullLink = "<a href='".$url."' onclick='".$areYouSure."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Un-assign</a>";
 
                                         }
 
-                                        echo $fullLink;
+//                                        echo $fullLink;
                                         ?>
 
-{{--                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>--}}
+                                        <a style="color: {{ $hexValue }}" {{ $styleColor }} href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
                                     </td>
                                 </tr>
                             @endfor
