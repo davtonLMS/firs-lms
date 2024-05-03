@@ -201,7 +201,7 @@
         <div class="modal-dialog modal-dialog-centered" role="document">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
+                    <h6 class="modal-title text-center mx-auto">Re-assign Course</h6>
                     <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
                             <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
                         </span> </button>
@@ -220,14 +220,14 @@
                                     <div class="form-group row">
                                         <div class="form-group col-lg-12">
                                             <p class="weight-semi-bold">Start Date and Time</p>
-                                            <input name="start" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime(@$courseDuration->start)) }}" data-zdp_readonly_element="false">
+                                            <input name="start" type="text" id="startDateTimePicker" class="form-control datepicker" value="" data-zdp_readonly_element="false">
                                         </div>
                                     </div>
 
                                     <div class="form-group row">
                                         <div class="form-group col-lg-12">
                                             <p class="weight-semi-bold">End Date and Time</p>
-                                            <input name="end" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime(@$courseDuration->end)) }}" data-zdp_readonly_element="false">
+                                            <input name="end" type="text" class="form-control datepicker" id="endDateTimePicker" value="" data-zdp_readonly_element="false">
                                         </div>
                                     </div>
                                 </div>
