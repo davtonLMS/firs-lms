@@ -130,14 +130,17 @@
                                             $modalCallUpClass = 'getCalendarForAssignmentModal';
                                             $title = "Re-assign";
                                             $hexValue = "#FFC200";
-                                            $fullLink = ' <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>'
+                                            $fullLink = "<a style='color:"+ $hexValue + "'  data-url='"+$url+"' class='"+ $modalCallUpClass +"' btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>"+ $title +"</a>";
                                         } else {
                                             $url = url('hr/unassign/course_user/'.$item['id']);
                                             $title = "Un-assign";
                                             $hexValue = "";
                                             $modalCallUp = "";
                                             $modalCallUpClass = "";
-                                            $fullLink = ' <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>'
+                                            $areYouSure = "return confirm('Are you sure!')";
+//                                            $fullLink = ' <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick='"+$areYouSure+"' data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>'
+                                            $fullLink = "<a style='color:"+ $hexValue + "' href='"+ $url +"' onclick='"+$areYouSure+"' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>"+ $title +"</a>";
+
                                         }
 
                                         echo $fullLink;
