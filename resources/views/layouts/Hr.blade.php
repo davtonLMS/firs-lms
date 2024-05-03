@@ -45,7 +45,7 @@
         #nav-home-tab.active {
             border-radius: 0px;
         }
-
+        .datepicker{ z-index:99999 !important; }
     </style>
 
     @if(isset($course_staff) && $course_staff =='yes')
@@ -79,11 +79,7 @@
 
 <body class="dashboard-body">
 <!-- 2. AddChat widget -->
-<div id="addchat_app"
-     data-baseurl="<?= url('') ?>"
-     data-csrfname="<?= 'X-CSRF-Token' ?>"
-     data-csrftoken="<?= csrf_token() ?>"
-></div>
+<div id="addchat_app" data-baseurl="<?= url('') ?>" data-csrfname="<?= 'X-CSRF-Token' ?>" data-csrftoken="<?= csrf_token() ?>"></div>
 
 <div class="top_nav">
     <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
