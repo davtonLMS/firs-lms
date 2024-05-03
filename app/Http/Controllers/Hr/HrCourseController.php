@@ -2058,10 +2058,12 @@ class HrCourseController extends Controller
     {
         try {
 
-            $timestamp = strtotime($request->start);
-            $new_date_format = date('Y-m-d H:i:s', $timestamp);
+            $startDateTimestamp = strtotime($request->start);
+            $startDateFormat = date('Y-m-d H:i:s', $startDateTimestamp);
 
-            dd($new_date_format);
+            $endDateTimestamp = strtotime($request->end);
+            $endDateFormat = date('Y-m-d H:i:s', $endDateTimestamp);
+
 
             $this->data['company'] = $company = $request->tenant;
 
@@ -2073,12 +2075,21 @@ class HrCourseController extends Controller
             }
 
             //check if duration has been set for course
-            $duration = Course_duration::find($oldCourseUser->course_duration_id);
+//            $duration = Course_duration::find($oldCourseUser->course_duration_id);
+//
+//            if(!is_object($duration))
+//            {
+//                return back()->with('error','Please set a duration for this course, before assigning');
+//            }
 
-            if(!is_object($duration))
-            {
-                return back()->with('error','Please set a duration for this course, before assigning');
-            }
+            $courseDuration = new Course_duration();
+
+            $courseDuration->company_id = $company->id;
+            $courseDuration->course_id = $oldCourseUser->course_id;
+            $courseDuration->start = $startDateFormat;
+            $courseDuration->end = $endDateFormat;
+            $courseDuration->save();
+
 
             do {
                 $reference = "cus".$oldCourseUser->course_id.time();
@@ -2094,15 +2105,15 @@ class HrCourseController extends Controller
             $course_user->company_id = $oldCourseUser->company_id;
             $course_user->status_id = Status::getId('not-started');
             $course_user->course_mode_id = CourseMode::getId('assigned');
-            $course_user->course_duration_id = $duration->id;
+            $course_user->course_duration_id = $courseDuration->id;
             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
             $course_user->department_id = $oldCourseUser->department_id;
             $course_user->save();
 
             $course_assign = new CourseAssignHistory();
-            $startDate = date('Y-m-d H:i:s',strtotime($duration->start));
-            $endDate = date('Y-m-d H:i:s',strtotime($duration->end));
-            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$duration->id,1,$startDate,$endDate,'Re-Assign Staff',$reference);
+            $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
+            $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
+            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$courseDuration->id,1,$startDate,$endDate,'Re-Assign Staff',$reference);
 
 
 
@@ -2116,11 +2127,11 @@ class HrCourseController extends Controller
 
                 $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
 
-                $courseDuration = Course_duration::find($oldCourseUser->course_duration_id);
-
-                if(!is_object($courseDuration)){
-                    return back()->with('error','existing course Duration not found');
-                }
+//                $courseDuration = Course_duration::find($oldCourseUser->course_duration_id);
+//
+//                if(!is_object($courseDuration)){
+//                    return back()->with('error','existing course Duration not found');
+//                }
 
 
                 //send email
@@ -2133,8 +2144,8 @@ class HrCourseController extends Controller
                 $user_name =  $staff->firstname.' '.$staff->lastname;
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                if ($company->domain == "providusacademy") {
-                    $loginUrl = 'https://lms.providusbank.com/login';
+                if ($company->url != "") {
+                    $loginUrl = $company->url.'/login';
                 }
 
                 $duration = days_between($courseDuration->start, $courseDuration->end);
