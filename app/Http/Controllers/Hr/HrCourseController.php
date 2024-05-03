@@ -2058,6 +2058,11 @@ class HrCourseController extends Controller
     {
         try {
 
+            $timestamp = strtotime($request->start);
+            $new_date_format = date('Y-m-d H:i:s', $timestamp);
+
+            dd($new_date_format);
+
             $this->data['company'] = $company = $request->tenant;
 
             $oldCourseUser = Course_user::find($course_user_id);
