@@ -2001,8 +2001,8 @@ class HrCourseController extends Controller
                 $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                if ($company->domain == "providusacademy") {
-                    $loginUrl = 'https://lms.providusbank.com/login';
+                if ($company->url != "") {
+                    $loginUrl = $company->url.'/login';
                 }
 
 
@@ -2404,8 +2404,8 @@ class HrCourseController extends Controller
 
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
                 $hrName = $hr->firstname.' '.$hr->lastname;
-                if ($company->domain == "providusacademy") {
-                    $loginUrl = 'https://lms.providusbank.com/login';
+                if ($company->url != "") {
+                    $loginUrl = $company->url.'/login';
                 }
 
                 //send email
@@ -2601,8 +2601,8 @@ class HrCourseController extends Controller
                             $level_course->save();
 
                             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                            if ($company->domain == "providusacademy") {
-                                $loginUrl = 'https://lms.providusbank.com/login';
+                            if ($company->url != "") {
+                                $loginUrl = $company->url.'/login';
                             }
 
 
@@ -2751,8 +2751,8 @@ class HrCourseController extends Controller
             $group_staff->save();
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            if ($company->domain == "providusacademy") {
-                $loginUrl = 'https://lms.providusbank.com/login';
+            if ($company->url != "") {
+                $loginUrl = $company->url.'/login';
             }
 
 

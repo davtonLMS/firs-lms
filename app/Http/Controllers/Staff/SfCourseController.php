@@ -414,10 +414,13 @@ class SfCourseController extends Controller
 
             $user_id = Auth::id();
 
-            if($company->domain == "providusacademy") {
-                $baseDomain = 'https://lms.providusbank.com/';
-            } else {
+//            if($company->domain == "providusacademy") {
+//                $baseDomain = 'https://lms.providusbank.com/';
+//            } else {
                 $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+//            }
+            if ($company->url != "") {
+                $baseDomain = $company->url;
             }
 
 
@@ -2207,8 +2210,8 @@ class SfCourseController extends Controller
             $course_request->save();
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            if ($company->domain == "providusacademy") {
-                $loginUrl = 'https://lms.providusbank.com/login';
+            if ($company->url != "") {
+                $loginUrl = $company->url.'/login';
             }
 
 

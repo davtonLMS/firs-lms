@@ -797,8 +797,8 @@ class PayController
             if(is_object($company))
             {
              $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                if ($company->domain == "providusacademy") {
-                    $loginUrl = 'https://lms.providusbank.com/login';
+                if ($company->url != "") {
+                    $loginUrl = $company->url.'/login';
                 }
 
             } else {

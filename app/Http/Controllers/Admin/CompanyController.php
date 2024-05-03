@@ -155,9 +155,9 @@ class CompanyController extends Controller
 
                         $full_domain = 'https://' . $domain . '.' . config('app.domain');
                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                        if ($company->domain == "providusacademy") {
-                            $full_domain = 'https://lms.providusbank.com';
-                            $loginUrl = 'https://lms.providusbank.com/login';
+                        if ($company->url != "") {
+                            $full_domain = $company->url;
+                            $loginUrl = $company->url.'/login';
                         }
 
                         $msg = Emailcontent::getContent('welcome-hr');
@@ -315,8 +315,8 @@ class CompanyController extends Controller
             $transaction->save();
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            if ($company->domain == "providusacademy") {
-                $loginUrl = 'https://lms.providusbank.com/login';
+            if ($company->url != "") {
+                $loginUrl = $company->url.'/login';
             }
 
             //send mail to user
@@ -665,9 +665,9 @@ class CompanyController extends Controller
 
                 $url = 'http://' . $company->domain . '.' .config('app.domain');
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                if ($company->domain == "providusacademy") {
-                    $url = 'https://lms.providusbank.com';
-                    $loginUrl = 'https://lms.providusbank.com/login';
+                if ($company->url != "") {
+                    $url = $company->url;
+                    $loginUrl = $company->url.'/login';
                 }
 
                 $msg = Emailcontent::getContent('welcome-staff');
@@ -764,8 +764,9 @@ class CompanyController extends Controller
                                         $user_name =  $user->firstname.' '.$user->lastname;
                                         $url = 'http://' . $company->domain . '.' .config('app.domain');
                                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                                        if ($company->domain == "providusacademy") {
-                                            $loginUrl = 'https://lms.providusbank.com/login';
+                                        if ($company->url != "") {
+                                            $url = $company->url;
+                                            $loginUrl = $company->url.'/login';
                                         }
 
                                         $msg = $mail_template;

@@ -95,8 +95,8 @@ class AssignCourseToGroup implements ShouldQueue
             $mail->email_notification_id = $email_notification_id;
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            if ($company->domain == "providusacademy") {
-                $loginUrl = 'https://lms.providusbank.com/login';
+            if ($company->url != "") {
+                $loginUrl = $company->url.'/login';
             }
 
 

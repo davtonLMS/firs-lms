@@ -130,9 +130,9 @@ class SetInvoice extends Command
                     PDF::loadFile($url)->save($file_name);
 
 
-                        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                    if ($company->domain == "providusacademy") {
-                        $loginUrl = 'https://lms.providusbank.com/login';
+                    $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                    if ($company->url != "") {
+                        $loginUrl = $company->url.'/login';
                     }
 
 

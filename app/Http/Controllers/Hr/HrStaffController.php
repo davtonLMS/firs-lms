@@ -270,15 +270,9 @@ class HrStaffController extends Controller
 
                 $url = 'https://' . $company->domain . '.' .config('app.domain');
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-
-                if($company->domain == "providusacademy") {
-                    $url = 'https://lms.providusbank.com';
-                    $loginUrl = 'https://lms.providusbank.com/login';
-                }
-
-                if($company->domain == "armacademy") {
-                    $url = 'https://lms.armacademy.com';
-                    $loginUrl = 'https://lms.armacademy.com.ng/login';
+                if ($company->url != "") {
+                    $url = $company->url;
+                    $loginUrl = $company->url.'/login';
                 }
 
 
