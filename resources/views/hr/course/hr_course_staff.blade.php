@@ -131,7 +131,7 @@
                                             $title = "Re-assign";
                                             $hexValue = "#FFC200";
                                             $styleColor = `style='color:"#FFC200"'`;
-                                            $fullLink = "<a $styleColor  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
+                                            $fullLink = "<a ".$styleColor."  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
 //                                            $fullLink = "<a style='color:".$hexValue."'  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
                                         } else {
                                             $url = url('hr/unassign/course_user/'.$item['id']);
@@ -207,7 +207,7 @@
                         </span> </button>
                 </div>
                 <div class="modal-body">
-                    <form action="" method="post" >
+                    <form action="" method="post" id="getCalendarForAssignmentForm" >
                         @csrf
                         <div class="form-row">
                             <div class="col-lg-12 my-2">

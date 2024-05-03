@@ -507,9 +507,9 @@
 
 
             $('.getCalendarForAssignmentModal').click(function() {
+                console.log("getCalendarForAssignmentModal works");
 
-                var url = $(this).attr("data-url");
-                $("#getCalendarForAssignment").attr("action", url); //Will set it
+                $("#getCalendarForAssignmentForm").attr("action", $(this).attr("data-url")); //Will set it
 
 
                 $('#getCalendarForAssignment').modal('show');
