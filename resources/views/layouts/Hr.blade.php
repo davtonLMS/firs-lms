@@ -505,17 +505,6 @@
                 $('#assign_course_to_staff_group').modal('show');
             });
 
-
-            $('.getCalendarForAssignmentModal').click(function() {
-                console.log("getCalendarForAssignmentModal works");
-
-                $("#getCalendarForAssignmentForm").attr("action", $(this).attr("data-url")); //Will set it
-
-
-                $('#getCalendarForAssignment').modal('show');
-            });
-
-
         });
     </script>
     <script>
@@ -732,7 +721,19 @@
                 table.draw();
             });
 
+
+            $('.getCalendarForAssignmentModal').click(function() {
+                console.log("getCalendarForAssignmentModal works");
+
+                $("#getCalendarForAssignmentForm").attr("action", $(this).attr("data-url")); //Will set it
+
+
+                $('#getCalendarForAssignment').modal('show');
+            });
+
         });
+
+
     </script>
 @endif
 
