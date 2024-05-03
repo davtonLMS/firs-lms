@@ -413,12 +413,7 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $user_id = Auth::id();
-
-//            if($company->domain == "providusacademy") {
-//                $baseDomain = 'https://lms.providusbank.com/';
-//            } else {
-                $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
-//            }
+            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
             if ($company->url != "") {
                 $baseDomain = $company->url;
             }
