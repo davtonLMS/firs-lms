@@ -136,6 +136,8 @@
                                                 $url = url('hr/unassign/course_user/'.$item['id']);
                                                 $title = "Un-assign";
                                                 $hexValue = "";
+                                                $modalCallUp = "";
+                                                $modalCallUpClass = "";
                                             }
 //                                        }
                                         ?>
