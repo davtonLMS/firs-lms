@@ -220,14 +220,14 @@
                                     <div class="form-group row">
                                         <div class="form-group col-lg-12">
                                             <p class="weight-semi-bold">Start Date and Time</p>
-                                            <input name="start" type="text" id="startDateTimePicker" class="form-control datepicker" value="" data-zdp_readonly_element="false">
+                                            <input name="start" type="datetime-local" id="startDateTimePicker" class="form-control datepicker" value="" data-zdp_readonly_element="false">
                                         </div>
                                     </div>
 
                                     <div class="form-group row">
                                         <div class="form-group col-lg-12">
                                             <p class="weight-semi-bold">End Date and Time</p>
-                                            <input name="end" type="text" class="form-control datepicker" id="endDateTimePicker" value="" data-zdp_readonly_element="false">
+                                            <input name="end" type="datetime-local" class="form-control datepicker" id="endDateTimePicker" value="" data-zdp_readonly_element="false">
                                         </div>
                                     </div>
                                 </div>
