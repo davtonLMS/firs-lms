@@ -2058,119 +2058,113 @@ class HrCourseController extends Controller
     {
         try {
 
-            $startDateTimestamp = strtotime($request->start);
-            $startDateFormat = date('Y-m-d H:i:s', $startDateTimestamp);
-
-            $endDateTimestamp = strtotime($request->end);
-            $endDateFormat = date('Y-m-d H:i:s', $endDateTimestamp);
+            $this->data['url'] = "/hr/reassign/course_user/".$course_user_id;
 
 
-            $this->data['company'] = $company = $request->tenant;
+            if(isset($_POST) && !empty($_POST)){
 
-            $oldCourseUser = Course_user::find($course_user_id);
+                $startDateTimestamp = strtotime($request->start);
+                $startDateFormat = date('Y-m-d H:i:s', $startDateTimestamp);
 
-            if(!is_object($oldCourseUser))
-            {
-                return back()->with('error','invalid record');
-            }
-
-            //check if duration has been set for course
-//            $duration = Course_duration::find($oldCourseUser->course_duration_id);
-//
-//            if(!is_object($duration))
-//            {
-//                return back()->with('error','Please set a duration for this course, before assigning');
-//            }
-
-            $courseDuration = new Course_duration();
-
-            $courseDuration->company_id = $company->id;
-            $courseDuration->course_id = $oldCourseUser->course_id;
-            $courseDuration->start = $startDateFormat;
-            $courseDuration->end = $endDateFormat;
-            $courseDuration->save();
+                $endDateTimestamp = strtotime($request->end);
+                $endDateFormat = date('Y-m-d H:i:s', $endDateTimestamp);
 
 
-            do {
-                $reference = "cus".$oldCourseUser->course_id.time();
-                $is_exist = Course_user::where('reference', $reference)->first();
-            } while(!is_null($is_exist));
+                $this->data['company'] = $company = $request->tenant;
 
+                $oldCourseUser = Course_user::find($course_user_id);
 
-            $course_user = new Course_user();
-            $course_user->user_id = $oldCourseUser->user_id;
-            $course_user->course_id = $oldCourseUser->course_id;
-            $course_user->reference = $reference;
-            $course_user->assigned_date = date('Y-m-d');
-            $course_user->company_id = $oldCourseUser->company_id;
-            $course_user->status_id = Status::getId('not-started');
-            $course_user->course_mode_id = CourseMode::getId('assigned');
-            $course_user->course_duration_id = $courseDuration->id;
-            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-            $course_user->department_id = $oldCourseUser->department_id;
-            $course_user->save();
-
-            $course_assign = new CourseAssignHistory();
-            $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
-            $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-            $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$courseDuration->id,1,$startDate,$endDate,'Re-Assign Staff',$reference);
-
-
-
-            $email_notification = Email_notification::getId('assign-course');
-            $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
-
-
-            $staff = $oldCourseUser->user;
-            $course = $oldCourseUser->course;
-            if($course_user && is_object($staff) && is_object($course)){
-
-                $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
-
-//                $courseDuration = Course_duration::find($oldCourseUser->course_duration_id);
-//
-//                if(!is_object($courseDuration)){
-//                    return back()->with('error','existing course Duration not found');
-//                }
-
-
-                //send email
-                $mail = new Mail;
-                $mail->subject = 'Course Re-Assignment';
-                $mail->to = $staff->email;
-                $mail->user_id = $staff->id;
-                $mail->company_id = $company->id;
-                $mail->email_notification_id = $email_notification_id;
-                $user_name =  $staff->firstname.' '.$staff->lastname;
-
-                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                if ($company->url != "") {
-                    $loginUrl = $company->url.'/login';
+                if(!is_object($oldCourseUser))
+                {
+                    return back()->with('error','invalid record');
                 }
 
-                $duration = days_between($courseDuration->start, $courseDuration->end);
-                $daysLeft =  $duration. " day(s)";
+                $courseDuration = new Course_duration();
 
-                $msg = Emailcontent::getContent('add-course');
-                $msg = str_replace('{{course}}', $course->name, $msg);
-                $msg = str_replace('{{name}}', $user_name, $msg);
-                $msg = str_replace('{{login}}', $loginUrl, $msg);
-                $msg = str_replace('{{duration}}', $daysLeft, $msg);
-                $msg = str_replace('{{hrName}}', $hrName, $msg);
-                $msg = str_replace('{{companyName}}', $company->name, $msg);
-                $mail->template = 'company';
-                $mail->content = $msg;
-                $mail->save();
+                $courseDuration->company_id = $company->id;
+                $courseDuration->course_id = $oldCourseUser->course_id;
+                $courseDuration->start = $startDateFormat;
+                $courseDuration->end = $endDateFormat;
+                $courseDuration->save();
 
-                SendEmail::dispatch($mail);
+
+                do {
+                    $reference = "cus".$oldCourseUser->course_id.time();
+                    $is_exist = Course_user::where('reference', $reference)->first();
+                } while(!is_null($is_exist));
+
+
+                $course_user = new Course_user();
+                $course_user->user_id = $oldCourseUser->user_id;
+                $course_user->course_id = $oldCourseUser->course_id;
+                $course_user->reference = $reference;
+                $course_user->assigned_date = date('Y-m-d');
+                $course_user->company_id = $oldCourseUser->company_id;
+                $course_user->status_id = Status::getId('not-started');
+                $course_user->course_mode_id = CourseMode::getId('assigned');
+                $course_user->course_duration_id = $courseDuration->id;
+                $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                $course_user->department_id = $oldCourseUser->department_id;
+                $course_user->save();
+
+                $course_assign = new CourseAssignHistory();
+                $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
+                $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
+                $course_assign->SaveAssignment($oldCourseUser->course_id,$oldCourseUser->company_id,$courseDuration->id,1,$startDate,$endDate,'Re-Assign Staff',$reference);
+
+
+
+                $email_notification = Email_notification::getId('assign-course');
+                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+
+                $staff = $oldCourseUser->user;
+                $course = $oldCourseUser->course;
+                if($course_user && is_object($staff) && is_object($course)){
+
+                    $hrName = Auth::user()->firstname.' '.Auth::user()->lastname;
+
+                    //send email
+                    $mail = new Mail;
+                    $mail->subject = 'Course Re-Assignment';
+                    $mail->to = $staff->email;
+                    $mail->user_id = $staff->id;
+                    $mail->company_id = $company->id;
+                    $mail->email_notification_id = $email_notification_id;
+                    $user_name =  $staff->firstname.' '.$staff->lastname;
+
+                    $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                    if ($company->url != "") {
+                        $loginUrl = $company->url.'/login';
+                    }
+
+                    $duration = days_between($courseDuration->start, $courseDuration->end);
+                    $daysLeft =  $duration. " day(s)";
+
+                    $msg = Emailcontent::getContent('add-course');
+                    $msg = str_replace('{{course}}', $course->name, $msg);
+                    $msg = str_replace('{{name}}', $user_name, $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                    $msg = str_replace('{{hrName}}', $hrName, $msg);
+                    $msg = str_replace('{{companyName}}', $company->name, $msg);
+                    $mail->template = 'company';
+                    $mail->content = $msg;
+                    $mail->save();
+
+                    SendEmail::dispatch($mail);
+                }
+
+                //update oldcourse_user
+                $oldCourseUser->visible = 1;
+                $oldCourseUser->save();
+
+                return back()->with('success','re-assignment operation successful');
+
             }
 
-            //update oldcourse_user
-            $oldCourseUser->visible = 1;
-            $oldCourseUser->save();
 
-            return back()->with('success','re-assignment operation successful');
-
+            return view('hr.course.set_reassign_duration')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

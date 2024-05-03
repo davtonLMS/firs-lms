@@ -76,7 +76,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/assigncourse/department',  [HrStaffController::class, 'assignCourseToDepartment'])->middleware('check_subscription');
     Route::post('hr/assigncourse/division',  [HrStaffController::class, 'assignCourseToDivision'])->middleware('check_subscription');
     Route::post('hr/assigncourse/subsidiary',  [HrStaffController::class, 'assignCourseToSubsidiary'])->middleware('check_subscription');
-    Route::post('hr/reassign/course_user/{id}',  [HrCourseController::class, 'reAssignStaffCourse']);
+    Route::any('hr/reassign/course_user/{id}',  [HrCourseController::class, 'reAssignStaffCourse']);
     Route::get('hr/unassign/course_user/{id}',  [HrCourseController::class, 'unAssignStaffCourse']);
     Route::post('hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
 
