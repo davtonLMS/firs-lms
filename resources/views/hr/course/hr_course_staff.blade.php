@@ -126,20 +126,19 @@
                                         if($incomplete_status_id == $item['status_id'])
                                         {
                                             $url = url('hr/reassign/course_user/'.$item['id']);
-                                            $modalCallUp = 'data-toggle="modal"';
-                                            $modalCallUpClass = 'getCalendarForAssignmentModal';
+//                                            $modalCallUp = 'data-toggle="modal"';
+//                                            $modalCallUpClass = 'getCalendarForAssignmentModal';
                                             $title = "Re-assign";
                                             $hexValue = "#FFC200";
-                                            $fullLink = "<a style='color:"+ $hexValue + "'  data-url='"+$url+"' class='"+ $modalCallUpClass +"' btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>"+ $title +"</a>";
+                                            $fullLink = "<a style='color:".$hexValue."'  data-toggle='modal'  data-url='".$url."' class='getCalendarForAssignmentModal btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Re-assign</a>";
                                         } else {
                                             $url = url('hr/unassign/course_user/'.$item['id']);
                                             $title = "Un-assign";
                                             $hexValue = "";
-                                            $modalCallUp = "";
-                                            $modalCallUpClass = "";
+//                                            $modalCallUp = "";
+//                                            $modalCallUpClass = "";
                                             $areYouSure = "return confirm('Are you sure!')";
-//                                            $fullLink = ' <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick='"+$areYouSure+"' data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>'
-                                            $fullLink = "<a style='color:"+ $hexValue + "' href='"+ $url +"' onclick='"+$areYouSure+"' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>"+ $title +"</a>";
+                                            $fullLink = "<a href='".$url."' onclick='".$areYouSure."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Un-assign</a>";
 
                                         }
 
