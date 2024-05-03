@@ -506,6 +506,16 @@
             });
 
 
+            $('.getCalendarForAssignmentModal').click(function() {
+
+                var url = $(this).attr("data-url");
+                $("#getCalendarForAssignment").attr("action", url); //Will set it
+
+
+                $('#getCalendarForAssignment').modal('show');
+            });
+
+
         });
     </script>
     <script>

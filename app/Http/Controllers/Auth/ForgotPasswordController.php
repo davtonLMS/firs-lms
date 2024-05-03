@@ -34,12 +34,9 @@ class ForgotPasswordController extends Controller
 
         session(['success'=>'An email has been sent to reset your password!']);
 
-//        if(config('app.env') == 'production')
-//        {
             return $response == Password::RESET_LINK_SENT
                 ? $this->sendResetLinkResponse($request, $response)
                 : $this->sendResetLinkFailedResponse($request, $response);
-//        }
 
     }
 }

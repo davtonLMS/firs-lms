@@ -128,6 +128,8 @@
                                             if($incomplete_status_id == $item['status_id'])
                                             {
                                                 $url = url('hr/reassign/course_user/'.$item['id']);
+                                                $modalCallUp = 'data-toggle="modal"';
+                                                $modalCallUpClass = 'getCalendarForAssignmentModal';
                                                 $title = "Re-assign";
                                                 $hexValue = "#FFC200";
                                             } else {
@@ -136,9 +138,9 @@
                                                 $hexValue = "";
                                             }
 //                                        }
-
                                         ?>
-                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
+
+                                        <a style="color: {{ $hexValue }}" href="{{ $url }}" onclick="return confirm('Are you sure!')" data-url="{{$url}}" data-id="{{ $item['id'] }}" class="{{ $modalCallUpClass }} btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
                                     </td>
                                 </tr>
                             @endfor
@@ -186,5 +188,59 @@
     </div>
     <!-- Assign Staff to Group Modal End -->
 
-    @endsection
+
+    <!-- Assign Course to Staff Modal -->
+    <div class="modal fade" id="getCalendarForAssignment" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
+                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
+                        </span> </button>
+                </div>
+                <div class="modal-body">
+                    <form action="" method="post" >
+                        @csrf
+                        <div class="form-row">
+                            <div class="col-lg-12 my-2">
+                                <div class="px-3 py-2">
+
+{{--                                    <p>Current Start Date: {{ date('Y-m-d', strtotime(@$previous_duration->start)) }}</p>--}}
+{{--                                    <p>Current Start Date: {{ date('Y-m-d', strtotime(@$previous_duration->end)) }}</p>--}}
+
+
+                                    <div class="form-group row">
+                                        <div class="form-group col-lg-12">
+                                            <p class="weight-semi-bold">Start Date and Time</p>
+                                            <input name="start" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime(@$courseDuration->start)) }}" data-zdp_readonly_element="false">
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="form-group col-lg-12">
+                                            <p class="weight-semi-bold">End Date and Time</p>
+                                            <input name="end" type="text" class="form-control datepicker" value="{{ date('Y-m-d', strtotime(@$courseDuration->end)) }}" data-zdp_readonly_element="false">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-row mt-1 text-center">
+                                    <div class="form-group col-lg-8 mx-auto">
+                                        <div class="px-3 py-2">
+                                            <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 md-btn-block my-2">Save</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Assign Course to Staff Modal End -->
+
+
+@endsection
 
