@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Models\Company;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -40,9 +41,16 @@ class CustomResetPasswordNotification extends Notification
      */
     public function toMail($notifiable)
     {
-        dd($notifiable);
+
+        $company = Company::find($notifiable->company_id);
         $address = "noreply@davtonlms.com";
         $name = "DavtonLMS..";
+        if($company->url != "") {
+            $name = $company->name;
+        }
+
+        dd($name);
+
         return (new MailMessage)
                     ->from($address, $name);
 //                    ->line('The introduction to the notification.')
