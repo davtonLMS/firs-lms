@@ -50,10 +50,10 @@ class CustomResetPasswordNotification extends Notification
         }
 
         return (new MailMessage)
-                    ->from($address, $name);
-//                    ->line('The introduction to the notification.')
-//                    ->action('Notification Action', url('/'))
-//                    ->line('Thank you for using our application!');
+                    ->from($address, $name)
+                    ->line('The introduction to the notification.')
+                    ->action('Notification Action', url('/'))
+                    ->line('Thank you for using our application!');
     }
 
     /**
