@@ -44,12 +44,10 @@ class CustomResetPasswordNotification extends Notification
 
         $company = Company::find($notifiable->company_id);
         $address = "noreply@davtonlms.com";
-        $name = "DavtonLMS..";
+        $name = "Davton LMS";
         if($company->url != "") {
             $name = $company->name;
         }
-
-        dd($name);
 
         return (new MailMessage)
                     ->from($address, $name);
