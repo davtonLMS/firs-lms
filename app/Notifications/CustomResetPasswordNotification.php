@@ -17,8 +17,10 @@ class CustomResetPasswordNotification extends Notification
      *
      * @return void
      */
-    public function __construct()
+    var $token = "";
+    public function __construct($token)
     {
+        $this->token = $token;
         //
     }
 
@@ -41,11 +43,11 @@ class CustomResetPasswordNotification extends Notification
      */
     public function toMail($notifiable)
     {
-dd($notifiable);
+//dd($notifiable);
         $company = Company::find($notifiable->company_id);
         $address = "noreply@davtonlms.com";
         $name = "Davton LMS";
-        $append = "password/reset/";
+        $append = "password/reset/".$this->token.$notifiable->email;
         $loginUrl = "https://".$company->domain.".davtonlms.com/".$append;
         if($company->url != "") {
             $name = $company->name;
