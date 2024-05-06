@@ -231,7 +231,7 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
             if ($company->url != ""){
-                $baseDomain = 'https://'.$company->url.'/';
+                $baseDomain = $company->url.'/';
             }
 
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
