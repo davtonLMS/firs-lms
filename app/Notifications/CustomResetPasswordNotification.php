@@ -45,15 +45,22 @@ class CustomResetPasswordNotification extends Notification
         $company = Company::find($notifiable->company_id);
         $address = "noreply@davtonlms.com";
         $name = "Davton LMS";
+        $loginUrl = "https://".$company->domain.".davtonlms.com/login";
         if($company->url != "") {
             $name = $company->name;
+            $loginUrl = $company->url."/login";
         }
 
+        $firstline = "You are receiving this email because we received a password reset request for your account.";
+        $action = "Reset Password";
+        $secondLine = "This password reset link will expire in 60 minutes.
+
+If you did not request a password reset, no further action is required.";
         return (new MailMessage)
                     ->from($address, $name)
-                    ->line('The introduction to the notification.')
-                    ->action('Notification Action', url('/'))
-                    ->line('Thank you for using our application!');
+                    ->line($firstline)
+                    ->action($action, url($loginUrl))
+                    ->line($secondLine);
     }
 
     /**
