@@ -7,6 +7,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\Facades\Config;
 
 class CustomResetPasswordNotification extends Notification
 {
@@ -50,6 +51,7 @@ class CustomResetPasswordNotification extends Notification
         $append = "password/reset/".$this->token."?email=".$notifiable->email;
         $loginUrl = "https://".$company->domain.".davtonlms.com/".$append;
         if($company->url != "") {
+            Config::set('app.name', $company->name." LMS");
             $name = $company->name;
             $loginUrl = $company->url."/".$append;
         }
