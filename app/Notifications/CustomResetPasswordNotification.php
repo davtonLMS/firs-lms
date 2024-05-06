@@ -42,7 +42,7 @@ class CustomResetPasswordNotification extends Notification
     {
         dd($notifiable);
         $address = "noreply@davtonlms.com";
-        $name = "Davton LMS";
+        $name = "DavtonLMS..";
         return (new MailMessage)
                     ->from($address, $name);
 //                    ->line('The introduction to the notification.')
