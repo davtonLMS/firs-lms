@@ -415,7 +415,7 @@ class SfCourseController extends Controller
             $user_id = Auth::id();
             $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
             if ($company->url != "") {
-                $baseDomain = $company->url;
+                $baseDomain = $company->url."/";
             }
 
 
