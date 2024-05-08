@@ -15,6 +15,7 @@ use App\Models\Mail as Mailer;
 
 use App\Mail\GeneralMail;
 
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Mail;
 
 
@@ -53,6 +54,9 @@ class SendEmail implements ShouldQueue
 
         if(is_object($company)) {
             $emaildata['company'] = $company->domain;
+            if ($company->url != ""){
+                Config::set('app.name', $company->name);
+            }
         }
 
         $emaildata['template'] = "emails.default";
