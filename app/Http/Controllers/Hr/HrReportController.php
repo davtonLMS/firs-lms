@@ -602,7 +602,7 @@ class HrReportController extends Controller
             }
 
             $this->data['summary'] = $courseSummary;
-                //get all quiz attached
+            $this->data['master_report'] = "";
 
             if(isset($_GET['fromDate']) && isset($_GET['endDate'])) {
 
