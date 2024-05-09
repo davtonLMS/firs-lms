@@ -94,7 +94,7 @@
                 <h5 class="modal-title" id="exampleModalLabel">Master Report</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="<?php if($master_report != ""){ echo url($master_report); } ?>" method="post">
+            <form action="{{ url($master_report) }}" method="post">
                 @csrf
                 <div class="modal-body">
                     <div class="col-lg-12 my-2">
