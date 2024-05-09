@@ -85,7 +85,6 @@
     @include('layouts.hr_sidebar')
     <!-- Page Content  -->
     @yield('content')
-
 </div>
 
 <div class="modal fade" id="sendReportToMaster" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
