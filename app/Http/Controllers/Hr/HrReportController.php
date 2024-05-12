@@ -660,7 +660,7 @@ class HrReportController extends Controller
 
             $this->data['modules'] = $course->modules;
 
-            $this->data['master_report_page'] = '';
+            $this->data['master_report'] = '';
             $this->data['course_report_page'] = 'yes';
 
             if(isset($_GET['fromDate']) && isset($_GET['toDate'])) {
