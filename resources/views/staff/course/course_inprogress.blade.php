@@ -108,7 +108,7 @@
                                                                                     }
                                                                         }
                                                                 ?>
-                                                            <span>{{ $days_left }}</span>
+                                                            <span>{{ @$days_left }}</span>
                                                                 <?php } ?>
                                                         </div>
 
