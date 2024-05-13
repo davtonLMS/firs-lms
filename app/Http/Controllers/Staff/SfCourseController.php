@@ -177,7 +177,7 @@ class SfCourseController extends Controller
                 ->with(['course','course.courseDuration','duration'])
                 ->orderBy('id','desc')
                 ->whereNull('visible')
-                ->dd();
+                ->get();
 
 
 
