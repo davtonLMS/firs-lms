@@ -30,7 +30,9 @@
                                     {!! $msg !!}
                                     <br><br>
 
-                                    Thanks!<br>- <span class="il">{{ config('app.name') }}</span></td>
+                                    Thanks!
+{{--                                    <br>- <span class="il">{{ config('app.name') }}</span>--}}
+                                </td>
                                 <td width="36"></td>
                             </tr>
                             <tr><td colspan="3" height="36"></td></tr>

@@ -981,7 +981,6 @@ class HrReportController extends Controller
 
     }
 
-
     function getStaffReportData($user_id)
     {
 
