@@ -416,6 +416,7 @@ class HrCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $slug = Str::slug($request->input('name'));
             $is_exist = Course::where('slug',$slug)->first();
+            $scormType = Scorm_type::where('id',$request->input('scorm_type_id'))->first();
 
             $course = new Course();
 
@@ -499,6 +500,18 @@ class HrCourseController extends Controller
                 $course_company->company_id = $company->id;
                 $course_company->course_id = $course->id;
                 $course_company->save();
+
+                //check if scorm is a module
+                if($scormType->slug == "module"){
+                    $module = new Module();
+                    $module->course_id = $course->id;
+                    $module->name = $request->input('name');
+                    $module->slug = $slug;
+                    $module->position = 1;
+                    $module->zippath = 'scorm_zip/'.$zippath;
+                    $module->save();
+                }
+
 
                 return redirect('hr/courses')->with('success','course added successfully!');
             } else {
