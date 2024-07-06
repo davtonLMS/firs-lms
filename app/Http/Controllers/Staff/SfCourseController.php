@@ -1788,12 +1788,11 @@ class SfCourseController extends Controller
             {
                 //custom course
                 $certificate_path = $certificate_type->path."_custom";
-
-                if ($course->company->domain == "armacademy") {
-                    $certificate_path = "certificate/arm";
-                }
             }
 
+            if ($company->domain == "armacademy") {
+                $certificate_path = "certificate/arm";
+            }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e){
