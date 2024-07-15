@@ -103,6 +103,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
     Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
     Route::any('hr/scormcourse/preview/{id}',  [HrCourseController::class, 'scormPreview']);
+    Route::get('hr/course/playscorm/{cid}/{slug}', [HrCourseController::class,'takeScormCoursePreview']);
     Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
     Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
 

@@ -16,6 +16,7 @@ use App\Models\Course_duration;
 use App\Models\Course_request;
 use App\Models\Course_type;
 use App\Models\Course_user;
+use App\Models\Course_user_scormlog;
 use App\Models\Course_view;
 use App\Models\CourseAssignHistory;
 use App\Models\CourseMode;
@@ -1142,6 +1143,152 @@ class HrCourseController extends Controller
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
             return view('staff.course.scormCoursePreview')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function takeScormCoursePreview(Request $request, $course_user_id, $slug)
+    {
+        try {
+
+
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+
+            $user_id = Auth::id();
+            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            if ($company->url != "") {
+                $baseDomain = $company->url."/";
+            }
+
+
+            $this->data['session'] = 'uc_'.Auth::id().time();
+            $this->data['scormlog_url'] = url('api/savescormlms');
+
+            $course_user = Course_user::where('id',$course_user_id)
+                ->where('user_id',$user_id)
+                ->first();
+
+//            if(!is_object($course_user)){
+//                return redirect("hr/course")->with('error','Invalid course selected!');
+//            }
+
+            $this->data['course'] = $course = $course_user->course;
+
+            //get course duration
+            $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
+
+            if(is_object($courseDuration)){
+                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                $today = date("Y-m-d");
+
+                if($courseStartDate > $today){
+                    return redirect("hr/course")->with('error','Course not active yet!');
+                }
+
+                if($courseEndDate < $today){
+                    return redirect("hr/course")->with('error','Course duration has expired!');
+                }
+            }
+
+
+            //get retake count
+            if(!is_object($course)){
+                return redirect("hr/course")->with('error','Course does not exist!');
+            }
+
+            //determine course type
+            if(!is_object($course->type)) {
+                return redirect("hr/course")->with('error','Invalid Course type');
+            }
+
+            if($course->type->slug != "scorm"){
+                return redirect("sf/course/play/".$course->slug);
+            }
+
+
+            if(!is_object($course->scorm_type)){
+                return redirect("hr/course")->with('error','unknown scorm type');
+            }
+
+
+            if(!is_object($course_user)){
+                return redirect("hr/course")->with('error','Course not yet assigned to you');
+            }
+
+
+
+            //get number of views
+            $view_count = Course_view::where('user_id',Auth::id())
+                ->where('course_id',$course->id)
+                ->where('course_user_id',$course_user->id)
+                ->count();
+
+            if($view_count == 0 ){
+                $course_user->progress_bar = 25;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->start_date = date('Y-m-d H:i:s');
+                $course_user->save();
+            }
+
+
+            //get course modules
+            $this->data['module_page'] = false;
+            if($course->scorm_type->slug == "module"){
+                $this->data['module_page'] = true;
+            }
+
+            $this->data['modules'] = Module::where('course_id',$course->id)->get();
+
+            $this->data['course_id'] = $course->id;
+            $this->data['module_id'] = null;
+
+            if(isset($_GET['m'])){
+                $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
+
+                if(!is_object($module)){
+                    return redirect('hr/course/playscorm/'.$course->slug)->with('error','Module not found');
+                }
+
+                $this->data['scorm_link'] = $baseDomain.'scorm_zip/'.$module->slug.'/index_lms.html';
+                $this->data['course_name'] = $module->name;
+                $this->data['module_id'] =  $module->id;
+                $this->data['created_at'] = $module->created_at;
+            } else {
+
+                $this->data['scorm_link'] = $baseDomain.'scorm_zip/'.$course->slug.'/index_lms.html';
+                $this->data['course_name'] = $course->name;
+                $this->data['created_at'] = $course->created_at;
+            }
+
+
+            //log course view
+//            $course_view = new Course_view();
+//            $course_view->user_id = Auth::id();
+//            $course_view->course_id = $course->id;
+//            $course_view->course_user_id = $course_user->id;
+//            $course_view->save();
+
+
+            $this->data['preview_page'] = 'yes';
+            $this->data['scorm_page'] = 'yes';
+            $this->data['course_user_id'] = $course_user->id;
+
+            $user_scormlog = Course_user_scormlog::where('course_user_id',$course_user->id)->orderBy('id', 'DESC')->first();
+
+            if(is_object($user_scormlog)){
+                $this->data['previous_state'] = json_decode($user_scormlog->log, true);
+            }
+
+
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+            return view('staff.course.take_scorm_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
