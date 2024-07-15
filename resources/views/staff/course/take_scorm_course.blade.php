@@ -46,7 +46,7 @@
                                                 <ul class="list-unstyled px-4 py-2">
                                                     @foreach($modules as $mod)
                                                     <li class="py-2 border-bottom">
-                                                        <a href="{{ url('sf/course/playscorm/'.$course->slug.'?m='.$mod->slug) }}" class="play-item d-flex justify-contents-between align-items-center cursor">
+                                                        <a href="{{ url('sf/course/playscorm/'.$mod->slug.'?m='.$mod->slug) }}" class="play-item d-flex justify-contents-between align-items-center cursor">
                                                             <i class="fa fa-play mr-3"></i>
                                                             <span>{{ $mod->name }}</span>
                                                         </a>
