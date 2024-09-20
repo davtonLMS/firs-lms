@@ -283,6 +283,7 @@ class SfCourseController extends Controller
             }
 
             if($course->type->slug == "scorm"){
+
                 return redirect("sf/course/playscorm/".$course_user_id."/".$course->slug);
             }
 
@@ -395,7 +396,6 @@ class SfCourseController extends Controller
 
     }
 
-
     public function Sprout(Request $request)
     {
         try {
@@ -430,6 +430,7 @@ class SfCourseController extends Controller
                 ->first();
 
             if(!is_object($course_user)){
+
                 return redirect("sf/course")->with('error','Invalid course selected!');
             }
 
@@ -437,6 +438,7 @@ class SfCourseController extends Controller
 
             //get course duration
             $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
+
 
             if(is_object($courseDuration)){
                 $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
@@ -462,6 +464,8 @@ class SfCourseController extends Controller
             if(!is_object($course->type)) {
                 return redirect("sf/course")->with('error','Invalid Course type');
             }
+
+
 
             if($course->type->slug != "scorm"){
                 return redirect("sf/course/play/".$course->slug);
@@ -512,6 +516,8 @@ class SfCourseController extends Controller
             $this->data['course_id'] = $course->id;
             $this->data['module_id'] = null;
 
+
+
             if(isset($_GET['m'])){
                 $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
 
@@ -550,11 +556,46 @@ class SfCourseController extends Controller
             }
 
 
-
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
             return view('staff.course.take_scorm_course')->with($this->data);
+        } catch (\Exception $e){
+            throw new PageException($e);
+        }
+
+    }
+
+    public function takeSurvey(Request $request, $course_user_id, $slug)
+    {
+        try {
+
+
+            $this->data['title'] = 'Course Survey';
+            $this->data['company'] = $company = $request->tenant;
+
+            $user_id = Auth::id();
+            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            if ($company->url != "") {
+                $baseDomain = $company->url."/";
+            }
+
+
+            $course_user = Course_user::where('id',$course_user_id)
+                ->where('user_id',$user_id)
+                ->first();
+
+            if(!is_object($course_user)){
+
+                return redirect("sf/course")->with('error','Invalid course selected!');
+            }
+
+            $this->data['course'] = $course = $course_user->course;
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+
+            return view('staff.course.take_survey')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

@@ -76,7 +76,6 @@ class LoginController extends Controller
         if ($request->getHost() == "lms.providusbank.com") {
 
 
-
             $company = Company::where('domain', "providusacademy")->first();
             if(!is_object($company)){
                 return redirect(config('app.url'))->with('error','Company not found');
@@ -91,7 +90,6 @@ class LoginController extends Controller
 
 
         if ($request->getHost() == "lms.armacademy.com.ng") {
-
 
 
             $company = Company::where('domain', "armacademy")->first();
@@ -143,6 +141,7 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
+//        dd($request);
         $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
@@ -176,6 +175,8 @@ class LoginController extends Controller
                 $request->session()->invalidate();
                 return redirect('login')->with('error','account does not exist!');
             }
+
+
 
             $login = $this->attemptLogin($request);
             if($login) {
