@@ -63,6 +63,7 @@ Route::middleware(['auth','role'])->group(function () {
 
     //COMPANIES
     Route::any('company',  [CompanyController::class,'index']);
+
     Route::post('company/edit',  [CompanyController::class,'edit']);
 
     Route::any('company/leaderboard/{id}', [CompanyController::class,'leaderboard']);
@@ -132,6 +133,7 @@ Route::middleware(['auth','role'])->group(function () {
     Route::any('course/edit/{id}', [CourseController::class,'edit']);
     Route::any('course/delete/{id}', [CourseController::class,'delete']);
     Route::any('company/delete/{id}', [\App\Http\Controllers\DeleteController::class,'company']);
+    Route::post('company/delete-multi', [\App\Http\Controllers\DeleteController::class,'companydel']);
     Route::post('course/addcategory',  [CourseController::class, 'addCategory']);
     Route::post('course/editcategory',  [CourseController::class, 'editCategory']);
 
