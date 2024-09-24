@@ -280,7 +280,7 @@
                             <span class="dot dot-colored" onclick="currentSlide(5)"></span>
                             <span class="dot dot-colored" onclick="currentSlide(6)"></span>
                             <span class="dot dot-colored" onclick="currentSlide(7)"></span>
-                            <span class="dot dot-colored onclick="currentSlide(8)"></span>
+                            <span class="dot dot-colored" onclick="currentSlide(8)"></span>
                         </div>
                     </div>
                     <div class="inner-width">
