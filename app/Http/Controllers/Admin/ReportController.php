@@ -86,9 +86,62 @@ class ReportController extends Controller
             $this->data['company_page'] = 'yes';
             $this->data['pagename'] = 'Survey Response';
 
-            $this->data['survey'] = SurveyResponse::orderBy('id','desc') ->with('course_user.course','user')->paginate($this->page_count);
 
-// dd($this->data['survey']);
+            if (count($_GET) > 0) {
+                // dd($this->data['survey']);
+                if (isset($_GET['comp']) && !empty($_GET['comp'])) {
+
+                    $this->data['courses'] = Course::orderBy('id', 'desc')
+                        ->with('category')
+                        ->where('company_id', $_GET['comp'])
+                        ->with('type')
+                        ->get();
+
+                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')
+                        ->with(['course_user.course.company', 'course_user.course', 'user'])
+                        ->whereHas('course_user.course.company', function ($query) {
+                            $query->where('id', $_GET['comp']);
+                        })
+                        ->paginate($this->page_count);
+                }
+
+                if (isset($_GET['cou']) && !empty($_GET['cou'])) {
+                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')
+                        ->with(['course_user.course.company', 'course_user.course', 'user'])
+                        ->whereHas('course_user.course', function ($query) {
+                            $query->where('id', $_GET['cou']);
+                        })
+                        ->paginate($this->page_count);
+
+                    $this->data['courses'] = Course::orderBy('id', 'desc')
+                        ->with('category')
+                        ->with('type')
+                        ->get();
+                }
+
+                if (isset($_GET['sd']) && isset($_GET['ed'])) {
+                    $fromDate = $_GET['sd'];
+                    $toDate = $_GET['ed'];
+
+
+                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.course.company', 'user')->paginate($this->page_count);
+
+                    $this->data['courses'] = Course::orderBy('id', 'desc')
+                        ->with('category')
+                        ->with('type')
+                        ->get();
+                }
+            } else {
+                $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.course.company', 'user')->paginate($this->page_count);
+
+
+
+                $this->data['courses'] = Course::orderBy('id', 'desc')
+                    ->with('category')
+                    ->with('type')
+                    ->get();
+            }
+            $this->data['all_companies'] = Company::all();
             return view('admin.report.surveyresponse')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
