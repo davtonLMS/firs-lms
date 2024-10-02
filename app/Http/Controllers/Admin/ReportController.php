@@ -98,8 +98,8 @@ class ReportController extends Controller
                         ->get();
 
                     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')
-                        ->with(['course_user.course.company', 'course_user.course', 'user'])
-                        ->whereHas('course_user.course.company', function ($query) {
+                        ->with(['course_user.company', 'course_user.course', 'user'])
+                        ->whereHas('course_user.company', function ($query) {
                             $query->where('id', $_GET['comp']);
                         })
                         ->paginate($this->page_count);
@@ -107,7 +107,7 @@ class ReportController extends Controller
 
                 if (isset($_GET['cou']) && !empty($_GET['cou'])) {
                     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')
-                        ->with(['course_user.course.company', 'course_user.course', 'user'])
+                        ->with(['course_user.company', 'course_user.course', 'user'])
                         ->whereHas('course_user.course', function ($query) {
                             $query->where('id', $_GET['cou']);
                         })
@@ -124,7 +124,7 @@ class ReportController extends Controller
                     $toDate = $_GET['ed'];
 
 
-                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.course.company', 'user')->paginate($this->page_count);
+                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
                     $this->data['courses'] = Course::orderBy('id', 'desc')
                         ->with('category')
@@ -132,7 +132,7 @@ class ReportController extends Controller
                         ->get();
                 }
             } else {
-                $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.course.company', 'user')->paginate($this->page_count);
+                $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
 
 
