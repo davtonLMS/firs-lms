@@ -116,8 +116,8 @@
                                 </td>
                                 <td>
                                     @foreach($com->course_user as $courseUser)
-                                        @if($courseUser->course->company)
-                                            {{ $courseUser->course->company['name'] }}
+                                        @if($courseUser->company)
+                                            {{ $courseUser->company['name'] }}
                                         @endif
                                     @endforeach
 
