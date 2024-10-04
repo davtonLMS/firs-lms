@@ -346,12 +346,18 @@
                                             </div>
 
                                             <div class="col-lg-3">
-                                                @if(!$takensurvey)
-                                                <div class="show_button mt-lg-4">
-                                                    <div class="mb-3">
-                                                        <a href="{{ url('sf/course/survey/'.$comp->id.'/'.$comp->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block">Take Survey </a>
+                                            @php
+                                                
+                                                $courseId = $comp->course->id;
+                                                $surveyTaken = in_array($courseId, $takensurvey);
+                                        
+                                            @endphp
+                                                @if(!$surveyTaken)
+                                                    <div class="show_button mt-lg-4">
+                                                        <div class="mb-3">
+                                                            <a href="{{ url('sf/course/survey/'.$comp->id.'/'.$comp->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block">Take Survey </a>
+                                                        </div>
                                                     </div>
-                                                </div>
                                                 @endif
                                                 <div class="show_button mt-lg-4">
                                                     <div class="mb-3">

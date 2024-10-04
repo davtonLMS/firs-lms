@@ -151,8 +151,25 @@ class SfCourseController extends Controller
 
             $this->data['staff_course_page'] = 'yes';
             $this->data['timeSpent'] = 'yes';
-            $this->data['takensurvey'] = SurveyResponse::where('user_id', $user_id)->first();
 
+            // Get the survey responses and map course IDs manually
+            $this->data['takensurvey'] = SurveyResponse::where('user_id', $user_id)
+                ->with('course_user.course')
+                ->get()
+                ->map(function ($surveyResponse) {
+                    // Check if 'course_user' exists and has a 'course' relationship
+                    if (isset($surveyResponse->course_user[0]->course->id)) {
+                        return $surveyResponse->course_user[0]->course->id;
+                    }
+                    return null;
+                })
+                ->filter() // Remove null values
+                ->toArray();
+
+       
+            // @if(!$takensurvey)
+            // @endif
+            // dd($this->data['takensurvey']);
 
             return view('staff.course.staff_course')->with($this->data);
         } catch (\Exception $e) {
