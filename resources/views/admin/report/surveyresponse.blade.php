@@ -56,22 +56,22 @@
                                                 </select>
                                             </div>
                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <select class=" mr-2 custom-select my-2 font-12 dynamic_select">
+                                                <!-- <select class=" mr-2 custom-select my-2 font-12 dynamic_select">
                                                     <option disabled selected>Filter Course</option>
                                                     @foreach($courses as $cou)
                                                     <option value="?cou={{$cou->id}}">{{ $cou->name }}</option>
                                                     @endforeach
-                                                  
-                                                </select>
+                                                </select> -->
+                                                <input  name="cou" class="w-100 form-control font-13 form-border-default" id="coursetext" type="text" placeholder="Enter course title">
                                             </div>
                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                                <input  name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                             </div>
                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <input required name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                                <input  name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                             </div>
                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Filter Date</button>
+                                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Filter </button>
                                             </div>
                                         </form>
                                     </div>

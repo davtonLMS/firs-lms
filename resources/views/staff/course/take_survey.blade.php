@@ -158,12 +158,12 @@
                                     <div class="flex-no-justify">
                                         <button onclick="SelectOption(19)" class="button emoji-flex" type="button" value="Yes">
                                             <div class="middle">
-                                                <p class="emoji-text">Yes</p> <img class="emoji" src="./assets/thumbsup.svg" alt="">
+                                                <p class="emoji-text">Yes</p> <img class="emoji" src="/img/checkmark.png" alt="">
                                             </div>
                                         </button>
                                         <button onclick="SelectOption(20)" class="button emoji-flex" type="button" value="No">
                                             <div class="middle">
-                                                <p class="emoji-text">No</p> <img class="emoji" src="./assets/thumbsdown.svg" alt="">
+                                                <p class="emoji-text">No</p> <img class="emoji" src="/img/cancel.png" alt="">
                                             </div>
                                         </button>
                                         </button>
@@ -198,12 +198,12 @@
                                     <div class="flex-no-justify">
                                         <button onclick="SelectOption(21)" class="button emoji-flex" type="button" value="Yes">
                                             <div class="middle">
-                                                <p class="emoji-text">Yes</p> <img class="emoji" src="./assets/thumbsup.svg" alt="">
+                                                <p class="emoji-text">Yes</p> <img class="emoji" src="/img/checkmark.png" alt="">
                                             </div>
                                         </button>
                                         <button onclick="SelectOption(22)" class="button emoji-flex" type="button" value="No">
                                             <div class="middle">
-                                                <p class="emoji-text">No</p> <img class="emoji" src="./assets/thumbsdown.svg" alt="">
+                                                <p class="emoji-text">No</p> <img class="emoji" src="/img/cancel.png" alt="">
                                             </div>
                                         </button>
                                         </button>

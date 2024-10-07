@@ -109,7 +109,7 @@ class ReportController extends Controller
                     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')
                         ->with(['course_user.company', 'course_user.course', 'user'])
                         ->whereHas('course_user.course', function ($query) {
-                            $query->where('id', $_GET['cou']);
+                            $query->where('name', $_GET['cou'] );
                         })
                         ->paginate($this->page_count);
 
@@ -119,10 +119,22 @@ class ReportController extends Controller
                         ->get();
                 }
 
-                if (isset($_GET['sd']) && isset($_GET['ed'])) {
+                // if (isset($_GET['sd']) && isset($_GET['ed'])) {
+                //     $fromDate = $_GET['sd'];
+                //     $toDate = $_GET['ed'];
+
+                //     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
+
+                //     $this->data['courses'] = Course::orderBy('id', 'desc')
+                //         ->with('category')
+                //         ->with('type')
+                //         ->get();
+                // }
+
+                if (!empty($_GET['sd']) && !empty($_GET['ed'])) {
                     $fromDate = $_GET['sd'];
                     $toDate = $_GET['ed'];
-
+dd("issdfghjkl");
 
                     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
@@ -135,7 +147,7 @@ class ReportController extends Controller
                 $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
 
-
+// dd($this->data['survey']);
                 $this->data['courses'] = Course::orderBy('id', 'desc')
                     ->with('category')
                     ->with('type')
