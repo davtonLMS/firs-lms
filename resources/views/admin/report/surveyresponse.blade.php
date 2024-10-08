@@ -55,23 +55,23 @@
                                                     @endforeach
                                                 </select>
                                             </div>
-                                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <!-- <select class=" mr-2 custom-select my-2 font-12 dynamic_select">
+                                            <!-- <div class="col-lg-2 col-md-4 col-sm-6 mb-3"> -->
+                                            <!-- <select class=" mr-2 custom-select my-2 font-12 dynamic_select">
                                                     <option disabled selected>Filter Course</option>
                                                     @foreach($courses as $cou)
                                                     <option value="?cou={{$cou->id}}">{{ $cou->name }}</option>
                                                     @endforeach
                                                 </select> -->
-                                                <input  name="cou" class="w-100 form-control font-13 form-border-default" id="coursetext" type="text" placeholder="Enter course title">
+                                            <!-- <input name="cou" class="w-100 form-control font-13 form-border-default" id="coursetext" type="text" placeholder="Enter course title"> -->
+                                            <!-- </div> -->
+                                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
+                                                <input required name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
                                             </div>
                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <input  name="sd" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                                <input required name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
                                             </div>
                                             <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <input  name="ed" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
-                                            </div>
-                                            <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Filter </button>
+                                                <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Filter Date</button>
                                             </div>
                                         </form>
                                     </div>
@@ -85,6 +85,11 @@
                     </div>
                     <table id="leaders_" class="table-responsive-lg leaders data_table dataTables_wrapper table table-striped" style="width:100%">
 
+                        <div class="row text-center mb-3">
+                            <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                                <input type="text" placeholder="Search Course" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                            </div>
+                        </div>
                         <a onclick="return confirm('Are you sure?')" href="{{ url('export/survey_response') }}" class="btn btn-primary float-right font-14 mb-3 export-table"><i class="fa fa-file-code mr-1"></i> Export Table</a>
 
                         <thead class="border-top--0">
@@ -116,17 +121,17 @@
                                 </td>
                                 <td>
                                     @foreach($com->course_user as $courseUser)
-                                        @if($courseUser->company)
-                                            {{ $courseUser->company['name'] }}
-                                        @endif
+                                    @if($courseUser->company)
+                                    {{ $courseUser->company['name'] }}
+                                    @endif
                                     @endforeach
 
                                 </td>
                                 <td>
                                     @foreach($com->course_user as $courseUser)
-                                        @if($courseUser->course)
-                                            {{ $courseUser->course->name }}
-                                        @endif
+                                    @if($courseUser->course)
+                                    {{ $courseUser->course->name }}
+                                    @endif
                                     @endforeach
 
                                 </td>

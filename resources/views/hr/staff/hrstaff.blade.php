@@ -91,7 +91,7 @@
                                     </div>
 
                                     <div class="card--dashboard mt-4 p-3">
-                                        <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
+                                        <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%"> 
 
                                             <div class="row text-center mb-3">
                                                 <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
