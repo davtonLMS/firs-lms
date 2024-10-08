@@ -140,7 +140,7 @@ class CourseController extends Controller
                 $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
 
                 $this->data['categories'] = Category::whereNull('company_id')
-                    ->where('group','course')
+                    ->where('group','course') 
                     ->get();
             }
 
