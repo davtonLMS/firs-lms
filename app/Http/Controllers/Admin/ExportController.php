@@ -560,7 +560,7 @@ class ExportController extends Controller
     public function survey_response()
     {
 
-        $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.course.company', 'user')
+        $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')
             ->get();
 
 
@@ -619,12 +619,12 @@ class ExportController extends Controller
             }
 
             foreach ($item->course_user as $courseUser) {
-                $companyname = $courseUser->course->company['name'];
+                $companyname = $courseUser->company['name'];  
                 $coursname = $courseUser->course->name;
             }
 
             foreach ($item->course_user as $courseUser) {
-                $companyname = $courseUser->course->company['name'];
+                $companyname = $courseUser->company['name'];
             }
 
             fputcsv(
