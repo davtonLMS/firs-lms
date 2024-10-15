@@ -1024,6 +1024,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Models\\Community_images' => __DIR__ . '/../..' . '/app/Models/Community_images.php',
         'App\\Models\\Community_replies' => __DIR__ . '/../..' . '/app/Models/Community_replies.php',
         'App\\Models\\Company' => __DIR__ . '/../..' . '/app/Models/Company.php',
+        'App\\Models\\CompanyActivityLog' => __DIR__ . '/../..' . '/app/Models/CompanyActivityLog.php',
         'App\\Models\\Contactservices' => __DIR__ . '/../..' . '/app/Models/Contactservices.php',
         'App\\Models\\Content' => __DIR__ . '/../..' . '/app/Models/Content.php',
         'App\\Models\\Country' => __DIR__ . '/../..' . '/app/Models/Country.php',

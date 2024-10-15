@@ -1197,9 +1197,10 @@
             }
 
             function cal_price() {
-                var planArray = {
-                    !!str_replace('&quot;', '', $plan) !!
-                };
+                var planArray = {!! str_replace('&quot;', '', $plan) !!};
+
+                // console.log(Array.isArray(planArray)); // Should return true if it's an array
+                // console.log(typeof planArray);
 
                 size = $('#staff-size').val();
                 plan = $('#payment-plan').val();
@@ -1215,18 +1216,27 @@
                 var biannual_price = 0;
                 var quarter_price = 0;
 
+            //  console.log("tyir", typeof PluginArray);
+             
                 for (i = 0; i < planArray.length; i++) {
+                    console.log("size", size)
+                    console.log("i", i)
+                    console.log("planArray", planArray)
+                    console.log("planArray[i].min", planArray[i].min)
+                    console.log("planArray[i].max", planArray[i].max)
 
                     if (size >= planArray[i].min && size <= planArray[i].max) {
                         annual_price = planArray[i].annual * size;
                         biannual_price = planArray[i].biannual * size;
                         quarter_price = planArray[i].quarter * size;
                         plan_id = planArray[i].id;
+                        console.log("plan_id", plan_id)
                     }
 
                     if (plan === 'annual') {
                         price = annual_price;
                         term = 'annually'
+
                     } else if (plan === 'biannual') {
                         price = biannual_price;
                         term = 'bi-annually'

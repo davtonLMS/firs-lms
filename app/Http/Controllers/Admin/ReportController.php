@@ -9,6 +9,7 @@ use App\Models\Blog;
 use App\Models\Blogvideo;
 use App\Models\Category;
 use App\Models\Company;
+use App\Models\CompanyActivityLog;
 use App\Models\CompanyStaff;
 use App\Models\Content;
 use App\Models\Course;
@@ -109,7 +110,7 @@ class ReportController extends Controller
                     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')
                         ->with(['course_user.company', 'course_user.course', 'user'])
                         ->whereHas('course_user.course', function ($query) {
-                            $query->where('name', $_GET['cou'] );
+                            $query->where('name', $_GET['cou']);
                         })
                         ->paginate($this->page_count);
 
@@ -134,7 +135,7 @@ class ReportController extends Controller
                 if (!empty($_GET['sd']) && !empty($_GET['ed'])) {
                     $fromDate = $_GET['sd'];
                     $toDate = $_GET['ed'];
-dd("issdfghjkl");
+                    dd("issdfghjkl");
 
                     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
@@ -147,7 +148,7 @@ dd("issdfghjkl");
                 $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
 
-// dd($this->data['survey']);
+                // dd($this->data['survey']);
                 $this->data['courses'] = Course::orderBy('id', 'desc')
                     ->with('category')
                     ->with('type')
@@ -162,7 +163,16 @@ dd("issdfghjkl");
 
     protected function getReport()
     {
-        $this->data['course_count'] = Course::count();
+        $carbon = Carbon::now();
+        $year = $carbon->year;
+        $month = $carbon->month;
+
+        $firstDay = Carbon::createFromDate($year, $month, 1);
+        $lastDay = Carbon::createFromDate($year, $month, 1)->endOfMonth();
+
+        $this->data['course_count'] = Course::whereBetween('created_at', [$firstDay, $lastDay])
+            ->count();
+        $this->data['course_count_all'] = Course::count();
         $staff_id = Role::getId('staff');
         $active_id = Status::getId('active', 'account');
         $success_status_id = Status::getId('success', 'txn');
@@ -170,9 +180,10 @@ dd("issdfghjkl");
         $this->data['male_count'] = User::where('gender_id', 2)->count();
         $this->data['female_count'] = User::where('gender_id', 1)->count();
         $this->data['companies_count'] = Company::count();
-        $this->data['active_companies_count'] = Company::where('status_id', $active_id)->count();
-
-
+        // $this->data['active_companies_count'] = Company::where('status_id', $active_id)->count();
+        $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$firstDay, $lastDay])
+        ->distinct('company_id')
+        ->count('company_id');
 
         //hours spent on learning in the past one week
         $learning_hours = DB::table('course_tracker')
@@ -230,7 +241,7 @@ dd("issdfghjkl");
 
         $this->data['course_count'] = Course::whereBetween('created_at', [$fromDate, $toDate])
             ->count();
-
+        $this->data['course_count_all'] = Course::count();
         $this->data['staff_count'] = User::where('role_id', $staff_id)
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
@@ -257,9 +268,12 @@ dd("issdfghjkl");
 
         $this->data['companies_count'] = Company::whereBetween('created_at', [$fromDate, $toDate])
             ->count();
-        $this->data['active_companies_count'] = Company::where('status_id', $active_id)
-            ->whereBetween('created_at', [$fromDate, $toDate])
-            ->count();
+        // $this->data['active_companies_count'] = Company::where('status_id', $active_id)
+        //     ->whereBetween('created_at', [$fromDate, $toDate])
+        //     ->count();
+            $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$fromDate, $toDate])
+            ->distinct('company_id')
+            ->count('company_id');
 
         $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
             ->whereBetween('created_at', [$fromDate, $toDate])
