@@ -55,9 +55,18 @@
                             <div class="col-lg-4 col-md-6 my-2">
                                 <div class="report-card py-3 h-100">
                                     <h6 class="mb-2 font-18">Total Courses</h6>
-                                    <h1 class="font-weight-900 font-60 text_primary">{{ $course_count }}</h1>
+                                    <h1 class="font-weight-900 font-60 text_primary">{{ $course_count_all }}</h1>
                                     <p class="font-12 text-dim mb-0 font-weight-light">
                                         Shows all courses (both regular and scorm) available on DavtonLMS platform.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-md-6 my-2">
+                                <div class="report-card py-3 h-100">
+                                    <h6 class="mb-2 font-18">Total Courses Added</h6>
+                                    <h1 class="font-weight-900 font-60 text_primary">{{ $course_count }}</h1>
+                                    <p class="font-12 text-dim mb-0 font-weight-light">
+                                        Shows all total number of courses (both regular and scorm) available on DavtonLMS platform for specific time frame (default to present month).
                                     </p>
                                 </div>
                             </div>

@@ -288,6 +288,7 @@ return array(
     'App\\Models\\Community_images' => $baseDir . '/app/Models/Community_images.php',
     'App\\Models\\Community_replies' => $baseDir . '/app/Models/Community_replies.php',
     'App\\Models\\Company' => $baseDir . '/app/Models/Company.php',
+    'App\\Models\\CompanyActivityLog' => $baseDir . '/app/Models/CompanyActivityLog.php',
     'App\\Models\\Contactservices' => $baseDir . '/app/Models/Contactservices.php',
     'App\\Models\\Content' => $baseDir . '/app/Models/Content.php',
     'App\\Models\\Country' => $baseDir . '/app/Models/Country.php',
