@@ -21,6 +21,8 @@ use App\Models\Course_user_scormlog;
 use App\Models\Course_view;
 use App\Models\CourseAssignHistory;
 use App\Models\CourseMode;
+use App\Models\Department;
+use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
@@ -39,6 +41,8 @@ use App\Models\Scorm_type;
 use App\Models\Status;
 use App\Models\Topic;
 use App\Models\Resource;
+use App\Models\Subsidiary;
+use App\Models\UploadStaff;
 use App\Models\Videotype;
 use App\User;
 
@@ -2581,7 +2585,7 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            //check if user is assigned
+            //check if user is assigned 
             $name = $request->input('name');
             $level_count = $request->input('level');
             $is_exist = Learning_path::where('name', $name)
@@ -2829,13 +2833,24 @@ class HrCourseController extends Controller
             //check if user is assigned
             $user_id = $request->input('user_id');
 
-            $staff = User::find($user_id);
+
+
+            // $staff = User::whereIn('id', $user_id)->get();
+            // $staff = User::find($user_id);
             $learning_path = Learning_path::find($learning_path_id);
 
-            $is_exist = Learning_path_staff::where('user_id', $user_id)
+            // $is_exist = Learning_path_staff::where('user_id', $user_id)
+            //     ->where('learning_path_id', $learning_path_id)
+            //     ->first();
+
+            $is_exist = Learning_path_staff::whereIn('user_id', $user_id)
                 ->where('learning_path_id', $learning_path_id)
                 ->first();
 
+            $learning_path_course = Learning_path_course::where('learning_path_id', $learning_path_id)->get();
+
+            // dd($learning_path_course);
+            // dd($is_exist);
             if (is_object($is_exist)) {
                 session(['error' => 'Staff already attached to learning path!']);
                 return back();
@@ -2845,45 +2860,376 @@ class HrCourseController extends Controller
             $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
 
+            foreach ($user_id as $key => $u_id) {
+                $staff = User::find($u_id);
+                $group_staff = new Learning_path_staff();
+                $group_staff->company_id = $company->id;
+                $group_staff->learning_path_id = $learning_path_id;
+                $group_staff->user_id = $u_id;
+                $group_staff->save();
 
-            $group_staff = new Learning_path_staff();
-            $group_staff->company_id = $company->id;
-            $group_staff->learning_path_id = $learning_path_id;
-            $group_staff->user_id = $user_id;
-            $group_staff->save();
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                if ($company->url != "") {
+                    $loginUrl = $company->url . '/login';
+                }
 
-            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            if ($company->url != "") {
-                $loginUrl = $company->url . '/login';
+
+                if ($group_staff) {
+
+                    foreach ($learning_path_course as $key => $l_path_c) {
+                        do {
+                            $reference = "cus" . $l_path_c->course_id . time();
+                            $is_exist = Course_user::where('reference', $reference)->first();
+                        } while (!is_null($is_exist));
+
+                        //check if duration has been set for course
+                        $course_duration = Course_duration::where('company_id', $company->id)
+                            ->where('course_id', $l_path_c->course_id)
+                            ->orderBy('id', 'desc')
+                            ->first();
+
+                        //assign user to course user table
+                        $course_user = new Course_user();
+                        $course_user->user_id = $u_id;
+                        $course_user->course_id = $l_path_c->course_id;
+                        $course_user->learning_path_id = $l_path_c->learning_path_id;
+                        $course_user->learning_path_level_id = $l_path_c->learning_path_level_id;
+                        $course_user->reference = $reference;
+                        $course_user->assigned_date = date('Y-m-d H:i:s');
+                        $course_user->status_id = Status::getId('not-started');
+                        $course_user->company_id = $company->id;
+                        $course_user->course_duration_id = $course_duration->id;
+                        $course_user->course_mode_id = CourseMode::getId('assigned');
+                        $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                        $course_user->department_id = $staff->department_id;
+                        // dd($course_user);
+                        $course_user->save();
+                    }
+
+
+
+                    //re-assign all courses assigned group to user
+
+                    //send email
+                    $mail = new Mail;
+                    $mail->subject = 'Learning Path Assignment';
+                    $mail->to = $staff->email;
+                    $mail->company_id = $company->id;
+                    $mail->user_id = $staff->id;
+                    $mail->email_notification_id = $email_notification_id;
+                    $user_name =  $staff->firstname . ' ' . $staff->lastname;
+
+                    $msg = Emailcontent::getContent('add-path');
+                    $msg = str_replace('{{path}}', $learning_path->name, $msg);
+                    $msg = str_replace('{{name}}', $user_name, $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $mail->content = $msg;
+                    $mail->save();
+
+                    SendEmail::dispatch($mail);
+
+                    session(['success' => 'Staff added to learning path']);
+                } else {
+                    session(['error' => 'Unable to add staff to learning path!']);
+                }
             }
 
+            // $group_staff = new Learning_path_staff();
+            // $group_staff->company_id = $company->id;
+            // $group_staff->learning_path_id = $learning_path_id;
+            // $group_staff->user_id = $user_id;
+            // $group_staff->save();
 
-            if ($group_staff) {
-                //re-assign all courses assigned group to user
+            // $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+            // if ($company->url != "") {
+            //     $loginUrl = $company->url . '/login';
+            // }
 
-                //send email
-                $mail = new Mail;
-                $mail->subject = 'Learning Path Assignment';
-                $mail->to = $staff->email;
-                $mail->company_id = $company->id;
-                $mail->user_id = $staff->id;
-                $mail->email_notification_id = $email_notification_id;
-                $user_name =  $staff->firstname . ' ' . $staff->lastname;
 
-                $msg = Emailcontent::getContent('add-path');
-                $msg = str_replace('{{path}}', $learning_path->name, $msg);
-                $msg = str_replace('{{name}}', $user_name, $msg);
-                $msg = str_replace('{{login}}', $loginUrl, $msg);
-                $mail->content = $msg;
-                $mail->save();
+            // if ($group_staff) {
+            //     //re-assign all courses assigned group to user
 
-                SendEmail::dispatch($mail);
+            //     //send email
+            //     $mail = new Mail;
+            //     $mail->subject = 'Learning Path Assignment';
+            //     $mail->to = $staff->email;
+            //     $mail->company_id = $company->id;
+            //     $mail->user_id = $staff->id;
+            //     $mail->email_notification_id = $email_notification_id;
+            //     $user_name =  $staff->firstname . ' ' . $staff->lastname;
 
-                session(['success' => 'Staff added to learning path']);
-            } else {
-                session(['error' => 'Unable to add staff to learning path!']);
+            //     $msg = Emailcontent::getContent('add-path');
+            //     $msg = str_replace('{{path}}', $learning_path->name, $msg);
+            //     $msg = str_replace('{{name}}', $user_name, $msg);
+            //     $msg = str_replace('{{login}}', $loginUrl, $msg);
+            //     $mail->content = $msg;
+            //     $mail->save();
+
+            //     SendEmail::dispatch($mail);
+
+            //     session(['success' => 'Staff added to learning path']);
+            // } else {
+            //     session(['error' => 'Unable to add staff to learning path!']);
+            // }
+
+            return back();
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function MultipleassignStaffToLearningPath(Request $request, $learning_path_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            if ($request->hasFile('excel')) {
+                if ($request->file('excel')->isValid()) {
+
+                    if ($request->getHost() == "lms.fcmb.com") {
+                        $url = 'https://lms.fcmb.com';
+                    } else {
+                        $url = 'https://' . $company->domain . '.' . config('app.domain');
+                    }
+
+                    $uploadStaff = new UploadStaff();
+                    $path = $request->file('excel')->store('');
+
+                    $uploadStaff->path = public_path('images/' . $path);
+                    $uploadStaff->company_id = $company->id;
+                    $uploadStaff->url = $url;
+                    $uploadStaff->save();
+                    //
+                    //                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
+
+
+
+
+
+                    $gender_male = Gender::where('name', 'Male')->first();
+                    $gender_female = Gender::where('name', 'Female')->first();
+
+                    $staff_role_id = Role::getId('staff');
+                    $active_status_id = Status::getId('active');
+                    $today = date('Y-m-d');
+                    $mail_template = Emailcontent::getContent('welcome-staff');
+
+                    $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
+                    if (is_array($rows[0])) {
+                        $i = 0;
+                        $m = 0;
+                        foreach ($rows[0] as $item) {
+                            # code...
+                            if ($i > 0) {
+
+                                $firstname = isset($item[0]) ? $item[0] : '';
+                                $lastname = isset($item[1]) ? $item[1] : '';
+                                $email   = isset($item[2]) ? $item[2] : '';
+                                $staff_id = isset($item[3]) ? $item[3] : '';
+                                $staff_phone = isset($item[4]) ? $item[4] : uniqid() . time();
+                                $staff_level = isset($item[5]) ? $item[5] : '';
+                                $gender_name = isset($item[6]) ? $item[6] : '';
+                                $departmentName = isset($item[7]) ? $item[7] : '';
+                                $divisionName = isset($item[8]) ? $item[8] : '';
+                                $subsidiaryName = isset($item[9]) ? $item[9] : '';
+
+                                $departmentSlug = Str::slug($departmentName);
+
+                                if (isset($firstname) && isset($lastname) && isset($email)) {
+
+                                    //check if department exist
+                                    if ($departmentName != '') {
+                                        $department = Department::where('slug', $departmentSlug)->where('company_id', $company->id)->first();
+                                    }
+
+
+                                    if ($subsidiaryName != "") {
+                                        $subsidiarySlug = Str::slug($subsidiaryName);
+                                        $subsidiary = Subsidiary::where('slug', $subsidiarySlug)->where('company_id', $company->id)->first();
+
+                                        if (!is_object($subsidiary)) {
+                                            $subsidiary = new Subsidiary();
+                                            $subsidiary->company_id = $company->id;
+                                            $subsidiary->name = $subsidiaryName;
+                                            $subsidiary->slug = $subsidiarySlug;
+                                            $subsidiary->save();
+                                        }
+                                    }
+
+                                    if ($divisionName != "") {
+                                        $divisionSlug = Str::slug($divisionName);
+                                        $division = Division::where('slug', $divisionSlug)->where('company_id', $company->id)->first();
+
+                                        if (!is_object($division)) {
+                                            $division = new Division();
+                                            $division->company_id = $company->id;
+                                            $division->name = $divisionName;
+                                            $division->slug = $divisionSlug;
+                                            $division->save();
+                                        }
+                                    }
+
+                                    if (!is_object($department)) {
+                                        //department does not exist, create a new one
+                                        $department = new Department();
+                                        $department->company_id = $company->id;
+                                        $department->name = $departmentName;
+                                        $department->slug = $departmentSlug;
+                                        $department->save();
+                                    }
+
+
+
+
+                                    $gender_id = (strtolower($gender_name) == 'male') ? $gender_male->id : $gender_female->id;
+
+                                    //check if email exists in database
+                                    //                        $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
+                                    $user_exist = User::where('email', $email)->first();
+
+                                    if (is_object($user_exist)) {
+                                        $user = $user_exist;
+                                    } else {
+                                        //check if phone exists in database
+                                        $password = uniqid();
+                                        $user = new User();
+                                        $user->company_id = $company->id;
+                                        $user->subsidiary_id = $subsidiary->id ?? 0;
+                                        $user->division_id = $division->id ?? 0;
+                                        $user->department_id = $department->id ?? 0;
+                                        $user->staffid = $staff_id;
+                                        $user->stafflevel = $staff_level;
+                                        $user->firstname = $firstname;
+                                        $user->lastname = $lastname;
+                                        $user->email = $email;
+                                        $user->gender_id = $gender_id;
+                                        $user->phone = $staff_phone;
+                                        $user->role_id = $staff_role_id;
+                                        $user->email_verified_at = $today;
+                                        $user->status_id = $active_status_id;
+                                        $user->password = Hash::make($password);
+                                        $user->save();
+
+
+                                        //send email
+                                        $mail = new Mail;
+                                        $mail->subject = 'Welcome to ' . getConfig('app.name');
+                                        $mail->to = $email;
+                                        $mail->company_id = $company->id;
+                                        $user_name =  $user->firstname . ' ' . $user->lastname;
+                                        $loginUrl = $url . '/login';
+
+
+                                        $msg = $mail_template;
+                                        $msg = str_replace('{{name}}', $user_name, $msg);
+                                        $msg = str_replace('{{url}}', $url, $msg);
+                                        $msg = str_replace('{{company}}', $company->name, $msg);
+                                        $msg = str_replace('{{email}}', $email, $msg);
+                                        $msg = str_replace('{{login}}', $loginUrl, $msg);
+                                        if (is_object($user_exist)) {
+                                            $msg = str_replace('{{password}}', "Use your existing password", $msg);
+                                        } else {
+                                            $msg = str_replace('{{password}}', $password, $msg);
+                                        }
+                                        $mail->content = $msg;
+                                        $mail->save();
+
+                                        SendEmail::dispatch($mail);
+
+                                        $m++;
+                                    }
+
+                                    //add the new user to a learning path
+                                    $learning_path = Learning_path::find($learning_path_id);
+                                    $is_exist = Learning_path_staff::whereIn('user_id', $user->id)
+                                        ->where('learning_path_id', $learning_path_id)
+                                        ->first();
+
+                                    $learning_path_course = Learning_path_course::where('learning_path_id', $learning_path_id)->get();
+
+                                    if (!is_object($is_exist)) {
+                                        $email_notification = Email_notification::getId('learning-path');
+                                        $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+                                        $group_staff = new Learning_path_staff();
+                                        $group_staff->company_id = $company->id;
+                                        $group_staff->learning_path_id = $learning_path_id;
+                                        $group_staff->user_id = $user->id;
+                                        $group_staff->save();
+                        
+                                        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                                        if ($company->url != "") {
+                                            $loginUrl = $company->url . '/login';
+                                        }
+
+                                        if ($group_staff) {
+
+                                            foreach ($learning_path_course as $key => $l_path_c) {
+                                                do {
+                                                    $reference = "cus" . $l_path_c->course_id . time();
+                                                    $is_exist = Course_user::where('reference', $reference)->first();
+                                                } while (!is_null($is_exist));
+                        
+                                                //check if duration has been set for course
+                                                $course_duration = Course_duration::where('company_id', $company->id)
+                                                    ->where('course_id', $l_path_c->course_id)
+                                                    ->orderBy('id', 'desc')
+                                                    ->first();
+                        
+                                                //assign user to course user table
+                                                $course_user = new Course_user();
+                                                $course_user->user_id = $user->id;
+                                                $course_user->course_id = $l_path_c->course_id;
+                                                $course_user->learning_path_id = $l_path_c->learning_path_id;
+                                                $course_user->learning_path_level_id = $l_path_c->learning_path_level_id;
+                                                $course_user->reference = $reference;
+                                                $course_user->assigned_date = date('Y-m-d H:i:s');
+                                                $course_user->status_id = Status::getId('not-started');
+                                                $course_user->company_id = $company->id;
+                                                $course_user->course_duration_id = $course_duration->id;
+                                                $course_user->course_mode_id = CourseMode::getId('assigned');
+                                                $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                                                $course_user->department_id = $user->department_id;
+                                                // dd($course_user);
+                                                $course_user->save();
+                                            }
+                        
+                        
+                        
+                                            //re-assign all courses assigned group to user
+                        
+                                            //send email
+                                            $mail = new Mail;
+                                            $mail->subject = 'Learning Path Assignment';
+                                            $mail->to = $user->email;
+                                            $mail->company_id = $company->id;
+                                            $mail->user_id = $user->id;
+                                            $mail->email_notification_id = $email_notification_id;
+                                            $user_name =  $user->firstname . ' ' . $user->lastname;
+                        
+                                            $msg = Emailcontent::getContent('add-path');
+                                            $msg = str_replace('{{path}}', $learning_path->name, $msg);
+                                            $msg = str_replace('{{name}}', $user_name, $msg);
+                                            $msg = str_replace('{{login}}', $loginUrl, $msg);
+                                            $mail->content = $msg;
+                                            $mail->save();
+                        
+                                            SendEmail::dispatch($mail);
+                        
+                                            session(['success' => 'Staff added to learning path']);
+                                        }else {
+                                            session(['error' => 'Unable to add staff to learning path!']);
+                                        }
+                                    }
+                                }
+                            }
+                            $i++;
+                        }
+                    }
+                }
             }
 
+            // return redirect('hr/staff')->with('success', 'Excel uploaded for processing!');
             return back();
         } catch (\Exception $e) {
             throw new PageException($e);

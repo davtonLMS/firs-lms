@@ -73,7 +73,7 @@ class HrStaffController extends Controller
      */
     public function index(Request $request)
     {
-        try {
+        try { 
 
             $this->data['company'] = $company = $request->tenant;
 

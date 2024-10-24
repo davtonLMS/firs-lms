@@ -157,6 +157,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/learningpath/edit',   [HrCourseController::class, 'editLearningPath']);
     Route::any('hr/learningpath/staff/{id}', [HrCourseController::class, 'learningPathStaff']);
     Route::any('hr/learningpath/assignstaff/{id}', [HrCourseController::class, 'assignStaffToLearningPath']);
+    Route::any('hr/learningpath/uploadbatch/{id}', [HrCourseController::class, 'MultipleassignStaffToLearningPath']);
     Route::any('hr/learningpath/setup/{id}', [HrCourseController::class, 'setupLearningPath']);
     Route::any('hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
