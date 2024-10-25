@@ -327,6 +327,7 @@ return array(
     'App\\Models\\Learning_path' => $baseDir . '/app/Models/Learning_path.php',
     'App\\Models\\Learning_path_course' => $baseDir . '/app/Models/Learning_path_course.php',
     'App\\Models\\Learning_path_course_user' => $baseDir . '/app/Models/Learning_path_course_user.php',
+    'App\\Models\\Learning_path_duration' => $baseDir . '/app/Models/Learning_path_duration.php',
     'App\\Models\\Learning_path_level' => $baseDir . '/app/Models/Learning_path_level.php',
     'App\\Models\\Learning_path_staff' => $baseDir . '/app/Models/Learning_path_staff.php',
     'App\\Models\\Like' => $baseDir . '/app/Models/Like.php',

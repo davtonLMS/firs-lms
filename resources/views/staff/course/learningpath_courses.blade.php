@@ -37,7 +37,7 @@
                     <div class="nav flex-column nav-pills nav-pills-custom" id="v-pills-tab" role="tablist" aria-orientation="vertical">
                         @for($i=0; $i < count($levels); $i++)
                             <?php $item = $levels[$i]; ?>
-                            <a class="nav-link mb-3 p-3 shadow @if($i==0) {{ 'active' }} @endif" id="v-pills-{{ $item->name }}-tab" data-toggle="pill" href="#v-pills-{{ $item->name }}" role="tab" aria-controls="v-pills-{{ $item->name }}" aria-selected="true" >
+                            <a class="nav-link mb-3 p-3 shadow @if($i==0) {{ 'active' }} @endif" id="v-pills-{{ $item->name }}-tab" data-toggle="pill" href="#v-pills-{{ $item->name }}" role="tab" aria-controls="v-pills-{{ $item->name }}" aria-selected="true">
                             <span class="font-weight-bold  text-uppercase">{{ $item->slug }} </span>
                             </a>
                             @endfor
@@ -58,7 +58,6 @@
 
                                 @if(is_object($levels[$i]->courses))
                                 @foreach($levels[$i]->courses as $cou)
-                            
                                 @if(is_object($cou->course))
                                 <a href="{{ url('sf/course/lp/'.$cou->course->id.'/' .$cou->id) }}" class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
                                     <div class="col-lg-3">
@@ -70,9 +69,9 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-lg-9">
+                                    <div class="col-lg-6">
                                         <p class="mb-1">{{ $cou->course->name }} </p>
-                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($cou->course->created_at)) }}</p>
+                                        <p class="text-muted small mb-1">Last Updated {{ date('M Y', strtotime($cou->course->created_at)) }} jd</p>
                                         <div class="mb-2">
                                             {{-- <button class="btn btn-green font-11 py-0 weight-semi-bold rounded-0" type="button">HIGHEST RATED</button>--}}
                                             {{-- <img src="img/star4.png" alt="rating" class="img-fluid mx-2">--}}
@@ -80,6 +79,11 @@
                                             <span class="text-muted small">({{ $cou->course->count() }} views)</span>
                                             @endif
                                         </div>
+                                    </div>
+                                    <div class="col-lg-3">
+                                        @if(in_array($cou->course->id, $compeleted_courses))
+                                        <span class="text-muted small text-green text-uppercase">Completed</span>
+                                        @endif
                                     </div>
                                 </a>
                                 @endif

@@ -28,6 +28,7 @@ use App\Models\Emailcontent;
 use App\Models\Gender;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
+use App\Models\Learning_path_duration;
 use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
@@ -758,6 +759,53 @@ class HrCourseController extends Controller
 
 
             return view('hr.course.set_duration')->with($this->data);
+        } catch (\Exception $e) {
+            //            dd($e);
+            throw new PageException($e);
+        }
+    }
+
+    public function LpsetDuration(Request $request, $lp_id)
+    {
+        try {
+            $company = $request->tenant;
+
+            //get previous duration
+            $this->data['previous_duration'] =  Learning_path_duration::where('company_id', $company->id)
+                ->where('learning_path_id', $lp_id)->latest()->first();
+
+
+
+            if (isset($_POST) && !empty($_POST)) {
+
+                $startdate = Carbon::parse($request->input('start'));
+                $enddate = Carbon::parse($request->input('end'));
+
+                if (($startdate->isPast()) || ($enddate->isPast())) {
+                    return back()->with('error', 'Date is in the past!, Please use a future date');
+                }
+
+
+                $lpDuration = new Learning_path_duration();
+
+                $lpDuration->company_id = $company->id;
+                $lpDuration->learning_path_id = $lp_id;
+                $lpDuration->start = $request->input('start');
+                $lpDuration->end = $request->input('end');
+                $lpDuration->save();
+
+                //add to  company activity log
+                $company_log = new CompanyActivityLog();
+                $company_log->company_id = $company->id;
+                $company_log->action = "Updated Learning path duration for" . $lp_id;
+                $company_log->save();
+
+                return redirect('hr/courses')->with('success', 'Learning path duration set');
+            }
+
+
+
+            return view('hr.course.learningpath_set_duration')->with($this->data);
         } catch (\Exception $e) {
             //            dd($e);
             throw new PageException($e);

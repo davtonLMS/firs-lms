@@ -1063,6 +1063,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Models\\Learning_path' => __DIR__ . '/../..' . '/app/Models/Learning_path.php',
         'App\\Models\\Learning_path_course' => __DIR__ . '/../..' . '/app/Models/Learning_path_course.php',
         'App\\Models\\Learning_path_course_user' => __DIR__ . '/../..' . '/app/Models/Learning_path_course_user.php',
+        'App\\Models\\Learning_path_duration' => __DIR__ . '/../..' . '/app/Models/Learning_path_duration.php',
         'App\\Models\\Learning_path_level' => __DIR__ . '/../..' . '/app/Models/Learning_path_level.php',
         'App\\Models\\Learning_path_staff' => __DIR__ . '/../..' . '/app/Models/Learning_path_staff.php',
         'App\\Models\\Like' => __DIR__ . '/../..' . '/app/Models/Like.php',

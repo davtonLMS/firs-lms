@@ -28,6 +28,7 @@ use App\Models\Emailcontent;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
 use App\Models\Learning_path_course_user;
+use App\Models\Learning_path_duration;
 use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
@@ -126,7 +127,7 @@ class SfCourseController extends Controller
                 ->get();
 
 
-            //            dd($this->data['user_requested_courses']); 
+            //            dd($this->data['user_requested_courses']);    
 
 
             $this->data['self_enrolled_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
@@ -137,14 +138,14 @@ class SfCourseController extends Controller
                 ->get();
 
 
-            $this->data['completed_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
+            $this->data['completed_courses'] = Course_user::where('user_id', $user_id)
                 ->with('course')
                 ->orderBy('id', 'desc')
                 ->where('status_id', Status::getId('completed', 'course'))
                 ->paginate($this->page_count);
 
 
-            $this->data['uncompleted_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
+            $this->data['uncompleted_courses'] = Course_user::where('user_id', $user_id)
                 ->with('course')
                 ->where('status_id', Status::getId('uncompleted', 'course'))
                 ->paginate($this->page_count);
@@ -223,14 +224,25 @@ class SfCourseController extends Controller
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
-
+            $completedStatusId = Status::getId('completed');
+            $userId = Auth::id();
             $this->data['learning_path'] = $learning_path = Learning_path::where('slug', $slug)->first();
 
             $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
                 ->orderBy('name', 'asc')
                 ->get();
 
-            // dd($this->data['levels']);
+            $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
+                ->orderBy('name', 'asc')
+                ->pluck('id');
+
+            $this->data['compeleted_courses'] = Course_user::where('learning_path_id', $learning_path->id)
+                ->whereIn('learning_path_level_id', $plucklevels)  // Filter by the level IDs from the learning path
+                ->where('status_id', $completedStatusId) // Assuming this is the status ID for completed courses
+                ->where('user_id', $userId)
+                ->pluck('course_id') // Assuming `course_id` is the field for the completed course ID
+                ->toArray();
+            // dd($this->data['compeleted_courses']);
 
             $this->data['allowedStatusIDs'] = array();
 
@@ -721,22 +733,41 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = $course_user->course;
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            $lpDuration = Learning_path_duration::where('learning_path_id', $learning_path_course->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
 
-            if (is_object($courseDuration)) {
-                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+            if (is_object($lpDuration)) {
+                $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
                 $today = date("Y-m-d");
 
                 if ($courseStartDate > $today) {
-                    return redirect("sf/course")->with('error', 'Course not active yet!');
+                    return redirect("sf/course")->with('error', 'Learning Path not active yet!');
                 }
 
                 if ($courseEndDate < $today) {
-                    return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                }
+            }else{
+                $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+
+
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
+    
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+    
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
                 }
             }
+
+     
 
 
             //get retake count
