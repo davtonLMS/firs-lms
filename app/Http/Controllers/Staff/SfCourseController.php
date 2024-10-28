@@ -244,6 +244,7 @@ class SfCourseController extends Controller
             $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
 
             if(is_object($courseDuration)){
+                dd($courseDuration);
                 $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
                 $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
                 $today = date("Y-m-d");
