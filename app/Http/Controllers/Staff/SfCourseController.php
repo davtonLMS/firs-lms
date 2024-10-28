@@ -254,7 +254,6 @@ class SfCourseController extends Controller
                 }
 
                 if($courseEndDate < $today){
-                    dd($courseEndDate);
                     return back()->with('error','Course duration has expired!');
                 }
             }
@@ -400,6 +399,8 @@ class SfCourseController extends Controller
         }
 
     }
+
+
 
     public function Sprout(Request $request)
     {
@@ -571,6 +572,292 @@ class SfCourseController extends Controller
 
     }
 
+    public function takeLearingPathCourse(Request $request, $course_id, $lpcid)
+    {
+        try {
+
+
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+            $courseStatusID = Status::getId('completed');
+
+            $user_id = Auth::id();
+            $baseDomain = 'https://' . $company->domain . '.davtonlms.com/';
+            if ($company->url != "") {
+                $baseDomain = $company->url . "/";
+            }
+
+
+            $this->data['session'] = 'uc_' . Auth::id() . time();
+            $this->data['scormlog_url'] = url('api/savescormlms');
+
+            $learning_path_course = Learning_path_course::find($lpcid);
+            if (!is_object($learning_path_course)) {
+
+                return redirect("sf/course")->with('error', 'Invalid learning path ID!');
+            }
+
+
+
+            $course_user = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->where('course_id', $learning_path_course->course_id)
+                ->first();
+
+
+
+            if (!is_object($course_user)) {
+
+                return redirect("sf/course")->with('error', 'Invalid course selected!');
+            }
+
+            //get all the courses and learning part that a user has access
+            $getallUserLearniingpathcourse = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->get();
+            $course_lp_status_array = [];
+
+            //loop through the result and see where the result stand
+            foreach ($getallUserLearniingpathcourse as $lp) {
+                $learning_path_level_id = $lp->learning_path_level_id;
+                $status_id = $lp->status_id;
+                // Check if the learning_path_level_id already exists in the array
+                if (isset($course_lp_status_array[$learning_path_level_id])) {
+                    // If it exists, check if the current status_id is not 10
+                    if ($status_id != 10) {
+                        // Update the array with the current status_id if it's not 10
+                        $course_lp_status_array[$learning_path_level_id] = $status_id;
+                    }
+                } else {
+                    // If it doesn't exist, simply add the status_id to the array
+                    $course_lp_status_array[$learning_path_level_id] = $status_id;
+                }
+            }
+
+            // dd($course_lp_status_array);
+            // Get the array of course_ids (keys)
+            $lp_level_course_ids = array_keys($course_lp_status_array);
+
+            // Find the index of the current course in the array
+            $current_lpcourse_index = array_search($learning_path_course->learning_path_level_id, $lp_level_course_ids);
+
+            // Check if the current course is not the first in the array
+            if ($current_lpcourse_index > 0) {
+                // Loop through all courses before the current course
+                for ($i = 0; $i < $current_lpcourse_index; $i++) {
+                    $previous_lp_course_id = $lp_level_course_ids[$i]; // Get the previous course id
+
+                    // Check if the previous course has the complete status_id
+                    if ($course_lp_status_array[$previous_lp_course_id] != $courseStatusID) {
+                        // If any previous course is not completed, return a message
+                        return back()->with('error', 'Please complete the preceding learning path, before you continue with this course.');
+                    }
+                }
+
+                // If all previous courses are completed, allow access to the current course
+                echo "continue";
+            }
+
+            //getting the courses in a particular level that the course exist
+            $user_course_level = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->where('learning_path_level_id', $course_user->learning_path_level_id)
+                ->get();
+
+            $course_status_array = [];
+
+            // Loop through the result and build the associative array
+            foreach ($user_course_level as $course) {
+                $course_status_array[$course->course_id] = $course->status_id; // Assuming 'status_id' holds the status
+            }
+
+            // Get the array of course_ids (keys)
+            $course_ids = array_keys($course_status_array);
+
+            // Find the index of the current course in the array
+            $current_course_index = array_search($course_id, $course_ids);
+
+            // Check if the current course is not the first in the array
+            if ($current_course_index > 0) {
+                // Loop through all courses before the current course
+                for ($i = 0; $i < $current_course_index; $i++) {
+                    $previous_course_id = $course_ids[$i]; // Get the previous course id
+
+                    // Check if the previous course has the complete status_id
+                    if ($course_status_array[$previous_course_id] != $courseStatusID) {
+                        // If any previous course is not completed, return a message
+                        return back()->with('error', 'Please complete the preceding course, before you continue with this course.');
+                    }
+                }
+
+                // If all previous courses are completed, allow access to the current course
+                echo "continue";
+            }
+
+
+            //fetch all completed courses under the same course level and learning path and check if this present course is completed.
+            $previous_completed_courses = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->where('learning_path_level_id', $course_user->learning_path_level_id) // Same level
+                ->where('status_id', $courseStatusID) // Ensure they are completed
+                ->pluck('course_id');
+
+            if ($previous_completed_courses->contains($course_id)) {
+                return back()->with('error', 'Course completed proceed to the next course');
+            }
+
+            //checking if the previous learning path is completed before proceeding
+            // dd($previous_completed_courses);
+
+            $this->data['course'] = $course = $course_user->course;
+
+            //get course duration
+            $lpDuration = Learning_path_duration::where('learning_path_id', $learning_path_course->learning_path_id)->where('company_id', $company->id)->latest()->first();
+
+
+            if (is_object($lpDuration)) {
+                $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                $today = date("Y-m-d");
+
+                if ($courseStartDate > $today) {
+                    return redirect("sf/course")->with('error', 'Learning Path not active yet!');
+                }
+
+                if ($courseEndDate < $today) {
+                    return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                }
+            }else{
+                $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+
+
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
+
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
+                }
+            }
+
+
+
+
+            //get retake count
+            if (!is_object($course)) {
+                return redirect("sf/course")->with('error', 'Course does not exist!');
+            }
+
+            //determine course type
+            if (!is_object($course->type)) {
+                return redirect("sf/course")->with('error', 'Invalid Course type');
+            }
+
+
+
+            if ($course->type->slug != "scorm") {
+                return redirect("sf/course/play/" . $course_user->id . '/' . $course->slug);
+            }
+
+
+            if (!is_object($course->scorm_type)) {
+                return redirect("sf/course")->with('error', 'unknown scorm type');
+            }
+
+
+            //            $course_user = Course_user::where('course_id',$course->id)
+            //                ->where('user_id',Auth::id())
+            //                ->orderBy('id','desc')
+            //                ->first();
+
+            if (!is_object($course_user)) {
+                return redirect("sf/course")->with('error', 'Course not yet assigned to you');
+            }
+
+
+
+            //get number of views
+            $view_count = Course_view::where('user_id', Auth::id())
+                ->where('course_id', $course->id)
+                ->where('course_user_id', $course_user->id)
+                ->count();
+
+            if ($view_count == 0) {
+                //update course user
+                //this is the first time of taking course
+                //set progress bar to 25
+                $course_user->progress_bar = 25;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->start_date = date('Y-m-d H:i:s');
+                $course_user->save();
+            }
+
+
+            //get course modules
+            $this->data['module_page'] = false;
+            if ($course->scorm_type->slug == "module") {
+                $this->data['module_page'] = true;
+            }
+
+            $this->data['modules'] = Module::where('course_id', $course->id)->get();
+
+            $this->data['course_id'] = $course->id;
+            $this->data['module_id'] = null;
+
+
+
+            if (isset($_GET['m'])) {
+                $module = Module::where('slug', $_GET['m'])->where('course_id', $course->id)->first();
+
+                if (!is_object($module)) {
+                    return redirect('sf/course/playscorm/' . $course->slug)->with('error', 'Module not found');
+                }
+
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html';
+                $this->data['course_name'] = $module->name;
+                $this->data['module_id'] =  $module->id;
+                $this->data['created_at'] = $module->created_at;
+            } else {
+
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html';
+                $this->data['course_name'] = $course->name;
+                $this->data['created_at'] = $course->created_at;
+            }
+
+
+            //log course view
+            $course_view = new Course_view();
+            $course_view->user_id = Auth::id();
+            $course_view->course_id = $course->id;
+            $course_view->course_user_id = $course_user->id;
+            $course_view->save();
+
+
+            $this->data['preview_page'] = 'yes';
+            $this->data['scorm_page'] = 'yes';
+            $this->data['course_user_id'] = $course_user->id;
+
+            $user_scormlog = Course_user_scormlog::where('course_user_id', $course_user->id)->orderBy('id', 'DESC')->first();
+
+            if (is_object($user_scormlog)) {
+                $this->data['previous_state'] = json_decode($user_scormlog->log, true);
+            }
+
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id', $course->id)->count();
+
+            return view('staff.course.take_scorm_course')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
 
     public function takeSurvey(Request $request, $course_user_id, $slug)
     {
