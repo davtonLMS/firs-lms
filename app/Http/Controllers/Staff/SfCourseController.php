@@ -195,21 +195,31 @@ class SfCourseController extends Controller
     {
         try {
 
-            $validator = Validator::make(['slug'=>$slug], [
+            $validator = Validator::make(['slug' => $slug], [
                 'slug' => 'required|exists:learning_path,slug',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(" | ",$validator->messages()->all()));
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
-
-            $this->data['learning_path'] = $learning_path = Learning_path::where('slug',$slug)->first();
+            $completedStatusId = Status::getId('completed');
+            $userId = Auth::id();
+            $this->data['learning_path'] = $learning_path = Learning_path::where('slug', $slug)->first();
 
             $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
-                ->orderBy('name','asc')
+                ->orderBy('name', 'asc')
                 ->get();
 
+            $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
+                ->orderBy('name', 'asc')
+                ->pluck('id');
 
-            //course id
+            $this->data['compeleted_courses'] = Course_user::where('learning_path_id', $learning_path->id)
+                ->whereIn('learning_path_level_id', $plucklevels)  // Filter by the level IDs from the learning path
+                ->where('status_id', $completedStatusId) // Assuming this is the status ID for completed courses
+                ->where('user_id', $userId)
+                ->pluck('course_id') // Assuming `course_id` is the field for the completed course ID
+                ->toArray();
+            // dd($this->data['compeleted_courses']);
 
             $this->data['allowedStatusIDs'] = array();
 
@@ -222,7 +232,7 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             return view('staff.course.learningpath_courses')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
