@@ -28,6 +28,7 @@ use App\Models\Emailcontent;
 use App\Models\Learning_path;
 use App\Models\Learning_path_course;
 use App\Models\Learning_path_course_user;
+use App\Models\Learning_path_duration;
 use App\Models\Learning_path_level;
 use App\Models\Learning_path_staff;
 use App\Models\Mail;
