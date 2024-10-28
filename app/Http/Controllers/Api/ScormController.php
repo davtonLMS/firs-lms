@@ -190,7 +190,9 @@ class ScormController extends Controller
                     if(is_object($course_user)){
                         if ($course_user->status->slug == "completed") {
 
-                            $updatedCourseUser = updateMarkScormCourse($course_user);
+                            updateMarkScormCourse($course_user);
+
+                            //call learning path function here
 
                             return response()->json(['status' => true], 200);
 

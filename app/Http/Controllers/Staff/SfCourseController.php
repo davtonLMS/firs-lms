@@ -208,6 +208,9 @@ class SfCourseController extends Controller
                 ->orderBy('name','asc')
                 ->get();
 
+
+            //course id
+
             $this->data['allowedStatusIDs'] = array();
 
             $notStartedID = Status::getId(config('status.NotStarted'));
@@ -565,6 +568,7 @@ class SfCourseController extends Controller
         }
 
     }
+
 
     public function takeSurvey(Request $request, $course_user_id, $slug)
     {
