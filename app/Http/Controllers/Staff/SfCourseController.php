@@ -39,6 +39,7 @@ use App\Models\Resource;
 use App\Models\Role;
 use App\Models\Scorm_log;
 use App\Models\Status;
+use App\Models\SurveyResponse;
 use App\User;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Carbon\Carbon;
@@ -879,32 +880,60 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $user_id = Auth::id();
-            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            $baseDomain = 'https://' . $company->domain . '.davtonlms.com/';
             if ($company->url != "") {
-                $baseDomain = $company->url."/";
+                $baseDomain = $company->url . "/";
             }
 
 
-            $course_user = Course_user::where('id',$course_user_id)
-                ->where('user_id',$user_id)
+            $course_user = Course_user::where('id', $course_user_id)
+                ->where('user_id', $user_id)
                 ->first();
 
-            if(!is_object($course_user)){
+            if (!is_object($course_user)) {
 
-                return redirect("sf/course")->with('error','Invalid course selected!');
+                return redirect("sf/course")->with('error', 'Invalid course selected!');
             }
 
             $this->data['course'] = $course = $course_user->course;
+            $this->data['course_user_id'] = $course_user_id;
 
             //get view count
-            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+            $this->data['view_count'] = Course_view::where('course_id', $course->id)->count();
 
             return view('staff.course.take_survey')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
+
+
+    public function SubmitSurvey(Request $request)
+    {
+        $answer = $request->answer;
+        $course_user = $request->course_user;
+        $user_id = Auth::User()->id;
+
+        $data = [
+            'course_user_id' =>  $course_user,
+            'user_id' =>  $user_id,
+            'question_1' =>  $answer["question1"],
+            'question_2' =>  $answer["question2"],
+            'question_3' =>  $answer["question3"],
+            'question_4' =>  $answer["question4"],
+            'question_5' =>  $answer["question5"],
+            'question_6' =>  $answer["question6"],
+            'question_7' =>  $answer["question7"],
+            'question_8' =>  $answer["question8"],
+        ];
+        $save =  SurveyResponse::create($data);
+        if ($save) {
+            return "success";
+        } else {
+            return "failed";
+        }
+    }
+
 
     public function completeCourse(Request $request, $slug )
     {
