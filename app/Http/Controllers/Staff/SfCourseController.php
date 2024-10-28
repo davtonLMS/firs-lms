@@ -773,7 +773,6 @@ class SfCourseController extends Controller
 
 
             if ($course->type->slug != "scorm") {
-                dd($course->type->slug);
                 return redirect("sf/course/play/" . $course_user->id . '/' . $course->slug);
             }
 
