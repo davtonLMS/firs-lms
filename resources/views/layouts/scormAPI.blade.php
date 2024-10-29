@@ -264,7 +264,6 @@
     var userId = "<?php echo Auth::id(); ?>";
     var courseId = "<?php echo $course_id; ?>";
     var moduleId = "<?php echo $module_id; ?>";
-    var lpcid = "<?php echo $learningPathCourseID; ?>";
     var session = "<?php echo $session; ?>";
     var previousDataState = "";
     var storeName = 'scormData_' + courseId
