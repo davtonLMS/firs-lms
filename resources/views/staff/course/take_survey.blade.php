@@ -18,10 +18,12 @@
     <div class="container-wrapper">
 
 
+
         <div class="container">
             <div class="survey-slider ">
                 <div class="questions">
                     <div class="question mySlides fade">
+
                         <div class="">
                             <h3>1 of 8</h3>
                             <div class="dots-container">
@@ -34,6 +36,7 @@
                                 <span class="dot" onclick="currentSlide(7)"></span>
                                 <span class="dot" onclick="currentSlide(8)"></span>
                             </div>
+
                         </div>
                         <div class="inner-width">
                             <h2 class="heading">What do you think?</h2>
@@ -41,6 +44,7 @@
                                 <div class="">
                                     <p class="question-tag">Question 1</p>
                                     <h6 class="paragraph">On a scale of 1 to 10, how would you rate the clarity of the course instructions?</h6>
+
                                 </div>
                                 <div class="button-container">
                                     <div class="flex">
@@ -62,8 +66,11 @@
                                     </div>
 
                                 </div>
+
                             </div>
                         </div>
+
+
 
                     </div>
                     <div class="question mySlides fade">
@@ -79,6 +86,7 @@
                                 <span class="dot" onclick="currentSlide(7)"></span>
                                 <span class="dot" onclick="currentSlide(8)"></span>
                             </div>
+
                         </div>
                         <div class="inner-width">
                             <h2 class="heading">What do you think?</h2>
@@ -94,6 +102,7 @@
                                         <button onclick="SelectOption(12)" class="button option" type="button" value="Meet expectations">Meet expectations</button>
                                         <button onclick="SelectOption(13)" class="button option" type="button" value="Exceeded expectations">Exceeded expectations</button>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
@@ -112,6 +121,7 @@
                                 <span class="dot" onclick="currentSlide(7)"></span>
                                 <span class="dot" onclick="currentSlide(8)"></span>
                             </div>
+
                         </div>
                         <div class="inner-width">
                             <h2 class="heading">What do you think?</h2>
@@ -128,10 +138,10 @@
                                         <button onclick="SelectOption(17)" class="button option" type="button" value="Likely">Likely</button>
                                         <button onclick="SelectOption(18)" class="button option" type="button" value="Very likely">Very likely</button>
                                     </div>
+
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="question mySlides fade">
                         <div class="">
@@ -146,6 +156,7 @@
                                 <span class="dot" onclick="currentSlide(7)"></span>
                                 <span class="dot" onclick="currentSlide(8)"></span>
                             </div>
+
                         </div>
                         <div class="inner-width">
                             <h2 class="heading">What do you think?</h2>
@@ -171,7 +182,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="question mySlides fade">
                         <div class="">
@@ -211,7 +221,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="question mySlides fade">
                         <div class="">
@@ -226,6 +235,7 @@
                                 <span class="dot" onclick="currentSlide(7)"></span>
                                 <span class="dot" onclick="currentSlide(8)"></span>
                             </div>
+
                         </div>
                         <div class="inner-width">
                             <h2 class="heading">What do you think?</h2>
@@ -245,7 +255,6 @@
                                 </div>
                             </div>
                         </div>
-
                     </div>
                     <div class="question mySlides fade">
                         <div class="">
@@ -278,6 +287,7 @@
                             </div>
                         </div>
 
+
                     </div>
                     <div class="question mySlides fade">
                         <div class="">
@@ -308,9 +318,13 @@
                                     <input type="hidden" name="course_user" id="course_user" value="{{$course_user_id}}">
                                 </div>
                             </div>
+
                             <div class="loader-wrapper" id="loader-wrapper">
                                 <div class="loader"></div>
                             </div>
+                        </div>
+                        <div class="loader-wrapper" id="loader-wrapper">
+                            <div class="loader"></div>
                         </div>
                     </div>
                     <!-- Add more questions as needed -->
@@ -320,7 +334,6 @@
                         <button id="next-btn" class="btn next-btn next" onclick="plusSlides(1)">Next</button>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -329,5 +342,5 @@
 <script src="{{ asset('admin/js/jquery.min.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
 <script defer src="{{ asset('survey/scripts.js') }}"></script>
-
 </html>
+

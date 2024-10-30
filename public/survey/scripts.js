@@ -208,7 +208,6 @@ function submitForm() {
 
 
 
-
 function SelectOption(n) {
   const button = document.getElementsByClassName("button");
   let clicked;
@@ -270,7 +269,4 @@ function SelectOption(n) {
     button[i].classList.remove("selected")
   }
   clicked.classList.add("selected")
-
-
-
 }
