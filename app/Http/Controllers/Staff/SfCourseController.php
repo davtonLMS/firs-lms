@@ -96,7 +96,7 @@ class SfCourseController extends Controller
                 ->get();
 
             $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
-                ->with('learningPath')
+                ->with('learningPath', 'learningDuration')
                 ->get();
 
             // dd($this->data['assigned_paths']);
@@ -276,19 +276,41 @@ class SfCourseController extends Controller
             //get course duration
             $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
 
-            if (is_object($courseDuration)) {
-                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
-                $today = date("Y-m-d");
 
-                if ($courseStartDate > $today) {
-                    return back()->with('error', 'Course not active yet!');
+            if ($this->data['course_user']->learning_path_id) {
+                $lpDuration = Learning_path_duration::where('learning_path_id', $this->data['course_user']->learning_path_id)->where('company_id', $company->id)->latest()->first();
+
+                if (is_object($lpDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                    $today = date("Y-m-d");
+
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Learning Path not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                    }
                 }
+            } else {
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
 
-                if ($courseEndDate < $today) {
-                    return back()->with('error', 'Course duration has expired!');
+                    // dd($courseStartDate, $courseEndDate, $today, $course->id);
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
                 }
             }
+
+
 
             if (!is_object($course)) {
                 return back()->with('error', 'Course does not exist!');
@@ -468,20 +490,38 @@ class SfCourseController extends Controller
             //get course duration
             $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
 
+            if ($course_user->learning_path_id) {
+                $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
-            if (is_object($courseDuration)) {
-                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
-                $today = date("Y-m-d");
+                if (is_object($lpDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                    $today = date("Y-m-d");
 
-                if ($courseStartDate > $today) {
-                    return redirect("sf/course")->with('error', 'Course not active yet!');
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Learning Path not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                    }
                 }
+            } else {
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
 
-                if ($courseEndDate < $today) {
-                    return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
                 }
             }
+
 
 
             //get retake count
@@ -662,6 +702,7 @@ class SfCourseController extends Controller
             // Find the index of the current course in the array
             $current_lpcourse_index = array_search($learning_path_course->learning_path_level_id, $lp_level_course_ids);
 
+
             // Check if the current course is not the first in the array
             if ($current_lpcourse_index > 0) {
                 // Loop through all courses before the current course
@@ -748,7 +789,7 @@ class SfCourseController extends Controller
                 if ($courseEndDate < $today) {
                     return redirect("sf/course")->with('error', 'Learning path duration has expired!');
                 }
-            }else{
+            } else {
                 $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
 
 
@@ -756,18 +797,18 @@ class SfCourseController extends Controller
                     $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
                     $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
                     $today = date("Y-m-d");
-    
+
                     if ($courseStartDate > $today) {
                         return redirect("sf/course")->with('error', 'Course not active yet!');
                     }
-    
+
                     if ($courseEndDate < $today) {
                         return redirect("sf/course")->with('error', 'Course duration has expired!');
                     }
                 }
             }
 
-     
+
 
 
             //get retake count

@@ -19,6 +19,10 @@ class Learning_path_staff extends Model implements Auditable {
         return $this->belongsTo('App\Models\Learning_path');
     }
 
+    public function learningDuration(){
+        return $this->belongsTo('App\Models\Learning_path_duration', 'learning_path_id', 'learning_path_id');
+    }
+
     public function user(){
         return $this->belongsTo('App\User');
     }
