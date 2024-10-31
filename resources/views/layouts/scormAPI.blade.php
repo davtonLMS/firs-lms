@@ -456,7 +456,6 @@
                 userId: userId,
                 courseId: courseId,
                 moduleId: moduleId,
-                lpcid: lpcid,
                 session:session,
                 status: status }
 
