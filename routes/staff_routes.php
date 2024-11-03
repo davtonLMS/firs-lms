@@ -42,7 +42,6 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::post('course/rasavequizte/{id}', [SfCourseController::class,'rateCourse']);
 
 
-
     Route::get('sf/quiz/{id}/{cid}/{slug}', [SfCourseController::class,'takeQuiz']);
 
     Route::get('sf/course/library', [SfCourseController::class,'library']);

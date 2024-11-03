@@ -91,6 +91,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/course/assignments/{id}',  [HrCourseController::class, 'assignments']);
     Route::any('hr/course/assignment/staffs/{ref}',  [HrCourseController::class, 'assignmentStaff']);
     Route::any('hr/course/setduration/{id}',  [HrCourseController::class, 'setDuration']);
+    Route::any('hr/learningpath/setduration/{id}',  [HrCourseController::class, 'LpsetDuration']);
     Route::any('hr/course/seteditduration/{id}',  [HrCourseController::class, 'setEditDuration']);
     Route::get('hr/course/requests',  [HrCourseController::class, 'courseRequests']);
 //    Route::post('hr/course/setduration',  [HrCourseController::class, 'setDuration']);
@@ -157,6 +158,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/learningpath/edit',   [HrCourseController::class, 'editLearningPath']);
     Route::any('hr/learningpath/staff/{id}', [HrCourseController::class, 'learningPathStaff']);
     Route::any('hr/learningpath/assignstaff/{id}', [HrCourseController::class, 'assignStaffToLearningPath']);
+    Route::any('hr/learningpath/uploadbatch/{id}', [HrCourseController::class, 'MultipleassignStaffToLearningPath']);
     Route::any('hr/learningpath/setup/{id}', [HrCourseController::class, 'setupLearningPath']);
     Route::any('hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);

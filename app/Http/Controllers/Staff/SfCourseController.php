@@ -90,62 +90,64 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['inprogress_status_id'] = Status::getId('in-progress');
 
-            $this->data['requested_course'] = Course_request::where('user_id',$user_id)
+            $this->data['requested_course'] = Course_request::where('user_id', $user_id)
                 ->whereNull('status_id')
                 ->with('course')
                 ->get();
 
-            $this->data['assigned_paths'] = Learning_path_staff::where('user_id',$user_id)
-                ->with('learningPath')
+            $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
+                ->with('learningPath', 'learningDuration')
                 ->get();
+
+            // dd($this->data['assigned_paths']);
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
-            $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
-                ->with(['course','duration'])
-                ->where(function($query) {
-                    $query->where('course_mode_id',NULL)
-                        ->orWhere('course_mode_id','!=',CourseMode::getId('requested'));
+            $this->data['assigned_course'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
+                ->with(['course', 'duration'])
+                ->where(function ($query) {
+                    $query->where('course_mode_id', NULL)
+                        ->orWhere('course_mode_id', '!=', CourseMode::getId('requested'));
                 })
-                ->where('status_id','!=',$uncompletedID)
-                ->where('status_id','!=',$completedID)
-                ->where('status_id','!=',$inProgressID)
-                ->orderBy('id','desc')
+                ->where('status_id', '!=', $uncompletedID)
+                ->where('status_id', '!=', $completedID)
+                ->where('status_id', '!=', $inProgressID)
+                ->orderBy('id', 'desc')
                 ->whereNull('visible')
                 ->get();
 
 
-            $this->data['user_requested_courses'] = Course_user::where('user_id',$user_id)
-                ->with(['course','duration'])
-                ->where('course_mode_id',$requestedID)
-                ->where('status_id','!=',$uncompletedID)
-                ->where('status_id','!=',$completedID)
-                ->orderBy('id','desc')
+            $this->data['user_requested_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
+                ->with(['course', 'duration'])
+                ->where('course_mode_id', $requestedID)
+                ->where('status_id', '!=', $uncompletedID)
+                ->where('status_id', '!=', $completedID)
+                ->orderBy('id', 'desc')
                 ->whereNull('visible')
                 ->get();
 
 
-//            dd($this->data['user_requested_courses']);
+            //            dd($this->data['user_requested_courses']);    
 
 
-            $this->data['self_enrolled_courses'] = Course_user::where('user_id',$user_id)
-                ->with(['course','course.courseDuration'])
+            $this->data['self_enrolled_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
+                ->with(['course', 'course.courseDuration'])
                 ->whereNull('visible')
                 ->whereNull('status_id')
-                ->where('course_assignment_type_id',$self_enrolled_id)
+                ->where('course_assignment_type_id', $self_enrolled_id)
                 ->get();
 
 
-            $this->data['completed_courses'] = Course_user::where('user_id',$user_id)
+            $this->data['completed_courses'] = Course_user::where('user_id', $user_id)
                 ->with('course')
-                ->orderBy('id','desc')
-                ->where('status_id',Status::getId('completed','course'))
+                ->orderBy('id', 'desc')
+                ->where('status_id', Status::getId('completed', 'course'))
                 ->paginate($this->page_count);
 
 
-            $this->data['uncompleted_courses'] = Course_user::where('user_id',$user_id)
+            $this->data['uncompleted_courses'] = Course_user::where('user_id', $user_id)
                 ->with('course')
-                ->where('status_id',Status::getId('uncompleted','course'))
+                ->where('status_id', Status::getId('uncompleted', 'course'))
                 ->paginate($this->page_count);
 
 
@@ -153,9 +155,27 @@ class SfCourseController extends Controller
             $this->data['staff_course_page'] = 'yes';
             $this->data['timeSpent'] = 'yes';
 
+            // Get the survey responses and map course IDs manually
+            $this->data['takensurvey'] = SurveyResponse::where('user_id', $user_id)
+                ->with('course_user.course')
+                ->get()
+                ->map(function ($surveyResponse) {
+                    // Check if 'course_user' exists and has a 'course' relationship
+                    if (isset($surveyResponse->course_user[0]->course->id)) {
+                        return $surveyResponse->course_user[0]->course->id;
+                    }
+                    return null;
+                })
+                ->filter() // Remove null values
+                ->toArray();
+
+
+            // @if(!$takensurvey)
+            // @endif
+            // dd($this->data['takensurvey']);
 
             return view('staff.course.staff_course')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -171,13 +191,13 @@ class SfCourseController extends Controller
             $inprogress_status_id = Status::getId('in-progress');
 
 
-            $this->data['courses'] = Course_user::where('user_id',$user_id)
-                ->where('status_id',$inprogress_status_id)
+            $this->data['courses'] = Course_user::where('user_id', $user_id)
+                ->where('status_id', $inprogress_status_id)
                 ->has('course')
-//                ->has('course.courseDuration')
-//                ->has('duration')
-                ->with(['course','course.courseDuration','duration'])
-                ->orderBy('id','desc')
+                //                ->has('course.courseDuration')
+                //                ->has('duration')
+                ->with(['course', 'course.courseDuration', 'duration'])
+                ->orderBy('id', 'desc')
                 ->whereNull('visible')
                 ->get();
 
@@ -186,9 +206,10 @@ class SfCourseController extends Controller
             $this->data['staff_course_page'] = 'yes';
             $this->data['timeSpent'] = 'yes';
 
+            // dd($this->data['courses']);
 
             return view('staff.course.course_inprogress')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -244,34 +265,54 @@ class SfCourseController extends Controller
         try {
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
-            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
-            if ($company->url != ""){
-                $baseDomain = $company->url.'/';
+            $baseDomain = 'https://' . $company->domain . '.davtonlms.com/';
+            if ($company->url != "") {
+                $baseDomain = $company->url . '/';
             }
 
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
             $this->data['course'] = $course = $course_user->course;
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
+            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+          
+            if ($this->data['course_user']->learning_path_id) {
+                $lpDuration = Learning_path_duration::where('learning_path_id', $this->data['course_user']->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
-            if(is_object($courseDuration)){
+                if (is_object($lpDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                    $today = date("Y-m-d");
 
-                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
-                $today = date("Y-m-d");
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Learning Path not active yet!');
+                    }
 
-                if($courseStartDate > $today){
-                    return back()->with('error','Course not active yet!');
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                    }
                 }
+            } else {
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
 
-                if($courseEndDate < $today){
-                    return back()->with('error','Course duration has expired!');
+                    // dd($courseStartDate, $courseEndDate, $today, $course->id);
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
                 }
             }
 
-            if(!is_object($course)){
-                return back()->with('error','Course does not exist!');
+
+
+            if (!is_object($course)) {
+                return back()->with('error', 'Course does not exist!');
             }
 
             $user = Auth::user();
@@ -294,34 +335,34 @@ class SfCourseController extends Controller
 
 
             //determine course type
-            if(!is_object($course->type)) {
-                return back()->with('error','Invalid Course type');
+            if (!is_object($course->type)) {
+                return back()->with('error', 'Invalid Course type');
             }
 
-            if($course->type->slug == "scorm"){
+            if ($course->type->slug == "scorm") {
 
-                return redirect("sf/course/playscorm/".$course_user_id."/".$course->slug);
+                return redirect("sf/course/playscorm/" . $course_user_id . "/" . $course->slug);
             }
 
             $this->data['course_id'] = $course->id;
 
             //get number of views
-            $view_count = Course_view::where('course_user_id',$course_user_id)->count();
+            $view_count = Course_view::where('course_user_id', $course_user_id)->count();
 
-            $course_user = Course_user::where('id',$course_user_id)->first();
+            $course_user = Course_user::where('id', $course_user_id)->first();
 
-            if(is_object($course_user)) {
+            if (is_object($course_user)) {
                 $this->data['course_user_id'] = $course_user->id;
             } else {
                 $this->data['course_user_id'] = 0;
             }
 
-            if($view_count == 0 ){
+            if ($view_count == 0) {
                 //update course user
                 //this is the first time of taking course
                 //set progress bar to 25
-                if(is_object($course_user)){
-//                    $course_user->progress_bar = 25;
+                if (is_object($course_user)) {
+                    //                    $course_user->progress_bar = 25;
                     $course_user->status_id = Status::getId('in-progress');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
@@ -329,13 +370,13 @@ class SfCourseController extends Controller
             }
 
             //check if course has any quiz
-//            $hasQuiz = Quiz::where('course_id',$course->id)->count();
+            //            $hasQuiz = Quiz::where('course_id',$course->id)->count();
 
-//            if($hasQuiz == 0 ){
-//                $this->data['showCompleteBtn'] = true;
-//            } else {
-//                $this->data['showCompleteBtn'] = false;
-//            }
+            //            if($hasQuiz == 0 ){
+            //                $this->data['showCompleteBtn'] = true;
+            //            } else {
+            //                $this->data['showCompleteBtn'] = false;
+            //            }
 
             $this->data['showCompleteBtn'] = true;
 
@@ -354,19 +395,18 @@ class SfCourseController extends Controller
             $this->data['preview_page'] = 'yes';
 
             //get view count
-            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+            $this->data['view_count'] = Course_view::where('course_id', $course->id)->count();
 
             //get first course module
-            $module = $course->modules()->orderBy('position','asc')->first();
+            $module = $course->modules()->orderBy('position', 'asc')->first();
 
-            if(is_object($module)) {
+            if (is_object($module)) {
 
                 if (is_object($module->topics) && count($module->topics) > 0) {
                     //get first module's topic
                     $topic = $module->topics()->first();
 
-                    if(is_object($topic) && count($module->topics) > 0)
-                    {
+                    if (is_object($topic) && count($module->topics) > 0) {
                         //get topic's primary content
                         $primary_content = $topic->pryResource;
 
@@ -377,39 +417,34 @@ class SfCourseController extends Controller
 
 
 
-                            if(is_object($primary_content->category)) {
+                            if (is_object($primary_content->category)) {
                                 if ($primary_content->category->slug == 'text') {
-                                    $this->data['primary_content'] = $baseDomain.$primary_content->content;
+                                    $this->data['primary_content'] = $baseDomain . $primary_content->content;
                                 }
                             }
 
-//                          $this->data['primary_content'] = asset($primary_content->content);
+                            //                          $this->data['primary_content'] = asset($primary_content->content);
                         } else {
                             $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                         }
-
-
                     } else {
-                        session(['error'=>'Course module has no topics attached!']);
+                        session(['error' => 'Course module has no topics attached!']);
                         return back();
                     }
-
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                 }
-
             } else {
-                session(['error'=>'Course has no modules yet']);
+                session(['error' => 'Course has no modules yet']);
                 return back();
             }
 
 
 
             return view('staff.course.take_course')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
 
@@ -419,10 +454,9 @@ class SfCourseController extends Controller
         try {
 
             return view('staff.course.sprout')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function takeScormCourse(Request $request, $course_user_id, $slug)
@@ -434,85 +468,103 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $user_id = Auth::id();
-            $baseDomain = 'https://'.$company->domain.'.davtonlms.com/';
+            $baseDomain = 'https://' . $company->domain . '.davtonlms.com/';
             if ($company->url != "") {
-                $baseDomain = $company->url."/";
+                $baseDomain = $company->url . "/";
             }
 
 
-            $this->data['session'] = 'uc_'.Auth::id().time();
+            $this->data['session'] = 'uc_' . Auth::id() . time();
             $this->data['scormlog_url'] = url('api/savescormlms');
 
-            $course_user = Course_user::where('id',$course_user_id)
-                ->where('user_id',$user_id)
+            $course_user = Course_user::where('id', $course_user_id)
+                ->where('user_id', $user_id)
                 ->first();
 
-            if(!is_object($course_user)){
+            if (!is_object($course_user)) {
 
-                return redirect("sf/course")->with('error','Invalid course selected!');
+                return redirect("sf/course")->with('error', 'Invalid course selected!');
             }
 
             $this->data['course'] = $course = $course_user->course;
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id',$course->id)->where('company_id',$company->id)->latest()->first();
+            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
 
+            if ($course_user->learning_path_id) {
+                $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
-            if(is_object($courseDuration)){
-                $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
-                $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
-                $today = date("Y-m-d");
+                if (is_object($lpDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                    $today = date("Y-m-d");
 
-                if($courseStartDate > $today){
-                    return redirect("sf/course")->with('error','Course not active yet!');
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Learning Path not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                    }
                 }
+            } else {
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
 
-                if($courseEndDate < $today){
-                    return redirect("sf/course")->with('error','Course duration has expired!');
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
                 }
             }
+
 
 
             //get retake count
-            if(!is_object($course)){
-                return redirect("sf/course")->with('error','Course does not exist!');
+            if (!is_object($course)) {
+                return redirect("sf/course")->with('error', 'Course does not exist!');
             }
 
             //determine course type
-            if(!is_object($course->type)) {
-                return redirect("sf/course")->with('error','Invalid Course type');
+            if (!is_object($course->type)) {
+                return redirect("sf/course")->with('error', 'Invalid Course type');
             }
 
 
 
-            if($course->type->slug != "scorm"){
-                return redirect("sf/course/play/".$course->slug);
+            if ($course->type->slug != "scorm") {
+                return redirect("sf/course/play/" . $course_user->id . '/' . $course->slug);
             }
 
 
-            if(!is_object($course->scorm_type)){
-                return redirect("sf/course")->with('error','unknown scorm type');
+            if (!is_object($course->scorm_type)) {
+                return redirect("sf/course")->with('error', 'unknown scorm type');
             }
 
 
-//            $course_user = Course_user::where('course_id',$course->id)
-//                ->where('user_id',Auth::id())
-//                ->orderBy('id','desc')
-//                ->first();
+            //            $course_user = Course_user::where('course_id',$course->id)
+            //                ->where('user_id',Auth::id())
+            //                ->orderBy('id','desc')
+            //                ->first();
 
-            if(!is_object($course_user)){
-                return redirect("sf/course")->with('error','Course not yet assigned to you');
+            if (!is_object($course_user)) {
+                return redirect("sf/course")->with('error', 'Course not yet assigned to you');
             }
 
 
 
             //get number of views
-            $view_count = Course_view::where('user_id',Auth::id())
-                ->where('course_id',$course->id)
-                ->where('course_user_id',$course_user->id)
+            $view_count = Course_view::where('user_id', Auth::id())
+                ->where('course_id', $course->id)
+                ->where('course_user_id', $course_user->id)
                 ->count();
 
-            if($view_count == 0 ){
+            if ($view_count == 0) {
                 //update course user
                 //this is the first time of taking course
                 //set progress bar to 25
@@ -525,31 +577,31 @@ class SfCourseController extends Controller
 
             //get course modules
             $this->data['module_page'] = false;
-            if($course->scorm_type->slug == "module"){
+            if ($course->scorm_type->slug == "module") {
                 $this->data['module_page'] = true;
             }
 
-            $this->data['modules'] = Module::where('course_id',$course->id)->get();
+            $this->data['modules'] = Module::where('course_id', $course->id)->get();
 
             $this->data['course_id'] = $course->id;
             $this->data['module_id'] = null;
 
 
 
-            if(isset($_GET['m'])){
-                $module = Module::where('slug',$_GET['m'])->where('course_id',$course->id)->first();
+            if (isset($_GET['m'])) {
+                $module = Module::where('slug', $_GET['m'])->where('course_id', $course->id)->first();
 
-                if(!is_object($module)){
-                    return redirect('sf/course/playscorm/'.$course->slug)->with('error','Module not found');
+                if (!is_object($module)) {
+                    return redirect('sf/course/playscorm/' . $course->slug)->with('error', 'Module not found');
                 }
 
-                $this->data['scorm_link'] = $baseDomain.'scorm_zip/'.$module->slug.'/index_lms.html';
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html';
                 $this->data['course_name'] = $module->name;
                 $this->data['module_id'] =  $module->id;
                 $this->data['created_at'] = $module->created_at;
             } else {
 
-                $this->data['scorm_link'] = $baseDomain.'scorm_zip/'.$course->slug.'/index_lms.html';
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html';
                 $this->data['course_name'] = $course->name;
                 $this->data['created_at'] = $course->created_at;
             }
@@ -567,21 +619,307 @@ class SfCourseController extends Controller
             $this->data['scorm_page'] = 'yes';
             $this->data['course_user_id'] = $course_user->id;
 
-            $user_scormlog = Course_user_scormlog::where('course_user_id',$course_user->id)->orderBy('id', 'DESC')->first();
+            $user_scormlog = Course_user_scormlog::where('course_user_id', $course_user->id)->orderBy('id', 'DESC')->first();
 
-            if(is_object($user_scormlog)){
+            if (is_object($user_scormlog)) {
                 $this->data['previous_state'] = json_decode($user_scormlog->log, true);
             }
 
 
             //get view count
-            $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
+            $this->data['view_count'] = Course_view::where('course_id', $course->id)->count();
 
             return view('staff.course.take_scorm_course')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
+    }
+    public function takeLearingPathCourse(Request $request, $course_id, $lpcid)
+    {
+        try {
 
+
+            $this->data['title'] = 'Course Preview';
+            $this->data['company'] = $company = $request->tenant;
+            $courseStatusID = Status::getId('completed');
+
+            $user_id = Auth::id();
+            $baseDomain = 'https://' . $company->domain . '.davtonlms.com/';
+            if ($company->url != "") {
+                $baseDomain = $company->url . "/";
+            }
+
+
+            $this->data['session'] = 'uc_' . Auth::id() . time();
+            $this->data['scormlog_url'] = url('api/savescormlms');
+
+            $learning_path_course = Learning_path_course::find($lpcid);
+            if (!is_object($learning_path_course)) {
+
+                return redirect("sf/course")->with('error', 'Invalid learning path ID!');
+            }
+
+
+
+            $course_user = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->where('course_id', $learning_path_course->course_id)
+                ->first();
+
+
+
+            if (!is_object($course_user)) {
+
+                return redirect("sf/course")->with('error', 'Invalid course selected!');
+            }
+
+            //get all the courses and learning part that a user has access
+            $getallUserLearniingpathcourse = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->get();
+            $course_lp_status_array = [];
+
+            //loop through the result and see where the result stand
+            foreach ($getallUserLearniingpathcourse as $lp) {
+                $learning_path_level_id = $lp->learning_path_level_id;
+                $status_id = $lp->status_id;
+                // Check if the learning_path_level_id already exists in the array
+                if (isset($course_lp_status_array[$learning_path_level_id])) {
+                    // If it exists, check if the current status_id is not 10
+                    if ($status_id != 10) {
+                        // Update the array with the current status_id if it's not 10
+                        $course_lp_status_array[$learning_path_level_id] = $status_id;
+                    }
+                } else {
+                    // If it doesn't exist, simply add the status_id to the array
+                    $course_lp_status_array[$learning_path_level_id] = $status_id;
+                }
+            }
+
+            // dd($course_lp_status_array);
+            // Get the array of course_ids (keys)
+            $lp_level_course_ids = array_keys($course_lp_status_array);
+
+            // Find the index of the current course in the array
+            $current_lpcourse_index = array_search($learning_path_course->learning_path_level_id, $lp_level_course_ids);
+
+
+            // Check if the current course is not the first in the array
+            if ($current_lpcourse_index > 0) {
+                // Loop through all courses before the current course
+                for ($i = 0; $i < $current_lpcourse_index; $i++) {
+                    $previous_lp_course_id = $lp_level_course_ids[$i]; // Get the previous course id
+
+                    // Check if the previous course has the complete status_id
+                    if ($course_lp_status_array[$previous_lp_course_id] != $courseStatusID) {
+                        // If any previous course is not completed, return a message
+                        return back()->with('error', 'Please complete the preceding learning path, before you continue with this course.');
+                    }
+                }
+
+                // If all previous courses are completed, allow access to the current course
+                echo "continue";
+            }
+
+            //getting the courses in a particular level that the course exist
+            $user_course_level = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->where('learning_path_level_id', $course_user->learning_path_level_id)
+                ->get();
+
+            $course_status_array = [];
+
+            // Loop through the result and build the associative array
+            foreach ($user_course_level as $course) {
+                $course_status_array[$course->course_id] = $course->status_id; // Assuming 'status_id' holds the status
+            }
+
+            // Get the array of course_ids (keys)
+            $course_ids = array_keys($course_status_array);
+
+            // Find the index of the current course in the array
+            $current_course_index = array_search($course_id, $course_ids);
+
+            // Check if the current course is not the first in the array
+            if ($current_course_index > 0) {
+                // Loop through all courses before the current course
+                for ($i = 0; $i < $current_course_index; $i++) {
+                    $previous_course_id = $course_ids[$i]; // Get the previous course id
+
+                    // Check if the previous course has the complete status_id
+                    if ($course_status_array[$previous_course_id] != $courseStatusID) {
+                        // If any previous course is not completed, return a message
+                        return back()->with('error', 'Please complete the preceding course, before you continue with this course.');
+                    }
+                }
+
+                // If all previous courses are completed, allow access to the current course
+                echo "continue";
+            }
+
+
+            //fetch all completed courses under the same course level and learning path and check if this present course is completed.
+            $previous_completed_courses = Course_user::where('learning_path_id', $learning_path_course->learning_path_id)
+                ->where('user_id', $user_id)
+                ->where('learning_path_level_id', $course_user->learning_path_level_id) // Same level
+                ->where('status_id', $courseStatusID) // Ensure they are completed
+                ->pluck('course_id');
+
+            if ($previous_completed_courses->contains($course_id)) {
+                return back()->with('error', 'Course completed proceed to the next course');
+            }
+
+            //checking if the previous learning path is completed before proceeding
+            // dd($previous_completed_courses);
+
+            $this->data['course'] = $course = $course_user->course;
+
+            //get course duration
+            $lpDuration = Learning_path_duration::where('learning_path_id', $learning_path_course->learning_path_id)->where('company_id', $company->id)->latest()->first();
+
+
+            if (is_object($lpDuration)) {
+                $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
+                $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                $today = date("Y-m-d");
+
+                if ($courseStartDate > $today) {
+                    return redirect("sf/course")->with('error', 'Learning Path not active yet!');
+                }
+
+                if ($courseEndDate < $today) {
+                    return redirect("sf/course")->with('error', 'Learning path duration has expired!');
+                }
+            } else {
+                $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+
+
+                if (is_object($courseDuration)) {
+                    $courseStartDate = date("Y-m-d", strtotime($courseDuration->start));
+                    $courseEndDate = date("Y-m-d", strtotime($courseDuration->end));
+                    $today = date("Y-m-d");
+
+                    if ($courseStartDate > $today) {
+                        return redirect("sf/course")->with('error', 'Course not active yet!');
+                    }
+
+                    if ($courseEndDate < $today) {
+                        return redirect("sf/course")->with('error', 'Course duration has expired!');
+                    }
+                }
+            }
+
+
+
+
+            //get retake count
+            if (!is_object($course)) {
+                return redirect("sf/course")->with('error', 'Course does not exist!');
+            }
+
+            //determine course type
+            if (!is_object($course->type)) {
+                return redirect("sf/course")->with('error', 'Invalid Course type');
+            }
+
+
+
+            if ($course->type->slug != "scorm") {
+                return redirect("sf/course/play/" . $course_user->id . '/' . $course->slug);
+            }
+
+
+            if (!is_object($course->scorm_type)) {
+                return redirect("sf/course")->with('error', 'unknown scorm type');
+            }
+
+
+            //            $course_user = Course_user::where('course_id',$course->id)
+            //                ->where('user_id',Auth::id())
+            //                ->orderBy('id','desc')
+            //                ->first();
+
+            if (!is_object($course_user)) {
+                return redirect("sf/course")->with('error', 'Course not yet assigned to you');
+            }
+
+
+
+            //get number of views
+            $view_count = Course_view::where('user_id', Auth::id())
+                ->where('course_id', $course->id)
+                ->where('course_user_id', $course_user->id)
+                ->count();
+
+            if ($view_count == 0) {
+                //update course user
+                //this is the first time of taking course
+                //set progress bar to 25
+                $course_user->progress_bar = 25;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->start_date = date('Y-m-d H:i:s');
+                $course_user->save();
+            }
+
+
+            //get course modules
+            $this->data['module_page'] = false;
+            if ($course->scorm_type->slug == "module") {
+                $this->data['module_page'] = true;
+            }
+
+            $this->data['modules'] = Module::where('course_id', $course->id)->get();
+
+            $this->data['course_id'] = $course->id;
+            $this->data['module_id'] = null;
+
+
+
+            if (isset($_GET['m'])) {
+                $module = Module::where('slug', $_GET['m'])->where('course_id', $course->id)->first();
+
+                if (!is_object($module)) {
+                    return redirect('sf/course/playscorm/' . $course->slug)->with('error', 'Module not found');
+                }
+
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html';
+                $this->data['course_name'] = $module->name;
+                $this->data['module_id'] =  $module->id;
+                $this->data['created_at'] = $module->created_at;
+            } else {
+
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html';
+                $this->data['course_name'] = $course->name;
+                $this->data['created_at'] = $course->created_at;
+            }
+
+
+            //log course view
+            $course_view = new Course_view();
+            $course_view->user_id = Auth::id();
+            $course_view->course_id = $course->id;
+            $course_view->course_user_id = $course_user->id;
+            $course_view->save();
+
+
+            $this->data['preview_page'] = 'yes';
+            $this->data['scorm_page'] = 'yes';
+            $this->data['course_user_id'] = $course_user->id;
+
+            $user_scormlog = Course_user_scormlog::where('course_user_id', $course_user->id)->orderBy('id', 'DESC')->first();
+
+            if (is_object($user_scormlog)) {
+                $this->data['previous_state'] = json_decode($user_scormlog->log, true);
+            }
+
+
+            //get view count
+            $this->data['view_count'] = Course_view::where('course_id', $course->id)->count();
+
+            return view('staff.course.take_scorm_course')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
     }
 
     public function takeLearingPathCourse(Request $request, $course_id, $lpcid)
@@ -907,7 +1245,6 @@ class SfCourseController extends Controller
         }
     }
 
-
     public function SubmitSurvey(Request $request)
     {
         $answer = $request->answer;
@@ -935,7 +1272,7 @@ class SfCourseController extends Controller
     }
 
 
-    public function completeCourse(Request $request, $slug )
+    public function completeCourse(Request $request, $slug)
     {
         try {
 
@@ -943,64 +1280,64 @@ class SfCourseController extends Controller
                 'slug' => 'required|exists:course,slug',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
             $company = $request->tenant;
-            $course = Course::where('slug',$slug)->has('course_type')->first();
+            $course = Course::where('slug', $slug)->has('course_type')->first();
             $complete_id = Status::getId('completed');
 
             //check if course has already been saved
             $complete_status = Course_user::where('course_id', $course->id)
-                ->where('user_id',Auth::id())
-                ->where('status_id',$complete_id)
-                ->orderBy('id','desc')
+                ->where('user_id', Auth::id())
+                ->where('status_id', $complete_id)
+                ->orderBy('id', 'desc')
                 ->has('status')
                 ->first();
 
 
-            if(is_object($complete_status)){
-                return redirect('sf/course')->with('success','course submitted earlier!');
+            if (is_object($complete_status)) {
+                return redirect('sf/course')->with('success', 'course submitted earlier!');
             }
 
-            if(!is_object($course->course_type)){
-                return redirect('sf/course')->with('success','course submitted has unknown course type!');
+            if (!is_object($course->course_type)) {
+                return redirect('sf/course')->with('success', 'course submitted has unknown course type!');
             }
 
 
             $course_user = Course_user::where('course_id', $course->id)
-                ->where('user_id',Auth::id())
-                ->orderBy('id','desc')
+                ->where('user_id', Auth::id())
+                ->orderBy('id', 'desc')
                 ->first();
 
             $course_type = $course->course_type->slug;
 
-
             //check if its a scorm course
-            if($course->course_type->slug == 'scorm'){
+            if ($course->course_type->slug == 'scorm') {
                 $updatedCourseUser = $this->markScormCourse($company, $slug, $course_user);
             } else {
                 //check if course is mapped to a learning path
-                $learning_path_course = Learning_path_course::where('company_id', $company->id)
-                    ->where('course_id',$course->id)
+                $learning_path_course = Learning_path_course::where('learning_path_id', $course_user->learning_path_id)
+                    ->where('learning_path_level_id', $course_user->learning_path_level_id)
+                    ->where('course_id', $course->id)
                     ->first();
 
-                if(is_object($learning_path_course)){
+                if (is_object($learning_path_course)) {
 
                     //check if user is mapped to this learning path
-                    $learning_path_staff = Learning_path_staff::where('user_id',Auth::id())
-                        ->where('learning_path_id',$learning_path_course->learning_path_id)
+                    $learning_path_staff = Learning_path_staff::where('user_id', Auth::id())
+                        ->where('learning_path_id', $learning_path_course->learning_path_id)
                         ->first();
 
-                    if(!is_object($learning_path_staff)) {
-                        return redirect('sf/course')->with('success','course submitted, no learning path staff found!');
+                    if (!is_object($learning_path_staff)) {
+                        return redirect('sf/course')->with('success', 'course submitted, no learning path staff found!');
                     }
 
-                    $updatedCourseUser = $this->markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff,  $course_user);
 
+                    $updatedCourseUser = $this->markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff,  $course_user);
                 } else {
                     //not a learning path course
-                    if(!is_object($course_user)){
+                    if (!is_object($course_user)) {
                         $course_user = new Course_user();
                         $course_user->company_id = $company->id;
                         $course_user->course_id = $course->id;
@@ -1013,26 +1350,25 @@ class SfCourseController extends Controller
 
 
             //check
-            if($updatedCourseUser->status->slug == 'uncompleted')
-            { //no certificate
-                return redirect('sf/course')->with('success','course submitted, no certificate given!');
+            if ($updatedCourseUser->status->slug == 'uncompleted') { //no certificate
+                return redirect('sf/course')->with('success', 'course submitted, no certificate given!');
             }
 
 
             //generate certificate
-            if($company->domain != "dataleum"){
+            if ($company->domain != "dataleum") {
                 $this->generateCertificate($company, $updatedCourseUser);
             }
 
 
 
-            return redirect('sf/course')->with('success','course submitted successfully!');
-        } catch (\Exception $e){
+            return redirect('sf/course')->with('success', 'course submitted successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
-    public function companyCompleteCourse(Request $request, $company_id )
+    public function companyCompleteCourse(Request $request, $company_id)
     {
         try {
 
@@ -1044,20 +1380,20 @@ class SfCourseController extends Controller
 
             //check if course has already been saved
             $course_users = Course_user::where('company_id', $company_id)
-                ->orderBy('id','desc')
+                ->orderBy('id', 'desc')
                 ->whereNotNull('completed_date')
                 ->has('status')
                 ->get();
 
 
 
-            foreach ($course_users as $item){
+            foreach ($course_users as $item) {
 
-                if(!is_object($item->course)){
+                if (!is_object($item->course)) {
                     continue;
                 }
 
-                if(!is_object($item->course->course_type)){
+                if (!is_object($item->course->course_type)) {
                     continue;
                 }
 
@@ -1071,23 +1407,21 @@ class SfCourseController extends Controller
                     ->sum('percent');
 
 
-                if($item->course->course_type->slug == "scorm"){
+                if ($item->course->course_type->slug == "scorm") {
                     $updatedCourseUser = markScormCourseTest($item);
                 } else {
                     $updatedCourseUser = saveQuizResultToCourseTest($item);
                 }
 
                 //check
-                if($updatedCourseUser->status->slug == 'uncompleted')
-                { //no certificate
+                if ($updatedCourseUser->status->slug == 'uncompleted') { //no certificate
                     continue;
                 }
 
                 //generate certificate
                 generateCertificate($company, $updatedCourseUser);
             }
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -1100,10 +1434,10 @@ class SfCourseController extends Controller
         //check if file exists
         $path = base_path('public/certs/');
         $reference = 'info' . uniqid();
-        $file_name = $path.$reference.'.pdf';
+        $file_name = $path . $reference . '.pdf';
 
-        $url = $company->domain.'.'.config('app.domain')."/certview/".$course_user->id."?t=now";
-        $certificate_path = 'certs/'.$reference.'.pdf';
+        $url = $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        $certificate_path = 'certs/' . $reference . '.pdf';
 
         $name = PDF::loadFile($url);
         $name->setPaper('a4');
@@ -1116,7 +1450,7 @@ class SfCourseController extends Controller
         $name->save($file_name);
 
         dd($file_name);
-        chmod($file_name,0777);
+        chmod($file_name, 0777);
     }
 
     private function markLearningPathCourse($company, $course, $learning_path_course, $learning_path_staff, $course_user)
@@ -1125,14 +1459,14 @@ class SfCourseController extends Controller
         $learning_path_staff_date = strtotime($learning_path_staff->created_at);
         $learning_path_course_date = strtotime($learning_path_course->created_at);
 
-        if($learning_path_staff_date > $learning_path_course_date){
+        if ($learning_path_staff_date > $learning_path_course_date) {
             $assigned_date = date('Y-m-d', $learning_path_staff_date);
         } else {
             $assigned_date = date('Y-m-d', $learning_path_course_date);
         }
 
 
-        if(!is_object($course_user)){
+        if (!is_object($course_user)) {
             $course_user = new Course_user();
             $course_user->company_id = $company->id;
             $course_user->course_id = $course->id;
@@ -1142,32 +1476,34 @@ class SfCourseController extends Controller
         }
 
 
-        $allQuiz = Quiz::where('course_id',$course->id)->count();
+
+
+        $allQuiz = Quiz::where('course_id', $course->id)->count();
 
         $quizResult = Quiz_result::where('company_id', $company->id)
-            ->where('course_id',$course->id)
-            ->where('user_id',Auth::id())
+            ->where('course_id', $course->id)
+            ->where('user_id', Auth::id())
             ->has('company')
             ->has('quiz')
             ->has('course')
             ->has('user')
             ->sum('percent');
 
-//        $averageScore = $quizResult / $allQuiz;
+        //        $averageScore = $quizResult / $allQuiz;
 
-//        if($course->passmark > $averageScore){
-//            $courseStatusID = Status::getId('uncompleted');
-//        } else {
-//            $courseStatusID = Status::getId('completed');
-//        }
+        //        if($course->passmark > $averageScore){
+        //            $courseStatusID = Status::getId('uncompleted');
+        //        } else {
+        //            $courseStatusID = Status::getId('completed');
+        //        }
 
 
 
         //check if course has quiz attached
-        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)
+        $attachedQuizCount = Quiz::where('course_id', $course_user->course_id)
             ->count();
 
-        if($allQuiz > 0){
+        if ($allQuiz > 0) {
             $averageScore = $quizResult / $allQuiz;
 
             if ($course_user->course->passmark > $averageScore) {
@@ -1175,13 +1511,12 @@ class SfCourseController extends Controller
             } else {
                 $courseStatusID = Status::getId('completed');
             }
-
         } else {
             $averageScore = 0;
             $courseStatusID = Status::getId('uncompleted');
         }
 
-        if($attachedQuizCount == 0 && $allQuiz == 0){
+        if ($attachedQuizCount == 0 && $allQuiz == 0) {
             $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
@@ -1198,16 +1533,29 @@ class SfCourseController extends Controller
         $course_user->score = $averageScore;
         $course_user->save();
 
+        // get all the learning path course
+        $lp_course = Learning_path_course::where('learning_path_id', $course_user->learning_path_id)->count();
+        $completedStatusID = Status::getId('completed');
+        //get numbers of courses completed by this user
+        $completed_user_courses = Course_user::where("learning_path_id", $course_user->learning_path_id)->where("user_id", $course_user->user_id)->where('status_id', $completedStatusID)->count();
+
+        $completionPercentage = ($completed_user_courses / $lp_course) * 100;
+
+        //update the value in the learning_path_staff table
+        $learning_path_staff->completion_percentage =  (int) round($completionPercentage, 0);
+        $learning_path_staff->update();
+
+
         return $course_user;
     }
 
     private function saveQuizResultToCourse($company, $course_user, $course_type)
     {
-        $allQuiz = Quiz::where('course_id',$course_user->course_id)->count();
+        $allQuiz = Quiz::where('course_id', $course_user->course_id)->count();
 
         //THE LINES OF CODE BELOW GIVES A MARK OF 100 OVER 100 FOR COURSES THAT
         //HAS NO QUIZ ATTACHED
-        if($allQuiz == 0){
+        if ($allQuiz == 0) {
             //check
             $course_user->progress_bar = 100;
             $course_user->completed_date = date('Y-m-d');
@@ -1219,19 +1567,18 @@ class SfCourseController extends Controller
             return $course_user;
         }
 
-        if($course_type == 'scorm')
-        {
-            $quizResult = Quiz_result::where('course_id',$course_user->course_id)
+        if ($course_type == 'scorm') {
+            $quizResult = Quiz_result::where('course_id', $course_user->course_id)
                 ->where('company_id', $company->id)
-                ->where('user_id',$course_user->user_id)
+                ->where('user_id', $course_user->user_id)
                 ->has('company')
                 ->has('course')
                 ->has('user')
                 ->sum('percent');
         } else {
-            $quizResult = Quiz_result::where('course_id',$course_user->course_id)
+            $quizResult = Quiz_result::where('course_id', $course_user->course_id)
                 ->where('company_id', $company->id)
-                ->where('user_id',$course_user->user_id)
+                ->where('user_id', $course_user->user_id)
                 ->has('company')
                 ->has('quiz')
                 ->has('course')
@@ -1240,9 +1587,9 @@ class SfCourseController extends Controller
         }
 
         //check if course has quiz attached
-//        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)->count();
+        //        $attachedQuizCount = Quiz::where('course_id',$course_user->course_id)->count();
 
-        if($allQuiz > 0){
+        if ($allQuiz > 0) {
             $averageScore = $quizResult / $allQuiz;
 
             if ($course_user->course->passmark > $averageScore) {
@@ -1250,16 +1597,15 @@ class SfCourseController extends Controller
             } else {
                 $courseStatusID = Status::getId('completed');
             }
-
         } else {
             $averageScore = 0;
             $courseStatusID = Status::getId('uncompleted');
         }
 
-//        if($allQuiz == 0){
-//            $averageScore = 0;
-//            $courseStatusID = Status::getId('completed');
-//        }
+        //        if($allQuiz == 0){
+        //            $averageScore = 0;
+        //            $courseStatusID = Status::getId('completed');
+        //        }
 
         //check
         $course_user->progress_bar = 100;
@@ -1275,43 +1621,41 @@ class SfCourseController extends Controller
     private function markScormCourse($company, $slug, $course_user)
     {
 
-        $course = Course::where('slug',$slug)->first();
+        $course = Course::where('slug', $slug)->first();
 
         //get max score
-        $max_score_model = Scorm_log::where('course_id',$course->id)
-            ->where('user_id',Auth::id())
-            ->where('key','cmi.core.score.max')
-            ->orderBy('id','desc')
+        $max_score_model = Scorm_log::where('course_id', $course->id)
+            ->where('user_id', Auth::id())
+            ->where('key', 'cmi.core.score.max')
+            ->orderBy('id', 'desc')
             ->first();
 
         $total_mark_obtainable = 0;
-        if(is_object($max_score_model))
-        {
+        if (is_object($max_score_model)) {
             $total_mark_obtainable = $max_score_model->value;
         }
 
         //get user score
-        $user_score = Scorm_log::where('course_id',$course->id)
-            ->where('user_id',Auth::id())
-            ->where('key','cmi.core.score.raw')
+        $user_score = Scorm_log::where('course_id', $course->id)
+            ->where('user_id', Auth::id())
+            ->where('key', 'cmi.core.score.raw')
             ->max('value');
 
 
         //get time spent
-        $time_spent = Scorm_log::where('course_id',$course->id)
-            ->where('user_id',Auth::id())
-            ->where('key','cmi.core.session_time')
+        $time_spent = Scorm_log::where('course_id', $course->id)
+            ->where('user_id', Auth::id())
+            ->where('key', 'cmi.core.session_time')
             ->get();
 
         $unix_time = 0;
-        for($i=0; $i<count($time_spent); $i++)
-        {
+        for ($i = 0; $i < count($time_spent); $i++) {
             $item = $time_spent[$i];
 
             $comp_array = explode(':', $item->value);
 
             $req_time = substr($comp_array[0], -2);
-            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+            $newtime = $req_time . ":" . $comp_array[1] . ":" . $comp_array[2];
 
             $unix_time += strtotime($newtime);
         }
@@ -1346,7 +1690,7 @@ class SfCourseController extends Controller
         $result->percent = $percentScore;
         $result->save();
 
-        if(!is_object($course_user)){
+        if (!is_object($course_user)) {
             $course_user = new Course_user();
             $course_user->company_id = $company->id;
             $course_user->course_id = $course->id;
@@ -1361,18 +1705,18 @@ class SfCourseController extends Controller
     {
 
         //get certificate type
-        $certificate_type = Certificate::where('id',$company->certificate_id)->first();
+        $certificate_type = Certificate::where('id', $company->certificate_id)->first();
 
-        if(!is_object($certificate_type)){
-            $certificate_type = Certificate::where('slug','default')->first();
+        if (!is_object($certificate_type)) {
+            $certificate_type = Certificate::where('slug', 'default')->first();
         }
 
         //check if file exists
         $path = base_path('public/certs/');
-        $reference = $course_user->id.strtotime($course_user->created_at);
-        $file_name = $path.$reference.'.pdf';
-        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
-        $certificate_path = 'certs/'.$reference.'.pdf';
+        $reference = $course_user->id . strtotime($course_user->created_at);
+        $file_name = $path . $reference . '.pdf';
+        $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        $certificate_path = 'certs/' . $reference . '.pdf';
 
 
         $certificate_user = new Certificate_user();
@@ -1396,18 +1740,18 @@ class SfCourseController extends Controller
         $company = $course_user->company;
 
         //get certificate type
-        $certificate_type = Certificate::where('id',$company->certificate_id)->first();
+        $certificate_type = Certificate::where('id', $company->certificate_id)->first();
 
-        if(!is_object($certificate_type)){
-            $certificate_type = Certificate::where('slug','default')->first();
+        if (!is_object($certificate_type)) {
+            $certificate_type = Certificate::where('slug', 'default')->first();
         }
 
         //check if file exists
         $path = base_path('public/certs/');
-        $reference = $course_user->id.strtotime($course_user->created_at);
-        $file_name = $path.$reference.'.pdf';
-        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
-        $certificate_path = 'certs/'.$reference.'.pdf';
+        $reference = $course_user->id . strtotime($course_user->created_at);
+        $file_name = $path . $reference . '.pdf';
+        $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        $certificate_path = 'certs/' . $reference . '.pdf';
 
 
         $certificate_user = new Certificate_user();
@@ -1455,19 +1799,19 @@ class SfCourseController extends Controller
 
         try {
 
-            if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
+            if ($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
 
-                if($item->is_completed == 0){
+                if ($item->is_completed == 0) {
                     //get count of videos under a course
-                    $videoCount = Resource::where('company_id',$request->company_id)
-                        ->where('course_id',$request->course_id)
+                    $videoCount = Resource::where('company_id', $request->company_id)
+                        ->where('course_id', $request->course_id)
                         ->whereNotNull('videotype_id')
                         ->count();
 
                     $coursePercent  = (1 / $videoCount) * 90;
 
                     //get course user
-                    $courseUser = Course_user::where('id',$request->course_user_id)->first();
+                    $courseUser = Course_user::where('id', $request->course_user_id)->first();
 
                     $courseUser->progress_bar = $coursePercent + $courseUser->progress_bar;
                     $courseUser->save();
@@ -1475,7 +1819,6 @@ class SfCourseController extends Controller
                     $item->is_completed = true;
                     $item->save();
                 }
-
             }
             return response()->json(['status' => 'ok']);
         } catch (\Throwable $th) {
@@ -1500,7 +1843,7 @@ class SfCourseController extends Controller
 
         try {
 
-            if($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
+            if ($item = CourseProgressTracker::where('resource_id', $request->resource_id)->where('user_id', $request->user_id)->first()) {
 
                 $resource = Resource::find($request->resource_id);
                 $resource->progress = $request->progress;
@@ -1508,11 +1851,9 @@ class SfCourseController extends Controller
 
                 $item->progress = $request->progress;
                 $item->save();
-
             } else {
 
                 CourseProgressTracker::create($validated);
-
             }
 
             return response()->json(['status' => 'ok']);
@@ -1524,7 +1865,7 @@ class SfCourseController extends Controller
         }
     }
 
-    public function getCourseScore(Request $request, $slug, $user_id )
+    public function getCourseScore(Request $request, $slug, $user_id)
     {
         try {
 
@@ -1532,66 +1873,66 @@ class SfCourseController extends Controller
                 'slug' => 'required|exists:course,slug',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
-            $company = Company::where('id',96)->first();
-            $course = Course::where('slug',$slug)->first();
+            $company = Company::where('id', 96)->first();
+            $course = Course::where('slug', $slug)->first();
             $complete_id = Status::getId('completed');
 
             //check if course has already been saved
             $complete_status = Course_user::where('course_id', $course->id)
-                ->where('user_id',$user_id)
-                ->where('status_id',$complete_id)
-                ->orderBy('id','desc')
+                ->where('user_id', $user_id)
+                ->where('status_id', $complete_id)
+                ->orderBy('id', 'desc')
                 ->first();
 
 
 
 
-            if(is_object($complete_status)){
-                return redirect('sf/course')->with('success','course submitted earlier!');
+            if (is_object($complete_status)) {
+                return redirect('sf/course')->with('success', 'course submitted earlier!');
             }
 
             //check if its a scorm course
-            if(is_object($course->course_type)){
-                if($course->course_type->slug == 'scorm'){
+            if (is_object($course->course_type)) {
+                if ($course->course_type->slug == 'scorm') {
                     $this->markScormCourseTest($company, $slug, $user_id);
                 }
             }
 
             $course_user = Course_user::where('course_id', $course->id)
-                ->where('user_id',$user_id)
-                ->orderBy('id','desc')
+                ->where('user_id', $user_id)
+                ->orderBy('id', 'desc')
                 ->first();
 
 
             //check if course is mapped to a learning path
             $learning_path_course = Learning_path_course::where('company_id', $company->id)
-                ->where('course_id',$course->id)
+                ->where('course_id', $course->id)
                 ->first();
 
-            if(is_object($learning_path_course)){
+            if (is_object($learning_path_course)) {
                 //check if user is mapped to this learning path
-                $learning_path_staff = Learning_path_staff::where('user_id',$user_id)
-                    ->where('learning_path_id',$learning_path_course->learning_path_id)
+                $learning_path_staff = Learning_path_staff::where('user_id', $user_id)
+                    ->where('learning_path_id', $learning_path_course->learning_path_id)
                     ->first();
 
-                if(is_object($learning_path_staff)){
+                if (is_object($learning_path_staff)) {
                     //save result into course_user
 
                     //get course assigned date
                     $learning_path_staff_date = strtotime($learning_path_staff->created_at);
                     $learning_path_course_date = strtotime($learning_path_course->created_at);
 
-                    if($learning_path_staff_date > $learning_path_course_date){
+                    if ($learning_path_staff_date > $learning_path_course_date) {
                         $assigned_date = date('Y-m-d', $learning_path_staff_date);
                     } else {
                         $assigned_date = date('Y-m-d', $learning_path_course_date);
                     }
 
 
-                    if(!is_object($course_user)){
+                    if (!is_object($course_user)) {
                         $course_user = new Course_user();
                         $course_user->company_id = $company->id;
                         $course_user->course_id = $course->id;
@@ -1602,14 +1943,14 @@ class SfCourseController extends Controller
 
 
 
-                    if(is_object($course->course_type)){
-                        if($course->course_type->slug != 'scorm'){
+                    if (is_object($course->course_type)) {
+                        if ($course->course_type->slug != 'scorm') {
                             //get all quiz attached to course
-                            $allQuiz = Quiz::where('course_id',$course->id)->count();
+                            $allQuiz = Quiz::where('course_id', $course->id)->count();
 
                             $quizResult = Quiz_result::where('company_id', $company->id)
-                                ->where('course_id',$course->id)
-                                ->where('user_id',$user_id)
+                                ->where('course_id', $course->id)
+                                ->where('user_id', $user_id)
                                 ->has('company')
                                 ->has('quiz')
                                 ->has('course')
@@ -1617,12 +1958,11 @@ class SfCourseController extends Controller
                                 ->sum('percent');
 
                             $averageScore = $quizResult / $allQuiz;
-
                         } else {
 
                             $averageScore = Quiz_result::where('company_id', $company->id)
-                                ->where('course_id',$course->id)
-                                ->where('user_id',$user_id)
+                                ->where('course_id', $course->id)
+                                ->where('user_id', $user_id)
                                 ->has('company')
                                 ->has('quiz')
                                 ->has('course')
@@ -1630,77 +1970,6 @@ class SfCourseController extends Controller
                                 ->sum('percent');
                         }
                     }
-
-                    if($course->passmark > $averageScore){
-                        $courseStatusID = Status::getId('uncompleted');
-                    } else {
-                        $courseStatusID = Status::getId('completed');
-                    }
-
-
-
-                    dd($course->passmark." -- ".$averageScore);
-//                    $course_user->completed_date = date('Y-m-d');
-//                    $course_user->progress_bar = 100;
-//                    $course_user->learning_path_id = $learning_path_course->learning_path_id;
-//                    $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
-//                    $course_user->status_id = $courseStatusID;
-//                    $course_user->passmark = $course->passmark;
-//                    $course_user->score = $averageScore;
-//                    $course_user->save();
-
-                }
-
-            } else {
-
-                if(!is_object($course_user)){
-                    $course_user = new Course_user();
-                    $course_user->company_id = $company->id;
-                    $course_user->course_id = $course->id;
-                    $course_user->user_id = $user_id;
-                }
-
-                $allQuiz = Quiz::where('course_id',$course->id)->count();
-
-
-
-                //check if user has passed the course
-                if(is_object($course->course_type)){
-                    if($course->course_type->slug != 'scorm'){
-                        //get all quiz attached to course
-                        $allQuiz = Quiz::where('course_id',$course->id)->count();
-
-                        $quizResult = Quiz_result::where('company_id', $company->id)
-                            ->where('course_id',$course->id)
-                            ->where('user_id',$user_id)
-                            ->has('company')
-                            ->has('quiz')
-                            ->has('course')
-                            ->has('user')
-                            ->sum('percent');
-
-                        if($allQuiz > 0){
-                            $averageScore = $quizResult / $allQuiz;
-                        } else {
-                            $averageScore = 0;
-                        }
-
-
-                    } else {
-
-                        $averageScore = Quiz_result::where('company_id', $company->id)
-                            ->where('course_id',$course->id)
-                            ->where('user_id',$user_id)
-                            ->has('company')
-                            ->has('quiz')
-                            ->has('course')
-                            ->has('user')
-                            ->sum('percent');
-
-                    }
-                }
-
-                if($allQuiz > 0) {
 
                     if ($course->passmark > $averageScore) {
                         $courseStatusID = Status::getId('uncompleted');
@@ -1708,109 +1977,175 @@ class SfCourseController extends Controller
                         $courseStatusID = Status::getId('completed');
                     }
 
+
+
+                    dd($course->passmark . " -- " . $averageScore);
+                    //                    $course_user->completed_date = date('Y-m-d');
+                    //                    $course_user->progress_bar = 100;
+                    //                    $course_user->learning_path_id = $learning_path_course->learning_path_id;
+                    //                    $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
+                    //                    $course_user->status_id = $courseStatusID;
+                    //                    $course_user->passmark = $course->passmark;
+                    //                    $course_user->score = $averageScore;
+                    //                    $course_user->save();
+
+                }
+            } else {
+
+                if (!is_object($course_user)) {
+                    $course_user = new Course_user();
+                    $course_user->company_id = $company->id;
+                    $course_user->course_id = $course->id;
+                    $course_user->user_id = $user_id;
+                }
+
+                $allQuiz = Quiz::where('course_id', $course->id)->count();
+
+
+
+                //check if user has passed the course
+                if (is_object($course->course_type)) {
+                    if ($course->course_type->slug != 'scorm') {
+                        //get all quiz attached to course
+                        $allQuiz = Quiz::where('course_id', $course->id)->count();
+
+                        $quizResult = Quiz_result::where('company_id', $company->id)
+                            ->where('course_id', $course->id)
+                            ->where('user_id', $user_id)
+                            ->has('company')
+                            ->has('quiz')
+                            ->has('course')
+                            ->has('user')
+                            ->sum('percent');
+
+                        if ($allQuiz > 0) {
+                            $averageScore = $quizResult / $allQuiz;
+                        } else {
+                            $averageScore = 0;
+                        }
+                    } else {
+
+                        $averageScore = Quiz_result::where('company_id', $company->id)
+                            ->where('course_id', $course->id)
+                            ->where('user_id', $user_id)
+                            ->has('company')
+                            ->has('quiz')
+                            ->has('course')
+                            ->has('user')
+                            ->sum('percent');
+                    }
+                }
+
+                if ($allQuiz > 0) {
+
+                    if ($course->passmark > $averageScore) {
+                        $courseStatusID = Status::getId('uncompleted');
+                    } else {
+                        $courseStatusID = Status::getId('completed');
+                    }
                 } else {
                     $courseStatusID = Status::getId('completed');
                 }
 
-                dd($course->passmark." -- ".$averageScore);
+                dd($course->passmark . " -- " . $averageScore);
 
 
                 //check
-//                $course_user->progress_bar = 100;
-//                $course_user->completed_date = date('Y-m-d');
-//                $course_user->status_id = $courseStatusID;
-//                $course_user->passmark = $course->passmark;
-//                $course_user->score = $averageScore;
-//                $course_user->save();
+                //                $course_user->progress_bar = 100;
+                //                $course_user->completed_date = date('Y-m-d');
+                //                $course_user->status_id = $courseStatusID;
+                //                $course_user->passmark = $course->passmark;
+                //                $course_user->score = $averageScore;
+                //                $course_user->save();
             }
 
             //check
             //generate certificate
             //get certificate type
-//            if(is_object($company->certificate)){
-//                $certificate_type = $company->certificate;
-//            } else {
-//                $certificate_type = Certificate::where('slug','default')->first();
-//            }
+            //            if(is_object($company->certificate)){
+            //                $certificate_type = $company->certificate;
+            //            } else {
+            //                $certificate_type = Certificate::where('slug','default')->first();
+            //            }
 
             //load certificate
 
             //check if file exists
-//            $path = base_path('public/certs/');
-//            $reference = $course_user->id.strtotime($course_user->created_at);
-//            $file_name = $path.$reference.'.pdf';
-//            $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
-//            $certificate_path = 'certs/'.$reference.'.pdf';
-//            if(!is_file($file_name)){
-//                PDF::loadFile($url)->save($file_name);
-//                chmod($file_name,0777);
-//            }
-//            //generate pdf
-//
-//
-//            //save pdf path in model
-//            $certificate_user = new Certificate_user();
-//            $certificate_user->company_id = $company->id;
-//            $certificate_user->certificate_id = $certificate_type->id;
-//            $certificate_user->course_id = $course->id;
-//            $certificate_user->user_id = $course_user->user_id;
-//            $certificate_user->path = $certificate_path;
-//            $certificate_user->save();
-//
-//
-//            //send certificate pdf to user email
-//            $user = Auth::user();
-//            $mail = new Mail;
-//            $mail->subject = 'Certificate of Completion';
-//            $mail->to = $user->email;
-//            $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
-//            $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
-//            $message .= "Course: ".$course->name." <br>";
-//
-//
-//            $mail->content = $message;
-//            $mail->template = $file_name;
-//            $mail->save();
-//
-//            SendAttachment::dispatch($mail);
+            //            $path = base_path('public/certs/');
+            //            $reference = $course_user->id.strtotime($course_user->created_at);
+            //            $file_name = $path.$reference.'.pdf';
+            //            $url = "https://davtonlms.com/certview/".$course_user->id."?t=now";
+            //            $certificate_path = 'certs/'.$reference.'.pdf';
+            //            if(!is_file($file_name)){
+            //                PDF::loadFile($url)->save($file_name);
+            //                chmod($file_name,0777);
+            //            }
+            //            //generate pdf
+            //
+            //
+            //            //save pdf path in model
+            //            $certificate_user = new Certificate_user();
+            //            $certificate_user->company_id = $company->id;
+            //            $certificate_user->certificate_id = $certificate_type->id;
+            //            $certificate_user->course_id = $course->id;
+            //            $certificate_user->user_id = $course_user->user_id;
+            //            $certificate_user->path = $certificate_path;
+            //            $certificate_user->save();
+            //
+            //
+            //            //send certificate pdf to user email
+            //            $user = Auth::user();
+            //            $mail = new Mail;
+            //            $mail->subject = 'Certificate of Completion';
+            //            $mail->to = $user->email;
+            //            $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
+            //            $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
+            //            $message .= "Course: ".$course->name." <br>";
+            //
+            //
+            //            $mail->content = $message;
+            //            $mail->template = $file_name;
+            //            $mail->save();
+            //
+            //            SendAttachment::dispatch($mail);
 
-            return redirect('sf/course')->with('success','course submitted successfully!');
-        } catch (\Exception $e){
+            return redirect('sf/course')->with('success', 'course submitted successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
-    public function pdfview(Request $request, $course_user_id )
+    public function pdfview(Request $request, $course_user_id)
     {
         try {
 
             $company = $request->tenant;
 
             $course_user = Course_user::where('id', $course_user_id)
-                ->where('user_id',Auth::id())
-                ->orderBy('id','desc')
+                ->where('user_id', Auth::id())
+                ->orderBy('id', 'desc')
                 ->first();
 
             //get certificate type
-            if(is_object($company->certificate)){
+            if (is_object($company->certificate)) {
                 $certificate_type = $company->certificate;
             } else {
-                $certificate_type = Certificate::where('slug','default')->first();
+                $certificate_type = Certificate::where('slug', 'default')->first();
             }
 
             //check if file exists
             $path = base_path('public/certs/');
-            $reference = $course_user->id.strtotime($course_user->created_at);
-            $file_name = $path.$reference.'.pdf';
-            $url = config("app.domain")."/certview/".$course_user->id."?t=now";
-            $certificate_path = 'certs/'.$reference.'.pdf';
-            if(!is_file($file_name)){
+            $reference = $course_user->id . strtotime($course_user->created_at);
+            $file_name = $path . $reference . '.pdf';
+            $url = config("app.domain") . "/certview/" . $course_user->id . "?t=now";
+            $certificate_path = 'certs/' . $reference . '.pdf';
+            if (!is_file($file_name)) {
                 PDF::loadFile($url)->save($file_name);
-                chmod($file_name,0777);
+                chmod($file_name, 0777);
             }
             //generate pdf
             return response()->download(public_path($certificate_path));
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -1818,43 +2153,41 @@ class SfCourseController extends Controller
     public function markScormCourseTest($company, $slug, $user_id)
     {
 
-        $course = Course::where('slug',$slug)->first();
+        $course = Course::where('slug', $slug)->first();
 
         //get max score
-        $max_score_model = Scorm_log::where('course_id',$course->id)
-            ->where('user_id',$user_id)
-            ->where('key','cmi.core.score.max')
-            ->orderBy('id','desc')
+        $max_score_model = Scorm_log::where('course_id', $course->id)
+            ->where('user_id', $user_id)
+            ->where('key', 'cmi.core.score.max')
+            ->orderBy('id', 'desc')
             ->first();
 
         $total_mark_obtainable = 0;
-        if(is_object($max_score_model))
-        {
+        if (is_object($max_score_model)) {
             $total_mark_obtainable = $max_score_model->value;
         }
 
         //get user score
-        $user_score = Scorm_log::where('course_id',$course->id)
-            ->where('user_id',$user_id)
-            ->where('key','cmi.core.score.raw')
+        $user_score = Scorm_log::where('course_id', $course->id)
+            ->where('user_id', $user_id)
+            ->where('key', 'cmi.core.score.raw')
             ->max('value');
 
 
         //get time spent
-        $time_spent = Scorm_log::where('course_id',$course->id)
-            ->where('user_id',$user_id)
-            ->where('key','cmi.core.session_time')
+        $time_spent = Scorm_log::where('course_id', $course->id)
+            ->where('user_id', $user_id)
+            ->where('key', 'cmi.core.session_time')
             ->get();
 
         $unix_time = 0;
-        for($i=0; $i<count($time_spent); $i++)
-        {
+        for ($i = 0; $i < count($time_spent); $i++) {
             $item = $time_spent[$i];
 
             $comp_array = explode(':', $item->value);
 
             $req_time = substr($comp_array[0], -2);
-            $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+            $newtime = $req_time . ":" . $comp_array[1] . ":" . $comp_array[2];
 
             $unix_time += strtotime($newtime);
         }
@@ -1889,7 +2222,7 @@ class SfCourseController extends Controller
         $result->save();
     }
 
-    public function completeScormCourse(Request $request, $slug )
+    public function completeScormCourse(Request $request, $slug)
     {
         try {
 
@@ -1897,58 +2230,56 @@ class SfCourseController extends Controller
                 'slug' => 'required|exists:course,slug',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
             $company = $request->tenant;
-            $course = Course::where('slug',$slug)->first();
+            $course = Course::where('slug', $slug)->first();
             $complete_id = Status::getId('completed');
 
             //check if course has already been saved
             $complete_status = Course_user::where('course_id', $course->id)
-                ->where('user_id',Auth::id())
-                ->where('status_id',$complete_id)
+                ->where('user_id', Auth::id())
+                ->where('status_id', $complete_id)
                 ->first();
 
-            if(is_object($complete_status)){
-                return redirect('sf/course')->with('success','course submitted earlier!');
+            if (is_object($complete_status)) {
+                return redirect('sf/course')->with('success', 'course submitted earlier!');
             }
 
             //get max score
-            $max_score_model = Scorm_log::where('course_id',$course->id)
-                ->where('user_id',Auth::id())
-                ->where('key','cmi.core.score.max')
-                ->orderBy('id','desc')
+            $max_score_model = Scorm_log::where('course_id', $course->id)
+                ->where('user_id', Auth::id())
+                ->where('key', 'cmi.core.score.max')
+                ->orderBy('id', 'desc')
                 ->first();
 
 
-            if(is_object($max_score_model))
-            {
+            if (is_object($max_score_model)) {
                 $total_mark_obtainable = $max_score_model->value;
             }
 
             //get user score
-            $user_score = Scorm_log::where('course_id',$course->id)
-                ->where('user_id',Auth::id())
-                ->where('key','cmi.core.score.raw')
+            $user_score = Scorm_log::where('course_id', $course->id)
+                ->where('user_id', Auth::id())
+                ->where('key', 'cmi.core.score.raw')
                 ->max('value');
 
 
             //get time spent
-            $time_spent = Scorm_log::where('course_id',$course->id)
-                ->where('user_id',Auth::id())
-                ->where('key','cmi.core.session_time')
+            $time_spent = Scorm_log::where('course_id', $course->id)
+                ->where('user_id', Auth::id())
+                ->where('key', 'cmi.core.session_time')
                 ->get();
 
             $unix_time = 0;
-            for($i=0; $i<count($time_spent); $i++)
-            {
+            for ($i = 0; $i < count($time_spent); $i++) {
                 $item = $time_spent[$i];
 
                 $comp_array = explode(':', $item->value);
 
                 $req_time = substr($comp_array[0], -2);
-                $newtime = $req_time.":".$comp_array[1].":".$comp_array[2];
+                $newtime = $req_time . ":" . $comp_array[1] . ":" . $comp_array[2];
 
                 $unix_time += strtotime($newtime);
             }
@@ -1970,24 +2301,24 @@ class SfCourseController extends Controller
 
 
             $course_user = Course_user::where('course_id', $course->id)
-                ->where('user_id',Auth::id())
+                ->where('user_id', Auth::id())
                 ->first();
 
             //check if course is mapped to a learning path
             $learning_path_course = Learning_path_course::where('company_id', $company->id)
-                ->where('course_id',$course->id)
+                ->where('course_id', $course->id)
                 ->first();
 
-            if(is_object($learning_path_course)){
+            if (is_object($learning_path_course)) {
                 //check if user is mapped to this learning path
-                $learning_path_staff = Learning_path_staff::where('user_id',Auth::id())
-                    ->where('learning_path_id',$learning_path_course->learning_path_id)
+                $learning_path_staff = Learning_path_staff::where('user_id', Auth::id())
+                    ->where('learning_path_id', $learning_path_course->learning_path_id)
                     ->first();
 
-                if(is_object($learning_path_staff)){
+                if (is_object($learning_path_staff)) {
                     //save result into course_user
 
-                    if(!is_object($course_user)){
+                    if (!is_object($course_user)) {
                         $course_user = new Course_user();
                         $course_user->company_id = $company->id;
                         $course_user->course_id = $course->id;
@@ -2000,10 +2331,9 @@ class SfCourseController extends Controller
                     $course_user->learning_path_level_id = $learning_path_course->learning_path_level_id;
                     $course_user->status_id = Status::getId('completed');
                     $course_user->save();
-
                 } else {
 
-                    if(!is_object($course_user)){
+                    if (!is_object($course_user)) {
                         $course_user = new Course_user();
                         $course_user->company_id = $company->id;
                         $course_user->course_id = $course->id;
@@ -2015,7 +2345,7 @@ class SfCourseController extends Controller
                 }
             } else {
 
-                if(!is_object($course_user)){
+                if (!is_object($course_user)) {
                     $course_user = new Course_user();
                     $course_user->company_id = $company->id;
                     $course_user->course_id = $course->id;
@@ -2024,28 +2354,27 @@ class SfCourseController extends Controller
 
                 $course_user->status_id = Status::getId('completed');
                 $course_user->save();
-
             }
 
             //generate certificate
             //get certificate type
-            if(is_object($company->certificate)){
+            if (is_object($company->certificate)) {
                 $certificate_type = $company->certificate;
             } else {
-                $certificate_type = Certificate::where('slug','default')->first();
+                $certificate_type = Certificate::where('slug', 'default')->first();
             }
 
             //load certificate
 
             //check if file exists
             $path = base_path('public/certs/');
-            $reference = $course_user->id.strtotime($course_user->created_at);
-            $file_name = $path.$reference.'.pdf';
-            $url = "https://davtonlms.com/certview/".$course_user->id;
-            $certificate_path = 'certs/'.$reference.'.pdf';
-            if(!is_file($file_name)){
+            $reference = $course_user->id . strtotime($course_user->created_at);
+            $file_name = $path . $reference . '.pdf';
+            $url = "https://davtonlms.com/certview/" . $course_user->id;
+            $certificate_path = 'certs/' . $reference . '.pdf';
+            if (!is_file($file_name)) {
                 PDF::loadFile($url)->save($file_name);
-                chmod($file_name,0777);
+                chmod($file_name, 0777);
             }
             //generate pdf
 
@@ -2068,9 +2397,9 @@ class SfCourseController extends Controller
             $mail->to = $user->email;
             $mail->company_id = $company->id;
 
-            $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
-            $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
-            $message .= "Course: ".$course->name." <br>";
+            $message = "Hello " . $user->firstname . ' ' . $user->lastname . ",<br>";
+            $message .= "You have just completed a course on " . $company->name . " LMS, see certificate attached below...<br><br>";
+            $message .= "Course: " . $course->name . " <br>";
 
 
             $mail->content = $message;
@@ -2079,13 +2408,13 @@ class SfCourseController extends Controller
 
             SendAttachment::dispatch($mail);
 
-            return redirect('sf/course')->with('success','course submitted successfully!');
-        } catch (\Exception $e){
+            return redirect('sf/course')->with('success', 'course submitted successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
-    public function rateCourse(Request $request, $course_id )
+    public function rateCourse(Request $request, $course_id)
     {
         try {
 
@@ -2093,7 +2422,7 @@ class SfCourseController extends Controller
                 'course_id' => 'required|exists:course,id',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
             $this->data['company'] = $company = $request->tenant;
@@ -2101,10 +2430,10 @@ class SfCourseController extends Controller
 
             //check if course has already been rated by user
             $course_rating = Course_rating::where('course_id', $course->id)
-                ->where('user_id',Auth::id())
+                ->where('user_id', Auth::id())
                 ->first();
 
-            if(is_object($course_rating)){
+            if (is_object($course_rating)) {
                 //update rating
                 $course_rating->rate = $request->input('star');
             } else {
@@ -2112,13 +2441,12 @@ class SfCourseController extends Controller
                 $course_rating->course_id = $course->id;
                 $course_rating->user_id = Auth::id();
                 $course_rating->rate = $request->input('star');
-
             }
 
             $course_rating->save();
 
-            return redirect('sf/course')->with('success','course rated successfully!');
-        } catch (\Exception $e){
+            return redirect('sf/course')->with('success', 'course rated successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -2131,7 +2459,7 @@ class SfCourseController extends Controller
                 'id' => 'required|exists:course_user,id',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
@@ -2140,8 +2468,8 @@ class SfCourseController extends Controller
 
             //check if course has already been saved
             $this->data['course'] =  $course = $course_user->course;
-            if(isset($_GET['t'])){
-                if($_GET['t'] == 'now'){
+            if (isset($_GET['t'])) {
+                if ($_GET['t'] == 'now') {
                     $this->data['completed_date'] = date('F d,  Y');
                 }
             } else {
@@ -2150,18 +2478,17 @@ class SfCourseController extends Controller
 
             $this->data['company'] = $company = $course_user->company;
 
-            if(is_object($company->certificate)){
+            if (is_object($company->certificate)) {
                 $certificate_type = $company->certificate;
             } else {
-                $certificate_type = Certificate::where('slug','default')->first();
+                $certificate_type = Certificate::where('slug', 'default')->first();
             }
 
             $certificate_path = $certificate_type->path;
 
-            if(is_object($course->company))
-            {
+            if (is_object($course->company)) {
                 //custom course
-                $certificate_path = $certificate_type->path."_custom";
+                $certificate_path = $certificate_type->path . "_custom";
             }
 
             if ($company->domain == "armacademy") {
@@ -2169,7 +2496,7 @@ class SfCourseController extends Controller
             }
 
             return view($certificate_path)->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -2182,13 +2509,13 @@ class SfCourseController extends Controller
                 'id' => 'required|exists:certificate_user,id',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
             $certificate_user = Certificate_user::find($certificate_user_id);
 
-            $course_user = Course_user::where('course_id',$certificate_user->course_id)
-                ->where('user_id',$certificate_user->user_id)
+            $course_user = Course_user::where('course_id', $certificate_user->course_id)
+                ->where('user_id', $certificate_user->user_id)
                 ->first();
 
             $this->data['user'] = $user = $course_user->user;
@@ -2200,40 +2527,39 @@ class SfCourseController extends Controller
             $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
 
 
-            if(is_object($company->certificate)){
+            if (is_object($company->certificate)) {
                 $certificate_type = $company->certificate;
             } else {
-                $certificate_type = Certificate::where('slug','default')->first();
+                $certificate_type = Certificate::where('slug', 'default')->first();
             }
 
 
             $certificate_path = $certificate_type->path;
 
-            if(is_object($course->company))
-            {
+            if (is_object($course->company)) {
                 //custom course
-                $certificate_path = $certificate_type->path."_custom";
+                $certificate_path = $certificate_type->path . "_custom";
             }
 
 
             return view($certificate_path)->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
-    public function takeQuiz(Request $request,  $quiz_id, $course_user_id, $slug )
+    public function takeQuiz(Request $request,  $quiz_id, $course_user_id, $slug)
     {
         try {
 
-            $validator = Validator::make(['quiz_id' => $quiz_id,'course_user_id'=>$course_user_id,'slug' => $slug], [
+            $validator = Validator::make(['quiz_id' => $quiz_id, 'course_user_id' => $course_user_id, 'slug' => $slug], [
                 'quiz_id' => 'required|exists:quiz,id',
                 'course_user_id' => 'required|exists:course_user,id',
                 'slug' => 'required'
             ]);
 
             if ($validator->fails()) {
-                return back()->with('error',implode(",",$validator->messages()->all()));
+                return back()->with('error', implode(",", $validator->messages()->all()));
             }
 
             $this->data['company'] = $company = $request->tenant;
@@ -2241,9 +2567,9 @@ class SfCourseController extends Controller
             $course = Course::find($quiz->course_id);
 
             //get quiz attempt for user
-            $quiz_attempt = Quiz_result::where('user_id',Auth::id())
-                ->where('course_user_id',$course_user_id)
-                ->where('quiz_id',$quiz->id)
+            $quiz_attempt = Quiz_result::where('user_id', Auth::id())
+                ->where('course_user_id', $course_user_id)
+                ->where('quiz_id', $quiz->id)
                 ->count();
 
             $this->data['allowed_quiz_attempt'] = $course->quiz_attempt;
@@ -2251,13 +2577,13 @@ class SfCourseController extends Controller
             $this->data['passmark']     = $course->passmark;
             $this->data['course_user_id'] = $course_user_id;
 
-//            $this->data['url'] = 'sf/course/play/'.$course->slug;url()->previous();
+            //            $this->data['url'] = 'sf/course/play/'.$course->slug;url()->previous();
             $this->data['url'] = url()->previous();
 
-//            dd($this->data['url']);
+            //            dd($this->data['url']);
 
-            if($quiz_attempt == $course->quiz_attempt){
-                return back()->with('success','Quiz attempt reached');
+            if ($quiz_attempt == $course->quiz_attempt) {
+                return back()->with('success', 'Quiz attempt reached');
             }
 
             //get quiz
@@ -2269,35 +2595,35 @@ class SfCourseController extends Controller
 
             $questions = $quiz->questions;
 
-            if(!is_object($questions)){
-                return back()->with('error','quiz has no questions attached');
+            if (!is_object($questions)) {
+                return back()->with('error', 'quiz has no questions attached');
             }
 
             $questionArray = array();
 
             $this->data['duration'] = $quiz->duration;
 
-            foreach ($questions as $item){
+            foreach ($questions as $item) {
                 $holdArray["question"] = trimQuiz($item->question);
                 $holdArray["choices"] = array();
 
-                if(is_object($item->option('option_a'))){
-                    array_push($holdArray["choices"], trimQuiz( $item->option('option_a')->value) );
+                if (is_object($item->option('option_a'))) {
+                    array_push($holdArray["choices"], trimQuiz($item->option('option_a')->value));
                 }
 
-                if(is_object($item->option('option_b'))){
-                    array_push($holdArray["choices"], trimQuiz($item->option('option_b')->value) );
+                if (is_object($item->option('option_b'))) {
+                    array_push($holdArray["choices"], trimQuiz($item->option('option_b')->value));
                 }
 
-                if(is_object($item->option('option_c'))){
-                    array_push($holdArray["choices"], trimQuiz($item->option('option_c')->value) );
+                if (is_object($item->option('option_c'))) {
+                    array_push($holdArray["choices"], trimQuiz($item->option('option_c')->value));
                 }
 
-                if(is_object($item->option('option_d'))){
-                    array_push($holdArray["choices"], trimQuiz( $item->option('option_d')->value) );
+                if (is_object($item->option('option_d'))) {
+                    array_push($holdArray["choices"], trimQuiz($item->option('option_d')->value));
                 }
 
-                if(is_object($item->answer)){
+                if (is_object($item->answer)) {
                     $holdArray["correctAnswer"] = trimQuiz($item->answer->value);
                 } else {
                     $holdArray["correctAnswer"] = '';
@@ -2310,7 +2636,7 @@ class SfCourseController extends Controller
             $this->data['script'] = $questionArray;
 
             return view('staff.course.take_quiz')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -2331,23 +2657,22 @@ class SfCourseController extends Controller
             $staffid_array = explode(',', $staffids);
 
             $user_array = array();
-            foreach($staffid_array as $sid){
-                $user_id = User::where('staffid',$sid)->first()->id;
+            foreach ($staffid_array as $sid) {
+                $user_id = User::where('staffid', $sid)->first()->id;
 
-                array_push($user_array,$user_id);
+                array_push($user_array, $user_id);
             }
 
 
-//            Course_user::whereIn('user_id', $user_array)
-//                ->where('score','>','74')
-//                ->update(['status_id' => 10]);
+            //            Course_user::whereIn('user_id', $user_array)
+            //                ->where('score','>','74')
+            //                ->update(['status_id' => 10]);
 
             dd($user_array);
 
 
-            return response()->json(array('status'=>true), 201);
-
-        } catch (\Exception $e){
+            return response()->json(array('status' => true), 201);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -2367,21 +2692,19 @@ class SfCourseController extends Controller
             $user = User::find($user_id);
 
             //get number of quizzes attempted
-            $currentQuizAttempt = Quiz_result::where('user_id',$user_id)
-                ->where('quiz_id',$quiz_id)
+            $currentQuizAttempt = Quiz_result::where('user_id', $user_id)
+                ->where('quiz_id', $quiz_id)
                 ->count();
 
-            $course_user = Course_user::where('id',$course_user_id)->first();
+            $course_user = Course_user::where('id', $course_user_id)->first();
 
-            if($currentQuizAttempt == 0)
-            {
+            if ($currentQuizAttempt == 0) {
                 //this is the first quiz attempt, set progress bar to 75
-                if(is_object($course_user)){
-//                    $course_user->progress_bar = 75;
-//                    $course_user->status_id = Status::getId('uncompleted');
-//                    $course_user->save();
+                if (is_object($course_user)) {
+                    //                    $course_user->progress_bar = 75;
+                    //                    $course_user->status_id = Status::getId('uncompleted');
+                    //                    $course_user->save();
                 }
-
             }
 
             $result = new Quiz_result();
@@ -2410,59 +2733,54 @@ class SfCourseController extends Controller
             $result->save();
 
             //update previous quiz attempt active field to 0
-            Quiz_result::where('course_user_id',$course_user_id)
-                ->where('quiz_id',$request->input('quiz_id'))
-                ->where('id','!=',$result->id)
+            Quiz_result::where('course_user_id', $course_user_id)
+                ->where('quiz_id', $request->input('quiz_id'))
+                ->where('id', '!=', $result->id)
                 ->update(['active' => 0]);
 
 
             //check if quiz_attempt is equal to allowed_attempt
-//            $userAttempt = Quiz_result::where('course_user_id',$course_user_id)->where('quiz_id',$quiz_id)->count();
+            //            $userAttempt = Quiz_result::where('course_user_id',$course_user_id)->where('quiz_id',$quiz_id)->count();
             $userAttempt = $currentQuizAttempt + 1;
-            if(($userAttempt < $allowed_attempt) && ($passmark > $percentScore) ){
-                return response()->json(array('status'=>true), 200);
+            if (($userAttempt < $allowed_attempt) && ($passmark > $percentScore)) {
+                return response()->json(array('status' => true), 200);
             }
 
             //get all course quizes
-            $quizzes = Quiz::where('course_id',$result->course_id)->get();
+            $quizzes = Quiz::where('course_id', $result->course_id)->get();
 
             $courseStatus = false;
-            foreach ($quizzes as $item){
+            foreach ($quizzes as $item) {
                 //get each quiz_attempt
-                $quiz_attempt = Quiz_result::where('course_user_id',$course_user_id)
-                    ->where('quiz_id',$item->id)
-                    ->where('active',1)
+                $quiz_attempt = Quiz_result::where('course_user_id', $course_user_id)
+                    ->where('quiz_id', $item->id)
+                    ->where('active', 1)
                     ->count();
 
-                if($quiz_attempt > 0){
+                if ($quiz_attempt > 0) {
 
                     $courseStatus = true;
-
                 } else {
                     $courseStatus = false;
                     break;
                 }
-
             }
 
-            if($courseStatus == true){
+            if ($courseStatus == true) {
                 //save user's complete status
                 $updatedCourseUser = saveQuizResultToCourse($course_user);
 
                 //check
-                if($updatedCourseUser->status->slug == 'uncompleted')
-                { //no certificate
-                    return response()->json(array('status'=>true), 201);
+                if ($updatedCourseUser->status->slug == 'uncompleted') { //no certificate
+                    return response()->json(array('status' => true), 201);
                 }
 
 
                 generateCertificate($company, $course_user);
-
             }
 
-            return response()->json(array('status'=>true), 201);
-
-        } catch (\Exception $e){
+            return response()->json(array('status' => true), 201);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -2475,9 +2793,9 @@ class SfCourseController extends Controller
             $this->data['title'] = 'Course Library';
 
             $user_id = Auth::id();
-//            $query_data = $query_data->whereRaw( MATCH (title,content) AGAINST ('$searchTerm' IN BOOLEAN MODE)");
-            if(isset($_GET['ctype']) || isset($_GET['s'])){
-                if(isset($_GET['ctype'])) {
+            //            $query_data = $query_data->whereRaw( MATCH (title,content) AGAINST ('$searchTerm' IN BOOLEAN MODE)");
+            if (isset($_GET['ctype']) || isset($_GET['s'])) {
+                if (isset($_GET['ctype'])) {
                     if ($_GET['ctype'] == "self") {
                         $this->data['courses'] = Course_company::where('company_id', $company->id)
                             ->whereHas('Course', function ($q) {
@@ -2499,58 +2817,56 @@ class SfCourseController extends Controller
                             ->groupBy('course_id')
                             ->paginate($this->page_count);
                     }
-
                 }
 
-                if(isset($_GET['s']))  {
-                    if($_GET['s'] != "")
-                    {
+                if (isset($_GET['s'])) {
+                    if ($_GET['s'] != "") {
                         //here
-                    $searchTerm = $_GET['s'];
-                    $this->data['courses'] = Course_company::where('company_id',$company->id)
-                        ->whereHas('Course', function ($q) use ($searchTerm) {
-                            $q->whereRaw( "MATCH (`name`,`description`) AGAINST ('".$searchTerm."')");
-                        })
-                        ->has('course')
-                        ->has('company')
-                        ->groupBy('course_id')
-                        ->paginate($this->page_count);
+                        $searchTerm = $_GET['s'];
+                        $this->data['courses'] = Course_company::where('company_id', $company->id)
+                            ->whereHas('Course', function ($q) use ($searchTerm) {
+                                $q->whereRaw("MATCH (`name`,`description`) AGAINST ('" . $searchTerm . "')");
+                            })
+                            ->has('course')
+                            ->has('company')
+                            ->groupBy('course_id')
+                            ->paginate($this->page_count);
                     }
                 }
 
 
                 //get courses already mapped to user
-                $course_user = Course_user::where('user_id',$user_id)
-                    ->where('status_id','!=',Status::getId('in-progress'))
-                    ->where('status_id','!=',Status::getId('not-started'))
+                $course_user = Course_user::where('user_id', $user_id)
+                    ->where('status_id', '!=', Status::getId('in-progress'))
+                    ->where('status_id', '!=', Status::getId('not-started'))
                     ->get()
                     ->pluck('course_id')
                     ->toArray();
 
                 //get courses already mapped to user.
-                $course_request = Course_request::where('user_id',$user_id)
+                $course_request = Course_request::where('user_id', $user_id)
                     ->get()
                     ->pluck('course_id')
                     ->toArray();
 
                 $this->data['course_pool'] = array_merge($course_user, $course_request);
             } else {
-                $this->data['courses'] = Course_company::where('company_id',$company->id)
+                $this->data['courses'] = Course_company::where('company_id', $company->id)
                     ->has('course')
                     ->has('company')
                     ->groupBy('course_id')
                     ->paginate($this->page_count);
 
                 //get courses already mapped to user
-                $course_user = Course_user::where('user_id',$user_id)
-                    ->where('status_id','!=',Status::getId('in-progress'))
-                    ->where('status_id','!=',Status::getId('not-started'))
+                $course_user = Course_user::where('user_id', $user_id)
+                    ->where('status_id', '!=', Status::getId('in-progress'))
+                    ->where('status_id', '!=', Status::getId('not-started'))
                     ->get()
                     ->pluck('course_id')
                     ->toArray();
 
                 //get courses already mapped to user.
-                $course_request = Course_request::where('user_id',$user_id)
+                $course_request = Course_request::where('user_id', $user_id)
                     ->get()
                     ->pluck('course_id')
                     ->toArray();
@@ -2561,10 +2877,9 @@ class SfCourseController extends Controller
 
 
             return view('staff.course.library')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function requestCourse(Request $request, $course_id)
@@ -2575,7 +2890,7 @@ class SfCourseController extends Controller
             $user_id = Auth::id();
 
             $course = Course::find($course_id);
-            $userName = Auth::user()->firstname.' '.Auth::user()->lastname;
+            $userName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
             $email = $company->email;
 
             $course_request = new Course_request();
@@ -2586,12 +2901,11 @@ class SfCourseController extends Controller
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
             if ($company->url != "") {
-                $loginUrl = $company->url.'/login';
+                $loginUrl = $company->url . '/login';
             }
 
 
-            if($course_request)
-            {
+            if ($course_request) {
                 //send mail to company
                 $msg = Emailcontent::getContent('course-request');
                 $msg = str_replace('{{courseName}}', $course->name, $msg);
@@ -2609,15 +2923,12 @@ class SfCourseController extends Controller
                 SendEmail::dispatch($mail);
 
 
-                session(['success'=>'Request sent to Company Admin']);
+                session(['success' => 'Request sent to Company Admin']);
                 return back();
             }
-
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function enrollCourse(Request $request, $course_id)
@@ -2629,8 +2940,8 @@ class SfCourseController extends Controller
 
             $course = Course::find($course_id);
 
-            if(!is_object($course)){
-                return redirect('sf/course/library')->with('error','course is not valid');
+            if (!is_object($course)) {
+                return redirect('sf/course/library')->with('error', 'course is not valid');
             }
 
             $course_user = new Course_user();
@@ -2642,12 +2953,10 @@ class SfCourseController extends Controller
             $course_user->save();
 
 
-            return redirect('sf/course/library')->with('success','course enrolled successfully!');
-
-        } catch (\Exception $e){
+            return redirect('sf/course/library')->with('success', 'course enrolled successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function detailCourse(Request $request, $slug)
@@ -2657,9 +2966,9 @@ class SfCourseController extends Controller
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['course'] = $course = Course::where('slug',$slug)->first();
-            if(!is_object($course)){
-                session(['error'=>'Course does not exist!']);
+            $this->data['course'] = $course = Course::where('slug', $slug)->first();
+            if (!is_object($course)) {
+                session(['error' => 'Course does not exist!']);
                 return back();
             }
 
@@ -2668,15 +2977,14 @@ class SfCourseController extends Controller
             $this->data['preview_page'] = 'yes';
 
             //get first course module
-            $module = $course->modules()->orderBy('position','asc')->first();
+            $module = $course->modules()->orderBy('position', 'asc')->first();
 
-            if(is_object($module)) {
+            if (is_object($module)) {
                 if (is_object($module->topics)) {
                     //get first module's topic
                     $topic = $module->topics()->first();
 
-                    if(is_object($topic))
-                    {
+                    if (is_object($topic)) {
                         //get topic's primary content
                         $primary_content = $topic->pryResource;
 
@@ -2686,19 +2994,17 @@ class SfCourseController extends Controller
                             $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                         }
                     }
-
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                 }
             } else {
-//                session(['error'=>'Course has no modules yet']);
-//                return back();
+                //                session(['error'=>'Course has no modules yet']);
+                //                return back();
             }
 
             return view('staff.course.course_detail')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 }

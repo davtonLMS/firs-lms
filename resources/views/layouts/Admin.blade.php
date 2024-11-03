@@ -234,8 +234,52 @@
         if (actualBtn) {
             actualBtn.addEventListener('change', function() {
                 fileChosen.textContent = this.files[0].name
-            })  
+            })
         }
+        $(document).ready(function() {
+            $('[data-toggle="tooltip"]').tooltip()
+            // Check if the DataTable is already initialized
+            if ($.fn.DataTable.isDataTable('#leaders_')) {
+                // Destroy the existing instance before reinitializing
+                $('#leaders_').DataTable().destroy();
+            }
+
+            // Initialize DataTable
+            var table = $('#leaders_').DataTable({
+                initComplete: function() {
+                    this.api().columns('.select-filter').every(function() {
+                        var column = this;
+                        var colTitle = this.header().innerHTML
+                        var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control font-13 form-border-default w-100" name="' + colTitle + '" placeholder="' + colTitle + '"/></div>')
+                            .prependTo($('#filters-area'))
+                            .on('change', function() {
+                                var val = $.fn.dataTable.util.escapeRegex(
+                                    $(this).val()
+                                );
+
+                                column
+                                    .search(val ? '^' + val + '$' : '', true, false)
+                                    .draw();
+                            });
+
+                        column.data().unique().sort().each(function(d, j) {
+                            // select.append( '<option>'+d+'</option>' )
+                        });
+                    });
+                },
+                lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+            });
+
+            // Keyup event for search
+            $('.searchitem').on('keyup', function() {
+                table.column(3).search(this.value).draw();
+                $(this).parent().parent().parent().find('.export-table').show();
+                if ($(this).val() != '') {
+                    $(this).parent().parent().parent().find('.export-table').hide();
+                }
+            });
+
+        });
     </script>
 
     @include('layouts.dynamic')
@@ -1153,9 +1197,10 @@
             }
 
             function cal_price() {
-                var planArray = {
-                    !!str_replace('&quot;', '', $plan) !!
-                };
+                var planArray = {!! str_replace('&quot;', '', $plan) !!};
+
+                // console.log(Array.isArray(planArray)); // Should return true if it's an array
+                // console.log(typeof planArray);
 
                 size = $('#staff-size').val();
                 plan = $('#payment-plan').val();
@@ -1171,18 +1216,27 @@
                 var biannual_price = 0;
                 var quarter_price = 0;
 
+            //  console.log("tyir", typeof PluginArray);
+             
                 for (i = 0; i < planArray.length; i++) {
+                    console.log("size", size)
+                    console.log("i", i)
+                    console.log("planArray", planArray)
+                    console.log("planArray[i].min", planArray[i].min)
+                    console.log("planArray[i].max", planArray[i].max)
 
                     if (size >= planArray[i].min && size <= planArray[i].max) {
                         annual_price = planArray[i].annual * size;
                         biannual_price = planArray[i].biannual * size;
                         quarter_price = planArray[i].quarter * size;
                         plan_id = planArray[i].id;
+                        console.log("plan_id", plan_id)
                     }
 
                     if (plan === 'annual') {
                         price = annual_price;
                         term = 'annually'
+
                     } else if (plan === 'biannual') {
                         price = biannual_price;
                         term = 'bi-annually'

@@ -37,10 +37,12 @@ use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
 use Maatwebsite\Excel\Facades\Excel;
 
+use function GuzzleHttp\Promise\all;
+
 class CompanyController extends Controller
 {
     /**
-     * Create a new controller instance.
+     * Create a new controller instance. 
      *
      * @return void
      */
@@ -190,6 +192,7 @@ class CompanyController extends Controller
 
     public function setManualPayment(Request $request, $company_id)
     {
+        // dd($request->all());
         //check if user has added a card
         $company = Company::find($company_id);
 
@@ -224,6 +227,7 @@ class CompanyController extends Controller
             }
 
             $array['id'] = $item->id;
+            $array['name'] = $item->name;
             $array['min'] = $item->min_staff;
             $array['max'] = $item->max_staff;
             $array['annual'] = $annual_cost;
@@ -235,6 +239,7 @@ class CompanyController extends Controller
 
         $this->data['plan'] = json_encode($plan_array);
 
+        // dd($this->data['plan']);
         $this->data['billing_page'] = 'yes';
 
         if(isset($_POST) && !empty($_POST))

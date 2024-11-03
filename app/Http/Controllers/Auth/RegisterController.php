@@ -67,7 +67,7 @@ class RegisterController extends Controller
             $data['google_recaptcha_key'] = config('app.GOOGLE_RECAPTCHA_KEY');
 
             return view('auth.register')->with($data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -85,60 +85,60 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:30'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:6','confirmed'],
-            'domain' => ['required','single_word'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'domain' => ['required', 'single_word'],
             'g-recaptcha-response' => new Captcha(),
         ]);
 
 
-//        $messages = [
-//            'email.required' => 'The email is required.',
-//            'email.email' => 'The email needs to have a valid format.',
-//            'email.exists' => 'The email is not registered in the system.',
-//        ];
-//
-//
-//        $validator = Validator::make($data, [
-//            'name' => ['required', 'string', 'max:30'],
-//            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-//            'password' => ['required', 'string', 'min:6','confirmed'],
-//            'domain' => ['required','single_word'],
-//            'g-recaptcha-response' => new Captcha(),
-//
-//        ], $messages);
-//
-//
-//        if ($validator->fails()) {
-//
-//            $errors = $validator->errors();
-//
-//            if($errors->has('g-recaptcha-response') == true){
-//                $error_msg = $errors->first('g-recaptcha-response');
-//            }
-//
-//
-//            if($errors->has('email') == true){
-//                $error_msg = $errors->first('email');
-//            }
-//
-//            if($errors->has('domain') == true){
-//                $error_msg = 'Sub domains only allows the use of a single word';
-//            }
-//
-//            if($errors->has('password') == true){
-//                $error_msg = $errors->first('password');
-//            }
-//
-//
-//            if($errors->has('name') == true){
-//                $error_msg = $errors->first('name');
-//            }
-//
-//            session(['error' =>$error_msg]);
-////            return $validator;
-//        }
-//
-//        return $validator;
+        //        $messages = [
+        //            'email.required' => 'The email is required.',
+        //            'email.email' => 'The email needs to have a valid format.',
+        //            'email.exists' => 'The email is not registered in the system.',
+        //        ];
+        //
+        //
+        //        $validator = Validator::make($data, [
+        //            'name' => ['required', 'string', 'max:30'],
+        //            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+        //            'password' => ['required', 'string', 'min:6','confirmed'],
+        //            'domain' => ['required','single_word'],
+        //            'g-recaptcha-response' => new Captcha(),
+        //
+        //        ], $messages);
+        //
+        //
+        //        if ($validator->fails()) {
+        //
+        //            $errors = $validator->errors();
+        //
+        //            if($errors->has('g-recaptcha-response') == true){
+        //                $error_msg = $errors->first('g-recaptcha-response');
+        //            }
+        //
+        //
+        //            if($errors->has('email') == true){
+        //                $error_msg = $errors->first('email');
+        //            }
+        //
+        //            if($errors->has('domain') == true){
+        //                $error_msg = 'Sub domains only allows the use of a single word';
+        //            }
+        //
+        //            if($errors->has('password') == true){
+        //                $error_msg = $errors->first('password');
+        //            }
+        //
+        //
+        //            if($errors->has('name') == true){
+        //                $error_msg = $errors->first('name');
+        //            }
+        //
+        //            session(['error' =>$error_msg]);
+        ////            return $validator;
+        //        }
+        //
+        //        return $validator;
     }
 
 
@@ -156,47 +156,47 @@ class RegisterController extends Controller
 
         if (count($names) == 1) {
             $msg = "Valid email required!";
-            session(['error'=>$msg]);
+            session(['error' => $msg]);
             return back();
         }
 
 
         $bannedName = array("gmail.com", "yahoo.com", "outlook.com", "hotmail.com");
         if (in_array($names[1], $bannedName)) {
-            $msg = "Company registered email required! ".$names[1]." not allowed ";
-            session(['error'=>$msg]);
+            $msg = "Company registered email required! " . $names[1] . " not allowed ";
+            session(['error' => $msg]);
             return back();
         }
 
 
         $slug = Str::slug($company_name);
 
-        $is_company_exist = Company::where('slug',$slug)->first();
-        $is_user_exist = User::where('phone',$data['phone'])->first();
+        $is_company_exist = Company::where('slug', $slug)->first();
+        $is_user_exist = User::where('phone', $data['phone'])->first();
 
-        if(is_object($is_company_exist)){
-            session(['error'=>'Company already exists!, please create a new one']);
+        if (is_object($is_company_exist)) {
+            session(['error' => 'Company already exists!, please create a new one']);
             return back();
         }
 
-        if(is_object($is_user_exist)){
-            session(['error'=>'User already exists!, please create a new one']);
+        if (is_object($is_user_exist)) {
+            session(['error' => 'User already exists!, please create a new one']);
             return redirect('signup');
         }
 
         $insert = User::create(
             [
                 'email' => $data['email'],
-                'firstname'=>$data['name'],
-                'phone'=>$data['phone'],
-                'role_id'=>Role::getId('hr'),
+                'firstname' => $data['name'],
+                'phone' => $data['phone'],
+                'role_id' => Role::getId('hr'),
                 'password' => Hash::make($data['password']),
             ]
         );
 
 
 
-        if($insert){
+        if ($insert) {
 
             //setup company
             $company = new Company();
@@ -213,40 +213,45 @@ class RegisterController extends Controller
             $insert->save();
 
 
-            $verify_token = time().$insert->id;
+            $verify_token = time() . $insert->id;
             $otp = new Otp();
             $otp->value = $verify_token;
             $otp->user_id = $insert->id;
             $otp->save();
 
-            //send email
-            $mail = new Mail;
-            $mail->subject = 'Welcome to '.getConfig('app.name');
-            $mail->to = $data['email'];
-            $mail->company_id = $company->id;
-            $mail->template = 'signup';
-            $verify_link = url('email/verify',$verify_token);
-            $user_name =  $data['name'];
+            try {
+                //send email
+                $mail = new Mail;
+                $mail->subject = 'Welcome to ' . getConfig('app.name');
+                $mail->to = $data['email'];
+                $mail->company_id = $company->id;
+                $mail->template = 'signup';
+                $verify_link = url('email/verify', $verify_token);
+                $user_name =  $data['name'];
 
-            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            if ($company->url != "") {
-                $loginUrl = $company->url.'/login';
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                if ($company->url != "") {
+                    $loginUrl = $company->url . '/login';
+                }
+
+
+                $msg = Emailcontent::getContent('welcome-email');
+                $msg = str_replace('{{name}}', $user_name, $msg);
+                $msg = str_replace('{{verifylink}}', $verify_link, $msg);
+                $msg = str_replace('{{login}}', $loginUrl, $msg);
+
+                $mail->content = $msg;
+                $mail->save();
+
+                SendEmail::dispatch($mail);
+                //code...
+            } catch (\Throwable $e) {
+                //throw $th;
+                dd($e->getMessage());
             }
-
-
-            $msg = Emailcontent::getContent('welcome-email');
-            $msg = str_replace('{{name}}', $user_name, $msg);
-            $msg = str_replace('{{verifylink}}', $verify_link, $msg);
-            $msg = str_replace('{{login}}', $loginUrl, $msg);
-
-            $mail->content = $msg;
-            $mail->save();
-
-            SendEmail::dispatch($mail);
-
         }
 
-        session(['success'=>'Great to have you on board. An email has been sent to you for verification.']);
+        session(['success' => 'Great to have you on board. An email has been sent to you for verification.']);
 
         return $insert;
     }
@@ -256,42 +261,42 @@ class RegisterController extends Controller
         $validate = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:30'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:6','confirmed'],
-            'domain' => ['required','single_word'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
+            'domain' => ['required', 'single_word'],
             'g-recaptcha-response' => new Captcha(),
-        ],[
+        ], [
             'email.required' => 'The email is required.',
             'email.email' => 'The email needs to have a valid format.',
             'email.exists' => 'The email is not registered in the system.',
             'name.required' => 'Name is required.',
             'name.max' => 'Name must have a maximum of 30 characters.',
         ]);
-        if($validate->fails()){
+        if ($validate->fails()) {
             $errors = $validate->errors();
 
-            if($errors->has('g-recaptcha-response') == true){
+            if ($errors->has('g-recaptcha-response') == true) {
                 $error_msg = $errors->first('g-recaptcha-response');
             }
 
-            if($errors->has('email') == true){
+            if ($errors->has('email') == true) {
                 $error_msg = $errors->first('email');
             }
 
-            if($errors->has('domain') == true){
+            if ($errors->has('domain') == true) {
                 $error_msg = 'Sub domains only allows the use of a single word';
             }
 
-            if($errors->has('password') == true){
+            if ($errors->has('password') == true) {
                 $error_msg = $errors->first('password');
             }
 
 
-            if($errors->has('name') == true){
+            if ($errors->has('name') == true) {
                 $error_msg = $errors->first('name');
             }
 
 
-            return back()->with('error',$error_msg)->withInput();
+            return back()->with('error', $error_msg)->withInput();
         }
 
 
@@ -305,6 +310,5 @@ class RegisterController extends Controller
         return $request->wantsJson()
             ? new Response('', 201)
             : redirect($this->redirectPath());
-
     }
 }

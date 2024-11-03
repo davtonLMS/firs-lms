@@ -38,7 +38,10 @@
         #learning_path_draft .modal-dialog {
             max-width: 440px !important;
         }
-
+        .disable_atag{
+            pointer-events: none;
+            opacity: 0.5;
+        }
     </style>
 </head>
 

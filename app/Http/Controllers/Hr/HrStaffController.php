@@ -18,7 +18,7 @@ use App\Jobs\DisableAssignedUserDepartmentCourses;
 use App\Jobs\EnableAssignedGroupCourses;
 use App\Jobs\OnboardStaffsToGroup;
 use App\Jobs\SendEmail;
-
+use App\Models\CompanyActivityLog;
 use App\Models\Course_company;
 use App\Models\Course_department;
 use App\Models\Course_division;
@@ -73,21 +73,21 @@ class HrStaffController extends Controller
      */
     public function index(Request $request)
     {
-        try {
+        try { 
 
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['staff_page'] = 'yes';
-            $this->data['ajax_url'] = url('hr/json/getstaff/'.$company->id);
+            $this->data['ajax_url'] = url('hr/json/getstaff/' . $company->id);
 
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
-            $this->data['departments'] = $this->data['department'] = Department::where('company_id',$company->id)->orderBy('name','asc')->get();
+            $this->data['departments'] = $this->data['department'] = Department::where('company_id', $company->id)->orderBy('name', 'asc')->get();
             $this->data['staff_tab'] = false;
             $this->data['group_tab'] = false;
             $active_tab = session()->pull('active_tab');
-            if(!is_null($active_tab)){
-                switch ($active_tab){
+            if (!is_null($active_tab)) {
+                switch ($active_tab) {
                     case "group":
                         $this->data['group_tab'] = true;
                         break;
@@ -105,64 +105,64 @@ class HrStaffController extends Controller
             }
 
 
-            $staffs = User::where('company_id',$company->id)
-                ->where('role_id',$staff_role_id)
-                ->orderBy('id','desc');
+            $staffs = User::where('company_id', $company->id)
+                ->where('role_id', $staff_role_id)
+                ->orderBy('id', 'desc');
 
-            if(isset($_GET['sd']) && isset($_GET['ed'])) {
+            if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
-                if($_GET['sd'] != "" && $_GET['sd'] != "")
+                if ($_GET['sd'] != "" && $_GET['sd'] != "")
                     $staffs->whereBetween('created_at', [$fromDate, $toDate]);
             }
 
-            if(isset($_GET['gid'])) {
-                if($_GET['gid'] != "")
-                $staffs->where('gender_id', $_GET['gid']);
+            if (isset($_GET['gid'])) {
+                if ($_GET['gid'] != "")
+                    $staffs->where('gender_id', $_GET['gid']);
             }
 
-            if(isset($_GET['did'])) {
-                if($_GET['did'] != "")
-                $staffs->where('department_id', $_GET['did']);
+            if (isset($_GET['did'])) {
+                if ($_GET['did'] != "")
+                    $staffs->where('department_id', $_GET['did']);
             }
 
-            if(isset($_GET['s'])) {
+            if (isset($_GET['s'])) {
                 $searchTerm = $_GET['s'];
-                $staffs->whereRaw( "MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('".$searchTerm."')");
+                $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
             }
 
             $this->data['staffs'] = $staffs->paginate(30);
 
 
-            $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+            $this->data['company_courses'] = Course_company::where('company_id', $company->id)
                 ->has('course')
                 ->has('company')
                 ->get();
 
 
-            $groups = Group::where('company_id',$company->id)
-                ->orderBy('id','desc');
+            $groups = Group::where('company_id', $company->id)
+                ->orderBy('id', 'desc');
 
-                if(isset($_GET['sd']) && isset($_GET['ed'])) {
-                    $fromDate = $_GET['sd'];
-                    $toDate = $_GET['ed'];
-                    $groups->whereBetween('created_at', [$fromDate, $toDate]);
-                }
+            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+                $groups->whereBetween('created_at', [$fromDate, $toDate]);
+            }
             $this->data['groups'] = $groups->get();
 
-            $this->data['company_groups'] = Group::where('company_id',$company->id)
-                ->orderBy('id','desc')
+            $this->data['company_groups'] = Group::where('company_id', $company->id)
+                ->orderBy('id', 'desc')
                 ->get();
 
-            if(isset($_POST) && !empty($_POST)){
+            if (isset($_POST) && !empty($_POST)) {
 
                 $slug = Str::slug($request->input('group_name'));
 
                 $is_exist = Group::where('slug', $slug)
-                    ->where('company_id',$company->id)
+                    ->where('company_id', $company->id)
                     ->first();
 
-                if(!is_object($is_exist)){
+                if (!is_object($is_exist)) {
                     $group = new Group();
                     $group->company_id = $company->id;
                     $group->name = $request->input('group_name');
@@ -170,21 +170,20 @@ class HrStaffController extends Controller
                     $group->status_id = Status::getId('active');
                     $group->save();
 
-                    if($group){
-                        session(['active_tab'=>'group']);
-                        return redirect('hr/staff')->with('success','Learning Group Created!');
+                    if ($group) {
+                        session(['active_tab' => 'group']);
+                        return redirect('hr/staff')->with('success', 'Learning Group Created!');
                     }
                 } else {
-                    session(['active_tab'=>'group']);
-                    return redirect('hr/staff')->with('error','Learning Group already exists!');
+                    session(['active_tab' => 'group']);
+                    return redirect('hr/staff')->with('error', 'Learning Group already exists!');
                 }
             }
 
             return view('hr.staff.hrstaff')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function add(Request $request)
@@ -200,8 +199,8 @@ class HrStaffController extends Controller
             ]);
             if ($validator->fails()) {
 
-                $errorString = implode(" | ",$validator->messages()->all());
-                session(['error'=>$errorString]);
+                $errorString = implode(" | ", $validator->messages()->all());
+                session(['error' => $errorString]);
                 return back();
             }
 
@@ -219,21 +218,20 @@ class HrStaffController extends Controller
             $active_status_id = Status::getId('active');
 
             //check if email exists in database
-            $user_exist = User::where('email',$email)->first();
+            $user_exist = User::where('email', $email)->first();
 
-            if(is_object($user_exist)){
-                session(['error'=>'email exists, please use another!']);
+            if (is_object($user_exist)) {
+                session(['error' => 'email exists, please use another!']);
                 return back();
             } else {
                 //check if phone exists in database
-                if($staff_phone == "") {
+                if ($staff_phone == "") {
                     $staff_phone = uniqid();
                 }
-                $phone_exist = User::where('phone',$staff_phone)->first();
+                $phone_exist = User::where('phone', $staff_phone)->first();
 
-                if(is_object($phone_exist))
-                {
-                    session(['error'=>'phone number exists, please use another!']);
+                if (is_object($phone_exist)) {
+                    session(['error' => 'phone number exists, please use another!']);
                     return back();
                 }
 
@@ -257,22 +255,22 @@ class HrStaffController extends Controller
 
                 //send email
                 $mail = new Mail;
-                $mail->subject = 'Welcome to '.getConfig('app.name');
-                if($company->domain == "providusacademy") {
+                $mail->subject = 'Welcome to ' . getConfig('app.name');
+                if ($company->domain == "providusacademy") {
                     $mail->subject = "Welcome to PRODEMY";
                 }
-                if($company->domain == "armacademy") {
+                if ($company->domain == "armacademy") {
                     $mail->subject = "Welcome to ARM Academy";
                 }
                 $mail->to = $email;
                 $mail->company_id = $company->id;
-                $user_name =  $user->firstname.' '.$user->lastname;
+                $user_name =  $user->firstname . ' ' . $user->lastname;
 
-                $url = 'https://' . $company->domain . '.' .config('app.domain');
+                $url = 'https://' . $company->domain . '.' . config('app.domain');
                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
                 if ($company->url != "") {
                     $url = $company->url;
-                    $loginUrl = $company->url.'/login';
+                    $loginUrl = $company->url . '/login';
                 }
 
 
@@ -282,13 +280,13 @@ class HrStaffController extends Controller
                 $msg = str_replace('{{company}}', $company->name, $msg);
                 $msg = str_replace('{{email}}', $email, $msg);
                 $msg = str_replace('{{login}}', $loginUrl, $msg);
-                if(is_object($user_exist)){
+                if (is_object($user_exist)) {
                     $msg = str_replace('{{password}}', "Use your existing password", $msg);
                 } else {
                     $msg = str_replace('{{password}}', $password, $msg);
                 }
 
-                if($company->domain == "providusacademy") {
+                if ($company->domain == "providusacademy") {
                     $mail->template = "providus";
                 }
 
@@ -297,15 +295,14 @@ class HrStaffController extends Controller
 
                 SendEmail::dispatch($mail);
 
-                session(['success'=>'Staff added!']);
+                session(['success' => 'Staff added!']);
             }
 
 
             return back();
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function editStaff(Request $request)
@@ -322,7 +319,7 @@ class HrStaffController extends Controller
                 'user_id' => 'required|integer|exists:users,id',
             ]);
             if ($validator->fails()) {
-                return back()->with('error',implode(" | ",$validator->messages()->all()));
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
 
 
@@ -332,7 +329,7 @@ class HrStaffController extends Controller
 
             $changeEmail = false;
 
-            if($user->email != $request->input('email')){
+            if ($user->email != $request->input('email')) {
                 $changeEmail = true;
             }
 
@@ -345,11 +342,10 @@ class HrStaffController extends Controller
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
 
-            $phone_exist = User::where('phone',$staff_phone)->where('id','!=',$user->id)->first();
+            $phone_exist = User::where('phone', $staff_phone)->where('id', '!=', $user->id)->first();
 
-            if(is_object($phone_exist))
-            {
-                return redirect('hr/staff')->with('error','phone number exists, please use another!');
+            if (is_object($phone_exist)) {
+                return redirect('hr/staff')->with('error', 'phone number exists, please use another!');
             }
 
             $user->department_id = $department_id;
@@ -362,7 +358,7 @@ class HrStaffController extends Controller
             $user->stafflevel = $staff_level;
             $user->save();
 
-            if($changeEmail == true){
+            if ($changeEmail == true) {
 
                 //send email
                 $mail = new Mail;
@@ -371,35 +367,33 @@ class HrStaffController extends Controller
                 $mail->company_id = $company->id;
 
 
-                $content = 'Hello '.$user->firstname.' '.$user->lastname.',<br><br>';
+                $content = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
                 $content .= "Your profile has just been updated on " . config('app.name') . ", See details below...<br><br>";
-//                $content .= 'Portal: <b>{{url}}</b><br>';
-                $content .= 'Username: <b>'.$email.'</b><br>';
+                //                $content .= 'Portal: <b>{{url}}</b><br>';
+                $content .= 'Username: <b>' . $email . '</b><br>';
 
                 $mail->content = $content;
                 $mail->save();
                 SendEmail::dispatch($mail);
             }
 
-            return redirect('hr/staff')->with('success','Staff record edited!');
-        } catch (\Exception $e){
+            return redirect('hr/staff')->with('success', 'Staff record edited!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function deleteStaffs(Request $request)
     {
         try {
 
-            if($request->input('type') == "delete"){
+            if ($request->input('type') == "delete") {
                 DB::table('users')->whereIn('id', $request->input('uid'))->delete();
             }
-            return response()->json(['status'=>true], 200);
-        } catch (\Exception $e){
+            return response()->json(['status' => true], 200);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function upload(Request $request)
@@ -410,28 +404,28 @@ class HrStaffController extends Controller
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {
 
-                    if($request->getHost() == "lms.fcmb.com" ) {
+                    if ($request->getHost() == "lms.fcmb.com") {
                         $url = 'https://lms.fcmb.com';
                     } else {
-                        $url = 'https://' . $company->domain . '.' .config('app.domain');
+                        $url = 'https://' . $company->domain . '.' . config('app.domain');
                     }
 
                     $uploadStaff = new UploadStaff();
                     $path = $request->file('excel')->store('');
 
-                    $uploadStaff->path = public_path('images/'.$path);
+                    $uploadStaff->path = public_path('images/' . $path);
                     $uploadStaff->company_id = $company->id;
                     $uploadStaff->url = $url;
                     $uploadStaff->save();
-//
-//                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
+                    //
+                    //                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
 
 
 
 
 
-                    $gender_male = Gender::where('name','Male')->first();
-                    $gender_female = Gender::where('name','Female')->first();
+                    $gender_male = Gender::where('name', 'Male')->first();
+                    $gender_female = Gender::where('name', 'Female')->first();
 
                     $staff_role_id = Role::getId('staff');
                     $active_status_id = Status::getId('active');
@@ -439,16 +433,18 @@ class HrStaffController extends Controller
                     $mail_template = Emailcontent::getContent('welcome-staff');
 
                     $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
-                    if(is_array($rows[0])){
-                        $i=0; $m=0; foreach ($rows[0] as $item) {
+                    if (is_array($rows[0])) {
+                        $i = 0;
+                        $m = 0;
+                        foreach ($rows[0] as $item) {
                             # code...
-                            if($i > 0){
+                            if ($i > 0) {
 
                                 $firstname = isset($item[0]) ? $item[0] : '';
                                 $lastname = isset($item[1]) ? $item[1] : '';
                                 $email   = isset($item[2]) ? $item[2] : '';
                                 $staff_id = isset($item[3]) ? $item[3] : '';
-                                $staff_phone = isset($item[4]) ? $item[4] : uniqid().time();
+                                $staff_phone = isset($item[4]) ? $item[4] : uniqid() . time();
                                 $staff_level = isset($item[5]) ? $item[5] : '';
                                 $gender_name = isset($item[6]) ? $item[6] : '';
                                 $departmentName = isset($item[7]) ? $item[7] : '';
@@ -457,21 +453,19 @@ class HrStaffController extends Controller
 
                                 $departmentSlug = Str::slug($departmentName);
 
-                                if(isset($firstname) && isset($lastname) && isset($email)){
+                                if (isset($firstname) && isset($lastname) && isset($email)) {
 
                                     //check if department exist
-                                    if($departmentName != '')
-                                    {
-                                        $department = Department::where('slug',$departmentSlug)->where('company_id',$company->id)->first();
+                                    if ($departmentName != '') {
+                                        $department = Department::where('slug', $departmentSlug)->where('company_id', $company->id)->first();
                                     }
 
 
-                                    if($subsidiaryName != "")
-                                    {
+                                    if ($subsidiaryName != "") {
                                         $subsidiarySlug = Str::slug($subsidiaryName);
-                                        $subsidiary = Subsidiary::where('slug',$subsidiarySlug)->where('company_id',$company->id)->first();
+                                        $subsidiary = Subsidiary::where('slug', $subsidiarySlug)->where('company_id', $company->id)->first();
 
-                                        if(!is_object($subsidiary)){
+                                        if (!is_object($subsidiary)) {
                                             $subsidiary = new Subsidiary();
                                             $subsidiary->company_id = $company->id;
                                             $subsidiary->name = $subsidiaryName;
@@ -480,12 +474,11 @@ class HrStaffController extends Controller
                                         }
                                     }
 
-                                    if($divisionName != "")
-                                    {
+                                    if ($divisionName != "") {
                                         $divisionSlug = Str::slug($divisionName);
-                                        $division = Division::where('slug',$divisionSlug)->where('company_id',$company->id)->first();
+                                        $division = Division::where('slug', $divisionSlug)->where('company_id', $company->id)->first();
 
-                                        if(!is_object($division)){
+                                        if (!is_object($division)) {
                                             $division = new Division();
                                             $division->company_id = $company->id;
                                             $division->name = $divisionName;
@@ -494,7 +487,7 @@ class HrStaffController extends Controller
                                         }
                                     }
 
-                                    if(!is_object($department)){
+                                    if (!is_object($department)) {
                                         //department does not exist, create a new one
                                         $department = new Department();
                                         $department->company_id = $company->id;
@@ -509,10 +502,10 @@ class HrStaffController extends Controller
                                     $gender_id = (strtolower($gender_name) == 'male') ? $gender_male->id : $gender_female->id;
 
                                     //check if email exists in database
-//                        $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
-                                    $user_exist = User::where('email',$email)->first();
+                                    //                        $user_exist = User::where('email',$email)->orWhere('phone',$staff_phone)->first();
+                                    $user_exist = User::where('email', $email)->first();
 
-                                    if(is_object($user_exist)){
+                                    if (is_object($user_exist)) {
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
@@ -538,11 +531,11 @@ class HrStaffController extends Controller
 
                                         //send email
                                         $mail = new Mail;
-                                        $mail->subject = 'Welcome to '.getConfig('app.name');
+                                        $mail->subject = 'Welcome to ' . getConfig('app.name');
                                         $mail->to = $email;
                                         $mail->company_id = $company->id;
-                                        $user_name =  $user->firstname.' '.$user->lastname;
-                                        $loginUrl = $url.'/login';
+                                        $user_name =  $user->firstname . ' ' . $user->lastname;
+                                        $loginUrl = $url . '/login';
 
 
                                         $msg = $mail_template;
@@ -551,7 +544,7 @@ class HrStaffController extends Controller
                                         $msg = str_replace('{{company}}', $company->name, $msg);
                                         $msg = str_replace('{{email}}', $email, $msg);
                                         $msg = str_replace('{{login}}', $loginUrl, $msg);
-                                        if(is_object($user_exist)){
+                                        if (is_object($user_exist)) {
                                             $msg = str_replace('{{password}}', "Use your existing password", $msg);
                                         } else {
                                             $msg = str_replace('{{password}}', $password, $msg);
@@ -563,7 +556,6 @@ class HrStaffController extends Controller
 
                                         $m++;
                                     }
-
                                 }
                             }
                             $i++;
@@ -573,11 +565,9 @@ class HrStaffController extends Controller
             }
 
             return redirect('hr/staff')->with('success', 'Excel uploaded for processing!');
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function uploadLearningGroupBatch(Request $request)
@@ -590,7 +580,7 @@ class HrStaffController extends Controller
 
                     $onboard = new Onboardgroup();
                     $path = $request->file('excel')->store('');
-                    $onboard->filepath = public_path('images/'.$path);
+                    $onboard->filepath = public_path('images/' . $path);
                     $onboard->company_id = $company->id;
                     $onboard->group_id = $request->input('group_id');
                     $onboard->save();
@@ -599,18 +589,16 @@ class HrStaffController extends Controller
                     $service = new Goservice();
                     $response = $service->onboardGroup($onboard->id);
 
-//                    dd($response);
+                    //                    dd($response);
 
-                    return back()->with('success',"Excel uploaded for processing!");
+                    return back()->with('success', "Excel uploaded for processing!");
                 }
             }
 
             return back()->with('success', 'Excel uploaded for processing!');
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function department(Request $request)
@@ -620,60 +608,56 @@ class HrStaffController extends Controller
             $this->data['department_page'] = 'yes';
             $this->data['pagename'] = 'department';
 
-            if(isset($_GET['sd']) && isset($_GET['ed'])) {
+            if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
                 $this->data['department'] = Department::where('company_id', $company->id)
-                    ->orderBy('id','desc')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
+                    ->orderBy('id', 'desc')
+                    ->whereBetween('created_at', [$fromDate, $toDate])
                     ->paginate($this->page_count);
-
             } else {
                 $this->data['department'] = Department::where('company_id', $company->id)
-                    ->orderBy('id','desc')
+                    ->orderBy('id', 'desc')
                     ->paginate($this->page_count);
             }
 
 
 
-            if(isset($_POST) && !empty($_POST)){
+            if (isset($_POST) && !empty($_POST)) {
 
                 $slug = Str::slug($request->input('name'));
 
                 $is_exist = Department::where('slug', $slug)
-                    ->where('company_id',$company->id)
+                    ->where('company_id', $company->id)
                     ->first();
 
-                if(!is_object($is_exist)){
+                if (!is_object($is_exist)) {
                     $department = new Department();
                     $department->company_id = $company->id;
                     $department->name = $request->input('name');
                     $department->slug = $slug;
                     $department->save();
 
-                    if($department){
-                        session(['success'=>'Department created!']);
+                    if ($department) {
+                        session(['success' => 'Department created!']);
                         return redirect('hr/department');
                     }
                 } else {
-                    session(['error'=>'Department already exists!']);
+                    session(['error' => 'Department already exists!']);
                     return redirect('hr/department');
                 }
-
-
             }
 
-            $this->data['company_courses'] = Course_company::where('company_id',$company->id)
+            $this->data['company_courses'] = Course_company::where('company_id', $company->id)
                 ->has('course')
                 ->has('company')
                 ->get();
 
             return view('hr.staff.hr_department')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function saveDepartment(Request $request)
@@ -684,28 +668,27 @@ class HrStaffController extends Controller
             $slug = Str::slug($request->input('name'));
 
             $is_exist = Department::where('slug', $slug)
-                ->where('company_id',$company->id)
+                ->where('company_id', $company->id)
                 ->first();
 
-            if(!is_object($is_exist)){
+            if (!is_object($is_exist)) {
                 $department = new Department();
                 $department->company_id = $company->id;
                 $department->name = $request->input('name');
                 $department->slug = $slug;
                 $department->save();
 
-                if($department){
-                    session(['success'=>'Department created!']);
+                if ($department) {
+                    session(['success' => 'Department created!']);
                 }
             } else {
-                session(['error'=>'Department already exists!']);
+                session(['error' => 'Department already exists!']);
             }
 
             return redirect('hr/department');
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function editDepartment(Request $request)
@@ -717,11 +700,10 @@ class HrStaffController extends Controller
             $department->slug = Str::slug($request->input('name'));
             $department->save();
 
-            return redirect('hr/department')->with('success','Department edited!');
-        } catch (\Exception $e){
+            return redirect('hr/department')->with('success', 'Department edited!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function departmentStaff(Request $request, $department_id)
@@ -731,41 +713,38 @@ class HrStaffController extends Controller
             $this->data['department_id'] = $department_id;
 
             $this->data['staff'] = User::where('company_id', $company->id)
-                ->where('department_id',$department_id)
-                ->orderBy('id','desc')
+                ->where('department_id', $department_id)
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
-                ->whereRaw('department_id IS NULL or department_id = ?','0')
-                ->orderBy('id','desc')
+                ->whereRaw('department_id IS NULL or department_id = ?', '0')
+                ->orderBy('id', 'desc')
                 ->get();
 
 
-            if(isset($_POST) && !empty($_POST))
-            {
+            if (isset($_POST) && !empty($_POST)) {
                 $user_id = $request->input('user_id');
 
                 $user = User::find($user_id);
                 $user->department_id = $department_id;
                 $user->save();
 
-                if($user)
-                {
+                if ($user) {
                     //assign department courses to staff
                     AssignDepartmentCoursesToStaff::dispatch($user);
 
-                    session(['success'=>'Staff added to department!']);
+                    session(['success' => 'Staff added to department!']);
                     return back();
                 }
             }
 
 
             return view('hr.staff.hr_department_staff')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function removeDepartmentStaff(Request $request, $user_id)
@@ -778,20 +757,19 @@ class HrStaffController extends Controller
 
             DisableAssignedUserDepartmentCourses::dispatch($user);
 
-            session(['success'=>'Staff has been removed from the department']);
+            session(['success' => 'Staff has been removed from the department']);
             return back();
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function deleteDepartment(Request $request, $department_id)
     {
         try {
 
-            User::where('department_id',$department_id)
-            ->update(['department_id'=>NULL]);
+            User::where('department_id', $department_id)
+                ->update(['department_id' => NULL]);
 
             $department = Department::find($department_id);
             $department->delete();
@@ -799,12 +777,11 @@ class HrStaffController extends Controller
             //run background jobs to remove courses attached
             DeleteDepartmentCourses::dispatch($department);
 
-            session(['success'=>'Department deleted successfully!']);
+            session(['success' => 'Department deleted successfully!']);
             return back();
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function editGroup(Request $request)
@@ -819,14 +796,11 @@ class HrStaffController extends Controller
             $group->slug = Str::slug($request->input('group_name'));
             $group->save();
 
-            session(['active_tab'=>'group']);
-            return redirect('hr/staff')->with('success','Learning Group edited!');
-
-
-        } catch (\Exception $e){
+            session(['active_tab' => 'group']);
+            return redirect('hr/staff')->with('success', 'Learning Group edited!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function groupStaff(Request $request, $group_id)
@@ -836,19 +810,19 @@ class HrStaffController extends Controller
 
             $this->data['group_id'] = $group_id;
             $this->data['group'] = $group = Group::find($group_id);
-            if(!is_object($this->data['group'])){
-                return back()->with('error','group is invalid');
+            if (!is_object($this->data['group'])) {
+                return back()->with('error', 'group is invalid');
             }
 
             $this->data['allstaff'] = User::where('company_id', $company->id)->get();
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
                 ->with('user')
-                ->orderBy('id','desc')
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
 
             //add staff to group
-            if(isset($_POST) && !empty($_POST)){
+            if (isset($_POST) && !empty($_POST)) {
 
                 $groupStaffJob = new Group_staff_job();
                 $groupStaffJob->company_id = $company->id;
@@ -858,15 +832,14 @@ class HrStaffController extends Controller
 
                 AssignStaffsToGroup::dispatch($groupStaffJob);
 
-                return back()->with('success','Staff added to group');
+                return back()->with('success', 'Staff added to group');
             }
 
 
             return view('hr.staff.hr_group_staff')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function assignCourseToGroup(Request $request, $group_id)
@@ -875,37 +848,35 @@ class HrStaffController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['allstaff'] = User::where('company_id', $company->id)
-                ->where('role_id',Role::getId('hr'))
+                ->where('role_id', Role::getId('hr'))
                 ->get();
 
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
-                ->orderBy('id','desc')
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
             //add staff to group
-            if(isset($_POST) && !empty($_POST)){
+            if (isset($_POST) && !empty($_POST)) {
                 $user_id = $request->input('user_id');
-                $is_exist = Group_staff::where('group_id',$group_id)->where('user_id',$user_id)->first();
+                $is_exist = Group_staff::where('group_id', $group_id)->where('user_id', $user_id)->first();
 
-                if(!is_object($is_exist))
-                {
+                if (!is_object($is_exist)) {
                     $groupStaff = new Group_staff();
                     $groupStaff->group_id = $group_id;
                     $groupStaff->user_id = $user_id;
                     $groupStaff->save();
 
-                    if($groupStaff){
-                        session(['success'=>'Staff added to group']);
+                    if ($groupStaff) {
+                        session(['success' => 'Staff added to group']);
                         return back();
                     }
                 }
             }
 
             return view('hr.staff.hr_group_staff')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function assignCourseToGroupRaw(Request $request)
@@ -918,35 +889,38 @@ class HrStaffController extends Controller
             $group_id = $request->input('assign_course_to_staff_group_id');
             $group_id = $request->input('group_id');
 
-            $is_exist = Course_group::where('group_id',$group_id)
-                ->where('course_id',$course_id)
+            $is_exist = Course_group::where('group_id', $group_id)
+                ->where('course_id', $course_id)
                 ->first();
 
-            if(!is_object($is_exist))
-            {
+            if (!is_object($is_exist)) {
                 $course_group = new Course_group();
                 $course_group->company_id = $company->id;
                 $course_group->group_id = $group_id;
                 $course_group->course_id = $course_id;
                 $course_group->save();
 
-                if($course_group){
-                    session(['success'=>'Course assigned to group!']);
+                if ($course_group) {
+
+                    //add to  company activity log
+                    $company_log = new CompanyActivityLog();
+                    $company_log->company_id = $company->id;
+                    $company_log->action = "Assigned course to group";
+                    $company_log->save();
+                    return back();
+                    session(['success' => 'Course assigned to group!']);
                     AssignCourseToGroup::dispatch($course_group);
                 } else {
-                    session(['error'=>'Unable to assign course!']);
+                    session(['error' => 'Unable to assign course!']);
                 }
-
             } else {
-                session(['error'=>'Course assigned already!']);
+                session(['error' => 'Course assigned already!']);
             }
 
             return back();
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function assignCourseToDepartment(Request $request)
@@ -959,13 +933,13 @@ class HrStaffController extends Controller
             $department_id = $request->input('ass_dept_id');
 
             //check if course has been assigned to department previously
-            $isCourseExist = Course_department::where('company_id',$company->id)
-                ->where('course_id',$course_id)
-                ->where('department_id',$department_id)
+            $isCourseExist = Course_department::where('company_id', $company->id)
+                ->where('course_id', $course_id)
+                ->where('department_id', $department_id)
                 ->first();
 
-            if(is_object($isCourseExist)){
-                return back()->with('error','Course already assigned to department!');
+            if (is_object($isCourseExist)) {
+                return back()->with('error', 'Course already assigned to department!');
             }
 
 
@@ -978,13 +952,16 @@ class HrStaffController extends Controller
 
             AssignCoursesToDepartment::dispatch($course_department);
 
+            //add to  company activity log
+            $company_log = new CompanyActivityLog();
+            $company_log->company_id = $company->id;
+            $company_log->action = "Assigned course to department";
+            $company_log->save();
 
-            return back()->with('success','Course assigned to department successfully!');
-
-        } catch (\Exception $e){
+            return back()->with('success', 'Course assigned to department successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function assignCourseToSubsidiary(Request $request)
@@ -1004,13 +981,17 @@ class HrStaffController extends Controller
 
             AssignCoursesToSubsidiary::dispatch($course_subsidiary);
 
+            //add to  company activity log
+            $company_log = new CompanyActivityLog();
+            $company_log->company_id = $company->id;
+            $company_log->action = "Assigned course to subsidiary";
+            $company_log->save();
 
-            return back()->with('success','Course assigned to subsidiary successfully!');
 
-        } catch (\Exception $e){
+            return back()->with('success', 'Course assigned to subsidiary successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function assignCourseToDivision(Request $request)
@@ -1030,13 +1011,15 @@ class HrStaffController extends Controller
 
             AssignCoursesToDivision::dispatch($course_division);
 
-
-            return back()->with('success','Course assigned to division successfully!');
-
-        } catch (\Exception $e){
+            //add to  company activity log
+            $company_log = new CompanyActivityLog();
+            $company_log->company_id = $company->id;
+            $company_log->action = "Assigned course to division";
+            $company_log->save();
+            return back()->with('success', 'Course assigned to division successfully!');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
 
@@ -1048,12 +1031,12 @@ class HrStaffController extends Controller
             //check if user is assigned
             $group_id = $request->input('group_id');
             $user_id = $request->input('assign_staff_to_group_id');
-            $is_exist = Group_staff::where('user_id',$user_id)
-                ->where('group_id',$group_id)
+            $is_exist = Group_staff::where('user_id', $user_id)
+                ->where('group_id', $group_id)
                 ->first();
 
-            if(is_object($is_exist)){
-                session(['error'=>'Staff already attached to group!']);
+            if (is_object($is_exist)) {
+                session(['error' => 'Staff already attached to group!']);
                 return back();
             }
 
@@ -1063,19 +1046,17 @@ class HrStaffController extends Controller
             $group_staff->user_id = $user_id;
             $group_staff->save();
 
-            if($group_staff){
+            if ($group_staff) {
                 //re-assign all courses assigned group to user
-                session(['success'=>'Staff added to group']);
+                session(['success' => 'Staff added to group']);
             } else {
-                session(['error'=>'Unable to add staff to group!']);
+                session(['error' => 'Unable to add staff to group!']);
             }
 
             return back();
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function disableStaff(Request $request, $user_id)
@@ -1086,20 +1067,18 @@ class HrStaffController extends Controller
             //check if user is assigned
             $user = User::find($user_id);
 
-            if(is_object($user)){
+            if (is_object($user)) {
                 $user->status_id = Status::getId('inactive');
                 $user->save();
-                session(['success'=>'Staff disabled!']);
+                session(['success' => 'Staff disabled!']);
             } else {
-                session(['error'=>'Record does not exist!']);
+                session(['error' => 'Record does not exist!']);
             }
 
             return back();
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function enableStaff(Request $request, $user_id)
@@ -1110,19 +1089,18 @@ class HrStaffController extends Controller
             //check if user is assigned
             $user = User::find($user_id);
 
-            if(is_object($user)){
+            if (is_object($user)) {
                 $user->status_id = Status::getId('active');
                 $user->save();
-                session(['success'=>'Staff Activated successfully!']);
+                session(['success' => 'Staff Activated successfully!']);
             } else {
-                session(['error'=>'Record does not exist!']);
+                session(['error' => 'Record does not exist!']);
             }
 
             return back();
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function deleteGroup(Request $request, $group_id)
@@ -1131,26 +1109,24 @@ class HrStaffController extends Controller
             //check if user is assigned
             $group = Group::find($group_id);
 
-            if(is_object($group)){
-//                $group->status_id = Status::getId('inactive');
-//                $group->save();
+            if (is_object($group)) {
+                //                $group->status_id = Status::getId('inactive');
+                //                $group->save();
 
                 DisableAssignedGroupCourses::dispatch($group);
 
                 //delete
                 $group->delete();
 
-                session(['success'=>'Group Deleted!']);
+                session(['success' => 'Group Deleted!']);
             } else {
-                session(['error'=>'Record does not exist!']);
+                session(['error' => 'Record does not exist!']);
             }
 
             return back();
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function disableGroup(Request $request, $group_id)
@@ -1159,23 +1135,21 @@ class HrStaffController extends Controller
             //check if user is assigned
             $group = Group::find($group_id);
 
-            if(is_object($group)){
+            if (is_object($group)) {
                 $group->status_id = Status::getId('inactive');
                 $group->save();
 
                 DisableAssignedGroupCourses::dispatch($group);
 
-                session(['success'=>'Group disabled!']);
+                session(['success' => 'Group disabled!']);
             } else {
-                session(['error'=>'Record does not exist!']);
+                session(['error' => 'Record does not exist!']);
             }
 
             return back();
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function enableGroup(Request $request, $group_id)
@@ -1184,22 +1158,19 @@ class HrStaffController extends Controller
             //check if user is assigned
             $group = Group::find($group_id);
 
-            if(is_object($group)){
+            if (is_object($group)) {
                 $group->status_id = Status::getId('active');
                 $group->save();
 
                 EnableAssignedGroupCourses::dispatch($group);
-                session(['success'=>'Group Activated successfully!']);
+                session(['success' => 'Group Activated successfully!']);
             } else {
-                session(['error'=>'Record does not exist!']);
+                session(['error' => 'Record does not exist!']);
             }
 
             return back();
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
-
-
 }

@@ -91,7 +91,7 @@
                                     </div>
 
                                     <div class="card--dashboard mt-4 p-3">
-                                        <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
+                                        <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%"> 
 
                                             <div class="row text-center mb-3">
                                                 <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
@@ -389,7 +389,7 @@
     @if(345==3)
     <!-- Multiple staff upload Modal -->
     <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-dialog modal-dialog-centered" role="document"> 
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Add Multiple Members of Staff</h6>
