@@ -322,6 +322,26 @@
             $('#assign_course_to_divs').modal('show');
         });
 
+        $('#nav-home-tab').click(function() {
+            $('#training-idid').show();
+            $('#staff-idid').hide();
+        });
+
+        $('#nav-other-tab').click(function() {
+            $('#training-idid').hide();
+            $('#staff-idid').show();
+        });
+
+        $('.certy-main').click(function() {
+            $('#normal-certy').show();
+            $('#custom-certy').hide();
+        });
+
+        $('.certy-custom').click(function() {
+            $('#custom-certy').show();
+            $('#normal-certy').hide();
+        });
+
     });
 </script>
 

@@ -13,6 +13,7 @@ use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
 use App\Http\Controllers\Hr\HrSubsidiaryController;
+use App\Http\Controllers\Hr\HrTrainingCalenderController;
 use App\Http\Controllers\Hr\HrWebinarController;
 use App\Http\Controllers\PaymentControllers;
 use Illuminate\Support\Facades\Route;
@@ -68,6 +69,10 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/division/delete/{id}',  [HrDivisionController::class, 'deleteDivision']);
 
     Route::any('hr/certificate',  [HrCertificateController::class, 'index']);
+    
+    //Training calender
+    Route::any('hr/training-calender',  [HrTrainingCalenderController::class, 'index']);
+    Route::get('hr/training-calender/modify/{id}',  [HrTrainingCalenderController::class, 'modifyview']);
 
 
     //assign courses
