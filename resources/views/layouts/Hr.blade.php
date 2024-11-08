@@ -342,6 +342,29 @@
             $('#normal-certy').hide();
         });
 
+        $('#certificate-proceed-btn').click(function() {
+            $('#certify-first').hide();
+            $('#certify-second').show();
+            $('#back-btn-certy').show();
+            $('#certify-new').hide();
+            $('#newDialog-cert').removeClass('modal-dialog-new').addClass('modal-dialog');
+        });
+
+        $('#back-btn-certy').click(function() {
+            $('#certify-first').show();
+            $('#certify-second').hide();
+            $('#back-btn-certy').hide();
+            $('#certify-new').hide();
+            $('#newDialog-cert').removeClass('modal-dialog').addClass('modal-dialog-new');
+        });
+
+        $('#new-certi-temp-upload').click(function() {
+            $('#certify-first').hide();
+            $('#certify-second').hide();
+            $('#certify-new').show();
+            $('#back-btn-certy').show();
+        });
+
     });
 </script>
 

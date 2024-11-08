@@ -117,7 +117,7 @@
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <a class="dropdown-item font-12 editLearningGroup" data-toggle="modal" data-name="" data-id="">Edit Detail</a>
-                                                    <a class="dropdown-item font-12" href="">View attendees</a>
+                                                    <a class="dropdown-item font-12" data-toggle="modal" data-target="#attendees-modal">View attendees</a>
 
                                                 </div>
                                             </td>
@@ -138,9 +138,14 @@
 
 <!-- Add new certificate modal  -->
 <div class="modal fade modal-xl" id="create-certificate-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class=" modal-dialog-new" role="document">
+    <div class=" modal-dialog-new" role="document" id="newDialog-cert">
         <div class="modal-content">
             <div class="modal-header">
+                <button class="close pr-3 ml-0" id="back-btn-certy" style="display: none;">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('hr/img/back_button.svg') }}" alt="back modal" />
+                    </span>
+                </button>
                 <h6 class="modal-title text-left mx-auto text-green">Create a New Certificate</h6>
                 <div class="custom-cer-icon">
                     <div class="text-center mt-3">
@@ -155,8 +160,11 @@
 
             </div>
             <div class="modal-body">
-                <div class="col-lg-12">
+                <div class="col-lg-12" id="certify-first">
                     <div class="row">
+                        <div class="col-lg-12 text-center mt-2">
+                            <label for="" class="text-center">Select a preferred certificate template or Upload a new template</label>
+                        </div>
                         <div class="col-lg-4">
                             <input type="checkbox" id="myCheckbox1" class="checbox-temp" />
                             <label for="myCheckbox1" class="label_image_part"> <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" /></label>
@@ -166,21 +174,166 @@
                             <label for="myCheckbox2" class="label_image_part"> <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Default" /></label>
                         </div>
                         <div class="col-lg-4">
-                            <input type="checkbox" id="myCheckbox3" class="checbox-temp" />
-                            <label for="myCheckbox3" class="label_image_part">
-
-                                <button class="text-green">
-                                    <img src="{{ asset('hr/img/plus.svg') }}" class="mt-2" width="10" height="10" alt="Default" />
+                            <div class="d-flex justify-content-center last-butt-wrapper">
+                                <button class="text-green custom-cer-new-btn" id="new-certi-temp-upload">
+                                    <img src="{{ asset('hr/img/plus.svg') }}" class="mt-2" width="30" height="30" alt="Default" /> <br>
                                     Upload a new template
                                 </button>
-                            </label>
+                            </div>
+
                         </div>
 
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-12 text-center mt-2">
+                            <label for="" class="text-center">Do you have an existing training program?</label>
+                        </div>
+                        <div class="col-lg-2">
+                        </div>
+                        <div class="col-lg-4">
+                            <input type="checkbox" id="newYes" class="checbox-temp" />
+                            <label for="newYes" class="label_image_part2">Yes </label>
+                        </div>
+                        <div class="col-lg-4">
+                            <input type="checkbox" id="newNo" class="checbox-temp" />
+                            <label for="newNo" class="label_image_part2">No </label>
+                        </div>
+                        <div class="col-lg-2">
+                        </div>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-lg-3"></div>
+                        <div class="col-lg-6 ml-auto mx-0">
+                            <button class="btn btn-success btn-block" id="certificate-proceed-btn">Process</button>
+                        </div>
+                        <div class="col-lg-3"></div>
+                    </div>
+                </div>
+                <div class="col-lg-12" id="certify-second" style="display: none;">
+                    <div class="col-lg-12 mx-auto col-4 my-2">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <select name="gid" class="custom-select select2 filter font-18 w-100">
+                                    <option value="">Mode of Training</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+
+                                <input type="date" required="required" name="" class="form-control rounded-0" placeholder="Select End Date">
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="text" name="" id="" placeholder="No file selected (XLSX format Only)" class="form-control rounded-0">
+
+                            </div>
+                            <div class="col-md-4">
+                                <button for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+
+                        <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
+                        <span id="xlsx-chosen">No file chosen</span>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-lg-3"></div>
+                        <div class="col-lg-6 ml-auto mx-0">
+                            <button class="btn btn-success btn-block">Generate Certificate</button>
+                        </div>
+                        <div class="col-lg-3"></div>
+                    </div>
+                </div>
+
+                <div class="col-lg-12" id="certify-new" style="display: none;">
+                    <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
+                        <div class="row">
+                            <div class="col-lg-3"></div>
+                            <div class="col-lg-6 mb-2">
+                                <div class="d-flex justify-content-center last-butt-wrapper">
+                                    <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
+                                </div>
+                            </div>
+                            <div class="col-lg-3"></div>
+                        </div>
+                        <div class="row">
+
+                            <div class="col-md-8">
+                                <input type="text" name="" id="" placeholder="Certificate template. PNG" class="form-control rounded-0">
+
+                            </div>
+                            <div class="col-md-4">
+                                <button for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
+                                    Choose File
+                                </button>
+                            </div>
+                        </div>
+
+                        <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
+                        <span id="xlsx-chosen">No file chosen</span>
+                    </div>
+                    <div class="row mt-5">
+                        <div class="col-lg-3"></div>
+                        <div class="col-lg-6 ml-auto mx-0">
+                            <button class="btn btn-success btn-block">Proceed</button>
+                        </div>
+                        <div class="col-lg-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modify Calender Modal  -->
+<div class="modal fade modal-xl" id="attendees-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class=" modal-dialog-new" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-left mx-auto text-green">ARM TRAINING CLASS “24 Attendees</h6>
+
+            </div>
+            <div class="modal-body">
+                <div class="">
+                    <div class="tab-content my-3" id="nav-tabContent">
+                        <div class="tab-pane fade show active px-3" id="nav-home-train" role="tabpanel" aria-labelledby="nav-home-train-tab">
+
+                            <table id="users" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
+                                <thead class="border-top--0">
+                                    <tr>
+                                        <th class="text-dark text-center">#</th>
+                                        <th class="text-dark">Staff First Name</th>
+                                        <th class="text-dark select-filter">Staff Last Name </th>
+                                        <th class="text-dark">Email Address</th>
+                                        <th class="text-dark">Gender</th>
+                                        <th class="text-dark">Certification</th>
+                                   
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="">1</td>
+                                        <td class="">Tech Team</td>
+                                        <td class="">Tech Team</td>
+                                        <td class="">Tech Team</td>
+                                        <td class="">Tech Team</td>
+                                        <td class="">Tech Team</td>
+                                     
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+                        
                     </div>
 
 
                 </div>
-
             </div>
         </div>
     </div>
