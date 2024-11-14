@@ -98,9 +98,9 @@
                     @csrf
                     <div class="text-center mt-3">
                         <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid">
-                        <!-- <p class="font-13 text-dark mt-3">
-                            <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff
-                        </p> -->
+                        <p class="font-13 text-dark mt-3">
+                            <a href="{{ asset('template/training_management_calander.xlsx') }}" download="training_management_calendar.xlsx" class="text-green" >Download</a> and Upload edited xlsx file here to upload training calender
+                        </p>
                     </div>
 
                     <div class="form-group row mt-4">
@@ -156,11 +156,15 @@
 </div>
 <!-- Modify Calender Modal  -->
 <div class="modal fade modal-xl" id="modify-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class=" modal-dialog-new" role="document">
+    <div class="modal-dialog modal-dialog-new " role="document" >
         <div class="modal-content">
             <div class="modal-header">
                 <h6 class="modal-title text-left mx-auto text-green">Tech team “24 Training Calendar</h6>
-
+                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                    </span>
+                </button>
             </div>
             <div class="modal-body">
                 <div class="col-lg-12">
@@ -275,7 +279,7 @@
 
 <!-- Add new Training Modal  -->
 <div class="modal fade" id="training-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
-    <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-dialog modal-dialog-centered" role="document"> 
         <div class="modal-content">
             <div class="modal-header">
                 <h6 class="modal-title text-center mx-auto">Add a New Training</h6>
@@ -305,8 +309,12 @@
                         <div class="col-lg-12 mx-auto col-4 my-2">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <select name="gid" class="custom-select select2 filter font-18 w-100">
+                                    <select name="gid" class="custom-select   font-18 w-100">
                                         <option value="">Mode of Training</option>
+
+                                        <option value="e-learning">E-learning</option>
+                                        <option value="classroom">Classroom</option>
+                                        <option value="both">E-learning/ Classroom</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
@@ -389,15 +397,17 @@
                                     <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Email Address">
                                 </div>
                                 <div class="col-md-6">
-                                    <select name="gid" class="custom-select select2 filter font-18 w-100">
+                                    <select name="gid" class="custom-select font-18 w-100">
                                         <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
                                     </select>
                                 </div>
 
                             </div>
 
                         </div>
-                       
+
                     </div>
 
                     <div class="row mt-5">

@@ -62,7 +62,7 @@
 
         <li class="<?php echo setActivePage($pagename,'training-calender'); ?>">
             <a href="{{ url('hr/training-calender') }}">
-                <img src="{{ asset('hr/img/calender.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Training Calender 
+                <img src="{{ asset('hr/img/calender.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Training Calendar 
             </a>
         </li>
 

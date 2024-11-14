@@ -198,11 +198,23 @@ input.font-16::-webkit-input-placeholder {
   .modal.show .modal-dialog {
     padding-top: 10%;
   } 
+  .modal.show .modal-dialog-new{
+    padding: 5% !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
 }
 
+@media (min-width: 576px) {
+ .modal-dialog .modal-dialog-new{
+    padding: 5% !important;
+    width: 100px !important;
+    height: 100% !important;
+  }
+}
 .modal.show .modal-dialog-new{
   padding: 5% !important;
-  width: 100% !important;
+  max-width: 100% !important;
   height: 100% !important;
 }
 .nav-chaningBg{

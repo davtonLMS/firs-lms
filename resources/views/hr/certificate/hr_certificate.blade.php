@@ -138,7 +138,7 @@
 
 <!-- Add new certificate modal  -->
 <div class="modal fade modal-xl" id="create-certificate-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class=" modal-dialog-new" role="document" id="newDialog-cert">
+    <div class="modal-dialog modal-dialog-new" role="document" id="newDialog-cert">
         <div class="modal-content">
             <div class="modal-header">
                 <button class="close pr-3 ml-0" id="back-btn-certy" style="display: none;">
@@ -213,8 +213,11 @@
                     <div class="col-lg-12 mx-auto col-4 my-2">
                         <div class="row">
                             <div class="col-md-6">
-                                <select name="gid" class="custom-select select2 filter font-18 w-100">
+                                <select name="gid" class="custom-select font-18 w-100">
                                     <option value="">Mode of Training</option>
+                                    <option value="e-learning">E-learning</option>
+                                    <option value="classroom">Classroom</option>
+                                    <option value="both">E-learning/ Classroom</option>
                                 </select>
                             </div>
                             <div class="col-md-6">
