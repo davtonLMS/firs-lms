@@ -399,7 +399,7 @@ class HrStaffController extends Controller
     public function upload(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $company = $request->tenant;  
 
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {

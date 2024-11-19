@@ -193,6 +193,11 @@
     max-width: $modal-md;
     margin: $modal-dialog-margin-y-sm-up auto;
   }
+  
+  .modal-dialog-new {
+    max-width: 100% !important;
+    margin: $modal-dialog-margin-y-sm-up auto;
+  }
 
   .modal-dialog-scrollable {
     max-height: calc(100% - #{$modal-dialog-margin-y-sm-up * 2});
