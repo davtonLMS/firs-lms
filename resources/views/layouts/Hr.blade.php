@@ -219,9 +219,9 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
-@if(!isset($training))
+    @if(!isset($training))
     @include('layouts.staff_delete')
-@endif
+    @endif
 
     <script type="text/javascript">
         const actualBtn = document.getElementById('xlsx-upload');
@@ -382,6 +382,68 @@
                 $('#back-btn-certy').show();
             });
 
+
+
+            $('.modifyCalenderBtn').click(function() {
+               
+                var trainings = $(this).attr("data-training");
+                var staffs = $(this).attr("data-staffs");
+                var title = $(this).attr("data-title");
+                var id = $(this).attr("data-id");
+
+                $('#modal-trainings-list').empty();
+                $('#modal-staff-list').empty();
+                $('#TrainingCalTitle').empty();
+
+
+           
+
+                trainings = JSON.parse(trainings);
+                staffs = JSON.parse(staffs);
+
+                $('#TrainingCalTitle').text(`${title} Training Calendar`);
+                $('#calendar_id').val(id);
+                if (Array.isArray(trainings) && trainings.length > 0) {
+                    trainings.forEach((training, index) => {
+                        $('#modal-trainings-list').append(`
+                                    <tr>
+                                        <td class="">${index + 1}</td>
+                                        <td class="">${training.title}</td>
+                                        <td class="">${training.type}</td>
+                                        <td class="">${training.instructor}</td>
+                                        <td class="">${training.extra_material_link}</td>
+                                        <td class="">${training.location}</td>
+                                        <td class="">${training.start_date} - ${training.end_date}</td>
+                                        <td class="">
+                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Options <i class="fa fa-caret-down"></i>
+                                            </a>
+                                            <div class="dropdown-menu " aria-labelledby="dropdownMenuButton">
+                                                <a class="dropdown-item font-12 TrainingEditBtn" data-training="${training.start_date}" >Edit</a>
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                    `);
+                    });
+                } else {
+                    $('#modal-trainings-list').text('No training data available.');
+                }
+
+
+                $('#modify-calender-modal').modal('show');
+            });
+
+
+            $('.TrainingEditBtn').click(function() {
+                console.log("clicked this part that's editable");
+                
+                // var training = $(this).attr("data-training");
+                // console.log("training",training);
+                // console.log("titletitletitle",training.title);
+                
+            });
+        
         });
     </script>
 
@@ -592,30 +654,6 @@
                 $('#edit-single-staff').modal('show');
             });
 
-            $('.modifyCalenderBtn').click(function() {
-                console.log("Got her here");
-                var training = $(this).attr("data-training");
-                var staffs = $(this).attr("data-staffs");
-                var title = $(this).attr("data-title");
-                var id = $(this).attr("data-id");
-
-                $('#modal-trainings-list').empty();
-
-
-                console.log("training", training);
-
-                // if (trainings && trainings.length > 0) {
-                //     trainings.forEach(training => {
-                //         $('#modal-trainings-list').append(`
-                //         <li><strong>${training.name}</strong>: ${training.description}</li>
-                //     `);
-                //     });
-                // } else {
-                //     $('#modal-trainings-list').append('<li>No training data available.</li>');
-                // }
-
-                $('#modify-calender-modal').modal('show');
-            });
 
 
             $('.editLearningGroup').click(function() {
