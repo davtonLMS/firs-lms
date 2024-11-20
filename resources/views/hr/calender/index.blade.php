@@ -2,6 +2,7 @@
 @section('content')
 @php
 use Carbon\Carbon;
+$today = now()->format('Y-m-d');
 @endphp
 <div id="content">
 
@@ -68,137 +69,12 @@ use Carbon\Carbon;
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <a class="dropdown-item font-12" href="">Download as CSV</a>
-                                                    <a class="dropdown-item font-12 " data-toggle="modal" data-target="#modify-calender-modal-{{$calender->id}}" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
-
+                                                    <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
+                                                    <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
                                                     <a class="dropdown-item font-12" href="">Sync Calender </a>
 
-
                                                 </div>
-                                                <!-- modal  -->
-                                                <div class="modal fade modal-xl" id="modify-calender-modal-{{$calender->id}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                                                    <div class="modal-dialog modal-dialog-new " role="document">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <h6 class="modal-title text-left mx-auto text-green">{{ $calender->title }} Training Calendar {{$calender->id}}</h6>
-                                                                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                                                                    <span aria-hidden="true">
-                                                                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
-                                                                    </span>
-                                                                </button>
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                <div class="col-lg-12">
-                                                                    <div class="row">
-                                                                        <div class="col-lg-4">
-                                                                            <nav class="nav-chaningBg">
-                                                                                <div class="nav nav-fill" id="nav-tab" role="tablist">
-                                                                                    <a class="nav-dash nav-item nav-link active  weight-semi-bold" id="nav-home-tab" data-toggle="tab" href="#nav-home-train" role="tab" aria-controls="nav-home-train" aria-selected="true" style="border-radius:10px">Training Details</a>
-
-                                                                                    <a class="nav-item nav-link weight-semi-bold" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false" style="border-radius:10px">Staff Details</a>
-                                                                                </div>
-                                                                            </nav>
-                                                                        </div>
-                                                                        <div class="col-lg-5">
-
-                                                                        </div>
-                                                                        <div class="col-lg-3 py-3">
-                                                                            <button class="btn btn-outline--green font-13  btn-block" id="training-idid" data-toggle="modal" data-target="#training-modal"> Add new Training </button>
-                                                                            <button class="btn btn-outline--green font-13  btn-block" id="staff-idid" style="display: none;" data-toggle="modal" data-target="#staff-modal"> Add new Staff </button>
-                                                                        </div>
-                                                                    </div>
-
-
-                                                                </div>
-                                                                <div class="">
-                                                                    <div class="tab-content my-3" id="nav-tabContent">
-                                                                        <div class="tab-pane fade show active px-3" id="nav-home-train" role="tabpanel" aria-labelledby="nav-home-train-tab">
-
-                                                                            <table id="users" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
-                                                                                <thead class="border-top--0">
-                                                                                    <tr>
-                                                                                        <th class="text-dark text-center">#</th>
-                                                                                        <th class="text-dark">Course Title</th>
-                                                                                        <th class="text-dark select-filter">Mode of Training </th>
-                                                                                        <th class="text-dark">Course Instructor</th>
-                                                                                        <th class="text-dark">Extra - material link</th>
-                                                                                        <th class="text-dark">Classroom Venue</th>
-                                                                                        <th class="text-dark">Start - End Date </th>
-                                                                                        <th class="text-dark" style="min-width: 100px">ACTION</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody id="#modal-trainings-list">
-                                                                                @foreach($calender->training as $training)
-                                                                                <?php $v = 1; ?>
-                                                                                    <tr>
-                                                                                        <td class="">{{ $v }}</td>
-                                                                                        <td class="">{{$training->title}}</td>
-                                                                                        <td class="">{{$training->type}}</td>
-                                                                                        <td class="">{{$training->instructor}}</td>
-                                                                                        <td class="">{{$training->extra_material_link}}</td>
-                                                                                        <td class="">{{$training->location}}</td>
-                                                                                        <td class="">{{$training->start_date}} - {{$training->end_date}}</td>
-                                                                                        <td class="">
-                                                                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                                                                Options <i class="fa fa-caret-down"></i>
-                                                                                            </a>
-                                                                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                                                                <a class="dropdown-item font-12" href="">Edit</a>
-
-
-                                                                                            </div>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                    <?php $v++; ?>
-                                                                                @endforeach
-                                                                                </tbody>
-
-                                                                            </table>
-
-                                                                        </div>
-                                                                        <!-- staff table  -->
-                                                                        <div class="tab-pane fade  px-3" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
-
-                                                                            <table id="users" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
-                                                                                <thead class="border-top--0">
-                                                                                    <tr>
-                                                                                        <th class="text-dark text-center">#</th>
-                                                                                        <th class="text-dark">Staff First Name</th>
-                                                                                        <th class="text-dark select-filter">Staff Last Name </th>
-                                                                                        <th class="text-dark">Email Address</th>
-                                                                                        <th class="text-dark">Gender</th>
-                                                                                        <th class="text-dark" style="min-width: 100px">ACTION</th>
-                                                                                    </tr>
-                                                                                </thead>
-                                                                                <tbody>
-                                                                                    <tr>
-                                                                                        <td class="">1</td>
-                                                                                        <td class="">Tech Team</td>
-                                                                                        <td class="">Tech Team</td>
-                                                                                        <td class="">Tech Team</td>
-                                                                                        <td class="">Tech Team</td>
-                                                                                        <td class="">
-                                                                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                                                                Options <i class="fa fa-caret-down"></i>
-                                                                                            </a>
-                                                                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                                                                <a class="dropdown-item font-12 text-danger" href="">Delete Staff</a>
-
-                                                                                            </div>
-                                                                                        </td>
-                                                                                    </tr>
-                                                                                </tbody>
-
-                                                                            </table>
-
-                                                                        </div>
-                                                                    </div>
-
-
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                                         
                                             </td>
                                         </tr>
                                         <?php $i++; ?>
@@ -268,11 +144,11 @@ use Carbon\Carbon;
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="">Start Date</label>
-                                    <input type="date" required="required" name="start_date" class="form-control rounded-0" placeholder="Select Start Date">
+                                    <input type="date" required="required" name="start_date" id="start_date" min="{{ $today }}"  class="form-control rounded-0" placeholder="Select Start Date">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="date" required="required" name="end_date" class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="date" required="required" name="end_date" id="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 
@@ -295,7 +171,7 @@ use Carbon\Carbon;
     <div class="modal-dialog modal-dialog-new " role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h6 class="modal-title text-left mx-auto text-green">Tech team “24 Training Calendar</h6>
+                <h6 class="modal-title text-left mx-auto text-green" id="TrainingCalTitle">Tech team “24 Training Calendar</h6>
                 <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">
                         <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
@@ -342,7 +218,7 @@ use Carbon\Carbon;
                                         <th class="text-dark" style="min-width: 100px">ACTION</th>
                                     </tr>
                                 </thead>
-                                <tbody id="#modal-trainings-list">
+                                <tbody id="modal-trainings-list">
                                     <tr>
                                         <td class="">1</td>
                                         <td class="">Tech Team</td>
@@ -381,7 +257,7 @@ use Carbon\Carbon;
                                         <th class="text-dark" style="min-width: 100px">ACTION</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="modal-staff-list">
                                     <tr>
                                         <td class="">1</td>
                                         <td class="">Tech Team</td>
@@ -426,7 +302,7 @@ use Carbon\Carbon;
                 </button>
             </div>
             <div class="modal-body">
-                <form action="" method="post" enctype="multipart/form-data">
+                <form  action="{{ url('hr/add-training-calender') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="text-center mt-3">
                         <img src="{{ asset('hr/img/training-calender.svg') }}" alt="multiple staff upload" class="img-fluid">
@@ -436,7 +312,7 @@ use Carbon\Carbon;
                         <div class="col-lg-12 mx-auto col-4 my-2">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Enter Course Title">
+                                    <input type="text" required="required" name="title" class="form-control rounded-0" placeholder="Enter Course Title">
                                 </div>
 
                             </div>
@@ -445,16 +321,18 @@ use Carbon\Carbon;
                         <div class="col-lg-12 mx-auto col-4 my-2">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <select name="gid" class="custom-select   font-18 w-100">
+                                    <select name="mode" class="custom-select   font-18 w-100">
                                         <option value="">Mode of Training</option>
 
-                                        <option value="e-learning">E-learning</option>
-                                        <option value="classroom">Classroom</option>
-                                        <option value="both">E-learning/ Classroom</option>
+                                        <option value="E-learning">E-learning</option>
+                                        <option value="Classroom">Classroom</option>
+                                        <option value="Hybrid">Hybrid</option>
+                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Enter name of Instructor">
+                                    <input type="text" required="required" name="instructor" class="form-control rounded-0" placeholder="Enter name of Instructor">
+                                    <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0" placeholder="Enter name of Instructor" id="calendar_id">
                                 </div>
                             </div>
 
@@ -462,10 +340,10 @@ use Carbon\Carbon;
                         <div class="col-lg-12 mx-auto col-4 my-2">
                             <div class="row">
                                 <div class="col-md-6">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Enter extra material link">
+                                    <input type="text" required="required" name="material_link" class="form-control rounded-0" placeholder="Enter extra material link">
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Enter Classroom Venue">
+                                    <input type="text" required="required" name="location" class="form-control rounded-0" placeholder="Enter Classroom Venue">
                                 </div>
                             </div>
 
@@ -474,11 +352,11 @@ use Carbon\Carbon;
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="">Start Date</label>
-                                    <input type="date" required="required" name="" class="form-control rounded-0" placeholder="Select Start Date">
+                                    <input type="date" required="required" name="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="date" required="required" name="" class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="date" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 
@@ -495,6 +373,93 @@ use Carbon\Carbon;
         </div>
     </div>
 </div>
+
+<!-- Add Update Training Modal  -->
+<div class="modal fade" id="update-training-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-center mx-auto">Add a New Training</h6>
+                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form  action="{{ url('hr/add-training-calender') }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="text-center mt-3">
+                        <img src="{{ asset('hr/img/training-calender.svg') }}" alt="multiple staff upload" class="img-fluid">
+                    </div>
+
+                    <div class="form-group row mt-4">
+                        <div class="col-lg-12 mx-auto col-4 my-2">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="text" required="required" name="title" class="form-control rounded-0" placeholder="Enter Course Title">
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12 mx-auto col-4 my-2">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <select name="mode" class="custom-select   font-18 w-100">
+                                        <option value="">Mode of Training</option>
+
+                                        <option value="E-learning">E-learning</option>
+                                        <option value="Classroom">Classroom</option>
+                                        <option value="Hybrid">Hybrid</option>
+                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" required="required" name="instructor" class="form-control rounded-0" placeholder="Enter name of Instructor">
+                                    <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0" placeholder="Enter name of Instructor" id="calendar_id">
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12 mx-auto col-4 my-2">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" required="required" name="material_link" class="form-control rounded-0" placeholder="Enter extra material link">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" required="required" name="location" class="form-control rounded-0" placeholder="Enter Classroom Venue">
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12 mx-auto col-4 my-2">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="">Start Date</label>
+                                    <input type="date" required="required" name="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="">End Date</label>
+                                    <input type="date" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-12 ml-auto mx-0">
+                            <button class="btn btn-success btn-block">Add Course to Training Calendar</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- Add new staff Modal  -->
 <div class="modal fade" id="staff-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
     <div class="modal-dialog modal-dialog-centered" role="document">

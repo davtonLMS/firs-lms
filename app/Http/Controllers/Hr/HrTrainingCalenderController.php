@@ -35,11 +35,11 @@ class HrTrainingCalenderController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
-            ->with('training', 'calender_staffs')
-            ->withCount('training')
-            ->withCount('calender_staffs')
-            ->orderBy('created_at', 'desc')
-            ->paginate(20);
+                ->with('training', 'calender_staffs')
+                ->withCount('training')
+                ->withCount('calender_staffs')
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
 
             $this->data['training'] = true;
             // dd($this->data['trainingCalender']); 
@@ -120,7 +120,7 @@ class HrTrainingCalenderController extends Controller
                                     $timeInSecondsET = $training_end_time * $secondsInDay; // Convert fraction to seconds
                                     $formattedTimeET = gmdate('H:i:s', $timeInSecondsET);
 
-                                // dd($formatedSD, $formatedED, $formattedTimeST, $formattedTimeET);
+                                    // dd($formatedSD, $formatedED, $formattedTimeST, $formattedTimeET);
 
                                     $training = new Training();
                                     $training->trainingcalender_id = $trainC->id;
@@ -148,6 +148,44 @@ class HrTrainingCalenderController extends Controller
                     }
                 }
             }
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function addCalender(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'title' => 'required',
+                'start_date' => 'required',
+                'end_date' => 'required',
+                'mode' => 'required',
+                'instructor' => 'required',
+                'calendar_id' => 'required',
+                'material_link' => 'required',
+                'location' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            // dd($request->all());
+            $training = new Training();
+            $training->trainingcalender_id = $request->calendar_id;
+            $training->title = $request->title;
+
+            $training->type = $request->mode;
+      
+            $training->start_date = $request->start_date;
+            $training->end_date = $request->end_date;
+
+            $training->instructor = $request->instructor;
+            $training->extra_material_link = $request->material_link;
+            $training->location = $request->location;
+            $training->save();
+
+            session(['success' => 'Training created successfully!']);
+            return redirect('hr/training-calender');
         } catch (\Exception $e) {
             throw new PageException($e);
         }
