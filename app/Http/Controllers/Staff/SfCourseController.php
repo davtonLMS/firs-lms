@@ -447,8 +447,6 @@ class SfCourseController extends Controller
         }
     }
 
-
-
     public function Sprout(Request $request)
     {
         try {
