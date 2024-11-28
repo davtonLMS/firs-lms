@@ -9,7 +9,11 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Import\ExcelImport;
 use App\Models\Training;
 use App\Models\Trainingcalender;
+use App\User;
 use Carbon\Carbon;
+use App\Models\Role;
+use App\Models\TrainingCalenderStaff;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
 class HrTrainingCalenderController extends Controller
@@ -35,13 +39,16 @@ class HrTrainingCalenderController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
-                ->with('training', 'calender_staffs')
+                ->with('training', 'calender_staffs.users')
                 ->withCount('training')
                 ->withCount('calender_staffs')
                 ->orderBy('created_at', 'desc')
                 ->paginate(20);
 
             $this->data['training'] = true;
+            $this->data['all_staffs'] = User::where('company_id', $company->id)
+                ->where('role_id', Role::getId('staff'))
+                ->get();
             // dd($this->data['trainingCalender']); 
             return view('hr.calender.index')->with($this->data);
         } catch (\Exception $e) {
@@ -175,7 +182,7 @@ class HrTrainingCalenderController extends Controller
             $training->title = $request->title;
 
             $training->type = $request->mode;
-      
+
             $training->start_date = $request->start_date;
             $training->end_date = $request->end_date;
 
@@ -186,6 +193,63 @@ class HrTrainingCalenderController extends Controller
 
             session(['success' => 'Training created successfully!']);
             return redirect('hr/training-calender');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function addStaff(Request $request)
+    {
+
+        try {
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required',
+                'calendar_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            // dd($request->all());
+            $userIds = $request->user_id;
+            $calendar_id = $request->calendar_id;
+
+            foreach ($userIds as $user_id) {
+                $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
+                    ->where('trainingcalender_id', $calendar_id)
+                    ->first();
+                // dd($is_exist, $user_id);
+                if (is_object($is_exist)) {
+                    continue;
+                }
+
+                $trainingStaff = new TrainingCalenderStaff();
+                $trainingStaff->trainingcalender_id = $calendar_id;
+                $trainingStaff->user_id = $user_id;
+                $trainingStaff->save();
+            }
+        
+
+            session(['success' => 'Staff Added to Training Calender successfully!']);
+            return redirect('hr/training-calender');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function deleteStaff(Request $request)
+    {
+
+        try {
+            dd($request->all());
+            $validator = Validator::make($request->all(), [
+                'staff_train_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+        
+        
+            DB::table('training_calender_staff')->whereIn('user_id', $request->input('staff_train_id'))->delete();
+            session(['success' => 'Staff deleted from Training Calender successfully!']);
+            return "success";
         } catch (\Exception $e) {
             throw new PageException($e);
         }

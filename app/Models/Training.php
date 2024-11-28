@@ -15,6 +15,6 @@ class Training extends Model
     }
 
     public function trainingCalender(){
-        return $this->belongsTo('App\Models\Course');
+        return $this->belongsTo('App\Models\Trainingcalender');
     }
 }

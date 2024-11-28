@@ -17,7 +17,7 @@
                 <div class="d-flex flex-column flex-lg-row mb-5">
                     <div class="col-lg-2 px-0">
                         <p class="text-green text-uppercase mb-0 mt-2">
-                            REPORTS</p>
+                            REPORTS</p> 
                     </div>
                 </div>
 

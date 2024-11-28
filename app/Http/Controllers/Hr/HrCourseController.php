@@ -2085,7 +2085,7 @@ class HrCourseController extends Controller
                 }
             }
 
-            $this->data['courseStaffs'] = $courseStaffs;
+            $this->data['courseStaffs'] = $courseStaffs; 
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
