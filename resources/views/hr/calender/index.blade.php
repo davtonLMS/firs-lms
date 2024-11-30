@@ -68,7 +68,7 @@ $today = now()->format('Y-m-d');
                                                     Options <i class="fa fa-caret-down"></i>
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="dropdown-item font-12" href="">Download as CSV</a>
+                                                    <!-- <a class="dropdown-item font-12" href="">Download as CSV</a> -->
                                                     <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
                                                     <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
                                                     <a class="dropdown-item font-12" href="">Sync Calender </a>
@@ -352,11 +352,11 @@ $today = now()->format('Y-m-d');
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="">Start Date</label>
-                                    <input type="date" required="required" name="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
+                                    <input type="datetime-local" required="required" name="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="date" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="datetime-local" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 

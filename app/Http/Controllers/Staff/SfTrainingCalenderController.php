@@ -37,22 +37,26 @@ class SfTrainingCalenderController extends Controller
                 ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
             ];
 
-            $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender', 'training')->get();
+            $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
 
             $events = [];
     
 
             foreach ($trainingStaff as $training) {
                 $color = $colors[array_rand($colors)];
+                foreach ($training->trainingCalender->training as $train){
+                    // dd($train);
+                    $events[] = [
+                        'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
+                        'start' => $train->start_date,
+                        'backgroundColor' => $color['bg'],
+                        'textColor' => $color['text'],
+                        'borderColor' => $color['bg'],
+    
+                    ];
 
-                $events[] = [
-                    'title' => $training->training->title . ' (' . $training->trainingCalender->title . ')',
-                    'start' => $training->training->start_date,
-                    'backgroundColor' => $color['bg'],
-                    'textColor' => $color['text'],
-                    'borderColor' => $color['bg'],
-
-                ];
+                }
+            
             }
 
             // dd($events);
@@ -68,13 +72,85 @@ class SfTrainingCalenderController extends Controller
                 ->get();
 
             $this->data['groupedEvents'] = $eventsDisplay->groupBy(function ($event) {
-                return Carbon::parse($event->training->start_date)->format('Y-m-d');
+                if (!is_null($event->training)) {
+                    return Carbon::parse($event->training->start_date)->format('Y-m-d');
+                }else{
+                    return [];
+                }
             });
 
             // dd($eventsDisplay);
 
 
             return view('staff.training.training_calendar')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function upcomingtraining(Request $request)
+    {
+        try {
+       
+
+            $user_id = Auth::id();
+
+            $this->data['company'] = $request->tenant;
+            // $inprogress_status_id = Status::getId('in-progress');
+            $this->data['colors'] = $colors = [
+                ['bg' => '#FF9F2D', 'text' => '#FFFFFF'],
+                ['bg' => '#FFFFFF', 'text' => '#00ba34'],
+                ['bg' => '#E8E8E8', 'text' => '#585757'],
+                ['bg' => '#FF961B1A', 'text' => '#FF9F2D'],
+                ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
+            ];
+
+            $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
+
+            $events = [];
+    
+
+            foreach ($trainingStaff as $training) {
+                $color = $colors[array_rand($colors)];
+                foreach ($training->trainingCalender->training as $train){
+                    // dd($train);
+                    $events[] = [
+                        'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
+                        'start' => $train->start_date,
+                        'backgroundColor' => $color['bg'],
+                        'textColor' => $color['text'],
+                        'borderColor' => $color['bg'],
+    
+                    ];
+
+                }
+            
+            }
+
+            // dd($events);
+            $this->data['events'] = $events;
+            $this->data['today'] = $today = now()->startOfDay();
+
+            $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
+                ->with(['training' => function ($query) {
+                    $today = now()->startOfDay();
+                    $query->whereDate('start_date', '>=', $today);
+                    $query->orderBy('start_date');
+                }])
+                ->get();
+
+            $this->data['groupedEvents'] = $eventsDisplay->groupBy(function ($event) {
+                if (!is_null($event->training)) {
+                    return Carbon::parse($event->training->start_date)->format('Y-m-d');
+                }else{
+                    return [];
+                }
+            });
+
+            // dd($eventsDisplay);
+
+
+            return view('staff.training.upcomin_training')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }

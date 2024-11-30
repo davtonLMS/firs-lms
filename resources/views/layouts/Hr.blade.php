@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/drop.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
 
     <link rel="stylesheet" href="{{ asset('hr/css/SETH_CUSTOM_STYLES.css') }}">
@@ -445,7 +446,7 @@
                                                 Options <i class="fa fa-caret-down"></i>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12 text-danger DeleteStafftrain" data-staff-train ="${staff.users.id}">Delete Staff</a>
+                                                <a class="dropdown-item font-12 text-danger DeleteStafftrain" data-staff-train ="${staff.users.id}" data-calender="${id}">Delete Staff</a>
 
                                             </div>
                                         </td>
@@ -467,7 +468,8 @@
 
                 // Access the data attribute if needed
                 var staffTrainId = $(this).data("staff-train");
-                console.log("Staff ID for deletion:", staffTrainId);
+                var calId = $(this).data("calender");
+                console.log("Staff ID for deletion:", calId);
                 // Confirm action (optional)
                 if (!confirm('Are you sure you want to delete this staff from training calender?')) {
                     return;
@@ -477,7 +479,8 @@
                     url: '/hr/delete-staff-calender',
                     type: 'POST',
                     data: {
-                        staff_train_id: staffTrainId
+                        staff_train_id: staffTrainId,
+                        calender_id: calId
                     },
 
                     headers: {
@@ -488,6 +491,7 @@
                         console.log(response.message);
                         alert('Staff deleted successfully!');
                         $(`[data-staff-train="${staffTrainId}"]`).closest('tr').remove();
+                        location.reload();
                     },
                     error: function(xhr, status, error) {
                         // Handle error response
@@ -495,6 +499,7 @@
                         alert('Failed to delete staff. Please try again.');
                     }
                 });
+                
 
                 // $.ajaxSetup({
                 //     headers: {

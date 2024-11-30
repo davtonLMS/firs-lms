@@ -128,6 +128,11 @@ class HrTrainingCalenderController extends Controller
                                     $formattedTimeET = gmdate('H:i:s', $timeInSecondsET);
 
                                     // dd($formatedSD, $formatedED, $formattedTimeST, $formattedTimeET);
+                                    // Combine date and time to form datetime strings
+                                    $formattedStartDatetime = $formatedSD . ' ' . $formattedTimeST;
+                                    $formattedEndDatetime = $formatedED . ' ' . $formattedTimeET;
+
+                                    // dd($formattedStartDatetime, $formattedEndDatetime);s
 
                                     $training = new Training();
                                     $training->trainingcalender_id = $trainC->id;
@@ -135,8 +140,8 @@ class HrTrainingCalenderController extends Controller
                                     $training->description = $training_description;
                                     $training->type = $training_type;
                                     $training->category = $training_cat;
-                                    $training->start_date = $formatedSD;
-                                    $training->end_date = $formatedED;
+                                    $training->start_date = $formattedStartDatetime;
+                                    $training->end_date = $formattedEndDatetime;
                                     $training->start_time = $formattedTimeST;
                                     $training->end_time =  $formattedTimeET;
                                     $training->recurring = $training_recurring;
@@ -226,7 +231,7 @@ class HrTrainingCalenderController extends Controller
                 $trainingStaff->user_id = $user_id;
                 $trainingStaff->save();
             }
-        
+
 
             session(['success' => 'Staff Added to Training Calender successfully!']);
             return redirect('hr/training-calender');
@@ -238,16 +243,17 @@ class HrTrainingCalenderController extends Controller
     {
 
         try {
-            dd($request->all());
+            // dd($request->all());
             $validator = Validator::make($request->all(), [
                 'staff_train_id' => 'required',
+                'calender_id' => 'required',
             ]);
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
-        
-        
-            DB::table('training_calender_staff')->whereIn('user_id', $request->input('staff_train_id'))->delete();
+
+
+            DB::table('training_calender_staff')->where('user_id', $request->input('staff_train_id'))->where('trainingcalender_id', $request->input('calender_id'))->delete();
             session(['success' => 'Staff deleted from Training Calender successfully!']);
             return "success";
         } catch (\Exception $e) {

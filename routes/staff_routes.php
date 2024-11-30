@@ -40,6 +40,7 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
 
     //traing calender
     Route::get('sf/training/calender', [SfTrainingCalenderController::class,'trainingCalender']); 
+    Route::get('sf/training/upcoming', [SfTrainingCalenderController::class,'upcomingtraining']); 
 
 //    Route::get('sf/course/scormcomplete/{slug}', [SfCourseController::class,'completeScormCourse']);
     Route::post('course/rasavequizte/{id}', [SfCourseController::class,'rateCourse']);

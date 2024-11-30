@@ -221,6 +221,7 @@ return array(
     'App\\Http\\Controllers\\Staff\\SfCourseController' => $baseDir . '/app/Http/Controllers/Staff/SfCourseController.php',
     'App\\Http\\Controllers\\Staff\\SfDashboardController' => $baseDir . '/app/Http/Controllers/Staff/SfDashboardController.php',
     'App\\Http\\Controllers\\Staff\\SfReportController' => $baseDir . '/app/Http/Controllers/Staff/SfReportController.php',
+    'App\\Http\\Controllers\\Staff\\SfTrainingCalenderController' => $baseDir . '/app/Http/Controllers/Staff/SfTrainingCalenderController.php',
     'App\\Http\\Controllers\\Staff\\SfWebinarController' => $baseDir . '/app/Http/Controllers/Staff/SfWebinarController.php',
     'App\\Http\\Controllers\\WebNotificationController' => $baseDir . '/app/Http/Controllers/WebNotificationController.php',
     'App\\Http\\Kernel' => $baseDir . '/app/Http/Kernel.php',
