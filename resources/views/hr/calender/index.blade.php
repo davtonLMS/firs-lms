@@ -68,7 +68,7 @@ $today = now()->format('Y-m-d');
                                                     Options <i class="fa fa-caret-down"></i>
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="dropdown-item font-12" href="">Download as CSV</a>
+                                                    <!-- <a class="dropdown-item font-12" href="">Download as CSV</a> -->
                                                     <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
                                                     <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
                                                     <a class="dropdown-item font-12" href="">Sync Calender </a>
@@ -253,7 +253,7 @@ $today = now()->format('Y-m-d');
                                         <th class="text-dark">Staff First Name</th>
                                         <th class="text-dark select-filter">Staff Last Name </th>
                                         <th class="text-dark">Email Address</th>
-                                        <th class="text-dark">Gender</th>
+                                        <!-- <th class="text-dark">Gender</th> -->
                                         <th class="text-dark" style="min-width: 100px">ACTION</th>
                                     </tr>
                                 </thead>
@@ -332,7 +332,7 @@ $today = now()->format('Y-m-d');
                                 </div>
                                 <div class="col-md-6">
                                     <input type="text" required="required" name="instructor" class="form-control rounded-0" placeholder="Enter name of Instructor">
-                                    <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0" placeholder="Enter name of Instructor" id="calendar_id">
+                                    <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">
                                 </div>
                             </div>
 
@@ -352,11 +352,11 @@ $today = now()->format('Y-m-d');
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="">Start Date</label>
-                                    <input type="date" required="required" name="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
+                                    <input type="datetime-local" required="required" name="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="date" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="datetime-local" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 
@@ -417,7 +417,7 @@ $today = now()->format('Y-m-d');
                                 </div>
                                 <div class="col-md-6">
                                     <input type="text" required="required" name="instructor" class="form-control rounded-0" placeholder="Enter name of Instructor">
-                                    <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0" placeholder="Enter name of Instructor" id="calendar_id">
+                                    <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">
                                 </div>
                             </div>
 
@@ -465,7 +465,7 @@ $today = now()->format('Y-m-d');
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Add a New Staff</h6>
+                <h6 class="modal-title text-center mx-auto">Add Staff to Calender</h6>
                 <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">
                         <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
@@ -473,14 +473,14 @@ $today = now()->format('Y-m-d');
                 </button>
             </div>
             <div class="modal-body">
-                <form action="" method="post" enctype="multipart/form-data">
+                <form action="{{ url('hr/add-staff-calender') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="text-center mt-3">
                         <img src="{{ asset('hr/img/staffstc.svg') }}" alt="multiple staff upload" class="img-fluid">
                     </div>
 
                     <div class="form-group row mt-4">
-                        <div class="col-lg-12 mx-auto col-4 my-2">
+                        <!-- <div class="col-lg-12 mx-auto col-4 my-2">
                             <div class="row">
                                 <div class="col-md-6">
                                     <input type="text" required="required" name="" class="form-control rounded-0" placeholder="First Name">
@@ -507,13 +507,22 @@ $today = now()->format('Y-m-d');
 
                             </div>
 
-                        </div>
+                        </div> -->
+                        <div class="form-group col-lg-12"> 
+                                <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
+                                    <option value="">Select Staff</option>
+                                    @foreach($all_staffs as $user)
+                                            <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} {{ $user->staffid }}</option>
+                                    @endforeach
+                                </select>
 
+                                <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">
+                            </div>
                     </div>
 
                     <div class="row mt-5">
                         <div class="col-lg-12 ml-auto mx-0">
-                            <button class="btn btn-success btn-block">Add New Staff to Training Calendar</button>
+                            <button type="submit" class="btn btn-success btn-block">Add Staff to Training Calendar</button>
                         </div>
                     </div>
                 </form>

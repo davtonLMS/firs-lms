@@ -35,6 +35,18 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'training'); ?>">
+            <a href="{{ url('sf/training/calender') }}">
+                <img src="{{ asset('staff/img/calendar.png') }}" alt="calender" class="mb-1 mr-3 img-fluid" width="15" /> Training Calendar
+            </a>
+        </li>
+
+        <li class="<?php echo setActivePage($pagename,'report'); ?>">
+            <a href="{{ url('sf/training/upcoming') }}">
+                <img src="{{ asset('staff/img/bell.png') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Upcoming Training
+            </a>
+        </li>
+
         <p class="text-dull text-left ml-4 my-2 font-12">Communications</p>
 
         <li class="<?php echo setActivePage($pagename,'community'); ?>" >

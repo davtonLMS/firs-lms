@@ -957,6 +957,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Http\\Controllers\\Staff\\SfCourseController' => __DIR__ . '/../..' . '/app/Http/Controllers/Staff/SfCourseController.php',
         'App\\Http\\Controllers\\Staff\\SfDashboardController' => __DIR__ . '/../..' . '/app/Http/Controllers/Staff/SfDashboardController.php',
         'App\\Http\\Controllers\\Staff\\SfReportController' => __DIR__ . '/../..' . '/app/Http/Controllers/Staff/SfReportController.php',
+        'App\\Http\\Controllers\\Staff\\SfTrainingCalenderController' => __DIR__ . '/../..' . '/app/Http/Controllers/Staff/SfTrainingCalenderController.php',
         'App\\Http\\Controllers\\Staff\\SfWebinarController' => __DIR__ . '/../..' . '/app/Http/Controllers/Staff/SfWebinarController.php',
         'App\\Http\\Controllers\\WebNotificationController' => __DIR__ . '/../..' . '/app/Http/Controllers/WebNotificationController.php',
         'App\\Http\\Kernel' => __DIR__ . '/../..' . '/app/Http/Kernel.php',

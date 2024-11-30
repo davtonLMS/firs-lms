@@ -14,7 +14,13 @@ class TrainingCalenderStaff extends Model
         parent::__construct();
     }
 
-    public function staffs(){
-        return $this->hasMany('App\Models\User', 'staff_id');
+    public function users(){
+        return $this->belongsTo('App\User', 'user_id');
+    }
+    public function trainingCalender(){
+        return $this->belongsTo('App\Models\Trainingcalender', 'trainingcalender_id');
+    }
+    public function training(){
+        return $this->belongsTo('App\Models\Training', 'trainingcalender_id', 'trainingcalender_id');
     }
 }

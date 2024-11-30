@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/drop.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
 
     <link rel="stylesheet" href="{{ asset('hr/css/SETH_CUSTOM_STYLES.css') }}">
@@ -385,7 +386,7 @@
 
 
             $('.modifyCalenderBtn').click(function() {
-               
+
                 var trainings = $(this).attr("data-training");
                 var staffs = $(this).attr("data-staffs");
                 var title = $(this).attr("data-title");
@@ -396,13 +397,14 @@
                 $('#TrainingCalTitle').empty();
 
 
-           
 
                 trainings = JSON.parse(trainings);
                 staffs = JSON.parse(staffs);
 
+                console.log("staffs", staffs);
+
                 $('#TrainingCalTitle').text(`${title} Training Calendar`);
-                $('#calendar_id').val(id);
+                $('.calendar_id').val(id);
                 if (Array.isArray(trainings) && trainings.length > 0) {
                     trainings.forEach((training, index) => {
                         $('#modal-trainings-list').append(`
@@ -430,20 +432,98 @@
                     $('#modal-trainings-list').text('No training data available.');
                 }
 
+                if (Array.isArray(staffs) && staffs.length > 0) {
+                    staffs.forEach((staff, index) => {
+                        $('#modal-staff-list').append(`
+                                    <tr>
+                                        <td class="">${index + 1}</td>
+                                        <td class="">${staff.users.firstname}</td>
+                                        <td class="">${staff.users.lastname}</td>
+                                        <td class="">${staff.users.email}</td>
+                                  
+                                  <td class="">
+                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                Options <i class="fa fa-caret-down"></i>
+                                            </a>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                                                <a class="dropdown-item font-12 text-danger DeleteStafftrain" data-staff-train ="${staff.users.id}" data-calender="${id}">Delete Staff</a>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                    `);
+                    });
+                } else {
+                    $('#modal-staff-list').text('No staff training data available.');
+                }
+
 
                 $('#modify-calender-modal').modal('show');
             });
 
 
+            $('#modal-staff-list').on('click', '.DeleteStafftrain', function() {
+                console.log("clicked this DeleteStafftrain");
+
+                // Access the data attribute if needed
+                var staffTrainId = $(this).data("staff-train");
+                var calId = $(this).data("calender");
+                console.log("Staff ID for deletion:", calId);
+                // Confirm action (optional)
+                if (!confirm('Are you sure you want to delete this staff from training calender?')) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '/hr/delete-staff-calender',
+                    type: 'POST',
+                    data: {
+                        staff_train_id: staffTrainId,
+                        calender_id: calId
+                    },
+
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        // Handle success response
+                        console.log(response.message);
+                        alert('Staff deleted successfully!');
+                        $(`[data-staff-train="${staffTrainId}"]`).closest('tr').remove();
+                        location.reload();
+                    },
+                    error: function(xhr, status, error) {
+                        // Handle error response
+                        console.error('Error:', error);
+                        alert('Failed to delete staff. Please try again.');
+                    }
+                });
+                
+
+                // $.ajaxSetup({
+                //     headers: {
+                //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                //     }
+                // });
+                // $.post("/hr/delete-staff-calender", {
+                //     'staff_train_id': staffTrainId
+                // }, function(data) {
+                //     console.log(data);
+                //     success(data);
+                // }, "json");
+
+            });
+
             $('.TrainingEditBtn').click(function() {
                 console.log("clicked this part that's editable");
-                
+
                 // var training = $(this).attr("data-training");
                 // console.log("training",training);
                 // console.log("titletitletitle",training.title);
-                
+
             });
-        
+
         });
     </script>
 
