@@ -1,0 +1,35 @@
+name: Deploy To Firs
+
+on:
+  workflow_dispatch:
+    branches: [firs]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Install OpenVPN
+        run: sudo apt-get install -y openvpn3
+
+      - name: Setup VPN
+        run: |
+          echo "${{ secrets.VPN_CONFIG }}" > /tmp/vpn_config.ovpn
+          sudo openvpn3 session start --config /tmp/vpn_config.ovpn --auth-user-pass <(echo -e "${{ secrets.VPN_USERNAME }}\n${{ secrets.VPN_PASSWORD }}")
+
+      - name: Wait for VPN Connection
+        run: |
+          # Wait a bit to make sure the VPN connection is fully established
+          sleep 10
+
+      - name: Deploy to Firs
+        uses: appleboy/ssh-action@master
+        with:
+          host: '10.2.0.90'
+          username: 'korede'
+          port: '22'
+          password: ${{ secrets.FIRS_PASSWORD }}
+          script: 'cd /var/www/davton/html && chmod +x server_deploy.sh && ./server_deploy.sh'
