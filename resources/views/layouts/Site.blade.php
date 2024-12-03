@@ -74,30 +74,6 @@
 
 <body>
     <header>
-        @if(34==22)
-        <div class="container-fluid advert">
-            <div class="row" style="background: #2a3049">
-                <div class="div1 d-none d-sm-flex col-sm-3"></div>
-                <div class="div2 col-sm-6 text-center">
-                    <div class="c-div1 d-sm-none" style="width: 20%;"></div>
-                    <div class="c-div2" style="width: 20%;"></div>
-                    <div class="c-div3">
-                        <div style="display:table;">
-                            <div class="text-white pt-1" style="display: table-cell">Use Code: <br>ACHIEVE2020</div>
-                        </div>
-                    </div>
-                    <div class="c-div4" style="width:27%;">
-                        <div class="m-0 pt-1" style="display:table;float:right;margin:10px 5px;">
-                            <a id="copy-code" href="javascript:void(0);" data-copy-value="ACHIEVE2020" style="display: table-cell" class="cta btn btn-warning font-12 px-1" data-action-id="~c307e68">Copy Coupon</a>
-                            <input class="d-none" type="text" value="ACHIEVE2020" id="game">
-                        </div>
-                    </div>
-                </div>
-                <div class="div3 d-none d-sm-flex col-sm-3"></div>
-            </div>
-        </div>
-        @endif
-
         <div class="navbar-fixed-top">
             <div class="navbar navbar-expand-md navbar-light fixed-top d-block">
                 <div class="menu-container mx-0 px-0 px-lg-5">
