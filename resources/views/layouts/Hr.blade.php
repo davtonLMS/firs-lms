@@ -515,6 +515,44 @@
 
             });
 
+            $('#modal-tc-list').on('click', '.DeleteTC', function() {
+                console.log("clicked this DeleteTC");
+
+                // Access the data attribute if needed
+           
+                var calId = $(this).data("id");
+                console.log("calender ID for deletion:", calId);
+                // Confirm action (optional)
+                if (!confirm('Are you sure you want to delete this training calender?')) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '/hr/delete-training-calender',
+                    type: 'POST',
+                    data: {
+                        calender_id: calId
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        // Handle success response
+                        console.log(response.message);
+                        alert('Training deleted successfully!');
+                   
+                        location.reload();
+                    },
+                    error: function(xhr, status, error) {
+                        // Handle error response
+                        console.error('Error:', error);
+                        alert('Failed to delete staff. Please try again.');
+                    }
+                });
+                
+
+            });
+
             $('.TrainingEditBtn').click(function() {
                 console.log("clicked this part that's editable");
 

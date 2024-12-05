@@ -130,6 +130,7 @@ class SfTrainingCalenderController extends Controller
             // dd($events);
             $this->data['events'] = $events;
             $this->data['today'] = $today = now()->startOfDay();
+            $this->data['tomorrow'] = $tomorrow = now()->addDay()->startOfDay();
 
             $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
                 ->with(['training' => function ($query) {
@@ -146,8 +147,14 @@ class SfTrainingCalenderController extends Controller
                     return [];
                 }
             });
-
-            // dd($eventsDisplay);
+  
+            $this->data['nottyDisplay'] = $nottyDisplay = TrainingCalenderStaff::where('user_id', $user_id)
+    ->with(['training' => function ($query) use ($today, $tomorrow) {
+        $query->whereBetween('start_date', [$today, $tomorrow->endOfDay()]);
+        $query->orderBy('start_date');
+    }])
+    ->get();
+            // dd($nottyDisplay);
 
 
             return view('staff.training.upcomin_training')->with($this->data);
