@@ -98,15 +98,15 @@ class RouteServiceProvider extends ServiceProvider
             ->group(base_path('routes/admin.php'));
     }
 
-    protected function mapWildRoutes()
-    {
-        $wild_domain = '{user}.'.config('app.domain');
-
-        Route::domain($wild_domain)
-            ->middleware('web')
-            ->namespace($this->admin_namespace)
-            ->group(base_path('routes/admin.php'));
-    }
+//    protected function mapWildRoutes()
+//    {
+//        $wild_domain = '{user}.'.config('app.domain');
+//
+//        Route::domain($wild_domain)
+//            ->middleware('web')
+//            ->namespace($this->admin_namespace)
+//            ->group(base_path('routes/admin.php'));
+//    }
 
     protected function mapTenantRoutes()
     {
@@ -117,34 +117,34 @@ class RouteServiceProvider extends ServiceProvider
 
     }
 
-    protected function mapFCMBRoutes()
-    {
-
-        Route::domain('lms.fcmb.com')
-            ->middleware(['web', 'auth', 'domain'])
-            ->namespace("$this->namespace")
-            ->name('tenant.')
-            ->group(base_path('routes/company.php'));
-
-    }
-
-    protected function mapProvidusRoutes()
-    {
-
-        Route::domain('lms.providusbank.com')
-            ->middleware(['web'])
-            ->namespace("$this->namespace")
+//    protected function mapFCMBRoutes()
+//    {
+//
+//        Route::domain('lms.fcmb.com')
+//            ->middleware(['web', 'auth', 'domain'])
+//            ->namespace("$this->namespace")
 //            ->name('tenant.')
-            ->group(base_path('routes/web.php'));
-
-
-        Route::domain('lms.providusbank.com')
-            ->middleware(['web', 'auth', 'domain'])
-            ->namespace("$this->namespace")
-            ->name('tenant.')
-            ->group(base_path('routes/company.php'));
-
-    }
+//            ->group(base_path('routes/company.php'));
+//
+//    }
+//
+//    protected function mapProvidusRoutes()
+//    {
+//
+//        Route::domain('lms.providusbank.com')
+//            ->middleware(['web'])
+//            ->namespace("$this->namespace")
+////            ->name('tenant.')
+//            ->group(base_path('routes/web.php'));
+//
+//
+//        Route::domain('lms.providusbank.com')
+//            ->middleware(['web', 'auth', 'domain'])
+//            ->namespace("$this->namespace")
+//            ->name('tenant.')
+//            ->group(base_path('routes/company.php'));
+//
+//    }
 
 
     protected function configureRateLimiting()
