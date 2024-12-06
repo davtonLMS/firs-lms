@@ -88,44 +88,19 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-//        if ($request->getHost() == "lms.providusbank.com") {
-//
-//            //check if user exists
-//            $userExist = User::where("email",$request->input('email'))->first();
-//            if(is_object($userExist)){
-//                $login = $this->attemptLogin($request);
-//                if($login) {
-//                    $user = User::find(Auth::id());
-//                }
-//
-//            } else {
-//                return redirect('login')->with('error',"Unable to login");
-//            }
-//
-//        } else {
-
             $emailExist = User::where('email',$request->input('email'))->first();
-            dd($emailExist);
             if(!is_object($emailExist)){
                 $this->guard()->logout();
                 $request->session()->invalidate();
                 return redirect('login')->with('error','account does not exist!');
             }
 
-
-
             $login = $this->attemptLogin($request);
             if($login) {
                 $user = User::find(Auth::id());
             }
 
-//        }
-
-
-
         if($login) {
-        dd($login);
-
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
             }
