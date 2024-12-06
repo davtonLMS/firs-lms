@@ -91,6 +91,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         $base_domain = config('app.domain');
         $domain = 'admin.'.$base_domain;
+        $domain = '10.2.0.90';
 
         Route::domain($domain)
             ->middleware('web')
