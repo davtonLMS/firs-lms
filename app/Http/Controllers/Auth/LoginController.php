@@ -155,6 +155,7 @@ class LoginController extends Controller
 
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
+                    dd($role);
                     return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
