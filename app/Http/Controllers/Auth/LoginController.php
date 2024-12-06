@@ -77,7 +77,7 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-//        dd($request);
+       dd($request);
         $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
@@ -106,6 +106,7 @@ class LoginController extends Controller
 //        } else {
 
             $emailExist = User::where('email',$request->input('email'))->first();
+            dd($emailExist);
             if(!is_object($emailExist)){
                 $this->guard()->logout();
                 $request->session()->invalidate();
@@ -124,6 +125,7 @@ class LoginController extends Controller
 
 
         if($login) {
+        dd($login);
 
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
@@ -171,16 +173,8 @@ class LoginController extends Controller
                             }
                         }
 
-//                        if ($request->getHost() == "lms.fcmb.com") {
-//                            $url = 'http://' . $request->getHost();
-//                        } elseif ($request->getHost() == "lms.providusbank.com") {
-//                            $url = 'http://' . $request->getHost();
-//                        } elseif ($request->getHost() == "lms.armacademy.com.ng") {
-//                            $url = 'https://' . $request->getHost();
-//
-//                        } else {
-                            $url = 'http://' . $company->domain . '.' . config('app.domain');
-//                        }
+
+                        $url = 'http://' . $company->domain . '.' . config('app.domain');
 
 
                         if(is_object($status)){
