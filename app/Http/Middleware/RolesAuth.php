@@ -20,11 +20,12 @@ class RolesAuth
             if(Auth::user()->role->slug =='super-admin')
             {
 //                session(['success'=>'access granted to Super Admin']);
+            dd($request);
+
                 return $next($request);
             }
         } else {
             //logout any user without a role
-            dd("logout any user without a role");
             session(['error'=>'Unauthorized access']);
             Auth::logout();
         }
