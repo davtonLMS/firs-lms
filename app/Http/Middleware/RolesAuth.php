@@ -24,7 +24,7 @@ class RolesAuth
             }
         } else {
             //logout any user without a role
-            dd("logout any user without a role")
+            dd("logout any user without a role");
             session(['error'=>'Unauthorized access']);
             Auth::logout();
         }
