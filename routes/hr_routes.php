@@ -77,6 +77,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/add-training-calender',  [HrTrainingCalenderController::class, 'addCalender']);
     Route::post('hr/add-staff-calender',  [HrTrainingCalenderController::class, 'addStaff']);
     Route::post('hr/delete-staff-calender',  [HrTrainingCalenderController::class, 'deleteStaff']);
+    Route::post('hr/delete-training-calender',  [HrTrainingCalenderController::class, 'deleteTC']);
 
 
     //assign courses

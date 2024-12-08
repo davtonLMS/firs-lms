@@ -143,7 +143,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e);
+            throw new PageException($e); 
         }
     }
 

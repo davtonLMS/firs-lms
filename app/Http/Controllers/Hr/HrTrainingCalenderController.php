@@ -260,4 +260,25 @@ class HrTrainingCalenderController extends Controller
             throw new PageException($e);
         }
     }
+    public function deleteTC(Request $request)
+    {
+
+        try {
+            $validator = Validator::make($request->all(), [
+                'calender_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+
+            DB::table('training_calender_staff')->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('trainings')->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('trainingcalenders')->where('id', $request->input('calender_id'))->delete();
+            session(['success' => 'Training Calender Deleted successfully!']);
+            return "success";
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
 }

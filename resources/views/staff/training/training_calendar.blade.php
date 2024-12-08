@@ -84,22 +84,29 @@
                     @endif
                     </div>
                     @foreach ($eventsDisplay as $eventd)
-                    @php
-                        $randomColor = $colors[array_rand($colors)];
-                    @endphp
-                    <div class="event">
-                        <div class="event-content">
-                            <div class="event-title">   
-                                 <div class="event-dot" style="background-color: {{ $randomColor['bg']  }};"></div> 
-                                 {{ $eventd->training->title }}</div>
-                            <div class="event-time">{{ \Carbon\Carbon::parse($eventd->training->	start_time)->format('g:i A') }} - {{ \Carbon\Carbon::parse($eventd->training->	end_time)->format('g:i A') }}</div>
-                            @if ($eventd->training->extra_material_link)
-                                <a href="{{$eventd->training->extra_material_link }}" class="event-link" target="_blank">{{ $eventd->training->extra_material_link }}</a>
-                            @endif
-                        </div>
-                        
-                        </div>
-                    @endforeach
+    @php
+        $randomColor = $colors[array_rand($colors)];
+    @endphp
+    @if($eventd->training) {{-- Ensure training is not null --}}
+        <div class="event">
+            <div class="event-content">
+                <div class="event-title">
+                    <div class="event-dot" style="background-color: {{ $randomColor['bg']  }};"></div>
+                    {{ $eventd->training->title }}
+                </div>
+                <div class="event-time">
+                    {{ \Carbon\Carbon::parse($eventd->training->start_time)->format('g:i A') }} - 
+                    {{ \Carbon\Carbon::parse($eventd->training->end_time)->format('g:i A') }}
+                </div>
+                @if ($eventd->training->extra_material_link)
+                    <a href="{{ $eventd->training->extra_material_link }}" class="event-link" target="_blank">
+                        {{ $eventd->training->extra_material_link }}
+                    </a>
+                @endif
+            </div>
+        </div>
+    @endif
+@endforeach
                 
                 </div>
                 @endforeach

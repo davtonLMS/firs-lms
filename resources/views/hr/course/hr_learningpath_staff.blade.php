@@ -75,7 +75,8 @@
                                         @foreach($learning_staffs as $staff)
                                         <tr>
                                             <td class="">{{ $i }}</td>
-                                            <td class="">{{ $staff->user->firstname.' '.$staff->user->lastname }}</td>
+                                            <td class="">{{ ($staff->user->firstname ?? '') . ' ' . ($staff->user->lastname ?? '') }}</td>
+
                                             <td class="">{{ $staff->name }}</td>
                                             <td class="">{{ $staff->user->email }}</td>
                                             <td class="" style="min-width: 100px">
