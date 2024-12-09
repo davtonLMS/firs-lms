@@ -34,7 +34,6 @@ class HomeController extends Controller
         try
         {
 
-            dd($request);
             // Get the current URL without the query string...
             $this->data['company_count'] = Company::count();
             $this->data['courses_count'] = Course::count();
