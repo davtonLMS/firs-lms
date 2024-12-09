@@ -170,7 +170,7 @@
                                                         @endif
                                                     @endif
 
-{{--                                                        <a class="dropdown-item font-12 setDuration set_duration" data-cid="{{ $cou->course_id }}" href="#" >Set Course Duration</a>--}}
+                                                    {{--                                                        <a class="dropdown-item font-12 setDuration set_duration" data-cid="{{ $cou->course_id }}" href="#" >Set Course Duration</a>--}}
                                                         <a class="dropdown-item font-12" href="{{ url('hr/course/setduration/'.$cou->course_id) }}" >Set Course Duration</a>
 
                                                         <a class="dropdown-item font-12" href="{{ url('hr/course/detail/'.$cou->course_id) }}">Course Preview</a>
