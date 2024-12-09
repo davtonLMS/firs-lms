@@ -101,6 +101,7 @@ class LoginController extends Controller
             }
 
         if($login) {
+            dd($login);
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
             }
@@ -131,6 +132,7 @@ class LoginController extends Controller
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
                  $url = 'http://'.getConfig('app.admin_domain');
+                 dd($url);
                  return redirect()->to($url);
                 }
 
@@ -178,6 +180,7 @@ class LoginController extends Controller
 
             return $this->sendLoginResponse($request);
         } else {
+
 
             session(['error' =>'Invalid email or password!, Please try again']);
         }
