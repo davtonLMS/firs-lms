@@ -128,13 +128,10 @@ class LoginController extends Controller
             $company = $user->company;
             $status = $user->status;
 
-
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
-                 $url = 'http://10.2.0.90';
-//                  dd($url);
-                    return redirect()->to($url);
-//                     return redirect()->to('http://admin.'.getConfig('app.domain'));
+                 $url = 'http://'.getConfig('app.admin_domain');
+                 return redirect()->to($url);
                 }
 
 

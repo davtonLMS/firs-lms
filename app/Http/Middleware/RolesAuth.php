@@ -16,13 +16,11 @@ class RolesAuth
      */
     public function handle($request, Closure $next)
     {
-                    dd($request);
 
         if(is_object(Auth::user()->role)){
             if(Auth::user()->role->slug =='super-admin')
             {
 //                session(['success'=>'access granted to Super Admin']);
-
                 return $next($request);
             }
         } else {

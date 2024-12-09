@@ -67,6 +67,7 @@ return [
 
 
     'domain' => env('APP_DOMAIN', 'learning.firs.gov.ng'),
+    'admin_domain' => env('ADMIN_DOMAIN', 'learningadmin.firs.gov.ng'),
     'password' => '123456',
     'control_email' => 'oluwafemikorede@gmail.com',
     'chat_license_key' => 'NIDQ6-WESOW-2GJ3U-8VXF8',
