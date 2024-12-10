@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://learning.firs.gov.ng'),
+    'url' => env('APP_URL', 'http://firs.gov.ng'),
     'pushKey' => 'AAAABPBDhVs:APA91bHdcEE-5h10lDKHX_vId2Yr7_GDy4yzkH9vkdEAZfeLq6CD674dc8nZ5uPzUbO7arxcEm8Zdim4XPnMSkaMtaowLBQ9GdquSlSdKfi5oy5pStjNJ_FpbOljvF_EMfwvGfHjMUaw',
 
 
@@ -66,7 +66,7 @@ return [
     'GOOGLE_RECAPTCHA_SECRET'=>'6LdKVnAjAAAAANpoELkzWMmh18MYOm3LqbiFM95g',
 
 
-    'domain' => env('APP_DOMAIN', 'learning.firs.gov.ng'),
+    'domain' => env('APP_DOMAIN', 'firs.gov.ng'),
     'admin_domain' => env('ADMIN_DOMAIN', 'learningadmin.firs.gov.ng'),
     'password' => '123456',
     'control_email' => 'oluwafemikorede@gmail.com',

@@ -147,7 +147,7 @@ class LoginController extends Controller
                         }
 
 
-                        $url = 'http://' . config('app.domain');
+                        $url = 'http://' . $company->domain . '.' . config('app.domain');
 
 
                         if(is_object($status)){
