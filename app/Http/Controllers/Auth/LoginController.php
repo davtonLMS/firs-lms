@@ -57,10 +57,12 @@ class LoginController extends Controller
     {
         $data['title'] = 'Login';
         $data['loginpage'] = 'yes';
-        $view = 'auth.login';
+        $view = 'auth.company.login_style_a';
 
 
-        $domain_array = explode('.', $request->getHost());
+        $company = Company::where('domain', "learning")->first();
+//        dd($company);
+        $data['company'] = $company;
 
 
         return view($view)->with($data);
