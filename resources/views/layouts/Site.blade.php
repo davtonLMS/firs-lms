@@ -78,7 +78,7 @@
             <div class="navbar navbar-expand-md navbar-light fixed-top d-block">
                 <div class="menu-container mx-0 px-0 px-lg-5">
                     <div class="menu">
-                        <a class="logo py-1 logo" href="{{ url('home') }}" style="width: 224px;">
+                        <a class="logo py-1 logo" href="{{ url('home') }}" style="width: 85px;">
                             <img src="{{ asset('img/firslogo.jpeg') }}" class="w-100" alt="Logo"></a>
                         <ul class="clearfix d-menu">
                             <li><a href="{{ url('partner') }}">Become a Partner</a></li>
