@@ -50,7 +50,7 @@
         <div class="col-lg-6 align-items-center order-1 order-lg-2" id="login-part">
             <div class="row mx-auto">
                 <div class="text-center col-md-12 mt-4 mt-lg-0">
-                    <img src="{{ asset($company->logo) }}"  class="img-fluid mb-5" alt="davton learn" />
+                    <img src="{{ asset($company->logo) }}"  class="img-fluid mb-5" alt="firs" style="width: 100px" />
                 </div>
                 <h3 class="text-center col-md-12" style="color:#484747">Account Login</h3>
                 <form class="p-md-5 p-4  col-md-12" id="admin_wrapper" action="" method="post">
