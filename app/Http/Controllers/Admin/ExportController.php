@@ -1436,31 +1436,12 @@ class ExportController extends Controller
                 $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
                 $array['created_at'] = $item->created_at;
 
-                $quiz_results = Quiz_result::where('company_id', $company->id)
-                    ->where('course_id', $course_id)
-                    ->where('user_id', $item->user_id)
-                    ->has('company')
-                    ->has('quiz')
-                    ->has('course')
-                    ->has('user')
-                    ->orderBy('percent', 'desc')
-                    ->groupBy('quiz_id')
-                    ->get();
-
-
-                $totalScore = 0;
-                foreach ($quiz_results as $qui) {
-                    $totalScore = $totalScore + $qui->percent;
-                }
-
-                $resultCount = count($quiz_results);
-
-                if ($resultCount == 0) {
+    
+                if ($item->score == 0) {
                     $array['aggregate_score'] = 'Nil';
                 } else {
-                    $array['aggregate_score'] = $totalScore / $resultCount;
+                    $array['aggregate_score'] = $item->score;
                 }
-
 
                 $array['status'] = is_object($item->status) ? $item->status->name : '';
                 $array['status_id'] = $item->status_id;
@@ -1468,6 +1449,7 @@ class ExportController extends Controller
 
             if (isset($_GET['score']) && !empty($_GET['score'])) {
                 $filterScore = $_GET['score'];
+               
 
                 if ($filterScore == 0) {
                     if ($array['aggregate_score'] == 0) {
@@ -1509,6 +1491,181 @@ class ExportController extends Controller
                 array_push($courseStaffs, $array);
             }
         }
+        // dd($courseStaffs);
+
+        $filename = 'company_courseStaff.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv(
+            $output,
+            array(
+                'S/No',
+                'Staff ID',
+                'Name',
+                'Department',
+                'Division',
+                'Subsidiary',
+                'Gender',
+                'Course Mode',
+                'Self Enrolled Courses',
+                'Date Enrolled',
+                'Date Completed',
+                'Score',
+                'Status',
+            )
+        );
+
+
+        $i = 1;
+        foreach ($courseStaffs as $item) {
+            fputcsv(
+                $output,
+                array(
+                    $item['i'],
+                    $item['staffid'],
+                    $item['user_name'],
+                    $item['department'],
+                    $item['division'],
+                    $item['subsidiary'],
+                    $item['gender'],
+                    $item['course_mode'],
+                    $item['self_enrolled_course'],
+                    $item['date_enrolled'],
+                    $item['date_completed'],
+                    $item['aggregate_score'],
+                    $item['status'],
+                )
+            );
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+    public function hrCourseStaffOld(Request $request, $course_id)
+    {
+        $company = $request->tenant;
+
+        $records = Course_user::where('course_id', $course_id)
+            ->where('company_id', $company->id)
+            ->whereNull('visible')
+            ->has('user')
+            ->get();
+
+
+        $courseStaffs = array();
+        for ($i = 0; $i < count($records); $i++) {
+            $item = $records[$i];
+
+            if (is_object($item->user)) {
+                $array['i'] = $i + 1;
+                $array['id'] = $item->id;
+                $array['staffid'] = $item->user->staffid;
+                $array['self_enrolled_course'] = $item->user->selfEnrolledCourse();
+                $array['course_mode'] = is_object($item->assignmentType) ? $item->assignmentType->description : '';
+                $array['date_enrolled'] = $item->assigned_date;
+                $array['date_completed'] = $item->completed_date;
+                $array['user_name'] = $item->user->firstname . ' ' . $item->user->lastname;
+                $array['department'] = is_object($item->user->department) ? $item->user->department->name : '';
+                $array['division'] = is_object($item->user->division) ? $item->user->division->name : '';
+                $array['subsidiary'] = is_object($item->user->subsidiary) ? $item->user->subsidiary->name : '';
+                $array['gender'] = is_object($item->user->gender) ? $item->user->gender->name : '';
+                $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
+                $array['created_at'] = $item->created_at;
+
+                $quiz_results = Quiz_result::where('company_id', $company->id)
+                    ->where('course_id', $course_id)
+                    ->where('user_id', $item->user_id)
+                    ->has('company')
+                    ->has('quiz')
+                    ->has('course')
+                    ->has('user')
+                    ->orderBy('percent', 'desc')
+                    ->groupBy('quiz_id')
+                    ->get();
+
+                $totalScore = 0;
+                foreach ($quiz_results as $qui) {
+                    $totalScore = $totalScore + $qui->percent;
+                }
+
+                $resultCount = count($quiz_results);
+
+                if ($resultCount == 0) {
+                    $array['aggregate_score'] = 'Nil';
+                } else {
+                    $array['aggregate_score'] = $totalScore / $resultCount;
+                }
+
+
+                $array['status'] = is_object($item->status) ? $item->status->name : '';
+                $array['status_id'] = $item->status_id;
+            }
+
+            // if (isset($_GET['score']) && !empty($_GET['score'])) {
+            //     $filterScore = $_GET['score'];
+               
+
+            //     if ($filterScore == 0) {
+            //         if ($array['aggregate_score'] == 0) {
+            //             array_push($courseStaffs, $array);
+            //         }
+            //     }
+
+            //     if ($filterScore == 1) {
+            //         if ($array['aggregate_score'] >= 1 && $array['aggregate_score'] <= 49) {
+            //             array_push($courseStaffs, $array);
+            //         }
+            //     }
+
+            //     if ($filterScore == 2) {
+            //         if ($array['aggregate_score'] >= 50 && $array['aggregate_score'] <= 59) {
+            //             array_push($courseStaffs, $array);
+            //         }
+            //     }
+
+            //     if ($filterScore == 3) {
+            //         if ($array['aggregate_score'] >= 60 && $array['aggregate_score'] <= 69) {
+            //             array_push($courseStaffs, $array);
+            //         }
+            //     }
+
+            //     if ($filterScore == 4) {
+            //         if ($array['aggregate_score'] >= 70 && $array['aggregate_score'] <= 79) {
+            //             array_push($courseStaffs, $array);
+            //         }
+            //     }
+
+
+            //     if ($filterScore == 5) {
+            //         if ($array['aggregate_score'] >= 80 && $array['aggregate_score'] <= 100) {
+            //             array_push($courseStaffs, $array);
+            //         }
+            //     }
+            // } else {
+            //     array_push($courseStaffs, $array);
+            // }
+        }
+        dd($quiz_results);
 
         $filename = 'company_courseStaff.csv';
         $now = gmdate("D, d M Y H:i:s");

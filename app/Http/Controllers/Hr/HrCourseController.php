@@ -2021,7 +2021,7 @@ class HrCourseController extends Controller
             $staffs = $records->has('user')->get();
 
 
-
+// dd($staffs);
             $courseStaffs = array();
             for ($i = 0; $i < count($staffs); $i++) {
                 $item = $staffs[$i];
@@ -2094,7 +2094,7 @@ class HrCourseController extends Controller
 
             $this->data['course_id'] = $course_id;
             $this->data['completed_status_id'] = Status::getId('completed');
-            $this->data['incomplete_status_id'] = Status::getId('uncompleted');
+            $this->data['incomplete_status_id'] = Status::getId('uncompleted'); 
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');

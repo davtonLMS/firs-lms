@@ -100,7 +100,7 @@ text-decoration-skip-ink: none;
     <div class="row ">
         <div class="col-md-3 training-bg">
             <div class="">
-                <h4 class="text-success my-3 text-center weight-semi-bold text-uppercase ">ARM Training Calendar</h4>
+                <h4 class="text-success my-3 text-center weight-semi-bold text-uppercase ">{{$company->name}}  Training Calendar</h4>
                 <h6 class="text-white my-3  text-center">{{ now()->format('F Y') }} </h6>
             </div>
             <div class="">
