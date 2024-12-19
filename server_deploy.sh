@@ -2,6 +2,7 @@
 set -e
 
 echo "Deploying application ..."
+Learn. Onboard. Promote
 
 # Enter maintenance mode
 (php artisan down --render 'The app is being (quickly!) updated. Please try again in a minute.') || true
