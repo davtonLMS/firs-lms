@@ -55,6 +55,7 @@ return [
             'password' => env('MAIL_PASSWORD','password1'),
             'timeout' => null,
             'auth_mode' => null,
+            'verify_peer' => false,
         ],
         'stream' => [
             'ssl' => [
