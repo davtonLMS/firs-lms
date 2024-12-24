@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Auth;
 
 use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
+use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Device;
+use App\Models\Emailcontent;
+use App\Models\Mail;
 use App\Models\Role;
 use App\Providers\RouteServiceProvider;
 use App\ThirdParty\Goservice;
@@ -58,6 +61,18 @@ class LoginController extends Controller
         $data['title'] = 'Login';
         $data['loginpage'] = 'yes';
         $view = 'auth.firs_login';
+
+
+        $mail = new Mail;
+        $mail->subject = 'Welcome to ' . getConfig('app.name');
+        $mail->to = 'mahmud.jibril@firs.gov.ng';
+        $mail->template = 'signup';
+        $user_name =  $data['name'];
+        $msg = Emailcontent::getContent('welcome-email');
+        $msg = str_replace('{{name}}', $user_name, $msg);
+        $mail->content = $msg;
+        $mail->save();
+        SendEmail::dispatch($mail);
 
 
         $company = Company::where('domain', "learning")->first();
