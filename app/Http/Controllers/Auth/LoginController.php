@@ -67,9 +67,7 @@ class LoginController extends Controller
         $mail->subject = 'Welcome to ' . getConfig('app.name');
         $mail->to = 'mahmud.jibril@firs.gov.ng';
         $mail->template = 'signup';
-        $user_name =  $data['name'];
         $msg = Emailcontent::getContent('welcome-email');
-        $msg = str_replace('{{name}}', $user_name, $msg);
         $mail->content = $msg;
         $mail->save();
         SendEmail::dispatch($mail);
