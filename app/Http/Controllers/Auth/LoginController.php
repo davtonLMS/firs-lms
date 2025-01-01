@@ -105,6 +105,7 @@ class LoginController extends Controller
 
             $emailExist = User::where('email',$request->input('email'))->first();
             if(!is_object($emailExist)){
+                dd($emailExist);
                 $this->guard()->logout();
                 $request->session()->invalidate();
                 return redirect('login')->with('error','account does not exist!');
@@ -117,6 +118,7 @@ class LoginController extends Controller
 
         if($login) {
             if($user->email_verified_at == null) {
+                dd($user);
                 return redirect('/logout')->with('error','Please verify account first');
             }
 
@@ -146,6 +148,7 @@ class LoginController extends Controller
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
                  $url = 'http://'.getConfig('app.admin_domain');
+                 dd($url);
                  return redirect()->to($url);
                 }
 
