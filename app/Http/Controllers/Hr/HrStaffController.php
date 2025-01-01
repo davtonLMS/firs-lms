@@ -73,7 +73,7 @@ class HrStaffController extends Controller
      */
     public function index(Request $request)
     {
-        try { 
+        try {
 
             $this->data['company'] = $company = $request->tenant;
 
@@ -399,16 +399,12 @@ class HrStaffController extends Controller
     public function upload(Request $request)
     {
         try {
-            $company = $request->tenant;  
+            $company = $request->tenant;
 
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {
 
-                    if ($request->getHost() == "lms.fcmb.com") {
-                        $url = 'https://lms.fcmb.com';
-                    } else {
-                        $url = 'https://' . $company->domain . '.' . config('app.domain');
-                    }
+                    $url = 'http://' . $company->domain . '.' . config('app.domain');
 
                     $uploadStaff = new UploadStaff();
                     $path = $request->file('excel')->store('');
@@ -417,10 +413,6 @@ class HrStaffController extends Controller
                     $uploadStaff->company_id = $company->id;
                     $uploadStaff->url = $url;
                     $uploadStaff->save();
-                    //
-                    //                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
-
-
 
 
 
@@ -509,7 +501,7 @@ class HrStaffController extends Controller
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
-                                        $password = uniqid();
+                                        $password = 'h47h36h372h@774';
                                         $user = new User();
                                         $user->company_id = $company->id;
                                         $user->subsidiary_id = $subsidiary->id ?? 0;
@@ -552,7 +544,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-                                        SendEmail::dispatch($mail);
+//                                        SendEmail::dispatch($mail);
 
                                         $m++;
                                     }
