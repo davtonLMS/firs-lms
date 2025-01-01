@@ -48,7 +48,7 @@
 
     <li class="<?php echo setActivePage($pagename,'reports'); ?>">
         <a href="{{ url('reports') }}">
-            <img src="{{ asset('admin/img/reports.svg') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Reports 
+            <img src="{{ asset('admin/img/reports.svg') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Reports
         </a>
     </li>
 
@@ -94,11 +94,11 @@
             <img src="{{ asset('admin/img/communication.svg') }}" class="mb-1 mr-3 img-fluid" width="15" /> Clients
         </a>
     </li>
-    <li class="<?php echo setActivePage($pagename,'whydavton'); ?>">
-        <a href="{{ url('whydavton') }}">
-            <img src="{{ asset('admin/img/communication.svg') }}" class="mb-1 mr-3 img-fluid" width="15" /> Why Davton
-        </a>
-    </li>
+{{--    <li class="<?php echo setActivePage($pagename,'whydavton'); ?>">--}}
+{{--        <a href="{{ url('whydavton') }}">--}}
+{{--            <img src="{{ asset('admin/img/communication.svg') }}" class="mb-1 mr-3 img-fluid" width="15" /> Why Davton--}}
+{{--        </a>--}}
+{{--    </li>--}}
     <li class="<?php echo setActivePage($pagename,'testimony'); ?>">
         <a href="{{ url('testimony') }}">
             <img src="{{ asset('admin/img/communication.svg') }}" class="mb-1 mr-3 img-fluid" width="15" /> Testimony
