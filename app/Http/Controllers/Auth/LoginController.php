@@ -104,6 +104,7 @@ class LoginController extends Controller
         }
 
             $emailExist = User::where('email',$request->input('email'))->first();
+            dd($emailExist);
             if(!is_object($emailExist)){
                 $this->guard()->logout();
                 $request->session()->invalidate();
