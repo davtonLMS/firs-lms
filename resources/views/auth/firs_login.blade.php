@@ -338,11 +338,11 @@
                 <form action="{{ route('login') }}" method="post">
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input name="email" type="email" class="form-control" id="email" placeholder="mail@abc.com" />
+                        <input name="email" type="email" class="form-control" id="email" placeholder="" />
                     </div>
                     <div class="form-group">
                         <label for="password">Password</label>
-                        <input name="password" type="password" class="form-control" id="password" placeholder="*************" />
+                        <input name="password" type="password" class="form-control" id="password" placeholder="" />
                     </div>
                     <div class="form-group form-check">
                         <input type="checkbox" class="form-check-input" id="rememberMe" />

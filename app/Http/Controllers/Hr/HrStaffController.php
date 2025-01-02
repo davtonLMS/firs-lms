@@ -501,7 +501,7 @@ class HrStaffController extends Controller
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
-                                        $password = 'h47h36h372h@774';
+                                        $password = 'dav@2345nju';
                                         $user = new User();
                                         $user->company_id = $company->id;
                                         $user->subsidiary_id = $subsidiary->id ?? 0;

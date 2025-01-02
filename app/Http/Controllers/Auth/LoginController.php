@@ -63,6 +63,9 @@ class LoginController extends Controller
         $view = 'auth.firs_login';
 
 
+//        dd(Hash::make('dav@2345nju'));
+
+
 //        $mail = new Mail;
 //        $mail->subject = 'Welcome to ' . getConfig('app.name');
 //        $mail->to = 'mahmud.jibril@firs.gov.ng';
@@ -111,7 +114,6 @@ class LoginController extends Controller
             }
 
             $login = $this->attemptLogin($request);
-        dd($login);
             if($login) {
                 $user = User::find(Auth::id());
             }
@@ -154,11 +156,11 @@ class LoginController extends Controller
                 if($role->slug == 'staff' || $role->slug == 'hr'){
 
                     if(is_object($company)){
-                        dd($company);
+//                        dd($company);
                         if(is_object($company->status)){
-                            dd($company->status);
+//                            dd($company->status);
                             if($company->status->slug == 'inactive'){
-                                dd($company->status->slug);
+//                                dd($company->status->slug);
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
                                 return redirect('/')->with('error','Access denied. Please contact your HR for further details');
@@ -170,7 +172,7 @@ class LoginController extends Controller
 
 
                         if(is_object($status)){
-                            dd($status);
+//                            dd($status);
                             if($status->slug == 'inactive'){
 
                                 $this->guard()->logout();
