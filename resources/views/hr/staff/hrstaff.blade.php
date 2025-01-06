@@ -389,7 +389,7 @@
     @if(345==3)
     <!-- Multiple staff upload Modal -->
     <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-dialog modal-dialog-centered" role="document"> 
             <div class="modal-content">
                 <div class="modal-header">
                     <h6 class="modal-title text-center mx-auto">Add Multiple Members of Staff</h6>

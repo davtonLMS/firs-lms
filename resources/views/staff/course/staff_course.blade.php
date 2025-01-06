@@ -58,7 +58,7 @@
                             <div class="">
                                 <div class="row mt-3 px-4">
                                     <div class="col-lg-12 mb-5">
-                                        @foreach($assigned_paths as $pat)
+                                        @foreach($assigned_paths as $pat) 
                                         @if(is_object($pat->learningPath))
                                         <?php
                                         $completion = is_null($pat->completion_percentage) ? 0 : $pat->completion_percentage;
@@ -87,9 +87,10 @@
                                                                 <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $completion }}%;" aria-valuenow="{{ $completion }}" aria-valuemin="0" aria-valuemax="100">{{ $completion }}% Completed</div>
                                                             </div>
                                                         </div>
-
-
                                                     </div>
+                                                    @if($pat->learningDuration)
+                                                    <p class="text-muted small mb-1">End Date {{ date('M Y', strtotime($pat->learningDuration->end)) }}</p>
+                                                    @endif
                                                 </div>
 
                                                 <div class="col-lg-3">

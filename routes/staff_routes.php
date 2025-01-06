@@ -6,6 +6,7 @@ use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Staff\SfCourseController;
 use App\Http\Controllers\Staff\SfDashboardController;
 use App\Http\Controllers\Staff\SfReportController;
+use App\Http\Controllers\Staff\SfTrainingCalenderController;
 use App\Http\Controllers\Staff\SfWebinarController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,10 +26,11 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf/dashview', [SfDashboardController::class,'dashview']);
     Route::get('sf/dashboard', [SfDashboardController::class,'index']);
     Route::get('sf/course', [SfCourseController::class,'index']);
-    Route::get('sf/courses/inprogress', [SfCourseController::class,'inprogress']);
+    Route::get('sf/courses/inprogress', [SfCourseController::class,'inprogress']); 
     Route::get('sf/course/survey/{cid}/{slug}', [SfCourseController::class,'takeSurvey']);
     Route::post('sf/course/survey-submit', [SfCourseController::class,'SubmitSurvey']);
     Route::get('sf/course/playscorm/{cid}/{slug}', [SfCourseController::class,'takeScormCourse']);
+    Route::get('sf/course/lp/{cid}/{lpcid}', [SfCourseController::class,'takeLearingPathCourse']);
     Route::get('sf/course/play/{cid}/{slug}', [SfCourseController::class,'takeCourse']);
     Route::get('sf/course/complete/{slug}', [SfCourseController::class,'completeCourse']);
     Route::get('sf/getpdf/{id}', [SfCourseController::class, 'pdfview']);
@@ -36,10 +38,12 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::post('sf/course/complete', [SfCourseController::class,'completeCourseAuto'])->name('mark_course_completed');
     Route::post('sf/course/save-progress', [SfCourseController::class,'saveCourseProgress'])->name('mark_course_progress');
 
+    //traing calender
+    Route::get('sf/training/calender', [SfTrainingCalenderController::class,'trainingCalender']); 
+    Route::get('sf/training/upcoming', [SfTrainingCalenderController::class,'upcomingtraining']); 
 
 //    Route::get('sf/course/scormcomplete/{slug}', [SfCourseController::class,'completeScormCourse']);
     Route::post('course/rasavequizte/{id}', [SfCourseController::class,'rateCourse']);
-
 
 
     Route::get('sf/quiz/{id}/{cid}/{slug}', [SfCourseController::class,'takeQuiz']);

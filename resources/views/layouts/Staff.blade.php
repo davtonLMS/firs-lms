@@ -26,6 +26,9 @@
     <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/custom.css') }}">
+
+
+
     <style>
         .form-control {
             font-size: 1rem;
@@ -38,7 +41,10 @@
         #learning_path_draft .modal-dialog {
             max-width: 440px !important;
         }
-
+        .disable_atag{
+            pointer-events: none;
+            opacity: 0.5;
+        }
     </style>
 </head>
 
@@ -116,6 +122,8 @@
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
 <script src="{{ asset('hr/js/utility.js') }}"></script>
+
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
 
 @include('layouts.dynamic')
 

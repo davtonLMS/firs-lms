@@ -177,7 +177,7 @@
                     <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post">
                         @csrf
                         <div class="form-row">
-                            <div class="form-group col-lg-9">
+                            <div class="form-group col-lg-9"> 
                                 <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
                                     <option value="">Select Staff</option>
                                     @foreach($all_staffs as $user)

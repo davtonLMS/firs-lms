@@ -13,6 +13,7 @@ use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
 use App\Http\Controllers\Hr\HrStaffController;
 use App\Http\Controllers\Hr\HrSubsidiaryController;
+use App\Http\Controllers\Hr\HrTrainingCalenderController;
 use App\Http\Controllers\Hr\HrWebinarController;
 use App\Http\Controllers\PaymentControllers;
 use Illuminate\Support\Facades\Route;
@@ -68,6 +69,15 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/division/delete/{id}',  [HrDivisionController::class, 'deleteDivision']);
 
     Route::any('hr/certificate',  [HrCertificateController::class, 'index']);
+    
+    //Training calender
+    Route::any('hr/training-calender',  [HrTrainingCalenderController::class, 'index']);
+    Route::get('hr/training-calender/modify/{id}',  [HrTrainingCalenderController::class, 'modifyview']);
+    Route::post('hr/upload-training-calender',  [HrTrainingCalenderController::class, 'uploadCalender']);
+    Route::post('hr/add-training-calender',  [HrTrainingCalenderController::class, 'addCalender']);
+    Route::post('hr/add-staff-calender',  [HrTrainingCalenderController::class, 'addStaff']);
+    Route::post('hr/delete-staff-calender',  [HrTrainingCalenderController::class, 'deleteStaff']);
+    Route::post('hr/delete-training-calender',  [HrTrainingCalenderController::class, 'deleteTC']);
 
 
     //assign courses
@@ -91,6 +101,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/course/assignments/{id}',  [HrCourseController::class, 'assignments']);
     Route::any('hr/course/assignment/staffs/{ref}',  [HrCourseController::class, 'assignmentStaff']);
     Route::any('hr/course/setduration/{id}',  [HrCourseController::class, 'setDuration']);
+    Route::any('hr/learningpath/setduration/{id}',  [HrCourseController::class, 'LpsetDuration']);
     Route::any('hr/course/seteditduration/{id}',  [HrCourseController::class, 'setEditDuration']);
     Route::get('hr/course/requests',  [HrCourseController::class, 'courseRequests']);
 //    Route::post('hr/course/setduration',  [HrCourseController::class, 'setDuration']);
@@ -157,6 +168,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::post('hr/learningpath/edit',   [HrCourseController::class, 'editLearningPath']);
     Route::any('hr/learningpath/staff/{id}', [HrCourseController::class, 'learningPathStaff']);
     Route::any('hr/learningpath/assignstaff/{id}', [HrCourseController::class, 'assignStaffToLearningPath']);
+    Route::any('hr/learningpath/uploadbatch/{id}', [HrCourseController::class, 'MultipleassignStaffToLearningPath']);
     Route::any('hr/learningpath/setup/{id}', [HrCourseController::class, 'setupLearningPath']);
     Route::any('hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);

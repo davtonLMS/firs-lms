@@ -73,7 +73,7 @@ class HrStaffController extends Controller
      */
     public function index(Request $request)
     {
-        try {
+        try { 
 
             $this->data['company'] = $company = $request->tenant;
 
@@ -399,7 +399,7 @@ class HrStaffController extends Controller
     public function upload(Request $request)
     {
         try {
-            $company = $request->tenant;
+            $company = $request->tenant;  
 
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {

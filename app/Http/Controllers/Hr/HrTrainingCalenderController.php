@@ -1,0 +1,284 @@
+<?php
+
+namespace App\Http\Controllers\Hr;
+
+use App\Exceptions\PageException;
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Import\ExcelImport;
+use App\Models\Training;
+use App\Models\Trainingcalender;
+use App\User;
+use Carbon\Carbon;
+use App\Models\Role;
+use App\Models\TrainingCalenderStaff;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
+
+class HrTrainingCalenderController extends Controller
+{
+    protected $page_count = 30;
+    protected $data = array();
+    public function __construct()
+    {
+        $this->data['i'] = setRow($this->page_count);
+        $this->data['t'] = setRow($this->page_count);
+        $this->data['pagename'] = 'Training Calendar';
+    }
+
+    /**
+     * Show the application dashboard.
+     *
+     * @param Request $request
+     * @return Renderable
+     * @throws PageException
+     */
+    public function index(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
+                ->with('training', 'calender_staffs.users')
+                ->withCount('training')
+                ->withCount('calender_staffs')
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['training'] = true;
+            $this->data['all_staffs'] = User::where('company_id', $company->id)
+                ->where('role_id', Role::getId('staff'))
+                ->get();
+            // dd($this->data['trainingCalender']); 
+            return view('hr.calender.index')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function modifyview($id)
+    {
+        try {
+
+            return view('hr.calender.index')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function uploadCalender(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'title' => 'required',
+                'start_date' => 'required',
+                'end_date' => 'required',
+                'excel' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+            $company = $request->tenant;
+            $trainC = new Trainingcalender();
+            $trainC->company_id = $company->id;
+            $trainC->title = $request->title;
+            $trainC->start_date = $request->start_date;
+            $trainC->end_date = $request->end_date;
+            $trainC->save();
+
+            if ($request->hasFile('excel')) {
+                if ($request->file('excel')->isValid()) {
+
+                    $rows = Excel::toArray(new ExcelImport(), request()->file('excel'));
+                    if (is_array($rows[0])) {
+                        $i = 0;
+                        $m = 0;
+                        foreach ($rows[0] as $item) {
+                            # code...
+                            if ($i > 0) {
+                                $trainC->id;
+                                $training_title = $item[1];
+                                $training_description = $item[2];
+                                $training_type   = $item[3];
+                                $training_cat = $item[4];
+                                $training_start_date = $item[5];
+                                $training_end_date = $item[6];
+                                $training_start_time = $item[7];
+                                $training_end_time = $item[8];
+                                $training_recurring = $item[9];
+                                $training_frequency = $item[10];
+                                $training_instrutor_name = $item[11];
+                                $material_links = $item[12];
+                                $location = $item[13];
+
+
+
+                                if (isset($training_title) && isset($training_type) && isset($training_start_date)) {
+
+                                    $baseDateSD = Carbon::create(1900, 1, 1)->addDays($training_start_date - 2);
+                                    $formatedSD = $baseDateSD->format('Y-m-d');
+                                    $baseDateED = Carbon::create(1900, 1, 1)->addDays($training_end_date - 2);
+                                    $formatedED = $baseDateED->format('Y-m-d');
+
+                                    $secondsInDay = 86400;
+                                    $timeInSecondsST = $training_start_time * $secondsInDay; // Convert fraction to seconds
+                                    $formattedTimeST = gmdate('H:i:s', $timeInSecondsST);
+
+                                    $timeInSecondsET = $training_end_time * $secondsInDay; // Convert fraction to seconds
+                                    $formattedTimeET = gmdate('H:i:s', $timeInSecondsET);
+
+                                    // dd($formatedSD, $formatedED, $formattedTimeST, $formattedTimeET);
+                                    // Combine date and time to form datetime strings
+                                    $formattedStartDatetime = $formatedSD . ' ' . $formattedTimeST;
+                                    $formattedEndDatetime = $formatedED . ' ' . $formattedTimeET;
+
+                                    // dd($formattedStartDatetime, $formattedEndDatetime);s
+
+                                    $training = new Training();
+                                    $training->trainingcalender_id = $trainC->id;
+                                    $training->title = $training_title;
+                                    $training->description = $training_description;
+                                    $training->type = $training_type;
+                                    $training->category = $training_cat;
+                                    $training->start_date = $formattedStartDatetime;
+                                    $training->end_date = $formattedEndDatetime;
+                                    $training->start_time = $formattedTimeST;
+                                    $training->end_time =  $formattedTimeET;
+                                    $training->recurring = $training_recurring;
+                                    $training->frequency = $training_frequency;
+                                    $training->instructor = $training_instrutor_name;
+                                    $training->extra_material_link = $material_links;
+                                    $training->location = $location;
+                                    $training->save();
+                                }
+                            }
+                            $i++;
+                        }
+
+                        session(['success' => $m . 'Training Calender created successfully!']);
+                        return redirect('hr/training-calender');
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function addCalender(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'title' => 'required',
+                'start_date' => 'required',
+                'end_date' => 'required',
+                'mode' => 'required',
+                'instructor' => 'required',
+                'calendar_id' => 'required',
+                'material_link' => 'required',
+                'location' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            // dd($request->all());
+            $training = new Training();
+            $training->trainingcalender_id = $request->calendar_id;
+            $training->title = $request->title;
+
+            $training->type = $request->mode;
+
+            $training->start_date = $request->start_date;
+            $training->end_date = $request->end_date;
+
+            $training->instructor = $request->instructor;
+            $training->extra_material_link = $request->material_link;
+            $training->location = $request->location;
+            $training->save();
+
+            session(['success' => 'Training created successfully!']);
+            return redirect('hr/training-calender');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function addStaff(Request $request)
+    {
+
+        try {
+            $validator = Validator::make($request->all(), [
+                'user_id' => 'required',
+                'calendar_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            // dd($request->all());
+            $userIds = $request->user_id;
+            $calendar_id = $request->calendar_id;
+
+            foreach ($userIds as $user_id) {
+                $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
+                    ->where('trainingcalender_id', $calendar_id)
+                    ->first();
+                // dd($is_exist, $user_id);
+                if (is_object($is_exist)) {
+                    continue;
+                }
+
+                $trainingStaff = new TrainingCalenderStaff();
+                $trainingStaff->trainingcalender_id = $calendar_id;
+                $trainingStaff->user_id = $user_id;
+                $trainingStaff->save();
+            }
+
+
+            session(['success' => 'Staff Added to Training Calender successfully!']);
+            return redirect('hr/training-calender');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function deleteStaff(Request $request)
+    {
+
+        try {
+            // dd($request->all());
+            $validator = Validator::make($request->all(), [
+                'staff_train_id' => 'required',
+                'calender_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+
+            DB::table('training_calender_staff')->where('user_id', $request->input('staff_train_id'))->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            session(['success' => 'Staff deleted from Training Calender successfully!']);
+            return "success";
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function deleteTC(Request $request)
+    {
+
+        try {
+            $validator = Validator::make($request->all(), [
+                'calender_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+
+            DB::table('training_calender_staff')->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('trainings')->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('trainingcalenders')->where('id', $request->input('calender_id'))->delete();
+            session(['success' => 'Training Calender Deleted successfully!']);
+            return "success";
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+}
