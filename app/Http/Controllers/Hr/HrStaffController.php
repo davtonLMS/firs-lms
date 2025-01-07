@@ -19,11 +19,16 @@ use App\Jobs\EnableAssignedGroupCourses;
 use App\Jobs\OnboardStaffsToGroup;
 use App\Jobs\SendEmail;
 use App\Models\CompanyActivityLog;
+use App\Models\Course;
+use App\Models\Course_assignment_type;
 use App\Models\Course_company;
 use App\Models\Course_department;
 use App\Models\Course_division;
+use App\Models\Course_duration;
 use App\Models\Course_group;
 use App\Models\Course_subsidiary;
+use App\Models\Course_user;
+use App\Models\CourseMode;
 use App\Models\Department;
 use App\Models\Division;
 use App\Models\Email_notification;
@@ -73,7 +78,7 @@ class HrStaffController extends Controller
      */
     public function index(Request $request)
     {
-        try { 
+        try {
 
             $this->data['company'] = $company = $request->tenant;
 
@@ -399,7 +404,7 @@ class HrStaffController extends Controller
     public function upload(Request $request)
     {
         try {
-            $company = $request->tenant;  
+            $company = $request->tenant;
 
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {
@@ -820,15 +825,23 @@ class HrStaffController extends Controller
                 ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
-
             //add staff to group
             if (isset($_POST) && !empty($_POST)) {
+                // dd($request->input('user_id'));
 
                 $groupStaffJob = new Group_staff_job();
                 $groupStaffJob->company_id = $company->id;
                 $groupStaffJob->group_id = $group_id;
                 $groupStaffJob->users = implode(', ', $request->input('user_id'));
                 $groupStaffJob->save();
+
+                $groupUsers = $request->input('user_id');
+                foreach ($groupUsers as $key => $userid) {
+                    $groupStaff = new Group_staff();
+                    $groupStaff->group_id = $group_id;
+                    $groupStaff->user_id = $userid;
+                    $groupStaff->save();
+                }
 
                 AssignStaffsToGroup::dispatch($groupStaffJob);
 
@@ -894,6 +907,18 @@ class HrStaffController extends Controller
                 ->first();
 
             if (!is_object($is_exist)) {
+
+                //check if duration has been set for course
+                $course_duration = Course_duration::where('company_id', $company->id)
+                    ->where('course_id', $course_id)
+                    ->orderBy('id', 'desc')
+                    ->first();
+
+
+                if (!is_object($course_duration)) {
+                    return redirect('hr/staff')->with('error', 'Please set a duration for this course, before assigning');
+                }
+
                 $course_group = new Course_group();
                 $course_group->company_id = $company->id;
                 $course_group->group_id = $group_id;
@@ -901,6 +926,49 @@ class HrStaffController extends Controller
                 $course_group->save();
 
                 if ($course_group) {
+
+                    //adding users in the course to course users table
+                    do {
+                        $reference = "cus" . $course_id . time();
+                        $is_exist = Course_user::where('reference', $reference)->first();
+                    } while (!is_null($is_exist));
+
+                    $assignedCount = 0;
+                    $group_staff = Group_staff_job::where('company_id', $company->id)
+                    ->where('group_id', $group_id)
+                    ->orderBy('id', 'desc')
+                    ->first();
+
+                    $All_course_user =  explode(', ', $group_staff->users);
+
+                    foreach ($All_course_user as $user_id) {
+                        $course = Course::find($course_id);
+                        $is_exist = Course_user::where('user_id', $user_id)
+                            ->where('course_id', $course_id)
+                            ->where('company_id', $company->id)
+                            ->whereNull('visible')
+                            ->first();
+        
+                        if (is_object($is_exist)) {
+                            continue;
+                        }
+        
+                        $staff = User::find($user_id);
+        
+                        $course_user = new Course_user();
+                        $course_user->user_id = $user_id;
+                        $course_user->course_id = $course_id;
+                        $course_user->reference = $reference;
+                        $course_user->assigned_date = date('Y-m-d H:i:s');
+                        $course_user->status_id = Status::getId('not-started');
+                        $course_user->company_id = $company->id;
+                        $course_user->course_duration_id = $course_duration->id;
+                        $course_user->course_mode_id = CourseMode::getId('assigned');
+                        $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                        $course_user->department_id = $staff->department_id;
+                        $course_user->save();
+                      
+                    }
 
                     //add to  company activity log
                     $company_log = new CompanyActivityLog();
