@@ -829,21 +829,98 @@ class HrStaffController extends Controller
             if (isset($_POST) && !empty($_POST)) {
                 // dd($request->input('user_id'));
 
-                $groupStaffJob = new Group_staff_job();
-                $groupStaffJob->company_id = $company->id;
-                $groupStaffJob->group_id = $group_id;
-                $groupStaffJob->users = implode(', ', $request->input('user_id'));
-                $groupStaffJob->save();
+                $getStaffJob = Group_staff_job::where('company_id', $company->id)->where('group_id', $group_id)->first();
 
-                $groupUsers = $request->input('user_id');
-                foreach ($groupUsers as $key => $userid) {
-                    $groupStaff = new Group_staff();
-                    $groupStaff->group_id = $group_id;
-                    $groupStaff->user_id = $userid;
-                    $groupStaff->save();
+                if (is_object($getStaffJob)) {
+
+                    $existingUsers = explode(', ', $getStaffJob->users);
+                    $newUserIds = $request->input('user_id');
+                    if (!is_array($newUserIds)) {
+                        $newUserIds = [$newUserIds];
+                    }
+                    $updatedUsers = array_unique(array_merge($existingUsers, $newUserIds));
+                    $getStaffJob->users = implode(', ', $updatedUsers);
+
+                    $getStaffJob->save();
+
+                    // Adding new users to the existing courses 
+
+                    $courseIds = Course_group::where('group_id', $group_id)->pluck('course_id')->toArray();
+                    foreach ($courseIds as $course_id) {
+                        //check if duration has been set for course
+                        $course_duration = Course_duration::where('company_id', $company->id)
+                            ->where('course_id', $course_id)
+                            ->orderBy('id', 'desc')
+                            ->first();
+
+
+                        if (!is_object($course_duration)) {
+                            return redirect('hr/staff')->with('error', 'Please set a duration for this course, before assigning');
+                        }
+
+                        do {
+                            $reference = "cus" . $course_id . time();
+                            $is_exist = Course_user::where('reference', $reference)->first();
+                        } while (!is_null($is_exist));
+
+
+                        foreach ($newUserIds as $user_id) {
+                            $course = Course::find($course_id);
+                            $is_exist = Course_user::where('user_id', $user_id)
+                                ->where('course_id', $course_id)
+                                ->where('company_id', $company->id)
+                                ->whereNull('visible')
+                                ->first();
+
+                            if (is_object($is_exist)) {
+                                continue;
+                            }
+
+                            $staff = User::find($user_id);
+
+                            $course_user = new Course_user();
+                            $course_user->user_id = $user_id;
+                            $course_user->course_id = $course_id;
+                            $course_user->reference = $reference;
+                            $course_user->assigned_date = date('Y-m-d H:i:s');
+                            $course_user->status_id = Status::getId('not-started');
+                            $course_user->company_id = $company->id;
+                            $course_user->course_duration_id = $course_duration->id;
+                            $course_user->course_mode_id = CourseMode::getId('assigned');
+                            $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                            $course_user->department_id = $staff->department_id;
+                            $course_user->save();
+                        }
+                    }
+
+                    $newUniqueUsers = array_diff($newUserIds, $existingUsers);
+                    foreach ($newUniqueUsers as $newUserId) {
+                        $groupStaff = new Group_staff();
+                        $groupStaff->group_id = $group_id;
+                        $groupStaff->user_id = $newUserId;
+                        $groupStaff->save();
+                    }
+                    AssignStaffsToGroup::dispatch($getStaffJob);
+                } else {
+                    $groupStaffJob = new Group_staff_job();
+                    $groupStaffJob->company_id = $company->id;
+                    $groupStaffJob->group_id = $group_id;
+                    $groupStaffJob->users = implode(', ', $request->input('user_id'));
+                    $groupStaffJob->save();
+
+                    $groupUsers = $request->input('user_id');
+                    foreach ($groupUsers as $key => $userid) {
+                        $groupStaff = new Group_staff();
+                        $groupStaff->group_id = $group_id;
+                        $groupStaff->user_id = $userid;
+                        $groupStaff->save();
+                    }
+                    AssignStaffsToGroup::dispatch($groupStaffJob);
                 }
 
-                AssignStaffsToGroup::dispatch($groupStaffJob);
+
+
+
 
                 return back()->with('success', 'Staff added to group');
             }
@@ -935,9 +1012,9 @@ class HrStaffController extends Controller
 
                     $assignedCount = 0;
                     $group_staff = Group_staff_job::where('company_id', $company->id)
-                    ->where('group_id', $group_id)
-                    ->orderBy('id', 'desc')
-                    ->first();
+                        ->where('group_id', $group_id)
+                        ->orderBy('id', 'desc')
+                        ->first();
 
                     $All_course_user =  explode(', ', $group_staff->users);
 
@@ -948,13 +1025,13 @@ class HrStaffController extends Controller
                             ->where('company_id', $company->id)
                             ->whereNull('visible')
                             ->first();
-        
+
                         if (is_object($is_exist)) {
                             continue;
                         }
-        
+
                         $staff = User::find($user_id);
-        
+
                         $course_user = new Course_user();
                         $course_user->user_id = $user_id;
                         $course_user->course_id = $course_id;
@@ -967,7 +1044,6 @@ class HrStaffController extends Controller
                         $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
                         $course_user->department_id = $staff->department_id;
                         $course_user->save();
-                      
                     }
 
                     //add to  company activity log
