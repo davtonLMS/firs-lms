@@ -99,7 +99,7 @@ class SfCourseController extends Controller
                 ->with('learningPath', 'learningDuration')
                 ->get();
 
-            // dd($this->data['assigned_paths']);
+      
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
@@ -113,9 +113,10 @@ class SfCourseController extends Controller
                 ->where('status_id', '!=', $completedID)
                 ->where('status_id', '!=', $inProgressID)
                 ->orderBy('id', 'desc')
-                ->whereNull('visible')
+                ->whereNull('visible') 
                 ->get();
 
+            // dd($this->data['assigned_paths']);
 
             $this->data['user_requested_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
                 ->with(['course', 'duration'])
