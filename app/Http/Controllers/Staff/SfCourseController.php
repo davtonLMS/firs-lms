@@ -1516,7 +1516,7 @@ class SfCourseController extends Controller
         }
 
         if ($attachedQuizCount == 0 && $allQuiz == 0) {
-            $averageScore = 0;
+            $averageScore = $course->passmark;
             $courseStatusID = Status::getId('completed');
         }
 

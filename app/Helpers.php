@@ -880,7 +880,7 @@ if(!function_exists('updateScormQuizResultToCourse')) {
 
         //check
         $course_user->passmark = $course_user->course->passmark;
-        $course_user->score = $quizResult->percent;;
+        $course_user->score = $quizResult->percent;
         $course_user->save();
 
 
@@ -933,7 +933,7 @@ if(!function_exists('saveQuizResultToCourse')) {
         }
 
         if ($allQuiz == 0) {
-            $averageScore = 0;
+            $averageScore = $course_user->course->passmark;
             $courseStatusID = Status::getId('completed');
         }
 
@@ -993,7 +993,7 @@ if(!function_exists('saveQuizResultToCourseTest')) {
         }
 
         if ($attachedQuizCount == 0 && $allQuiz == 0) {
-            $averageScore = 0;
+            $averageScore = $course_user->course->passmark;
             $courseStatusID = Status::getId('completed');
         }
 
