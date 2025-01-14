@@ -308,8 +308,8 @@
                 <button disabled="disabled" class="button-red-2">Audit</button>
                 <button disabled="disabled" class="button-red">Compliance</button>
                 <button disabled="disabled" class="button-red-2">VAT</button>
-                <button disabled="disabled" class="button-red">Customs duty</button>
-                <button disabled="disabled" class="button-red-2">Levy</button>
+{{--                <button disabled="disabled" class="button-red">Customs duty</button>--}}
+{{--                <button disabled="disabled" class="button-red-2">Levy</button>--}}
                 <button disabled="disabled" class="button-red">Tax return</button>
                 <button disabled="disabled" class="button-red-2">Credit</button>
                 <button disabled="disabled" class="button-red">Taxpayer</button>
@@ -389,7 +389,7 @@
         }
         slides[slideIndex - 1].style.display = "block";
         dots[slideIndex - 1].className += " active";
-        setTimeout(showSlides, 2000); // Change image every 2 seconds
+        setTimeout(showSlides, 4000); // Change image every 2 seconds
     }
 </script>
 </body>
