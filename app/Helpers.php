@@ -676,7 +676,7 @@ if(!function_exists('updateMarkScormCourse')) {
         if ($totalScored > 0) {
             $percentScore = ($totalScored * 100) / $totalObtainable;
         } else {
-            $percentScore = 0;
+            $percentScore = $course_user->course->passmark;
         }
 
         $quizResult = Quiz_result::where('company_id',$course_user->company_id)
@@ -933,7 +933,7 @@ if(!function_exists('saveQuizResultToCourse')) {
         }
 
         if ($allQuiz == 0) {
-            $averageScore = $course_user->course->passmark;
+            $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
 
@@ -993,7 +993,7 @@ if(!function_exists('saveQuizResultToCourseTest')) {
         }
 
         if ($attachedQuizCount == 0 && $allQuiz == 0) {
-            $averageScore = $course_user->course->passmark;
+            $averageScore = 0;
             $courseStatusID = Status::getId('completed');
         }
 
