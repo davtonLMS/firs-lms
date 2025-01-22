@@ -84,7 +84,7 @@
                                                     <i class="fa fa-caret-down"></i>
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="dropdown-item font-12" href="{{ url('delete/learning_path_staff/' . $staff->id) }}" onclick="return confirm('Are you sure')">Delete </a>
+                                                    <a class="dropdown-item font-12" href="{{ url('delete/learning_path_staff/' . $staff->id) }}" onclick="return confirm('Are you sure')">Delete</a>
                                                 </div>
                                             </td>
                                         </tr>
