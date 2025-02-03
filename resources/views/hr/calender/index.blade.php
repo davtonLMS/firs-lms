@@ -40,7 +40,7 @@ $today = now()->format('Y-m-d');
                                 <table id="users" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">
                                     <thead class="border-top--0">
                                         <tr>
-                                           
+
                                             <th class="text-dark text-center">#</th>
                                             <th class="text-dark">Calender Title</th>
                                             <th class="text-dark select-filter">No of Courses </th>
@@ -57,7 +57,7 @@ $today = now()->format('Y-m-d');
                                         $endDate = Carbon::parse($calender->end_date)->format('d, M Y');
                                         @endphp
                                         <tr>
-                                         
+
                                             <td class="">{{ $i }}</td>
                                             <td class="">{{ $calender->title }}</td>
                                             <td class="">{{ $calender->training_count}}</td>
@@ -75,7 +75,7 @@ $today = now()->format('Y-m-d');
                                                     <a class="dropdown-item font-12 text-danger DeleteTC" data-id="{{ $calender->id }}">Delete </a>
 
                                                 </div>
-                                         
+
                                             </td>
                                         </tr>
                                         <?php $i++; ?>
@@ -145,11 +145,11 @@ $today = now()->format('Y-m-d');
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="">Start Date</label>
-                                    <input type="date" required="required" name="start_date" id="start_date" min="{{ $today }}"  class="form-control rounded-0" placeholder="Select Start Date">
+                                    <input type="date" required="required" name="start_date" id="start_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="date" required="required" name="end_date" id="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="date" required="required" name="end_date" id="end_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 
@@ -167,8 +167,8 @@ $today = now()->format('Y-m-d');
     </div>
 </div>
 
-<!-- Modify Calender Modal  -->
-<div class="modal fade modal-xl" id="modify-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+<!-- Display Calender Modal  -->
+<div class="modal fade" id="modify-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-new " role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -303,7 +303,7 @@ $today = now()->format('Y-m-d');
                 </button>
             </div>
             <div class="modal-body">
-                <form  action="{{ url('hr/add-training-calender') }}" method="post" enctype="multipart/form-data">
+                <form action="{{ url('hr/add-training-calender') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="text-center mt-3">
                         <img src="{{ asset('hr/img/training-calender.svg') }}" alt="multiple staff upload" class="img-fluid">
@@ -357,7 +357,7 @@ $today = now()->format('Y-m-d');
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="datetime-local" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="datetime-local" required="required" name="end_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 
@@ -388,7 +388,7 @@ $today = now()->format('Y-m-d');
                 </button>
             </div>
             <div class="modal-body">
-                <form  action="{{ url('hr/add-training-calender') }}" method="post" enctype="multipart/form-data">
+                <form action="{{ url('hr/add-training-calender') }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="text-center mt-3">
                         <img src="{{ asset('hr/img/training-calender.svg') }}" alt="multiple staff upload" class="img-fluid">
@@ -442,7 +442,7 @@ $today = now()->format('Y-m-d');
                                 </div>
                                 <div class="col-md-6">
                                     <label for="">End Date</label>
-                                    <input type="date" required="required" name="end_date" min="{{ $today }}"class="form-control rounded-0" placeholder="Select End Date">
+                                    <input type="date" required="required" name="end_date" min="{{ $today }}" class="form-control rounded-0" placeholder="Select End Date">
                                 </div>
                             </div>
 
@@ -474,59 +474,90 @@ $today = now()->format('Y-m-d');
                 </button>
             </div>
             <div class="modal-body">
-                <form action="{{ url('hr/add-staff-calender') }}" method="post" enctype="multipart/form-data">
-                    @csrf
-                    <div class="text-center mt-3">
+                <div class="">
+                    <div class="text-center m-3">
                         <img src="{{ asset('hr/img/staffstc.svg') }}" alt="multiple staff upload" class="img-fluid">
                     </div>
+                </div>
+                <div class="col-lg-12">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <nav class="nav-chaningBg">
+                                <div class="nav nav-fill" id="nav-tab" role="tablist">
+                                    <a class="nav-dash nav-item nav-link active  weight-semi-bold" id="nav-home-tab" data-toggle="tab" href="#nav-single-staff" role="tab" aria-controls="nav-single-staff" aria-selected="true" style="border-radius:10px">Add a single staff</a>
 
-                    <div class="form-group row mt-4">
-                        <!-- <div class="col-lg-12 mx-auto col-4 my-2">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="First Name">
+                                    <a class="nav-item nav-link weight-semi-bold" id="nav-other-tab" data-toggle="tab" href="#nav-category" role="tab" aria-controls="nav-category" aria-selected="false" style="border-radius:10px">Add Staff by Category</a>
                                 </div>
-                                <div class="col-md-6">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Last Name">
-                                </div>
-
-                            </div>
-
+                            </nav>
                         </div>
-                        <div class="col-lg-12 mx-auto col-4 my-2">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <input type="text" required="required" name="" class="form-control rounded-0" placeholder="Email Address">
-                                </div>
-                                <div class="col-md-6">
-                                    <select name="gid" class="custom-select font-18 w-100">
-                                        <option value="">Select Gender</option>
-                                        <option value="male">Male</option>
-                                        <option value="female">Female</option>
-                                    </select>
-                                </div>
 
-                            </div>
+                    </div>
+                </div>
 
-                        </div> -->
-                        <div class="form-group col-lg-12"> 
-                                <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
-                                    <option value="">Select Staff</option>
-                                    @foreach($all_staffs as $user)
+                <div class="">
+                    <div class="tab-content my-3" id="nav-tabContent">
+                        <div class="tab-pane fade show active px-3" id="nav-single-staff" role="tabpanel" aria-labelledby="nav-single-staff-tab">
+                            <form action="{{ url('hr/add-staff-calender') }}" method="post" enctype="multipart/form-data">
+                                @csrf
+
+
+                                <div class="form-group row mt-4">
+                                    <div class="form-group col-lg-12">
+                                        <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
+                                            <option value="">Select Staff</option>
+                                            @foreach($all_staffs as $user)
                                             <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} {{ $user->staffid }}</option>
-                                    @endforeach
-                                </select>
+                                            @endforeach
+                                        </select>
 
-                                <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">
+                                        <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">
+                                    </div>
+                                </div>
+
+                                <div class="row mt-5">
+                                    <div class="col-lg-12 ml-auto mx-0">
+                                        <button type="submit" class="btn btn-success btn-block">Add Staff to Training Calendar</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="tab-pane fade  px-3" id="nav-category" role="tabpanel" aria-labelledby="nav-category-tab">
+                            <div class="">
+                                <form action="{{ url('hr/add-staff-calender') }}" method="post" enctype="multipart/form-data">
+                                    @csrf
+
+                                    <div class="form-group row mt-4">
+                                        <div class="form-group col-lg-12">
+                                            <div class="row">
+                                                <div class="col-lg-4">
+                                                    <span>Category</span>
+                                                    <input type="checkbox" id="select-tick"  class="">
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <span>Subsidiary</span>
+                                                    <input type="checkbox" id="select-tick"  class="">
+                                                </div>
+                                                <div class="col-lg-4">
+                                                    <span>Division</span>
+                                                    <input type="checkbox" id="select-tick"  class="">
+                                                </div>
+                                               
+                                            </div>
+
+                                            <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">
+                                        </div>
+                                    </div>
+
+                                    <div class="row mt-5">
+                                        <div class="col-lg-12 ml-auto mx-0">
+                                            <button type="submit" class="btn btn-success btn-block">Add Staff to Training Calendar</button>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
-                    </div>
-
-                    <div class="row mt-5">
-                        <div class="col-lg-12 ml-auto mx-0">
-                            <button type="submit" class="btn btn-success btn-block">Add Staff to Training Calendar</button>
                         </div>
                     </div>
-                </form>
+                </div>
             </div>
         </div>
     </div>

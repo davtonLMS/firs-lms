@@ -45,7 +45,7 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->paginate(20);
 
-            $this->data['training'] = true;
+            $this->data['training'] = true; 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
                 ->get();

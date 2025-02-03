@@ -28,7 +28,6 @@ class SfTrainingCalenderController extends Controller
             $user_id = Auth::id();
 
             $this->data['company'] = $request->tenant;
-            // $inprogress_status_id = Status::getId('in-progress');
             $this->data['colors'] = $colors = [
                 ['bg' => '#FF9F2D', 'text' => '#FFFFFF'],
                 ['bg' => '#FFFFFF', 'text' => '#00ba34'],
@@ -36,31 +35,30 @@ class SfTrainingCalenderController extends Controller
                 ['bg' => '#FF961B1A', 'text' => '#FF9F2D'],
                 ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
             ];
-
+            
             $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
-
+            
             $events = [];
-    
-
+            $colorIndex = 0; // Initialize a color index
+            
             foreach ($trainingStaff as $training) {
-                $color = $colors[array_rand($colors)];
-                foreach ($training->trainingCalender->training as $train){
-                    // dd($train);
+                foreach ($training->trainingCalender->training as $train) {
+                    $color = $colors[$colorIndex % count($colors)]; // Cycle through the colors array
                     $events[] = [
                         'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
                         'start' => $train->start_date,
+                        'end' => $train->end_date, // Add the end date here
                         'backgroundColor' => $color['bg'],
                         'textColor' => $color['text'],
                         'borderColor' => $color['bg'],
-    
+                        'description' => $train->description,
                     ];
-
+                    $colorIndex++; // Increment the color index
                 }
-            
             }
-
-            // dd($events);
+            
             $this->data['events'] = $events;
+            // dd( $this->data['events']);
             $this->data['today'] = $today = now()->startOfDay();
 
             $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
@@ -104,31 +102,30 @@ class SfTrainingCalenderController extends Controller
                 ['bg' => '#FF961B1A', 'text' => '#FF9F2D'],
                 ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
             ];
-
+            
             $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
-
+            
             $events = [];
-    
-
+            $colorIndex = 0; // Initialize a color index
+            
             foreach ($trainingStaff as $training) {
-                $color = $colors[array_rand($colors)];
-                foreach ($training->trainingCalender->training as $train){
-                    // dd($train);
+                foreach ($training->trainingCalender->training as $train) {
+                    $color = $colors[$colorIndex % count($colors)]; // Cycle through the colors array
                     $events[] = [
                         'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
                         'start' => $train->start_date,
+                        'end' => $train->end_date, // Add the end date here
                         'backgroundColor' => $color['bg'],
                         'textColor' => $color['text'],
                         'borderColor' => $color['bg'],
-    
+                        'description' => $train->description,
                     ];
-
+                    $colorIndex++; // Increment the color index
                 }
-            
             }
-
-            // dd($events);
+            
             $this->data['events'] = $events;
+            dd( $this->data['events']);
             $this->data['today'] = $today = now()->startOfDay();
             $this->data['tomorrow'] = $tomorrow = now()->addDay()->startOfDay();
 
