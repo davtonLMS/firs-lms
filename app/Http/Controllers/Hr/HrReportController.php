@@ -88,7 +88,7 @@ class HrReportController extends Controller
 
             $staffs = $staffRecords->paginate(30);
 
-            $complete_status_id = Status::getId('completed');
+            $complete_status_id = Status::getId('completed'); 
             $incomplete_status_id = Status::getId('uncompleted');
 
             $courseStaffs = array();
@@ -198,13 +198,7 @@ class HrReportController extends Controller
 
             }
 
-        //get overall completion rate and average score
-        $this->data['completion_rate'] = round(Course_user::selectRaw('
-        (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
-    ', [Status::getId('completed')])->value('completion_rate'), 2);
-    
-    
-        $this->data['average_score'] = Course_user::avg('score');
+       
     
 
             return view('hr.report.hr_report')->with($this->data);

@@ -1,7 +1,7 @@
 @extends('layouts.Admin')
 @section('content')
-            <!-- Page Content  -->
-    <div id="content">
+<!-- Page Content  -->
+<div id="content">
 
 
     <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
@@ -36,7 +36,7 @@
                         <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                         <form id="filters-areae" class="row justify-content-end">
                             <div class="col-md-4 col-sm-6 mb-3">
-                                <input required name="fromDate" class="inputdatepicker w-100 form-control font-13 form-border-default"  type="text" placeholder="From Date:">
+                                <input required name="fromDate" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
                             </div>
                             <div class="col-md-4 col-sm-6 mb-3">
                                 <input required name="toDate" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
@@ -155,6 +155,24 @@
                                     </p>
                                 </div>
                             </div>
+                            <div class="col-lg-6 col-md-6 my-2">
+                                <div class="report-card py-3 h-100">
+                                    <h6 class="mb-2 font-18">Course completion rate</h6>
+                                    <h1 class="font-weight-900 font-60 text_primary">{{ $completion_rate }}%</h1>
+                                    <p class="font-12 text-dim mb-0 font-weight-light">
+                                        The course completion shows the percentage of learners who successfully complete a course out of those who started it. It provides insights into learner engagement, course effectiveness, and content accessibility.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 my-2">
+                                <div class="report-card py-3 h-100">
+                                    <h6 class="mb-2 font-18">Average assessment score</h6>
+                                    <h1 class="font-weight-900 font-60 text_primary">{{ $average_score }}</h1>
+                                    <p class="font-12 text-dim mb-0 font-weight-light">
+                                    The "average assessment score" typically represents the mean score obtained by all users who have completed a particular assessment. It is calculated by summing up all individual scores and dividing by the number of participants
+                                    </p>
+                                </div>
+                            </div>
                         </div>
 
                     </div>
@@ -165,11 +183,11 @@
 
                             <div class="row position-relative">
                                 <div class="col-lg-5 position-absolute text-center" style="bottom: -30px;">
-                                    <h6 class="font-weight-600 text_primary" >{{ $mobile_percent }}%</h6>
+                                    <h6 class="font-weight-600 text_primary">{{ $mobile_percent }}%</h6>
                                 </div>
 
                                 <div class="col-lg-5 offset-lg-2 text-center position-absolute" style="bottom: -25px; right: 0">
-                                    <img src="{{ asset('admin/img/phone.png') }}" width="15" alt="Phone" class="img-fluid"/>
+                                    <img src="{{ asset('admin/img/phone.png') }}" width="15" alt="Phone" class="img-fluid" />
                                 </div>
                             </div>
 
@@ -184,10 +202,13 @@
 
 
                             <div class="row mb-2">
-                                <div class="col-lg-5 offset-lg- text-center"><h6 class="font-weight-600 text_primary">
-                                    {{ $desktop_percent }}%</h6></div>
+                                <div class="col-lg-5 offset-lg- text-center">
+                                    <h6 class="font-weight-600 text_primary">
+                                        {{ $desktop_percent }}%
+                                    </h6>
+                                </div>
                                 <div class="col-lg-5 offset-lg-2 text-center">
-                                    <img src="{{ asset('admin/img/pc.png') }}" width="25" alt="Computer" class="img-fluid"/>
+                                    <img src="{{ asset('admin/img/pc.png') }}" width="25" alt="Computer" class="img-fluid" />
                                 </div>
                             </div>
 

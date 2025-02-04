@@ -63,7 +63,7 @@ class ReportController extends Controller
         try {
             $this->data['title'] = 'Manage Reports';
 
-            $this->data['reportpage'] = 'yes';
+            $this->data['reportpage'] = 'yes'; 
 
             if (isset($_GET['fromDate']) && isset($_GET['toDate'])) {
 
@@ -72,6 +72,13 @@ class ReportController extends Controller
                 $this->getReport();
             }
 
+             //get overall completion rate and average score
+        $this->data['completion_rate'] = round(Course_user::selectRaw('
+        (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
+    ', [Status::getId('completed')])->value('completion_rate'), 2);
+    
+    
+        $this->data['average_score'] =round(Course_user::avg('score'), 2);
 
             return view('admin.report.report')->with($this->data);
         } catch (\Exception $e) {
