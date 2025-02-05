@@ -369,24 +369,6 @@
                                                     </p>
                                                 </div>
                                             </div>
-                                            <div class="col-lg-4 col-md-6 my-2">
-                                                <div class="report-card py-3 h-100">
-                                                    <h6 class="mb-2 font-18">Course completion rate</h6>
-                                                    <h1 class="font-weight-900 font-60 text_primary">{{ $completion_rate }}%</h1>
-                                                    <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    The course completion shows the percentage of learners who successfully complete a course out of those who started it. It provides insights into learner engagement, course effectiveness, and content accessibility.
-                                                    </p>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-4 col-md-6 my-2">
-                                                <div class="report-card py-3 h-100">
-                                                    <h6 class="mb-2 font-18">Average assessment score</h6>
-                                                    <h1 class="font-weight-900 font-60 text_primary">{{ $average_score }}</h1>
-                                                    <p class="font-12 text-dim mb-0 font-weight-light">
-                                                    The "average assessment score" typically represents the mean score obtained by all users who have completed a particular assessment. It is calculated by summing up all individual scores and dividing by the number of participants
-                                                    </p>
-                                                </div>
-                                            </div>
                                         </div>
 
                                     </div>
