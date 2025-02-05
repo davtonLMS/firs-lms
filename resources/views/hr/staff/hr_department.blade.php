@@ -17,7 +17,7 @@
 
                     <div class="row">
                         <div class="col-lg-12 my-2">
-                            <p class="text-green text-uppercase mb-0">Department</p>
+                            <p class="text-green text-uppercase mb-0">Office</p>
                         </div>
 
                         <div class="col-lg-2 my-2">

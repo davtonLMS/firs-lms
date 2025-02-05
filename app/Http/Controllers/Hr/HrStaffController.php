@@ -414,8 +414,6 @@ class HrStaffController extends Controller
                     $uploadStaff->url = $url;
                     $uploadStaff->save();
 
-
-
                     $gender_male = Gender::where('name', 'Male')->first();
                     $gender_female = Gender::where('name', 'Female')->first();
 
@@ -424,13 +422,24 @@ class HrStaffController extends Controller
                     $today = date('Y-m-d');
                     $mail_template = Emailcontent::getContent('welcome-staff');
 
+                    // $rows = Excel::toArray(new ExcelImport(), $request->file('excel'));
                     $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
+
+
                     if (is_array($rows[0])) {
                         $i = 0;
                         $m = 0;
+                        // Get the header row (assuming it's the first row)
+                        $header = $rows[0][0];
+                        $lastColumnHeader = isset($header[9]) ? strtolower(trim($header[9])) : '';
+
+                        // dd($header, $lastColumnHeader);
                         foreach ($rows[0] as $item) {
                             # code...
                             if ($i > 0) {
+
+                                $subsidiaryName = '';
+                                $jobTitle = '';
 
                                 $firstname = isset($item[0]) ? $item[0] : '';
                                 $lastname = isset($item[1]) ? $item[1] : '';
@@ -441,7 +450,15 @@ class HrStaffController extends Controller
                                 $gender_name = isset($item[6]) ? $item[6] : '';
                                 $departmentName = isset($item[7]) ? $item[7] : '';
                                 $divisionName = isset($item[8]) ? $item[8] : '';
-                                $subsidiaryName = isset($item[9]) ? $item[9] : '';
+                                // $subsidiaryName = isset($item[9]) ? $item[9] : '';
+
+                                if ($lastColumnHeader === 'subsidiary') {
+                                    $subsidiaryName = isset($item[9]) ? $item[9] : '';
+                                    // Process subsidiary as needed...
+                                } else {
+                                    $jobTitle = isset($item[9]) ? $item[9] : '';
+                                    // Process job title as needed...
+                                }
 
                                 $departmentSlug = Str::slug($departmentName);
 
@@ -517,6 +534,7 @@ class HrStaffController extends Controller
                                         $user->role_id = $staff_role_id;
                                         $user->email_verified_at = $today;
                                         $user->status_id = $active_status_id;
+                                        $user->job_title = $jobTitle ?? null;
                                         $user->password = Hash::make($password);
                                         $user->save();
 
@@ -544,7 +562,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-//                                        SendEmail::dispatch($mail);
+                                        //                                        SendEmail::dispatch($mail);
 
                                         $m++;
                                     }

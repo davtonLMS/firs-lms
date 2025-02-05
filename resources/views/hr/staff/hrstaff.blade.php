@@ -106,7 +106,7 @@
                                             <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" >
                                                 <i class="fa fa-file-code mr-1"></i> Export Table
                                             </a>
-                                            <thead class="border-top--0">
+                                            <thead class="border-top--0"> 
                                             <tr >
                                                 <th class="text-dark text-center selectAll">
                                                     <input type="checkbox" name="selectAll" />
@@ -115,7 +115,8 @@
                                                 <th class="text-dark">Full Name</th>
                                                 <th class="text-dark">Email</th>
                                                 <th class="text-dark select-filter">Gender</th>
-                                                <th class="text-dark select-filter">Department</th>
+                                                <th class="text-dark select-filter">Job Title</th>
+                                                <th class="text-dark select-filter">Office</th>
                                                 <th class="text-dark">Registered On</th>
                                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                                             </tr>
@@ -133,6 +134,11 @@
                                                     @if(is_object($sta->gender))
                                                         {{ $sta->gender->name }}
                                                     @endif
+                                                </td>
+                                                <td class="text-dark ">
+                                                    
+                                                        {{ $sta->job_title }}
+                                               
                                                 </td>
                                                 <td class="text-dark">
                                                     @if(is_object($sta->department))
@@ -405,7 +411,7 @@
                         <div class="text-center mt-3">
                             <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >
                             <p class="font-13 text-dark mt-3">
-                                <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" download="download" class="text-green">Download</a> and Upload edited xlsx file here to upload staffs</p>
+                                <a href="{{ asset('template/firs_onnboarding_template.xlsx') }}" download="download" class="text-green">Download</a> and Upload edited xlsx file here to upload staffs</p>
                         </div>
 
                         <div class="custom-file my-2">
