@@ -125,7 +125,7 @@ class SfTrainingCalenderController extends Controller
             }
             
             $this->data['events'] = $events;
-            dd( $this->data['events']);
+            // dd( $this->data['events']);
             $this->data['today'] = $today = now()->startOfDay();
             $this->data['tomorrow'] = $tomorrow = now()->addDay()->startOfDay();
 
