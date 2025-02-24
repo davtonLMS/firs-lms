@@ -459,9 +459,9 @@
                     <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="text-center mt-3">
-                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >
+                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" > 
                             <p class="font-13 text-dark mt-3">
-                                <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff</p>
+                                <a href="{{ asset('template/firs_onnboarding_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff</p>
                         </div>
 
                         <div class="form-group row mt-4">
