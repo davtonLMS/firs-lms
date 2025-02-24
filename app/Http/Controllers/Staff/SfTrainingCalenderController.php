@@ -29,11 +29,18 @@ class SfTrainingCalenderController extends Controller
 
             $this->data['company'] = $request->tenant;
             $this->data['colors'] = $colors = [
-                ['bg' => '#FF9F2D', 'text' => '#FFFFFF'],
-                ['bg' => '#FFFFFF', 'text' => '#00ba34'],
-                ['bg' => '#E8E8E8', 'text' => '#585757'],
-                ['bg' => '#FF961B1A', 'text' => '#FF9F2D'],
-                ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
+                ['bg' => '#e3e3e3', 'text' => '#b42f1e'],
+                ['bg' => '#e3e3e3', 'text' => '#F44336'],
+                ['bg' => '#e3e3e3', 'text' => '#FF8000'],
+                ['bg' => '#e3e3e3', 'text' => '#8000FF'],
+                ['bg' => '#e3e3e3', 'text' => '#0000FF'],
+                ['bg' => '#e3e3e3', 'text' => '#4424D6'],
+                ['bg' => '#e3e3e3', 'text' => '#0247FE'],
+                ['bg' => '#e3e3e3', 'text' => '#347C98'],
+                ['bg' => '#e3e3e3', 'text' => '#C21460'],
+                ['bg' => '#e3e3e3', 'text' => '#0000FF'],
+   
+              
             ];
 
             $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
@@ -80,7 +87,7 @@ class SfTrainingCalenderController extends Controller
             // dd($eventsDisplay);
 
 
-            return view('staff.training.training_calendar')->with($this->data);
+            return view('staff.training.training_calendar')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -96,11 +103,16 @@ class SfTrainingCalenderController extends Controller
             $this->data['company'] = $request->tenant;
             // $inprogress_status_id = Status::getId('in-progress');
             $this->data['colors'] = $colors = [
-                ['bg' => '#FF9F2D', 'text' => '#FFFFFF'],
-                ['bg' => '#FFFFFF', 'text' => '#00ba34'],
-                ['bg' => '#E8E8E8', 'text' => '#585757'],
-                ['bg' => '#FF961B1A', 'text' => '#FF9F2D'],
-                ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
+                ['bg' => '#e3e3e3', 'text' => '#b42f1e'],
+                ['bg' => '#e3e3e3', 'text' => '#F44336'],
+                ['bg' => '#e3e3e3', 'text' => '#FF8000'],
+                ['bg' => '#e3e3e3', 'text' => '#8000FF'],
+                ['bg' => '#e3e3e3', 'text' => '#0000FF'],
+                ['bg' => '#e3e3e3', 'text' => '#4424D6'],
+                ['bg' => '#e3e3e3', 'text' => '#0247FE'],
+                ['bg' => '#e3e3e3', 'text' => '#347C98'],
+                ['bg' => '#e3e3e3', 'text' => '#C21460'],
+                ['bg' => '#e3e3e3', 'text' => '#0000FF'],
             ];
 
             $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();

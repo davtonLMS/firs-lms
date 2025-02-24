@@ -9,7 +9,7 @@
         font-size: 0.7rem;
         font-weight: bold;
         margin-bottom: 10px;
-        text-transform: uppercase;
+        text-transform: uppercase; 
         color: #fff;
     }
 
@@ -68,7 +68,7 @@
     <div class="row ">
         <div class="col-md-3 training-bg">
             <div class="">
-                <h4 class="text-success my-3 text-center weight-semi-bold text-uppercase ">{{$company->name}} Training Calendar</h4>
+                <h4 class="text-white my-3 text-center weight-bold text-uppercase ">{{$company->name}} Training Calendar</h4>
                 <h6 class="text-white my-3  text-center">{{ now()->format('F Y') }} </h6>
             </div>
             <div class="">

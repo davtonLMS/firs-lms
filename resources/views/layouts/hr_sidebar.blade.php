@@ -25,7 +25,7 @@
 
         <li class="<?php echo setActivePage($pagename,'subsidiary'); ?>">
             <a href="{{ url('hr/subsidiary') }}">
-                <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="subsidiary" class="mb-1 mr-3 img-fluid" width="15" /> Subsidiary
+                <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="subsidiary" class="mb-1 mr-3 img-fluid" width="15" /> Job Title 
             </a>
         </li>
 
