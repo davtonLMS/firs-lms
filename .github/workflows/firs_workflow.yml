@@ -13,7 +13,12 @@ jobs:
         uses: actions/checkout@v3
 
       - name: Install OpenVPN
-        run: sudo apt-get install -y openvpn3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gnupg2 lsb-release
+          curl -fsSL https://packages.openvpn.net/packages-repo.gpg | sudo tee /etc/apt/trusted.gpg.d/openvpn.asc
+          echo "deb http://packages.openvpn.net/openvpn3/debian $(lsb_release -c | awk '{print $2}') main" | sudo tee /etc/apt/sources.list.d/openvpn-packages.list
+          sudo apt-get update
 
       - name: Setup VPN
         run: |

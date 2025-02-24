@@ -72,6 +72,13 @@ class ReportController extends Controller
                 $this->getReport();
             }
 
+            //get overall completion rate and average score
+            //         $this->data['completion_rate'] = round(Course_user::selectRaw('
+            //     (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
+            // ', [Status::getId('completed')])->value('completion_rate'), 2);
+
+
+            //         $this->data['average_score'] = round(Course_user::avg('score'), 2);
 
             return view('admin.report.report')->with($this->data);
         } catch (\Exception $e) {
@@ -182,8 +189,8 @@ class ReportController extends Controller
         $this->data['companies_count'] = Company::count();
         // $this->data['active_companies_count'] = Company::where('status_id', $active_id)->count();
         $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$firstDay, $lastDay])
-        ->distinct('company_id')
-        ->count('company_id');
+            ->distinct('company_id')
+            ->count('company_id');
 
         //hours spent on learning in the past one week
         $learning_hours = DB::table('course_tracker')
@@ -227,6 +234,16 @@ class ReportController extends Controller
             $this->data['mobile_percent'] = number_format(($mobile_device_total * 100) / $device_total, 2);
             $this->data['desktop_percent'] = number_format(($desktop_device_total * 100) / $device_total, 2);
         }
+
+
+        //get overall completion rate and average score
+        $this->data['completion_rate'] = round(Course_user::whereBetween('created_at', [$firstDay, $lastDay])
+            ->selectRaw('
+             (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
+         ', [Status::getId('completed')])->value('completion_rate'), 2);
+
+
+        $this->data['average_score'] = round(Course_user::whereBetween('created_at', [$firstDay, $lastDay])->avg('score'), 2);
     }
 
     protected function getFilteredReport($getData)
@@ -271,7 +288,7 @@ class ReportController extends Controller
         // $this->data['active_companies_count'] = Company::where('status_id', $active_id)
         //     ->whereBetween('created_at', [$fromDate, $toDate])
         //     ->count();
-            $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$fromDate, $toDate])
+        $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$fromDate, $toDate])
             ->distinct('company_id')
             ->count('company_id');
 
@@ -310,6 +327,15 @@ class ReportController extends Controller
             $this->data['mobile_percent'] = number_format(($mobile_device_total * 100) / $device_total, 2);
             $this->data['desktop_percent'] = number_format(($desktop_device_total * 100) / $device_total, 2);
         }
+
+        //get overall completion rate and average score
+        $this->data['completion_rate'] = round(Course_user::whereBetween('created_at', [$fromDate, $toDate])
+            ->selectRaw('
+                (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
+            ', [Status::getId('completed')])->value('completion_rate'), 2);
+
+
+        $this->data['average_score'] = round(Course_user::whereBetween('created_at', [$fromDate, $toDate])->avg('score'), 2);
     }
 
     public function course(Request $request, $course_id)

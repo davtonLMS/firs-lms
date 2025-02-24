@@ -143,7 +143,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e);
+            throw new PageException($e); 
         }
     }
 
@@ -2021,7 +2021,7 @@ class HrCourseController extends Controller
             $staffs = $records->has('user')->get();
 
 
-
+// dd($staffs);
             $courseStaffs = array();
             for ($i = 0; $i < count($staffs); $i++) {
                 $item = $staffs[$i];
@@ -2094,7 +2094,7 @@ class HrCourseController extends Controller
 
             $this->data['course_id'] = $course_id;
             $this->data['completed_status_id'] = Status::getId('completed');
-            $this->data['incomplete_status_id'] = Status::getId('uncompleted');
+            $this->data['incomplete_status_id'] = Status::getId('uncompleted'); 
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
@@ -2865,7 +2865,6 @@ class HrCourseController extends Controller
                 ->with('user')
                 ->paginate($this->page_count);
 
-
             return view('hr.course.hr_learningpath_staff')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -3031,8 +3030,12 @@ class HrCourseController extends Controller
         try {
             $company = $request->tenant;
 
+            $request->validate([
+                'excel' => 'required|file|mimes:xlsx,xls,csv|max:2048',
+            ]);
+        
             if ($request->hasFile('excel')) {
-                if ($request->file('excel')->isValid()) {
+                if ($request->file('excel')->isValid()) { 
 
                     if ($request->getHost() == "lms.fcmb.com") {
                         $url = 'https://lms.fcmb.com';
@@ -3052,7 +3055,7 @@ class HrCourseController extends Controller
 
 
 
-
+// dd($request->file('excel'));
 
                     $gender_male = Gender::where('name', 'Male')->first();
                     $gender_female = Gender::where('name', 'Female')->first();
@@ -3062,7 +3065,7 @@ class HrCourseController extends Controller
                     $today = date('Y-m-d');
                     $mail_template = Emailcontent::getContent('welcome-staff');
 
-                    $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
+                    $rows = Excel::toArray(new ExcelImport(), $request->file('excel'));
                     if (is_array($rows[0])) {
                         $i = 0;
                         $m = 0;
@@ -3082,7 +3085,6 @@ class HrCourseController extends Controller
                                 $subsidiaryName = isset($item[9]) ? $item[9] : '';
 
                                 $departmentSlug = Str::slug($departmentName);
-
                                 if (isset($firstname) && isset($lastname) && isset($email)) {
 
                                     //check if department exist
@@ -3189,7 +3191,7 @@ class HrCourseController extends Controller
 
                                     //add the new user to a learning path
                                     $learning_path = Learning_path::find($learning_path_id);
-                                    $is_exist = Learning_path_staff::whereIn('user_id', $user->id)
+                                    $is_exist = Learning_path_staff::where('user_id', $user->id)
                                         ->where('learning_path_id', $learning_path_id)
                                         ->first();
 

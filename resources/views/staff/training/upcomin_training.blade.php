@@ -53,6 +53,38 @@
         font-size: 0.8rem;
         color: #9fd3c7;
     }
+
+    .bgNotyround {
+        background-color: #F3F3F3;
+        border: 1px solid #000;
+    }
+
+    .day-noty {
+        color: #A7A7A7;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .title-notty {
+        font-family: Poppins;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 21px;
+        text-align: left;
+        text-underline-position: from-font;
+        text-decoration-skip-ink: none;
+        margin: 2px;
+    }
+    .spany-notty{
+        font-family: Poppins;
+font-size: 13px;
+font-weight: 500;
+line-height: 19.5px;
+text-align: left;
+text-underline-position: from-font;
+text-decoration-skip-ink: none;
+
+    }
 </style>
 <!-- Page Content  -->
 <div id="content">
@@ -68,7 +100,7 @@
     <div class="row ">
         <div class="col-md-3 training-bg">
             <div class="">
-                <h4 class="text-success my-3 text-center weight-semi-bold text-uppercase ">ARM Training Calendar</h4>
+                <h4 class="text-success my-3 text-center weight-semi-bold text-uppercase ">{{$company->name}}  Training Calendar</h4>
                 <h6 class="text-white my-3  text-center">{{ now()->format('F Y') }} </h6>
             </div>
             <div class="">
@@ -84,23 +116,30 @@
                         @endif
                     </div>
                     @foreach ($eventsDisplay as $eventd)
-                    @php
-                    $randomColor = $colors[array_rand($colors)];
-                    @endphp
-                    <div class="event">
-                        <div class="event-content">
-                            <div class="event-title">
-                                <div class="event-dot" style="background-color: {{ $randomColor['bg']  }};"></div>
-                                {{ $eventd->training->title }}
-                            </div>
-                            <div class="event-time">{{ \Carbon\Carbon::parse($eventd->training->	start_time)->format('g:i A') }} - {{ \Carbon\Carbon::parse($eventd->training->	end_time)->format('g:i A') }}</div>
-                            @if ($eventd->training->extra_material_link)
-                            <a href="{{$eventd->training->extra_material_link }}" class="event-link" target="_blank">{{ $eventd->training->extra_material_link }}</a>
-                            @endif
-                        </div>
+    @php
+        $randomColor = $colors[array_rand($colors)];
+    @endphp
+    @if($eventd->training) {{-- Ensure training is not null --}}
+        <div class="event">
+            <div class="event-content">
+                <div class="event-title">
+                    <div class="event-dot" style="background-color: {{ $randomColor['bg']  }};"></div>
+                    {{ $eventd->training->title }}
+                </div>
+                <div class="event-time">
+                    {{ \Carbon\Carbon::parse($eventd->training->start_time)->format('g:i A') }} - 
+                    {{ \Carbon\Carbon::parse($eventd->training->end_time)->format('g:i A') }}
+                </div>
+                @if ($eventd->training->extra_material_link)
+                    <a href="{{ $eventd->training->extra_material_link }}" class="event-link" target="_blank">
+                        {{ $eventd->training->extra_material_link }}
+                    </a>
+                @endif
+            </div>
+        </div>
+    @endif
+@endforeach
 
-                    </div>
-                    @endforeach
 
                 </div>
                 @endforeach
@@ -113,13 +152,54 @@
         </div>
     </div>
 
-    <div class="modal fade" id="notification-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -210px; margin-left: -90px;">
-        <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal fade" id="notification-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" data-bs-backdrop="static" style="margin-top: -80px; margin-left: -90px;">
+        <div class="modal-dialog modal-dialog-centered" role="document"> 
             <div class="modal-content">
 
                 <div class="modal-body">
                     <div>
-                        <h6 class="my-3 ">Upcoming Trainings </h6>
+                        @php
+                            $trainCount = 0;
+                        @endphp
+                        <h4 class="my-3 ">Upcoming Trainings </h4>
+                        <div class="bgNotyround p-2 ">
+                            <h6 class="text-success">Notification</h6>
+                        </div>
+                        @foreach ($groupedEvents as $date => $event)
+                            <div class="my-3">
+                                <p class="day-noty">
+                                @if ($date == $today->format('Y-m-d'))
+                                    Today
+                                @elseif ($date == $today->copy()->addDay()->format('Y-m-d'))
+                                    Tomorrow
+                                @else
+                                    {{ \Carbon\Carbon::parse($date)->format('l d/m/Y') }}
+                                @endif
+                                </p>
+                            </div>
+                            @foreach ($eventsDisplay as $eventd)
+                                @php
+                                    $randomColor = $colors[array_rand($colors)];
+                                @endphp
+                                @if($eventd->training)
+                                @php 
+                                    $trainCount++;
+                                @endphp
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <img src="{{ asset('staff/img/nottty.png') }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <p class="title-notty">You have a scheduled training ({{$eventd->training->title}})</p>
+                                        <div class="row">
+                                            <p class="spany-notty col-lg-8"> {{ \Carbon\Carbon::parse($eventd->training->start_date)->format('F d, Y') }}</p>
+                                            <p class="spany-notty col-lg-4">{{ \Carbon\Carbon::parse($eventd->training->start_time)->format('g:i A') }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
+                            @endforeach
+                        @endforeach
                     </div>
                 </div>
             </div>

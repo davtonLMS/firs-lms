@@ -23,12 +23,11 @@ class SfTrainingCalenderController extends Controller
     public function trainingCalender(Request $request)
     {
         try {
-       
+
 
             $user_id = Auth::id();
 
             $this->data['company'] = $request->tenant;
-            // $inprogress_status_id = Status::getId('in-progress');
             $this->data['colors'] = $colors = [
                 ['bg' => '#FF9F2D', 'text' => '#FFFFFF'],
                 ['bg' => '#FFFFFF', 'text' => '#00ba34'],
@@ -40,27 +39,26 @@ class SfTrainingCalenderController extends Controller
             $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
 
             $events = [];
-    
+            $colorIndex = 0; // Initialize a color index
 
             foreach ($trainingStaff as $training) {
-                $color = $colors[array_rand($colors)];
-                foreach ($training->trainingCalender->training as $train){
-                    // dd($train);
+                foreach ($training->trainingCalender->training as $train) {
+                    $color = $colors[$colorIndex % count($colors)]; // Cycle through the colors array
                     $events[] = [
                         'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
                         'start' => $train->start_date,
+                        'end' => $train->end_date, // Add the end date here
                         'backgroundColor' => $color['bg'],
                         'textColor' => $color['text'],
                         'borderColor' => $color['bg'],
-    
+                        'description' => $train->description,
                     ];
-
+                    $colorIndex++; // Increment the color index
                 }
-            
             }
 
-            // dd($events);
             $this->data['events'] = $events;
+            // dd( $this->data['events']);
             $this->data['today'] = $today = now()->startOfDay();
 
             $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
@@ -74,7 +72,7 @@ class SfTrainingCalenderController extends Controller
             $this->data['groupedEvents'] = $eventsDisplay->groupBy(function ($event) {
                 if (!is_null($event->training)) {
                     return Carbon::parse($event->training->start_date)->format('Y-m-d');
-                }else{
+                } else {
                     return [];
                 }
             });
@@ -91,7 +89,7 @@ class SfTrainingCalenderController extends Controller
     public function upcomingtraining(Request $request)
     {
         try {
-       
+
 
             $user_id = Auth::id();
 
@@ -108,46 +106,78 @@ class SfTrainingCalenderController extends Controller
             $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
 
             $events = [];
-    
+            $colorIndex = 0; // Initialize a color index
 
             foreach ($trainingStaff as $training) {
-                $color = $colors[array_rand($colors)];
-                foreach ($training->trainingCalender->training as $train){
-                    // dd($train);
+                foreach ($training->trainingCalender->training as $train) {
+                    $color = $colors[$colorIndex % count($colors)]; // Cycle through the colors array
                     $events[] = [
                         'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
                         'start' => $train->start_date,
+                        'end' => $train->end_date, // Add the end date here
                         'backgroundColor' => $color['bg'],
                         'textColor' => $color['text'],
                         'borderColor' => $color['bg'],
-    
+                        'description' => $train->description,
                     ];
-
+                    $colorIndex++; // Increment the color index
                 }
-            
             }
 
-            // dd($events);
             $this->data['events'] = $events;
+            // dd( $this->data['events']);
             $this->data['today'] = $today = now()->startOfDay();
+            $this->data['tomorrow'] = $tomorrow = now()->addDay()->startOfDay();
+
+            // $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
+            //     ->with(['training' => function ($query) {
+            //         $today = now()->startOfDay();
+            //         $query->whereDate('start_date', '>=', $today);
+            //         $query->orderBy('start_date');
+            //     }])
+            //     ->get();
+
+            // $this->data['groupedEvents'] = $eventsDisplay->groupBy(function ($event) {
+            //     if (!is_null($event->training)) {
+            //         return Carbon::parse($event->training->start_date)->format('Y-m-d');
+            //     } else {
+            //         return [];
+            //     }
+            // });
 
             $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
                 ->with(['training' => function ($query) {
-                    $today = now()->startOfDay();
-                    $query->whereDate('start_date', '>=', $today);
+                    $today = now()->startOfDay(); // Today's date at 00:00:00
+                    $twoWeeksLater = $today->copy()->addDays(14)->endOfDay(); // 14 days ahead at 23:59:59
+
+                    $query->whereBetween('start_date', [$today, $twoWeeksLater]); // Filter within 2 weeks
                     $query->orderBy('start_date');
                 }])
                 ->get();
 
             $this->data['groupedEvents'] = $eventsDisplay->groupBy(function ($event) {
                 if (!is_null($event->training)) {
-                    return Carbon::parse($event->training->start_date)->format('Y-m-d');
-                }else{
+                    return Carbon::parse($event->training->start_date)->format('Y-m-d'); // Group by date
+                } else {
                     return [];
                 }
             });
 
-            // dd($eventsDisplay);
+
+            // dd($eventsDisplay); 
+            // $this->data['nottyDisplay'] = $nottyDisplay = TrainingCalenderStaff::where('user_id', $user_id)
+            //     ->with(['training' => function ($query) use ($today, $tomorrow) {
+            //         $query->whereBetween('start_date', [$today, $tomorrow->endOfDay()]);
+            //         $query->orderBy('start_date');
+            //     }])
+            //     ->get();
+            $this->data['nottyDisplay'] = $nottyDisplay = TrainingCalenderStaff::where('user_id', $user_id)
+                ->with(['training' => function ($query) use ($today) {
+                    $query->whereBetween('start_date', [$today, $today->copy()->addDays(14)->endOfDay()]);
+                    $query->orderBy('start_date');
+                }])
+                ->get();
+            // dd($nottyDisplay);
 
 
             return view('staff.training.upcomin_training')->with($this->data);

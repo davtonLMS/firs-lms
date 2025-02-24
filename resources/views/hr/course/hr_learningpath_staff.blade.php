@@ -61,7 +61,7 @@
                             </div>
 
                             <div class="card--dashboard mt-4 p-3">
-                                <table id="courses" class="data_table table-responsive-xl leaders dataTables_wrapper table table-striped" style="width:100%">
+                                <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
                                     <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>
@@ -75,15 +75,16 @@
                                         @foreach($learning_staffs as $staff)
                                         <tr>
                                             <td class="">{{ $i }}</td>
-                                            <td class="">{{ $staff->user->firstname.' '.$staff->user->lastname }}</td>
-                                            <td class="">{{ $staff->name }}</td>
-                                            <td class="">{{ $staff->user->email }}</td>
+                                            <td class="">{{ ($staff->user->firstname ?? '') . ' ' . ($staff->user->lastname ?? '') }}</td>
+
+                                            <td class="">{{ $staff->name  }}</td>
+                                            <td class="">{{ ($staff->user->email ?? '') }}</td>
                                             <td class="" style="min-width: 100px">
                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                     <i class="fa fa-caret-down"></i>
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                    <a class="dropdown-item font-12" href="{{ url('delete/learning_path_staff/' . $staff->id) }}" onclick="return confirm('Are you sure')">Delete </a>
+                                                    <a class="dropdown-item font-12" href="{{ url('delete/learning_path_staff/' . $staff->id) }}" onclick="return confirm('Are you sure')">Delete</a>
                                                 </div>
                                             </td>
                                         </tr>
@@ -91,6 +92,9 @@
                                         @endforeach
                                     </tbody>
                                 </table>
+                                <div class="d-flex justify-content-center mt-3">
+                                    {{ $learning_staffs->links() }}
+                                </div>
                             </div>
 
                         </div>

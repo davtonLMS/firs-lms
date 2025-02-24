@@ -88,7 +88,7 @@ class HrReportController extends Controller
 
             $staffs = $staffRecords->paginate(30);
 
-            $complete_status_id = Status::getId('completed');
+            $complete_status_id = Status::getId('completed'); 
             $incomplete_status_id = Status::getId('uncompleted');
 
             $courseStaffs = array();
@@ -198,7 +198,8 @@ class HrReportController extends Controller
 
             }
 
-
+       
+    
 
             return view('hr.report.hr_report')->with($this->data);
         } catch (\Exception $e){

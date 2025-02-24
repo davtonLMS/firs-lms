@@ -297,6 +297,11 @@
     <div class=" modal-dialog-new" role="document">
         <div class="modal-content">
             <div class="modal-header">
+                <button class="close pr-3 ml-0" id="back-btn-certy" style="display: none;">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('hr/img/back_button.svg') }}" alt="back modal" />
+                    </span>
+                </button>
                 <h6 class="modal-title text-left mx-auto text-green">ARM TRAINING CLASS “24 Attendees</h6>
 
             </div>
@@ -314,7 +319,7 @@
                                         <th class="text-dark">Email Address</th>
                                         <th class="text-dark">Gender</th>
                                         <th class="text-dark">Certification</th>
-                                   
+
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -325,14 +330,14 @@
                                         <td class="">Tech Team</td>
                                         <td class="">Tech Team</td>
                                         <td class="">Tech Team</td>
-                                     
+
                                     </tr>
                                 </tbody>
 
                             </table>
 
                         </div>
-                        
+
                     </div>
 
 

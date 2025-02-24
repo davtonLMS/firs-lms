@@ -15,13 +15,31 @@ class DeleteController extends Controller
 
     public function index($table, $id)
     {
+        // dd($table, $id, "here");
+
 
         if ($table == 'users')
+        {
+
             $table = 'App\User';
-        else
+        }
+        else{
+
+            if ($table == 'learning_path_staff') {
+                $table = 'App\Models\\' . ucfirst($table);
+                $model = $table::find($id);
+                if ($model) {
+                    $user_id = $model->user_id;
+                    $learning_path_id = $model->learning_path_id;
+                    $Coursetable = 'App\Models\\' . ucfirst('Course_user');
+                    $course_user =  $Coursetable::where('user_id', $user_id)->where('learning_path_id', $learning_path_id)->delete();
+                    
+                    $destroy = $table::destroy($id);
+                }
+                return back();
+            }
             $table = 'App\Models\\' . ucfirst($table);
-
-
+        }
         $model = $table::find($id);
         if ($model) {
             $destroy = $table::destroy($id);
@@ -89,5 +107,18 @@ class DeleteController extends Controller
         session(['success' => 'Record deleted!']);
 
         return back();
+    }
+
+    public static function DeleteCourseUser($table, $id)
+    {
+        $table = 'App\Models\\' . ucfirst($table);
+        $model = $table::find($id);
+        if ($model) {
+            $user_id = $model->user_id;
+            $learning_path_id = $model->learning_path_id;
+            $Coursetable = 'App\Models\\' . ucfirst('Course_user');
+            $course_user =  $Coursetable::where('user_id', $user_id)->where('learning_path_id', $learning_path_id)->delete();
+        }
+       return "deleted";
     }
 }

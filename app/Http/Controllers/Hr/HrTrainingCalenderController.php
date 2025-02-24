@@ -45,7 +45,7 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->paginate(20);
 
-            $this->data['training'] = true;
+            $this->data['training'] = true; 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
                 ->get();
@@ -255,6 +255,27 @@ class HrTrainingCalenderController extends Controller
 
             DB::table('training_calender_staff')->where('user_id', $request->input('staff_train_id'))->where('trainingcalender_id', $request->input('calender_id'))->delete();
             session(['success' => 'Staff deleted from Training Calender successfully!']);
+            return "success";
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function deleteTC(Request $request)
+    {
+
+        try {
+            $validator = Validator::make($request->all(), [
+                'calender_id' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+
+            DB::table('training_calender_staff')->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('trainings')->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('trainingcalenders')->where('id', $request->input('calender_id'))->delete();
+            session(['success' => 'Training Calender Deleted successfully!']);
             return "success";
         } catch (\Exception $e) {
             throw new PageException($e);

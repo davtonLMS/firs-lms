@@ -676,7 +676,7 @@ if(!function_exists('updateMarkScormCourse')) {
         if ($totalScored > 0) {
             $percentScore = ($totalScored * 100) / $totalObtainable;
         } else {
-            $percentScore = 0;
+            $percentScore = $course_user->course->passmark;
         }
 
         $quizResult = Quiz_result::where('company_id',$course_user->company_id)
@@ -880,7 +880,7 @@ if(!function_exists('updateScormQuizResultToCourse')) {
 
         //check
         $course_user->passmark = $course_user->course->passmark;
-        $course_user->score = $quizResult->percent;;
+        $course_user->score = $quizResult->percent;
         $course_user->save();
 
 

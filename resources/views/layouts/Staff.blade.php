@@ -27,6 +27,8 @@
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/custom.css') }}">
 
+<!-- Include Tippy.js CSS and JS -->
+<link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
 
 
     <style>
@@ -124,7 +126,13 @@
 <script src="{{ asset('hr/js/utility.js') }}"></script>
 
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+<!-- Include Popper.js (required for Tippy.js) -->
+<script src="https://unpkg.com/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 
+<!-- Include Tippy.js CSS and JS -->
+<link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
+<script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
+<script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.js"></script>
 @include('layouts.dynamic')
 
 @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")

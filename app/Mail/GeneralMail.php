@@ -39,7 +39,7 @@ class GeneralMail extends Mailable
         } else {
             if(isset($this->data['company'])){
 
-
+//
                 if($this->data['company'] == 'fcmblms'){
                     return $this->view($this->data['template'])
                         ->from('training.academy@fcmb.com')
@@ -47,7 +47,7 @@ class GeneralMail extends Mailable
                         ->with([ 'msg' => $this->data['msg']]);
                 } elseif($this->data['company'] == 'etranzactng') {
                     return $this->view($this->data['template'])
-                        ->from('hr@etranzactng.com')
+                        ->from('etzlms@etranzactng.com')
                         ->subject($this->data['subject'])
                         ->with(['msg' => $this->data['msg']]);
                 } elseif($this->data['company'] == 'learninghub') {
