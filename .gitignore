@@ -13,3 +13,6 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 note.txt
+.DS_Store 
+public/.DS_Store
+.github/workflows/firs_workflow.yml
