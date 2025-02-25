@@ -64,7 +64,7 @@ class SfCourseController extends Controller
      *
      * @return void
      */
-    protected $page_count = 30;
+    protected $page_count = 15;
     protected $data = array();
     public function __construct()
     {
