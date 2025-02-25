@@ -22,6 +22,7 @@ Route::get('get/gender', [DataController::class,'getGender']);
 Route::any('getlms', [DataController::class,'getGender']);
 Route::post('savescormlms', [ScormController::class,'saveLog']);
 Route::post('saveuserscormlog', [ScormController::class,'saveUserScormLog']);
+Route::post('hr/delete-training-calender',  [HrTrainingCalenderController::class, 'deleteTC']);
 
 Route::post('savescormlmstest', [ScormController::class,'saveLogTest']);
 
