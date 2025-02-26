@@ -462,6 +462,33 @@
                 $('#modify-calender-modal').modal('show');
             });
 
+            $('.editCalenderBtn').click(function() {
+
+                $('#start_date_edit').val('');
+                $('#end_date_edit').val('');
+                $('#edit_title').val('');
+                $('#edit_id').val('');
+                var start = $(this).attr("data-start");
+                var end = $(this).attr("data-end");
+                var title = $(this).attr("data-title");
+                var id = $(this).attr("data-id");
+
+                if (start) {
+                    var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#start_date_edit').val(formattedStart);
+                    
+                }
+
+                if (end) {
+                    var formattedEnd = end.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#end_date_edit').val(formattedEnd);
+                }
+                $('#edit_title').val(title);
+                $('#edit_id').val(id);
+
+                $('#edit-calender-modal').modal('show');
+            });
+
 
             $('#modal-staff-list').on('click', '.DeleteStafftrain', function() {
                 console.log("clicked this DeleteStafftrain");
@@ -499,7 +526,7 @@
                         alert('Failed to delete staff. Please try again.');
                     }
                 });
-                
+
 
                 // $.ajaxSetup({
                 //     headers: {
@@ -519,7 +546,7 @@
                 console.log("clicked this DeleteTC");
 
                 // Access the data attribute if needed
-           
+
                 var calId = $(this).data("id");
                 console.log("calender ID for deletion:", calId);
                 // Confirm action (optional)
@@ -540,7 +567,7 @@
                         // Handle success response
                         console.log(response.message);
                         alert('Training deleted successfully!');
-                   
+
                         location.reload();
                     },
                     error: function(xhr, status, error) {
@@ -549,7 +576,7 @@
                         alert('Failed to delete staff. Please try again.');
                     }
                 });
-                
+
 
             });
 

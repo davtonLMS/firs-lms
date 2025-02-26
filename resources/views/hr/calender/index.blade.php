@@ -70,10 +70,11 @@ $today = now()->format('Y-m-d');
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <!-- <a class="dropdown-item font-12" href="">Download as CSV</a> -->
                                                     <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
+                                              
                                                     <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
                                                     <a class="dropdown-item font-12" href="">Sync Calender </a>
+                                                    <a class="dropdown-item font-12 editCalenderBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}">Edit Training Calender</a>
                                                     <a class="dropdown-item font-12 text-danger DeleteTC" data-id="{{ $calender->id }}">Delete </a>
-
                                                 </div>
 
                                             </td>
@@ -159,6 +160,54 @@ $today = now()->format('Y-m-d');
                     <div class="row mt-5">
                         <div class="col-lg-12 ml-auto mx-0">
                             <button class="btn btn-success btn-block">Upload Training Calender</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Calender Modal  -->
+<div class="modal fade" id="edit-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-center mx-auto">Edit Training Calender</h6>
+                
+            </div>
+            <div class="modal-body">
+                <form action="{{ url('hr/edit-training-calender') }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="form-group row mt-4">
+                        <div class="col-lg-12 mx-auto col-12 my-2">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <input type="text" required="required" name="title" id="edit_title" class="form-control rounded-0" placeholder="Edit training calendar title">
+                                    <input type="hidden" required="required" name="id" id="edit_id" class="form-control rounded-0" placeholder="Edit training calendar title">
+                                </div>
+
+                            </div>
+
+                        </div>
+                        <div class="col-lg-12 mx-auto col-12 my-2">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label for="">Edit Start Date</label>
+                                    <input type="date" required="required" name="start_date" id="start_date_edit" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="">Edit End Date</label>
+                                    <input type="date" required="required" name="end_date" id="end_date_edit" min="{{ $today }}" class="form-control rounded-0" placeholder="Select End Date">
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-12 ml-auto mx-0">
+                            <button class="btn btn-success btn-block">Update Training Calender</button>
                         </div>
                     </div>
                 </form>

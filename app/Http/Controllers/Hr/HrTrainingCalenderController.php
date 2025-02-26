@@ -45,7 +45,7 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->paginate(20);
 
-            $this->data['training'] = true; 
+            $this->data['training'] = true;
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
                 ->get();
@@ -72,7 +72,7 @@ class HrTrainingCalenderController extends Controller
                 'title' => 'required',
                 'start_date' => 'required',
                 'end_date' => 'required',
-                'excel' => 'required',
+                'id' => 'required',
             ]);
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
@@ -160,6 +160,30 @@ class HrTrainingCalenderController extends Controller
                     }
                 }
             }
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function EditCalender(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'title' => 'required',
+                'start_date' => 'required',
+                'end_date' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+            $tc = Trainingcalender::find($request->id);
+            $tc->title = $request->title;
+            $tc->start_date = $request->start_date;
+            $tc->end_date = $request->end_date;
+            $tc->save();
+            session(['success' => 'Training Calender updated successfully!']);
+            return redirect('hr/training-calender');
         } catch (\Exception $e) {
             throw new PageException($e);
         }
