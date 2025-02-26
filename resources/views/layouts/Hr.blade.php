@@ -573,7 +573,7 @@
                     error: function(xhr, status, error) {
                         // Handle error response
                         console.error('Error:', error);
-                        alert('Failed to delete staff. Please try again.');
+                        alert('Failed to delete training calender. Please try again.');
                     }
                 });
 

@@ -72,7 +72,7 @@ class HrTrainingCalenderController extends Controller
                 'title' => 'required',
                 'start_date' => 'required',
                 'end_date' => 'required',
-                'id' => 'required',
+         
             ]);
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
@@ -172,6 +172,7 @@ class HrTrainingCalenderController extends Controller
                 'title' => 'required',
                 'start_date' => 'required',
                 'end_date' => 'required',
+                'id' => 'required',
             ]);
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
