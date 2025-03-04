@@ -53,7 +53,8 @@ class ContentController extends Controller
         {
 
             $host = $request->getHost();
-            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com"];
+            dd($host);
+            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
             if (!in_array($host, $targetHosts)) {
                 return redirect("/login");
             }
