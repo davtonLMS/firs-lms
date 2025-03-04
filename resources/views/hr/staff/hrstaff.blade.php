@@ -163,6 +163,8 @@
                                                                 data-staff_id="{{ $sta->staffid }}"
                                                                 data-staff_level="{{ $sta->stafflevel }}"
                                                                 data-department_id="{{ $sta->department_id }}"
+                                                                data-division_id="{{ $sta->division_id }}"
+                                                                data-job_title="{{ $sta->job_title }}"
                                                                 data-gender_id="{{ $sta->gender_id }}"
                                                                 data-phone="{{ $sta->phone }}"
                                                                 data-id="{{ $sta->id }}"
@@ -459,7 +461,7 @@
                     <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
                         @csrf
                         <div class="text-center mt-3">
-                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" > 
+                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >  
                             <p class="font-13 text-dark mt-3">
                                 <a href="{{ asset('template/firs_onnboarding_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff</p>
                         </div>
@@ -519,7 +521,7 @@
                             </div>
                             <div class="form-group col-lg-4">
                                 <select type="text" class="custom-select dim" name="department_id">
-                                    <option>Department</option>
+                                    <option>Office</option>
                                     @foreach($department as $dep)
                                         <option value="{{ $dep->id }}">{{ $dep->name }}</option>
                                     @endforeach
@@ -537,6 +539,20 @@
                                     <option>Select Gender</option>
                                     @foreach($gender as $gen)
                                         <option value="{{ $gen->id }}">{{ $gen->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group col-lg-6">
+                                <input type="text" name="job_title" class="form-control rounded-0" placeholder="Job Title " >
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <select type="text" class="custom-select dim">
+                                    <option>Group</option>
+                                    @foreach($division as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
@@ -580,6 +596,7 @@
                             </div>
                         </div>
 
+
                         <div class="form-row">
                             <div class="form-group col-lg-4">
                                 <input type="text" id="ess_sid" name="staff_id"   class="form-control " placeholder="Staff ID" >
@@ -611,9 +628,21 @@
                                 </select>
                             </div>
                         </div>
+                        <div class="form-row">
+                            <div class="form-group col-lg-6">
+                                <input type="text" name="job_title" class="form-control rounded-0" placeholder="Job Title " id="ess_jtitle">
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <select type="text" class="custom-select dim" name="division_id" id="ess_dvid">
+                                    <option>Group</option>
+                                    @foreach($division as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
 
                         <div class="row mt-5">
-{{--                            </div>--}}
                             <div class="col-lg-4 ml-auto mx-0" id="submit">
                                 <button type="submit" class="btn btn-success font-14 btn-block">Save</button>
                             </div>

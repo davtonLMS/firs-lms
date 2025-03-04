@@ -88,6 +88,7 @@ class HrStaffController extends Controller
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
             $this->data['departments'] = $this->data['department'] = Department::where('company_id', $company->id)->orderBy('name', 'asc')->get();
+            $this->data['divisions'] = $this->data['division'] = Division::where('company_id', $company->id)->orderBy('name', 'asc')->get();
             $this->data['staff_tab'] = false;
             $this->data['group_tab'] = false;
             $active_tab = session()->pull('active_tab');
@@ -108,7 +109,6 @@ class HrStaffController extends Controller
             } else {
                 $this->data['staff_tab'] = true;
             }
-
 
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
@@ -176,7 +176,7 @@ class HrStaffController extends Controller
                     $group->save();
 
                     if ($group) {
-                        session(['active_tab' => 'group']);
+                        session(['active_tab' => 'group']); 
                         return redirect('hr/staff')->with('success', 'Learning Group Created!');
                     }
                 } else {
@@ -201,6 +201,8 @@ class HrStaffController extends Controller
                 'lastname' => 'required',
                 'gender_id' => 'required',
                 'department_id' => 'required',
+                'division_id' => 'required',
+                'job_title' => 'required',
             ]);
             if ($validator->fails()) {
 
@@ -221,6 +223,8 @@ class HrStaffController extends Controller
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
             $active_status_id = Status::getId('active');
+            $division_id = $request->input('division_id') ?? '';
+            $job_title = $request->input('job_title') ?? '';
 
             //check if email exists in database
             $user_exist = User::where('email', $email)->first();
@@ -255,6 +259,8 @@ class HrStaffController extends Controller
                 $user->email_verified_at = date('Y-m-d');
                 $user->status_id = $active_status_id;
                 $user->password = Hash::make($password);
+                $user->division_id = $division_id;
+                $user->job_title = $job_title;
                 $user->save();
 
 
@@ -346,6 +352,8 @@ class HrStaffController extends Controller
             $staff_id = $request->input('staff_id') ?? '';
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
+            $division_id = $request->input('division_id') ?? '';
+            $job_title = $request->input('job_title') ?? '';
 
             $phone_exist = User::where('phone', $staff_phone)->where('id', '!=', $user->id)->first();
 
@@ -361,6 +369,8 @@ class HrStaffController extends Controller
             $user->phone = $staff_phone;
             $user->staffid = $staff_id;
             $user->stafflevel = $staff_level;
+            $user->division_id = $division_id;
+            $user->job_title = $job_title;
             $user->save();
 
             if ($changeEmail == true) {
