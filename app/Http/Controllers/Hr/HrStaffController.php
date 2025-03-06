@@ -133,7 +133,7 @@ class HrStaffController extends Controller
 
             if (isset($_GET['s'])) {
                 $searchTerm = $_GET['s'];
-                $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+                $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')"); 
             }
 
             $this->data['staffs'] = $staffs->paginate(30);
@@ -645,9 +645,18 @@ class HrStaffController extends Controller
                 $this->data['department'] = Department::where('company_id', $company->id)
                     ->orderBy('id', 'desc')
                     ->paginate($this->page_count);
+            } 
+
+            if (isset($_GET['s'])) {
+                $searchTerm = $_GET['s'];
+                $this->data['department'] = Department::where('company_id', $company->id)
+                    ->where(function ($query) use ($searchTerm) {
+                        $query->where('slug', 'LIKE', "%{$searchTerm}%")
+                              ->orWhere('name', 'LIKE', "%{$searchTerm}%");
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate($this->page_count);
             }
-
-
 
             if (isset($_POST) && !empty($_POST)) {
 

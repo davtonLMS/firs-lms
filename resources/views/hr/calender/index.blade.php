@@ -31,6 +31,15 @@ $today = now()->format('Y-m-d');
                         </div>
                     </div>
                 </div>
+                <hr>
+                <div class="row text-center mb-3">
+                    <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                        <form action="" method="get">
+                            <input name="s" type="text" placeholder="Search Training calender" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                        </form>
+                    </div>
+                </div>
+
 
                 <div class="card--dashboard my-5">
                     <section id="tabs" class="project-tab">
@@ -70,7 +79,7 @@ $today = now()->format('Y-m-d');
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <!-- <a class="dropdown-item font-12" href="">Download as CSV</a> -->
                                                     <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
-                                              
+
                                                     <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
                                                     <a class="dropdown-item font-12" href="">Sync Calender </a>
                                                     <a class="dropdown-item font-12 editCalenderBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}">Edit Training Calender</a>
@@ -174,7 +183,7 @@ $today = now()->format('Y-m-d');
         <div class="modal-content">
             <div class="modal-header">
                 <h6 class="modal-title text-center mx-auto">Edit Training Calender</h6>
-                
+
             </div>
             <div class="modal-body">
                 <form action="{{ url('hr/edit-training-calender') }}" method="post" enctype="multipart/form-data">
@@ -580,17 +589,17 @@ $today = now()->format('Y-m-d');
                                             <div class="row">
                                                 <div class="col-lg-4">
                                                     <span>Category</span>
-                                                    <input type="checkbox" id="select-tick"  class="">
+                                                    <input type="checkbox" id="select-tick" class="">
                                                 </div>
                                                 <div class="col-lg-4">
                                                     <span>Subsidiary</span>
-                                                    <input type="checkbox" id="select-tick"  class="">
+                                                    <input type="checkbox" id="select-tick" class="">
                                                 </div>
                                                 <div class="col-lg-4">
                                                     <span>Division</span>
-                                                    <input type="checkbox" id="select-tick"  class="">
+                                                    <input type="checkbox" id="select-tick" class="">
                                                 </div>
-                                               
+
                                             </div>
 
                                             <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">

@@ -41,8 +41,18 @@
                     </div>
 
                     <div class="text-right mt-3">
-                        <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add Division</button>
+                        <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add Group</button>
                     </div>
+
+                    <div class="row text-center mb-3">
+                            <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                                <form action="" method="get">
+                                    <input name="s" type="text" placeholder="Search Group" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                                </form>
+                            </div>
+                        </div>
+
+                        <hr>
 
                     @if(isset($division) && $division->count() == 0)
                     <div class="card--dashboard d-nones ">

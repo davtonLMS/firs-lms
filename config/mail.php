@@ -105,7 +105,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'noreply@davtonlms.com'),
-        'name' => env('MAIL_FROM_NAME', 'Davton LMS'),
+        'name' => env('MAIL_FROM_NAME', 'FIRS LMS'),
     ],
 
     /*
