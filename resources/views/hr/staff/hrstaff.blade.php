@@ -136,9 +136,9 @@
                                                     @endif
                                                 </td>
                                                 <td class="text-dark ">
-                                                    
-                                                        {{ $sta->job_title }}
-                                               
+                                                    @if(is_object($sta->subsidiary))
+                                                        {{ $sta->subsidiary->name }}
+                                                    @endif
                                                 </td>
                                                 <td class="text-dark">
                                                     @if(is_object($sta->department))

@@ -76,7 +76,7 @@ class HrSubsidiaryController extends Controller
                         return redirect('hr/subsidiary');
                     }
                 } else {
-                    session(['error'=>'Subsidiary already exists!']);
+                    session(['error'=>'Subsidiary already exists!']); 
                     return redirect('hr/subsidiary');
                 }
 

@@ -437,7 +437,10 @@ class HrStaffController extends Controller
                     $today = date('Y-m-d');
                     $mail_template = Emailcontent::getContent('welcome-staff');
 
+                    //to save excel in my local
                     // $rows = Excel::toArray(new ExcelImport(), $request->file('excel'));
+
+                    //to save excel in prod
                     $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
 
 
@@ -465,15 +468,15 @@ class HrStaffController extends Controller
                                 $gender_name = isset($item[6]) ? $item[6] : '';
                                 $departmentName = isset($item[7]) ? $item[7] : '';
                                 $divisionName = isset($item[8]) ? $item[8] : '';
-                                // $subsidiaryName = isset($item[9]) ? $item[9] : '';
+                                $subsidiaryName = isset($item[9]) ? $item[9] : '';
 
-                                if ($lastColumnHeader === 'subsidiary') {
-                                    $subsidiaryName = isset($item[9]) ? $item[9] : '';
-                                    // Process subsidiary as needed...
-                                } else {
-                                    $jobTitle = isset($item[9]) ? $item[9] : '';
-                                    // Process job title as needed...
-                                }
+                                // if ($lastColumnHeader === 'subsidiary') {
+                                //     $subsidiaryName = isset($item[9]) ? $item[9] : '';
+                                //     // Process subsidiary as needed...
+                                // } else {
+                                //     $jobTitle = isset($item[9]) ? $item[9] : '';
+                                //     // Process job title as needed...
+                                // }
 
                                 $departmentSlug = Str::slug($departmentName);
 
@@ -591,7 +594,7 @@ class HrStaffController extends Controller
 
             return redirect('hr/staff')->with('success', 'Excel uploaded for processing!');
         } catch (\Exception $e) {
-            throw new PageException($e);
+            throw new PageException($e); 
         }
     }
 

@@ -140,7 +140,7 @@
                                             $styleColor = "";
 //                                            $modalCallUp = "";
 //                                            $modalCallUpClass = "";
-//                                            $areYouSure = 'return confirm("Are you sure!")';
+//                                            $areYouSure = 'return confirm("Are you sure!")'; 
 //                                            $fullLink = "<a href='".$url."' onclick='".$areYouSure."' class='btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline'>Un-assign</a>";
 
                                         }
