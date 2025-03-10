@@ -1437,7 +1437,6 @@ class SfCourseController extends Controller
         $file_name = $path . $reference . '.pdf';
 
         $url = $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
-        dd($url);
         $certificate_path = 'certs/' . $reference . '.pdf';
 
         $name = PDF::loadFile($url);
@@ -1448,9 +1447,9 @@ class SfCourseController extends Controller
         $name->setOption('margin-top', 0);
         $name->setOption('viewport-size', '1280x1024');
         $name->setOption('margin-bottom', 0);
-        $name->save($file_name);
+        //$name->save($file_name);
 
-        dd($file_name);
+        dd($name->save($file_name));
         chmod($file_name, 0777);
     }
 
