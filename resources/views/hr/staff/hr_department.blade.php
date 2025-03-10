@@ -17,7 +17,7 @@
 
                 <div class="row">
                     <div class="col-lg-12 my-2">
-                        <p class="text-green text-uppercase mb-0">Office</p>
+                        <p class="text-green text-uppercase mb-0">Office / Department</p>
                     </div>
 
                     <div class="col-lg-2 my-2">
@@ -46,7 +46,7 @@
                 <div class="row text-center mb-3">
                             <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
                                 <form action="" method="get">
-                                    <input name="s" type="text" placeholder="Search Office" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                                    <input name="s" type="text" placeholder="Search Office/department" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
                                 </form>
                             </div>
                         </div>

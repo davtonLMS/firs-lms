@@ -634,7 +634,7 @@ class HrStaffController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['department_page'] = 'yes';
-            $this->data['pagename'] = 'department';
+            $this->data['pagename'] = 'department'; 
 
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
