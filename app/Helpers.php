@@ -631,7 +631,8 @@ if(!function_exists('generateCertificate')) {
         $path = base_path('public/certs/');
         $reference = $course_user->id.strtotime($course_user->created_at);
         $file_name = $path.$reference.'.pdf';
-        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
+        //$url = config('app.domain')."/certview/".$course_user->id."?t=now";
+        $url = $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
 
