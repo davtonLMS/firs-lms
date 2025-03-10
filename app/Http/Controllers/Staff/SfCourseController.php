@@ -1447,9 +1447,9 @@ class SfCourseController extends Controller
         $name->setOption('margin-top', 0);
         $name->setOption('viewport-size', '1280x1024');
         $name->setOption('margin-bottom', 0);
-        //$name->save($file_name);
+        $name->save($file_name);
 
-        dd($name->save($file_name));
+        dd($certificate_path);
         chmod($file_name, 0777);
     }
 
