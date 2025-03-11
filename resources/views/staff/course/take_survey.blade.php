@@ -202,7 +202,7 @@
                             <div class="">
                                 <div class="">
                                     <p class="question-tag">Question 5</p>
-                                    <h6 class="paragraph">Did you encounter any technical details while accessing the course materials?</h6>
+                                    <h6 class="paragraph">Did you encounter any technical delays while accessing the course materials?</h6>
                                 </div>
                                 <div class="button-container">
                                     <div class="flex-no-justify">
