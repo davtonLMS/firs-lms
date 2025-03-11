@@ -141,7 +141,7 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-//        dd($request);
+    //    dd($request);
         $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
@@ -184,9 +184,6 @@ class LoginController extends Controller
             }
 
         }
-
-
-
         if($login) {
 
             if($user->email_verified_at == null) {
