@@ -38,14 +38,28 @@ class HrTrainingCalenderController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-            $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
-                ->with('training', 'calender_staffs.users')
-                ->withCount('training')
-                ->withCount('calender_staffs')
-                ->orderBy('created_at', 'desc')
-                ->paginate(20);
-
-            $this->data['training'] = true; 
+            if (count($_GET) > 0) {
+                if (isset($_GET['s'])) {
+                    $searchTerm = $_GET['s'];
+                    $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
+                        ->where(function ($query) use ($searchTerm) {
+                            $query->where('title', 'LIKE', "%{$searchTerm}%");
+                        })
+                        ->with('training', 'calender_staffs.users')
+                        ->withCount('training')
+                        ->withCount('calender_staffs')
+                        ->orderBy('created_at', 'desc')
+                        ->paginate(20);
+                }
+            } else {
+                $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
+                    ->with('training', 'calender_staffs.users')
+                    ->withCount('training')
+                    ->withCount('calender_staffs')
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(20);
+            }
+            $this->data['training'] = true;
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
                 ->get();

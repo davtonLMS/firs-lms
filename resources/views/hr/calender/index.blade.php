@@ -31,7 +31,14 @@ $today = now()->format('Y-m-d');
                         </div>
                     </div>
                 </div>
-
+                <hr>
+                 <div class="row text-center mb-3">
+                     <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                         <form action="" method="get">
+                             <input name="s" type="text" placeholder="Search Training calender" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                         </form>
+                     </div>
+                 </div>
                 <div class="card--dashboard my-5">
                     <section id="tabs" class="project-tab">
                         <div class="tab-content my-3" id="nav-tabContent">
@@ -215,7 +222,7 @@ $today = now()->format('Y-m-d');
          </div>
      </div>
  </div>
- 
+
 <!-- Display Calender Modal  -->
 <div class="modal fade" id="modify-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-new " role="document">
