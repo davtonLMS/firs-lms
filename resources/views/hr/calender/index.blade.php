@@ -76,11 +76,12 @@ $today = now()->format('Y-m-d');
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <!-- <a class="dropdown-item font-12" href="">Download as CSV</a> -->
-                                                    <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
-                                                    <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
-                                                    <a class="dropdown-item font-12" href="">Sync Calender </a>
-                                                    <a class="dropdown-item font-12 text-danger DeleteTC" data-id="{{ $calender->id }}">Delete </a>
+                                                    <a class="dropdown-item font-12 modifyCalenderBtn" href="{{ url('hr/training-calender/modify/'.$calender->id) }}">Modify Calender</a>
+                                                    <!-- <a class="dropdown-item font-12 modifyCalenderBtn"  data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender Old</a> -->
+                                                    <!-- data-toggle="modal" data-target="#modify-calender-modal" --> 
+                                                   
                                                     <a class="dropdown-item font-12 editCalenderBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}">Edit Training Calender</a>
+                                                    <a class="dropdown-item font-12 text-danger DeleteTC" data-id="{{ $calender->id }}">Delete </a>
                                                 </div>
 
                                             </td>
