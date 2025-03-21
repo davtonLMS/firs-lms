@@ -48,9 +48,6 @@ class GenerateCertificate implements ShouldQueue
         $course = $certUser->course;
         $company = $certUser->company;
 
-        if($company->domain == 'dataleum'){
-            exit();
-        }
 
         if(!is_file($file_name)){
             $name = PDF::loadFile($url);
@@ -64,6 +61,10 @@ class GenerateCertificate implements ShouldQueue
             $name->save($file_name);
 
             chmod($file_name,0777);
+        }
+
+        if($company->send_certificate == 0){
+            exit();
         }
 
 
