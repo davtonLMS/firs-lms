@@ -101,7 +101,7 @@ class HrTrainingCalenderController extends Controller
 
             $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
 
-            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->with(['users', 'users.gender']) 
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->with(['users', 'users.gender'])
                 ->orderBy('created_at', 'desc')
                 ->paginate(10);
 
@@ -347,10 +347,11 @@ class HrTrainingCalenderController extends Controller
                     $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
                         ->where('trainingcalender_id', $tcalender_id)
                         ->where('training_id', $calendar_id)
-                        ->exist();
-                    if ($is_exist) {
+                        ->first();
+                    if (is_object($is_exist)) {
                         continue;
                     }
+
 
                     $trainingStaff = new TrainingCalenderStaff();
                     $trainingStaff->trainingcalender_id = $tcalender_id;
@@ -360,21 +361,21 @@ class HrTrainingCalenderController extends Controller
                 }
             }
 
-            if($department)
-            {
+            if ($department) {
                 foreach ($department as $dept_id) {
                     // Get all staff members associated with the department
                     $staffMembers = User::where('department_id', $dept_id)->pluck('id');
-            
+
                     foreach ($staffMembers as $user_id) {
                         $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
                             ->where('trainingcalender_id', $tcalender_id)
                             ->where('training_id', $calendar_id)
-                            ->exists(); 
-            
-                        if ($is_exist) {
+                            ->first();
+
+                        if (is_object($is_exist)) {
                             continue;
                         }
+
 
                         $trainingStaff = new TrainingCalenderStaff();
                         $trainingStaff->trainingcalender_id = $tcalender_id;
@@ -384,19 +385,18 @@ class HrTrainingCalenderController extends Controller
                     }
                 }
             }
-            if($subsidiary)
-            {
+            if ($subsidiary) {
                 foreach ($subsidiary as $dept_id) {
                     // Get all staff members associated with the subsidiary
                     $staffMembers = User::where('subsidiary_id', $dept_id)->pluck('id');
-            
+
                     foreach ($staffMembers as $user_id) {
                         $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
                             ->where('trainingcalender_id', $tcalender_id)
                             ->where('training_id', $calendar_id)
-                            ->exists(); 
-            
-                        if ($is_exist) {
+                            ->first();
+
+                        if (is_object($is_exist)) {
                             continue;
                         }
 
@@ -408,21 +408,21 @@ class HrTrainingCalenderController extends Controller
                     }
                 }
             }
-            if($division)
-            {
+            if ($division) {
                 foreach ($division as $dept_id) {
                     // Get all staff members associated with the division
                     $staffMembers = User::where('division_id', $dept_id)->pluck('id');
-            
+
                     foreach ($staffMembers as $user_id) {
                         $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
                             ->where('trainingcalender_id', $tcalender_id)
                             ->where('training_id', $calendar_id)
-                            ->exists(); 
-            
-                        if ($is_exist) {
+                            ->first();
+
+                        if (is_object($is_exist)) {
                             continue;
                         }
+
 
                         $trainingStaff = new TrainingCalenderStaff();
                         $trainingStaff->trainingcalender_id = $tcalender_id;
