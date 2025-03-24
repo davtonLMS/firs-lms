@@ -1,6 +1,21 @@
 @extends('layouts.Staff')
 @section('content')
 <style>
+    .training-bg {
+        background-color: #18181B;
+    }
+
+    .training-cla-bg {
+        background: #fff;
+    }
+
+    [data-theme="dark"] .training-bg {
+        background-color: #EFF6FF;
+    }
+    [data-theme="dark"] .training-cla-bg {
+        background-color: #18181B;
+    }
+
     .event-day {
         margin-top: 20px;
     }
@@ -57,6 +72,9 @@
     .fc-today-custom {
         background-color: #EFF6FF !important;
     }
+    [data-theme="dark"] .fc-today-custom {
+        background-color: #2c3e50 !important;
+    }
 
     .fc .fc-timegrid-slot-minor {
         border-top-style: none !important;
@@ -74,6 +92,10 @@
         background-color: #1e1e1e;
         padding: 15px;
         border-radius: 12px;
+    }
+    [data-theme="dark"] .container-Prev {
+        color:  #1e1e1e;
+        background-color: white;
     }
 
     .calendar-header {
@@ -113,6 +135,24 @@
         font-size: 14px;
         color: white;
     }
+    [data-theme="dark"] .day {
+        color:  #1e1e1e;
+    }
+    /* [data-theme="dark"]  {
+        color:  white;
+    } */
+    [data-theme="dark"] .fc-toolbar-title {
+        color:  white;
+    }
+    [data-theme="dark"] .fc-timegrid-axis-cushion {
+        color:  white;
+    }
+    [data-theme="dark"] .fc-scrollgrid-shrink-cushion {
+        color:  white;
+    } 
+    [data-theme="dark"] .fc-scrollgrid-sync-inner {
+        color:  white;
+    }
 
     .today {
         background-color: #007bff;
@@ -132,6 +172,10 @@
         max-width: 400px;
     }
 
+    [data-theme="dark"] .custom-schedule-container {
+        color:  #1e1e1e;
+        background-color: white;
+    }
     .custom-header {
         font-weight: bold;
         margin-bottom: 1px;
@@ -198,7 +242,8 @@
     #year {
         color: #EF4444 !important;
     }
-    .recent-tilep{
+
+    .recent-tilep {
         font-size: 12px;
     }
 </style>
@@ -229,15 +274,15 @@
             </div>
             <div class="custom-schedule-container">
                 @foreach ($recentEvents as $event)
-                    <div class="custom-section">
-                        <div class="custom-header custom-today">{{$event['day']}} <span class="custom-date">{{$event['date']}}</span></div>
-                        <div class="custom-event">
-                            <span class="custom-dot custom-blue"></span>
-                            <span class="custom-time">{{$event['time']}}</span>
-                            <span class="custom-icon">{{$event['icon']}}</span>
-                        </div>
-                        <p class="recent-tilep">{{$event['title']}}</p>
+                <div class="custom-section">
+                    <div class="custom-header custom-today">{{$event['day']}} <span class="custom-date">{{$event['date']}}</span></div>
+                    <div class="custom-event">
+                        <span class="custom-dot custom-blue"></span>
+                        <span class="custom-time">{{$event['time']}}</span>
+                        <span class="custom-icon">{{$event['icon']}}</span>
                     </div>
+                    <p class="recent-tilep">{{$event['title']}}</p>
+                </div>
                 @endforeach
             </div>
         </div>

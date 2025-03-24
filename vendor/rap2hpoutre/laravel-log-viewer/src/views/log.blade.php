@@ -101,7 +101,7 @@
         color: #ffffff;
     }
 
-    [data-theme="dark"] a.list-group-item:focus, [data-theme="dark"] a.list-group-item:hover {
+    [data-theme="dark"] a.list-group-item:focus, [data-theme="dark"] a.list-group-item:hover { 
       background-color: #273a4e;
       border-color: rgba(255, 255, 255, 0.125);
       color: #ffffff;
