@@ -31,7 +31,14 @@ $today = now()->format('Y-m-d');
                         </div>
                     </div>
                 </div>
-
+                <hr>
+                 <div class="row text-center mb-3">
+                     <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                         <form action="" method="get">
+                             <input name="s" type="text" placeholder="Search Training calender" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                         </form>
+                     </div>
+                 </div>
                 <div class="card--dashboard my-5">
                     <section id="tabs" class="project-tab">
                         <div class="tab-content my-3" id="nav-tabContent">
@@ -69,11 +76,12 @@ $today = now()->format('Y-m-d');
                                                 </a>
                                                 <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                     <!-- <a class="dropdown-item font-12" href="">Download as CSV</a> -->
-                                                    <a class="dropdown-item font-12 modifyCalenderBtn" data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender</a>
-                                                    <!-- data-toggle="modal" data-target="#modify-calender-modal" -->
-                                                    <a class="dropdown-item font-12" href="">Sync Calender </a>
+                                                    <a class="dropdown-item font-12 modifyCalenderBtn" href="{{ url('hr/training-calender/modify/'.$calender->id) }}">Modify Calender</a>
+                                                    <!-- <a class="dropdown-item font-12 modifyCalenderBtn"  data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender Old</a> -->
+                                                    <!-- data-toggle="modal" data-target="#modify-calender-modal" --> 
+                                                   
+                                                    <a class="dropdown-item font-12 editCalenderBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}">Edit Training Calender</a>
                                                     <a class="dropdown-item font-12 text-danger DeleteTC" data-id="{{ $calender->id }}">Delete </a>
-
                                                 </div>
 
                                             </td>
@@ -166,6 +174,55 @@ $today = now()->format('Y-m-d');
         </div>
     </div>
 </div>
+
+
+<!-- Edit Calender Modal  -->
+<div class="modal fade" id="edit-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
+     <div class="modal-dialog modal-dialog-centered" role="document">
+         <div class="modal-content">
+             <div class="modal-header">
+                 <h6 class="modal-title text-center mx-auto">Edit Training Calender</h6>
+                 
+             </div>
+             <div class="modal-body">
+                 <form action="{{ url('hr/edit-training-calender') }}" method="post" enctype="multipart/form-data">
+                     @csrf
+                     <div class="form-group row mt-4">
+                         <div class="col-lg-12 mx-auto col-12 my-2">
+                             <div class="row">
+                                 <div class="col-md-12">
+                                     <input type="text" required="required" name="title" id="edit_title" class="form-control rounded-0" placeholder="Edit training calendar title">
+                                     <input type="hidden" required="required" name="id" id="edit_id" class="form-control rounded-0" placeholder="Edit training calendar title">
+                                 </div>
+ 
+                             </div>
+ 
+                         </div>
+                         <div class="col-lg-12 mx-auto col-12 my-2">
+                             <div class="row">
+                                 <div class="col-md-12">
+                                     <label for="">Edit Start Date</label>
+                                     <input type="date" required="required" name="start_date" id="start_date_edit" min="{{ $today }}" class="form-control rounded-0" placeholder="Select Start Date">
+                                 </div>
+                                 <div class="col-md-12">
+                                     <label for="">Edit End Date</label>
+                                     <input type="date" required="required" name="end_date" id="end_date_edit" min="{{ $today }}" class="form-control rounded-0" placeholder="Select End Date">
+                                 </div>
+                             </div>
+ 
+                         </div>
+                     </div>
+ 
+                     <div class="row mt-5">
+                         <div class="col-lg-12 ml-auto mx-0">
+                             <button class="btn btn-success btn-block">Update Training Calender</button>
+                         </div>
+                     </div>
+                 </form>
+             </div>
+         </div>
+     </div>
+ </div>
 
 <!-- Display Calender Modal  -->
 <div class="modal fade" id="modify-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">

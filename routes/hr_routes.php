@@ -73,11 +73,14 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     //Training calender
     Route::any('hr/training-calender',  [HrTrainingCalenderController::class, 'index']);
     Route::get('hr/training-calender/modify/{id}',  [HrTrainingCalenderController::class, 'modifyview']);
+    Route::get('hr/training-calender/training/staffs/{tcid}/{id}',  [HrTrainingCalenderController::class, 'addStaffview']);
     Route::post('hr/upload-training-calender',  [HrTrainingCalenderController::class, 'uploadCalender']);
     Route::post('hr/add-training-calender',  [HrTrainingCalenderController::class, 'addCalender']);
+    Route::post('hr/edit-training',  [HrTrainingCalenderController::class, 'EditTraining']);
     Route::post('hr/add-staff-calender',  [HrTrainingCalenderController::class, 'addStaff']);
     Route::post('hr/delete-staff-calender',  [HrTrainingCalenderController::class, 'deleteStaff']);
     Route::post('hr/delete-training-calender',  [HrTrainingCalenderController::class, 'deleteTC']);
+    Route::post('hr/edit-training-calender',  [HrTrainingCalenderController::class, 'EditCalender']);
 
 
     //assign courses

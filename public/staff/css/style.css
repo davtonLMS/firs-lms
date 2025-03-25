@@ -1325,15 +1325,6 @@ button.width-100 {
     float: right;
 }
 
-.training-bg{
-    background-color: #3E6D51;
-}
-.training-cla-bg{
-    background: #F5FFF9;
-}
-.fc-today-custom {
-    background-color: #DEF5E7 !important; /* Gold color for today's cell */
-}
 
 
 /* ---------------------------------------------------

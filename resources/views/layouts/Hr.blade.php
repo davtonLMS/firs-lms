@@ -349,6 +349,15 @@
                 $('#training-idid').hide();
                 $('#staff-idid').show();
             });
+            $('#addsingle-home-tab').click(function() {
+                // $('#training-idid').show();
+                // $('#staff-idid').hide();
+            });
+
+            $('#addcat-other-tab').click(function() {
+                // $('#training-idid').hide();
+                // $('#staff-idid').show();
+            });
 
             $('.certy-main').click(function() {
                 $('#normal-certy').show();
@@ -383,6 +392,30 @@
                 $('#back-btn-certy').show();
             });
 
+            $(".custom-checkky").click(function(event) {
+                let checkbox = $(this).find(".select-tick");
+
+                // Toggle checkbox state ONLY if clicking on the div, not the checkbox itself
+                if (!$(event.target).is("input")) {
+                    checkbox.prop("checked", !checkbox.prop("checked"));
+                }
+
+                let isChecked = checkbox.prop("checked");
+
+                // Toggle background color (green when checked)
+                $(this).toggleClass("active", isChecked);
+
+                // Show or hide the corresponding view
+                let targetView = $(this).data("target");
+                $(targetView).toggle(isChecked);
+            });
+
+            // Handle direct checkbox clicks properly
+            $(".select-tick").click(function(event) {
+                event.stopPropagation(); // Prevent double triggering
+                let parentDiv = $(this).closest(".custom-checkky");
+                parentDiv.trigger("click"); // Simulate a div click
+            });
 
 
             $('.modifyCalenderBtn').click(function() {
@@ -462,13 +495,40 @@
                 $('#modify-calender-modal').modal('show');
             });
 
+            $('.editCalenderBtn').click(function() {
 
-            $('#modal-staff-list').on('click', '.DeleteStafftrain', function() {
+                $('#start_date_edit').val('');
+                $('#end_date_edit').val('');
+                $('#edit_title').val('');
+                $('#edit_id').val('');
+                var start = $(this).attr("data-start");
+                var end = $(this).attr("data-end");
+                var title = $(this).attr("data-title");
+                var id = $(this).attr("data-id");
+
+                if (start) {
+                    var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#start_date_edit').val(formattedStart);
+
+                }
+
+                if (end) {
+                    var formattedEnd = end.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#end_date_edit').val(formattedEnd);
+                }
+                $('#edit_title').val(title);
+                $('#edit_id').val(id);
+
+                $('#edit-calender-modal').modal('show');
+            });
+
+            $('.DeleteStafftrain').click(function() {
                 console.log("clicked this DeleteStafftrain");
 
                 // Access the data attribute if needed
                 var staffTrainId = $(this).data("staff-train");
                 var calId = $(this).data("calender");
+                var traning_id = $(this).data("training");
                 console.log("Staff ID for deletion:", calId);
                 // Confirm action (optional)
                 if (!confirm('Are you sure you want to delete this staff from training calender?')) {
@@ -480,7 +540,8 @@
                     type: 'POST',
                     data: {
                         staff_train_id: staffTrainId,
-                        calender_id: calId
+                        calender_id: calId,
+                        traning_id: traning_id
                     },
 
                     headers: {
@@ -499,7 +560,7 @@
                         alert('Failed to delete staff. Please try again.');
                     }
                 });
-                
+
 
                 // $.ajaxSetup({
                 //     headers: {
@@ -519,7 +580,7 @@
                 console.log("clicked this DeleteTC");
 
                 // Access the data attribute if needed
-           
+
                 var calId = $(this).data("id");
                 console.log("calender ID for deletion:", calId);
                 // Confirm action (optional)
@@ -540,7 +601,7 @@
                         // Handle success response
                         console.log(response.message);
                         alert('Training deleted successfully!');
-                   
+
                         location.reload();
                     },
                     error: function(xhr, status, error) {
@@ -549,7 +610,7 @@
                         alert('Failed to delete staff. Please try again.');
                     }
                 });
-                
+
 
             });
 
@@ -559,6 +620,43 @@
                 // var training = $(this).attr("data-training");
                 // console.log("training",training);
                 // console.log("titletitletitle",training.title);
+
+                $('#EditTitleTraining').val('');
+                $('#EditModeTraining').val('');
+                $('#EditInsTraining').val('');
+                $('#EditTrainingIdTraining').val('');
+                $('#EditMatLinkTraining').val('');
+                $('#EditLocaTraining').val('');
+                $('#EditStartTrainingE').val('');
+                $('#EditDateTraining').val('');
+
+                var start = $(this).attr("data-start");
+                var end = $(this).attr("data-end");
+                var title = $(this).attr("data-title");
+                var id = $(this).attr("data-id");
+                var type = $(this).attr("data-type");
+                var instructor = $(this).attr("data-instructor");
+                var location = $(this).attr("data-location");
+                var extra_material_link = $(this).attr("data-extra_material_link");
+
+                if (start) {
+                    var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#EditStartTrainingE').val(formattedStart);
+
+                }
+
+                if (end) {
+                    var formattedEnd = end.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#EditDateTraining').val(formattedEnd);
+                }
+                $('#EditTitleTraining').val(title);
+                $('#EditTrainingIdTraining').val(id);
+                $('#EditModeTraining').val(type);
+                $('#EditInsTraining').val(instructor);
+                $('#EditLocaTraining').val(location);
+                $('#EditMatLinkTraining').val(extra_material_link);
+
+                $('#update-training-modal').modal('show');
 
             });
 

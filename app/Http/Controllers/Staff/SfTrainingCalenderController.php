@@ -29,55 +29,99 @@ class SfTrainingCalenderController extends Controller
 
             $this->data['company'] = $request->tenant;
             $this->data['colors'] = $colors = [
-                ['bg' => '#FF9F2D', 'text' => '#FFFFFF'],
-                ['bg' => '#FFFFFF', 'text' => '#00ba34'],
-                ['bg' => '#E8E8E8', 'text' => '#585757'],
-                ['bg' => '#FF961B1A', 'text' => '#FF9F2D'],
-                ['bg' => '#00BA341A', 'text' => '#FFFFFF'],
+                ['bg' => '#0369A1', 'text' => '#FFFFFF'],
+                ['bg' => '#007bff', 'text' => '#FFFFFF'],
+                ['bg' => '#28a745', 'text' => '#FFFFFF'],
+                ['bg' => '#dc3545', 'text' => '#FFFFFF'],
+                ['bg' => '#ffc107', 'text' => '#FFFFFF'],
+                ['bg' => '#17a2b8', 'text' => '#FFFFFF'],
             ];
 
-            $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'trainingCalender.training', 'training')->get();
-
+            $trainingStaff = TrainingCalenderStaff::where('user_id', $user_id)->with('users', 'training')->get();
+            // dd( $trainingStaff);
             $events = [];
             $colorIndex = 0; // Initialize a color index
+            $recentEvents = [];
+            $currentDate = Carbon::now();
+
+            // Define icons for each training type
+            $typeIcons = [
+                'E-learning/Online' => '🎥',
+                'In-person classroom' => '🏫',
+                'Hybrid' => '🔄',
+                'E-learning' => '💻',
+                'Classroom' => '🏫',
+                'E-learning/ Classroom' => '📚'
+            ];
+
+            // foreach ($trainingStaff as $training) {
+            //         $color = $colors[$colorIndex % count($colors)]; // Cycle through the colors array
+            //         $events[] = [
+            //             'title' => $training->training->title,
+            //             'start' => $training->training->start_date,
+            //             'end' => $training->training->end_date, // Add the end date here
+            //             'backgroundColor' => $color['bg'],
+            //             'textColor' => $color['text'],
+            //             'borderColor' => $color['bg'],
+            //             'description' => $training->training->description,
+            //         ];
+            //         $colorIndex++; // Increment the color index
+            // }
 
             foreach ($trainingStaff as $training) {
-                foreach ($training->trainingCalender->training as $train) {
-                    $color = $colors[$colorIndex % count($colors)]; // Cycle through the colors array
+                $startDate = Carbon::parse($training->training->start_date);
+                $endDate = Carbon::parse($training->training->end_date);
+                $color = $colors[$colorIndex % count($colors)];
+                // $color = $colors[array_rand($colors)];
+
+                while ($startDate <= $endDate) {
+                    // Check if time is specified, if not, set to 9 AM and 5 PM
+                    $startTime = $startDate->format('H:i:s') === '00:00:00' ? $startDate->copy()->setHour(9)->setMinute(0)->setSecond(0) : $startDate;
+                    $endTime = $startDate->format('H:i:s') === '00:00:00' ? $startDate->copy()->setHour(17)->setMinute(0)->setSecond(0) : $startDate;
+
                     $events[] = [
-                        'title' => $train->title . ' (' . $training->trainingCalender->title . ')',
-                        'start' => $train->start_date,
-                        'end' => $train->end_date, // Add the end date here
+                        'title' => $training->training->title,
+                        'start' => $startTime->format('Y-m-d H:i:s'),
+                        'end' => $endTime->format('Y-m-d H:i:s'),
                         'backgroundColor' => $color['bg'],
                         'textColor' => $color['text'],
                         'borderColor' => $color['bg'],
-                        'description' => $train->description,
+                        'description' => $training->training->description,
+                        'type' => $training->training->type,
                     ];
-                    $colorIndex++; // Increment the color index
+
+                    $icon = $typeIcons[$training->training->type] ?? '❓'; // Default to question mark if type not found
+
+                    // Check for recent events (within next 5 days)
+                    if ($startDate->isBetween($currentDate, $currentDate->copy()->addDays(2))) {
+                        $dayLabel = $startDate->isToday() ? 'Today' : ($startDate->isTomorrow() ? 'Tomorrow' : $startDate->format('l'));
+                        $recentEvents[] = [
+                            'title' => $training->training->title,
+                            'date' => "{$startDate->format('m/d/Y')}",
+                            'day' => $dayLabel,
+                            'time' => $startTime->format('g A') . ' - ' . $endTime->format('g A'),
+                            'description' => $training->training->description,
+                            'type' => $training->training->type,
+                            'icon' => $icon,
+                        ];
+                    }
+                    $startDate->addDay(); // Move to the next day
                 }
+
+                $colorIndex++; // Increment the color index
             }
 
-            $this->data['events'] = $events;
-            // dd( $this->data['events']);
-            $this->data['today'] = $today = now()->startOfDay();
-
-            $this->data['eventsDisplay'] = $eventsDisplay = TrainingCalenderStaff::where('user_id', $user_id)
-                ->with(['training' => function ($query) {
-                    $today = now()->startOfDay();
-                    $query->whereDate('start_date', '>=', $today);
-                    $query->orderBy('start_date');
-                }])
-                ->get();
-
-            $this->data['groupedEvents'] = $eventsDisplay->groupBy(function ($event) {
-                if (!is_null($event->training)) {
-                    return Carbon::parse($event->training->start_date)->format('Y-m-d');
-                } else {
-                    return [];
-                }
+            // Sort recent events by day and date
+            usort($recentEvents, function ($a, $b) {
+                $dayOrder = ['Today' => 0, 'Tomorrow' => 1] + array_flip(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
+                $dayComparison = $dayOrder[$a['day']] <=> $dayOrder[$b['day']];
+                return $dayComparison === 0 ? strtotime($a['date']) <=> strtotime($b['date']) : $dayComparison;
             });
 
-            // dd($eventsDisplay);
+            $this->data['events'] = $events;
+            $this->data['recentEvents'] = $recentEvents;
+            // dd( count($this->data['events']));
+            $this->data['today'] = $today = now()->startOfDay();
 
 
             return view('staff.training.training_calendar')->with($this->data);
