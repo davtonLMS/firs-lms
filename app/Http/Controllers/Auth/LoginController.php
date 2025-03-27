@@ -59,21 +59,9 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
 
-
-
         $domain_array = explode('.', $request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
 
-
-//        if ($request->getHost() == "lms.fcmb.com") {
-//
-//            $company = Company::where('domain', "fcmblms")->first();
-//            if(!is_object($company)){
-//                return redirect(config('app.url'))->with('error','Company not found');
-//            }
-//            $data['company'] = $company;
-//            return view('auth.login_fcmb')->with($data);
-//        }
 
         if(!is_object($company)){
             if(count($domain_array) > 2){
@@ -104,43 +92,6 @@ class LoginController extends Controller
             return view($company->login_view)->with($data);
         }
 
-//        if ($request->getHost() == "lms.providusbank.com") {
-//
-//
-//            $company = Company::where('domain', "providusacademy")->first();
-//            if(!is_object($company)){
-//                return redirect(config('app.url'))->with('error','Company not found');
-//            }
-//
-//            $data['company'] = $company;
-//
-//            $view = 'auth.company.login_providus';
-//
-//            return view($view)->with($data);
-//        }
-
-
-//        if ($request->getHost() == "lms.armacademy.com.ng") {
-//
-//
-//            $company = Company::where('domain', "armacademy")->first();
-//            if(!is_object($company)){
-//                return redirect(config('app.url'))->with('error','Company not found');
-//            }
-//
-//            $data['company'] = $company;
-//
-//            $view = 'auth.company.login_armacademy';
-//
-//            return view($view)->with($data);
-//        }
-
-
-
-
-
-//        dd($request->getHost());
-
         return view($view)->with($data);
     }
 
@@ -155,7 +106,6 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-    //    dd($request);
         $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
@@ -167,37 +117,20 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-//        if ($request->getHost() == "lms.providusbank.com") {
-//
-//            //check if user exists
-//            $userExist = User::where("email",$request->input('email'))->first();
-//            if(is_object($userExist)){
-//                $login = $this->attemptLogin($request);
-//                if($login) {
-//                    $user = User::find(Auth::id());
-//                }
-//
-//            } else {
-//                return redirect('login')->with('error',"Unable to login");
-//            }
-//
-//        } else {
 
-            $emailExist = User::where('email',$request->input('email'))->first();
-            if(!is_object($emailExist)){
-                $this->guard()->logout();
-                $request->session()->invalidate();
-                return redirect('login')->with('error','account does not exist!');
-            }
+        $emailExist = User::where('email',$request->input('email'))->first();
+        if(!is_object($emailExist)){
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            return redirect('login')->with('error','account does not exist!');
+        }
 
 
 
-            $login = $this->attemptLogin($request);
-            if($login) {
-                $user = User::find(Auth::id());
-            }
-
-//        }
+        $login = $this->attemptLogin($request);
+        if($login) {
+            $user = User::find(Auth::id());
+        }
 
 
         if($login) {
@@ -249,24 +182,9 @@ class LoginController extends Controller
 
                         if($company->custom_domain != "") {
                             $url = 'http://' . $request->getHost();
-//                            $data['company'] = $company;
-//                            return view($company->login_view)->with($data);
-//                        }
-
-//                        if ($request->getHost() == "lms.fcmb.com") {
-//                            $url = 'http://' . $request->getHost();
-//                        } elseif ($request->getHost() == "lms.providusbank.com") {
-//                            $url = 'http://' . $request->getHost();
-//                        } elseif ($request->getHost() == "lms.armacademy.com.ng") {
-//                            $url = 'https://' . $request->getHost();
-
                         } else {
                             $url = 'http://' . $company->domain . '.' . config('app.domain');
                         }
-
-
-
-
 
                         if(is_object($status)){
                             if($status->slug == 'inactive'){
