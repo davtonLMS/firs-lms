@@ -60,6 +60,7 @@ class LoginController extends Controller
         $view = 'auth.login';
 
         $domain_array = explode('.', $request->getHost());
+        dd($request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
 
 
