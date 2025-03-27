@@ -30,8 +30,6 @@ class CustomDomain
         }
 
         if(is_object($company)){
-            dd($company);
-
             $request->merge(['company'=>true,'subscription'=>$company->currentSubscription(),'tenant'=>$company]);
         } else {
             $request->merge(['company' => false]);
