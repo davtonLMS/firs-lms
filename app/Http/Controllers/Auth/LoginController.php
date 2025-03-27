@@ -76,16 +76,11 @@ class LoginController extends Controller
 //        }
 
         if($company->custom_domain != "") {
-//            $company = Company::where('domain', "providusacademy")->first();
             if(!is_object($company)){
                 return redirect(config('app.url'))->with('error','Company not found');
             }
-
             $data['company'] = $company;
-
-            $view = 'auth.company.'.$company->login_view;
-
-            return view($view)->with($data);
+            return view($company->login_view)->with($data);
         }
 
 //        if ($request->getHost() == "lms.providusbank.com") {
