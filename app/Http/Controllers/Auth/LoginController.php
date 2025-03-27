@@ -76,14 +76,13 @@ class LoginController extends Controller
                     }
                     $data['company'] = $company;
 
-                    dd($company);
-
                     if(is_null($company->design)){
                         $view = 'auth.company.login_default';
                     } else {
 
                         $view = 'auth.company.login_' . $company->design;
                     }
+                    return view($view)->with($data);
 
                 }
             }
