@@ -22,7 +22,6 @@ class CustomDomain
 
         $company = Company::where('custom_domain', $domain)->first();
 
-        dd($company);
 
         if(!is_object($company)) {
             if ($sub != 'admin') {
@@ -31,6 +30,8 @@ class CustomDomain
         }
 
         if(is_object($company)){
+            dd($company);
+
             $request->merge(['company'=>true,'subscription'=>$company->currentSubscription(),'tenant'=>$company]);
         } else {
             $request->merge(['company' => false]);
