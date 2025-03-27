@@ -59,7 +59,6 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
 
-        dd($request->getHost());
 
 
         $domain_array = explode('.', $request->getHost());
@@ -105,6 +104,8 @@ class LoginController extends Controller
 
             return view($view)->with($data);
         }
+
+        dd($request->getHost());
 
 
         if(count($domain_array) > 2){
