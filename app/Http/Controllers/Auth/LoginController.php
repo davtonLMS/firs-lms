@@ -62,48 +62,62 @@ class LoginController extends Controller
 
 
         $domain_array = explode('.', $request->getHost());
+        $company = Company::where('custom_domain', $request->getHost())->first();
 
 
-        if ($request->getHost() == "lms.fcmb.com") {
+//        if ($request->getHost() == "lms.fcmb.com") {
+//
+//            $company = Company::where('domain', "fcmblms")->first();
+//            if(!is_object($company)){
+//                return redirect(config('app.url'))->with('error','Company not found');
+//            }
+//            $data['company'] = $company;
+//            return view('auth.login_fcmb')->with($data);
+//        }
 
-            $company = Company::where('domain', "fcmblms")->first();
+        if($company->custom_domain != "") {
+//            $company = Company::where('domain', "providusacademy")->first();
             if(!is_object($company)){
                 return redirect(config('app.url'))->with('error','Company not found');
             }
-            $data['company'] = $company;
-            return view('auth.login_fcmb')->with($data);
-        }
-
-        if ($request->getHost() == "lms.providusbank.com") {
-
-
-            $company = Company::where('domain', "providusacademy")->first();
-            if(!is_object($company)){
-                return redirect(config('app.url'))->with('error','Company not found');
-            }
 
             $data['company'] = $company;
 
-            $view = 'auth.company.login_providus';
+            $view = 'auth.company.'.$company->login_view;
 
             return view($view)->with($data);
         }
 
+//        if ($request->getHost() == "lms.providusbank.com") {
+//
+//
+//            $company = Company::where('domain', "providusacademy")->first();
+//            if(!is_object($company)){
+//                return redirect(config('app.url'))->with('error','Company not found');
+//            }
+//
+//            $data['company'] = $company;
+//
+//            $view = 'auth.company.login_providus';
+//
+//            return view($view)->with($data);
+//        }
 
-        if ($request->getHost() == "lms.armacademy.com.ng") {
 
-
-            $company = Company::where('domain', "armacademy")->first();
-            if(!is_object($company)){
-                return redirect(config('app.url'))->with('error','Company not found');
-            }
-
-            $data['company'] = $company;
-
-            $view = 'auth.company.login_armacademy';
-
-            return view($view)->with($data);
-        }
+//        if ($request->getHost() == "lms.armacademy.com.ng") {
+//
+//
+//            $company = Company::where('domain', "armacademy")->first();
+//            if(!is_object($company)){
+//                return redirect(config('app.url'))->with('error','Company not found');
+//            }
+//
+//            $data['company'] = $company;
+//
+//            $view = 'auth.company.login_armacademy';
+//
+//            return view($view)->with($data);
+//        }
 
 
 
@@ -128,7 +142,7 @@ class LoginController extends Controller
             }
         }
 
-        dd($request->getHost());
+//        dd($request->getHost());
 
         return view($view)->with($data);
     }
