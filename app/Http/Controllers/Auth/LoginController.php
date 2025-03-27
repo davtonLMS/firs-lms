@@ -75,10 +75,32 @@ class LoginController extends Controller
 //            return view('auth.login_fcmb')->with($data);
 //        }
 
-        if($company->custom_domain != "") {
-            if(!is_object($company)){
-                return redirect(config('app.url'))->with('error','Company not found');
+        if(!is_object($company)){
+            if(count($domain_array) > 2){
+                //sub-domain detected
+                $sub = $domain_array[0];
+                if($sub != 'admin')
+                {
+                    $company = Company::where('domain', $sub)->first();
+                    if(!is_object($company)){
+                        return redirect(config('app.url'))->with('error','Company not found');
+                    }
+                    $data['company'] = $company;
+
+                    if(is_null($company->design)){
+                        $view = 'auth.company.login_default';
+                    } else {
+
+                        $view = 'auth.company.login_' . $company->design;
+                    }
+
+                }
             }
+            return redirect(config('app.url'))->with('error','Company not found');
+        }
+
+        if($company->custom_domain != "") {
+
             $data['company'] = $company;
             return view($company->login_view)->with($data);
         }
@@ -116,26 +138,7 @@ class LoginController extends Controller
 
 
 
-        if(count($domain_array) > 2){
-            //sub-domain detected
-            $sub = $domain_array[0];
-            if($sub != 'admin')
-            {
-                $company = Company::where('domain', $sub)->first();
-                if(!is_object($company)){
-                    return redirect(config('app.url'))->with('error','Company not found');
-                }
-                $data['company'] = $company;
 
-                if(is_null($company->design)){
-                    $view = 'auth.company.login_default';
-                } else {
-
-                    $view = 'auth.company.login_' . $company->design;
-                }
-
-            }
-        }
 
 //        dd($request->getHost());
 
