@@ -55,9 +55,11 @@ class ContentController extends Controller
             $host = $request->getHost();
             $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
             if (!in_array($host, $targetHosts)) {
-                return redirect("/login");
+                $url = $host + "/login";
+                dd($url);
+                return redirect($url);
             }
-            dd($host);
+//            dd($host);
 
 
             $this->data['clients'] = Content::where('type','client')->get();
