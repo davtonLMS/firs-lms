@@ -60,7 +60,6 @@ class LoginController extends Controller
         $view = 'auth.login';
 
         $domain_array = explode('.', $request->getHost());
-//        dd($request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
 
 
@@ -79,12 +78,16 @@ class LoginController extends Controller
                     if(is_null($company->design)){
                         $view = 'auth.company.login_default';
                     } else {
-
                         $view = 'auth.company.login_' . $company->design;
                     }
-                    return view($view)->with($data);
 
+//                    return view($view)->with($data);
+
+                } else {
+                    $view = 'auth.login';
                 }
+
+                return view($view)->with($data);
             }
             return redirect(config('app.url'))->with('error','Company not found');
         }
