@@ -100,7 +100,6 @@ class LoginController extends Controller
         }
 
         if($company->custom_domain != "") {
-
             $data['company'] = $company;
             return view($company->login_view)->with($data);
         }

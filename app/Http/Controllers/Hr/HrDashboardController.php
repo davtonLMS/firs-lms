@@ -35,6 +35,8 @@ class HrDashboardController extends Controller
     {
         try {
 
+            dd($request->tenant);
+
             $this->data['subscription'] = $request->subscription;
             $this->data['company'] = $company = $request->tenant;
             $this->data['pagename'] = 'dashboard';
