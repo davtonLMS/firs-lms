@@ -105,7 +105,6 @@ class LoginController extends Controller
             return view($view)->with($data);
         }
 
-        dd($request->getHost());
 
 
         if(count($domain_array) > 2){
@@ -129,6 +128,7 @@ class LoginController extends Controller
             }
         }
 
+        dd($request->getHost());
 
         return view($view)->with($data);
     }
