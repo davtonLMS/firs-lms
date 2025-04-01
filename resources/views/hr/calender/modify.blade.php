@@ -97,7 +97,7 @@ $today = now()->format('Y-m-d');
                                                 <div class="dropdown-menu " aria-labelledby="dropdownMenuButton">
                                                     <a class="dropdown-item font-12 TrainingEditBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}" data-type="{{ $calender->type }}" data-instructor="{{ $calender->instructor }}" data-location="{{ $calender->location }}" data-extra_material_link="{{ $calender->extra_material_link }}">Edit Details</a>
                                                     <a class="dropdown-item font-12 " href="{{ url('hr/training-calender/training/staffs/'.$calender->trainingcalender_id .'/'.$calender->id) }}">Add Staff</a>
-                                                    <a class="dropdown-item font-12 " >Mark Attendance</a>
+                                                    <a class="dropdown-item font-12 "  href="{{ url('hr/training-calender/training/attendance/'.$calender->trainingcalender_id .'/'.$calender->id) }}">Mark Attendance</a>
                                                 </div>
                                             </td>
                                         </tr>

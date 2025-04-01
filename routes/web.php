@@ -110,6 +110,7 @@ Route::get('hr/info',  [ContentController::class, 'info']);
 Route::get('generatepdf/{id}', [SfCourseController::class,'generatePdfCertificate']);
 Route::get('generateforuser/{id}', [SfCourseController::class,'generateCertificateForUser']);
 Route::get('certview/{id}', [SfCourseController::class,'certview']);
+Route::get('tmscertview/{id}', [SfCourseController::class,'tmscertview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
 

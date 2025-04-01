@@ -24,6 +24,10 @@ class Certificate_user extends Model implements Auditable {
     {
         return $this->belongsTo('App\Models\Course');
     }
+    public function training()
+    {
+        return $this->belongsTo('App\Models\Training', 'training_id');
+    }
 
     public function company()
     {

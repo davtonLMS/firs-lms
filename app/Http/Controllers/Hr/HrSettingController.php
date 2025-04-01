@@ -523,8 +523,9 @@ class HrSettingController extends Controller
                 array_push($plan_array, $array);
             }
 
-            $this->data['plan'] = json_encode($plan_array);
+            $this->data['plan'] = json_encode($plan_array); 
 
+            // dd($company->physicalcertificate->name );
             return view('hr.setting.customize_dashboard')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -537,6 +538,7 @@ class HrSettingController extends Controller
 
             //get certificate
             $certificate = Certificate::where('slug',$request->input('certificate_type'))->first();
+            $certificate_p = Certificate::where('slug',$request->input('certificate_type_p'))->first();
 
             $company = $request->tenant;
 
@@ -546,6 +548,9 @@ class HrSettingController extends Controller
             $company->design = $request->input('page_design');
             if(is_object($certificate)){
                 $company->certificate_id = $certificate->id;
+            }
+            if(is_object($certificate_p)){
+                $company->physical_calender_id = $certificate_p->id;
             }
 
 

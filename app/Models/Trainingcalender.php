@@ -21,4 +21,8 @@ class Trainingcalender extends Model
     public function calender_staffs(){
         return $this->hasMany('App\Models\TrainingCalenderStaff');
     }
+
+    public function company(){
+        return $this->belongsTo('App\Models\Company');
+    }
 }

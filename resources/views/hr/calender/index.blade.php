@@ -385,7 +385,6 @@ $today = now()->format('Y-m-d');
                                         <option value="E-learning">E-learning</option>
                                         <option value="Classroom">Classroom</option>
                                         <option value="Hybrid">Hybrid</option>
-                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
@@ -470,7 +469,6 @@ $today = now()->format('Y-m-d');
                                         <option value="E-learning">E-learning</option>
                                         <option value="Classroom">Classroom</option>
                                         <option value="Hybrid">Hybrid</option>
-                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
