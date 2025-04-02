@@ -108,7 +108,7 @@
                                                 <div class="col">
                                                     <div class="custom-control custom-radio">
                                                         <input type="radio" id="home_default" @if($company->design == 'default'){{ 'checked="checked"' }}@endif value="default" name="page_design" class="custom-control-input">
-                                                        <label class="custom-control-label small" for="home_default">Default</label>
+                                                        <label class="custom-control-label small" for="home_default">Default </label>
                                                     </div>
                                                     <img src="{{ asset('hr/img/login1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
                                                 </div>
@@ -144,7 +144,7 @@
                                         <div class="d-flex">
                                             <div class="col">
                                                 <div class="custom-control custom-radio">
-                                                    <input type="radio" id="default" value="default" name="certificate_type" @if($company->certificate == 'default'){{ 'checked="checked"' }}@endif class="custom-control-input">
+                                                    <input type="radio" id="default" value="default" name="certificate_type" @if($company->certificate->name == 'Default'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="default">Default</label>
                                                 </div>
                                                 <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
@@ -152,7 +152,7 @@
 
                                             <div class="col">
                                                 <div class="custom-control custom-radio">
-                                                    <input type="radio" id="style_a" value="style-a" name="certificate_type" @if($company->certificate == 'style-a'){{ 'checked="checked"' }}@endif class="custom-control-input">
+                                                    <input type="radio" id="style_a" value="style-a" name="certificate_type" @if($company->certificate->name == 'Style A'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="style_a">Style A</label>
                                                 </div>
                                                 <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
@@ -160,8 +160,45 @@
 
                                             <div class="col">
                                                 <div class="custom-control custom-radio">
-                                                    <input type="radio" id="style_b" value="style-b" name="certificate_type" @if($company->certificate == 'style-b'){{ 'checked="checked"' }}@endif class="custom-control-input">
+                                                    <input type="radio" id="style_b" value="style-b" name="certificate_type" @if($company->certificate->name == 'Style B'){{ 'checked="checked"' }}@endif class="custom-control-input">
                                                     <label class="custom-control-label small" for="style_b">Style B</label>
+                                                </div>
+                                                <img src="{{ asset('hr/img/cert3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="px-3 mt-3">
+                                    <p class="font-14 mb-2 weight-semi-bold text-left">Choose a certificate for Physical or Hybrid Training</p>
+                                </div>
+
+                                <div class="form-row mt-3">
+
+                                    <div class="form-group col-lg-12">
+                                        <div class="d-flex">
+                                            <div class="col">
+                                                <div class="custom-control custom-radio">
+                                                    <input type="radio" id="default_p" value="default" name="certificate_type_p" @if($company->physicalcertificate->name == 'Default'){{ 'checked="checked"' }}@endif class="custom-control-input">
+                                                    
+                                                    <label class="custom-control-label small" for="default_p">  Default</label>
+                                                </div>
+                                                <img src="{{ asset('hr/img/cert1.png') }}" class="img-fluid mt-2" width="180" alt="Default" />
+                                            </div>
+
+                                            <div class="col">
+                                                <div class="custom-control custom-radio">
+                                                    <input type="radio" id="style_a_p" value="style-a" name="certificate_type_p" @if($company->physicalcertificate->name == 'Style A'){{ 'checked="checked"' }}@endif class="custom-control-input">
+                                                    <label class="custom-control-label small" for="style_a_p"> Style A</label>
+                                                </div>
+                                                <img src="{{ asset('hr/img/cert2.png') }}" class="img-fluid mt-2" width="180" alt="Style A" />
+                                            </div>
+
+                                            <div class="col">
+                                                <div class="custom-control custom-radio">
+                                                    <input type="radio" id="style_b_p" value="style-b" name="certificate_type_p" @if($company->physicalcertificate->name == 'Style B'){{ 'checked="checked"' }}@endif class="custom-control-input">
+                                                    <label class="custom-control-label small" for="style_b_p">Style B</label>
                                                 </div>
                                                 <img src="{{ asset('hr/img/cert3.png') }}" class="img-fluid mt-2" width="180" alt="Style B" />
                                             </div>

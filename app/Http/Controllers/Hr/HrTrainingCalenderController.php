@@ -7,6 +7,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Import\ExcelImport;
+use App\Jobs\TMCGenerateCertificate;
+use App\Models\Certificate;
+use App\Models\Certificate_user;
 use App\Models\Department;
 use App\Models\Division;
 use App\Models\Training;
@@ -84,9 +87,22 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->first();
 
-            $this->data['training'] = Training::where('trainingcalender_id', $id)
-                ->orderBy('created_at', 'desc')
-                ->paginate(20);
+            if (count($_GET) > 0) {
+                if (isset($_GET['s'])) {
+                    $searchTerm = $_GET['s'];
+                    $this->data['training'] = Training::where('trainingcalender_id', $id)
+                        ->where(function ($query) use ($searchTerm) {
+                            $query->where('title', 'LIKE', "%{$searchTerm}%");
+                        })
+                        ->orderBy('created_at', 'desc')
+                        ->paginate(20);
+                }
+            } else {
+                $this->data['training'] = Training::where('trainingcalender_id', $id)
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(20);
+            }
+
             // dd($this->data['training']);
             return view('hr.calender.modify')->with($this->data);
         } catch (\Exception $e) {
@@ -124,7 +140,217 @@ class HrTrainingCalenderController extends Controller
             throw new PageException($e);
         }
     }
+    public function viewattendance(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
 
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['unmarked'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->where('attendance', 0)->with(['users', 'users.gender'])->get();
+            //attendance - 0 = Not Marked , 1 = Approved present, 2 = Pending Approval, 3 = Abesent 
+
+            return view('hr.calender.attendance')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function Markattendance(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'attendance' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            // dd($request->all());
+            //attendance - 0 = Not Marked , 1 = Approved present, 2 = Pending Approval, 3 = Abesent 
+
+            foreach ($request->attendance as $value) {
+                $tcs = TrainingCalenderStaff::find($value);
+                $tcs->attendance = 2;
+                $tcs->save();
+            }
+
+
+            session(['success' => 'Attendance Marked successfully!']);
+            return back();
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+
+
+    public function viewmarkedattendance(Request $request, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['staff_tab'] = true;
+            $this->data['group_tab'] = false;
+            $this->data['training'] = Training::where('trainingcalender_id', $id)->with('students')->get();
+
+            //attendance - 0 = Not Marked , 1 = Approved present, 2 = Pending Approval, 3 = Abesent 
+
+            $this->data['pending_approval'] = Training::where('trainingcalender_id', $id)
+                ->whereHas('students', function ($query) {
+                    $query->where('attendance', 2);
+                })
+                ->with('students')
+                ->withCount([
+                    'students as pending_approval_count' => function ($query) {
+                        $query->where('attendance', 2);
+                    }
+                ])->paginate(20);
+
+
+            $this->data['approved'] = Training::where('trainingcalender_id', $id)
+                ->whereHas('students', function ($query) {
+                    $query->where('attendance', 1);
+                })
+                ->with('students')
+                ->withCount([
+                    'students as approved_count' => function ($query) {
+                        $query->where('attendance', 1);
+                    }
+                ])
+                ->addSelect([
+                    'date_of_approval' => TrainingCalenderStaff::select('updated_at')
+                        ->whereColumn('training_id', 'trainings.id')
+                        ->where('attendance', 1)
+                        ->latest('updated_at') // Get the most recent updated_at
+                        ->limit(1)
+                ])
+                ->paginate(20);
+
+
+
+            return view('hr.calender.markedattendance')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function pendingapproval(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->where('attendance', 2)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+
+            return view('hr.calender.pendingapproval')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function attendanceapproved(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->where('attendance', 1)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+
+            return view('hr.calender.approval')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function approveAttendance(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $action = $request->action;
+            $staff_ids = $request->staff_ids;
+            $training_id = $request->training_id;
+            if ($action == 'approve') {
+                if ($staff_ids == 'all') {
+                    TrainingCalenderStaff::where('attendance', 2)->where('training_id', $training_id)->update(['attendance' => 1]);
+                } else {
+                    foreach ($staff_ids as $staff_id) {
+                        $tcs = TrainingCalenderStaff::find($staff_id);
+                        $tcs->attendance = 1;
+                        $tcs->save();
+                    }
+                }
+
+                //send attendance
+                $users = TrainingCalenderStaff::where('attendance', 1)->where('training_id', $training_id)->where('certificate_sent', 0)->with('training')->get();
+                foreach ($users as $key => $user) {
+                    $resut =  $this->TMCgenerateCertificate($company, $user);
+                    TrainingCalenderStaff::where('attendance', 1)->where('training_id', $training_id)->update(['certificate_sent' => 1]);
+                }
+            } else {
+                if ($staff_ids == 'all') {
+                    TrainingCalenderStaff::where('attendance', 2)->where('training_id', $training_id)->update(['attendance' => 3]);
+                } else {
+                    foreach ($staff_ids as $staff_id) {
+                        $tcs = TrainingCalenderStaff::find($staff_id);
+                        $tcs->attendance = 3;
+                        $tcs->save();
+                    }
+                }
+            }
+            session(['success' => 'Attendance Marked successfully!']);
+            return "success";
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    private function TMCgenerateCertificate($company, $training_staff)
+    {
+
+        //get certificate type
+        $certificate_type = Certificate::where('id', $company->physical_calender_id)->first();
+        if (!is_object($certificate_type)) {
+            $certificate_type = Certificate::where('slug', 'default')->first();
+        }
+        //check if file exists
+        $path = base_path('public/certs/');
+
+        $reference = $training_staff->id . strtotime($training_staff->created_at);
+
+        $file_name = $path . $reference . '.pdf';
+        $url = config('app.domain') . "/tmscertview/" . $training_staff->id .  "?t=now";
+
+        $certificate_path = 'certs/' . $reference . '.pdf';
+
+        $certificate_user = new Certificate_user();
+        $certificate_user->company_id = $company->id;
+        $certificate_user->certificate_id = $certificate_type->id;
+        // $certificate_user->course_id = $training_staff->training->id;
+        $certificate_user->training_id = $training_staff->training->id;
+        $certificate_user->user_id = $training_staff->user_id;
+        $certificate_user->url = $url;
+        $certificate_user->filename = $file_name;
+        $certificate_user->path = $certificate_path;
+        $certificate_user->save();
+
+        //update the tmc staff table to show certificate generated 
+
+        TMCGenerateCertificate::dispatch($certificate_user);
+    }
     public function uploadCalender(Request $request)
     {
         try {

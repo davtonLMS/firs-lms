@@ -52,8 +52,17 @@ $today = now()->format('Y-m-d');
                         </div>
                     </div>
 
-
+                    <hr>
+                    <div class="row text-center mb-3">
+                        <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
+                            <form action="" method="get">
+                                <input name="s" type="text" placeholder="Search Training calender" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                            </form>
+                        </div>
+                    </div>
                 </div>
+
+
 
                 <div class="card--dashboard my-5">
                     <section id="tabs" class="project-tab">
@@ -97,7 +106,9 @@ $today = now()->format('Y-m-d');
                                                 <div class="dropdown-menu " aria-labelledby="dropdownMenuButton">
                                                     <a class="dropdown-item font-12 TrainingEditBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}" data-type="{{ $calender->type }}" data-instructor="{{ $calender->instructor }}" data-location="{{ $calender->location }}" data-extra_material_link="{{ $calender->extra_material_link }}">Edit Details</a>
                                                     <a class="dropdown-item font-12 " href="{{ url('hr/training-calender/training/staffs/'.$calender->trainingcalender_id .'/'.$calender->id) }}">Add Staff</a>
-                                                    <a class="dropdown-item font-12 " >Mark Attendance</a>
+                                                    @if($calender->type == 'In-person classroom' || $calender->type == 'Hybrid' || $calender->type == 'Classroom' || $calender->type == 'E-learning/ Classroom' )
+                                                    <a class="dropdown-item font-12 " href="{{ url('hr/training-calender/training/attendance/'.$calender->trainingcalender_id .'/'.$calender->id) }}">Mark Attendance</a>
+                                                    @endif
                                                 </div>
                                             </td>
                                         </tr>
@@ -196,7 +207,7 @@ $today = now()->format('Y-m-d');
                                         <option value="E-learning">E-learning</option>
                                         <option value="Classroom">Classroom</option>
                                         <option value="Hybrid">Hybrid</option>
-                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
+                                        <!-- <option value="E-learning/ Classroom">E-learning/ Classroom</option> -->
                                     </select>
                                 </div>
                                 <div class="col-md-6">
@@ -281,11 +292,11 @@ $today = now()->format('Y-m-d');
                                         <option value="E-learning">E-learning</option>
                                         <option value="Classroom">Classroom</option>
                                         <option value="Hybrid">Hybrid</option>
-                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
+                                        <!-- <option value="E-learning/ Classroom">E-learning/ Classroom</option> -->
                                     </select>
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text"  name="instructor" class="form-control rounded-0" placeholder="Enter name of Instructor" id="EditInsTraining">
+                                    <input type="text" name="instructor" class="form-control rounded-0" placeholder="Enter name of Instructor" id="EditInsTraining">
                                     <input type="hidden" required="required" name="training_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="EditTrainingIdTraining">
                                 </div>
                             </div>
@@ -297,7 +308,7 @@ $today = now()->format('Y-m-d');
                                     <input type="text" name="material_link" class="form-control rounded-0" placeholder="Enter extra material link" id="EditMatLinkTraining">
                                 </div>
                                 <div class="col-md-6">
-                                    <input type="text"  name="location" class="form-control rounded-0" placeholder="Enter Classroom Venue" id="EditLocaTraining">
+                                    <input type="text" name="location" class="form-control rounded-0" placeholder="Enter Classroom Venue" id="EditLocaTraining">
                                 </div>
                             </div>
 

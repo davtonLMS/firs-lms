@@ -662,6 +662,108 @@
 
         });
     </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#toggle-card').on('click', function() {
+                $('#attendance-card').stop(true).slideToggle(300);
+            });
+
+            function updateSelectedCount() {
+                const checkedCount = $('.list-item-8492 input[type="checkbox"]:checked').length;
+                $('#excluded-count').text(`(${checkedCount}) Selected for Attendance`);
+            }
+
+            $('#search-input-8492').on('input', function() {
+                const searchValue = $(this).val().toLowerCase();
+                $('.list-item-8492').each(function() {
+                    const name = $(this).text().toLowerCase().replace(/\s+/g, ' ');
+                    $(this).toggle(name.includes(searchValue));
+                });
+            });
+
+            $('#user-list').on('change', 'input[type="checkbox"]', function() {
+                updateSelectedCount();
+            });
+
+
+            $('#select-all-btn').on('click', function() {
+                const allChecked = $('.list-item-8492 input[type="checkbox"]:checked').length === $('.list-item-8492 input[type="checkbox"]').length;
+                $('.list-item-8492 input[type="checkbox"]').prop('checked', !allChecked);
+                $(this).text(allChecked ? 'Mark all student present' : 'Unmark all');
+                updateSelectedCount();
+            });
+
+            updateSelectedCount();
+
+            // the approve and decline process below
+            function sendRequest(action, staffIds) {
+                if (confirm(`Are you sure you want to ${action} attendance for the selected users?`)) {
+                    var training_id = $("#training_id").val();
+                    $.ajax({
+                        url: '/hr/approve-attendance',
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            action: action,
+                            staff_ids: staffIds,
+                            training_id: training_id,
+                        },
+                        success: function(response) {
+                            alert('Attendance status changed successfully!');
+                            console.log(response);
+                            // location.reload();
+                        },
+                        error: function() {
+                            alert('Something went wrong!');
+                        }
+                    });
+                }
+            }
+
+            $('#selectAll').on('change', function() {
+                $('.staff-checkbox').prop('checked', this.checked);
+                toggleSelectedButtons();
+            });
+
+            $('.staff-checkbox').on('change', function() {
+                toggleSelectedButtons();
+            });
+
+            function toggleSelectedButtons() {
+                let selectedCount = $('.staff-checkbox:checked').length;
+                if (selectedCount > 0) {
+                    $('#approveSelected, #declineSelected').show();
+                    $('#declineAll, #approveAll').hide();
+                } else {
+                    $('#approveSelected, #declineSelected').hide();
+                    $('#approveAll, #declineAll').show();
+                }
+            }
+
+            $('#approveAll').click(function() {
+                sendRequest('approve', 'all');
+            });
+
+            $('#declineAll').click(function() {
+                sendRequest('decline', 'all');
+            });
+
+            $('#approveSelected').click(function() {
+                let selectedIds = $('.staff-checkbox:checked').map(function() {
+                    return this.value;
+                }).get();
+                sendRequest('approve', selectedIds);
+            });
+
+            $('#declineSelected').click(function() {
+                let selectedIds = $('.staff-checkbox:checked').map(function() {
+                    return this.value;
+                }).get();
+                sendRequest('decline', selectedIds);
+            });
+
+        });
+    </script>
 
     @if(isset($topic_page) && $topic_page == 'yes')
     <script>

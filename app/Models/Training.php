@@ -15,6 +15,11 @@ class Training extends Model
     }
 
     public function trainingCalender(){
-        return $this->belongsTo('App\Models\Trainingcalender');
+        return $this->belongsTo('App\Models\Trainingcalender', '	trainingcalender_id');
     }
+
+    public function students(){
+        return $this->hasMany('App\Models\TrainingCalenderStaff', 'training_id');
+    }
+
 }

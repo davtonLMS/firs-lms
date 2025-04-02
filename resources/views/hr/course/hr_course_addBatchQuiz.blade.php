@@ -50,8 +50,8 @@
                                             </select>
                                         </div>
                                         <div class="form-group px-3 mt-4">
-                                            <label>Total Quiz Duration(in seconds)</label>
-                                            <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">
+                                            <label>Total Quiz Duration(in minutes)</label>
+                                            <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in minutes)">
                                         </div>
 
                                         <div class="card--dashboard">
@@ -85,8 +85,8 @@
                             </div>
 {{--                            <div class="col-md-3 border-right pr-0">--}}
 {{--                                <div class="form-group px-3 mt-4">--}}
-{{--                                    <label>Total Quiz Duration(in seconds)</label>--}}
-{{--                                    <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in seconds)">--}}
+{{--                                    <label>Total Quiz Duration(in minutes)</label>--}}
+{{--                                    <input name="duration" type="number" class="form-control rounded-0" id="" placeholder="Enter Quiz Duration (in minutes)">--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
                         </div>

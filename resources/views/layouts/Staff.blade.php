@@ -129,21 +129,21 @@
                 </button>
 
 
-
                 <div class="collapse navbar-collapse p-3" id="navbarNav">
-
                     <ul class="nav navbar-nav ml-auto">
-                        <div class="theme-toggle">
-                            <span>Light Mode</span>
-                            <label class="switch">
-                                <input type="checkbox" id="themeSwitch">
-                                <span class="slider round"></span>
-                            </label>
-                            <span>Dark Mode</span>
-                        </div>
+                        @if(request()->is('sf/training'))
+                                <div class="theme-toggle">
+                                    <span>Light Mode</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="themeSwitch">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span>Dark Mode</span>
+                                </div>
+                        @endif
                         <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
                             <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }} ejejeje
+                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }} 
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
@@ -155,6 +155,7 @@
 
                     </ul>
                 </div>
+               
             </nav>
         </div>
     </div>

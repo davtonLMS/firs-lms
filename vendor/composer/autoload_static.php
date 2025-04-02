@@ -1003,6 +1003,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Jobs\\ResizeLogo' => __DIR__ . '/../..' . '/app/Jobs/ResizeLogo.php',
         'App\\Jobs\\SendAttachment' => __DIR__ . '/../..' . '/app/Jobs/SendAttachment.php',
         'App\\Jobs\\SendEmail' => __DIR__ . '/../..' . '/app/Jobs/SendEmail.php',
+        'App\\Jobs\\TMCGenerateCertificate' => __DIR__ . '/../..' . '/app/Jobs/TMCGenerateCertificate.php',
         'App\\Jobs\\UploadStaff' => __DIR__ . '/../..' . '/app/Jobs/UploadStaff.php',
         'App\\Ldap\\User' => __DIR__ . '/../..' . '/app/Ldap/User.php',
         'App\\Mail\\GeneralMail' => __DIR__ . '/../..' . '/app/Mail/GeneralMail.php',

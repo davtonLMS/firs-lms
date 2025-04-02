@@ -51,6 +51,9 @@ class Company extends Model implements Auditable {
     public function certificate(){
         return $this->belongsTo('App\Models\Certificate','certificate_id');
     }
+    public function physicalcertificate(){
+        return $this->belongsTo('App\Models\Certificate','physical_calender_id');
+    }
 
     public function status()
     {

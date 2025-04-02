@@ -35,7 +35,7 @@ $today = now()->format('Y-m-d');
                  <div class="row text-center mb-3">
                      <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
                          <form action="" method="get">
-                             <input name="s" type="text" placeholder="Search Training calender" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                             <input name="s" type="text" placeholder="Search Training" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
                          </form>
                      </div>
                  </div>
@@ -385,7 +385,6 @@ $today = now()->format('Y-m-d');
                                         <option value="E-learning">E-learning</option>
                                         <option value="Classroom">Classroom</option>
                                         <option value="Hybrid">Hybrid</option>
-                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
@@ -470,7 +469,6 @@ $today = now()->format('Y-m-d');
                                         <option value="E-learning">E-learning</option>
                                         <option value="Classroom">Classroom</option>
                                         <option value="Hybrid">Hybrid</option>
-                                        <option value="E-learning/ Classroom">E-learning/ Classroom</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6">
