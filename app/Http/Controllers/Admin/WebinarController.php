@@ -251,7 +251,7 @@ class WebinarController extends Controller
                         $mail = new Mail;
                         $mail->subject = 'New Webinar';
                         $mail->to = $item_hr->email;
-                        $mail->company_id = $company->id;
+                        $mail->company_id = $item_hr->company_id;
                         $mail->user_id = $item_hr->id;
                         $mail->email_notification_id = $email_notification_id;
                         $mail->content = $msg;

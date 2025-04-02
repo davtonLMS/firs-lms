@@ -66,6 +66,10 @@ class GenerateCertificate implements ShouldQueue
             chmod($file_name,0777);
         }
 
+        if($company->send_certificate == 0){
+            exit();
+        }
+
 
         $mail = new Mail;
         $mail->subject = 'Certificate of Completion';
