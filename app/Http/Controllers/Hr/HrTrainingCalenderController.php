@@ -87,9 +87,22 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->first();
 
-            $this->data['training'] = Training::where('trainingcalender_id', $id)
-                ->orderBy('created_at', 'desc')
-                ->paginate(20);
+            if (count($_GET) > 0) {
+                if (isset($_GET['s'])) {
+                    $searchTerm = $_GET['s'];
+                    $this->data['training'] = Training::where('trainingcalender_id', $id)
+                        ->where(function ($query) use ($searchTerm) {
+                            $query->where('title', 'LIKE', "%{$searchTerm}%");
+                        })
+                        ->orderBy('created_at', 'desc')
+                        ->paginate(20);
+                }
+            } else {
+                $this->data['training'] = Training::where('trainingcalender_id', $id)
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(20);
+            }
+
             // dd($this->data['training']);
             return view('hr.calender.modify')->with($this->data);
         } catch (\Exception $e) {
@@ -273,7 +286,6 @@ class HrTrainingCalenderController extends Controller
             if ($action == 'approve') {
                 if ($staff_ids == 'all') {
                     TrainingCalenderStaff::where('attendance', 2)->where('training_id', $training_id)->update(['attendance' => 1]);
-
                 } else {
                     foreach ($staff_ids as $staff_id) {
                         $tcs = TrainingCalenderStaff::find($staff_id);
@@ -288,7 +300,6 @@ class HrTrainingCalenderController extends Controller
                     $resut =  $this->TMCgenerateCertificate($company, $user);
                     TrainingCalenderStaff::where('attendance', 1)->where('training_id', $training_id)->update(['certificate_sent' => 1]);
                 }
-
             } else {
                 if ($staff_ids == 'all') {
                     TrainingCalenderStaff::where('attendance', 2)->where('training_id', $training_id)->update(['attendance' => 3]);
@@ -323,7 +334,7 @@ class HrTrainingCalenderController extends Controller
         $file_name = $path . $reference . '.pdf';
         $url = config('app.domain') . "/tmscertview/" . $training_staff->id .  "?t=now";
 
-        $certificate_path = 'certs/' . $reference . '.pdf'; 
+        $certificate_path = 'certs/' . $reference . '.pdf';
 
         $certificate_user = new Certificate_user();
         $certificate_user->company_id = $company->id;
@@ -335,11 +346,10 @@ class HrTrainingCalenderController extends Controller
         $certificate_user->filename = $file_name;
         $certificate_user->path = $certificate_path;
         $certificate_user->save();
-        
+
         //update the tmc staff table to show certificate generated 
 
         TMCGenerateCertificate::dispatch($certificate_user);
-
     }
     public function uploadCalender(Request $request)
     {
