@@ -87,7 +87,7 @@ class LoginController extends Controller
 
                 return view($view)->with($data);
             }
-//            return redirect(config('app.url'))->with('error','Company not found');
+//        return redirect(config('app.url'))->with('error','Company not found');
             return view($view)->with($data);
         }
 
