@@ -1,8 +1,9 @@
-name: Deploy To Staging
+name: Deploy To Sandbox
 
 on:
-  workflow_dispatch:
-    branches: [ master ]
+  push:
+    branches-ignore:
+      - master
 
 jobs:
   deploy:
@@ -15,5 +16,4 @@ jobs:
         USERNAME: ${{ secrets.USERNAME }}
         PORT: ${{ secrets.PORT }}
         KEY: ${{ secrets.STAGINGSSHKEY }}
-#        passphrase: ${{ secrets.PASSPHRASE }}
-        script: 'cd /var/www/davton/html && chmod +x server_deploy.sh && ./server_deploy.sh'
+        script: 'cd /var/www/sandbox/html && chmod +x server_deploy.sh && ./server_deploy.sh'

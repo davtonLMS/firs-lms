@@ -1,19 +1,17 @@
 name: Deploy To Production
 
 on:
-#  workflow_dispatch:
-  push:
-    branches: [ master ]
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - name: Deploy to production
+    - name: Deploy to Production
       uses: appleboy/ssh-action@master
       with:
         host: ${{ secrets.HOST }}
         USERNAME: ${{ secrets.USERNAME }}
         PORT: ${{ secrets.PORT }}
         KEY: ${{ secrets.SSHKEY }}
-        script: 'cd /var/www/davton/html && ./server_deploy.sh'
+        script: 'cd /var/www/davton/html && chmod +x server_deploy.sh && ./server_deploy.sh'

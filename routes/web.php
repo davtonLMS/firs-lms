@@ -111,6 +111,7 @@ Route::get('generatepdf/{id}', [SfCourseController::class,'generatePdfCertificat
 Route::get('generateforuser/{id}', [SfCourseController::class,'generateCertificateForUser']);
 Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('tmscertview/{id}', [SfCourseController::class,'tmscertview']);
+Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
 

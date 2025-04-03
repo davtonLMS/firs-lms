@@ -81,8 +81,6 @@ class LoginController extends Controller
                         $view = 'auth.company.login_' . $company->design;
                     }
 
-//                    return view($view)->with($data);
-
                 } else {
                     $view = 'auth.login';
                 }
