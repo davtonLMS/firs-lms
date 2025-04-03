@@ -16,4 +16,4 @@ jobs:
         USERNAME: ${{ secrets.USERNAME }}
         PORT: ${{ secrets.PORT }}
         KEY: ${{ secrets.SSHKEY }}
-        script: 'sudo cd /var/www/sandbox && chmod +x server_deploy.sh && ./server_deploy.sh'
+        script: 'cd /var/www/sandbox && chmod +x server_deploy.sh && ./server_deploy.sh'
