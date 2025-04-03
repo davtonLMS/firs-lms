@@ -4,8 +4,9 @@
 /public/images
 /public/scorm_zip
 /storage/*.key
+/scripts
 /rsc
-server_deploy.sh
+scripts/server_deploy.sh
 .env
 .env.backup
 .phpunit.result.cache
@@ -13,5 +14,5 @@ Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
-note.txt
+scripts/note.txt
 .qodo
