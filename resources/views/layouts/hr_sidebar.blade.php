@@ -54,11 +54,11 @@
             </a>
         </li>
 
-        <!-- <li class="<?php echo setActivePage($pagename,'certificate'); ?>">
+        <li class="<?php echo setActivePage($pagename,'certificate'); ?>">
             <a href="{{ url('hr/certificate') }}">
                 <img src="{{ asset('hr/img/activity.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Certificates 
             </a>
-        </li> -->
+        </li>
 
         <li class="<?php echo setActivePage($pagename,'training-calender'); ?>">
             <a href="{{ url('hr/training-calender') }}">
