@@ -5,6 +5,7 @@
 /public/scorm_zip
 /storage/*.key
 /rsc
+server_deploy.sh
 .env
 .env.backup
 .phpunit.result.cache
