@@ -9,11 +9,24 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - name: Deploy to Sandbox
-      uses: appleboy/ssh-action@master
+#    - name: Deploy to Sandbox
+#      uses: appleboy/ssh-action@master
+#      with:
+#        host: ${{ secrets.HOST }}
+#        USERNAME: ${{ secrets.USERNAME }}
+#        PORT: ${{ secrets.PORT }}
+#        KEY: ${{ secrets.SSHKEY }}
+#        script: 'cd /var/www/sandbox && chmod +x server_deploy.sh && ./server_deploy.sh'
+
+
+
+
+    - name: Deploy via SCP to Sandbox
+      uses: appleboy/scp-action@v0.1.7
       with:
         host: ${{ secrets.HOST }}
         USERNAME: ${{ secrets.USERNAME }}
         PORT: ${{ secrets.PORT }}
         KEY: ${{ secrets.SSHKEY }}
-        script: 'cd /var/www/sandbox && chmod +x server_deploy.sh && ./server_deploy.sh'
+        source: "*"
+        target: /var/www/sandbox
