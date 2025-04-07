@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Jobs\GenerateCertificate;
 use App\Jobs\SendAttachment;
 use App\Jobs\SendEmail;
+use App\Models\Category;
 use App\Models\Certificate;
 use App\Models\Certificate_user;
 use App\Models\Company;
@@ -65,7 +66,7 @@ class SfCourseController extends Controller
      *
      * @return void
      */
-    protected $page_count = 30;
+    protected $page_count = 15;
     protected $data = array();
     public function __construct()
     {
@@ -1450,7 +1451,7 @@ class SfCourseController extends Controller
         $name->setOption('margin-bottom', 0);
         $name->save($file_name);
 
-        dd($file_name);
+        dd($certificate_path);
         chmod($file_name, 0777);
     }
 
@@ -2842,7 +2843,7 @@ class SfCourseController extends Controller
 
             $user_id = Auth::id();
             //            $query_data = $query_data->whereRaw( MATCH (title,content) AGAINST ('$searchTerm' IN BOOLEAN MODE)");
-            if (isset($_GET['ctype']) || isset($_GET['s'])) {
+            if (isset($_GET['ctype']) || isset($_GET['s']) || isset($_GET['cctype'])) { 
                 if (isset($_GET['ctype'])) {
                     if ($_GET['ctype'] == "self") {
                         $this->data['courses'] = Course_company::where('company_id', $company->id)
@@ -2874,6 +2875,19 @@ class SfCourseController extends Controller
                         $this->data['courses'] = Course_company::where('company_id', $company->id)
                             ->whereHas('Course', function ($q) use ($searchTerm) {
                                 $q->whereRaw("MATCH (`name`,`description`) AGAINST ('" . $searchTerm . "')");
+                            })
+                            ->has('course')
+                            ->has('company')
+                            ->groupBy('course_id')
+                            ->paginate($this->page_count);
+                    }
+                }
+
+                if (isset($_GET['cctype'])) {
+                    if ($_GET['cctype'] != "") {
+                        $this->data['courses'] = Course_company::where('company_id', $company->id)
+                            ->whereHas('Course', function ($q){
+                                $q->where('category_id', $_GET['cctype']);
                             })
                             ->has('course')
                             ->has('company')
@@ -2922,8 +2936,9 @@ class SfCourseController extends Controller
                 $this->data['course_pool'] = array_merge($course_user, $course_request);
             }
 
+            $categories = Category::where('group', 'course');
 
-
+            $this->data['categories'] = $categories->get();
             return view('staff.course.library')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);

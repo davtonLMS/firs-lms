@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\DataController;
 use App\Http\Controllers\Api\ScormController;
+use App\Http\Controllers\Hr\HrTrainingCalenderController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,7 @@ Route::get('get/gender', [DataController::class,'getGender']);
 Route::any('getlms', [DataController::class,'getGender']);
 Route::post('savescormlms', [ScormController::class,'saveLog']);
 Route::post('saveuserscormlog', [ScormController::class,'saveUserScormLog']);
+Route::post('hr/delete-training-calender',  [HrTrainingCalenderController::class, 'deleteTC']);
 
 Route::post('savescormlmstest', [ScormController::class,'saveLogTest']);
 

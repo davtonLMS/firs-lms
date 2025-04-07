@@ -24,7 +24,7 @@
         font-size: 0.7rem;
         font-weight: bold;
         margin-bottom: 10px;
-        text-transform: uppercase;
+        text-transform: uppercase; 
         color: #fff;
     }
 

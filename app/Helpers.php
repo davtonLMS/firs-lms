@@ -586,6 +586,37 @@ if(! function_exists('searchCourseAssignedArray')) {
     }
 }
 
+// if(!function_exists('generateCertificate')) {
+//     function generateCertificate($company, $course_user)
+//     {
+//         //get certificate type
+//         $certificate_type = Certificate::where('id',$company->certificate_id)->first();
+
+//         if(!is_object($certificate_type)){
+//             $certificate_type = Certificate::where('slug','default')->first();
+//         }
+
+//         //check if file exists
+//         $path = base_path('public/certs/');
+//         $reference = $course_user->id.strtotime($course_user->created_at);
+//         $file_name = $path.$reference.'.pdf';
+//         $url = config('app.domain')."/certview/".$course_user->id."?t=now";
+//         $certificate_path = 'certs/'.$reference.'.pdf';
+
+
+//         $certificate_user = new Certificate_user();
+//         $certificate_user->company_id = $course_user->company_id;
+//         $certificate_user->certificate_id = $certificate_type->id;
+//         $certificate_user->course_id = $course_user->course->id;
+//         $certificate_user->user_id = $course_user->user_id;
+//         $certificate_user->url = $url;
+//         $certificate_user->filename = $file_name;
+//         $certificate_user->path = $certificate_path;
+//         $certificate_user->save();
+
+//         GenerateCertificate::dispatch($certificate_user);
+//     }
+// }
 if(!function_exists('generateCertificate')) {
     function generateCertificate($company, $course_user)
     {
@@ -600,7 +631,8 @@ if(!function_exists('generateCertificate')) {
         $path = base_path('public/certs/');
         $reference = $course_user->id.strtotime($course_user->created_at);
         $file_name = $path.$reference.'.pdf';
-        $url = config('app.domain')."/certview/".$course_user->id."?t=now";
+        //$url = config('app.domain')."/certview/".$course_user->id."?t=now";
+        $url = $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
         $certificate_path = 'certs/'.$reference.'.pdf';
 
 
@@ -617,7 +649,6 @@ if(!function_exists('generateCertificate')) {
         GenerateCertificate::dispatch($certificate_user);
     }
 }
-
 
 if(!function_exists('updateMarkScormCourse')) {
     function updateMarkScormCourse($course_user)

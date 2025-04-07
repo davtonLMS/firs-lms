@@ -67,6 +67,7 @@ $kernel = $app->make(Kernel::class);
 //);
 
 //phpinfo();
+//exit();
 $response = tap($kernel->handle(
     $request = Request::capture()
 ))->send();

@@ -509,7 +509,6 @@
                 if (start) {
                     var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
                     $('#start_date_edit').val(formattedStart);
-
                 }
 
                 if (end) {
@@ -607,7 +606,7 @@
                     error: function(xhr, status, error) {
                         // Handle error response
                         console.error('Error:', error);
-                        alert('Failed to delete staff. Please try again.');
+                        alert('Failed to delete training calender. Please try again.');
                     }
                 });
 
@@ -955,6 +954,8 @@
                 var staff_level = $(this).attr("data-staff_level");
                 var department_id = $(this).attr("data-department_id");
                 var gender_id = $(this).attr("data-gender_id");
+                var division_id = $(this).attr("data-division_id");
+                var job_title = $(this).attr("data-job_title");
                 var id = $(this).attr("data-id");
 
                 console.log("firstname", firstname);
@@ -966,6 +967,8 @@
                 $('#ess_sid').val(staff_id);
                 $('#ess_stafflevel').val(staff_level);
                 $('#ess_did').val(department_id);
+                $('#ess_jtitle').val(job_title);
+                $('#ess_dvid').val(division_id);
                 $('#ess_gid').val(gender_id);
                 $('#ess_id').val(id);
 

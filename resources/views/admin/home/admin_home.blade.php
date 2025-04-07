@@ -17,18 +17,18 @@
 
                         <div class="row">
 
-                            <div class="col-md-4 px-md-2 my-3">
-                                <a href="{{ url('company') }}">
-                                    <div class="step-cards step-card--green">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Companies</p>
-                                            <p class="mb-0 text-white--dim">You have {{ $company_count ?? 0 }} companies.</p>
-                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
-                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Companies</button>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
+{{--                            <div class="col-md-4 px-md-2 my-3">--}}
+{{--                                <a href="{{ url('company') }}">--}}
+{{--                                    <div class="step-cards step-card--green">--}}
+{{--                                        <div class="px-3 pt-4 pb-2 position-relative">--}}
+{{--                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Companies</p>--}}
+{{--                                            <p class="mb-0 text-white--dim">You have {{ $company_count ?? 0 }} companies.</p>--}}
+{{--                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />--}}
+{{--                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Companies</button>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </a>--}}
+{{--                            </div>--}}
 
                             <div class="col-md-4 px-md-2 my-3">
                                 <a href="{{ url('courses') }}">
@@ -113,17 +113,17 @@
 
 
 
-                    <div class="col-md-4 px-md-2 my-3">
-                        <a href="{{ url('reports') }}">
-                            <div class="step-cards step-card--orange">
-                                <div class="px-3 pt-4 pb-2 position-relative">
-                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Revenue</p>
-                                    <img src="{{ asset('admin/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />
-                                    <button class="btn btn-card--green mt-2 font-12 py-1">View Revenue</button>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
+{{--                    <div class="col-md-4 px-md-2 my-3">--}}
+{{--                        <a href="{{ url('reports') }}">--}}
+{{--                            <div class="step-cards step-card--orange">--}}
+{{--                                <div class="px-3 pt-4 pb-2 position-relative">--}}
+{{--                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Revenue</p>--}}
+{{--                                    <img src="{{ asset('admin/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />--}}
+{{--                                    <button class="btn btn-card--green mt-2 font-12 py-1">View Revenue</button>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </a>--}}
+{{--                    </div>--}}
 
 {{--                    <div class="col-md-4 px-md-2 my-3">--}}
 {{--                        <a href="{{ url('settings') }}">--}}

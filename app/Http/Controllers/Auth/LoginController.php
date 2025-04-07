@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Auth;
 
 use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
+use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Device;
+use App\Models\Emailcontent;
+use App\Models\Mail;
 use App\Models\Role;
 use App\Providers\RouteServiceProvider;
 use App\ThirdParty\Goservice;
@@ -57,7 +60,7 @@ class LoginController extends Controller
     {
         $data['title'] = 'Login';
         $data['loginpage'] = 'yes';
-        $view = 'auth.login';
+        $view = 'auth.firs_login';
 
         $domain_array = explode('.', $request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
@@ -80,6 +83,7 @@ class LoginController extends Controller
                     } else {
                         $view = 'auth.company.login_' . $company->design;
                     }
+
 
 //                    return view($view)->with($data);
 
@@ -122,7 +126,6 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-
         $emailExist = User::where('email',$request->input('email'))->first();
         if(!is_object($emailExist)){
             $this->guard()->logout();
@@ -137,9 +140,7 @@ class LoginController extends Controller
             $user = User::find(Auth::id());
         }
 
-
         if($login) {
-
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
             }
@@ -167,24 +168,27 @@ class LoginController extends Controller
             $company = $user->company;
             $status = $user->status;
 
-
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
-                    return redirect()->to('http://admin.'.getConfig('app.domain'));
+                 $url = 'http://'.getConfig('app.admin_domain');
+                 return redirect()->to($url);
                 }
 
 
                 if($role->slug == 'staff' || $role->slug == 'hr'){
 
                     if(is_object($company)){
+//                        dd($company);
                         if(is_object($company->status)){
+//                            dd($company->status);
                             if($company->status->slug == 'inactive'){
+//                                dd($company->status->slug);
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
                                 return redirect('/')->with('error','Access denied. Please contact your HR for further details');
                             }
                         }
-
+                      
                         if($company->custom_domain != "") {
                             $url = 'http://' . $request->getHost();
                         } else {
@@ -192,6 +196,7 @@ class LoginController extends Controller
                         }
 
                         if(is_object($status)){
+//                            dd($status);
                             if($status->slug == 'inactive'){
 
                                 $this->guard()->logout();
@@ -219,6 +224,7 @@ class LoginController extends Controller
 
             return $this->sendLoginResponse($request);
         } else {
+
 
             session(['error' =>'Invalid email or password!, Please try again']);
         }
