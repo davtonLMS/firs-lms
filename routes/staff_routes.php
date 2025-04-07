@@ -39,7 +39,7 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::post('sf/course/save-progress', [SfCourseController::class,'saveCourseProgress'])->name('mark_course_progress');
 
     //traing calender
-    Route::get('sf/training/calender', [SfTrainingCalenderController::class,'trainingCalender']); 
+    Route::get('sf/training', [SfTrainingCalenderController::class,'trainingCalender']); 
     Route::get('sf/training/upcoming', [SfTrainingCalenderController::class,'upcomingtraining']); 
 
 //    Route::get('sf/course/scormcomplete/{slug}', [SfCourseController::class,'completeScormCourse']);

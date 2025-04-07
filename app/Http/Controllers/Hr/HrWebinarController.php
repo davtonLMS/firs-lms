@@ -173,7 +173,7 @@ class HrWebinarController extends Controller
                 $webinar->description = $request->input('description');
                 $webinar->speaker = $request->input('speaker');
                 $webinar->speaker_bio = $request->input('speaker_bio');
-                $webinar->send_to = $request->input('send_to_all');
+                $webinar->send_to = $invitedStaff;
                 $webinar->invited_staffs = $invitedStaff;
 
                 if ($request->hasFile('image')) {

@@ -62,24 +62,44 @@ class LoginController extends Controller
         $data['loginpage'] = 'yes';
         $view = 'auth.firs_login';
 
-
-//        dd(Hash::make('dav@2345nju'));
-
-
-//        $mail = new Mail;
-//        $mail->subject = 'Welcome to ' . getConfig('app.name');
-//        $mail->to = 'mahmud.jibril@firs.gov.ng';
-////        $mail->to = 'oluwafemikorede@gmail.com';
-//        $mail->template = 'signup';
-//        $msg = Emailcontent::getContent('welcome-email');
-//        $mail->content = $msg;
-//        $mail->save();
-//        SendEmail::dispatch($mail);
+        $domain_array = explode('.', $request->getHost());
+        $company = Company::where('custom_domain', $request->getHost())->first();
 
 
-        $company = Company::where('domain', "learning")->first();
-        $data['company'] = $company;
+        if(!is_object($company)){
+            if(count($domain_array) > 2){
+                //sub-domain detected
+                $sub = $domain_array[0];
+                if($sub != 'admin')
+                {
+                    $company = Company::where('domain', $sub)->first();
+                    if(!is_object($company)){
+                        return redirect(config('app.url'))->with('error','Company not found');
+                    }
+                    $data['company'] = $company;
 
+                    if(is_null($company->design)){
+                        $view = 'auth.company.login_default';
+                    } else {
+                        $view = 'auth.company.login_' . $company->design;
+                    }
+
+
+//                    return view($view)->with($data);
+
+                } else {
+                    $view = 'auth.login';
+                }
+
+                return view($view)->with($data);
+            }
+            return redirect(config('app.url'))->with('error','Company not found');
+        }
+
+        if($company->custom_domain != "") {
+            $data['company'] = $company;
+            return view($company->login_view)->with($data);
+        }
 
         return view($view)->with($data);
     }
@@ -106,17 +126,19 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-            $emailExist = User::where('email',$request->input('email'))->first();
-            if(!is_object($emailExist)){
-                $this->guard()->logout();
-                $request->session()->invalidate();
-                return redirect('login')->with('error','account does not exist!');
-            }
+        $emailExist = User::where('email',$request->input('email'))->first();
+        if(!is_object($emailExist)){
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            return redirect('login')->with('error','account does not exist!');
+        }
 
-            $login = $this->attemptLogin($request);
-            if($login) {
-                $user = User::find(Auth::id());
-            }
+
+
+        $login = $this->attemptLogin($request);
+        if($login) {
+            $user = User::find(Auth::id());
+        }
 
         if($login) {
             if($user->email_verified_at == null) {
@@ -166,10 +188,12 @@ class LoginController extends Controller
                                 return redirect('/')->with('error','Access denied. Please contact your HR for further details');
                             }
                         }
-
-
-                        $url = 'http://' . $company->domain . '.' . config('app.domain');
-
+                      
+                        if($company->custom_domain != "") {
+                            $url = 'http://' . $request->getHost();
+                        } else {
+                            $url = 'http://' . $company->domain . '.' . config('app.domain');
+                        }
 
                         if(is_object($status)){
 //                            dd($status);

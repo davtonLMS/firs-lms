@@ -22,13 +22,13 @@
     <script defer src="{{ asset('staff/js/solid.js') }}"></script>
     <script defer src="{{ asset('staff/js/fontawesome.js') }}"></script>
 
-{{--    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
+    {{-- <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
     <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap-datepicker.css') }}">
     <link rel="stylesheet" href="{{ asset('staff/css/custom.css') }}">
 
-<!-- Include Tippy.js CSS and JS -->
-<link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
+    <!-- Include Tippy.js CSS and JS -->
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
 
 
     <style>
@@ -36,6 +36,7 @@
             font-size: 1rem;
             color: #B7B7B7;
         }
+
         .custom-select {
             color: #4F4F4F;
         }
@@ -43,99 +44,167 @@
         #learning_path_draft .modal-dialog {
             max-width: 440px !important;
         }
-        .disable_atag{
+
+        .disable_atag {
             pointer-events: none;
             opacity: 0.5;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 20px;
+        }
+
+        .theme-toggle span {
+            color: #fff;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 34px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 20px;
+        }
+
+        .slider::before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            border-radius: 50%;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.4s;
+        }
+
+        input:checked+.slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked+.slider::before {
+            transform: translateX(14px);
         }
     </style>
 </head>
 
 <body class="dashboard-body">
-<!-- 2. AddChat widget -->
-<div id="addchat_app"
-     data-baseurl="<?= url('') ?>"
-     data-csrfname="<?= 'X-CSRF-Token' ?>"
-     data-csrftoken="<?= csrf_token() ?>"
-></div>
+    <!-- 2. AddChat widget -->
+    <div id="addchat_app"
+        data-baseurl="<?= url('') ?>"
+        data-csrfname="<?= 'X-CSRF-Token' ?>"
+        data-csrftoken="<?= csrf_token() ?>"></div>
 
-<div class="top_nav">
-    <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-    <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
-        <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
-            <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
-                <a class="navbar-brand px-4 mx-auto" href="#">
-                    <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="Davton logo">
-                </a>
-            </div>
-            <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse p-3" id="navbarNav">
-                <ul class="nav navbar-nav ml-auto">
+    <div class="top_nav">
+        <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
+        <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
+            <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
+                <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
+                    <a class="navbar-brand px-4 mx-auto" href="#">
+                        <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="Davton logo">
+                    </a>
+                </div>
+                <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-                    <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
-                        <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
-                        </a>
 
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                            <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-                            <a class="dropdown-item font-12" href="#" onclick="startFCM()">Allow notification</a>
-                            <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
-                        </div>
-                    </li>
+                <div class="collapse navbar-collapse p-3" id="navbarNav">
+                    <ul class="nav navbar-nav ml-auto">
+                        @if(request()->is('sf/training'))
+                                <div class="theme-toggle">
+                                    <span>Light Mode</span>
+                                    <label class="switch">
+                                        <input type="checkbox" id="themeSwitch">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span>Dark Mode</span>
+                                </div>
+                        @endif
+                        <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
+                            <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }} 
+                            </a>
 
-                </ul>
-            </div>
-        </nav>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
+                                <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
+                                <a class="dropdown-item font-12" href="#" onclick="startFCM()">Allow notification</a>
+                                <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
+                            </div>
+                        </li>
+
+                    </ul>
+                </div>
+               
+            </nav>
+        </div>
     </div>
-</div>
 
-<div class="wrapper">
+    <div class="wrapper">
 
-    @include('layouts.staff_sidebar')
-    <!-- Sidebar  -->
+        @include('layouts.staff_sidebar')
+        <!-- Sidebar  -->
 
-    @yield('content')
-    <!-- Page Content  -->
+        @yield('content')
+        <!-- Page Content  -->
 
-</div>
+    </div>
 
 
-<!-- jQuery CDN - Slim version (=without AJAX) -->
-<script src="{{ asset('hr/js/jquery.min.js') }}"></script>
-<script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
-<!-- Popper.JS -->
-{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
-<!-- Bootstrap JS -->
-<script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
+    <!-- jQuery CDN - Slim version (=without AJAX) -->
+    <script src="{{ asset('hr/js/jquery.min.js') }}"></script>
+    <script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}"></script>
+    <!-- Popper.JS -->
+    {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
+    <!-- Bootstrap JS -->
+    <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 
-{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
-{{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
-<script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
-<script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
-<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
-<script src="{{ asset('hr/js/utility.js') }}"></script>
+    {{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
+    {{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
+    <script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+    <script src="{{ asset('hr/js/utility.js') }}"></script>
 
-<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
-<!-- Include Popper.js (required for Tippy.js) -->
-<script src="https://unpkg.com/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+    <!-- Include Popper.js (required for Tippy.js) -->
+    <script src="https://unpkg.com/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 
-<!-- Include Tippy.js CSS and JS -->
-<link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
-<script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
-<script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.js"></script>
-@include('layouts.dynamic')
+    <!-- Include Tippy.js CSS and JS -->
+    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
+    <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
+    <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.js"></script>
+    @include('layouts.dynamic')
 
-@if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
+    @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
     <script type="text/javascript">
         let userName = "Welcome {{Auth::user()->firstname}}"
@@ -147,74 +216,126 @@
             window.location = "{{ url('/sf/changepassword') }}";
         });
     </script>
-@endif
-<script>
-    $(document).ready( function () {
-        $(".view").attr('disabled','disabled');
-        $('#edit').on('click', function () {
-            $("input").removeAttr('disabled');
-            $('#edit').hide();
-            $('#submit').show();
-        } );
-        $('#edit-company').on('hidden.bs.modal', function (event) {
-            $(".view").attr('disabled','disabled');
-            $('#edit').show();
-            $('#submit').hide();
+    @endif
+
+    <script>
+        function initTheme() {
+            const darkThemeSelected =
+                localStorage.getItem('darkTheme') !== null &&
+                localStorage.getItem('darkTheme') === 'dark';
+            darkTheme.checked = darkThemeSelected;
+            darkThemeSelected ? document.body.setAttribute('data-theme', 'dark') :
+                document.body.removeAttribute('data-theme');
+        }
+
+        function resetTheme() {
+            
+            if (darkTheme.checked) {
+                document.body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('darkTheme', 'dark');
+            } else {
+                document.body.removeAttribute('data-theme');
+                localStorage.removeItem('darkTheme');
+            }
+        }
+    </script>
+
+    <script>
+        const darkTheme = document.getElementById('themeSwitch');
+        // this is here so we can get the body dark mode before the page displays
+        // otherwise the page will be white for a second... 
+        initTheme();
+
+        window.addEventListener('load', () => {
+            if (darkTheme) {
+                initTheme();
+                darkTheme.addEventListener('change', () => {
+                    resetTheme();
+                });
+            }
         });
-    });
-</script>
-<script>
-    $(document).ready( function () {
-        var table = $('#leaders').DataTable({
-            initComplete: function () {
-                this.api().columns('.select-filter').every( function () {
-                    var column = this;
-                    var colTitle = this.header().innerHTML
-                    var select = $('<div class="col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-                        .prependTo( $('#filters-area') )
-                        .on( 'change', function () {
-                            var val = $.fn.dataTable.util.escapeRegex(
-                                $(this).val()
-                            );
+    </script>
 
-                            column
-                                .search( val ? '^'+val+'$' : '', true, false )
-                                .draw();
-                        } );
+    <script>
+        $(document).ready(function() {
+            $(".view").attr('disabled', 'disabled');
+            $('#edit').on('click', function() {
+                $("input").removeAttr('disabled');
+                $('#edit').hide();
+                $('#submit').show();
+            });
+            $('#edit-company').on('hidden.bs.modal', function(event) {
+                $(".view").attr('disabled', 'disabled');
+                $('#edit').show();
+                $('#submit').hide();
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            var table = $('#leaders').DataTable({
+                initComplete: function() {
+                    this.api().columns('.select-filter').every(function() {
+                        var column = this;
+                        var colTitle = this.header().innerHTML
+                        var select = $('<div class="col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="' + colTitle + '" placeholder="' + colTitle + '"/></div>')
+                            .prependTo($('#filters-area'))
+                            .on('change', function() {
+                                var val = $.fn.dataTable.util.escapeRegex(
+                                    $(this).val()
+                                );
 
-                    column.data().unique().sort().each( function ( d, j ) {
-                        // select.append( '<option>'+d+'</option>' )
-                    } );
-                } );
-            },
-            // processing: true,
-            // serverSide: true,
-            ajax: 'https://reqres.in/api/users',
-            columns: [
-                { data: 'id' },
-                { data: 'last_name' },
-                { data: 'id', render: function (dataField) { return `<span class="px-3 py-1 text-white result--green">`+dataField+`0</span> `; } },
-                { data: 'id', render: function (dataField) { return  `
+                                column
+                                    .search(val ? '^' + val + '$' : '', true, false)
+                                    .draw();
+                            });
+
+                        column.data().unique().sort().each(function(d, j) {
+                            // select.append( '<option>'+d+'</option>' )
+                        });
+                    });
+                },
+                // processing: true,
+                // serverSide: true,
+                ajax: 'https://reqres.in/api/users',
+                columns: [{
+                        data: 'id'
+                    },
+                    {
+                        data: 'last_name'
+                    },
+                    {
+                        data: 'id',
+                        render: function(dataField) {
+                            return `<span class="px-3 py-1 text-white result--green">` + dataField + `0</span> `;
+                        }
+                    },
+                    {
+                        data: 'id',
+                        render: function(dataField) {
+                            return `
                                                         <div class="py-1 px-1 text-white trophy--blue m-0">
                                                             <img src="{{ asset('staff/img/cup.png') }}" class="img-fluid" />
-                                                            <span class="ml-2">`+dataField+`9</span>
-                                                        </div> `; } }
-            ]
+                                                            <span class="ml-2">` + dataField + `9</span>
+                                                        </div> `;
+                        }
+                    }
+                ]
+            });
+            $('#searchbox').on('keyup', function() {
+                table.search(this.value).draw();
+            });
+
+
+
         });
-        $('#searchbox').on( 'keyup', function () {
-            table.search( this.value ).draw();
-        } );
+    </script>
 
 
 
-    });
-</script>
-
-
-
-@if(isset($staff_course_page) && $staff_course_page == 'yes')
+    @if(isset($staff_course_page) && $staff_course_page == 'yes')
     <script>
-        $(document).ready(function (){
+        $(document).ready(function() {
 
             $('.rateCourseModal').click(function() {
                 var url = $(this).attr("data-url");
@@ -226,21 +347,22 @@
 
         });
     </script>
-@endif
+    @endif
 
 
-<!-- 3. AddChat JS -->
-<!-- Modern browsers -->
-{{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
-{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
+    <!-- 3. AddChat JS -->
+    <!-- Modern browsers -->
+    {{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
+    {{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
 
 
 
 
-{{--DISABLE 2023-05-22<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
-@include('layouts.firebasepush')
-{{--<script src="{{ asset('/firebase-messaging-sw.js') }}"></script>--}}
+    {{--DISABLE 2023-05-22<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
+    @include('layouts.firebasepush')
+    {{--<script src="{{ asset('/firebase-messaging-sw.js') }}"></script>--}}
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')
+
 </html>

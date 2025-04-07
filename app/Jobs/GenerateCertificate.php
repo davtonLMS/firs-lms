@@ -48,7 +48,7 @@ class GenerateCertificate implements ShouldQueue
         $course = $certUser->course;
         $company = $certUser->company;
 
-        if($company->domain == 'dataleum'){
+        if($company->domain == 'dataleum'){ 
             exit();
         }
 
@@ -64,6 +64,10 @@ class GenerateCertificate implements ShouldQueue
             $name->save($file_name);
 
             chmod($file_name,0777);
+        }
+
+        if($company->send_certificate == 0){
+            exit();
         }
 
 

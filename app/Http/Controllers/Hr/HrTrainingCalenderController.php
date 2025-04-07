@@ -7,11 +7,17 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Import\ExcelImport;
+use App\Jobs\TMCGenerateCertificate;
+use App\Models\Certificate;
+use App\Models\Certificate_user;
+use App\Models\Department;
+use App\Models\Division;
 use App\Models\Training;
 use App\Models\Trainingcalender;
 use App\User;
 use Carbon\Carbon;
 use App\Models\Role;
+use App\Models\Subsidiary;
 use App\Models\TrainingCalenderStaff;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -38,8 +44,6 @@ class HrTrainingCalenderController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-           
-
             if (count($_GET) > 0) {
                 if (isset($_GET['s'])) {
                     $searchTerm = $_GET['s'];
@@ -53,35 +57,300 @@ class HrTrainingCalenderController extends Controller
                         ->orderBy('created_at', 'desc')
                         ->paginate(20);
                 }
-            }else{
+            } else {
                 $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
-                ->with('training', 'calender_staffs.users')
-                ->withCount('training')
-                ->withCount('calender_staffs')
-                ->orderBy('created_at', 'desc')
-                ->paginate(20);
-            } 
-          
+                    ->with('training', 'calender_staffs.users')
+                    ->withCount('training')
+                    ->withCount('calender_staffs')
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(20);
+            }
             $this->data['training'] = true;
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
                 ->get();
-            // dd($this->data['trainingCalender']); 
-            return view('hr.calender.index')->with($this->data); 
-        } catch (\Exception $e) {
-            throw new PageException($e);
-        }
-    }
-    public function modifyview($id)
-    {
-        try {
-
+            // dd($this->data['trainingCalender']);  
             return view('hr.calender.index')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
+    public function modifyview(Request $request, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+            $this->data['trainingCalender'] = Trainingcalender::where('company_id', $company->id)
+                ->where('id', $id)
+                ->with('training', 'calender_staffs.users')
+                ->withCount('training')
+                ->withCount('calender_staffs')
+                ->orderBy('created_at', 'desc')
+                ->first();
 
+            if (count($_GET) > 0) {
+                if (isset($_GET['s'])) {
+                    $searchTerm = $_GET['s'];
+                    $this->data['training'] = Training::where('trainingcalender_id', $id)
+                        ->where(function ($query) use ($searchTerm) {
+                            $query->where('title', 'LIKE', "%{$searchTerm}%");
+                        })
+                        ->orderBy('created_at', 'desc')
+                        ->paginate(20);
+                }
+            } else {
+                $this->data['training'] = Training::where('trainingcalender_id', $id)
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(20);
+            }
+
+            // dd($this->data['training']);
+            return view('hr.calender.modify')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function addStaffview(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(10);
+
+            // dd($this->data['staffs']);
+            $this->data['all_staffs'] = User::where('company_id', $company->id)
+                ->where('role_id', Role::getId('staff'))
+                ->get();
+
+            $this->data['department'] = Department::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+
+            $this->data['division'] = Division::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+
+
+            return view('hr.calender.staff')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function viewattendance(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['unmarked'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->where('attendance', 0)->with(['users', 'users.gender'])->get();
+            //attendance - 0 = Not Marked , 1 = Approved present, 2 = Pending Approval, 3 = Abesent 
+
+            return view('hr.calender.attendance')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function Markattendance(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'attendance' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            // dd($request->all());
+            //attendance - 0 = Not Marked , 1 = Approved present, 2 = Pending Approval, 3 = Abesent 
+
+            foreach ($request->attendance as $value) {
+                $tcs = TrainingCalenderStaff::find($value);
+                $tcs->attendance = 2;
+                $tcs->save();
+            }
+
+
+            session(['success' => 'Attendance Marked successfully!']);
+            return back();
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+
+
+    public function viewmarkedattendance(Request $request, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['staff_tab'] = true;
+            $this->data['group_tab'] = false;
+            $this->data['training'] = Training::where('trainingcalender_id', $id)->with('students')->get();
+
+            //attendance - 0 = Not Marked , 1 = Approved present, 2 = Pending Approval, 3 = Abesent 
+
+            $this->data['pending_approval'] = Training::where('trainingcalender_id', $id)
+                ->whereHas('students', function ($query) {
+                    $query->where('attendance', 2);
+                })
+                ->with('students')
+                ->withCount([
+                    'students as pending_approval_count' => function ($query) {
+                        $query->where('attendance', 2);
+                    }
+                ])->paginate(20);
+
+
+            $this->data['approved'] = Training::where('trainingcalender_id', $id)
+                ->whereHas('students', function ($query) {
+                    $query->where('attendance', 1);
+                })
+                ->with('students')
+                ->withCount([
+                    'students as approved_count' => function ($query) {
+                        $query->where('attendance', 1);
+                    }
+                ])
+                ->addSelect([
+                    'date_of_approval' => TrainingCalenderStaff::select('updated_at')
+                        ->whereColumn('training_id', 'trainings.id')
+                        ->where('attendance', 1)
+                        ->latest('updated_at') // Get the most recent updated_at
+                        ->limit(1)
+                ])
+                ->paginate(20);
+
+
+
+            return view('hr.calender.markedattendance')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function pendingapproval(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->where('attendance', 2)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+
+            return view('hr.calender.pendingapproval')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function attendanceapproved(Request $request, $tcid, $id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['staffs'] = TrainingCalenderStaff::where('trainingcalender_id', $tcid)->where('training_id', $id)->where('attendance', 1)->with(['users', 'users.gender'])
+                ->orderBy('created_at', 'desc')
+                ->paginate(20);
+
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+            $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
+
+
+            return view('hr.calender.approval')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function approveAttendance(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $action = $request->action;
+            $staff_ids = $request->staff_ids;
+            $training_id = $request->training_id;
+            if ($action == 'approve') {
+                if ($staff_ids == 'all') {
+                    TrainingCalenderStaff::where('attendance', 2)->where('training_id', $training_id)->update(['attendance' => 1]);
+                } else {
+                    foreach ($staff_ids as $staff_id) {
+                        $tcs = TrainingCalenderStaff::find($staff_id);
+                        $tcs->attendance = 1;
+                        $tcs->save();
+                    }
+                }
+
+                //send attendance
+                $users = TrainingCalenderStaff::where('attendance', 1)->where('training_id', $training_id)->where('certificate_sent', 0)->with('training')->get();
+                foreach ($users as $key => $user) {
+                    $resut =  $this->TMCgenerateCertificate($company, $user);
+                    TrainingCalenderStaff::where('attendance', 1)->where('training_id', $training_id)->update(['certificate_sent' => 1]);
+                }
+            } else {
+                if ($staff_ids == 'all') {
+                    TrainingCalenderStaff::where('attendance', 2)->where('training_id', $training_id)->update(['attendance' => 3]);
+                } else {
+                    foreach ($staff_ids as $staff_id) {
+                        $tcs = TrainingCalenderStaff::find($staff_id);
+                        $tcs->attendance = 3;
+                        $tcs->save();
+                    }
+                }
+            }
+            session(['success' => 'Attendance Marked successfully!']);
+            return "success";
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    private function TMCgenerateCertificate($company, $training_staff)
+    {
+
+        //get certificate type
+        $certificate_type = Certificate::where('id', $company->physical_calender_id)->first();
+        if (!is_object($certificate_type)) {
+            $certificate_type = Certificate::where('slug', 'default')->first();
+        }
+        //check if file exists
+        $path = base_path('public/certs/');
+
+        $reference = $training_staff->id . strtotime($training_staff->created_at);
+
+        $file_name = $path . $reference . '.pdf';
+        $url = config('app.domain') . "/tmscertview/" . $training_staff->id .  "?t=now";
+
+        $certificate_path = 'certs/' . $reference . '.pdf';
+
+        $certificate_user = new Certificate_user();
+        $certificate_user->company_id = $company->id;
+        $certificate_user->certificate_id = $certificate_type->id;
+        // $certificate_user->course_id = $training_staff->training->id;
+        $certificate_user->training_id = $training_staff->training->id;
+        $certificate_user->user_id = $training_staff->user_id;
+        $certificate_user->url = $url;
+        $certificate_user->filename = $file_name;
+        $certificate_user->path = $certificate_path;
+        $certificate_user->save();
+
+        //update the tmc staff table to show certificate generated 
+
+        TMCGenerateCertificate::dispatch($certificate_user);
+    }
     public function uploadCalender(Request $request)
     {
         try {
@@ -239,7 +508,43 @@ class HrTrainingCalenderController extends Controller
             $training->save();
 
             session(['success' => 'Training created successfully!']);
-            return redirect('hr/training-calender');
+            return back();
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function EditTraining(Request $request)
+    {
+        try {
+            $validator = Validator::make($request->all(), [
+                'title' => 'required',
+                'start_date' => 'required',
+                'end_date' => 'required',
+                'training_id' => 'required',
+                'mode' => 'required',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+
+            $tc = Training::find($request->training_id);
+            $tc->title = $request->title;
+            $tc->start_date = $request->start_date;
+            $tc->end_date = $request->end_date;
+            $tc->type = $request->mode;
+            if ($request->instructor) {
+                $tc->instructor = $request->instructor;
+            }
+            if ($request->material_link) {
+                $tc->extra_material_link = $request->material_link;
+            }
+            if ($request->location) {
+                $tc->location = $request->location;
+            }
+            $tc->save();
+            session(['success' => 'Training updated successfully!']);
+            return back();
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -249,7 +554,7 @@ class HrTrainingCalenderController extends Controller
 
         try {
             $validator = Validator::make($request->all(), [
-                'user_id' => 'required',
+                'tcalender_id' => 'required',
                 'calendar_id' => 'required',
             ]);
             if ($validator->fails()) {
@@ -258,25 +563,106 @@ class HrTrainingCalenderController extends Controller
             // dd($request->all());
             $userIds = $request->user_id;
             $calendar_id = $request->calendar_id;
+            $tcalender_id = $request->tcalender_id;
+            $department = $request->department;
+            $subsidiary = $request->subsidiary;
+            $division = $request->division;
 
-            foreach ($userIds as $user_id) {
-                $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
-                    ->where('trainingcalender_id', $calendar_id)
-                    ->first();
-                // dd($is_exist, $user_id);
-                if (is_object($is_exist)) {
-                    continue;
+            if ($userIds) {
+                foreach ($userIds as $user_id) {
+                    $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
+                        ->where('trainingcalender_id', $tcalender_id)
+                        ->where('training_id', $calendar_id)
+                        ->first();
+                    if (is_object($is_exist)) {
+                        continue;
+                    }
+
+
+                    $trainingStaff = new TrainingCalenderStaff();
+                    $trainingStaff->trainingcalender_id = $tcalender_id;
+                    $trainingStaff->user_id = $user_id;
+                    $trainingStaff->training_id = $calendar_id;
+                    $trainingStaff->save();
                 }
+            }
 
-                $trainingStaff = new TrainingCalenderStaff();
-                $trainingStaff->trainingcalender_id = $calendar_id;
-                $trainingStaff->user_id = $user_id;
-                $trainingStaff->save();
+            if ($department) {
+                foreach ($department as $dept_id) {
+                    // Get all staff members associated with the department
+                    $staffMembers = User::where('department_id', $dept_id)->pluck('id');
+
+                    foreach ($staffMembers as $user_id) {
+                        $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
+                            ->where('trainingcalender_id', $tcalender_id)
+                            ->where('training_id', $calendar_id)
+                            ->first();
+
+                        if (is_object($is_exist)) {
+                            continue;
+                        }
+
+
+                        $trainingStaff = new TrainingCalenderStaff();
+                        $trainingStaff->trainingcalender_id = $tcalender_id;
+                        $trainingStaff->user_id = $user_id;
+                        $trainingStaff->training_id = $calendar_id;
+                        $trainingStaff->save();
+                    }
+                }
+            }
+            if ($subsidiary) {
+                foreach ($subsidiary as $dept_id) {
+                    // Get all staff members associated with the subsidiary
+                    $staffMembers = User::where('subsidiary_id', $dept_id)->pluck('id');
+
+                    foreach ($staffMembers as $user_id) {
+                        $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
+                            ->where('trainingcalender_id', $tcalender_id)
+                            ->where('training_id', $calendar_id)
+                            ->first();
+
+                        if (is_object($is_exist)) {
+                            continue;
+                        }
+
+                        $trainingStaff = new TrainingCalenderStaff();
+                        $trainingStaff->trainingcalender_id = $tcalender_id;
+                        $trainingStaff->user_id = $user_id;
+                        $trainingStaff->training_id = $calendar_id;
+                        $trainingStaff->save();
+                    }
+                }
+            }
+            if ($division) {
+                foreach ($division as $dept_id) {
+                    // Get all staff members associated with the division
+                    $staffMembers = User::where('division_id', $dept_id)->pluck('id');
+
+                    foreach ($staffMembers as $user_id) {
+                        $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
+                            ->where('trainingcalender_id', $tcalender_id)
+                            ->where('training_id', $calendar_id)
+                            ->first();
+
+                        if (is_object($is_exist)) {
+                            continue;
+                        }
+
+
+                        $trainingStaff = new TrainingCalenderStaff();
+                        $trainingStaff->trainingcalender_id = $tcalender_id;
+                        $trainingStaff->user_id = $user_id;
+                        $trainingStaff->training_id = $calendar_id;
+                        $trainingStaff->save();
+                    }
+                }
             }
 
 
+
             session(['success' => 'Staff Added to Training Calender successfully!']);
-            return redirect('hr/training-calender');
+            return back();
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -289,13 +675,14 @@ class HrTrainingCalenderController extends Controller
             $validator = Validator::make($request->all(), [
                 'staff_train_id' => 'required',
                 'calender_id' => 'required',
+                'traning_id' => 'required',
             ]);
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
 
 
-            DB::table('training_calender_staff')->where('user_id', $request->input('staff_train_id'))->where('trainingcalender_id', $request->input('calender_id'))->delete();
+            DB::table('training_calender_staff')->where('user_id', $request->input('staff_train_id'))->where('trainingcalender_id', $request->input('calender_id'))->where('traning_id', $request->input('traning_id'))->delete();
             session(['success' => 'Staff deleted from Training Calender successfully!']);
             return "success";
         } catch (\Exception $e) {

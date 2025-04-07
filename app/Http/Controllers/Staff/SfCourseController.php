@@ -41,6 +41,8 @@ use App\Models\Role;
 use App\Models\Scorm_log;
 use App\Models\Status;
 use App\Models\SurveyResponse;
+use App\Models\Training;
+use App\Models\TrainingCalenderStaff;
 use App\User;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Carbon\Carbon;
@@ -2488,6 +2490,53 @@ class SfCourseController extends Controller
 
             if (is_object($course->company)) {
                 //custom course
+                $certificate_path = $certificate_type->path . "_custom";
+            }
+
+            if ($company->domain == "armacademy") {
+                $certificate_path = "certificate/arm";
+            }
+
+            return view($certificate_path)->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function tmscertview(Request $request, $staff_id,)
+    {
+        try {
+
+            $validator = Validator::make(['id' => $staff_id], [
+                'id' => 'required|exists:training_calender_staff,id',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(",", $validator->messages()->all()));
+            }
+           
+            $training_calender_staff = TrainingCalenderStaff::find($staff_id);
+            $this->data['training'] = $training = $training_calender_staff->training;
+
+            $this->data['completed_date'] = date('F d,  Y');
+            
+            $this->data['user'] = $user = $training_calender_staff->users;
+            
+            //check if course has already been saved
+            $this->data['course'] = (object) [
+                'name' => $training->title,
+            ];
+            
+            
+            $this->data['company'] = $company = $training_calender_staff->trainingCalender->company;
+            
+            if (is_object($company->physicalcertificate)) {
+                $certificate_type = $company->physicalcertificate;
+            } else {
+                $certificate_type = Certificate::where('slug', 'default')->first();
+            }
+
+            $certificate_path = $certificate_type->path;
+
+            if (is_object($company)) {
                 $certificate_path = $certificate_type->path . "_custom";
             }
 

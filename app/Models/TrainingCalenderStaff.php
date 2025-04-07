@@ -21,6 +21,6 @@ class TrainingCalenderStaff extends Model
         return $this->belongsTo('App\Models\Trainingcalender', 'trainingcalender_id');
     }
     public function training(){
-        return $this->belongsTo('App\Models\Training', 'trainingcalender_id', 'trainingcalender_id');
+        return $this->belongsTo('App\Models\Training', 'training_id');
     }
 }

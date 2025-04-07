@@ -349,6 +349,15 @@
                 $('#training-idid').hide();
                 $('#staff-idid').show();
             });
+            $('#addsingle-home-tab').click(function() {
+                // $('#training-idid').show();
+                // $('#staff-idid').hide();
+            });
+
+            $('#addcat-other-tab').click(function() {
+                // $('#training-idid').hide();
+                // $('#staff-idid').show();
+            });
 
             $('.certy-main').click(function() {
                 $('#normal-certy').show();
@@ -383,6 +392,30 @@
                 $('#back-btn-certy').show();
             });
 
+            $(".custom-checkky").click(function(event) {
+                let checkbox = $(this).find(".select-tick");
+
+                // Toggle checkbox state ONLY if clicking on the div, not the checkbox itself
+                if (!$(event.target).is("input")) {
+                    checkbox.prop("checked", !checkbox.prop("checked"));
+                }
+
+                let isChecked = checkbox.prop("checked");
+
+                // Toggle background color (green when checked)
+                $(this).toggleClass("active", isChecked);
+
+                // Show or hide the corresponding view
+                let targetView = $(this).data("target");
+                $(targetView).toggle(isChecked);
+            });
+
+            // Handle direct checkbox clicks properly
+            $(".select-tick").click(function(event) {
+                event.stopPropagation(); // Prevent double triggering
+                let parentDiv = $(this).closest(".custom-checkky");
+                parentDiv.trigger("click"); // Simulate a div click
+            });
 
 
             $('.modifyCalenderBtn').click(function() {
@@ -476,7 +509,6 @@
                 if (start) {
                     var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
                     $('#start_date_edit').val(formattedStart);
-                    
                 }
 
                 if (end) {
@@ -489,13 +521,13 @@
                 $('#edit-calender-modal').modal('show');
             });
 
-
-            $('#modal-staff-list').on('click', '.DeleteStafftrain', function() {
+            $('.DeleteStafftrain').click(function() {
                 console.log("clicked this DeleteStafftrain");
 
                 // Access the data attribute if needed
                 var staffTrainId = $(this).data("staff-train");
                 var calId = $(this).data("calender");
+                var traning_id = $(this).data("training");
                 console.log("Staff ID for deletion:", calId);
                 // Confirm action (optional)
                 if (!confirm('Are you sure you want to delete this staff from training calender?')) {
@@ -507,7 +539,8 @@
                     type: 'POST',
                     data: {
                         staff_train_id: staffTrainId,
-                        calender_id: calId
+                        calender_id: calId,
+                        traning_id: traning_id
                     },
 
                     headers: {
@@ -587,6 +620,145 @@
                 // console.log("training",training);
                 // console.log("titletitletitle",training.title);
 
+                $('#EditTitleTraining').val('');
+                $('#EditModeTraining').val('');
+                $('#EditInsTraining').val('');
+                $('#EditTrainingIdTraining').val('');
+                $('#EditMatLinkTraining').val('');
+                $('#EditLocaTraining').val('');
+                $('#EditStartTrainingE').val('');
+                $('#EditDateTraining').val('');
+
+                var start = $(this).attr("data-start");
+                var end = $(this).attr("data-end");
+                var title = $(this).attr("data-title");
+                var id = $(this).attr("data-id");
+                var type = $(this).attr("data-type");
+                var instructor = $(this).attr("data-instructor");
+                var location = $(this).attr("data-location");
+                var extra_material_link = $(this).attr("data-extra_material_link");
+
+                if (start) {
+                    var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#EditStartTrainingE').val(formattedStart);
+
+                }
+
+                if (end) {
+                    var formattedEnd = end.split(" ")[0]; // Get only "YYYY-MM-DD"
+                    $('#EditDateTraining').val(formattedEnd);
+                }
+                $('#EditTitleTraining').val(title);
+                $('#EditTrainingIdTraining').val(id);
+                $('#EditModeTraining').val(type);
+                $('#EditInsTraining').val(instructor);
+                $('#EditLocaTraining').val(location);
+                $('#EditMatLinkTraining').val(extra_material_link);
+
+                $('#update-training-modal').modal('show');
+
+            });
+
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('#toggle-card').on('click', function() {
+                $('#attendance-card').stop(true).slideToggle(300);
+            });
+
+            function updateSelectedCount() {
+                const checkedCount = $('.list-item-8492 input[type="checkbox"]:checked').length;
+                $('#excluded-count').text(`(${checkedCount}) Selected for Attendance`);
+            }
+
+            $('#search-input-8492').on('input', function() {
+                const searchValue = $(this).val().toLowerCase();
+                $('.list-item-8492').each(function() {
+                    const name = $(this).text().toLowerCase().replace(/\s+/g, ' ');
+                    $(this).toggle(name.includes(searchValue));
+                });
+            });
+
+            $('#user-list').on('change', 'input[type="checkbox"]', function() {
+                updateSelectedCount();
+            });
+
+
+            $('#select-all-btn').on('click', function() {
+                const allChecked = $('.list-item-8492 input[type="checkbox"]:checked').length === $('.list-item-8492 input[type="checkbox"]').length;
+                $('.list-item-8492 input[type="checkbox"]').prop('checked', !allChecked);
+                $(this).text(allChecked ? 'Mark all student present' : 'Unmark all');
+                updateSelectedCount();
+            });
+
+            updateSelectedCount();
+
+            // the approve and decline process below
+            function sendRequest(action, staffIds) {
+                if (confirm(`Are you sure you want to ${action} attendance for the selected users?`)) {
+                    var training_id = $("#training_id").val();
+                    $.ajax({
+                        url: '/hr/approve-attendance',
+                        method: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            action: action,
+                            staff_ids: staffIds,
+                            training_id: training_id,
+                        },
+                        success: function(response) {
+                            alert('Attendance status changed successfully!');
+                            console.log(response);
+                            // location.reload();
+                        },
+                        error: function() {
+                            alert('Something went wrong!');
+                        }
+                    });
+                }
+            }
+
+            $('#selectAll').on('change', function() {
+                $('.staff-checkbox').prop('checked', this.checked);
+                toggleSelectedButtons();
+            });
+
+            $('.staff-checkbox').on('change', function() {
+                toggleSelectedButtons();
+            });
+
+            function toggleSelectedButtons() {
+                let selectedCount = $('.staff-checkbox:checked').length;
+                if (selectedCount > 0) {
+                    $('#approveSelected, #declineSelected').show();
+                    $('#declineAll, #approveAll').hide();
+                } else {
+                    $('#approveSelected, #declineSelected').hide();
+                    $('#approveAll, #declineAll').show();
+                }
+            }
+
+            $('#approveAll').click(function() {
+                sendRequest('approve', 'all');
+            });
+
+            $('#declineAll').click(function() {
+                sendRequest('decline', 'all');
+            });
+
+            $('#approveSelected').click(function() {
+                let selectedIds = $('.staff-checkbox:checked').map(function() {
+                    return this.value;
+                }).get();
+                sendRequest('approve', selectedIds);
+            });
+
+            $('#declineSelected').click(function() {
+                let selectedIds = $('.staff-checkbox:checked').map(function() {
+                    return this.value;
+                }).get();
+                sendRequest('decline', selectedIds);
             });
 
         });
