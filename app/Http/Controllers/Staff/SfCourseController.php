@@ -697,7 +697,7 @@ class SfCourseController extends Controller
                 }
             }
 
-            // dd($course_lp_status_array);
+            dd($course_lp_status_array);
             // Get the array of course_ids (keys)
             $lp_level_course_ids = array_keys($course_lp_status_array);
 
