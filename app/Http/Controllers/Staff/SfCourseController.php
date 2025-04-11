@@ -704,7 +704,7 @@ class SfCourseController extends Controller
             // Find the index of the current course in the array
             $current_lpcourse_index = array_search($learning_path_course->learning_path_level_id, $lp_level_course_ids);
 
-            dd($course_lp_status_array, $lp_level_course_ids, $current_lpcourse_index, $current_lpcourse_index, $getallUserLearniingpathcourse);
+            // dd($course_lp_status_array, $lp_level_course_ids, $current_lpcourse_index, $current_lpcourse_index, $getallUserLearniingpathcourse);
 
             // Check if the current course is not the first in the array
             if ($current_lpcourse_index > 0) {
