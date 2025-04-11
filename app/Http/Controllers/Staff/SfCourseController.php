@@ -231,6 +231,8 @@ class SfCourseController extends Controller
             $userId = Auth::id();
             $this->data['learning_path'] = $learning_path = Learning_path::where('slug', $slug)->first();
 
+            // dd($userId, $this->data['learning_path']);
+
             $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
                 ->orderBy('name', 'asc')
                 ->get();
@@ -697,13 +699,15 @@ class SfCourseController extends Controller
                 }
             }
 
-            // dd($course_lp_status_array);
+           
             // Get the array of course_ids (keys)
             $lp_level_course_ids = array_keys($course_lp_status_array);
 
             // Find the index of the current course in the array
             $current_lpcourse_index = array_search($learning_path_course->learning_path_level_id, $lp_level_course_ids);
-
+            dd($course_lp_status_array);
+            dd($lp_level_course_ids);
+            dd($current_lpcourse_index);
 
             // Check if the current course is not the first in the array
             if ($current_lpcourse_index > 0) {
@@ -719,7 +723,7 @@ class SfCourseController extends Controller
                 }
 
                 // If all previous courses are completed, allow access to the current course
-                echo "continue";
+                echo "";
             }
 
             //getting the courses in a particular level that the course exist
@@ -767,7 +771,7 @@ class SfCourseController extends Controller
                 ->pluck('course_id');
 
             if ($previous_completed_courses->contains($course_id)) {
-                return back()->with('error', 'Course completed proceed to the next course');
+                return back()->with('error', 'Course completed proceed to the next course'); 
             }
 
             //checking if the previous learning path is completed before proceeding
