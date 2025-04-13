@@ -260,7 +260,7 @@ class HrCourseController extends Controller
             //                ->where('company_id',$company->id)
             //                ->where('status_id',Status::getId('uncompleted','course'))
             //                ->with('course')
-            //                ->whereNull('visible')->toSql());
+            //                ->whereNull('visible')->toSql()); 
 
             return view('hr.course.hr_staff_courses')->with($this->data);
         } catch (\Exception $e) {

@@ -1,6 +1,9 @@
 @extends('layouts.Hr')
 @section('content')
-
+@php
+use Carbon\Carbon;
+$today = now()->format('Y-m-d');
+@endphp
 
     <!-- Page Content  -->
     <div id="content">
@@ -177,10 +180,16 @@
                                     Microsoft Teams
                                 </label>
                             </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="medium" id="exampleRadios2" value="google-meet">
+                                <label class="form-check-label" for="exampleRadios2">
+                                    Google Meet
+                                </label>
+                            </div>
                         </div>
                         <div class="form-group col-lg-4">
                             <label>Webinar Date</label>
-                            <input id="departmentModalInput" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
+                            <input id="departmentModalInput" type="date" min="{{ $today }}" name="date" placeholder="Webinar Date" class="form-control " required> 
                         </div>
                         <div class="form-group col-lg-4">
                             <label>Webinar Start Time</label>

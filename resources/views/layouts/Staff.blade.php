@@ -105,6 +105,10 @@
         input:checked+.slider::before {
             transform: translateX(14px);
         }
+        .bold-and-color{
+            font-weight: bold;
+            color:  #4F4F4F;
+        }
     </style>
 </head>
 
