@@ -72,6 +72,7 @@ class LoginController extends Controller
                     dd($company);
 
                     if(!is_object($company)){
+                        dd($company);
                         return redirect(config('app.url'))->with('error','Company not found');
                     }
                     $data['company'] = $company;
