@@ -62,7 +62,6 @@ class LoginController extends Controller
         $domain_array = explode('.', $request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
 
-
         if(!is_object($company)){
             if(count($domain_array) > 2){
                 //sub-domain detected
@@ -70,6 +69,8 @@ class LoginController extends Controller
                 if($sub != 'admin')
                 {
                     $company = Company::where('domain', $sub)->first();
+                    dd($company);
+
                     if(!is_object($company)){
                         return redirect(config('app.url'))->with('error','Company not found');
                     }
