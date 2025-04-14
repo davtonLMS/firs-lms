@@ -110,7 +110,7 @@
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
 {{--                                            <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#webinar">Edit</a>--}}
                                             <a class="dropdown-item font-12" href="{{ url('hr/webinar/invitees/'.$web->slug) }}">View Invitees</a>
-                                            <a class="dropdown-item font-12" href="{{ url('hr/webinar/registrants/'.$web->slug) }}">View Registrants</a>
+                                            <!-- <a class="dropdown-item font-12" href="{{ url('hr/webinar/registrants/'.$web->slug) }}">View Registrants</a> -->
                                             <a class="dropdown-item font-12" href="{{ url('hr/webinar/attendees/'.$web->slug) }}">View Attendees</a>
                                             <a class="dropdown-item font-12" href="#">Disable</a>
                                             <a class="dropdown-item font-12" href="#">Delete</a>

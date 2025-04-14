@@ -306,7 +306,7 @@ class HrWebinarController extends Controller
                 ->with('user')
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
-
+   
             return view('hr.webinar.hr_webinar_invitees')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
@@ -397,11 +397,18 @@ class HrWebinarController extends Controller
             }
 
             $this->data['slug'] = $webinar_slug;
-            $this->data['regs'] = Webinar_attendee::where('webinar_id',$webinar->id)
+            // $this->data['regs'] = Webinar_attendee::where('webinar_id',$webinar->id)
+            //     ->orderBy('id','desc')
+            //     ->paginate($this->page_count);
+
+                $this->data['regs'] = Webinar_attendee::where('webinar_id',$webinar->id)
+                ->with('user')
+                ->with('webinar')
                 ->orderBy('id','desc')
                 ->paginate($this->page_count);
 
-            return view('hr.webinar.hr_webinar_attendees')->with($this->data);
+                // dd($this->data['reggs']);
+            return view('hr.webinar.hr_webinar_attendees')->with($this->data); 
         } catch (\Exception $e){
             throw new PageException($e);
         }
