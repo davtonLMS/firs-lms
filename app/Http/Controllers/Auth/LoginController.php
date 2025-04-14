@@ -139,8 +139,6 @@ class LoginController extends Controller
         if($login) {
 
             if($user->email_verified_at == null) {
-                dd($user);
-
                 return redirect('/logout')->with('error','Please verify account first');
             }
 
