@@ -354,7 +354,7 @@ class HrWebinarController extends Controller
         try
         {
 
-            dd($webinar_slug);
+            // dd($webinar_slug);
             $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
 
             if(!is_object($webinar))

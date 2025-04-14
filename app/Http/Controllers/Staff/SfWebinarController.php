@@ -8,6 +8,7 @@ use App\Models\Webinar;
 use App\Models\Webinar_attendee;
 use App\Models\Webinar_hr;
 use App\Models\Webinar_register;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -40,16 +41,15 @@ class SfWebinarController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['webinars'] = Webinar_hr::where('user_id',$user_id)
+            $this->data['webinars'] = Webinar_hr::where('user_id', $user_id)
                 ->with('webinar')
-                ->orderBy('id','desc')
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
             return view('staff.webinar.staff_webinar')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function details(Request $request, $slug)
@@ -61,19 +61,18 @@ class SfWebinarController extends Controller
             ]);
 
             if ($validator->fails()) {
-                $error_msg = implode(",",$validator->messages()->all());
+                $error_msg = implode(",", $validator->messages()->all());
                 return redirect('sf/webinar')->with('error', $error_msg);
             }
 
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['webinar'] = Webinar::where('slug',$slug)->first();
+            $this->data['webinar'] = Webinar::where('slug', $slug)->first();
 
             return view('staff.webinar.staff_webinar_detail')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
 
     public function registerUser(Request $request, $slug)
@@ -85,18 +84,67 @@ class SfWebinarController extends Controller
             ]);
 
             if ($validator->fails()) {
-                $error_msg = implode(",",$validator->messages()->all());
+                $error_msg = implode(",", $validator->messages()->all());
                 return redirect('sf/webinar')->with('error', $error_msg);
             }
 
             $this->data['company'] = $company = $request->tenant;
 
-            $webinar = Webinar::where('slug',$slug)->first();
+            $webinar = Webinar::where('slug', $slug)->first();
+
+            if (!$webinar) {
+                return redirect('sf/webinar')->with('error', "Webinar not found");
+            }
+
+            // Set timezone to GMT+1
+            $currentTime = Carbon::now('GMT+1');
+            $startTime = Carbon::parse($webinar->start_time, 'GMT+1');
+            $endTime = $webinar->end_time ? Carbon::parse($webinar->end_time, 'GMT+1') : $startTime->copy()->addMinutes($webinar->duration);
+
+            // dd($currentTime, $startTime, $endTime);
+
+            $existingAttendee = Webinar_attendee::where('webinar_id', $webinar->id)
+                ->where('user_id', Auth::id())
+                ->first();
+
+            if ($existingAttendee) {
+                // return redirect()->to($webinar->link)
+                $link = $webinar->link;
+
+                if (!str_starts_with($link, 'http://') && !str_starts_with($link, 'https://')) {
+                    $link = 'https://' . ltrim($link, '/');
+                }
+
+                return redirect()->away($link);
+            }
+
+            // If webinar has ended
+            if ($currentTime->greaterThan($endTime)) {
+                return back()->with('error', "Webinar has already ended.");
+            }
+
+            // If joining too early (e.g., more than 15 mins before start)
+            if ($currentTime->lessThan($startTime->copy()->subMinutes(15))) {
+                return back()->with('error', "Too early to join this webinar.");
+                // return response()->json(['message' => 'Too early to join this webinar.'], 403);
+            }
+
+            // Determine remark
+            if ($currentTime->lessThan($startTime)) {
+                $remark = 'early bird';
+            } elseif ($currentTime->greaterThan($startTime->copy()->addMinutes($webinar->duration / 2))) {
+                $remark = 'late';
+            } elseif ($currentTime->diffInMinutes($startTime) <= 20) {
+                $remark = 'present';
+            } else {
+                $remark = 'present';
+            }
 
             $attendee = new  Webinar_attendee();
             $attendee->company_id = $company->id;
             $attendee->webinar_id = $webinar->id;
             $attendee->user_id = Auth::id();
+            $attendee->remark = $remark;
             $attendee->save();
 
             $reg = new  Webinar_register();
@@ -108,12 +156,16 @@ class SfWebinarController extends Controller
 
 
             //redirect users
-            return redirect()->to($webinar->link);
+            // return redirect()->to($webinar->link);
+            $link = $webinar->link;
 
-        } catch (\Exception $e){
+            if (!str_starts_with($link, 'http://') && !str_starts_with($link, 'https://')) {
+                $link = 'https://' . ltrim($link, '/');
+            }
+
+            return redirect()->away($link);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
-
     }
-
 }

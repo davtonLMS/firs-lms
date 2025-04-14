@@ -38,11 +38,11 @@
                             </div>
                         </form>
                     </div>
-                    <div class="col-lg-12" id="custom-certy" style="display: none;">
+                    <!-- <div class="col-lg-12" id="custom-certy" style="display: none;">
                         <div class="col-lg-4 ml-auto mx-0 mb-3">
                             <button class="btn btn-success btn-block" data-toggle="modal" data-target="#create-certificate-modal">Create new custom certificate</button>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
 
                 <div class="card--dashboard">
@@ -50,7 +50,7 @@
                         <nav>
                             <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
                                 <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3 certy-main" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Certificate</a>
-                                <a class="nav-item nav-link text-uppercase  weight-semi-bold py-3 certy-custom" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">custom certificate</a>
+                                <!-- <a class="nav-item nav-link text-uppercase  weight-semi-bold py-3 certy-custom" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">custom certificate</a> -->
                             </div>
                         </nav>
                         <div class="tab-content my-3" id="nav-tabContent">
