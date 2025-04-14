@@ -70,7 +70,6 @@ class LoginController extends Controller
                 {
                     $company = Company::where('domain', $sub)->first();
                     if(!is_object($company)){
-                        dd($company);
                         return redirect(config('app.url'))->with('error','Company not found');
                     }
                     $data['company'] = $company;
@@ -140,6 +139,8 @@ class LoginController extends Controller
         if($login) {
 
             if($user->email_verified_at == null) {
+                dd($user);
+
                 return redirect('/logout')->with('error','Please verify account first');
             }
 
