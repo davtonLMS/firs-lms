@@ -69,8 +69,6 @@ class LoginController extends Controller
                 if($sub != 'admin')
                 {
                     $company = Company::where('domain', $sub)->first();
-                    dd($company);
-
                     if(!is_object($company)){
                         dd($company);
                         return redirect(config('app.url'))->with('error','Company not found');
