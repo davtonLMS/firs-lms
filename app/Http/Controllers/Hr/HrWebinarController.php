@@ -133,7 +133,7 @@ class HrWebinarController extends Controller
         try
         {
             $this->data['company'] = $company = $request->tenant;
-            $slug = Str::slug($request->input('name'));
+            $slug = Str::slug($request->input('name')); 
             $medium = $request->input('medium');
 
             $category = Category::where('slug',$medium)->first();
@@ -154,9 +154,11 @@ class HrWebinarController extends Controller
                 if($request->input('send_to_all') == ''){
                     $invitedStaff = implode( ',', $request->input('staffs') );
                 } else {
-                    $invitedStaff = '';
+                    $staff_role_id = Role::getId('staff');
+                    $allstaffs = User::where('company_id',$company->id)
+                        ->where('role_id',$staff_role_id)->get();
+                        $invitedStaff = implode(',', $allstaffs->pluck('id')->toArray());
                 }
-
 
                 $webinar = new Webinar();
                 $webinar->name = $request->input('name');

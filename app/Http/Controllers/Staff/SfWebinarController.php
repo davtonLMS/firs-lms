@@ -134,7 +134,7 @@ class SfWebinarController extends Controller
                 $remark = 'early bird';
             } elseif ($currentTime->greaterThan($startTime->copy()->addMinutes($webinar->duration / 2))) {
                 $remark = 'late';
-            } elseif ($currentTime->diffInMinutes($startTime) <= 20) {
+            } elseif ($currentTime->diffInMinutes($startTime) <= 30) {
                 $remark = 'present';
             } else {
                 $remark = 'present';
