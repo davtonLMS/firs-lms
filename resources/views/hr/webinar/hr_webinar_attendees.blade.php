@@ -60,22 +60,28 @@
                                             <th class="text-dark select-filter">Name</th>
                                             <th class="text-dark select-filter">Email</th>
                                             <th class="text-dark select-filter">Company</th>
+                                            <th class="text-dark select-filter">Remark</th>
 {{--                                            <th class="text-dark">Date Registered</th>--}}
                                             <th class="text-dark">Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
+
                                     @foreach($regs as $item)
+                                        @if(is_object($item->user))
                                         <tr>
                                             <td >{{ $i }}</td>
-                                            <td >{{ $item->firstname.' '.$item->lastname }}</td>
-                                            <td >{{ $item->email }}</td>
-                                            <td >Company</td>
-                                            <td>{{ date('Y-m-d', strtotime($item->registered_date)) }}</td>
-                                            <td>
-                                                <a href="{{ url('delete/webinar_registrants') }}" class="btn btn-outline--green py-1 font-11 bg-transparent edit_id" onclick="return confirm('Are you sure?')">Delete</a>
-                                            </td>
+                                            <td >{{ $item->user->firstname.' '.$item->user->lastname }}</td>
+                                            <td >{{ $item->user->email }}</td>
+                                            <td >{{ $item->webinar->name }}</td>
+                                            <td >{{ $item->remark }}</td>
+                                            <td>{{ date('Y-m-d', strtotime($item->created_at)) }}</td>
+                                            <!-- <td>
+                                                <a href="{{ url('delete/webinar_hr/'.$item->id) }}" onclick="return confirm('Are you sure?')" class="btn btn-outline--green py-1 font-11 bg-transparent edit_id" onclick="return confirm('Are you sure?')">Delete</a>
+                                            </td> -->
                                         </tr>
+                                        @endif
+                                        <?php $i++; ?>
                                     @endforeach
                                     </tbody>
                                 </table>
