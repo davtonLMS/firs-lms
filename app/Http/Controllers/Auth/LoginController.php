@@ -62,7 +62,6 @@ class LoginController extends Controller
         $domain_array = explode('.', $request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
 
-
         if(!is_object($company)){
             if(count($domain_array) > 2){
                 //sub-domain detected
@@ -75,8 +74,8 @@ class LoginController extends Controller
                     }
                     $data['company'] = $company;
 
-                    if(is_null($company->design)){
-                        $view = 'auth.company.login_default';
+                    if(is_null($company->design) || $company->design == "") {
+                        $view = 'auth.company.login_default'; //
                     } else {
                         $view = 'auth.company.login_' . $company->design;
                     }
@@ -87,7 +86,8 @@ class LoginController extends Controller
 
                 return view($view)->with($data);
             }
-            return redirect(config('app.url'))->with('error','Company not found');
+//        return redirect(config('app.url'))->with('error','Company not found');
+            return view($view)->with($data);
         }
 
         if($company->custom_domain != "") {

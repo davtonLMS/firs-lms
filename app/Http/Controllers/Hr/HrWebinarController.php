@@ -53,8 +53,8 @@ class HrWebinarController extends Controller
             'clientId'                => config('teams.OAUTH_APP_ID'),
             'clientSecret'            => config('teams.OAUTH_APP_PASSWORD'),
             'redirectUri'             => config('teams.OAUTH_REDIRECT_URI'),
-            'urlAuthorize'            => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
-            'urlAccessToken'          => config('teams.OAUTH_AUTHORITY').config('teams.OAUTH_TOKEN_ENDPOINT'),
+            'urlAuthorize'            => config('teams.OAUTH_AUTHORITY') . config('teams.OAUTH_AUTHORIZE_ENDPOINT'),
+            'urlAccessToken'          => config('teams.OAUTH_AUTHORITY') . config('teams.OAUTH_TOKEN_ENDPOINT'),
             'urlResourceOwnerDetails' => '',
             'scopes'                  => config('teams.OAUTH_SCOPES')
         ]);
@@ -71,13 +71,10 @@ class HrWebinarController extends Controller
 
     public function index(Request $request)
     {
-        try
-        {
+        try {
             $this->data['company'] = $company = $request->tenant;
-            if(isset($_GET['code']))
-            {
-                if(isset($_COOKIE['webinar_id']))
-                {
+            if (isset($_GET['code'])) {
+                if (isset($_COOKIE['webinar_id'])) {
                     $webinar_id = $_COOKIE['webinar_id'];
                     setcookie("webinar_id", "", time() - 3600);
 
@@ -85,15 +82,14 @@ class HrWebinarController extends Controller
                     $authorization_code = $request->query('code');
                     $accessToken = $team->getAccessToken($authorization_code);
 
-                    if($accessToken)
-                    {
+                    if ($accessToken) {
                         $webinar = Webinar::find($webinar_id);
                         $meeting = $team->createAMeeting($webinar);
                         $webinar->link = $meeting->joinUrl;
                         $webinar->response = serialize($meeting);
                         $webinar->save();
 
-                        session(['success'=>'Webinar created']);
+                        session(['success' => 'Webinar created']);
                         return redirect('webinar');
                     }
                 }
@@ -101,58 +97,57 @@ class HrWebinarController extends Controller
 
             $this->data['title'] = 'Manage Webinar';
 
-            if((count($_GET) > 0) && !isset($_GET['code'])) {
+            if ((count($_GET) > 0) && !isset($_GET['code'])) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
-                $this->data['webinar'] = Webinar::where('company_id',$company->id)
-                    ->orderBy('id','desc')
-                    ->whereBetween('created_at',[$fromDate, $toDate])
+                $this->data['webinar'] = Webinar::where('company_id', $company->id)
+                    ->orderBy('id', 'desc')
+                    ->whereBetween('created_at', [$fromDate, $toDate])
                     ->paginate($this->page_count);
             } else {
-                $this->data['webinar'] = Webinar::where('company_id',$company->id)
-                    ->orderBy('id','desc')
+                $this->data['webinar'] = Webinar::where('company_id', $company->id)
+                    ->orderBy('id', 'desc')
                     ->paginate($this->page_count);
             }
 
 
             $staff_role_id = Role::getId('staff');
-            $this->data['staffs'] = User::where('company_id',$company->id)
-                ->where('role_id',$staff_role_id)->get();
+            $this->data['staffs'] = User::where('company_id', $company->id)
+                ->where('role_id', $staff_role_id)->get();
 
             $this->data['webinarpage'] = 'yes';
 
             return view('hr.webinar.hr_webinar')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
     public function add(Request $request)
     {
-        try
-        {
+        try {
             $this->data['company'] = $company = $request->tenant;
             $slug = Str::slug($request->input('name')); 
             $medium = $request->input('medium');
 
-            $category = Category::where('slug',$medium)->first();
+            $category = Category::where('slug', $medium)->first();
 
             $category_id = is_object($category) ? $category->id : null;
 
             $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
-            $is_exist = Webinar::where('slug',$slug)->first();
+            $is_exist = Webinar::where('slug', $slug)->first();
 
             $date = date('Y-m-d', strtotime($request->input('date')));
             $start_time = date('g:i a', strtotime($request->input('start_time')));
             $end_time = date('g:i a', strtotime($request->input('end_time')));
-//            $period = $start_time.' - '.$end_time;
+            //            $period = $start_time.' - '.$end_time;
 
-            if(!is_object($is_exist)){
+            if (!is_object($is_exist)) {
 
-                if($request->input('send_to_all') == ''){
-                    $invitedStaff = implode( ',', $request->input('staffs') );
+                if ($request->input('send_to_all') == '') {
+                    $invitedStaff = implode(',', $request->input('staffs'));
                 } else {
                     $staff_role_id = Role::getId('staff');
                     $allstaffs = User::where('company_id',$company->id)
@@ -181,7 +176,7 @@ class HrWebinarController extends Controller
                 if ($request->hasFile('image')) {
                     if ($request->file('image')->isValid()) {
                         $path = $request->file('image')->store('');
-                        $webinar->image = 'images/'.$path;
+                        $webinar->image = 'images/' . $path;
                     }
                 }
 
@@ -189,23 +184,19 @@ class HrWebinarController extends Controller
 
                 NewWebinarNotification::dispatch($webinar);
 
-                return redirect('hr/webinar')->with('success','Webinar created successfully!');
-
+                return redirect('hr/webinar')->with('success', 'Webinar created successfully!');
             } else {
 
-                return redirect('hr/webinar')->with('success','Webinar Exists!');
-
+                return redirect('hr/webinar')->with('success', 'Webinar Exists!');
             }
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
     public function edit(Request $request)
     {
-        try
-        {
+        try {
 
             $slug = Str::slug($request->input('name'));
             $webinar_id = $request->input('webinar_id');
@@ -213,11 +204,10 @@ class HrWebinarController extends Controller
             $date = date('Y-m-d', strtotime($request->input('date')));
             $start_time = date('H:i:s', strtotime($request->input('start_time')));
             $end_time = date('H:i:s', strtotime($request->input('end_time')));
-            $period = $start_time.' - '.$end_time;
+            $period = $start_time . ' - ' . $end_time;
 
 
-            if($request->input('free_webinar') == 'yes')
-            {
+            if ($request->input('free_webinar') == 'yes') {
                 //get all hrs
                 $cost = 0;
             } else {
@@ -230,7 +220,7 @@ class HrWebinarController extends Controller
             $webinar->name = $request->input('name');
             $webinar->slug = $slug;
             $webinar->user_id = Auth::id();
-//                $webinar->category_id = $category_id;
+            //                $webinar->category_id = $category_id;
             $webinar->link = $request->input('link');
             $webinar->tags = $request->input('tag');
             $webinar->date = $date;
@@ -245,18 +235,16 @@ class HrWebinarController extends Controller
             if ($request->hasFile('image')) {
                 if ($request->file('image')->isValid()) {
                     $path = $request->file('image')->store('');
-                    $webinar->image = 'images/'.$path;
+                    $webinar->image = 'images/' . $path;
                 }
             }
 
             $webinar->save();
 
-            if($webinar)
-            {
-                return redirect('hr/webinar')->with('success','Webinar saved!');
+            if ($webinar) {
+                return redirect('hr/webinar')->with('success', 'Webinar saved!');
             }
-
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
@@ -268,8 +256,7 @@ class HrWebinarController extends Controller
 
     public function gethrs(Request $request)
     {
-        try
-        {
+        try {
 
             $users = User::all();
 
@@ -277,54 +264,51 @@ class HrWebinarController extends Controller
             $data['data'] = $users;
 
             return response()->json($data, 200);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
     public function invitees(Request $request, string $webinar_slug)
     {
-        try
-        {
+        try {
             $validator = Validator::make(['webinar_slug' => $webinar_slug], [
                 'webinar_slug' => 'required|string|exists:webinar,slug'
             ]);
 
             if ($validator->fails()) {
-                $error_msg = implode(",",$validator->messages()->all());
+                $error_msg = implode(",", $validator->messages()->all());
                 return redirect('hr/webinar')->with('error', $error_msg);
             }
             $this->data['company'] = $request->tenant;
 
-            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
-            if(!is_object($webinar))
-            {
-                return redirect('hr/webinar')->with('error','Medium record not found!');
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('error', 'Medium record not found!');
             }
 
             $this->data['slug'] = $webinar_slug;
-            $this->data['regs'] = Webinar_hr::where('webinar_id',$webinar->id)
+            $this->data['regs'] = Webinar_hr::where('webinar_id', $webinar->id)
                 ->with('user')
-                ->orderBy('id','desc')
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
    
             return view('hr.webinar.hr_webinar_invitees')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
     public function registrants(Request $request, string $webinar_slug)
     {
-        try
-        {
+        try {
             $validator = Validator::make(['slug' => $webinar_slug], [
                 'slug' => 'required|string|exists:webinar,slug'
             ]);
 
             if ($validator->fails()) {
-                $errorString = implode(",",$validator->messages()->all());
+                $errorString = implode(",", $validator->messages()->all());
                 $error_data['status'] = false;
                 $error_data['msg'] = $errorString;
 
@@ -333,56 +317,52 @@ class HrWebinarController extends Controller
 
             $this->data['company'] = $request->tenant;
 
-            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
-            if(!is_object($webinar))
-            {
-                return redirect('hr/webinar')->with('error','Medium record not found!');
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('error', 'Medium record not found!');
             }
 
             $this->data['slug'] = $webinar_slug;
-            $this->data['regs'] = Webinar_register::where('webinar_id',$webinar->id)
-                ->orderBy('id','desc')
+            $this->data['regs'] = Webinar_register::where('webinar_id', $webinar->id)
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
             return view('hr.webinar.hr_webinar_registrants')->with($this->data);
-        } catch (\Exception $e){
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
-    public function getRegistrants(Request $request,string $webinar_slug)
+    public function getRegistrants(Request $request, string $webinar_slug)
     {
-        try
-        {
+        try {
 
-            // dd($webinar_slug);
-            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+            dd($webinar_slug);
+            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
-            if(!is_object($webinar))
-            {
-                return redirect('hr/webinar')->with('success','Record not found!');
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('success', 'Record not found!');
             }
 
 
 
 
-            return redirect('webinar/registrants/'.$webinar_slug);
-        } catch (\Exception $e){
+            return redirect('webinar/registrants/' . $webinar_slug);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
 
     public function attendees(Request $request, string $webinar_slug)
     {
-        try
-        {
+        try {
             $validator = Validator::make(['webinar_slug' => $webinar_slug], [
                 'webinar_slug' => 'required|string|exists:webinar,slug'
             ]);
 
             if ($validator->fails()) {
-                $errorString = implode(",",$validator->messages()->all());
+                $errorString = implode(",", $validator->messages()->all());
                 $error_data['status'] = false;
                 $error_data['msg'] = $errorString;
 
@@ -391,14 +371,14 @@ class HrWebinarController extends Controller
 
             $this->data['company'] = $request->tenant;
 
-            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
-            if(!is_object($webinar))
-            {
-                return redirect('hr/webinar')->with('error','Medium record not found!');
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('error', 'Medium record not found!');
             }
 
             $this->data['slug'] = $webinar_slug;
+
             // $this->data['regs'] = Webinar_attendee::where('webinar_id',$webinar->id)
             //     ->orderBy('id','desc')
             //     ->paginate($this->page_count);
@@ -416,38 +396,31 @@ class HrWebinarController extends Controller
         }
     }
 
-    public function getAttendees(Request $request,string $webinar_slug)
+    public function getAttendees(Request $request, string $webinar_slug)
     {
-        try
-        {
+        try {
 
-            $webinar = Webinar::where('slug',$webinar_slug)->with('medium')->first();
+            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
-            if(!is_object($webinar))
-            {
-                return redirect('webinar')->with('success','Record not found!');
+            if (!is_object($webinar)) {
+                return redirect('webinar')->with('success', 'Record not found!');
             }
 
 
-            if($webinar->medium->slug == 'zoom')
-            {
+            if ($webinar->medium->slug == 'zoom') {
                 $zoom = new Zoom();
                 $response = $zoom->attendees($webinar);
 
-                if(is_object($response))
-                {
-                    if(is_array($response->participants))
-                    {
-                        foreach ($response->participants as $item)
-                        {
-                            $is_exist = Webinar_attendee::where('email',$item->email)
-                                ->where('webinar_id',$webinar->id)
+                if (is_object($response)) {
+                    if (is_array($response->participants)) {
+                        foreach ($response->participants as $item) {
+                            $is_exist = Webinar_attendee::where('email', $item->email)
+                                ->where('webinar_id', $webinar->id)
                                 ->first();
 
-                            if(!is_object($is_exist))
-                            {
+                            if (!is_object($is_exist)) {
                                 //record does not exist, save
-                                $user_exist = User::where('email',$item->email)->first();
+                                $user_exist = User::where('email', $item->email)->first();
 
                                 $webinar_attendee = new Webinar_attendee();
                                 $webinar_attendee->webinar_id = $webinar->id;
@@ -456,7 +429,7 @@ class HrWebinarController extends Controller
                                 $webinar_attendee->email = $item->email;
                                 $webinar_attendee->save();
                             }
-//                        if()
+                            //                        if()
                         }
                     }
                 }
@@ -468,20 +441,16 @@ class HrWebinarController extends Controller
 
                 dd($response);
 
-                if(is_object($response))
-                {
-                    if(is_array($response->participants))
-                    {
-                        foreach ($response->participants->attendees as $item)
-                        {
-                            $is_exist = Webinar_attendee::where('email',$item->email)
-                                ->where('webinar_id',$webinar->id)
+                if (is_object($response)) {
+                    if (is_array($response->participants)) {
+                        foreach ($response->participants->attendees as $item) {
+                            $is_exist = Webinar_attendee::where('email', $item->email)
+                                ->where('webinar_id', $webinar->id)
                                 ->first();
 
-                            if(!is_object($is_exist))
-                            {
+                            if (!is_object($is_exist)) {
                                 //record does not exist, save
-                                $user_exist = User::where('email',$item->email)->first();
+                                $user_exist = User::where('email', $item->email)->first();
 
                                 $webinar_attendee = new Webinar_attendee();
                                 $webinar_attendee->webinar_id = $webinar->id;
@@ -490,16 +459,15 @@ class HrWebinarController extends Controller
                                 $webinar_attendee->email = $item->email;
                                 $webinar_attendee->save();
                             }
-//                        if()
+                            //                        if()
                         }
                     }
                 }
             }
 
-            return redirect('webinar/attendees/'.$webinar_slug);
-        } catch (\Exception $e){
+            return redirect('webinar/attendees/' . $webinar_slug);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
-
 }

@@ -5,6 +5,7 @@
  use Carbon\Carbon;
  $today = now()->format('Y-m-d');
  @endphp
+
     <!-- Page Content  -->
     <div id="content">
         <div class="position-relative">
@@ -190,6 +191,7 @@
                         <div class="form-group col-lg-4">
                             <label>Webinar Date</label>
                             <input id="departmentModalInput" min="{{ $today }}" type="date" name="date" placeholder="Webinar Date" class="form-control " required>
+
                         </div>
                         <div class="form-group col-lg-4">
                             <label>Webinar Start Time</label>

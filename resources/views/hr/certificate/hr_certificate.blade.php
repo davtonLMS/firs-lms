@@ -87,6 +87,7 @@
                                 </table>
                                 {{ $certs->links() }}
                             </div>
+                            
                             <div class="tab-pane fade px-3" id="nav-other" role="tabpanel" aria-labelledby="nav-other-tab">
 
                                 <table id="users" class="table-responsive-sm leaders dataTables_wrapper table table-striped" style="width:100%">

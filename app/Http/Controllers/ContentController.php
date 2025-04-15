@@ -52,12 +52,12 @@ class ContentController extends Controller
         try
         {
 
-            $host = $request->getHost();
-            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
-            if (!in_array($host, $targetHosts)) {
-                $url = "https://".$host."/login";
-                return redirect()->to($url);
-            }
+//            $host = $request->getHost();
+//            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
+//            if (!in_array($host, $targetHosts)) {
+//                $url = "https://".$host."/login";
+//                return redirect()->to($url);
+//            }
 
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();
