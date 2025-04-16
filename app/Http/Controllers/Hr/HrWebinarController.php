@@ -128,7 +128,7 @@ class HrWebinarController extends Controller
     {
         try {
             $this->data['company'] = $company = $request->tenant;
-            $slug = Str::slug($request->input('name')); 
+            $slug = Str::slug($request->input('name'));
             $medium = $request->input('medium');
 
             $category = Category::where('slug', $medium)->first();
@@ -150,9 +150,9 @@ class HrWebinarController extends Controller
                     $invitedStaff = implode(',', $request->input('staffs'));
                 } else {
                     $staff_role_id = Role::getId('staff');
-                    $allstaffs = User::where('company_id',$company->id)
-                        ->where('role_id',$staff_role_id)->get();
-                        $invitedStaff = implode(',', $allstaffs->pluck('id')->toArray());
+                    $allstaffs = User::where('company_id', $company->id)
+                        ->where('role_id', $staff_role_id)->get();
+                    $invitedStaff = implode(',', $allstaffs->pluck('id')->toArray());
                 }
 
                 $webinar = new Webinar();
@@ -293,7 +293,7 @@ class HrWebinarController extends Controller
                 ->with('user')
                 ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
-   
+
             return view('hr.webinar.hr_webinar_invitees')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -383,15 +383,37 @@ class HrWebinarController extends Controller
             //     ->orderBy('id','desc')
             //     ->paginate($this->page_count);
 
-                $this->data['regs'] = Webinar_attendee::where('webinar_id',$webinar->id)
+            $this->data['regs'] = Webinar_attendee::where('webinar_id', $webinar->id)
                 ->with('user')
                 ->with('webinar')
-                ->orderBy('id','desc')
+                ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
-                // dd($this->data['reggs']);
-            return view('hr.webinar.hr_webinar_attendees')->with($this->data); 
-        } catch (\Exception $e){
+            // dd($this->data['reggs']);
+            return view('hr.webinar.hr_webinar_attendees')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function DeleteWebinar(Request $request, string $webinar_id)
+    {
+        try {
+
+            $this->data['company'] = $request->tenant;
+
+            $webinar = Webinar::where('id', $webinar_id)->first();
+
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('error', 'Webinar record not found!');
+            }
+
+            Webinar_attendee::where('webinar_id', $webinar->id)->delete();
+            Webinar_register::where('webinar_id', $webinar->id)->delete();
+            Webinar_hr::where('webinar_id', $webinar->id)->delete();
+            Webinar::where("id", $webinar_id)->delete();
+          
+            return redirect('hr/webinar')->with('success', 'Webinar deleted successfully');
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
