@@ -148,7 +148,7 @@ class CourseController extends Controller
 
             $this->data['course_page'] = 'yes';
 
-            return view('admin.course.courses')->with($this->data);
+            return view('company_admin.course.courses')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -221,7 +221,7 @@ class CourseController extends Controller
 
             }
 
-            return view('admin.course.add_course')->with($this->data);
+            return view('company_admin.course.add_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -240,7 +240,7 @@ class CourseController extends Controller
             $this->data['addcoursepage'] = 'yes';
             $this->data['scorm_type'] = Scorm_type::all();
 
-            return view('admin.course.add_scorm')->with($this->data);
+            return view('company_admin.course.add_scorm')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -394,7 +394,7 @@ class CourseController extends Controller
 
             }
 
-            return view('admin.course.add_course')->with($this->data);
+            return view('company_admin.course.add_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -441,7 +441,7 @@ class CourseController extends Controller
 
             }
 
-            return view('admin.course.addcontent')->with($this->data);
+            return view('company_admin.course.addcontent')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -556,7 +556,7 @@ class CourseController extends Controller
         {
             $this->data['title'] = 'Manage Company Reports';
 
-            return view('admin.course.library')->with($this->data);
+            return view('company_admin.course.library')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -574,7 +574,7 @@ class CourseController extends Controller
             $this->data['view_count'] = Course_view::where('course_id',$course_id)->count();
 
 
-            return view('admin.course.course_detail')->with($this->data);
+            return view('company_admin.course.course_detail')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -646,7 +646,7 @@ class CourseController extends Controller
             }
 
 
-            return view('admin.course.course_preview')->with($this->data);
+            return view('company_admin.course.course_preview')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -710,7 +710,7 @@ class CourseController extends Controller
             //get view count
             $this->data['view_count'] = Course_view::where('course_id',$course->id)->count();
 
-            return view('admin.course.take_scorm_course')->with($this->data);
+            return view('company_admin.course.take_scorm_course')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -733,7 +733,7 @@ class CourseController extends Controller
                 }
             }
 
-            return view('admin.course.course_modules')->with($this->data);
+            return view('company_admin.course.course_modules')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -863,7 +863,7 @@ class CourseController extends Controller
                 }
             }
 
-            return view('admin.course.course_topics')->with($this->data);
+            return view('company_admin.course.course_topics')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -961,7 +961,7 @@ class CourseController extends Controller
                 }
             }
 
-            return view('admin.course.topics_resources')->with($this->data);
+            return view('company_admin.course.topics_resources')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -1075,7 +1075,7 @@ class CourseController extends Controller
                 ->paginate($this->page_count);
 
 
-            return view('admin.course.learningpath_staff')->with($this->data);
+            return view('company_admin.course.learningpath_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -1094,7 +1094,7 @@ class CourseController extends Controller
                 ->paginate($this->page_count);
 
 
-            return view('admin.course.course_staff')->with($this->data);
+            return view('company_admin.course.course_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -1225,7 +1225,7 @@ class CourseController extends Controller
                 }
             }
 
-            return view('admin.course.setup_learningpath')->with($this->data);
+            return view('company_admin.course.setup_learningpath')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -1258,7 +1258,7 @@ class CourseController extends Controller
 //                return redirect('courses');
 //            }
 
-            return view('admin.course.learningpath_levels')->with($this->data);
+            return view('company_admin.course.learningpath_levels')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -1286,7 +1286,7 @@ class CourseController extends Controller
                 ->paginate($this->page_count);
 
 
-            return view('admin.course.learningpath_courses')->with($this->data);
+            return view('company_admin.course.learningpath_courses')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

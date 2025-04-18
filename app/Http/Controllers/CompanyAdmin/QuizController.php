@@ -60,7 +60,7 @@ class QuizController extends Controller
             $this->data['quiz'] = Quiz::orderBy('id','desc')->where('course_id',$course_id)->paginate($this->page_count);
             $this->data['course_id'] = $course_id;
 
-            return view('admin.quiz.quiz')->with($this->data);
+            return view('company_admin.quiz.quiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -77,7 +77,7 @@ class QuizController extends Controller
             $this->data['quiz_id'] = $quiz_id;
             $this->data['quiz'] = Quiz::find($quiz_id);
 
-            return view('admin.quiz.questions')->with($this->data);
+            return view('company_admin.quiz.questions')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -95,7 +95,7 @@ class QuizController extends Controller
             $this->data['modules'] = $course->modules;
             $this->data['quiz'] = Quiz::orderBy('id','desc')->paginate($this->page_count);
 
-            return view('admin.quiz.addQuiz')->with($this->data);
+            return view('company_admin.quiz.addQuiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -111,7 +111,7 @@ class QuizController extends Controller
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['modules'] = $course->modules;
 
-            return view('admin.quiz.addQuiz')->with($this->data);
+            return view('company_admin.quiz.addQuiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -127,7 +127,7 @@ class QuizController extends Controller
             $this->data['course'] = $course = Course::find($course_id);
             $this->data['modules'] = $course->modules;
 
-            return view('admin.quiz.addBatchQuiz')->with($this->data);
+            return view('company_admin.quiz.addBatchQuiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -369,7 +369,7 @@ class QuizController extends Controller
             $this->data['quiz'] = Quiz::find($quiz_id);
             $this->data['course'] = Course::find($this->data['quiz']->course_id);
 
-            return view('admin.quiz.edit_quiz')->with($this->data);
+            return view('company_admin.quiz.edit_quiz')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -460,7 +460,7 @@ class QuizController extends Controller
 
             }
 
-            return view('admin.quiz.edit_question')->with($this->data);
+            return view('company_admin.quiz.edit_question')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

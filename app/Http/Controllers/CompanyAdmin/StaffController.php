@@ -100,7 +100,7 @@ class StaffController extends Controller
             $this->data['staffpage'] = 'yes';
 
 
-            return view('admin.staff.staff')->with($this->data);
+            return view('company_admin.staff.staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -253,7 +253,7 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Company Reports';
 
-            return view('admin.company.c_leaderboard')->with($this->data);
+            return view('company_admin.company.c_leaderboard')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -265,7 +265,7 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Company Staffs';
 
-            return view('admin.company.c_staff')->with($this->data);
+            return view('company_admin.company.c_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -277,7 +277,7 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Company Reports';
 
-            return view('admin.company.c_department')->with($this->data);
+            return view('company_admin.company.c_department')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -289,7 +289,7 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Company Courses';
 
-            return view('admin.company.c_courses')->with($this->data);
+            return view('company_admin.company.c_courses')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

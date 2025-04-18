@@ -156,7 +156,7 @@ class LearningGroupController extends Controller
             }
 
 
-            return view('admin.staff.group_staff')->with($this->data);
+            return view('company_admin.staff.group_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

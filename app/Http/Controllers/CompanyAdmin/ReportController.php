@@ -80,7 +80,7 @@ class ReportController extends Controller
 
             //         $this->data['average_score'] = round(Course_user::avg('score'), 2);
 
-            return view('admin.report.report')->with($this->data);
+            return view('company_admin.report.report')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -162,7 +162,7 @@ class ReportController extends Controller
                     ->get();
             }
             $this->data['all_companies'] = Company::all();
-            return view('admin.report.surveyresponse')->with($this->data);
+            return view('company_admin.report.surveyresponse')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -357,7 +357,7 @@ class ReportController extends Controller
                 $this->getCourseReport($course);
             }
 
-            return view('admin.course.course_report')->with($this->data);
+            return view('company_admin.course.course_report')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -664,7 +664,7 @@ class ReportController extends Controller
                 $this->getCompanyReport($company);
             }
 
-            return view('admin.company.company_reports')->with($this->data);
+            return view('company_admin.company.company_reports')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -1169,7 +1169,7 @@ class ReportController extends Controller
             }
 
 
-            return view('admin.staff.staff_report')->with($this->data);
+            return view('company_admin.staff.staff_report')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -1204,7 +1204,7 @@ class ReportController extends Controller
                 ->orderBy('id', 'desc')
                 ->get();
 
-            return view('admin.report.group_report')->with($this->data);
+            return view('company_admin.report.group_report')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }

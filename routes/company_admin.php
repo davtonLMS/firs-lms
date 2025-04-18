@@ -1,6 +1,5 @@
 <?php
 
-//use App\Http\Controllers\Admin\AdminAccessController;
 use App\Http\Controllers\CompanyAdmin\CategoryController;
 use App\Http\Controllers\CompanyAdmin\CertificateController;
 use App\Http\Controllers\CompanyAdmin\CompanyController;
@@ -11,7 +10,6 @@ use App\Http\Controllers\CompanyAdmin\LearningGroupController;
 use App\Http\Controllers\CompanyAdmin\QuizController;
 use App\Http\Controllers\CompanyAdmin\ReportController;
 use App\Http\Controllers\CompanyAdmin\StaffController;
-use App\Http\Controllers\Hr\HrCourseController;
 use Illuminate\Support\Facades\Route;
 
 /*

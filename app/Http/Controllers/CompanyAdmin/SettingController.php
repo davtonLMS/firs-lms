@@ -55,7 +55,7 @@ class SettingController extends Controller
                 ->where('id','!=',Auth::id())
                 ->get();
 
-            return view('admin.setting.admins')->with($this->data);
+            return view('company_admin.setting.admins')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -69,7 +69,7 @@ class SettingController extends Controller
             $this->data['pagename'] = 'admins';
             $this->data['access'] = Access::where('type','admin')->get();
 
-            return view('admin.setting.admins_add')->with($this->data);
+            return view('company_admin.setting.admins_add')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -150,7 +150,7 @@ class SettingController extends Controller
             $this->data['country'] = Country::all();
             $this->data['state'] = State::all();
 
-            return view('admin.setting.admin_profile')->with($this->data);
+            return view('company_admin.setting.admin_profile')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }

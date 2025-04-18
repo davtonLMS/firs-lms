@@ -127,7 +127,7 @@ class CategoryController extends Controller
 //
 //            }
 //
-//            return view('admin.course.add_course')->with($this->data);
+//            return view('company_admin.course.add_course')->with($this->data);
 //        } catch (\Exception $e){
 //            throw new PageException($e);
 //        }
@@ -139,7 +139,7 @@ class CategoryController extends Controller
 //        {
 //            $this->data['title'] = 'Manage Company Reports';
 //
-//            return view('admin.course.library')->with($this->data);
+//            return view('company_admin.course.library')->with($this->data);
 //        } catch (\Exception $e){
 //            throw new PageException($e);
 //        }

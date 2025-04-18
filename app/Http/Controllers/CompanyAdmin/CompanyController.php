@@ -184,7 +184,7 @@ class CompanyController extends Controller
 
             }
 
-            return view('admin.company.company')->with($this->data);
+            return view('company_admin.company.company')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -366,7 +366,7 @@ class CompanyController extends Controller
             return redirect('company')->with('success', 'Subscription renewed manually');
         }
 
-        return view('admin.company.company_setpayment')->with($this->data);
+        return view('company_admin.company.company_setpayment')->with($this->data);
     }
 
     public function edit(Request $request)
@@ -422,7 +422,7 @@ class CompanyController extends Controller
                 ->has('quiz')
                 ->has('user')
                 ->get();
-            return view('admin.company.c_leaderboard')->with($this->data);
+            return view('company_admin.company.c_leaderboard')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -494,7 +494,7 @@ class CompanyController extends Controller
 
             $this->data['staffpage'] = 'yes';
 
-            return view('admin.company.c_staff')->with($this->data);
+            return view('company_admin.company.c_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -607,7 +607,7 @@ class CompanyController extends Controller
                 ->has('company')
                 ->get();
 
-            return view('admin.company.department_staff')->with($this->data);
+            return view('company_admin.company.department_staff')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -843,7 +843,7 @@ class CompanyController extends Controller
                 return redirect('company/department/' . $company_id);
             }
 
-            return view('admin.company.c_department')->with($this->data);
+            return view('company_admin.company.c_department')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -889,7 +889,7 @@ class CompanyController extends Controller
                 ->where('group','course')
                 ->paginate($this->page_count);
 
-            return view('admin.company.c_courses')->with($this->data);
+            return view('company_admin.company.c_courses')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
@@ -905,7 +905,7 @@ class CompanyController extends Controller
 
 //            dd($this->data['departments']);
 
-            return view('admin.company.all_department')->with($this->data);
+            return view('company_admin.company.all_department')->with($this->data);
         } catch (\Exception $e){
             throw new PageException($e);
         }
