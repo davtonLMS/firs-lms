@@ -22,8 +22,10 @@ use App\Models\Group_staff;
 use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
+use App\Models\User_company;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -55,6 +57,8 @@ class StaffController extends Controller
         {
             $this->data['title'] = 'Manage Staffs';
 
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+
             if( isset($_GET['sd']) && isset($_GET['ed']) ) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
@@ -62,16 +66,19 @@ class StaffController extends Controller
 
                 $this->data['staffs'] = User::orderBy('id','desc')
                     ->where('role_id',Role::getId('staff'))
+                    ->whereIn('company_id',$companyArray)
                     ->has('company')
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->paginate($this->page_count);
 
                 $this->data['company'] = Company::orderBy('id','desc')
+                    ->whereIn('company_id',$companyArray)
                     ->where('status_id',Status::getId('active'))
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->get();
 
                 $this->data['groups'] = Group::orderBy('id','desc')
+                    ->whereIn('company_id',$companyArray)
                     ->has('company')
                     ->has('status')
                     ->whereBetween('created_at',[$fromDate, $toDate])
@@ -82,14 +89,17 @@ class StaffController extends Controller
 
                 $this->data['staffs'] = User::orderBy('id','desc')
                     ->where('role_id',Role::getId('staff'))
+                    ->whereIn('company_id',$companyArray)
                     ->has('company')
                     ->paginate($this->page_count);
 
                 $this->data['company'] = Company::orderBy('id','desc')
                     ->where('status_id',Status::getId('active'))
+                    ->whereIn('company_id',$companyArray)
                     ->get();
 
                 $this->data['groups'] = Group::orderBy('id','desc')
+                    ->whereIn('company_id',$companyArray)
                     ->has('company')
                     ->has('status')
                     ->get();

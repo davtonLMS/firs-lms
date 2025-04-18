@@ -29,6 +29,7 @@ use App\Models\Status;
 use App\Models\SurveyResponse;
 use App\Models\Topic;
 use App\Models\Transaction;
+use App\Models\User_company;
 use App\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -71,14 +72,6 @@ class ReportController extends Controller
             } else {
                 $this->getReport();
             }
-
-            //get overall completion rate and average score
-            //         $this->data['completion_rate'] = round(Course_user::selectRaw('
-            //     (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
-            // ', [Status::getId('completed')])->value('completion_rate'), 2);
-
-
-            //         $this->data['average_score'] = round(Course_user::avg('score'), 2);
 
             return view('company_admin.report.report')->with($this->data);
         } catch (\Exception $e) {
@@ -173,27 +166,29 @@ class ReportController extends Controller
         $carbon = Carbon::now();
         $year = $carbon->year;
         $month = $carbon->month;
+        $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
 
         $firstDay = Carbon::createFromDate($year, $month, 1);
         $lastDay = Carbon::createFromDate($year, $month, 1)->endOfMonth();
 
-        $this->data['course_count'] = Course::whereBetween('created_at', [$firstDay, $lastDay])
+        $this->data['course_count'] = Course::whereIn('company_id',$companyArray)->whereBetween('created_at', [$firstDay, $lastDay])
             ->count();
-        $this->data['course_count_all'] = Course::count();
+        $this->data['course_count_all'] = Course::whereIn('company_id',$companyArray)->count();
         $staff_id = Role::getId('staff');
         $active_id = Status::getId('active', 'account');
         $success_status_id = Status::getId('success', 'txn');
-        $this->data['staff_count'] = User::where('role_id', $staff_id)->count();
-        $this->data['male_count'] = User::where('gender_id', 2)->count();
-        $this->data['female_count'] = User::where('gender_id', 1)->count();
-        $this->data['companies_count'] = Company::count();
+        $this->data['staff_count'] = User::whereIn('company_id',$companyArray)->where('role_id', $staff_id)->count();
+        $this->data['male_count'] = User::whereIn('company_id',$companyArray)->where('gender_id', 2)->count();
+        $this->data['female_count'] = User::whereIn('company_id',$companyArray)->where('gender_id', 1)->count();
+        $this->data['companies_count'] = Company::whereIn('company_id',$companyArray)->count();
         // $this->data['active_companies_count'] = Company::where('status_id', $active_id)->count();
-        $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$firstDay, $lastDay])
+        $this->data['active_companies_count'] = CompanyActivityLog::whereIn('company_id',$companyArray)->whereBetween('created_at', [$firstDay, $lastDay])
             ->distinct('company_id')
             ->count('company_id');
 
         //hours spent on learning in the past one week
         $learning_hours = DB::table('course_tracker')
+            ->whereIn('company_id',$companyArray)
             ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
             ->first();
 
@@ -205,27 +200,27 @@ class ReportController extends Controller
 
 
 
-        $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
-            ->has('course')
-            ->sum('amount');
-
-        $this->data['subscription_revenue'] = Transaction::where('status_id', $success_status_id)
-            ->has('subscription')
-            ->sum('amount');
+//        $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
+//            ->has('course')
+//            ->sum('amount');
+//
+//        $this->data['subscription_revenue'] = Transaction::where('status_id', $success_status_id)
+//            ->has('subscription')
+//            ->sum('amount');
 
 
         $monthsAgo = Carbon::now()->subDays(90);
         $date = $monthsAgo->format('Y-m-d');
 
-        $this->data['active_staff_count'] = Course_user::where('completed_date', '>=', $date)
+        $this->data['active_staff_count'] = Course_user::whereIn('company_id',$companyArray)->where('completed_date', '>=', $date)
             ->whereNotNull('status_id')
             ->count();
 
 
         //get total number of device log for company
-        $device_total = Device::count();
-        $mobile_device_total = Device::where('type', 1)->count();
-        $desktop_device_total = Device::where('type', 2)->count();
+        $device_total = Device::whereIn('company_id',$companyArray)->count();
+        $mobile_device_total = Device::whereIn('company_id',$companyArray)->where('type', 1)->count();
+        $desktop_device_total = Device::whereIn('company_id',$companyArray)->where('type', 2)->count();
 
         if ($device_total == 0) {
             $this->data['mobile_percent'] = 0;
@@ -237,13 +232,13 @@ class ReportController extends Controller
 
 
         //get overall completion rate and average score
-        $this->data['completion_rate'] = round(Course_user::whereBetween('created_at', [$firstDay, $lastDay])
+        $this->data['completion_rate'] = round(Course_user::whereIn('company_id',$companyArray)->whereBetween('created_at', [$firstDay, $lastDay])
             ->selectRaw('
              (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
          ', [Status::getId('completed')])->value('completion_rate'), 2);
 
 
-        $this->data['average_score'] = round(Course_user::whereBetween('created_at', [$firstDay, $lastDay])->avg('score'), 2);
+        $this->data['average_score'] = round(Course_user::whereIn('company_id',$companyArray)->whereBetween('created_at', [$firstDay, $lastDay])->avg('score'), 2);
     }
 
     protected function getFilteredReport($getData)
@@ -254,17 +249,20 @@ class ReportController extends Controller
         $staff_id = Role::getId('staff');
         $active_id = Status::getId('active', 'account');
         $success_status_id = Status::getId('success', 'txn');
+        $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
 
 
-        $this->data['course_count'] = Course::whereBetween('created_at', [$fromDate, $toDate])
+
+        $this->data['course_count'] = Course::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
-        $this->data['course_count_all'] = Course::count();
-        $this->data['staff_count'] = User::where('role_id', $staff_id)
+        $this->data['course_count_all'] = Course::whereIn('company_id',$companyArray)->count();
+        $this->data['staff_count'] = User::whereIn('company_id',$companyArray)->where('role_id', $staff_id)
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
 
         //hours spent on learning in the past one week
         $learning_hours = DB::table('course_tracker')
+            ->whereIn('company_id',$companyArray)
             ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->first();
@@ -275,48 +273,48 @@ class ReportController extends Controller
 
 
 
-        $this->data['male_count'] = User::where('gender_id', 2)
+        $this->data['male_count'] = User::whereIn('company_id',$companyArray)->where('gender_id', 2)
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
-        $this->data['female_count'] = User::where('gender_id', 1)
+        $this->data['female_count'] = User::whereIn('company_id',$companyArray)->where('gender_id', 1)
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
 
 
-        $this->data['companies_count'] = Company::whereBetween('created_at', [$fromDate, $toDate])
+        $this->data['companies_count'] = Company::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
         // $this->data['active_companies_count'] = Company::where('status_id', $active_id)
         //     ->whereBetween('created_at', [$fromDate, $toDate])
         //     ->count();
-        $this->data['active_companies_count'] = CompanyActivityLog::whereBetween('created_at', [$fromDate, $toDate])
+        $this->data['active_companies_count'] = CompanyActivityLog::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->distinct('company_id')
             ->count('company_id');
 
-        $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
-            ->whereBetween('created_at', [$fromDate, $toDate])
-            ->has('course')
-            ->sum('amount');
-
-        $this->data['subscription_revenue'] = Transaction::where('status_id', $success_status_id)
-            ->whereBetween('created_at', [$fromDate, $toDate])
-            ->has('subscription')
-            ->sum('amount');
+//        $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
+//            ->whereBetween('created_at', [$fromDate, $toDate])
+//            ->has('course')
+//            ->sum('amount');
+//
+//        $this->data['subscription_revenue'] = Transaction::where('status_id', $success_status_id)
+//            ->whereBetween('created_at', [$fromDate, $toDate])
+//            ->has('subscription')
+//            ->sum('amount');
 
 
         $monthsAgo = Carbon::now()->subDays(90);
         $date = $monthsAgo->format('Y-m-d');
 
-        $this->data['active_staff_count'] = Course_user::whereBetween('completed_date', [$fromDate, $toDate])
+        $this->data['active_staff_count'] = Course_user::whereIn('company_id',$companyArray)->whereBetween('completed_date', [$fromDate, $toDate])
             ->whereNotNull('status_id')
             ->count();
 
 
         //get total number of device log for company
-        $device_total = Device::whereBetween('created_at', [$fromDate, $toDate])->count();
-        $mobile_device_total = Device::where('type', 1)
+        $device_total = Device::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])->count();
+        $mobile_device_total = Device::whereIn('company_id',$companyArray)->where('type', 1)
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
-        $desktop_device_total = Device::where('type', 2)
+        $desktop_device_total = Device::whereIn('company_id',$companyArray)->where('type', 2)
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
 
@@ -329,13 +327,13 @@ class ReportController extends Controller
         }
 
         //get overall completion rate and average score
-        $this->data['completion_rate'] = round(Course_user::whereBetween('created_at', [$fromDate, $toDate])
+        $this->data['completion_rate'] = round(Course_user::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->selectRaw('
                 (SUM(CASE WHEN status_id = ? THEN 1 ELSE 0 END) / COUNT(*)) * 100 as completion_rate
             ', [Status::getId('completed')])->value('completion_rate'), 2);
 
 
-        $this->data['average_score'] = round(Course_user::whereBetween('created_at', [$fromDate, $toDate])->avg('score'), 2);
+        $this->data['average_score'] = round(Course_user::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])->avg('score'), 2);
     }
 
     public function course(Request $request, $course_id)

@@ -28,10 +28,12 @@ use App\Models\Setting;
 use App\Models\Status;
 use App\Models\Subscription;
 use App\Models\Transaction;
+use App\Models\User_company;
 use App\User;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Jenssegers\Agent\Agent;
@@ -416,7 +418,12 @@ class CompanyController extends Controller
             $this->data['title'] = 'Manage Company Leaderboard';
             $this->data['company_id'] = $company_id;
 
-            $this->data['board'] = Quiz_result::where('company_id', $company_id)
+
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+//            $courseCount = Course::whereIn('company_id', $companyArray)->count();
+//            $userCount = User::whereIn('company_id', $companyArray)->count();
+
+            $this->data['board'] = Quiz_result::whereIn('company_id', $companyArray)
                 ->has('company')
                 ->orderBy('percent','desc')
                 ->has('quiz')
@@ -433,7 +440,9 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Company Staffs';
-            $this->data['department'] = Department::where('company_id',$company_id)->get();
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+
+            $this->data['department'] = Department::whereIn('company_id',$companyArray)->get();
             $this->data['gender'] = Gender::all();
             $this->data['company_id'] = $company_id;
             $this->data['company'] = Company::all();
@@ -445,48 +454,47 @@ class CompanyController extends Controller
 
                 if($fromDate != '' && $toDate != '')
                 {
-                    $this->data['staffs'] = User::where('company_id',$company_id)
+                    $this->data['staffs'] = User::whereIn('company_id',$companyArray)
                         ->where('role_id',$role_id)
                         ->whereBetween('created_at',[$fromDate, $toDate])
                         ->paginate($this->page_count);
                 }   else {
-                    $this->data['staffs'] = User::where('company_id',$company_id)
+                    $this->data['staffs'] = User::whereIn('company_id',$companyArray)
                         ->where('role_id',$role_id)
-//                        ->whereBetween('created_at',[$fromDate, $toDate])
                         ->paginate($this->page_count);
                 }
 
 
 
-                $this->data['groups'] = Group::where('company_id',$company_id)
+                $this->data['groups'] = Group::whereIn('company_id',$companyArray)
                     ->orderBy('id','desc')
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->paginate($this->page_count);
 
 
             } else {
-                $this->data['staffs'] = User::where('company_id',$company_id)
+                $this->data['staffs'] = User::whereIn('company_id',$companyArray)
                     ->where('role_id',$role_id)
                     ->paginate($this->page_count);
 
 
-                $this->data['groups'] = Group::where('company_id',$company_id)
+                $this->data['groups'] = Group::whereIn('company_id',$companyArray)
                     ->orderBy('id','desc')
                     ->paginate($this->page_count);
             }
 
 
-            $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
-            $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
+//            $this->data['add_staff_url'] = url('company/addstaff/' . $company_id);
+//            $this->data['upload_staffs_url'] = url('company/uploadstaff/' . $company_id);
 
 
 
-            $this->data['company_groups'] = Group::where('company_id',$company_id)
+            $this->data['company_groups'] = Group::whereIn('company_id',$companyArray)
                 ->orderBy('id','desc')
                 ->get();
 
 
-            $this->data['company_courses'] = Course_company::where('company_id',$company_id)
+            $this->data['company_courses'] = Course_company::whereIn('company_id',$companyArray)
                 ->has('course')
                 ->has('company')
                 ->get();
@@ -815,32 +823,20 @@ class CompanyController extends Controller
             $this->data['title'] = 'Manage Departments';
             $this->data['company_id'] = $company_id;
             $this->data['dept_page'] = 'yes';
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
 
             if(count($_GET) > 0) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
-                $this->data['departments'] = Department::where('company_id', $company_id)
+                $this->data['departments'] = Department::whereIn('company_id', $companyArray)
                     ->orderBy('id', 'desc')
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->paginate($this->page_count);
             } else {
-                $this->data['departments'] = Department::where('company_id', $company_id)
+                $this->data['departments'] = Department::whereIn('company_id', $companyArray)
                     ->orderBy('id', 'desc')
                     ->paginate($this->page_count);
-            }
-
-            if(isset($_POST) && !empty($_POST))
-            {
-                $department = new Department();
-
-                $department->company_id = $company_id;
-                $department->name = $request->input('name');
-                $department->save();
-
-
-                session(['success'=>'Department added!']);
-                return redirect('company/department/' . $company_id);
             }
 
             return view('company_admin.company.c_department')->with($this->data);
@@ -872,6 +868,7 @@ class CompanyController extends Controller
             $this->data['title'] = 'Manage Company Courses';
             $this->data['company_id'] = $company_id;
 
+
             $this->data['courses'] = Course::orderBy('id','desc')
                 ->where('company_id',$company_id)
                 ->with('category')
@@ -900,8 +897,8 @@ class CompanyController extends Controller
         try
         {
             $this->data['title'] = 'Manage Departments';
-
-            $this->data['departments'] = Department::orderBy('id','desc')->has('company')->has('staff')->paginate($this->page_count);
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+            $this->data['departments'] = Department::whereIn('company_id',$companyArray)->orderBy('id','desc')->has('company')->has('staff')->paginate($this->page_count);
 
 //            dd($this->data['departments']);
 

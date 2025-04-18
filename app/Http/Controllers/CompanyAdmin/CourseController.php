@@ -30,6 +30,7 @@ use App\Models\Resource;
 use App\Models\Role;
 use App\Models\Scorm_type;
 use App\Models\Topic;
+use App\Models\User_company;
 use App\Models\Videotype;
 use App\User;
 use Illuminate\Http\Request;
@@ -65,9 +66,9 @@ class CourseController extends Controller
         try
         {
             $this->data['title'] = 'Manage Courses';
-            $this->data['all_companies'] = Company::all();
             $this->data['all_categories'] = Category::where('group','course')->get();
-
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+            $this->data['all_companies'] = Company::whereIn('id',$companyArray)->get();
 
             if(count($_GET) > 0) {
 
@@ -133,13 +134,14 @@ class CourseController extends Controller
 
             } else {
                 $this->data['courses'] = Course::orderBy('id','desc')
+                    ->whereIn('company_id',$companyArray)
                     ->with('category')
                     ->with('type')
                     ->get();
 
-                $this->data['learning_paths'] = Learning_path::whereNull('company_id')->paginate($this->page_count);
+                $this->data['learning_paths'] = Learning_path::whereIn('company_id',$companyArray)->paginate($this->page_count);
 
-                $this->data['categories'] = Category::whereNull('company_id')
+                $this->data['categories'] = Category::whereIn('company_id',$companyArray)
                     ->where('group','course')
                     ->get();
             }

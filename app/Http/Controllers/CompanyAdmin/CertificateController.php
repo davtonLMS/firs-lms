@@ -17,6 +17,7 @@ use App\Models\Department;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Topic;
+use App\Models\User_company;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -48,12 +49,14 @@ class CertificateController extends Controller
         try
         {
             $this->data['title'] = 'Manage Certificates';
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
 
             if(count($_GET) > 0) {
                 $fromDate = $_GET['sd'];
                 $toDate = $_GET['ed'];
 
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->whereIn('company_id',$companyArray)
                     ->has('user')
                     ->has('course')
                     ->with('user')
@@ -64,6 +67,7 @@ class CertificateController extends Controller
             } else {
 
                 $this->data['certs'] = Certificate_user::orderBy('id','desc')
+                    ->whereIn('company_id',$companyArray)
                     ->has('user')
                     ->has('course')
                     ->with('user')
