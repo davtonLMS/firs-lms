@@ -67,8 +67,7 @@ class LoginController extends Controller
             if(count($domain_array) > 2){
                 //sub-domain detected
                 $sub = $domain_array[0];
-                if($sub != 'admin')
-                {
+                if($sub != 'admin' && $sub != 'compadmin') {
                     $company = Company::where('domain', $sub)->first();
                     if(!is_object($company)){
                         return redirect(config('app.url'))->with('error','Company not found');
@@ -87,7 +86,7 @@ class LoginController extends Controller
 
                 return view($view)->with($data);
             }
-//        return redirect(config('app.url'))->with('error','Company not found');
+
             return view($view)->with($data);
         }
 
