@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Route;
 
 
 //Route::middleware(['auth'])->group(function () {
-Route::middleware(['auth','role'])->group(function () {
+Route::middleware(['auth','company_admin_role'])->group(function () {
     Route::get('/', [HomeController::class,'index']);
     Route::get('dashboard',  [HomeController::class,'index']);
     Route::get('home',  [HomeController::class,'index']);

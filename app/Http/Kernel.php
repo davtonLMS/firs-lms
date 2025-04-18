@@ -78,6 +78,7 @@ class Kernel extends HttpKernel
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'role' => \App\Http\Middleware\RolesAuth::class,
+        'company_admin_role' => \App\Http\Middleware\CompanyAdminRolesAuth::class,
         'company_role' => \App\Http\Middleware\CompanyRolesAuth::class,
         'timespent_tracker' => \App\Http\Middleware\TimeTracker::class,
         'hr_route' => \App\Http\Middleware\HrRoute::class,
