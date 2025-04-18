@@ -180,7 +180,7 @@ class LoginController extends Controller
                 if(count($domain_array) > 2) {
                     //sub-domain detected
                     $sub = $domain_array[0];
-                    if ($sub != 'compadmin') {
+                    if ($sub == 'compadmin') {
                         $userCompany = User_company::where('user_id',$user->id)->first();
                         if(!is_object($userCompany)){
                             $this->guard()->logout();
