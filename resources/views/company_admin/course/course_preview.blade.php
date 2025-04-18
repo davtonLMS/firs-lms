@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.CompanyAdmin')
 @section('content')
 <div id="content">
     <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">

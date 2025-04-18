@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.CompanyAdmin')
 @section('content')
 
             <div id="content">

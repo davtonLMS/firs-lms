@@ -1,4 +1,4 @@
-@extends('layouts.Admin')
+@extends('layouts.CompanyAdmin')
 @section('content')
         <style type="text/css">
             .select2-container{
