@@ -95,7 +95,7 @@ class StaffController extends Controller
 
                 $this->data['company'] = Company::orderBy('id','desc')
                     ->where('status_id',Status::getId('active'))
-                    ->whereIn('company_id',$companyArray)
+                    ->whereIn('id',$companyArray)
                     ->get();
 
                 $this->data['groups'] = Group::orderBy('id','desc')
