@@ -1,0 +1,141 @@
+@extends('layouts.Admin')
+@section('content')
+            <div id="content">
+                <div class="dasboard-top-wrapper">
+
+                </div>
+                <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+                    <div class="container-fluid">
+                        <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                            <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                        </button>
+                    </div>
+                </nav>
+
+                <div class="row mx-md-1 mt-4">
+                    <div class="col-md-12">
+
+                        <div class="row">
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('company') }}">
+                                    <div class="step-cards step-card--green">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Companies</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $company_count ?? 0 }} companies.</p>
+                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />
+                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Companies</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('courses') }}">
+                                    <div class="step-cards step-card--blue">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Courses</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $courses_count ?? 0 }} courses.</p>
+                                            <img src="{{ asset('admin/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
+                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Courses</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="">
+                                    <div class="step-cards step-card--orange">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Trainers</p>
+                                            <p class="mb-0 text-white--dim">You have 0 trainers.</p>
+                                            <img src="{{ asset('admin/img/staff_card.png') }}" class="img-fluid position-absolute card-image" />
+                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Trainers</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="">
+                                    <div class="step-cards step-card--indigo">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Trainees</p>
+                                            <p class="mb-0 text-white--dim">You have 0 trainees.</p>
+                                            <img src="{{ asset('admin/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+{{--                            <div class="col-md-4 px-md-2 my-3">--}}
+{{--                                <a href="{{ url('') }}">--}}
+{{--                                    <div class="step-cards step-card--lime">--}}
+{{--                                        <div class="px-3 pt-4 pb-2 position-relative">--}}
+{{--                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Users</p>--}}
+{{--                                            <p class="mb-0 text-white--dim">You have {{ $user_count ?? 0 }} registered users.</p>--}}
+{{--                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />--}}
+{{--                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Users</button>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
+{{--                                </a>--}}
+{{--                            </div>--}}
+
+
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('staffs') }}">
+                                    <div class="step-cards step-card--green">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Staff</p>
+                                            <p class="mb-0 text-white--dim">You have {{ $staff_count ?? 0 }} staff.</p>
+                                            <!-- <img src="{{ asset('admin/img/staff_card.png') }}" class="img-fluid position-absolute card-image" /> -->
+                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Staff</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+
+                            <div class="col-md-4 px-md-2 my-3">
+                                <a href="{{ url('transaction') }}">
+                                    <div class="step-cards step-card--purple">
+                                        <div class="px-3 pt-4 pb-2 position-relative">
+                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Payment Transactions</p>
+                                            <img src="{{ asset('admin/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
+                                            <button class="btn btn-white mt-1 font-12 py-1">View Transactions</button>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="col-md-4 px-md-2 my-3">
+                        <a href="{{ url('reports') }}">
+                            <div class="step-cards step-card--orange">
+                                <div class="px-3 pt-4 pb-2 position-relative">
+                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Revenue</p>
+                                    <img src="{{ asset('admin/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />
+                                    <button class="btn btn-card--green mt-2 font-12 py-1">View Revenue</button>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+{{--                    <div class="col-md-4 px-md-2 my-3">--}}
+{{--                        <a href="{{ url('settings') }}">--}}
+{{--                            <div class="step-card step-cards step-card--white">--}}
+{{--                                <div class="px-3 pt-4 pb-2 position-relative">--}}
+{{--                                    <p class="weight-semi-bold font-35 text-dark mb-0 mt-1">Manage Account</p>--}}
+{{--                                    <img src="{{ asset('admin/img/manage_account_card.png') }}" width="120" class="img-fluid position-absolute card-image" />--}}
+{{--                                    <button class="btn btn-card--white mt-1 font-12 py-1 px-4">Start Now</button>--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
+{{--                        </a>--}}
+{{--                    </div>--}}
+                </div>
+       </div>
+@endsection

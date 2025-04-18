@@ -51,6 +51,7 @@ class RouteServiceProvider extends ServiceProvider
     {
         $this->mapApiRoutes();
         $this->mapAdminRoutes();
+        $this->mapCompanyAdminRoutes();
         $this->mapTenantRoutes();
         $this->mapWebRoutes();
 
@@ -96,6 +97,17 @@ class RouteServiceProvider extends ServiceProvider
             ->middleware('web')
             ->namespace($this->admin_namespace)
             ->group(base_path('routes/admin.php'));
+    }
+
+    protected function mapCompanyAdminRoutes()
+    {
+        $base_domain = config('app.domain');
+        $domain = 'compadmin.'.$base_domain;
+
+        Route::domain($domain)
+            ->middleware('web')
+            ->namespace($this->admin_namespace)
+            ->group(base_path('routes/company_admin.php'));
     }
 
 //    protected function mapWildRoutes()

@@ -1,0 +1,152 @@
+@extends('layouts.Admin')
+@section('content')
+
+    <div id="content">
+
+
+        <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
+            <div class="container-fluid">
+                <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
+                    <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="row mx-md-2 my-5">
+            <div class="col-md-12">
+                <div class="d-flex">
+                    <div class="col px-0 my-3">
+                        <a href="{{ url()->previous() }}" class="text-grey" class="fkont-13">
+                            <img src="{{ asset('admin/img/back_button.svg') }}" alt="go back" class="img-fluid" /> Back</a>
+                    </div>
+                </div>
+
+                <div class="d-flex flex-column flex-lg-row mb-5">
+                    <div class="col-lg-2 px-0">
+                        <p class="text-green text-uppercase mb-0 mt-2">
+                            REPORTS</p>
+                    </div>
+
+                    <div class="col px-0 text-right">
+{{--                        <button class="btn btn-red px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">PDF</button>--}}
+                        <button onclick="window.print();" class="btn btn-blue px-lg-4 mx-lg-2 md-btn-block my-2 my-lg-0">Print</button>
+                    </div>
+                </div>
+
+                <div class="card--dashboard container-fluid">
+                    <div class="row border-bottom px-2">
+                        <hr>
+                        <div class="col-lg-3">
+                            <h6 class="text-green my-3 weight-semi-bold text-uppercase">Staff Report</h6>
+                        </div>
+
+                        <div class="col-lg-9 mt-2">
+                            <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
+                            <form id="filters-area" class="row justify-content-end">
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <input required name="fromDate" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                </div>
+                                <div class="col-md-4 col-sm-6 mb-3">
+                                    <input required name="toDate" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                </div>
+                                <div class="col-md-3 col-sm-6 mb-3">
+                                    <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="row p-3">
+                        <div class="col-lg-8 my-3">
+                            <div class="report-card py-3 h-100">
+                                <h6 class="mb-4 font-18">Overall</h6>
+                                <div class="el-chart-w">
+                                    <div class="el-chart-w">
+                                        <canvas height="183" id="overall_data" width="379" style="display: block; width: 379px; height: 183px;" class="chartjs-render-monitor"></canvas>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2 mt-5 captions">
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 green ml-3">Course Completion</p>
+                                    </div>
+
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 grey ml-3">Uncompleted Course</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 my-3">
+                            <div class="report-card py-3 h-100">
+                                <h6 class="mb-4 font-18">Progress overview</h6>
+
+                                <div class="el-chart-w">
+                                    <canvas height="160" id="progress_data" width="160"></canvas>
+                                    <div class="inside-donut-chart-label">
+                                        <strong>{{ $totalQuizQuestion }}</strong><span>Questions</span>
+                                    </div>
+                                </div>
+
+                                <div class="row mb-2 mt-4 captions">
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 green ml-3">Correct Answers</p>
+                                    </div>
+
+                                    <div class="col-lg-6 text-center position-relative px-lg-1">
+                                        <p class="font-14 mb-0 grey ml-3">Wrong Answers</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="row mt-3">
+                        <div class="col-lg-12 my-3">
+                            <div class="row h-100">
+
+                                <div class="col-lg-4 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Most Active Day</h6>
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ $most_active_day }}</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            Shows staff's most proactive day to learning through DavtonLMS Platform
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Hours Spent on Learning</h6>
+                                        <h1 class="font-weight-900 font-60 text_primary">{{ $learning_hours  }} Mins</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            Shows the time spent on course (s) assigned to staff.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-4 my-2">
+                                    <div class="report-card py-3">
+                                        <h6 class="mb-2 font-18">Average Procrastination</h6>
+                                        <h1 class="font-weight-900 font-45 text_primary">{{ $avg_procrastination  }} Days</h1>
+                                        <p class="font-12 text-dim mb-0 font-weight-light">
+                                            Shows the number of days staff delayed their learning process.
+                                        </p>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
