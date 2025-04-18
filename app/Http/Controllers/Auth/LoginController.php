@@ -171,6 +171,11 @@ class LoginController extends Controller
                     return redirect()->to('http://admin.'.getConfig('app.domain'));
                 }
 
+                //if subDomain is admin
+                //check if user has a record inside user_Company model
+                //if user does, redirect user to either a new sub-domain or admin sub with only the companies
+                //attached showing
+
 
                 if($role->slug == 'staff' || $role->slug == 'hr'){
 
