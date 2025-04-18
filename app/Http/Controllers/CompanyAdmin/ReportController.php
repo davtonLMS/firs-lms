@@ -55,8 +55,7 @@ class ReportController extends Controller
     }
 
     /**
-     * Show the application dashboard.
-     *
+     * Show the application dashboard
      * @return \Illuminate\Contracts\Support\Renderable
      */
     public function index(Request $request)
@@ -180,7 +179,7 @@ class ReportController extends Controller
         $this->data['staff_count'] = User::whereIn('company_id',$companyArray)->where('role_id', $staff_id)->count();
         $this->data['male_count'] = User::whereIn('company_id',$companyArray)->where('gender_id', 2)->count();
         $this->data['female_count'] = User::whereIn('company_id',$companyArray)->where('gender_id', 1)->count();
-        $this->data['companies_count'] = Company::whereIn('company_id',$companyArray)->count();
+        $this->data['companies_count'] = Company::whereIn('id',$companyArray)->count();
         // $this->data['active_companies_count'] = Company::where('status_id', $active_id)->count();
         $this->data['active_companies_count'] = CompanyActivityLog::whereIn('company_id',$companyArray)->whereBetween('created_at', [$firstDay, $lastDay])
             ->distinct('company_id')
@@ -281,7 +280,7 @@ class ReportController extends Controller
             ->count();
 
 
-        $this->data['companies_count'] = Company::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
+        $this->data['companies_count'] = Company::whereIn('id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
         // $this->data['active_companies_count'] = Company::where('status_id', $active_id)
         //     ->whereBetween('created_at', [$fromDate, $toDate])
