@@ -14,8 +14,10 @@ use App\Models\Plan;
 use App\Models\Role;
 use App\Models\Status;
 use App\Models\Subscription;
+use App\Models\User_company;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 
@@ -42,10 +44,14 @@ class HomeController extends Controller
     {
         try
         {
+//            $companyArray = User_company::where('user_id',Auth::id())->get("company_id");
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+            $courseCount = Course::whereIn('company_id', $companyArray)->count();
+            $userCount = User::whereIn('company_id', $companyArray)->count();
             // Get the current URL without the query string...
-            $this->data['company_count'] = Company::count();
-            $this->data['courses_count'] = Course::count();
-            $this->data['user_count'] = User::count();
+            $this->data['company_count'] = User_company::where('user_id',Auth::id())->count();
+            $this->data['courses_count'] = $courseCount;
+            $this->data['user_count'] = $userCount;
             $this->data['pagename'] = 'dashboard';
             $role_id = Role::getId('staff');
             $this->data['staff_count'] = User::where('role_id',$role_id)->count();
