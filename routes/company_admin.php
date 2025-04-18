@@ -104,10 +104,8 @@ Route::middleware(['auth','company_admin_role'])->group(function () {
 //    Route::post('course/editcategory',  [CourseController::class, 'editCategory']);
 //    Route::post('learningpath/add',   [CourseController::class, 'addLearningPath']);
 //    Route::post('learningpath/edit',   [CourseController::class, 'editLearningPath']);
-
 //    Route::post('learningpath/assignstaff/{id}',   [CourseController::class, 'assignStaffToLearningPath']);
 //    Route::any('learningpath/setup/{id}', [CourseController::class, 'setupLearningPath']);
-
 //    Route::any('quiz/add/{id}', [QuizController::class,'add']);
 //    Route::any('quiz/edit/{id}', [QuizController::class,'edit']);
 //    Route::any('quiz/questions/{id}',  [QuizController::class, 'questions']);
@@ -117,10 +115,6 @@ Route::middleware(['auth','company_admin_role'])->group(function () {
 //    Route::get('addquiz/batch/{id}',  [QuizController::class, 'addBatchQuiz']);
 //    Route::post('addquiz/batch/{id}',  [QuizController::class, 'uploadBatchQuiz']);
 //    Route::post('category/course/add', [CategoryController::class,'addCourse']);
-
-
-
-    //SETTINGS
 //    Route::get('admins',  [SettingController::class, 'admins']);
 //    Route::get('admin/profile',  [SettingController::class, 'adminProfile']);
 //    Route::post('admin/profile',  [SettingController::class, 'adminProfileSave']);

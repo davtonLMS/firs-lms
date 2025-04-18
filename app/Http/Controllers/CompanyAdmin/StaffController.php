@@ -72,7 +72,7 @@ class StaffController extends Controller
                     ->paginate($this->page_count);
 
                 $this->data['company'] = Company::orderBy('id','desc')
-                    ->whereIn('company_id',$companyArray)
+                    ->whereIn('id',$companyArray)
                     ->where('status_id',Status::getId('active'))
                     ->whereBetween('created_at',[$fromDate, $toDate])
                     ->get();
