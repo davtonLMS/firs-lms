@@ -42,47 +42,6 @@
                                     </div>
                                 </a>
                             </div>
-
-                            <div class="col-md-4 px-md-2 my-3">
-                                <a href="">
-                                    <div class="step-cards step-card--orange">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Trainers</p>
-                                            <p class="mb-0 text-white--dim">You have 0 trainers.</p>
-                                            <img src="{{ asset('admin/img/staff_card.png') }}" class="img-fluid position-absolute card-image" />
-                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Trainers</button>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-
-                            <div class="col-md-4 px-md-2 my-3">
-                                <a href="">
-                                    <div class="step-cards step-card--indigo">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Trainees</p>
-                                            <p class="mb-0 text-white--dim">You have 0 trainees.</p>
-                                            <img src="{{ asset('admin/img/courses_card.png') }}" class="img-fluid position-absolute card-image" />
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-
-{{--                            <div class="col-md-4 px-md-2 my-3">--}}
-{{--                                <a href="{{ url('') }}">--}}
-{{--                                    <div class="step-cards step-card--lime">--}}
-{{--                                        <div class="px-3 pt-4 pb-2 position-relative">--}}
-{{--                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Users</p>--}}
-{{--                                            <p class="mb-0 text-white--dim">You have {{ $user_count ?? 0 }} registered users.</p>--}}
-{{--                                            <img src="{{ asset('admin/img/department_card.png') }}" class="img-fluid position-absolute card-image" />--}}
-{{--                                            <button class="btn btn-white mt-1 font-12 py-1">Manage Users</button>--}}
-{{--                                        </div>--}}
-{{--                                    </div>--}}
-{{--                                </a>--}}
-{{--                            </div>--}}
-
-
-
                             <div class="col-md-4 px-md-2 my-3">
                                 <a href="{{ url('staffs') }}">
                                     <div class="step-cards step-card--green">
@@ -95,43 +54,15 @@
                                     </div>
                                 </a>
                             </div>
-
-                            <div class="col-md-4 px-md-2 my-3">
-                                <a href="{{ url('transaction') }}">
-                                    <div class="step-cards step-card--purple">
-                                        <div class="px-3 pt-4 pb-2 position-relative">
-                                            <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Payment Transactions</p>
-                                            <img src="{{ asset('admin/img/reports_card.png') }}" class="img-fluid position-absolute card-image" />
-                                            <button class="btn btn-white mt-1 font-12 py-1">View Transactions</button>
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
                         </div>
                     </div>
-
-
-
-
-                    <div class="col-md-4 px-md-2 my-3">
-                        <a href="{{ url('reports') }}">
-                            <div class="step-cards step-card--orange">
-                                <div class="px-3 pt-4 pb-2 position-relative">
-                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Revenue</p>
-                                    <img src="{{ asset('admin/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />
-                                    <button class="btn btn-card--green mt-2 font-12 py-1">View Revenue</button>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-
 {{--                    <div class="col-md-4 px-md-2 my-3">--}}
-{{--                        <a href="{{ url('settings') }}">--}}
-{{--                            <div class="step-card step-cards step-card--white">--}}
+{{--                        <a href="{{ url('reports') }}">--}}
+{{--                            <div class="step-cards step-card--orange">--}}
 {{--                                <div class="px-3 pt-4 pb-2 position-relative">--}}
-{{--                                    <p class="weight-semi-bold font-35 text-dark mb-0 mt-1">Manage Account</p>--}}
-{{--                                    <img src="{{ asset('admin/img/manage_account_card.png') }}" width="120" class="img-fluid position-absolute card-image" />--}}
-{{--                                    <button class="btn btn-card--white mt-1 font-12 py-1 px-4">Start Now</button>--}}
+{{--                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-1">Revenue</p>--}}
+{{--                                    <img src="{{ asset('admin/img/learning_group.png') }}" class="img-fluid position-absolute card-image" />--}}
+{{--                                    <button class="btn btn-card--green mt-2 font-12 py-1">View Revenue</button>--}}
 {{--                                </div>--}}
 {{--                            </div>--}}
 {{--                        </a>--}}
