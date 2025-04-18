@@ -140,7 +140,7 @@
                             <div class="col-lg-6 col-md-6 my-2">
                                 <div class="report-card py-3 h-100">
                                     <h6 class="mb-2 font-18">Course Revenue Generated</h6>
-                                    <h1 class="font-weight-900 font-60 text_primary">{!! money_price($course_revenue) !!}</h1>
+                                    <h1 class="font-weight-900 font-60 text_primary">{!! money_price(@$course_revenue) !!}</h1>
                                     <p class="font-12 text-dim mb-0 font-weight-light">
                                         Shows a comprehensive breakdown of payments made by companies on library courses bought by them from DavtonLMS platform.
                                     </p>
@@ -149,7 +149,7 @@
                             <div class="col-lg-6 col-md-6 my-2">
                                 <div class="report-card py-3 h-100">
                                     <h6 class="mb-2 font-18">Subscription Revenue Generated</h6>
-                                    <h1 class="font-weight-900 font-60 text_primary">{!! money_price($subscription_revenue) !!}</h1>
+                                    <h1 class="font-weight-900 font-60 text_primary">{!! money_price(@$subscription_revenue) !!}</h1>
                                     <p class="font-12 text-dim mb-0 font-weight-light">
                                         Shows a comprehensive breakdown of recurring payments made by companies by engaging with DavtonLMS platform, which is charged either monthly, biannually, or annually.
                                     </p>
