@@ -156,12 +156,13 @@ class ReportController extends Controller
 
 
                 // dd($this->data['survey']);
-                $this->data['courses'] = Course::orderBy('id', 'desc')
+                $this->data['courses'] = Course::orderBy('id', 'desc') 
                     ->with('category')
                     ->with('type')
                     ->get();
             }
             $this->data['all_companies'] = Company::all();
+            session(['filtered_survey' => $this->data['survey']]);
             return view('admin.report.surveyresponse')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -672,7 +673,6 @@ class ReportController extends Controller
     protected function getCompanyReport($company)
     {
 
-
         $staff_role_id = Role::getId('staff');
 
         $monthAgoDate = Carbon::now()->subDays(30)->format('Y-m-d');
@@ -693,11 +693,31 @@ class ReportController extends Controller
             ->where('role_id', $staff_role_id)
             ->count();
 
-        $this->data['active_staff_count'] = User::where('company_id', $company->id)
-            ->where('role_id', $staff_role_id)
-            ->whereNull('status_id')
+        // $this->data['active_staff_count'] = User::where('company_id', $company->id)
+        //     ->where('role_id', $staff_role_id)
+        //     ->whereNull('status_id')
+        //     ->count();
+
+
+
+
+        $monthsAgo = Carbon::now()->subDays(30);
+        $date = $monthsAgo->format('Y-m-d');
+
+        $this->data['active_staff_count'] = Course_user::where('company_id', $company->id)
+            ->where('completed_date', '>=', $date)
+            ->whereNotNull('status_id')
             ->count();
 
+
+        // Sum all time spent by users in the company in the past 7 days
+        $learning_hours = DB::table('course_tracker')
+            ->where('company_id', $company->id)
+            ->where('created_at', '>=', $date)
+            ->sum('timespent'); // in minutes
+
+        // Convert to hours and format
+        $this->data['learning_hours'] = number_format($learning_hours / 60, 2, '.', ',');
 
         $this->data['davton_course_count'] = Course_company::where('company_id', $company->id)
             ->whereNotNull('license_count')
@@ -915,11 +935,25 @@ class ReportController extends Controller
             ->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
 
-        $this->data['active_staff_count'] = User::where('company_id', $company->id)
-            ->where('role_id', $staff_role_id)
-            ->whereBetween('created_at', [$fromDate, $toDate])
-            ->whereNull('status_id')
+        $this->data['active_staff_count'] = Course_user::where('company_id', $company->id)
+            ->whereBetween('completed_date', [$fromDate, $toDate])
+            ->whereNotNull('status_id')
             ->count();
+
+        // $this->data['active_staff_count'] = User::where('company_id', $company->id)
+        //     ->where('role_id', $staff_role_id)
+        //     ->whereBetween('created_at', [$fromDate, $toDate])
+        //     ->whereNull('status_id')
+        //     ->count();
+
+        // Sum all time spent by users in the company in the past 7 days
+        $learning_hours = DB::table('course_tracker')
+            ->where('company_id', $company->id)
+            ->whereBetween('created_at', [$fromDate, $toDate])
+            ->sum('timespent'); // in minutes
+
+        // Convert to hours and format
+        $this->data['learning_hours'] = number_format($learning_hours / 60, 2, '.', ',');
 
 
         $this->data['davton_course_count'] = Course_company::where('company_id', $company->id)

@@ -187,7 +187,7 @@ class HrReportController extends Controller
                     }
                 }
 
-                $this->data['courseStaffs'] = $mergedArray;
+                $this->data['courseStaffs'] = $mergedArray; 
 
                 $url_append = http_build_query($array_url);
                 $this->data['url'] = 'hr/export/reports/'.$company->id.'?'.$url_append;
@@ -268,7 +268,7 @@ class HrReportController extends Controller
 
 
         //hours spent on learning in the past one week
-        $learning_hours = DB::table('course_tracker')
+        $learning_hours = DB::table('course_tracker') 
             ->select(DB::raw('sum(timespent) as user_timespent, created_at'))
             ->where('company_id', $company->id)
             ->where('created_at', '>',$startDate)

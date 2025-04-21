@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
 use App\Models\Role;
+use App\Models\User_company;
 use App\Providers\RouteServiceProvider;
 use App\ThirdParty\Goservice;
 use App\User;
@@ -66,8 +67,7 @@ class LoginController extends Controller
             if(count($domain_array) > 2){
                 //sub-domain detected
                 $sub = $domain_array[0];
-                if($sub != 'admin')
-                {
+                if (!in_array($sub, ['admin', 'compadmin'])) {
                     $company = Company::where('domain', $sub)->first();
                     if(!is_object($company)){
                         return redirect(config('app.url'))->with('error','Company not found');
@@ -86,7 +86,7 @@ class LoginController extends Controller
 
                 return view($view)->with($data);
             }
-//        return redirect(config('app.url'))->with('error','Company not found');
+
             return view($view)->with($data);
         }
 
@@ -169,6 +169,27 @@ class LoginController extends Controller
             if(is_object($role)){
                 if($role->slug == 'super-admin'){
                     return redirect()->to('http://admin.'.getConfig('app.domain'));
+                }
+
+                //if subDomain is compadmin
+                //check if user has a record inside user_Company model
+                //if user does, redirect user to either a new sub-domain or admin sub with only the companies
+                //attached showing
+
+                $domain_array = explode('.', $request->getHost());
+                if(count($domain_array) > 2) {
+                    //sub-domain detected
+                    $sub = $domain_array[0];
+                    if ($sub == 'compadmin') {
+                        $userCompany = User_company::where('user_id',$user->id)->first();
+                        if(!is_object($userCompany)){
+                            $this->guard()->logout();
+                            $request->session()->invalidate();
+                            return redirect('/login')->with('error','Access denied. Please contact your DavtonLMS for further details');
+                        }
+
+                        return redirect()->to('http://compadmin.'.getConfig('app.domain'));
+                    }
                 }
 
 

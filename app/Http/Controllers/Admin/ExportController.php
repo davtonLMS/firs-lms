@@ -560,9 +560,9 @@ class ExportController extends Controller
     public function survey_response()
     {
 
-        $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')
-            ->get();
-
+        $records =  session('filtered_survey'); 
+        // $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')
+        //     ->get(); 
 
         $filename = 'survey_response.csv';
         $now = gmdate("D, d M Y H:i:s");
@@ -595,6 +595,7 @@ class ExportController extends Controller
                 'Question 1',
                 'Question 2',
                 'Question 3',
+                'Question 4',
                 'Question 5',
                 'Question 6',
                 'Question 7',
@@ -641,7 +642,8 @@ class ExportController extends Controller
                     $item->question_5,
                     $item->question_6,
                     $item->question_7,
-                    $item->question_8
+                    $item->question_8,
+                    date('Y-m-d', strtotime($item->created_at))
                 )
             );
 

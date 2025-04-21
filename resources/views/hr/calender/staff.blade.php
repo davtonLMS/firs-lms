@@ -19,7 +19,7 @@ $today = now()->format('Y-m-d');
                     <p class="text-grey text-uppercase font-13">
                         <a href="{{ url()->previous() }}">
                             <img src="{{ asset('hr/img/back_button.svg') }}" alt="go back to courses" class="img-fluid" /> Back
-                        </a>
+                        </a> 
                     </p>
                 </div>
             </div>

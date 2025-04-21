@@ -19,7 +19,6 @@ class RolesAuth
         if(is_object(Auth::user()->role)){
             if(Auth::user()->role->slug =='super-admin')
             {
-//                session(['success'=>'access granted to Super Admin']);
                 return $next($request);
             }
         } else {
@@ -57,12 +56,7 @@ class RolesAuth
         } else {
             //route is not in system permission list
             //this means the route is open to all categories of roles
-
             return $next($request);
         }
-
-        // none authorized request
-//        session(['error'=>'Unauthorized Page']);
-//        return back();
     }
 }
