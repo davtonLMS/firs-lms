@@ -1089,6 +1089,7 @@ class HrCourseController extends Controller
             //get first course module
             $module = $course->modules()->orderBy('position', 'asc')->first();
 
+           
             if (is_object($module)) {
                 if (is_object($module->topics)) {
                     //get first module's topic
@@ -1096,7 +1097,6 @@ class HrCourseController extends Controller
 
                     //get topic's primary content
                     $primary_content = $topic->pryResource;
-
 
                     if (is_object($primary_content)) {
                         $this->data['primary_content'] = $primary_content->content;
@@ -1108,6 +1108,7 @@ class HrCourseController extends Controller
                     } else {
                         $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                     }
+                    $this->data['can_download'] =  $primary_content->enable_download;
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                 }
@@ -1116,7 +1117,7 @@ class HrCourseController extends Controller
                 return redirect('hr/course/detail/' . $course_id);
             }
 
-
+            // dd($this->data['can_download']);
 
             return view('hr.course.hrCoursePreview')->with($this->data);
         } catch (\Exception $e) {
@@ -1882,6 +1883,7 @@ class HrCourseController extends Controller
                 $resource->module_id = $topic->module_id;
                 $resource->topic_id = $topic->id;
                 $resource->primary = $primary_content;
+                $resource->enable_download = $request->input('disable_download') ?? 1;
                 $resource->name = $request->input('name');
                 $resource->slug = Str::slug($request->input('name'));
 
@@ -1931,7 +1933,7 @@ class HrCourseController extends Controller
                     session(['success' => 'Resource added to topic']);
                     return back();
                 }
-            }
+            } 
 
             return view('hr.course.hr_topics_resources')->with($this->data);
         } catch (\Exception $e) {

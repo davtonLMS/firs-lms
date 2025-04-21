@@ -257,6 +257,12 @@
                                     <label class="custom-control-label" for="check2">Set As Primary Content</label><br >
                                 </div>
                             </div>
+                            <div class="form-group col-lg-12">
+                                <div class="custom-control custom-checkbox mt-2">
+                                    <input type="checkbox" name="disable_download" value="2" class="custom-control-input" id="check3">
+                                    <label class="custom-control-label" for="check3">Disable PDF Download</label><br >
+                                </div>
+                            </div>
                             <div class="form-group row mt-4">
                                 <div class="col-lg-6 mx-auto col-4 my-2 upload-btn-wrapper">
                                     <label for="pdf-upload" class="custom-file-upload btn btn-green btn-upload btn-block font-13">

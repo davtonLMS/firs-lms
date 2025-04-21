@@ -156,12 +156,13 @@ class ReportController extends Controller
 
 
                 // dd($this->data['survey']);
-                $this->data['courses'] = Course::orderBy('id', 'desc')
+                $this->data['courses'] = Course::orderBy('id', 'desc') 
                     ->with('category')
                     ->with('type')
                     ->get();
             }
             $this->data['all_companies'] = Company::all();
+            session(['filtered_survey' => $this->data['survey']]);
             return view('admin.report.surveyresponse')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
