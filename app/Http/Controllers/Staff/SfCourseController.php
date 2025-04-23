@@ -432,9 +432,10 @@ class SfCourseController extends Controller
                         } else {
                             $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
                         }
+                        $this->data['can_download'] =  $primary_content->enable_download;
                     } else {
                         session(['error' => 'Course module has no topics attached!']);
-                        return back();
+                        return back(); 
                     }
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';

@@ -24,6 +24,7 @@ use App\Models\Status;
 use App\Models\Subsidiary;
 use App\Models\SurveyResponse;
 use App\Models\Webinar;
+use App\Models\Webinar_attendee;
 use App\ThirdParty\Goservice;
 use App\ThirdParty\Paystack;
 use App\User;
@@ -560,7 +561,7 @@ class ExportController extends Controller
     public function survey_response()
     {
 
-        $records =  session('filtered_survey'); 
+        $records =  session('filtered_survey');
         // $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')
         //     ->get(); 
 
@@ -620,7 +621,7 @@ class ExportController extends Controller
             }
 
             foreach ($item->course_user as $courseUser) {
-                $companyname = $courseUser->company['name'];  
+                $companyname = $courseUser->company['name'];
                 $coursname = $courseUser->course->name;
             }
 
@@ -839,6 +840,81 @@ class ExportController extends Controller
                     $item->date,
                     $item->start_time . ' - ' . $item->end_time,
                     $item->participants,
+                    date('Y-m-d', strtotime($item->created_at))
+                )
+            );
+
+            $i++;
+        }
+
+        fclose($output);
+        exit;
+    }
+
+    public function WebinarExport($webinar_id)
+    {
+        $webinar = Webinar::where('id', $webinar_id)->first();
+
+        if (!is_object($webinar)) {
+            return redirect('hr/webinar')->with('error', 'Webinar record not found!');
+        }
+
+
+
+        $attendees = Webinar_attendee::where('webinar_id', $webinar->id)
+            ->with('user')
+            ->with('webinar')
+            ->orderBy('id', 'desc')
+            ->get();
+
+        // $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')
+        //     ->get(); 
+
+        $filename = $webinar->name . '_attendees' . '.csv';
+        $now = gmdate("D, d M Y H:i:s");
+
+        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        header("Last-Modified: {$now} GMT");
+
+        // force download
+        header("Content-Type: application/force-download");
+        header("Content-Type: application/octet-stream");
+        header("Content-Type: application/download");
+
+        // disposition / encoding on response body
+        header("Content-Disposition: attachment;filename={$filename}");
+        header("Content-Transfer-Encoding: binary");
+
+        // create a file pointer connected to the output stream
+        $output = fopen('php://output', 'w');
+
+
+        // output the column headings
+        fputcsv(
+            $output,
+            array(
+                'S/No',
+                'Name',
+                'Email',
+                'Webinar Name',
+                'Remark',
+                'Created at'
+            )
+        );
+
+
+        $i = 1;
+        foreach ($attendees as $item) {
+
+            fputcsv(
+                $output,
+                array(
+                    $i,
+                    $item->user->firstname  . ' ' . $item->user->lastname,
+                    $item->user->email,
+                    $item->webinar->name,
+                    $item->remark,
                     date('Y-m-d', strtotime($item->created_at))
                 )
             );
@@ -1438,7 +1514,7 @@ class ExportController extends Controller
                 $array['duration'] = is_object($item->duration) ? $item->duration->duration : 0;
                 $array['created_at'] = $item->created_at;
 
-    
+
                 if ($item->score == 0) {
                     $array['aggregate_score'] = 'Nil';
                 } else {
@@ -1451,7 +1527,7 @@ class ExportController extends Controller
 
             if (isset($_GET['score']) && !empty($_GET['score'])) {
                 $filterScore = $_GET['score'];
-               
+
 
                 if ($filterScore == 0) {
                     if ($array['aggregate_score'] == 0) {
@@ -1625,7 +1701,7 @@ class ExportController extends Controller
 
             // if (isset($_GET['score']) && !empty($_GET['score'])) {
             //     $filterScore = $_GET['score'];
-               
+
 
             //     if ($filterScore == 0) {
             //         if ($array['aggregate_score'] == 0) {

@@ -371,7 +371,7 @@ class HrWebinarController extends Controller
 
             $this->data['company'] = $request->tenant;
 
-            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
+            $this->data['webinar'] = $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
             if (!is_object($webinar)) {
                 return redirect('hr/webinar')->with('error', 'Medium record not found!');
@@ -388,6 +388,7 @@ class HrWebinarController extends Controller
                 ->with('webinar')
                 ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
+
 
             // dd($this->data['reggs']);
             return view('hr.webinar.hr_webinar_attendees')->with($this->data);
@@ -411,8 +412,91 @@ class HrWebinarController extends Controller
             Webinar_register::where('webinar_id', $webinar->id)->delete();
             Webinar_hr::where('webinar_id', $webinar->id)->delete();
             Webinar::where("id", $webinar_id)->delete();
-          
+
             return redirect('hr/webinar')->with('success', 'Webinar deleted successfully');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function WebinarExport(Request $request, string $webinar_id)
+    {
+        try {
+
+            // dd($webinar_id);
+            $this->data['company'] = $request->tenant;
+
+            $webinar = Webinar::where('id', $webinar_id)->first();
+
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('error', 'Webinar record not found!');
+            }
+
+            
+
+            $attendees = Webinar_attendee::where('webinar_id', $webinar->id)
+                ->with('user')
+                ->with('webinar')
+                ->orderBy('id', 'desc')
+                ->paginate($this->page_count);
+
+            // $records =  SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')
+            //     ->get(); 
+
+            $filename = $webinar->name . '_attendees' . '.csv';
+            $now = gmdate("D, d M Y H:i:s");
+
+            header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+            header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+            header("Last-Modified: {$now} GMT");
+
+            // force download
+            header("Content-Type: application/force-download");
+            header("Content-Type: application/octet-stream");
+            header("Content-Type: application/download");
+
+            // disposition / encoding on response body
+            header("Content-Disposition: attachment;filename={$filename}");
+            header("Content-Transfer-Encoding: binary");
+
+            // create a file pointer connected to the output stream
+            $output = fopen('php://output', 'w');
+
+
+            // output the column headings
+            fputcsv(
+                $output,
+                array(
+                    'S/No',
+                    'Name',
+                    'Email',
+                    'Webinar Name',
+                    'Remark',
+                    'Created at'
+                )
+            );
+
+
+            $i = 1;
+            foreach ($attendees as $item) {
+
+                fputcsv(
+                    $output,
+                    array(
+                        $i,
+                        $item->user->firstname  . ' ' . $item->user->lastname,
+                        $item->user->email,
+                        $item->webinar->name,
+                        $item->remark,
+                        date('Y-m-d', strtotime($item->created_at))
+                    )
+                );
+
+                $i++;
+            }
+
+            fclose($output);
+            exit;
+            // return back()->with('success', 'Webinar attendance exported successfully');
         } catch (\Exception $e) {
             throw new PageException($e);
         }

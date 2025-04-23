@@ -231,6 +231,8 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class,'attendees']);
     Route::get('hr/webinar/delete/{any}', [HrWebinarController::class,'DeleteWebinar']);
 
+    Route::any('hr/webinar/export/{any}',  [HrWebinarController::class,'WebinarExport']);
+
     Route::any('hr/getconsent',  [HrWebinarController::class,'getconsent']);
     Route::post('hr/webinar/add',  [HrWebinarController::class,'add']);
     Route::post('hr/webinar/edit',  [HrWebinarController::class,'edit']);
