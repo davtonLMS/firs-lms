@@ -114,7 +114,7 @@ $today = now()->format('Y-m-d');
                                         <a class="dropdown-item font-12" href="{{ url('hr/webinar/attendees/'.$web->slug) }}">View Attendees</a>
                                         <!-- <a class="dropdown-item font-12" href="#">Disable</a> -->
                                         <a class="dropdown-item font-12" href="{{ url('hr/webinar/delete/'.$web->id) }}" onclick="return confirm('Are you sure, You want to proceed?')" onclick="return confirm('Are you sure?')">Delete</a>
-                                       
+
                                     </div>
                                 </td>
                                 </tr>
@@ -146,19 +146,112 @@ $today = now()->format('Y-m-d');
             </div>
             <div class="modal-body">
                 <div class="form-row">
-                    <div class="form-group col-lg-9 select2-webinar">
-                        <select class="create-webinars w-100 contact check1" name="staffs[]" id="select-contact" multiple="multiple">
-                            @foreach($staffs as $item)
-                            <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
-                            @endforeach
-                        </select>
+                    <div class="col-lg-12 mb-2">
+                        <nav class="nav-chaningBg">
+                            <div class="nav nav-fill" id="nav-tab" role="tablist">
+                                <a class="nav-dash nav-item nav-link active  weight-semi-bold" id="nav-home-tab" data-toggle="tab" href="#nav-single-staff" role="tab" aria-controls="nav-single-staff" aria-selected="true" style="border-radius:10px">Add a single staff</a>
+
+                                <a class="nav-item nav-link weight-semi-bold" id="nav-other-tab" data-toggle="tab" href="#nav-category" role="tab" aria-controls="nav-category" aria-selected="false" style="border-radius:10px">Add Staff by Category</a>
+                            </div>
+                        </nav>
                     </div>
-                    <div class="form-group col-lg-3">
-                        <div class="custom-control custom-checkbox mt-2">
-                            <input type="checkbox" name="send_to_all" value="yes" class="custom-control-input" id="check1">
-                            <label class="custom-control-label" for="check1">Send to all Staff</label><br>
+
+                    <div class="col-lg-12 py-3">
+                        <div class="tab-content my-1" id="nav-tabContent">
+
+                            <div class="tab-pane fade show active px-3" id="nav-single-staff" role="tabpanel" aria-labelledby="nav-single-staff-tab">
+                                <div class="row">
+                                    <div class="form-group col-lg-9 select2-webinar">
+                                        <select class="create-webinars w-100 contact check1" name="staffs[]" id="select-contact" multiple="multiple">
+                                            @foreach($staffs as $item)
+                                            <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-lg-3">
+                                        <div class="custom-control custom-checkbox mt-2">
+                                            <input type="checkbox" name="send_to_all" value="yes" class="custom-control-input" id="check1">
+                                            <label class="custom-control-label" for="check1">Send to all Staff</label><br>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="tab-pane fade  px-3" id="nav-category" role="tabpanel" aria-labelledby="nav-category-tab">
+                                <div class="">
+                                    <div class="form-group row mt-2">
+                                        <div class="form-group col-lg-12">
+                                            <div class="row">
+                                                <div class="col-lg-4 col-4">
+                                                    <div class="custom-checkky m-1" data-target="#category-view">
+                                                        <span>Department</span>
+                                                        <input type="checkbox" class="select-tick">
+                                                    </div>
+
+                                                    <div class="mt-3" id="category-view" class="toggle-view" style="display: none;">
+                                                        <select multiple class="custom-select select2" name="department[]" style="width: 100%; height: 40px !important">
+                                                            <option value="">Select Department</option>
+                                                            @foreach($department as $dept)
+                                                            <option value="{{ $dept->id }}">{{ $dept->name }}
+                                                                @if(is_object($dept->staff))
+                                                                ({{ $dept->staff->count() }})
+                                                                @endif
+                                                            </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-lg-4 col-4">
+                                                    <div class="custom-checkky m-1" data-target="#subsidiary-view">
+                                                        <span>Subsidiary</span>
+                                                        <input type="checkbox" class="select-tick">
+                                                    </div>
+
+                                                    <div class="mt-3" id="subsidiary-view" class="toggle-view" style="display: none;">
+                                                        <select multiple class="custom-select select2" name="subsidiary[]" style="width: 100%; height: 40px !important">
+                                                            <option value="">Select Subsidiary</option>
+                                                            @foreach($subsidiary as $subs)
+                                                            <option value="{{ $subs->id }}">{{ $subs->name }}
+                                                                @if(is_object($subs->staff))
+                                                                ({{ $subs->staff->count() }})
+                                                                @endif
+                                                            </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-lg-4 col-4 ">
+                                                    <div class="custom-checkky m-1" data-target="#division-view">
+                                                        <span>Division</span>
+                                                        <input type="checkbox" class="select-tick">
+                                                    </div>
+
+                                                    <div class="mt-3" id="division-view" class="toggle-view" style="display: none;"> <select multiple class="custom-select select2" name="division[]" style="width: 100%; height: 40px !important">
+                                                            <option value="">Select Division</option>
+                                                            @foreach($division as $div)
+                                                            <option value="{{ $div->id }}">{{ $div->name }}
+                                                                @if(is_object($div->staff))
+                                                                ({{ $div->staff->count() }})
+                                                                @endif
+                                                            </option>
+                                                            @endforeach
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
+
                     <div class="form-group col-lg-9 select2-cat">
                         <input name="tag" type="text" placeholder="Tag" class="form-control">
                     </div>

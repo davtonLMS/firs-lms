@@ -123,6 +123,16 @@
                                                     <a class="dropdown-item font-12"
                                                        onclick="return confirm('Are you sure?')"
                                                        href="{{ url('delete/resource/'.$res->id) }}">Delete</a>
+                                                    <a class="dropdown-item font-12"
+                                                       onclick="return confirm('Are you sure?')"
+                                                       href="{{ url('hr/topic/resources/enable_download/'.$res->id) }}"> 
+                                                       @if($res->disable_download == 1)
+                                                            Disable  Download
+                                                       @else
+                                                            Enable Download
+                                                        @endif
+                                                    
+                                                    </a>
                                                 @endif
 
                                             </div>

@@ -112,7 +112,7 @@ class HrTrainingCalenderController extends Controller
     public function addStaffview(Request $request, $tcid, $id)
     {
         try {
-            $this->data['company'] = $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant; 
 
 
             $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();

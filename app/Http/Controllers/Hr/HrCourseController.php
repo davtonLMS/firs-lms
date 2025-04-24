@@ -1935,11 +1935,29 @@ class HrCourseController extends Controller
                 }
             } 
 
-            return view('hr.course.hr_topics_resources')->with($this->data);
+            return view('hr.course.hr_topics_resources')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
+
+    public function enableDownload(Request $request, $resource_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $resource = Resource::find($resource_id);
+            if (is_object($resource)) {
+                $resource->enable_download = ($resource->enable_download == 1) ? 2 : 1;
+                $resource->save();
+            }
+
+            return back()->with('success', 'Resource updated');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
 
     public function setPrimary(Request $request, $resource_id)
     {

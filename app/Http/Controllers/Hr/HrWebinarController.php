@@ -8,10 +8,13 @@ use App\Jobs\CreateWebinarZoom;
 use App\Jobs\NewWebinarNotification;
 use App\Jobs\SendEmail;
 use App\Models\Category;
+use App\Models\Department;
+use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Role;
+use App\Models\Subsidiary;
 use App\Models\Webinar;
 use App\Models\Webinar_attendee;
 use App\Models\Webinar_hr;
@@ -116,6 +119,14 @@ class HrWebinarController extends Controller
             $this->data['staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)->get();
 
+                $this->data['department'] = Department::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+
+            $this->data['division'] = Division::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+
             $this->data['webinarpage'] = 'yes';
 
             return view('hr.webinar.hr_webinar')->with($this->data);
@@ -144,15 +155,58 @@ class HrWebinarController extends Controller
             $end_time = date('g:i a', strtotime($request->input('end_time')));
             //            $period = $start_time.' - '.$end_time;
 
+            $staffIds = [];
+
+            // dd($request->input('send_to_all'));
             if (!is_object($is_exist)) {
 
                 if ($request->input('send_to_all') == '') {
-                    $invitedStaff = implode(',', $request->input('staffs'));
+
+                
+                    // add the selected staffs to the staffs ID
+                    $staffIds = array_merge($staffIds, $request->input('staffs', []));
+
+                    
+                    if ($request->has('department')) {
+                        foreach ($request->input('department', []) as $dept_id) {
+                            $staffMembers = User::where('department_id', $dept_id)->pluck('id')->toArray();
+                            $staffIds = array_merge($staffIds, $staffMembers);
+                        }
+                    }
+
+                    if ($request->has('subsidiary')) {
+                        foreach ($request->input('subsidiary', []) as $subsidiary_id) {
+                            $staffMembers = User::where('subsidiary_id', $subsidiary_id)->pluck('id')->toArray();
+                            $staffIds = array_merge($staffIds, $staffMembers);
+                        }
+                    }
+
+                    if ($request->has('division')) {
+                        foreach ($request->input('division', []) as $division_id) {
+                            $staffMembers = User::where('division_id', $division_id)->pluck('id')->toArray();
+                            $staffIds = array_merge($staffIds, $staffMembers);
+                        }
+                    }
+                    
+                    $staffIds = array_unique($staffIds);
+
+                    // $invitedStaff = implode(',', $request->input('staffs'));
+                    $invitedStaff = implode(',', $staffIds);
+
+                    // dd("inside",$staffIds);
+
                 } else {
                     $staff_role_id = Role::getId('staff');
                     $allstaffs = User::where('company_id', $company->id)
                         ->where('role_id', $staff_role_id)->get();
                     $invitedStaff = implode(',', $allstaffs->pluck('id')->toArray());
+                }
+
+                // dd($invitedStaff);
+                $participantsCheck = explode(',', $invitedStaff);
+                $participantsLimit = (int) $request->input('participants');
+                if (count($participantsCheck) > $participantsLimit) {
+                    return back()->with('error', 'The number of invited staff exceeds the allowed participants.');
                 }
 
                 $webinar = new Webinar();
@@ -280,9 +334,9 @@ class HrWebinarController extends Controller
                 $error_msg = implode(",", $validator->messages()->all());
                 return redirect('hr/webinar')->with('error', $error_msg);
             }
-            $this->data['company'] = $request->tenant;
+            $this->data['company'] = $company = $request->tenant;
 
-            $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
+            $this->data['webinar'] = $webinar = Webinar::where('slug', $webinar_slug)->with('medium')->first();
 
             if (!is_object($webinar)) {
                 return redirect('hr/webinar')->with('error', 'Medium record not found!');
@@ -293,6 +347,18 @@ class HrWebinarController extends Controller
                 ->with('user')
                 ->orderBy('id', 'desc')
                 ->paginate($this->page_count);
+
+            $this->data['all_staffs'] = User::where('company_id', $company->id)
+                ->where('role_id', Role::getId('staff'))
+                ->get();
+
+            $this->data['department'] = Department::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+
+            $this->data['division'] = Division::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
+            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
+                ->orderBy('id', 'desc')->get();
 
             return view('hr.webinar.hr_webinar_invitees')->with($this->data);
         } catch (\Exception $e) {
@@ -431,7 +497,7 @@ class HrWebinarController extends Controller
                 return redirect('hr/webinar')->with('error', 'Webinar record not found!');
             }
 
-            
+
 
             $attendees = Webinar_attendee::where('webinar_id', $webinar->id)
                 ->with('user')
@@ -572,6 +638,82 @@ class HrWebinarController extends Controller
             }
 
             return redirect('webinar/attendees/' . $webinar_slug);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public  function AddInvitees(Request $request, $webinar_id)
+    {
+        try {
+
+            $validator = Validator::make(['webinar_id' => $webinar_id], [
+                'webinar_id' => 'required|string|exists:webinar,id'
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",", $validator->messages()->all());
+                return redirect('hr/webinar')->with('error', $error_msg);
+            }
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['webinar'] = $webinar = Webinar::where('id', $webinar_id)->with('medium')->first();
+
+            if (!is_object($webinar)) {
+                return redirect('hr/webinar')->with('error', 'Webinar record not found!');
+            }
+
+
+            $newUserIds = []; // Collect all user IDs here
+
+            // 1. Direct user selection
+            if ($request->has('user_id')) {
+                $newUserIds = array_merge($newUserIds, $request->input('user_id', []));
+            }
+
+            // 2. From departments
+            if ($request->has('department')) {
+                foreach ($request->input('department', []) as $dept_id) {
+                    $staffMembers = User::where('department_id', $dept_id)->pluck('id')->toArray();
+                    $newUserIds = array_merge($newUserIds, $staffMembers);
+                }
+            }
+
+            // 3. From subsidiaries
+            if ($request->has('subsidiary')) {
+                foreach ($request->input('subsidiary', []) as $subsidiary_id) {
+                    $staffMembers = User::where('subsidiary_id', $subsidiary_id)->pluck('id')->toArray();
+                    $newUserIds = array_merge($newUserIds, $staffMembers);
+                }
+            }
+
+            // 4. From divisions
+            if ($request->has('division')) {
+                foreach ($request->input('division', []) as $division_id) {
+                    $staffMembers = User::where('division_id', $division_id)->pluck('id')->toArray();
+                    $newUserIds = array_merge($newUserIds, $staffMembers);
+                }
+            }
+
+
+           
+            // Remove duplicates
+            $newUserIds = array_unique($newUserIds);
+            $existingStaffs = explode(',', $webinar->invited_staffs);
+            $mergedStaffs = array_unique(array_merge($existingStaffs, $newUserIds));
+
+            $participantsLimit = (int) $webinar->participants;
+            if (count($mergedStaffs) > $participantsLimit) {
+                return back()->with('error', 'The number of invited staff exceeds the allowed participants.');
+            }
+          
+            $webinar->invited_staffs = implode(',', $mergedStaffs);
+            $webinar->send_to = implode(',', $mergedStaffs);
+            $webinar->save();
+
+            NewWebinarNotification::dispatch($webinar);
+
+            return redirect('hr/webinar/invitees/' . $webinar->slug)->with('success', 'Invitees added successfully!');
         } catch (\Exception $e) {
             throw new PageException($e);
         }

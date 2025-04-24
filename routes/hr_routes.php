@@ -156,6 +156,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 
     Route::any('hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
+    Route::any('hr/topic/resources/enable_download/{id}',  [HrCourseController::class, 'enableDownload']);   
     Route::any('topic/setprimary/{id}',  [HrCourseController::class, 'setPrimary']);
 
     Route::any('hr/leaderboard', [HrReportController::class,'leaderboard']);
@@ -236,6 +237,8 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/getconsent',  [HrWebinarController::class,'getconsent']);
     Route::post('hr/webinar/add',  [HrWebinarController::class,'add']);
     Route::post('hr/webinar/edit',  [HrWebinarController::class,'edit']);
+
+    Route::post('hr/webinar/invitees/{any}', [HrWebinarController::class,'AddInvitees']);
 });
 
 
