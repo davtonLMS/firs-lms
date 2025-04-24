@@ -54,9 +54,9 @@
                     </div>
                 </div>
 
-                <div class="text-right">
-                    <button type="button" class="btn btn-green mt-3 mb-0 font-13" data-toggle="modal" data-target="#dept-modal">Add New Company</button>
-                </div>
+{{--                <div class="text-right">--}}
+{{--                    <button type="button" class="btn btn-green mt-3 mb-0 font-13" data-toggle="modal" data-target="#dept-modal">Add New Company</button>--}}
+{{--                </div>--}}
 
                 <div class="card--dashboard mt-4 p-3">
                     <table id="leaders_" class="table-responsive-lg leaders data_table dataTables_wrapper table table-striped" style="width:100%">
@@ -74,7 +74,6 @@
                                 <th class="text-dark">Departments</th>
                                 <th class="text-dark select-filter">Courses</th>
                                 <th class="text-dark select-filter">Status</th>
-                                {{-- <th class="text-dark select-filter"> Location</th>--}}
                                 <th class="text-dark">Date Joined</th>
                                 <th class="text-dark" style="min-width: 100px">Action</th>
                             </tr>
@@ -105,18 +104,13 @@
                                     {{ $com->status->name }}
                                     @endif
                                 </td>
-                                {{-- <td>--}}
-                                {{-- @if(is_object($com->location))--}}
-                                {{-- {{ $com->location->name }}--}}
-                                {{-- @endif--}}
-                                {{-- </td>--}}
                                 <td>{{ date('Y-m-d', strtotime($com->created_at)) }}</td>
                                 <td>
                                     <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         Options <i class="fa fa-caret-down"></i>
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a href="#" class="dropdown-item font-12 adminEditCompany" data-name="{{ $com->name }}" data-id="{{ $com->id }}" data-email="{{ $com->email }}" data-phone="{{ $com->phone }}">View Detail</a>
+{{--                                        <a href="#" class="dropdown-item font-12 adminEditCompany" data-name="{{ $com->name }}" data-id="{{ $com->id }}" data-email="{{ $com->email }}" data-phone="{{ $com->phone }}">View Detail</a>--}}
 
                                         {{-- <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-company">View</a>--}}
                                         <a class="dropdown-item font-12" href="{{ url('company/reports/'.$com->id) }}">Company Report</a>
@@ -134,8 +128,6 @@
                                         <a class="dropdown-item font-12" href="{{ url('company/disable/'.$com->id) }}" onclick="return confirm('Are you sure')">Disable</a>
                                         @endif
 
-                                        <a class="dropdown-item font-12" href="{{ url('company/setpayment/'.$com->id) }}">Set Payment</a>
-
                                         <a class="dropdown-item font-12" href="{{ url('company/delete/'.$com->id) }}" onclick="return confirm('Are you sure you want to delete?')">Delete</a>
 
                                     </div>
@@ -152,87 +144,4 @@
         </div>
     </div>
 </div>
-
-
-<!-- Comapny Modal -->
-<div class="modal fade" id="dept-modal" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Add New Company</h6>
-                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
-                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close" /></span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form action="" method="post">
-                    @csrf
-                    <div class="form-row">
-                        <div class="form-group col-lg-12">
-                            <input id="departmentModalInput" type="text" placeholder="Company Name" name="name" class="form-control" required>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <input id="departmentModalInput" type="text" placeholder="Company Email" name="email" class="form-control" required>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <input id="departmentModalInput" type="text" placeholder="Contact No" name="phone" class="form-control" required>
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <input id="departmentModalInput" type="text" placeholder="Sub Domain" name="domain" class="form-control" required>
-                        </div>
-                    </div>
-                    <div class="form-row" id="departmentModalItems"></div>
-                    <div class="row mt-5">
-                        <div class="col-lg-3 ml-auto mx-0">
-                            <button type="submit" class="btn btn-success btn-block">Submit</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Company Modal End -->
-
-<!-- Edit Company Modal -->
-<div class="modal fade" id="edit-company" tabindex="-1" role="dialog" aria-labelledby="dept-Modal" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Company Detail</h6>
-                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">
-                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
-                    </span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form action="{{ url('company/edit') }}" method="post">
-                    @csrf
-                    <div class="form-group col-lg-12">
-                        <label class="font-12">Company Name</label>
-                        <input id="com_id" name="company_id" type="hidden" value="">
-                        <input id="com_name" name="name" type="text" class="form-control view font-12" value="">
-                    </div>
-                    <div class="form-group col-lg-12">
-                        <label class="font-12">Company Email</label>
-                        <input id="com_email" name="email" type="text" class="form-control view font-12" value="">
-                    </div>
-                    <div class="form-group col-lg-12">
-                        <label class="font-12">Contact No</label>
-                        <input id="com_phone" name="phone" type="text" class="form-control view font-12" value="">
-                    </div>
-
-                    <div class="row mt-5">
-                        <div class="col-lg-3 ml-auto mx-0" id="edit">
-                            <button type="submit" class="btn btn-success btn-block">Save</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-<!-- Department Modal End -->
-
 @endsection
