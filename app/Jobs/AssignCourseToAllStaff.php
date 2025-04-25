@@ -96,7 +96,7 @@ class AssignCourseToAllStaff implements ShouldQueue
                 ->where('company_id',$company->id)
                 ->first();
 
-            if(!is_object($is_exist)){
+            if(!is_object($is_exist)){ 
                 $course_user = new Course_user();
                 $course_user->user_id = $user_id;
                 $course_user->course_id = $course_id;

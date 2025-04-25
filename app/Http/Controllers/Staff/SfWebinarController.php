@@ -67,7 +67,11 @@ class SfWebinarController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['webinar'] = Webinar::where('slug', $slug)->first();
+            $this->data['webinar'] = $webinar = Webinar::where('slug', $slug)->first();
+
+            $webinar->speaker = json_decode($webinar->speaker, true);
+            $webinar->speaker_bio = json_decode($webinar->speaker_bio, true);
+
 
             return view('staff.webinar.staff_webinar_detail')->with($this->data);
         } catch (\Exception $e) {
@@ -170,4 +174,3 @@ class SfWebinarController extends Controller
         }
     }
 }
-

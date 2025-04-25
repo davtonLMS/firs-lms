@@ -660,6 +660,61 @@
 
             });
 
+
+
+            //adding and removing speaker in webinar part
+            var max_fields = 5; //maximum input boxes allowed
+            var wrapper = $("#webinar-speaker-wrapper"); //Fields wrapper
+            var add_button = $("#webinar-speakeradd"); //Add button ID
+
+            var x = 1; //initlal text box count
+            $(add_button).click(function(e) { //on add input button click
+                e.preventDefault();
+                if (x < max_fields) { //max input box allowed
+                    x++; //text box increment
+                    $(wrapper).append(`
+                            <div class="row">
+                                <div class="form-group col-lg-4">
+                                    <div class="input-group mb-3 col-sm-12 px-0">
+                                        <input 
+                                            name="speaker[${x}]" 
+                                            type="text" 
+                                            placeholder="Enter Speaker's Name" 
+                                            class="form-control w-100 mb-3"
+                                        >
+                                    </div>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <textarea 
+                                        name="speaker_bio[${x}]" 
+                                        placeholder="Enter Speaker's Bio" 
+                                        class="form-control" 
+                                        rows="3"
+                                    ></textarea>
+                                </div>
+                                <div class="form-group col-lg-2">
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-success btn-block remove_field_spk" 
+                                        id="webinar-speakeradd"
+                                    >
+                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `);
+                }
+            });
+
+            $(wrapper).on("click", ".remove_field_spk", function(e) { //user click on remove text
+                e.preventDefault();
+                // $(this).parent('div').remove();
+                $(this).closest('.row').remove();
+                x--;
+            })
+
         });
     </script>
     <script type="text/javascript">

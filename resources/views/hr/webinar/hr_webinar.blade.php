@@ -331,13 +331,25 @@ $today = now()->format('Y-m-d');
                             </div>
                         </div>
                     </div>
-                    <div class="form-group col-lg-6">
-                        <div class="input-group mb-3 col-sm-12 px-0">
-                            <input id="departmentModalInput" name="speaker" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
+                    <div class="col-lg-12" id="webinar-speaker-wrapper">
+                        <div class="row">
+                            <div class="form-group col-lg-4">
+                                <div class="input-group mb-3 col-sm-12 px-0">
+                                    <input id="departmentModalInput" name="speaker[1]" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
+                                </div>
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <textarea name="speaker_bio[1]" id="departmentModalInput" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
+                            </div>
+                            <div class="form-group col-lg-2">
+                                <button type="button" class="btn btn-success btn-block" id="webinar-speakeradd">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
-                    </div>
-                    <div class="form-group col-lg-6">
-                        <textarea name="speaker_bio" id="departmentModalInput" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
                     </div>
                 </div>
                 <div class="row">

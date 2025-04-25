@@ -119,7 +119,7 @@ class HrWebinarController extends Controller
             $this->data['staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)->get();
 
-                $this->data['department'] = Department::where('company_id', $company->id)
+            $this->data['department'] = Department::where('company_id', $company->id)
                 ->orderBy('id', 'desc')->get();
 
             $this->data['division'] = Division::where('company_id', $company->id)
@@ -138,6 +138,8 @@ class HrWebinarController extends Controller
     public function add(Request $request)
     {
         try {
+
+            // dd($request->all());
             $this->data['company'] = $company = $request->tenant;
             $slug = Str::slug($request->input('name'));
             $medium = $request->input('medium');
@@ -162,11 +164,11 @@ class HrWebinarController extends Controller
 
                 if ($request->input('send_to_all') == '') {
 
-                
+
                     // add the selected staffs to the staffs ID
                     $staffIds = array_merge($staffIds, $request->input('staffs', []));
 
-                    
+
                     if ($request->has('department')) {
                         foreach ($request->input('department', []) as $dept_id) {
                             $staffMembers = User::where('department_id', $dept_id)->pluck('id')->toArray();
@@ -187,7 +189,7 @@ class HrWebinarController extends Controller
                             $staffIds = array_merge($staffIds, $staffMembers);
                         }
                     }
-                    
+
                     $staffIds = array_unique($staffIds);
 
                     // $invitedStaff = implode(',', $request->input('staffs'));
@@ -222,8 +224,10 @@ class HrWebinarController extends Controller
                 $webinar->end_time = $end_time;
                 $webinar->participants = $request->input('participants');
                 $webinar->description = $request->input('description');
-                $webinar->speaker = $request->input('speaker');
-                $webinar->speaker_bio = $request->input('speaker_bio');
+                // $webinar->speaker = $request->input('speaker');
+                // $webinar->speaker_bio = $request->input('speaker_bio');
+                $webinar->speaker = json_encode($request->input('speaker'));
+                $webinar->speaker_bio = json_encode($request->input('speaker_bio'));
                 $webinar->send_to = $invitedStaff;
                 $webinar->invited_staffs = $invitedStaff;
 
@@ -696,7 +700,7 @@ class HrWebinarController extends Controller
             }
 
 
-           
+
             // Remove duplicates
             $newUserIds = array_unique($newUserIds);
             $existingStaffs = explode(',', $webinar->invited_staffs);
@@ -706,7 +710,7 @@ class HrWebinarController extends Controller
             if (count($mergedStaffs) > $participantsLimit) {
                 return back()->with('error', 'The number of invited staff exceeds the allowed participants.');
             }
-          
+
             $webinar->invited_staffs = implode(',', $mergedStaffs);
             $webinar->send_to = implode(',', $mergedStaffs);
             $webinar->save();

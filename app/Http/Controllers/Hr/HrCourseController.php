@@ -143,7 +143,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e); 
+            throw new PageException($e);
         }
     }
 
@@ -1089,7 +1089,7 @@ class HrCourseController extends Controller
             //get first course module
             $module = $course->modules()->orderBy('position', 'asc')->first();
 
-           
+
             if (is_object($module)) {
                 if (is_object($module->topics)) {
                     //get first module's topic
@@ -1933,9 +1933,9 @@ class HrCourseController extends Controller
                     session(['success' => 'Resource added to topic']);
                     return back();
                 }
-            } 
+            }
 
-            return view('hr.course.hr_topics_resources')->with($this->data); 
+            return view('hr.course.hr_topics_resources')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -2041,7 +2041,7 @@ class HrCourseController extends Controller
             $staffs = $records->has('user')->get();
 
 
-// dd($staffs);
+            // dd($staffs);
             $courseStaffs = array();
             for ($i = 0; $i < count($staffs); $i++) {
                 $item = $staffs[$i];
@@ -2105,7 +2105,7 @@ class HrCourseController extends Controller
                 }
             }
 
-            $this->data['courseStaffs'] = $courseStaffs; 
+            $this->data['courseStaffs'] = $courseStaffs;
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
@@ -2114,7 +2114,7 @@ class HrCourseController extends Controller
 
             $this->data['course_id'] = $course_id;
             $this->data['completed_status_id'] = Status::getId('completed');
-            $this->data['incomplete_status_id'] = Status::getId('uncompleted'); 
+            $this->data['incomplete_status_id'] = Status::getId('uncompleted');
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
@@ -2122,7 +2122,7 @@ class HrCourseController extends Controller
 
 
 
-            return view('hr.course.hr_course_staff')->with($this->data);
+            return view('hr.course.hr_course_staff')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -3053,9 +3053,9 @@ class HrCourseController extends Controller
             $request->validate([
                 'excel' => 'required|file|mimes:xlsx,xls,csv|max:2048',
             ]);
-        
+
             if ($request->hasFile('excel')) {
-                if ($request->file('excel')->isValid()) { 
+                if ($request->file('excel')->isValid()) {
 
                     if ($request->getHost() == "lms.fcmb.com") {
                         $url = 'https://lms.fcmb.com';
@@ -3075,7 +3075,7 @@ class HrCourseController extends Controller
 
 
 
-// dd($request->file('excel'));
+                    // dd($request->file('excel'));
 
                     $gender_male = Gender::where('name', 'Male')->first();
                     $gender_female = Gender::where('name', 'Female')->first();
@@ -3226,7 +3226,7 @@ class HrCourseController extends Controller
                                         $group_staff->learning_path_id = $learning_path_id;
                                         $group_staff->user_id = $user->id;
                                         $group_staff->save();
-                        
+
                                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
                                         if ($company->url != "") {
                                             $loginUrl = $company->url . '/login';
@@ -3239,13 +3239,13 @@ class HrCourseController extends Controller
                                                     $reference = "cus" . $l_path_c->course_id . time();
                                                     $is_exist = Course_user::where('reference', $reference)->first();
                                                 } while (!is_null($is_exist));
-                        
+
                                                 //check if duration has been set for course
                                                 $course_duration = Course_duration::where('company_id', $company->id)
                                                     ->where('course_id', $l_path_c->course_id)
                                                     ->orderBy('id', 'desc')
                                                     ->first();
-                        
+
                                                 //assign user to course user table
                                                 $course_user = new Course_user();
                                                 $course_user->user_id = $user->id;
@@ -3263,11 +3263,11 @@ class HrCourseController extends Controller
                                                 // dd($course_user);
                                                 $course_user->save();
                                             }
-                        
-                        
-                        
+
+
+
                                             //re-assign all courses assigned group to user
-                        
+
                                             //send email
                                             $mail = new Mail;
                                             $mail->subject = 'Learning Path Assignment';
@@ -3276,18 +3276,18 @@ class HrCourseController extends Controller
                                             $mail->user_id = $user->id;
                                             $mail->email_notification_id = $email_notification_id;
                                             $user_name =  $user->firstname . ' ' . $user->lastname;
-                        
+
                                             $msg = Emailcontent::getContent('add-path');
                                             $msg = str_replace('{{path}}', $learning_path->name, $msg);
                                             $msg = str_replace('{{name}}', $user_name, $msg);
                                             $msg = str_replace('{{login}}', $loginUrl, $msg);
                                             $mail->content = $msg;
                                             $mail->save();
-                        
+
                                             SendEmail::dispatch($mail);
-                        
+
                                             session(['success' => 'Staff added to learning path']);
-                                        }else {
+                                        } else {
                                             session(['error' => 'Unable to add staff to learning path!']);
                                         }
                                     }
