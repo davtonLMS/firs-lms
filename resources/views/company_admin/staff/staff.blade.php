@@ -168,11 +168,11 @@
                                                 </div>
                                             </div>
 
-                                            <div class="text-right">
-                                                <div class="col-lg-2 my-4 text-center ml-auto">
-                                                    <button   class="btn btn-outline--green font-13 btn-sm bg-trans btn-block" data-toggle="modal" data-target="#staff_group-modal">+ New Group</button>
-                                                </div>
-                                            </div>
+{{--                                            <div class="text-right">--}}
+{{--                                                <div class="col-lg-2 my-4 text-center ml-auto">--}}
+{{--                                                    <button   class="btn btn-outline--green font-13 btn-sm bg-trans btn-block" data-toggle="modal" data-target="#staff_group-modal">+ New Group</button>--}}
+{{--                                                </div>--}}
+{{--                                            </div>--}}
 
                                             <div class="px-4 py-5 mt-5 text-center position-relative d-none"> <img src="img/sad.png" class="img-fluid mt-5" />
                                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no member of Learning Group at the</p>
