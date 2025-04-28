@@ -1937,7 +1937,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_topics_resources')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e);
+            throw new PageException($e); 
         }
     }
 
@@ -2274,6 +2274,8 @@ class HrCourseController extends Controller
                     return back()->with('error', 'invalid record');
                 }
 
+                // dd($oldCourseUser);
+
                 $courseDuration = new Course_duration();
 
                 $courseDuration->company_id = $company->id;
@@ -2283,24 +2285,33 @@ class HrCourseController extends Controller
                 $courseDuration->save();
 
 
+                
                 do {
                     $reference = "cus" . $oldCourseUser->course_id . time();
                     $is_exist = Course_user::where('reference', $reference)->first();
                 } while (!is_null($is_exist));
 
 
-                $course_user = new Course_user();
-                $course_user->user_id = $oldCourseUser->user_id;
-                $course_user->course_id = $oldCourseUser->course_id;
-                $course_user->reference = $reference;
-                $course_user->assigned_date = date('Y-m-d');
-                $course_user->company_id = $oldCourseUser->company_id;
-                $course_user->status_id = Status::getId('not-started');
-                $course_user->course_mode_id = CourseMode::getId('assigned');
-                $course_user->course_duration_id = $courseDuration->id;
-                $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-                $course_user->department_id = $oldCourseUser->department_id;
-                $course_user->save();
+                $oldCourseUser->reference = $reference;
+                $oldCourseUser->status_id = Status::getId('not-started');
+                $oldCourseUser->course_mode_id = CourseMode::getId('assigned');
+                $oldCourseUser->course_duration_id = $courseDuration->id;
+                $oldCourseUser->course_assignment_type_id = Course_assignment_type::getId('staff');
+                $oldCourseUser->save();
+
+                // redoing this part to just update the old course user no need to create new one
+                // $course_user = new Course_user();
+                // $course_user->user_id = $oldCourseUser->user_id;
+                // $course_user->course_id = $oldCourseUser->course_id;
+                // $course_user->reference = $reference;
+                // $course_user->assigned_date = date('Y-m-d');
+                // $course_user->company_id = $oldCourseUser->company_id;
+                // $course_user->status_id = Status::getId('not-started');
+                // $course_user->course_mode_id = CourseMode::getId('assigned');
+                // $course_user->course_duration_id = $courseDuration->id;
+                // $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                // $course_user->department_id = $oldCourseUser->department_id;
+                // $course_user->save();
 
                 $course_assign = new CourseAssignHistory();
                 $startDate = date('Y-m-d H:i:s', strtotime($courseDuration->start));
@@ -2315,7 +2326,8 @@ class HrCourseController extends Controller
 
                 $staff = $oldCourseUser->user;
                 $course = $oldCourseUser->course;
-                if ($course_user && is_object($staff) && is_object($course)) {
+                // if ($course_user && is_object($staff) && is_object($course))
+                if ($oldCourseUser && is_object($staff) && is_object($course)) {
 
                     $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
 
@@ -2354,16 +2366,17 @@ class HrCourseController extends Controller
                     $company_log->company_id = $company->id;
                     $company_log->action = "Assigned course to multiple staffs";
                     $company_log->save();
-                    return back();
+                    // return back();
+                    return redirect('hr/courses')->with('success', 're-assignment operation successful');;
                 }
 
                 //update oldcourse_user
-                $oldCourseUser->visible = 1;
-                $oldCourseUser->save();
+                // $oldCourseUser->visible = 1;
+                // $oldCourseUser->save();
 
-                return back()->with('success', 're-assignment operation successful');
+                return redirect('hr/courses')->with('success', 're-assignment operation successful');
+                // return back()->with('success', 're-assignment operation successful');
             }
-
 
             return view('hr.course.set_reassign_duration')->with($this->data);
         } catch (\Exception $e) {
