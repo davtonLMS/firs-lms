@@ -128,9 +128,9 @@
                                                        href="{{ url('hr/topic/resources/enable_download/'.$res->id) }}"> 
                                                        
                                                        @if($res->enable_download == 1)
-                                                            Download Disabled ( Click to Enable Download)
-                                                       @else
                                                             Download Enabled ( Click to Disable Download) 
+                                                       @else
+                                                            Download Disabled ( Click to Enable Download)
                                                         @endif
                                                     
                                                     </a>

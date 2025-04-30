@@ -1510,6 +1510,9 @@
     <script>
         $(document).ready(function() {
 
+            var max_fields = 5;
+            var x = 1;
+            
             $('.adminEditWebinar').click(function() {
                 var id = $(this).attr("data-id");
                 var name = $(this).attr("data-name");
@@ -1519,10 +1522,16 @@
                 var end_time = $(this).attr("data-end_time");
                 var cost = $(this).attr("data-cost");
                 var participants = $(this).attr("data-participants");
-                var speaker = $(this).attr("data-speaker");
-                var speaker_bio = $(this).attr("data-speaker_bio");
                 var description = $(this).attr("data-description");
+                // var speaker = $(this).attr("data-speaker");
+                // var speaker_bio = $(this).attr("data-speaker_bio");
 
+                var speaker = JSON.parse($(this).attr("data-speaker"));
+                var speaker_bio = JSON.parse($(this).attr("data-speaker_bio"));
+
+                console.log("speaker", speaker);
+                console.log("speaker_bio", speaker_bio);
+            
 
 
                 $('#web_id').val(id);
@@ -1536,12 +1545,100 @@
                 $('#web_speaker').val(speaker);
                 $('#web_speaker_bio').val(speaker_bio);
                 $('#web_description').val(description);
+
+
+                $('#edit-webinar-speaker-wrapper').html(""); // clear first
+               
+                Object.keys(speaker).forEach(function(key) {
+                    let name = speaker[key] ?? '';
+                    let bio = speaker_bio[key] ?? '';
+                    x++;
+                    $('#edit-webinar-speaker-wrapper').append(`
+                        <div class="row">
+                            <div class="form-group col-lg-4">
+                                <div class="input-group mb-3 col-sm-12 px-0">
+                                    <input 
+                                        name="speaker[${key}]" 
+                                        type="text" 
+                                        value="${name}" 
+                                        placeholder="Enter Speaker's Name" 
+                                        class="form-control w-100 mb-3"
+                                    >
+                                </div>
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <textarea 
+                                    name="speaker_bio[${key}]" 
+                                    placeholder="Enter Speaker's Bio" 
+                                    class="form-control" 
+                                    rows="3"
+                                >${bio}</textarea>
+                            </div>
+                            <div class="form-group col-lg-2">
+                                <button 
+                                    type="button" 
+                                    class="btn btn-success btn-block remove_field_spk_edit"
+                                >
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    `);
+                });
                 $('#editWebinar').modal('show');
             });
 
 
 
+            $("#edit-webinar-speaker-wrapper").on("click", ".remove_field_spk_edit", function(e) { //user click on remove text
 
+                e.preventDefault();
+                // $(this).parent('div').remove();
+                $(this).closest('.row').remove();
+                x--;
+            })
+           //initlal text box count
+            $("#edit-add-speaker").click(function(e) { //on add input button click
+                e.preventDefault();
+                if (x < max_fields) { //max input box allowed
+                    x++; //text box increment
+                    $("#edit-webinar-speaker-wrapper").append(`
+                            <div class="row">
+                                <div class="form-group col-lg-4">
+                                    <div class="input-group mb-3 col-sm-12 px-0">
+                                        <input 
+                                            name="speaker[${x}]" 
+                                            type="text" 
+                                            placeholder="Enter Speaker's Name" 
+                                            class="form-control w-100 mb-3"
+                                        >
+                                    </div>
+                                </div>
+                                <div class="form-group col-lg-6">
+                                    <textarea 
+                                        name="speaker_bio[${x}]" 
+                                        placeholder="Enter Speaker's Bio" 
+                                        class="form-control" 
+                                        rows="3"
+                                    ></textarea>
+                                </div>
+                                <div class="form-group col-lg-2">
+                                    <button 
+                                        type="button" 
+                                        class="btn btn-success btn-block remove_field_spk_edit" 
+                                        id="webinar-speakeradd"
+                                    >
+                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `);
+                }
+            });
 
 
             $('.chat-conversation').hide();

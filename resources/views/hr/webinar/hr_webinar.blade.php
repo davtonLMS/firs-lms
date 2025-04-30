@@ -432,14 +432,23 @@ $today = now()->format('Y-m-d');
                             </div>
                         </div>
                     </div>
-                    <div class="form-group col-lg-6">
+                    <!-- <div class="form-group col-lg-6">
                         <div class="input-group mb-3 col-sm-12 px-0">
                             <input id="web_speaker" name="speaker" type="text" placeholder="Enter Speaker's Name" class="form-control w-100 mb-3">
                         </div>
                     </div>
                     <div class="form-group col-lg-6">
                         <textarea name="speaker_bio" id="web_speaker_bio" type="text" placeholder="Enter Speaker's Bio" class="form-control" rows="3"></textarea>
+                    </div> -->
+                    <div class="text-end my-2">
+                        <button type="button" class="btn btn-secondary" id="edit-add-speaker">
+                            Add Speaker
+                        </button>
                     </div>
+                    <div class="col-lg-12" id="edit-webinar-speaker-wrapper">
+
+                    </div>
+              
                 </div>
                 <div class="row">
                     <div class="col-lg-3 ml-auto mx-0">

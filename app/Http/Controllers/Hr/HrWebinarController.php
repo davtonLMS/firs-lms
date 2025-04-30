@@ -129,7 +129,7 @@ class HrWebinarController extends Controller
 
             $this->data['webinarpage'] = 'yes';
 
-            return view('hr.webinar.hr_webinar')->with($this->data);
+            return view('hr.webinar.hr_webinar')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -272,8 +272,6 @@ class HrWebinarController extends Controller
                 $cost = $request->input('cost');
             }
 
-
-
             $webinar = Webinar::find($webinar_id);
             $webinar->name = $request->input('name');
             $webinar->slug = $slug;
@@ -287,8 +285,8 @@ class HrWebinarController extends Controller
             $webinar->participants = $request->input('participants');
             $webinar->cost = $cost;
             $webinar->description = $request->input('description');
-            $webinar->speaker = $request->input('speaker');
-            $webinar->speaker_bio = $request->input('speaker_bio');
+            $webinar->speaker = json_encode($request->input('speaker'));
+            $webinar->speaker_bio = json_encode($request->input('speaker_bio'));
 
             if ($request->hasFile('image')) {
                 if ($request->file('image')->isValid()) {
