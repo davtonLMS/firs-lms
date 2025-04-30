@@ -291,9 +291,9 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-3 my-4 text-right dropleft ml-auto">
-                                    <a class="page-top btn px-3 btn-success dropown-toggle font-13 text-white" href="#" data-toggle="modal" data-target="#category-Modal">Create New Category </a>
-                                </div>
+{{--                                <div class="col-lg-3 my-4 text-right dropleft ml-auto">--}}
+{{--                                    <a class="page-top btn px-3 btn-success dropown-toggle font-13 text-white" href="#" data-toggle="modal" data-target="#category-Modal">Create New Category </a>--}}
+{{--                                </div>--}}
 
                             </div>
 
@@ -471,33 +471,33 @@
 
 
 <!-- Category Modal -->
-<div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Create New Category(s)</h6>
-                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
-                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-            </div>
-            <div class="modal-body">
-                <form action="{{ url('course/addcategory') }}" method="post">
-                    @csrf
-                    <div class="form-row justify-content-center">
-                        <div class="form-group col-lg-10">
-                            <input id="" type="text" name="category" placeholder="Enter a Category name" class="form-control">
-                        </div>
-                    </div>
+{{--<div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">--}}
+{{--    <div class="modal-dialog modal-dialog-centered" role="document">--}}
+{{--        <div class="modal-content">--}}
+{{--            <div class="modal-header">--}}
+{{--                <h6 class="modal-title text-center mx-auto">Create New Category(s)</h6>--}}
+{{--                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">--}}
+{{--                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>--}}
+{{--            </div>--}}
+{{--            <div class="modal-body">--}}
+{{--                <form action="{{ url('course/addcategory') }}" method="post">--}}
+{{--                    @csrf--}}
+{{--                    <div class="form-row justify-content-center">--}}
+{{--                        <div class="form-group col-lg-10">--}}
+{{--                            <input id="" type="text" name="category" placeholder="Enter a Category name" class="form-control">--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
-                    <div class="row">
-                        <div class="col-lg-3 ml-auto mx-0 mt-4">
-                            <button type="submit" class="btn btn-success btn-block">Submit</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
+{{--                    <div class="row">--}}
+{{--                        <div class="col-lg-3 ml-auto mx-0 mt-4">--}}
+{{--                            <button type="submit" class="btn btn-success btn-block">Submit</button>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </form>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+{{--</div>--}}
 <!-- Category Modal End -->
 
 <!-- Assign Staff Modal -->
