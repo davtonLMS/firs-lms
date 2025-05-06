@@ -132,6 +132,19 @@
                             </a>
                         </div>
                         <div class="col-lg-4 my-3">
+                            <a href="{{ url('hr/company/open-library') }}">
+                                <div class="settings-card px-3 py-2 d-flex">
+                                    <div class="col-2 px-0">
+                                        <img src="{{ asset('hr/img/libray.png') }}" alt="company profile" class="img-fluid mt-4" />
+                                    </div>
+                                    <div class="col-10 px-0">
+                                        <p class="font-14 mb-1 weight-semi-bold">Open Library</p>
+                                        <p class="font-13">Manage resources on the open library section</p>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-lg-4 my-3">
 {{--                            <a class="btn btn-green py-1 font-13" href="{{ url('hr/company/adsetting') }}">--}}
 {{--                                <div class="settings-card px-3 py-2 d-flex">--}}
 {{--                                    <div class="col-2 px-0">--}}

@@ -51,6 +51,19 @@
         .datepicker {
             z-index: 99999 !important;
         }
+
+        .library-round {
+            border: 1px solid #20A35433 !important;
+            border-radius: 6px;
+            background-color: #20A35433 !important;
+            padding: 5px;
+        }
+
+        .button-viewocontent {
+            border: none !important;
+            background: none;
+            text-decoration: underline;
+        }
     </style>
 
     @if(isset($course_staff) && $course_staff =='yes')
@@ -219,6 +232,12 @@
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
+    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        // Set up the worker path — required for PDF.js to work properly
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
 
     @if(!isset($training))
     @include('layouts.staff_delete')
@@ -226,6 +245,7 @@
 
     <script type="text/javascript">
         const actualBtn = document.getElementById('xlsx-upload');
+
 
         const fileChosen = document.getElementById('xlsx-chosen');
 
@@ -239,6 +259,171 @@
         });
 
         $(document).ready(function() {
+
+
+            const headeractualBtn = document.getElementById('header-upload');
+
+            const headerfileChosen = document.getElementById('header-chosen');
+
+            headeractualBtn.addEventListener('change', function() {
+                headerfileChosen.textContent = this.files[0].name
+            })
+
+            const resourceactualBtn = document.getElementById('resource-upload');
+
+            const resourcefileChosen = document.getElementById('resource-chosen');
+
+            resourceactualBtn.addEventListener('change', function() {
+                resourcefileChosen.textContent = this.files[0].name
+            })
+
+            function DisplayLibraryFromUrl(fileUrl, previewSelector) {
+                const preview = document.querySelector(previewSelector);
+
+                if (!fileUrl || !preview) {
+                    console.error("Missing file URL or selectors.");
+                    return;
+                }
+
+                // Reset content
+                preview.innerHTML = '';
+
+
+                const ext = fileUrl.split('.').pop().toLowerCase();
+
+                if (ext === 'docx') {
+                    fetch(fileUrl)
+                        .then(response => response.arrayBuffer())
+                        .then(arrayBuffer => mammoth.convertToHtml({
+                            arrayBuffer
+                        }))
+                        .then(result => {
+                            preview.innerHTML = result.value;
+                        })
+                        .catch(err => {
+                            preview.innerHTML = `<p class="text-danger">Error reading Word file</p>`;
+                            console.error(err);
+                        });
+
+                } else if (ext === 'pdf') {
+                    fetch(fileUrl)
+                        .then(response => response.arrayBuffer())
+                        .then(arrayBuffer => {
+                            const typedarray = new Uint8Array(arrayBuffer);
+                            return pdfjsLib.getDocument(typedarray).promise;
+                        })
+                        .then(pdf => {
+                            const totalPages = pdf.numPages;
+
+                            const renderPages = (pageNum = 1) => {
+                                pdf.getPage(pageNum).then(page => {
+                                    const viewport = page.getViewport({
+                                        scale: 1.5
+                                    });
+                                    const canvas = document.createElement("canvas");
+                                    const context = canvas.getContext("2d");
+                                    canvas.height = viewport.height;
+                                    canvas.width = viewport.width;
+
+                                    page.render({
+                                        canvasContext: context,
+                                        viewport
+                                    }).promise.then(() => {
+                                        preview.appendChild(canvas);
+                                        if (pageNum < totalPages) {
+                                            renderPages(pageNum + 1);
+                                        }
+                                    });
+                                });
+                            };
+
+                            renderPages();
+                        })
+                        .catch(err => {
+                            preview.innerHTML = `<p class="text-danger">Error reading PDF file</p>`;
+                            console.error(err);
+                        });
+
+                } else {
+                    preview.innerHTML = `<p class="text-warning">Unsupported file format</p>`;
+                }
+            }
+
+
+            //Open library preview
+            $('.Libray-preview').click(function() {
+                console.log("clicked this part Libray-preview");
+                var resources = $(this).attr("data-resources");
+
+                console.log("resources", resources);
+                DisplayLibraryFromUrl(
+                    `/${resources}`,
+                    '#preview_resources_modal',
+                )
+                $('#librarypreview-modal').modal('show');
+
+            });
+
+            // Edit library button 
+            $('.EditLibraryResource').click(function() {
+
+                $('#edittitle').val('');
+                $('#editdescription').val('');
+                $('#edittag').val('');
+                $('#editauthor').val('');
+                $('#editid').val('');
+                $('#editheader-chosen').text('');
+                $('#editresource-chosen').text('');
+
+                var title = $(this).attr("data-title");
+                var author = $(this).attr("data-author");
+                var tag = $(this).attr("data-tag");
+                var description = $(this).attr("data-description");
+                var editid = $(this).attr("data-editid");
+                var header = $(this).attr("data-header");
+                var resource = $(this).attr("data-resource");
+
+                $('#edittitle').val(title);
+                $('#editdescription').val(description);
+                $('#edittag').val(tag).trigger('change');
+                $('#editauthor').val(author);
+                $('#editid').val(editid);
+                $('#editheader-chosen').text(header);
+                $('#editresource-chosen').text(resource);
+
+                $('#Edit-Library-modal').modal('show');
+            });
+
+            const editheaderUpload = document.getElementById('editheader-upload');
+
+            const editheaderChosen = document.getElementById('editheader-chosen');
+            //changging files 
+            // Handle file selection for edit - show filename
+            // document.getElementById('editheader-upload').addEventListener('change', function() {
+            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            //     document.getElementById('editheader-chosen').textContent = fileName;
+            // });
+            editheaderUpload.addEventListener('change', function() {
+                console.log("Her editheaderUpload");
+                editheaderChosen.textContent = this.files[0].name
+            })
+
+            const editresourceUpload = document.getElementById('editresource-upload');
+
+            const editresourceChosen = document.getElementById('editresource-chosen');
+
+            // document.getElementById('editresource-upload').addEventListener('change', function() {
+            //     console.log("Her heheheh");
+            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            //     document.getElementById('editresource-chosen').textContent = fileName;
+
+            // });
+
+            editresourceUpload.addEventListener('change', function() {
+                console.log("Her editresourceChosen");
+                editresourceChosen.textContent = this.files[0].name
+            })
+
 
             $('#toggle_fullscreen').on('click', function() {
                 // if already full screen; exit
@@ -1512,7 +1697,7 @@
 
             var max_fields = 5;
             var x = 1;
-            
+
             $('.adminEditWebinar').click(function() {
                 var id = $(this).attr("data-id");
                 var name = $(this).attr("data-name");
@@ -1531,7 +1716,7 @@
 
                 console.log("speaker", speaker);
                 console.log("speaker_bio", speaker_bio);
-            
+
 
 
                 $('#web_id').val(id);
@@ -1548,7 +1733,7 @@
 
 
                 $('#edit-webinar-speaker-wrapper').html(""); // clear first
-               
+
                 Object.keys(speaker).forEach(function(key) {
                     let name = speaker[key] ?? '';
                     let bio = speaker_bio[key] ?? '';
@@ -1599,7 +1784,7 @@
                 $(this).closest('.row').remove();
                 x--;
             })
-           //initlal text box count
+            //initlal text box count
             $("#edit-add-speaker").click(function(e) { //on add input button click
                 e.preventDefault();
                 if (x < max_fields) { //max input box allowed
