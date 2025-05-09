@@ -53,6 +53,11 @@ class ContentController extends Controller
         {
 
 //            $host = $request->getHost();
+            $company = $request->tenant;
+            if(is_object($company)){
+                $url = "https://".$request->getHost()."/login";
+                return redirect()->to($url);
+            }
 //            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
 //            if (!in_array($host, $targetHosts)) {
 //                $url = "https://".$host."/login";
