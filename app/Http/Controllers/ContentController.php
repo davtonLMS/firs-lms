@@ -52,18 +52,19 @@ class ContentController extends Controller
         try
         {
 
-//            $host = $request->getHost();
-            $company = $request->tenant;
-            dd($company);
-            if(is_object($company)){
-                $url = "https://".$request->getHost()."/login";
-                return redirect()->to($url);
-            }
-//            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
-//            if (!in_array($host, $targetHosts)) {
-//                $url = "https://".$host."/login";
+            $host = $request->getHost();
+//            $company = $request->tenant;
+//            $company = Company::where('custom_domain',$request->getHost())->first();
+//            dd($company);
+//            if(is_object($company)){
+//                $url = "https://".$request->getHost()."/login";
 //                return redirect()->to($url);
 //            }
+            $targetHosts = ["davtonlms.com", "www.davtonlms.com", "www.davtonlearn.com", "davtonlearn.com", "test.davtonlms.com"];
+            if (!in_array($host, $targetHosts)) {
+                $url = "https://".$host."/login";
+                return redirect()->to($url);
+            }
 
             $this->data['clients'] = Content::where('type','client')->get();
             $this->data['reasons'] = Content::where('type','whydavton')->orderBy('order','asc')->get();
