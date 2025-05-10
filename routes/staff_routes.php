@@ -3,6 +3,7 @@
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\Hr\HrSettingController;
+use App\Http\Controllers\Staff\OpenLibraryController;
 use App\Http\Controllers\Staff\SfCourseController;
 use App\Http\Controllers\Staff\SfDashboardController;
 use App\Http\Controllers\Staff\SfReportController;
@@ -11,7 +12,7 @@ use App\Http\Controllers\Staff\SfWebinarController;
 use Illuminate\Support\Facades\Route;
 
 
-Route::any('postcomment', [ForumController::class,'postcomment']);
+Route::any('postcomment', [ForumController::class,'postcomment']); 
 Route::any('fetchcomment', [ForumController::class,'fetchcomment']);
 Route::any('fetchcomments', [ForumController::class,'fetchcomment']);
 Route::any('likecomment/{any}', [ForumController::class,'likecomment']);
@@ -37,6 +38,11 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
 
     Route::post('sf/course/complete', [SfCourseController::class,'completeCourseAuto'])->name('mark_course_completed');
     Route::post('sf/course/save-progress', [SfCourseController::class,'saveCourseProgress'])->name('mark_course_progress');
+
+    //Open library
+    Route::get('sf/library', [OpenLibraryController::class,'index']); 
+    Route::get('sf/library-show/{id}', [OpenLibraryController::class,'showLibrary']); 
+    Route::post('sf/library/like/{id}', [OpenLibraryController::class, 'like']);
 
     //traing calender
     Route::get('sf/training', [SfTrainingCalenderController::class,'trainingCalender']); 

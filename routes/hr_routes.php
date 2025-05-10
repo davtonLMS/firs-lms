@@ -23,7 +23,7 @@ Route::any('hr/community',  [CommunityController::class, 'index']);
 Route::any('hr/json/getstaff/{id}',  [HrStaffController::class, 'getJsonStaff']);
 
 //HR ROUTES
-Route::middleware(['hr_route','company_role','timespent_tracker'])->group(function () {
+Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(function () {
     Route::get('home',  [HrDashboardController::class, 'index']);
     Route::get('hr',  [HrDashboardController::class, 'index']);
     Route::get('hr/dashboard',  [HrDashboardController::class, 'index']);
@@ -41,7 +41,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
 
     Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload']);
     Route::post('hr/group/uploadbatch', [HrStaffController::class, 'uploadLearningGroupBatch']);
-    Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport'] );
+    Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport']);
     Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff']);
 
     //DEPARTMENT
@@ -69,7 +69,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/division/delete/{id}',  [HrDivisionController::class, 'deleteDivision']);
 
     Route::any('hr/certificate',  [HrCertificateController::class, 'index']);
-    
+
     //Training calender
     Route::any('hr/training-calender',  [HrTrainingCalenderController::class, 'index']);
     Route::get('hr/training-calender/modify/{id}',  [HrTrainingCalenderController::class, 'modifyview']);
@@ -113,7 +113,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/learningpath/setduration/{id}',  [HrCourseController::class, 'LpsetDuration']);
     Route::any('hr/course/seteditduration/{id}',  [HrCourseController::class, 'setEditDuration']);
     Route::get('hr/course/requests',  [HrCourseController::class, 'courseRequests']);
-//    Route::post('hr/course/setduration',  [HrCourseController::class, 'setDuration']);
+    //    Route::post('hr/course/setduration',  [HrCourseController::class, 'setDuration']);
     Route::get('hr/course/addscorm',  [HrCourseController::class, 'addscormView']);
     Route::post('hr/course/addscorm',  [HrCourseController::class, 'addscorm']);
     Route::post('hr/course/save',  [HrCourseController::class, 'saveCourse']);
@@ -123,7 +123,7 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
     Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
     Route::any('hr/scormcourse/preview/{id}',  [HrCourseController::class, 'scormPreview']);
-    Route::get('hr/course/playscorm/{cid}/{slug}', [HrCourseController::class,'takeScormCoursePreview']);
+    Route::get('hr/course/playscorm/{cid}/{slug}', [HrCourseController::class, 'takeScormCoursePreview']);
     Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
     Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
 
@@ -156,10 +156,11 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::any('hr/librarycourse',  [HrCourseController::class, 'libraryCourses']);
 
     Route::any('hr/topic/resources/{id}',  [HrCourseController::class, 'resources']);
+    Route::any('hr/topic/resources/enable_download/{id}',  [HrCourseController::class, 'enableDownload']);
     Route::any('topic/setprimary/{id}',  [HrCourseController::class, 'setPrimary']);
 
-    Route::any('hr/leaderboard', [HrReportController::class,'leaderboard']);
-    Route::any('hr/c_leaderboard', [HrReportController::class,'leaderboard']);
+    Route::any('hr/leaderboard', [HrReportController::class, 'leaderboard']);
+    Route::any('hr/c_leaderboard', [HrReportController::class, 'leaderboard']);
 
 
 
@@ -210,9 +211,10 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::get('hr/billing',  [HrSettingController::class, 'billing']);
     Route::post('hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling']);
     Route::get('hr/billing/cards',  [HrSettingController::class, 'cards']);
-    Route::any('hr/emailnotification', [HrSettingController::class,'emailnotification']);
+    Route::any('hr/emailnotification', [HrSettingController::class, 'emailnotification']);
     Route::any('hr/setting',  [HrSettingController::class, 'setting']);
     Route::any('hr/company/adsetting',  [HrSettingController::class, 'adSetting']);
+    Route::any('hr/company/open-library',  [HrSettingController::class, 'openLibrary']);
     Route::get('hr/company/profile',  [HrSettingController::class, 'companyProfileView']);
     Route::post('hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->middleware('check_subscription');
     Route::get('hr/changepassword',  [HrSettingController::class, 'changePasswordView']);
@@ -220,20 +222,25 @@ Route::middleware(['hr_route','company_role','timespent_tracker'])->group(functi
     Route::get('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView']);
     Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave']);
     Route::get('hr/workflow',  [HrCourseController::class, 'hrWorkflow']);
-//    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
-
-
+    //    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
+    Route::post('hr/uploadopen-library',  [HrSettingController::class, 'uploadOpenLibrary']);
+    Route::post('hr/editopen-library',  [HrSettingController::class, 'editOpenLibrary']);
+    Route::get('hr/deleteopen-library/{any}', [HrSettingController::class, 'DeleteOpenLibrary']);
     //WEBINAR
-    Route::get('hr/webinar', [HrWebinarController::class,'index']);
-    Route::get('hr/webinar/invitees/{any}', [HrWebinarController::class,'invitees']);
-    Route::get('hr/webinar/registrants/{any}', [HrWebinarController::class,'registrants']);
+    Route::get('hr/webinar', [HrWebinarController::class, 'index']);
+    Route::get('hr/webinar/invitees/{any}', [HrWebinarController::class, 'invitees']);
+    Route::get('hr/webinar/registrants/{any}', [HrWebinarController::class, 'registrants']);
 
-    Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class,'attendees']);
-    Route::get('hr/webinar/delete/{any}', [HrWebinarController::class,'DeleteWebinar']);
+    Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class, 'attendees']);
+    Route::get('hr/webinar/delete/{any}', [HrWebinarController::class, 'DeleteWebinar']);
 
-    Route::any('hr/getconsent',  [HrWebinarController::class,'getconsent']);
-    Route::post('hr/webinar/add',  [HrWebinarController::class,'add']);
-    Route::post('hr/webinar/edit',  [HrWebinarController::class,'edit']);
+    Route::any('hr/webinar/export/{any}',  [HrWebinarController::class, 'WebinarExport']);
+
+    Route::any('hr/getconsent',  [HrWebinarController::class, 'getconsent']);
+    Route::post('hr/webinar/add',  [HrWebinarController::class, 'add']);
+    Route::post('hr/webinar/edit',  [HrWebinarController::class, 'edit']);
+
+    Route::post('hr/webinar/invitees/{any}', [HrWebinarController::class, 'AddInvitees']);
 });
 
 
@@ -245,21 +252,19 @@ Route::get('hr/payment/cardcallback',  [PaymentControllers::class, 'hrCardCallBa
 //
 
 //EXPORTS
-Route::any('hr/export/staff',  [ExportController::class,'hrStaff']);
-Route::any('hr/export/group',  [ExportController::class,'hrGroup']);
-Route::any('hr/export/groupstaff/{id}',  [ExportController::class,'hrGroupStaff']);
-Route::any('hr/export/department',  [ExportController::class,'hrDepartment']);
-Route::any('hr/export/subsidiary',  [ExportController::class,'hrSubsidiary']);
-Route::any('hr/export/division',  [ExportController::class,'hrDivision']);
-Route::any('hr/export/departmentstaff/{id}',  [ExportController::class,'hrDepartmentStaff']);
-Route::any('hr/export/courses',  [ExportController::class,'hrCourses']);
-Route::any('hr/export/course/staff/{id}',  [ExportController::class,'hrCourseStaff']);
-Route::any('hr/export/learningpath',  [ExportController::class,'hrLearningPath']);
-Route::any('hr/export/certificate',  [ExportController::class,'hrCertificates']);
+Route::any('hr/export/staff',  [ExportController::class, 'hrStaff']);
+Route::any('hr/export/group',  [ExportController::class, 'hrGroup']);
+Route::any('hr/export/groupstaff/{id}',  [ExportController::class, 'hrGroupStaff']);
+Route::any('hr/export/department',  [ExportController::class, 'hrDepartment']);
+Route::any('hr/export/subsidiary',  [ExportController::class, 'hrSubsidiary']);
+Route::any('hr/export/division',  [ExportController::class, 'hrDivision']);
+Route::any('hr/export/departmentstaff/{id}',  [ExportController::class, 'hrDepartmentStaff']);
+Route::any('hr/export/courses',  [ExportController::class, 'hrCourses']);
+Route::any('hr/export/course/staff/{id}',  [ExportController::class, 'hrCourseStaff']);
+Route::any('hr/export/learningpath',  [ExportController::class, 'hrLearningPath']);
+Route::any('hr/export/certificate',  [ExportController::class, 'hrCertificates']);
 //Route::any('hr/export/community',  [ExportController::class,'community']);
-Route::any('hr/export/webinar',  [ExportController::class,'hrWebinar']);
-Route::any('hr/export/reports/{id}',  [ExportController::class,'hrReports']);
-Route::any('hr/export/masterreport/{id}',  [ExportController::class,'hrMasterReports']);
-Route::any('hr/mail/loginreminder/{id}',  [ExportController::class,'hrLoginReminder']);
-
-?>
+Route::any('hr/export/webinar',  [ExportController::class, 'hrWebinar']);
+Route::any('hr/export/reports/{id}',  [ExportController::class, 'hrReports']);
+Route::any('hr/export/masterreport/{id}',  [ExportController::class, 'hrMasterReports']);
+Route::any('hr/mail/loginreminder/{id}',  [ExportController::class, 'hrLoginReminder']);

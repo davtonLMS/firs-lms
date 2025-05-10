@@ -92,7 +92,7 @@
                                     @foreach($resources as $res)
                                     <tr>
                                         <td class="text-dark">{{ $i }}</td>
-                                        <td class="text-dark ">{{ $res->name }}</td>
+                                        <td class="text-dark ">{{ $res->name }} </td>
                                         <td class="text-dark ">
                                             @if(is_object($res->category))
                                                 {{ $res->category->name }}
@@ -105,7 +105,7 @@
                                             {{ 'Yes' }}
                                             @endif
                                         </td>
-                                        <td class="text-dark">{{ date('Y-m-d', strtotime($res->created_at)) }}</td>
+                                        <td class="text-dark">{{ date('Y-m-d', strtotime($res->created_at)) }} </td>
                                         <td class="text-dark" style="min-width: 100px">
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 Options <i class="fa fa-caret-down"></i>
@@ -123,6 +123,17 @@
                                                     <a class="dropdown-item font-12"
                                                        onclick="return confirm('Are you sure?')"
                                                        href="{{ url('delete/resource/'.$res->id) }}">Delete</a>
+                                                    <a class="dropdown-item font-12"
+                                                       onclick="return confirm('Are you sure?')"
+                                                       href="{{ url('hr/topic/resources/enable_download/'.$res->id) }}"> 
+                                                       
+                                                       @if($res->enable_download == 1)
+                                                            Download Enabled ( Click to Disable Download) 
+                                                       @else
+                                                            Download Disabled ( Click to Enable Download)
+                                                        @endif
+                                                    
+                                                    </a>
                                                 @endif
 
                                             </div>

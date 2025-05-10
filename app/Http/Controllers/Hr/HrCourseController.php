@@ -143,7 +143,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_course')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e); 
+            throw new PageException($e);
         }
     }
 
@@ -1089,7 +1089,7 @@ class HrCourseController extends Controller
             //get first course module
             $module = $course->modules()->orderBy('position', 'asc')->first();
 
-           
+
             if (is_object($module)) {
                 if (is_object($module->topics)) {
                     //get first module's topic
@@ -1933,13 +1933,31 @@ class HrCourseController extends Controller
                     session(['success' => 'Resource added to topic']);
                     return back();
                 }
-            } 
+            }
 
             return view('hr.course.hr_topics_resources')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e); 
+        }
+    }
+
+    public function enableDownload(Request $request, $resource_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $resource = Resource::find($resource_id);
+            if (is_object($resource)) {
+                $resource->enable_download = ($resource->enable_download == 1) ? 2 : 1;
+                $resource->save();
+            }
+
+            return back()->with('success', 'Resource updated');
         } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
+
 
     public function setPrimary(Request $request, $resource_id)
     {
@@ -2023,7 +2041,7 @@ class HrCourseController extends Controller
             $staffs = $records->has('user')->get();
 
 
-// dd($staffs);
+            // dd($staffs);
             $courseStaffs = array();
             for ($i = 0; $i < count($staffs); $i++) {
                 $item = $staffs[$i];
@@ -2087,7 +2105,7 @@ class HrCourseController extends Controller
                 }
             }
 
-            $this->data['courseStaffs'] = $courseStaffs; 
+            $this->data['courseStaffs'] = $courseStaffs;
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
@@ -2096,7 +2114,7 @@ class HrCourseController extends Controller
 
             $this->data['course_id'] = $course_id;
             $this->data['completed_status_id'] = Status::getId('completed');
-            $this->data['incomplete_status_id'] = Status::getId('uncompleted'); 
+            $this->data['incomplete_status_id'] = Status::getId('uncompleted');
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
@@ -2104,7 +2122,7 @@ class HrCourseController extends Controller
 
 
 
-            return view('hr.course.hr_course_staff')->with($this->data);
+            return view('hr.course.hr_course_staff')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -2256,6 +2274,8 @@ class HrCourseController extends Controller
                     return back()->with('error', 'invalid record');
                 }
 
+                // dd($oldCourseUser);
+
                 $courseDuration = new Course_duration();
 
                 $courseDuration->company_id = $company->id;
@@ -2265,24 +2285,33 @@ class HrCourseController extends Controller
                 $courseDuration->save();
 
 
+                
                 do {
                     $reference = "cus" . $oldCourseUser->course_id . time();
                     $is_exist = Course_user::where('reference', $reference)->first();
                 } while (!is_null($is_exist));
 
 
-                $course_user = new Course_user();
-                $course_user->user_id = $oldCourseUser->user_id;
-                $course_user->course_id = $oldCourseUser->course_id;
-                $course_user->reference = $reference;
-                $course_user->assigned_date = date('Y-m-d');
-                $course_user->company_id = $oldCourseUser->company_id;
-                $course_user->status_id = Status::getId('not-started');
-                $course_user->course_mode_id = CourseMode::getId('assigned');
-                $course_user->course_duration_id = $courseDuration->id;
-                $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-                $course_user->department_id = $oldCourseUser->department_id;
-                $course_user->save();
+                $oldCourseUser->reference = $reference;
+                $oldCourseUser->status_id = Status::getId('not-started');
+                $oldCourseUser->course_mode_id = CourseMode::getId('assigned');
+                $oldCourseUser->course_duration_id = $courseDuration->id;
+                $oldCourseUser->course_assignment_type_id = Course_assignment_type::getId('staff');
+                $oldCourseUser->save();
+
+                // redoing this part to just update the old course user no need to create new one
+                // $course_user = new Course_user();
+                // $course_user->user_id = $oldCourseUser->user_id;
+                // $course_user->course_id = $oldCourseUser->course_id;
+                // $course_user->reference = $reference;
+                // $course_user->assigned_date = date('Y-m-d');
+                // $course_user->company_id = $oldCourseUser->company_id;
+                // $course_user->status_id = Status::getId('not-started');
+                // $course_user->course_mode_id = CourseMode::getId('assigned');
+                // $course_user->course_duration_id = $courseDuration->id;
+                // $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                // $course_user->department_id = $oldCourseUser->department_id;
+                // $course_user->save();
 
                 $course_assign = new CourseAssignHistory();
                 $startDate = date('Y-m-d H:i:s', strtotime($courseDuration->start));
@@ -2297,7 +2326,8 @@ class HrCourseController extends Controller
 
                 $staff = $oldCourseUser->user;
                 $course = $oldCourseUser->course;
-                if ($course_user && is_object($staff) && is_object($course)) {
+                // if ($course_user && is_object($staff) && is_object($course))
+                if ($oldCourseUser && is_object($staff) && is_object($course)) {
 
                     $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
 
@@ -2336,16 +2366,17 @@ class HrCourseController extends Controller
                     $company_log->company_id = $company->id;
                     $company_log->action = "Assigned course to multiple staffs";
                     $company_log->save();
-                    return back();
+                    // return back();
+                    return redirect('hr/courses')->with('success', 're-assignment operation successful');;
                 }
 
                 //update oldcourse_user
-                $oldCourseUser->visible = 1;
-                $oldCourseUser->save();
+                // $oldCourseUser->visible = 1;
+                // $oldCourseUser->save();
 
-                return back()->with('success', 're-assignment operation successful');
+                return redirect('hr/courses')->with('success', 're-assignment operation successful');
+                // return back()->with('success', 're-assignment operation successful');
             }
-
 
             return view('hr.course.set_reassign_duration')->with($this->data);
         } catch (\Exception $e) {
@@ -3035,9 +3066,9 @@ class HrCourseController extends Controller
             $request->validate([
                 'excel' => 'required|file|mimes:xlsx,xls,csv|max:2048',
             ]);
-        
+
             if ($request->hasFile('excel')) {
-                if ($request->file('excel')->isValid()) { 
+                if ($request->file('excel')->isValid()) {
 
                     if ($request->getHost() == "lms.fcmb.com") {
                         $url = 'https://lms.fcmb.com';
@@ -3057,7 +3088,7 @@ class HrCourseController extends Controller
 
 
 
-// dd($request->file('excel'));
+                    // dd($request->file('excel'));
 
                     $gender_male = Gender::where('name', 'Male')->first();
                     $gender_female = Gender::where('name', 'Female')->first();
@@ -3208,7 +3239,7 @@ class HrCourseController extends Controller
                                         $group_staff->learning_path_id = $learning_path_id;
                                         $group_staff->user_id = $user->id;
                                         $group_staff->save();
-                        
+
                                         $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
                                         if ($company->url != "") {
                                             $loginUrl = $company->url . '/login';
@@ -3221,13 +3252,13 @@ class HrCourseController extends Controller
                                                     $reference = "cus" . $l_path_c->course_id . time();
                                                     $is_exist = Course_user::where('reference', $reference)->first();
                                                 } while (!is_null($is_exist));
-                        
+
                                                 //check if duration has been set for course
                                                 $course_duration = Course_duration::where('company_id', $company->id)
                                                     ->where('course_id', $l_path_c->course_id)
                                                     ->orderBy('id', 'desc')
                                                     ->first();
-                        
+
                                                 //assign user to course user table
                                                 $course_user = new Course_user();
                                                 $course_user->user_id = $user->id;
@@ -3245,11 +3276,11 @@ class HrCourseController extends Controller
                                                 // dd($course_user);
                                                 $course_user->save();
                                             }
-                        
-                        
-                        
+
+
+
                                             //re-assign all courses assigned group to user
-                        
+
                                             //send email
                                             $mail = new Mail;
                                             $mail->subject = 'Learning Path Assignment';
@@ -3258,18 +3289,18 @@ class HrCourseController extends Controller
                                             $mail->user_id = $user->id;
                                             $mail->email_notification_id = $email_notification_id;
                                             $user_name =  $user->firstname . ' ' . $user->lastname;
-                        
+
                                             $msg = Emailcontent::getContent('add-path');
                                             $msg = str_replace('{{path}}', $learning_path->name, $msg);
                                             $msg = str_replace('{{name}}', $user_name, $msg);
                                             $msg = str_replace('{{login}}', $loginUrl, $msg);
                                             $mail->content = $msg;
                                             $mail->save();
-                        
+
                                             SendEmail::dispatch($mail);
-                        
+
                                             session(['success' => 'Staff added to learning path']);
-                                        }else {
+                                        } else {
                                             session(['error' => 'Unable to add staff to learning path!']);
                                         }
                                     }

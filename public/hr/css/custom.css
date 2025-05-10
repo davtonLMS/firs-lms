@@ -252,6 +252,11 @@ input.font-16::-webkit-input-placeholder {
     width: 100% !important;
     height: 100% !important;
   }
+  .modal.show .modal-dialog-half {
+    padding: 5% !important;
+    width: 70% !important;
+    height: 100% !important;
+  }
 }
 
 @media (min-width: 576px) {
@@ -260,11 +265,21 @@ input.font-16::-webkit-input-placeholder {
     width: 100px !important;
     height: 100% !important;
   }
+  .modal-dialog .modal-dialog-half {
+    padding: 5% !important;
+    width: 70px !important;
+    height: 100% !important;
+  }
 }
 
 .modal.show .modal-dialog-new {
   padding: 5% !important;
   max-width: 100% !important;
+  height: 100% !important;
+}
+.modal.show .modal-dialog-half {
+  padding: 5% !important;
+  max-width: 70% !important;
   height: 100% !important;
 }
 

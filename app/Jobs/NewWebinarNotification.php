@@ -57,59 +57,60 @@ class NewWebinarNotification implements ShouldQueue
         $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
 
-        if($webinar)
-        {
+        if ($webinar) {
 
-            $period = $webinar->start_time.' - '.$webinar->end_time;
+            $period = $webinar->start_time . ' - ' . $webinar->end_time;
             $url = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
 
 
             //map staffs to webinar
-            if($webinar->send_to == 'yes')
-            {
+            if ($webinar->send_to == 'yes') {
                 //get all staffs
                 $staff_role_id = Role::getId('staff');
-                $staffs = User::where('company_id',$webinar->company_id)
-                    ->where('role_id',$staff_role_id)
+                $staffs = User::where('company_id', $webinar->company_id)
+                    ->where('role_id', $staff_role_id)
                     ->get();
             } else {
-                $invitedStaffs = explode(',',$webinar->invited_staffs);
+                $invitedStaffs = explode(',', $webinar->invited_staffs);
                 $staffs = User::whereIn('id', $invitedStaffs)
-                    ->where('company_id',$webinar->company_id)
+                    ->where('company_id', $webinar->company_id)
                     ->get();
             }
 
 
-            foreach ($staffs as $staff)
-            {
-                $webinar_hr = new Webinar_hr();
-                $webinar_hr->webinar_id = $webinar->id;
-                $webinar_hr->company_id = $staff->company_id;
-                $webinar_hr->user_id = $staff->id;
-                $webinar_hr->save();
+            foreach ($staffs as $staff) {
+                $alreadyExists = Webinar_hr::where('webinar_id', $webinar->id)
+                    ->where('user_id', $staff->id)
+                    ->exists();
+                if (!$alreadyExists) {
+                    $webinar_hr = new Webinar_hr();
+                    $webinar_hr->webinar_id = $webinar->id;
+                    $webinar_hr->company_id = $staff->company_id;
+                    $webinar_hr->user_id = $staff->id;
+                    $webinar_hr->save();
 
-                $msg = Emailcontent::getContent('webinar-to-staff');
-                $msg = str_replace('{{username}}', $staff->firstname.' '.$staff->lastname, $msg);
-                $msg = str_replace('{{name}}', $webinar->name, $msg);
-                $msg = str_replace('{{date}}', $webinar->date, $msg);
-                $msg = str_replace('{{time}}', $period, $msg);
-                $msg = str_replace('{{link}}', $url, $msg);
-                $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $msg = Emailcontent::getContent('webinar-to-staff');
+                    $msg = str_replace('{{username}}', $staff->firstname . ' ' . $staff->lastname, $msg);
+                    $msg = str_replace('{{name}}', $webinar->name, $msg);
+                    $msg = str_replace('{{date}}', $webinar->date, $msg);
+                    $msg = str_replace('{{time}}', $period, $msg);
+                    $msg = str_replace('{{link}}', $url, $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
 
 
-                $mail = new Mail;
-                $mail->subject = 'New Webinar';
-                $mail->to = $staff->email;
-                $mail->user_id = $staff->id;
-                $mail->company_id = $company->id;
-                $mail->email_notification_id = $email_notification_id;
-                $mail->content = $msg;
-                $mail->save();
+                    $mail = new Mail;
+                    $mail->subject = 'New Webinar';
+                    $mail->to = $staff->email;
+                    $mail->user_id = $staff->id;
+                    $mail->company_id = $company->id;
+                    $mail->email_notification_id = $email_notification_id;
+                    $mail->content = $msg;
+                    $mail->save();
 
-                SendEmail::dispatch($mail);
+                    SendEmail::dispatch($mail);
+                }
             }
-
         }
     }
 }

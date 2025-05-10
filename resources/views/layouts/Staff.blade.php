@@ -105,11 +105,18 @@
         input:checked+.slider::before {
             transform: translateX(14px);
         }
-        .bold-and-color{
-             font-weight: bold;
-             color:  #4F4F4F;
-         }
 
+        .bold-and-color {
+            font-weight: bold;
+            color: #4F4F4F;
+        }
+
+        .library-round {
+            border: 1px solid #20A35433 !important;
+            border-radius: 6px;
+            background-color: #20A35433 !important;
+            padding: 5px;
+        }
     </style>
 </head>
 
@@ -137,18 +144,18 @@
                 <div class="collapse navbar-collapse p-3" id="navbarNav">
                     <ul class="nav navbar-nav ml-auto">
                         @if(request()->is('sf/training'))
-                                <div class="theme-toggle">
-                                    <span>Light Mode</span>
-                                    <label class="switch">
-                                        <input type="checkbox" id="themeSwitch">
-                                        <span class="slider round"></span>
-                                    </label>
-                                    <span>Dark Mode</span>
-                                </div>
+                        <div class="theme-toggle">
+                            <span>Light Mode</span>
+                            <label class="switch">
+                                <input type="checkbox" id="themeSwitch">
+                                <span class="slider round"></span>
+                            </label>
+                            <span>Dark Mode</span>
+                        </div>
                         @endif
                         <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
                             <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }} 
+                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
@@ -160,7 +167,7 @@
 
                     </ul>
                 </div>
-               
+
             </nav>
         </div>
     </div>
@@ -207,6 +214,14 @@
     <link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
     <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
     <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        // Set up the worker path — required for PDF.js to work properly
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
+
     @include('layouts.dynamic')
 
     @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
@@ -234,7 +249,7 @@
         }
 
         function resetTheme() {
-            
+
             if (darkTheme.checked) {
                 document.body.setAttribute('data-theme', 'dark');
                 localStorage.setItem('darkTheme', 'dark');
@@ -274,6 +289,96 @@
                 $('#edit').show();
                 $('#submit').hide();
             });
+
+
+            // here 
+            function DisplayLibraryFromUrl(fileUrl, previewSelector) {
+                const preview = document.querySelector(previewSelector);
+
+                if (!fileUrl || !preview) {
+                    console.error("Missing file URL or selectors.");
+                    return;
+                }
+
+                // Reset content
+                preview.innerHTML = '';
+
+
+                const ext = fileUrl.split('.').pop().toLowerCase();
+
+                if (ext === 'docx') {
+                    fetch(fileUrl)
+                        .then(response => response.arrayBuffer())
+                        .then(arrayBuffer => mammoth.convertToHtml({
+                            arrayBuffer
+                        }))
+                        .then(result => {
+                            preview.innerHTML = result.value;
+                        })
+                        .catch(err => {
+                            preview.innerHTML = `<p class="text-danger">Error reading Word file</p>`;
+                            console.error(err);
+                        });
+
+                } else if (ext === 'pdf') {
+                    fetch(fileUrl)
+                        .then(response => response.arrayBuffer())
+                        .then(arrayBuffer => {
+                            const typedarray = new Uint8Array(arrayBuffer);
+                            return pdfjsLib.getDocument(typedarray).promise;
+                        })
+                        .then(pdf => {
+                            const totalPages = pdf.numPages;
+
+                            const renderPages = (pageNum = 1) => {
+                                pdf.getPage(pageNum).then(page => {
+                                    const viewport = page.getViewport({
+                                        scale: 1.5
+                                    });
+                                    const canvas = document.createElement("canvas");
+                                    const context = canvas.getContext("2d");
+                                    canvas.height = viewport.height;
+                                    canvas.width = viewport.width;
+
+                                    page.render({
+                                        canvasContext: context,
+                                        viewport
+                                    }).promise.then(() => {
+                                        preview.appendChild(canvas);
+                                        if (pageNum < totalPages) {
+                                            renderPages(pageNum + 1);
+                                        }
+                                    });
+                                });
+                            };
+
+                            renderPages();
+                        })
+                        .catch(err => {
+                            preview.innerHTML = `<p class="text-danger">Error reading PDF file</p>`;
+                            console.error(err);
+                        });
+
+                } else {
+                    preview.innerHTML = `<p class="text-warning">Unsupported file format</p>`;
+                }
+            }
+
+            const $resourceDiv = $('#contentDivResources');
+            if ($resourceDiv.length) {
+                console.log("resourceDiv exits");
+                const resourcePath = $resourceDiv.data('resources');
+
+                if (resourcePath) {
+                    console.log("Loading resource:", resourcePath);
+                    DisplayLibraryFromUrl(`/${resourcePath}`, '#contentDivResources')
+                }
+
+            } else {
+                console.log("It doesn't exist");
+            }
+
+
         });
     </script>
     <script>

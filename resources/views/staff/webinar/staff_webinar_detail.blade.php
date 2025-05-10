@@ -28,14 +28,26 @@
                             <div class="col-lg-9">
                                 <div class="p-4">
                                     <h5>{{ $webinar->name }} ({{ $webinar->tags }}) </h5>
-                                    <p class="text-muted small mb-1"> <span class="bold-and-color">Meeting Date</span> : {{ date('d M Y',strtotime($webinar->date)).' | '.$webinar->speaker }}</p>
-                                    <p class="font-12"><span class="bold-and-color">Speaker bio</span> : {{ $webinar->speaker_bio }}</p>
+                                    <p class="text-muted small mb-1"> <span class="bold-and-color">Meeting Date</span> : {{ date('d M Y',strtotime($webinar->date))}} |
+                                    @foreach($webinar->speaker as $speaker)
+                                        {{ $speaker }}@if (!$loop->last), @endif
+                                    @endforeach
+                                    </p>
+                                    <p class="font-12"><span class="bold-and-color">Speaker bio</span> : 
+                                    @foreach($webinar->speaker_bio as $bio)
+                                        {{ $bio }}@if (!$loop->last), @endif
+                                    @endforeach
+                                    </p>
                                     <p class="font-12"> <span class="bold-and-color"> Start time</span> : {{ $webinar->start_time }}</p>
                                     <p class="font-12 "> <span class="bold-and-color"> End time</span> : {{ $webinar->end_time }}</p>
 
                                     <p>
                                         <a href="#" data-name="Johnny Bravo" data-bio="Johnny Bravo is a very good copper"
-                                            class="font-14 font-weight-500 text-green about-speaker">By {{ $webinar->speaker }}</a>
+                                            class="font-14 font-weight-500 text-green about-speaker">By    
+                                            @foreach($webinar->speaker as $speaker)
+                                                {{ $speaker }}@if (!$loop->last), @endif
+                                            @endforeach
+                                </a>
                                     </p>
                                 </div>
                             </div>
