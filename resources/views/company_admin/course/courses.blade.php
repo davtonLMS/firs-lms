@@ -74,14 +74,14 @@
                                 {{-- </div>--}}
 
 
-                                <div class="col-lg-2 my-4 text-right ml-auto dropleft">
-                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add New Course </button>
-                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a href="{{ url('course/add') }}" class="btn dropdown-item font-12">Add Regular Course</a>
-                                        <hr class="p-0 m-0">
-                                        <a href="{{ url('course/addscorm') }}" class="btn dropdown-item font-12">Add SCORM Course</a>
-                                    </div>
-                                </div>
+{{--                                <div class="col-lg-2 my-4 text-right ml-auto dropleft">--}}
+{{--                                    <button class="text-white btn btn-green btn-sm font-13 dropdown-toggle dropleft btn-block" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add New Course </button>--}}
+{{--                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
+{{--                                        <a href="{{ url('course/add') }}" class="btn dropdown-item font-12">Add Regular Course</a>--}}
+{{--                                        <hr class="p-0 m-0">--}}
+{{--                                        <a href="{{ url('course/addscorm') }}" class="btn dropdown-item font-12">Add SCORM Course</a>--}}
+{{--                                    </div>--}}
+{{--                                </div>--}}
 
 
 
@@ -91,10 +91,10 @@
                             <div class="px-4 py-5 mt-5 text-center d-nones">
                                 <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no course added at the moment.</p>
-                                <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
-
-                                <a href="{{ url('course/add') }}" class="btn btn-green my-4 md-btn-block font-12">Add Customized Course</a> or
-                                <a href="{{ url('course/library') }}" class="btn btn-outline--green my-4 font-12 md-btn-block">Add Course From Library</a>
+{{--                                <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>--}}
+{{----}}
+{{--                                <a href="{{ url('course/add') }}" class="btn btn-green my-4 md-btn-block font-12">Add Customized Course</a> or--}}
+{{--                                <a href="{{ url('course/library') }}" class="btn btn-outline--green my-4 font-12 md-btn-block">Add Course From Library</a>--}}
                             </div>
                             @else
 
@@ -210,9 +210,9 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-3 my-2 text-right dropleft ml-auto">
-                                    <button class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
-                                </div>
+{{--                                <div class="col-lg-3 my-2 text-right dropleft ml-auto">--}}
+{{--                                    <button class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>--}}
+{{--                                </div>--}}
 
                             </div>
 
@@ -220,9 +220,9 @@
                             <div class="px-4 py-5 mt-5 text-center d-nones">
                                 <img src="{{ asset('admin/img/sad.png') }}" class="img-fluid mt-5" />
                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Path added at the moment.</p>
-                                <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
-
-                                <button class="btn btn-outline--green my-2 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
+{{--                                <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>--}}
+{{----}}
+{{--                                <button class="btn btn-outline--green my-2 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>--}}
                             </div>
                             @else
                             <table id="learning_path" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
@@ -291,9 +291,9 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-3 my-4 text-right dropleft ml-auto">
-                                    <a class="page-top btn px-3 btn-success dropown-toggle font-13 text-white" href="#" data-toggle="modal" data-target="#category-Modal">Create New Category </a>
-                                </div>
+{{--                                <div class="col-lg-3 my-4 text-right dropleft ml-auto">--}}
+{{--                                    <a class="page-top btn px-3 btn-success dropown-toggle font-13 text-white" href="#" data-toggle="modal" data-target="#category-Modal">Create New Category </a>--}}
+{{--                                </div>--}}
 
                             </div>
 
@@ -302,9 +302,9 @@
                             <div class="px-4 py-5 mt-5 text-center d-nones">
                                 <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
                                 <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Category added at the moment.</p>
-                                <p class="mb-0 font-weight-light font-13">Click “Add New Category” to create new course.</p>
-
-                                <button class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#category-Modal">+ Add New Category</button>
+{{--                                <p class="mb-0 font-weight-light font-13">Click “Add New Category” to create new course.</p>--}}
+{{----}}
+{{--                                <button class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#category-Modal">+ Add New Category</button>--}}
                             </div>
                             @else
                             <div class="card--dashboard mt-4 p-3">
@@ -471,33 +471,33 @@
 
 
 <!-- Category Modal -->
-<div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Create New Category(s)</h6>
-                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
-                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-            </div>
-            <div class="modal-body">
-                <form action="{{ url('course/addcategory') }}" method="post">
-                    @csrf
-                    <div class="form-row justify-content-center">
-                        <div class="form-group col-lg-10">
-                            <input id="" type="text" name="category" placeholder="Enter a Category name" class="form-control">
-                        </div>
-                    </div>
+{{--<div class="modal fade" id="category-Modal" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">--}}
+{{--    <div class="modal-dialog modal-dialog-centered" role="document">--}}
+{{--        <div class="modal-content">--}}
+{{--            <div class="modal-header">--}}
+{{--                <h6 class="modal-title text-center mx-auto">Create New Category(s)</h6>--}}
+{{--                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">--}}
+{{--                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>--}}
+{{--            </div>--}}
+{{--            <div class="modal-body">--}}
+{{--                <form action="{{ url('course/addcategory') }}" method="post">--}}
+{{--                    @csrf--}}
+{{--                    <div class="form-row justify-content-center">--}}
+{{--                        <div class="form-group col-lg-10">--}}
+{{--                            <input id="" type="text" name="category" placeholder="Enter a Category name" class="form-control">--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
 
-                    <div class="row">
-                        <div class="col-lg-3 ml-auto mx-0 mt-4">
-                            <button type="submit" class="btn btn-success btn-block">Submit</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
+{{--                    <div class="row">--}}
+{{--                        <div class="col-lg-3 ml-auto mx-0 mt-4">--}}
+{{--                            <button type="submit" class="btn btn-success btn-block">Submit</button>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                </form>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+{{--</div>--}}
 <!-- Category Modal End -->
 
 <!-- Assign Staff Modal -->
