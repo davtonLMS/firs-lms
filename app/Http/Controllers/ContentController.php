@@ -55,7 +55,6 @@ class ContentController extends Controller
             $host = $request->getHost();
 //            $company = $request->tenant;
 //            $company = Company::where('custom_domain',$request->getHost())->first();
-//            dd($company);
 //            if(is_object($company)){
 //                $url = "https://".$request->getHost()."/login";
 //                return redirect()->to($url);
