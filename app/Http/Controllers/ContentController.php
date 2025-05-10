@@ -54,6 +54,7 @@ class ContentController extends Controller
 
 //            $host = $request->getHost();
             $company = $request->tenant;
+            dd($company);
             if(is_object($company)){
                 $url = "https://".$request->getHost()."/login";
                 return redirect()->to($url);
