@@ -2496,7 +2496,10 @@ class SfCourseController extends Controller
 
             if ($company->domain == "armacademy") {
                 $certificate_path = "certificate/arm";
-            }
+            }  
+            if ($company->domain == "ihatch") {
+                $certificate_path = "certificate/ihatch";
+            }  
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -2544,6 +2547,9 @@ class SfCourseController extends Controller
             if ($company->domain == "armacademy") {
                 $certificate_path = "certificate/arm";
             }
+            if ($company->domain == "ihatch") {
+                $certificate_path = "certificate/ihatch";
+            }  
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -2589,6 +2595,14 @@ class SfCourseController extends Controller
             if (is_object($course->company)) {
                 //custom course
                 $certificate_path = $certificate_type->path . "_custom";
+            }
+
+
+            if ($company->domain == "armacademy") {
+                $certificate_path = "certificate/arm";
+            }  
+            if ($company->domain == "ihatch") {
+                $certificate_path = "certificate/ihatch";
             }
 
 
