@@ -112,6 +112,8 @@ class LoginController extends Controller
 
         $user = Adldap::search()->users()->find($username);
 
+        dd($user);
+
         if ($user && $user->authenticate($password)) {
             // User is authenticated via LDAP
             $localUser = User::where('email', $user->getEmail())->first();
