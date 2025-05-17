@@ -110,7 +110,7 @@ class LoginController extends Controller
 
     public function ldapLogin($username, $password) {
 
-        $user = Adldap::search()->users()->find('uid=einstein,dc=example,dc=com');
+        $user = Adldap::search()->users()->find('einstein');
 
         dd($user);
 
