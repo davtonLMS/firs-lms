@@ -48,7 +48,6 @@ class AppServiceProvider extends ServiceProvider
     protected function setLdapConfiguration($subDomain)
     {
 
-        dd($subDomain);
         // Set the default LDAP connection based on the sub-domain
         switch ($subDomain) {
             case 'dway':
