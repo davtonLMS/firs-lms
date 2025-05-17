@@ -25,7 +25,7 @@ return [
                 'schema' => Adldap\Schemas\ActiveDirectory::class,
                 'account_prefix' => env('LDAP_ACCOUNT_PREFIX', ''),
                 'account_suffix' => env('LDAP_ACCOUNT_SUFFIX', ''),
-                'hosts' => explode(' ', env('LDAP_HOSTS', 'ldap.forumsys.com corp-dc2.corp.acme.org')),
+//                'hosts' => explode(' ', env('LDAP_HOSTS', 'ldap.forumsys.com corp-dc2.corp.acme.org')),
                 'port' => env('LDAP_PORT', 389),
                 'timeout' => env('LDAP_TIMEOUT', 5),
                 'base_dn' => env('LDAP_BASE_DN', 'dc=corp,dc=acme,dc=org'),
