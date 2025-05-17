@@ -166,7 +166,7 @@ class LoginController extends Controller
 
         $host = request()->getHost();
         $subDomain = explode('.', $host)[0];
-        $company =Company::where('domain', $subDomain)->first();
+        $company = Company::where('domain', $subDomain)->first();
 
 
         $login = false;

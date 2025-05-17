@@ -49,7 +49,7 @@ class AppServiceProvider extends ServiceProvider
     {
         // Set the default LDAP connection based on the sub-domain
         switch ($subDomain) {
-            case 'company1':
+            case 'dway':
                 Config::set('adldap.connections.default.host', env('LDAP_HOST_COMPANY1'));
                 Config::set('adldap.connections.default.port', env('LDAP_PORT_COMPANY1'));
                 Config::set('adldap.connections.default.base_dn', env('LDAP_BASE_DN_COMPANY1'));
