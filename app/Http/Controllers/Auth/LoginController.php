@@ -166,6 +166,8 @@ class LoginController extends Controller
 
         $company = $request->tenant;
 
+        dd($company);
+
         $login = false;
 
         if(is_object($company)){
