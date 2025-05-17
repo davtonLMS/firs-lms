@@ -164,7 +164,10 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-        $company = $request->tenant;
+        $host = request()->getHost();
+        $subDomain = explode('.', $host)[0];
+        $company =Company::where('domain', $subDomain)->first();
+//        $company = $request->tenant;
 
         dd($company);
 
