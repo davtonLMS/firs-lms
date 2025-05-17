@@ -46,6 +46,12 @@ return [
             'provider' => 'users',
             'hash' => false,
         ],
+
+        // LDAP guard
+        'ldap' => [
+            'driver' => 'session',
+            'provider' => 'ldapusers',
+        ],
     ],
 
     /*
@@ -69,6 +75,12 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => App\User::class,
+        ],
+
+        // LDAP provider
+        'ldapusers' => [
+            'driver' => 'ldap',
+            'model' => App\User::class, // Or create a custom model if needed
         ],
 
         // 'users' => [

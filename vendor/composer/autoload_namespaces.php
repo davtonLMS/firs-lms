@@ -7,7 +7,6 @@ $baseDir = dirname($vendorDir);
 
 return array(
     'Rap2hpoutre\\LaravelLogViewer\\' => array($vendorDir . '/rap2hpoutre/laravel-log-viewer/src'),
-    'Mockery' => array($vendorDir . '/mockery/mockery/library'),
     'HTMLPurifier' => array($vendorDir . '/ezyang/htmlpurifier/library'),
     'Detection' => array($vendorDir . '/mobiledetect/mobiledetectlib/namespaced'),
     'Aacotroneo\\Saml2\\' => array($vendorDir . '/aacotroneo/laravel-saml2/src'),
