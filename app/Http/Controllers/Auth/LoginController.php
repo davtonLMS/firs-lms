@@ -183,6 +183,14 @@ class LoginController extends Controller
                 }
                 $login = $this->attemptLogin($request);
             }
+        } else {
+            $emailExist = User::where('email',$request->input('email'))->first();
+            if(!is_object($emailExist)){
+                $this->guard()->logout();
+                $request->session()->invalidate();
+                return redirect('login')->with('error','account does not exist!');
+            }
+            $login = $this->attemptLogin($request);
         }
 
 
