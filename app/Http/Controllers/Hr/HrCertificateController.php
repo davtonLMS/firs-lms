@@ -78,7 +78,7 @@ class HrCertificateController extends Controller
                     ->has('course')
                     ->with('user')
                     ->with('course')
-                    ->paginate($this->page_count);
+                    ->paginate($this->page_count); 
             }
 
 

@@ -2116,7 +2116,7 @@ class HrCourseController extends Controller
             $this->data['completed_status_id'] = Status::getId('completed');
             $this->data['incomplete_status_id'] = Status::getId('uncompleted');
             $this->data['course'] = Course::find($course_id);
-            $this->data['course_staffs_page'] = 'yes';
+            $this->data['course_staffs_page'] = 'yes'; 
             $this->data['today'] = date('Y-m-d');
             $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id);
 
@@ -2168,6 +2168,7 @@ class HrCourseController extends Controller
                     ->whereNull('visible')
                     ->first();
 
+                // dd($is_exist);
                 if (is_object($is_exist)) {
                     continue;
                 }

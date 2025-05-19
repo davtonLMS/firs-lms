@@ -101,7 +101,7 @@ class SfCourseController extends Controller
                 ->with('learningPath', 'learningDuration')
                 ->get();
 
-      
+
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
@@ -115,7 +115,7 @@ class SfCourseController extends Controller
                 ->where('status_id', '!=', $completedID)
                 ->where('status_id', '!=', $inProgressID)
                 ->orderBy('id', 'desc')
-                ->whereNull('visible') 
+                ->whereNull('visible')
                 ->get();
 
             // dd($this->data['assigned_paths']);
@@ -280,7 +280,7 @@ class SfCourseController extends Controller
 
             //get course duration
             $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
-          
+
             if ($this->data['course_user']->learning_path_id) {
                 $lpDuration = Learning_path_duration::where('learning_path_id', $this->data['course_user']->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
@@ -435,7 +435,7 @@ class SfCourseController extends Controller
                         $this->data['can_download'] =  $primary_content->enable_download;
                     } else {
                         session(['error' => 'Course module has no topics attached!']);
-                        return back(); 
+                        return back();
                     }
                 } else {
                     $this->data['primary_content'] = 'https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
@@ -700,7 +700,7 @@ class SfCourseController extends Controller
                 }
             }
 
-           
+
             // Get the array of course_ids (keys)
             $lp_level_course_ids = array_keys($course_lp_status_array);
 
@@ -769,7 +769,7 @@ class SfCourseController extends Controller
                 ->pluck('course_id');
 
             if ($previous_completed_courses->contains($course_id)) {
-                return back()->with('error', 'Course completed proceed to the next course'); 
+                return back()->with('error', 'Course completed proceed to the next course');
             }
 
             //checking if the previous learning path is completed before proceeding
@@ -2495,11 +2495,15 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == "armacademy") {
+                // $certificate_path = "certificate/accion";
                 $certificate_path = "certificate/arm";
-            }  
+            }
             if ($company->domain == "ihatch") {
                 $certificate_path = "certificate/ihatch";
-            }  
+            }
+            if ($company->domain == "accionmfb") {
+                $certificate_path = "certificate/accion";
+            }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -2516,22 +2520,22 @@ class SfCourseController extends Controller
             if ($validator->fails()) {
                 return back()->with('error', implode(",", $validator->messages()->all()));
             }
-           
+
             $training_calender_staff = TrainingCalenderStaff::find($staff_id);
             $this->data['training'] = $training = $training_calender_staff->training;
 
             $this->data['completed_date'] = date('F d,  Y');
-            
+
             $this->data['user'] = $user = $training_calender_staff->users;
-            
+
             //check if course has already been saved
             $this->data['course'] = (object) [
                 'name' => $training->title,
             ];
-            
-            
+
+
             $this->data['company'] = $company = $training_calender_staff->trainingCalender->company;
-            
+
             if (is_object($company->physicalcertificate)) {
                 $certificate_type = $company->physicalcertificate;
             } else {
@@ -2545,11 +2549,15 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == "armacademy") {
+                // $certificate_path = "certificate/accion";
                 $certificate_path = "certificate/arm";
             }
             if ($company->domain == "ihatch") {
                 $certificate_path = "certificate/ihatch";
-            }  
+            }
+            if ($company->domain == "accionmfb") {
+                $certificate_path = "certificate/accion";
+            }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -2580,7 +2588,8 @@ class SfCourseController extends Controller
             $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
-            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
+            $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
+            // $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
 
 
             if (is_object($company->certificate)) {
@@ -2600,11 +2609,15 @@ class SfCourseController extends Controller
 
             if ($company->domain == "armacademy") {
                 $certificate_path = "certificate/arm";
-            }  
+                // $certificate_path = "certificate/accion";
+            }
             if ($company->domain == "ihatch") {
                 $certificate_path = "certificate/ihatch";
             }
 
+            if ($company->domain == "accionmfb") {
+                $certificate_path = "certificate/accion";
+            }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -3008,15 +3021,24 @@ class SfCourseController extends Controller
                 return redirect('sf/course/library')->with('error', 'course is not valid');
             }
 
-            $course_user = new Course_user();
-            $course_user->course_id = $course_id;
-            $course_user->user_id = $user_id;
-            $course_user->company_id = $company->id;
-            $course_user->course_mode_id = CourseMode::getId('self-enrolled');
-            $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
-            $course_user->save();
+            $is_exist = Course_user::where('user_id', $user_id)
+                ->where('course_id', $course_id)
+                ->where('company_id', $company->id)
+                ->whereNull('visible')
+                ->first();
 
-
+            if (is_object($is_exist)) {
+                return redirect('sf/course/library')->with('error', 'course already assiged to you');
+            }
+         
+                $course_user = new Course_user();
+                $course_user->course_id = $course_id;
+                $course_user->user_id = $user_id;
+                $course_user->company_id = $company->id;
+                $course_user->course_mode_id = CourseMode::getId('self-enrolled');
+                $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
+                $course_user->save();
+            
             return redirect('sf/course/library')->with('success', 'course enrolled successfully!');
         } catch (\Exception $e) {
             throw new PageException($e);
