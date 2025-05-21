@@ -402,7 +402,7 @@ class HrSettingController extends Controller
             $this->data['category'] = Category::where('company_id', $company->id)
                 ->orderBy('id', 'desc')->get();
 
-            return view('hr.setting.openlibrary')->with($this->data);
+            return view('hr.setting.openlibrary')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }

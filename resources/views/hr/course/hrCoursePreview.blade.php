@@ -147,7 +147,7 @@ $isPdf = Str::endsWith($primary_content, '.pdf');
                                             <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen>
                                             </iframe>
                                         @else
-                                            <!-- downloadable here  -->
+                                            <!-- downloadable here  -->  
                                              <embed src="{{ $primary_content }}#toolbar=0" type="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
                                             <!-- <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen>
                                             </iframe> -->

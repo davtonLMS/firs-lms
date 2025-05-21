@@ -321,44 +321,50 @@
                         });
 
                 } else if (ext === 'pdf') {
-                    fetch(fileUrl)
-                        .then(response => response.arrayBuffer())
-                        .then(arrayBuffer => {
-                            const typedarray = new Uint8Array(arrayBuffer);
-                            return pdfjsLib.getDocument(typedarray).promise;
-                        })
-                        .then(pdf => {
-                            const totalPages = pdf.numPages;
+                    // fetch(fileUrl)
+                    //     .then(response => response.arrayBuffer())
+                    //     .then(arrayBuffer => {
+                    //         const typedarray = new Uint8Array(arrayBuffer);
+                    //         return pdfjsLib.getDocument(typedarray).promise;
+                    //     })
+                    //     .then(pdf => {
+                    //         const totalPages = pdf.numPages;
 
-                            const renderPages = (pageNum = 1) => {
-                                pdf.getPage(pageNum).then(page => {
-                                    const viewport = page.getViewport({
-                                        scale: 1.5
-                                    });
-                                    const canvas = document.createElement("canvas");
-                                    const context = canvas.getContext("2d");
-                                    canvas.height = viewport.height;
-                                    canvas.width = viewport.width;
+                    //         const renderPages = (pageNum = 1) => {
+                    //             pdf.getPage(pageNum).then(page => {
+                    //                 const viewport = page.getViewport({
+                    //                     scale: 1.5
+                    //                 });
+                    //                 const canvas = document.createElement("canvas");
+                    //                 const context = canvas.getContext("2d");
+                    //                 canvas.height = viewport.height;
+                    //                 canvas.width = viewport.width;
 
-                                    page.render({
-                                        canvasContext: context,
-                                        viewport
-                                    }).promise.then(() => {
-                                        preview.appendChild(canvas);
-                                        if (pageNum < totalPages) {
-                                            renderPages(pageNum + 1);
-                                        }
-                                    });
-                                });
-                            };
+                    //                 page.render({
+                    //                     canvasContext: context,
+                    //                     viewport
+                    //                 }).promise.then(() => {
+                    //                     preview.appendChild(canvas);
+                    //                     if (pageNum < totalPages) {
+                    //                         renderPages(pageNum + 1);
+                    //                     }
+                    //                 });
+                    //             });
+                    //         };
 
-                            renderPages();
-                        })
-                        .catch(err => {
-                            preview.innerHTML = `<p class="text-danger">Error reading PDF file</p>`;
-                            console.error(err);
-                        });
-
+                    //         renderPages();
+                    //     })
+                    //     .catch(err => {
+                    //         preview.innerHTML = `<p class="text-danger">Error reading PDF file</p>`;
+                    //         console.error(err);
+                    //     });
+                    preview.innerHTML = `
+                            <embed 
+                                src="${fileUrl}#toolbar=0" 
+                                type="application/pdf" 
+                                height="700" 
+                                style="width: 100%; background: url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
+                        `;
                 } else {
                     preview.innerHTML = `<p class="text-warning">Unsupported file format</p>`;
                 }
