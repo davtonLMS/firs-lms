@@ -253,6 +253,7 @@ class LoginController extends Controller
                     $sub = $domain_array[0];
                     if ($sub == 'compadmin') {
                         $userCompany = User_company::where('user_id',$user->id)->first();
+                        dd($userCompany);
                         if(!is_object($userCompany)){
                             $this->guard()->logout();
                             $request->session()->invalidate();
