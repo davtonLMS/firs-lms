@@ -72,6 +72,8 @@ class CompanyController extends Controller
             $this->data['company_page'] = 'yes';
             $this->data['country'] = Country::all();
             $this->data['status'] = Status::all();
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
+//            $courseCount = Course::whereIn('company_id', $companyArray)->count();
 
             if(count($_GET) > 0)
             {
@@ -98,7 +100,7 @@ class CompanyController extends Controller
                 }
 
             } else {
-                $this->data['companies'] = Company::orderBy('id','desc')->paginate($this->page_count);
+                $this->data['companies'] = Company::whereIn('id',$companyArray)->paginate($this->page_count);
             }
 
 
