@@ -16,6 +16,7 @@ use App\Models\Subscription;
 use App\Models\Transaction;
 use App\User;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
+use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 
@@ -53,61 +54,58 @@ class CourseReminder extends Command
     public function handle()
     {
         //get due loans
-        $today = date('Y-m-d');
+        $today = Carbon::today();
         $complete_status_id = Status::getId('completed');
         $incomplete_status_id = Status::getId('uncompleted');
-
-        $pending = Course_user::whereNotIn('status_id',[$complete_status_id, $incomplete_status_id])
+        
+        $pending = Course_user::whereNotIn('status_id', [$complete_status_id, $incomplete_status_id])
             ->orderBy('id', 'desc')
             ->has('course')
             ->has('duration')
             ->has('company')
             ->has('user')
             ->get();
-
-
-
-        if(is_object($pending))
-        {
-            foreach ($pending as $item)
-            {
-                $duration = $item->duration->duration;
+        
+        if (is_object($pending)) {
+            foreach ($pending as $item) {
+                $duration = $item->duration;
+        
+                if (!$duration || !$duration->start || !$duration->end) {
+                    continue;
+                }
+        
                 $company = $item->company;
-
-                $hr = User::where('company_id',$company->id)->where('role_id',Status::getId('hr'))->first();
-                $hrName = is_object($hr) ? $hr->firstname.' '.$hr->lastname : '';
-
-
-
-                $start_date = date('Y-m-d', strtotime($item->created_at));
-                //get number of days between assigned date and today
-                $daysElapsed = days_between($start_date, $today);
-
-                $durationHalfWay = (int) floor($duration/2);
-                $duration2DaysAway = $duration - $daysElapsed;
-
-
-                $daysLeft = $duration2DaysAway." day(s)";
-
-                if(($daysElapsed == $durationHalfWay) || ($duration2DaysAway == 2))
-                {
-                    $course = $item->course;
-                    $user = $item->user;
-
+                $course = $item->course;
+                $user = $item->user;
+        
+                $start = Carbon::parse($duration->start)->startOfDay();
+                $end = Carbon::parse($duration->end)->startOfDay();
+        
+                $halfway = $start->copy()->addDays($start->diffInDays($end) / 2)->startOfDay();
+                $dayBeforeEnd = $end->copy()->subDay()->startOfDay();
+        
+                // Check if today is either halfway or 1 day before end
+                if ($today->equalTo($halfway) || $today->equalTo($dayBeforeEnd)) {
+                    $daysLeft = $today->diffInDays($end, false) . " day(s)";
+        
+                    $hr = User::where('company_id', $company->id)->where('role_id', Status::getId('hr'))->first();
+                    $hrName = is_object($hr) ? $hr->firstname . ' ' . $hr->lastname : '';
+        
                     $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                   if ($company->url != "") {
-                        $loginUrl = $company->url.'/login';
+                    if (!empty($company->url)) {
+                        $loginUrl = $company->url . '/login';
                     }
-                    //send mail
+        
+                    // Prepare email content
                     $msg = Emailcontent::getContent('course-reminder');
                     $msg = str_replace('{{courseName}}', $course->name, $msg);
-                    $msg = str_replace('{{userName}}', $user->firstname.' '.$user->lastname, $msg);
+                    $msg = str_replace('{{userName}}', $user->firstname . ' ' . $user->lastname, $msg);
                     $msg = str_replace('{{daysLeft}}', $daysLeft, $msg);
                     $msg = str_replace('{{login}}', $loginUrl, $msg);
                     $msg = str_replace('{{hrName}}', $hrName, $msg);
                     $msg = str_replace('{{companyName}}', $company->name, $msg);
-
-                    //send email
+        
+                    // Send email
                     $mailer = new Mail();
                     $mailer->subject = 'Course Reminder';
                     $mailer->company_id = $company->id;
@@ -115,14 +113,87 @@ class CourseReminder extends Command
                     $mailer->content = $msg;
                     $mailer->template = 'company';
                     $mailer->save();
+        
                     SendEmail::dispatch($mailer);
                 }
-
-
-
-
             }
         }
+        
 
     }
+    // public function handle()
+    // {
+    //     //get due loans
+    //     $today = date('Y-m-d');
+    //     $complete_status_id = Status::getId('completed');
+    //     $incomplete_status_id = Status::getId('uncompleted');
+
+    //     $pending = Course_user::whereNotIn('status_id',[$complete_status_id, $incomplete_status_id])
+    //         ->orderBy('id', 'desc')
+    //         ->has('course')
+    //         ->has('duration')
+    //         ->has('company')
+    //         ->has('user')
+    //         ->get();
+
+
+
+    //     if(is_object($pending))
+    //     {
+    //         foreach ($pending as $item)
+    //         {
+    //             $duration = $item->duration->duration;
+    //             $company = $item->company;
+
+    //             $hr = User::where('company_id',$company->id)->where('role_id',Status::getId('hr'))->first();
+    //             $hrName = is_object($hr) ? $hr->firstname.' '.$hr->lastname : '';
+
+
+
+    //             $start_date = date('Y-m-d', strtotime($item->created_at));
+    //             //get number of days between assigned date and today
+    //             $daysElapsed = days_between($start_date, $today);
+
+    //             $durationHalfWay = (int) floor($duration/2);
+    //             $duration2DaysAway = $duration - $daysElapsed;
+
+
+    //             $daysLeft = $duration2DaysAway." day(s)";
+
+    //             if(($daysElapsed == $durationHalfWay) || ($duration2DaysAway == 2))
+    //             {
+    //                 $course = $item->course;
+    //                 $user = $item->user;
+
+    //                 $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+    //                if ($company->url != "") {
+    //                     $loginUrl = $company->url.'/login';
+    //                 }
+    //                 //send mail
+    //                 $msg = Emailcontent::getContent('course-reminder');
+    //                 $msg = str_replace('{{courseName}}', $course->name, $msg);
+    //                 $msg = str_replace('{{userName}}', $user->firstname.' '.$user->lastname, $msg);
+    //                 $msg = str_replace('{{daysLeft}}', $daysLeft, $msg);
+    //                 $msg = str_replace('{{login}}', $loginUrl, $msg);
+    //                 $msg = str_replace('{{hrName}}', $hrName, $msg);
+    //                 $msg = str_replace('{{companyName}}', $company->name, $msg);
+
+    //                 //send email
+    //                 $mailer = new Mail();
+    //                 $mailer->subject = 'Course Reminder';
+    //                 $mailer->company_id = $company->id;
+    //                 $mailer->to = $user->email;
+    //                 $mailer->content = $msg;
+    //                 $mailer->template = 'company';
+    //                 $mailer->save();
+    //                 SendEmail::dispatch($mailer);
+    //             }
+
+
+
+
+    //         }
+    //     }
+
+    // }
 }

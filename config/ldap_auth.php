@@ -64,15 +64,7 @@ return [
     */
 
     'rules' => [
-
-        // Denys deleted users from authenticating.
-
         Adldap\Laravel\Validation\Rules\DenyTrashed::class,
-
-        // Allows only manually imported users to authenticate.
-
-        // Adldap\Laravel\Validation\Rules\OnlyImported::class,
-
     ],
 
     /*

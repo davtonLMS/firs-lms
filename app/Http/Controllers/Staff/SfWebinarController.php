@@ -61,7 +61,7 @@ class SfWebinarController extends Controller
             ]);
 
             if ($validator->fails()) {
-                $error_msg = implode(",", $validator->messages()->all());
+                $error_msg = implode(",", $validator->messages()->all()); 
                 return redirect('sf/webinar')->with('error', $error_msg);
             }
 
@@ -103,10 +103,14 @@ class SfWebinarController extends Controller
             // Set timezone to GMT+1
             $currentTime = Carbon::now('GMT+1');
             $startTime = Carbon::parse($webinar->start_time, 'GMT+1');
-            $endTime = $webinar->end_time ? Carbon::parse($webinar->end_time, 'GMT+1') : $startTime->copy()->addMinutes($webinar->duration);
+            $endTime = $webinar->end_time ? Carbon::parse($webinar->end_time, 'GMT+1') : $startTime->copy()->addHours(2);;
 
             // dd($currentTime, $startTime, $endTime);
 
+            // dd($currentTime->toDateTimeString() , $startTime->toDateTimeString(), $endTime->toDateTimeString(), $currentTime->greaterThan($endTime), $currentTime->lessThan($startTime), $currentTime->greaterThan($startTime->copy()->addMinutes($webinar->duration / 2)), $currentTime->diffInMinutes($startTime) <= 30, $webinar->duration);
+
+            $durationInMinutes = $startTime->diffInMinutes($endTime);
+            $isPastHalfway = $currentTime->greaterThan($startTime->copy()->addMinutes($durationInMinutes / 2));
             $existingAttendee = Webinar_attendee::where('webinar_id', $webinar->id)
                 ->where('user_id', Auth::id())
                 ->first();
@@ -136,11 +140,11 @@ class SfWebinarController extends Controller
             // Determine remark
             if ($currentTime->lessThan($startTime)) {
                 $remark = 'early bird';
-            } elseif ($currentTime->greaterThan($startTime->copy()->addMinutes($webinar->duration / 2))) {
-                $remark = 'late';
-            } elseif ($currentTime->diffInMinutes($startTime) <= 30) {
-
+            }  elseif ($currentTime->diffInMinutes($startTime) <= 30) {
                 $remark = 'present';
+            }
+            elseif ($isPastHalfway) {
+                $remark = 'late';
             } else {
                 $remark = 'present';
             }

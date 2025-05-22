@@ -39,7 +39,7 @@
                                     @endforeach
                                     </p>
                                     <p class="font-12"> <span class="bold-and-color"> Start time</span> : {{ $webinar->start_time }}</p>
-                                    <p class="font-12 "> <span class="bold-and-color"> End time</span> : {{ $webinar->end_time }}</p>
+                                    <p class="font-12 "> <span class="bold-and-color"> End time</span> : {{ $webinar->end_time }}</p> 
 
                                     <p>
                                         <a href="#" data-name="Johnny Bravo" data-bio="Johnny Bravo is a very good copper"

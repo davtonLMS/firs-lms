@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use Adldap\Laravel\Facades\Adldap;
 use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
@@ -107,6 +108,49 @@ class LoginController extends Controller
         return $this->loggedOut($request) ?: redirect('/');
     }
 
+    public function ldapLogin($username, $password) {
+
+        $user = Adldap::search()->users()->find('einstein');
+
+        dd($user);
+
+        if ($user && $user->authenticate($password)) {
+            // User is authenticated via LDAP
+            $localUser = User::where('email', $user->getEmail())->first();
+
+            if (!is_object($localUser)) {
+                // Create a new user in the DB, mark them as an LDAP user
+//                $companyName = $user->getAttribute('company');
+                $companyName = $user->getAttribute('company') ? $user->getAttribute('company')[0] : 'N/A';
+
+
+                $company = Company::where('name', $companyName)->first();
+                $companyID = 0;
+                if(is_object($company)){
+                    $companyID = $company->id;
+                }
+                $localUser = User::create([
+                    'name' => $user->getDisplayName(),
+                    'email' => $user->getEmail(),
+                    'company_id'=>$companyID,
+                    'source' => 'ldap', // Mark as LDAP user
+                    // Add other necessary user fields
+                ]);
+            }
+
+            Auth::login($localUser);
+
+//            Auth::login($user);
+
+//            $userModel = User::find(Auth::id());
+//            return redirect()->route('dashboard'); // Redirect to your dashboard or home page
+            return true;
+
+        }
+
+        return false;
+    }
+
     public function login(Request $request)
     {
         $validate = $this->validateLogin($request);
@@ -120,20 +164,47 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
+        $host = request()->getHost();
+        $subDomain = explode('.', $host)[0];
+        $company = Company::where('domain', $subDomain)->first();
 
-        $emailExist = User::where('email',$request->input('email'))->first();
-        if(!is_object($emailExist)){
-            $this->guard()->logout();
-            $request->session()->invalidate();
-            return redirect('login')->with('error','account does not exist!');
+
+        $login = false;
+
+        if(is_object($company)){
+            if($company->login == "ad"){
+                $login = $this->ldapLogin($request->input('email'), $request->input('password'));
+            } else {
+                $emailExist = User::where('email',$request->input('email'))->first();
+                if(!is_object($emailExist)){
+                    $this->guard()->logout();
+                    $request->session()->invalidate();
+                    return redirect('login')->with('error','account does not exist!');
+                }
+                $login = $this->attemptLogin($request);
+            }
+        } else {
+            $emailExist = User::where('email',$request->input('email'))->first();
+            if(!is_object($emailExist)){
+                $this->guard()->logout();
+                $request->session()->invalidate();
+                return redirect('login')->with('error','account does not exist!');
+            }
+            $login = $this->attemptLogin($request);
         }
 
 
 
-        $login = $this->attemptLogin($request);
         if($login) {
             $user = User::find(Auth::id());
         }
+
+
+
+//        $login = $this->attemptLogin($request);
+//        if($login) {
+//            $user = User::find(Auth::id());
+//        }
 
 
         if($login) {

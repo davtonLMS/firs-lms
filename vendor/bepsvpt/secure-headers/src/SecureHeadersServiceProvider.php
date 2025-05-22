@@ -57,11 +57,9 @@ class SecureHeadersServiceProvider extends ServiceProvider
 
     /**
      * Get config file path.
-     *
-     * @return string
      */
     protected function configPath(): string
     {
-        return __DIR__ . '/../config/secure-headers.php';
+        return __DIR__.'/../config/secure-headers.php';
     }
 }

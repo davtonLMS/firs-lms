@@ -78,7 +78,7 @@ use Carbon\Carbon;
                                     </a>
 
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                        <a class="dropdown-item font-12 EditLibraryResource" data-title="{{ $item->title}}" data-author="{{ $item->author}}" data-tag="{{ $item->category_id}}" data-description="{{ $item->description}}" data-editid="{{ $item->id}}" data-header="{{$item->header_path}}" data-resource="{{$item->resource_path}}" >Edit Resource</a>
+                                        <a class="dropdown-item font-12 EditLibraryResource" data-title="{{ $item->title}}" data-author="{{ $item->author}}" data-tag="{{ $item->category_id}}" data-description="{{ $item->description}}" data-editid="{{ $item->id}}" data-header="{{$item->header_path}}" data-resource="{{$item->resource_path}}">Edit Resource</a>
                                         <a class="dropdown-item font-12 text-danger" href="{{ url('hr/deleteopen-library/'.$item->id) }}" onclick="return confirm('Are you sure, You want to proceed?')" onclick="return confirm('Are you sure?')">Delete Resource</a>
                                     </div>
                                 </td>
@@ -217,7 +217,9 @@ use Carbon\Carbon;
             </div>
             <div class="modal-body">
                 <div id="preview_resources_modal" class="p-3 my-2  preview_resources_modal" style="height: 600px;
-    overflow: scroll;"></div>
+    overflow: scroll;">
+
+                </div>
             </div>
         </div>
     </div>
@@ -307,7 +309,7 @@ use Carbon\Carbon;
                                 </div>
                             </div>
 
-                            <input id="editresource-upload" name='resource' class="editresource-upload" type="file" accept=".docx,.pdf" >
+                            <input id="editresource-upload" name='resource' class="editresource-upload" type="file" accept=".docx,.pdf">
                             <span id="editresource-chosen">No file chosen</span>
 
                         </div>

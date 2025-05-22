@@ -22,7 +22,7 @@ final class ExpectCertificateTransparencyBuilder extends Builder
             $directives[] = 'enforce';
         }
 
-        if (!empty($this->config['report-uri'])) {
+        if (! empty($this->config['report-uri'])) {
             $directives[] = $this->reportUri();
         }
 
@@ -31,8 +31,6 @@ final class ExpectCertificateTransparencyBuilder extends Builder
 
     /**
      * Get max-age directive.
-     *
-     * @return string
      */
     protected function maxAge(): string
     {
@@ -49,8 +47,6 @@ final class ExpectCertificateTransparencyBuilder extends Builder
 
     /**
      * Get report-uri directive.
-     *
-     * @return string
      */
     protected function reportUri(): string
     {

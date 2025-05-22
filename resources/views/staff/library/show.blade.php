@@ -34,11 +34,7 @@ $posted_date = Carbon::parse($library->created_at)->format('d, M Y');
                                     </button>
                                 </form>
                             </div>
-                            <div class="col-md-6">
-                                <button class="btn btn-icon px-3 py-2" onclick="" style="font-size: 12px;">
-                                    <img src="{{ asset('staff/img/libraryshare.png') }}" alt="Share Image" srcset=""> Share
-                                </button>
-                            </div>
+                     
                         </div>
 
                     </div>
