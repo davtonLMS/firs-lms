@@ -19,7 +19,7 @@
         background-color: white;
       }
       .certificate-container {
-        background-image: url("public/certs/assetsiHatch/bg.png");
+        background-image: url("/certs/assetsiHatch/bg.png"); 
         background-repeat: no-repeat;
         background-position: center;
         background-size: contain;
@@ -71,6 +71,7 @@
           margin: 0;
           border-bottom: 2px solid #daa520;
           font-weight: 100;
+          text-transform: capitalize;
         }
 
         p {
