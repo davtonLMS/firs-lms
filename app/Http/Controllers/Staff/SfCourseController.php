@@ -130,7 +130,7 @@ class SfCourseController extends Controller
                 ->get();
 
 
-            //            dd($this->data['user_requested_courses']);    
+            //            dd($this->data['user_requested_courses']);
 
 
             $this->data['self_enrolled_courses'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
@@ -1255,6 +1255,7 @@ class SfCourseController extends Controller
         $user_id = Auth::User()->id;
 
         $data = [
+            'company_id' => Auth::User()->company_id,
             'course_user_id' =>  $course_user,
             'user_id' =>  $user_id,
             'question_1' =>  $answer["question1"],
@@ -3030,7 +3031,7 @@ class SfCourseController extends Controller
             if (is_object($is_exist)) {
                 return redirect('sf/course/library')->with('error', 'course already assiged to you');
             }
-         
+
                 $course_user = new Course_user();
                 $course_user->course_id = $course_id;
                 $course_user->user_id = $user_id;
@@ -3038,7 +3039,7 @@ class SfCourseController extends Controller
                 $course_user->course_mode_id = CourseMode::getId('self-enrolled');
                 $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
                 $course_user->save();
-            
+
             return redirect('sf/course/library')->with('success', 'course enrolled successfully!');
         } catch (\Exception $e) {
             throw new PageException($e);
