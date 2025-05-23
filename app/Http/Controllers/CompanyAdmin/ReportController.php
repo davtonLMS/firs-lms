@@ -89,7 +89,6 @@ class ReportController extends Controller
 
 
             if (count($_GET) > 0) {
-                // dd($this->data['survey']);
                 if (isset($_GET['comp']) && !empty($_GET['comp'])) {
 
                     $this->data['courses'] = Course::orderBy('id', 'desc')
