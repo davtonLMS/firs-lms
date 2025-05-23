@@ -19,7 +19,7 @@
         background-color: white;
       }
       .certificate-container {
-        background-image: url("/public/certs/assets/bg.jpg");
+        background-image: url("/certs/assets/bg.jpg");
         background-repeat: no-repeat;
         background-position: center;
         background-size: cover;
@@ -69,6 +69,7 @@
           margin: 1rem 0;
           font-size: 4rem;
           font-style: italic;
+          text-transform: capitalize;
         }
       }
 
@@ -100,6 +101,7 @@
           margin: 0;
           font-size: 2rem;
           font-weight: bold;
+          ;
         }
 
         .title {

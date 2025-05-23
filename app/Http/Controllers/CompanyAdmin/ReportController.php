@@ -85,10 +85,10 @@ class ReportController extends Controller
 
             $this->data['company_page'] = 'yes';
             $this->data['pagename'] = 'Survey Response';
+            $companyArray = User_company::where('user_id', Auth::id())->pluck('company_id')->toArray();
 
 
             if (count($_GET) > 0) {
-                // dd($this->data['survey']);
                 if (isset($_GET['comp']) && !empty($_GET['comp'])) {
 
                     $this->data['courses'] = Course::orderBy('id', 'desc')
@@ -119,24 +119,11 @@ class ReportController extends Controller
                         ->get();
                 }
 
-                // if (isset($_GET['sd']) && isset($_GET['ed'])) {
-                //     $fromDate = $_GET['sd'];
-                //     $toDate = $_GET['ed'];
-
-                //     $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
-
-                //     $this->data['courses'] = Course::orderBy('id', 'desc')
-                //         ->with('category')
-                //         ->with('type')
-                //         ->get();
-                // }
-
                 if (!empty($_GET['sd']) && !empty($_GET['ed'])) {
                     $fromDate = $_GET['sd'];
                     $toDate = $_GET['ed'];
-                    dd("issdfghjkl");
 
-                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
+                    $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereIn('company_id', $companyArray)->whereBetween('created_at', [$fromDate, $toDate])->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
                     $this->data['courses'] = Course::orderBy('id', 'desc')
                         ->with('category')
@@ -144,7 +131,7 @@ class ReportController extends Controller
                         ->get();
                 }
             } else {
-                $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
+                $this->data['survey'] = SurveyResponse::orderBy('id', 'desc')->whereIn('company_id', $companyArray)->with('course_user.course', 'course_user.company', 'user')->paginate($this->page_count);
 
 
                 // dd($this->data['survey']);
@@ -153,7 +140,7 @@ class ReportController extends Controller
                     ->with('type')
                     ->get();
             }
-            $this->data['all_companies'] = Company::all();
+            $this->data['all_companies'] = Company::whereIn('id',$companyArray)->get();
             return view('company_admin.report.surveyresponse')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -193,20 +180,6 @@ class ReportController extends Controller
 
         $this->data['learning_hours'] = $learning_hours->user_timespent / 60;
         $this->data['learning_hours'] = number_format($this->data['learning_hours'], 2, '.', ',');
-
-
-
-
-
-
-//        $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
-//            ->has('course')
-//            ->sum('amount');
-//
-//        $this->data['subscription_revenue'] = Transaction::where('status_id', $success_status_id)
-//            ->has('subscription')
-//            ->sum('amount');
-
 
         $monthsAgo = Carbon::now()->subDays(90);
         $date = $monthsAgo->format('Y-m-d');
@@ -282,23 +255,9 @@ class ReportController extends Controller
 
         $this->data['companies_count'] = Company::whereIn('id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->count();
-        // $this->data['active_companies_count'] = Company::where('status_id', $active_id)
-        //     ->whereBetween('created_at', [$fromDate, $toDate])
-        //     ->count();
         $this->data['active_companies_count'] = CompanyActivityLog::whereIn('company_id',$companyArray)->whereBetween('created_at', [$fromDate, $toDate])
             ->distinct('company_id')
             ->count('company_id');
-
-//        $this->data['course_revenue'] = Transaction::where('status_id', $success_status_id)
-//            ->whereBetween('created_at', [$fromDate, $toDate])
-//            ->has('course')
-//            ->sum('amount');
-//
-//        $this->data['subscription_revenue'] = Transaction::where('status_id', $success_status_id)
-//            ->whereBetween('created_at', [$fromDate, $toDate])
-//            ->has('subscription')
-//            ->sum('amount');
-
 
         $monthsAgo = Carbon::now()->subDays(90);
         $date = $monthsAgo->format('Y-m-d');

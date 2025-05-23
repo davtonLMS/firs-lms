@@ -23,7 +23,7 @@
               height: 58rem;
               margin: auto;
               padding: 3rem;
-              background: url("./assets/pattern.jpg") repeat-y;
+              background: url("/certs/assets/pattern.jpg") repeat-y; 
           }
 
           .cert {

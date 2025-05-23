@@ -249,7 +249,7 @@ class LoginController extends Controller
 
                 $domain_array = explode('.', $request->getHost());
                 if(count($domain_array) > 2) {
-                    dd($domain_array);
+                    // dd($domain_array);
                     //sub-domain detected
                     $sub = $domain_array[0];
                     if ($sub == 'compadmin') {
