@@ -220,7 +220,7 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
 
             $this->data['admins'] = User::where('company_id', $company->id)
-                ->where('role_id', Role::getId('hr'))
+                ->where('sub_admin',1)
                 ->where('id', '!=', Auth::id())
                 ->get();
 
@@ -256,6 +256,7 @@ class HrSettingController extends Controller
 
             if (is_object($is_user_exist)) {
                 $user = $is_user_exist;
+                User::where('email', $email)->update(['sub_admin' => 1]);
             } else {
                 //add hr
                 $user = new User();
@@ -264,6 +265,7 @@ class HrSettingController extends Controller
                 $user->phone = time();
                 $user->firstname = $request->input('firstname');
                 $user->email = $email;
+                $user->sub_admin = 1;
                 $user->password = Hash::make($password);
                 $user->email_verified_at = date('Y-m-d');
                 $user->save();
@@ -296,6 +298,7 @@ class HrSettingController extends Controller
                 $access_user = new Access_user();
                 $access_user->user_id = $user->id;
                 $access_user->access_id = $aci;
+                $access_user->company_id = $company->id;
                 $access_user->save();
             }
 
