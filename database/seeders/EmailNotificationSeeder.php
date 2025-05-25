@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Access;
 use App\Models\Email_notification;
 use App\User;

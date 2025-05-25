@@ -1,7 +1,12 @@
 <?php
 
-use Database\Seeders\RouteSeeder;
+namespace Database\Seeders;
+
+use CourseModeSeeder;
+use EmailNotificationSeeder;
+use EmailSeeder;
 use Illuminate\Database\Seeder;
+use UserSeeder;
 
 class DatabaseSeeder extends Seeder
 {

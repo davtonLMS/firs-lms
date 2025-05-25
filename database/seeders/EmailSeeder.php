@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Emailcontent;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
