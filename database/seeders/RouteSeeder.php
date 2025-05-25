@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 class RouteSeeder extends Seeder
 {
@@ -22,6 +23,8 @@ class RouteSeeder extends Seeder
             $method = implode('|', $route->methods()); // e.g., GET|POST
             $name = $route->getName();
             $action = $route->getActionName();
+
+            $name = Str::after($name, 'tenant.');
 
             // Optional: only include HR routes
             if (str_starts_with($uri, 'hr')) {
