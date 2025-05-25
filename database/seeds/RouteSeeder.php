@@ -1,10 +1,7 @@
 <?php
 
-use App\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
-//use Symfony\Component\Routing\Route;
 use Illuminate\Support\Facades\Route;
 
 class RouteSeeder extends Seeder
