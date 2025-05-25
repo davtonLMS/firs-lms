@@ -19,6 +19,7 @@ use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Plan;
 use App\Models\Role;
+use App\Models\Route;
 use App\Models\Setting;
 use App\Models\State;
 use App\Models\Subscription;
