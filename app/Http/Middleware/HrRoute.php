@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 
 class HrRoute
 {
@@ -19,14 +20,41 @@ class HrRoute
         $user = Auth::user();
         if(is_object($user->role)){
             $role = $user->role->slug;
-            if($role == 'hr') {
-                $response = $next($request);
 
-                $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
-                $response->header('Pragma', 'no-cache');
-                $response->header('Expires', ' 0 ');
+            $response = $next($request);
+
+            $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+            $response->header('Pragma', 'no-cache');
+            $response->header('Expires', ' 0 ');
+
+            if($role == 'hr') {
+//                $response = $next($request);
+//
+//                $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
+//                $response->header('Pragma', 'no-cache');
+//                $response->header('Expires', ' 0 ');
 
                 return $response;
+            } else {
+//                $currentRoute = $request->route()->uri(); // gets current route URI like 'hr/staff/add'
+                $company = $request->tenant;
+
+                $name = $request->route()->getName();
+                $action = $request->route()->getActionName();
+
+                $name = Str::after($name, 'tenant.');
+
+                $hasAccess = \DB::table('access_user')
+                    ->where('user_id', $user->id)
+                    ->where('company_id', $company->id)
+                    ->where('route_name', $name)
+                    ->exists();
+
+                if (!$hasAccess) {
+                    return response()->json(['message' => 'Unauthorized access to route'], 403);
+                }
+
+                return $next($request);
             }
 
 

@@ -236,7 +236,7 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['access'] = Access::where('type', 'hr')->get();
+            $this->data['access'] = Access::where('name','!=', '')->get();
 
             return view('hr.setting.hr_admins_add')->with($this->data);
         } catch (\Exception $e) {
