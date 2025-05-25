@@ -252,34 +252,21 @@ class HrSettingController extends Controller
             $password = "dvs" . time();
 
             $email = $request->input('email');
-            $is_exist = User::where('email', $email)->first();
+            $is_user_exist = User::where('email', $email)->first();
 
-            if (is_object($is_exist)) {
-                return redirect('hr/admins')->with('error', 'Unable to add admin, Email exists!');
-            }
-
-            //add hr
-            $user = new User();
-            $user->company_id = $company->id;
-            $user->role_id = Role::getId('hr');
-            $user->phone = time();
-            $user->firstname = $request->input('firstname');
-            $user->email = $email;
-            $user->password = Hash::make($password);
-            $user->email_verified_at = date('Y-m-d');
-            $user->save();
-
-            if ($user) {
-                //attach user to access paths
-                $access_ids = $request->input('access_id');
-
-                foreach ($access_ids as $aci) {
-                    $access_user = new Access_user();
-                    $access_user->user_id = $user->id;
-                    $access_user->access_id = $aci;
-                    $access_user->save();
-                }
-
+            if (is_object($is_user_exist)) {
+                $user = $is_user_exist;
+            } else {
+                //add hr
+                $user = new User();
+                $user->company_id = $company->id;
+                $user->role_id = Role::getId('hr');
+                $user->phone = time();
+                $user->firstname = $request->input('firstname');
+                $user->email = $email;
+                $user->password = Hash::make($password);
+                $user->email_verified_at = date('Y-m-d');
+                $user->save();
 
                 //send email
                 $mail = new Mail;
@@ -300,10 +287,18 @@ class HrSettingController extends Controller
                 $mail->save();
 
                 SendEmail::dispatch($mail);
-            } else {
-                return redirect('hr/admins')->with('error', 'Unable to add admin, Email exists!');
             }
-            //             }
+
+
+            $access_ids = $request->input('access_id');
+
+            foreach ($access_ids as $aci) {
+                $access_user = new Access_user();
+                $access_user->user_id = $user->id;
+                $access_user->access_id = $aci;
+                $access_user->save();
+            }
+
 
             return redirect('hr/admins')->with('success', 'Admin added successfully');
         } catch (\Exception $e) {
@@ -402,7 +397,7 @@ class HrSettingController extends Controller
             $this->data['category'] = Category::where('company_id', $company->id)
                 ->orderBy('id', 'desc')->get();
 
-            return view('hr.setting.openlibrary')->with($this->data); 
+            return view('hr.setting.openlibrary')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -437,12 +432,12 @@ class HrSettingController extends Controller
 
 
             if ($request->hasFile('header')) {
-                // For live 
+                // For live
                 if ($request->file('header')->isValid()) {
                     $path = $request->file('header')->store('');
                     $openlibrary->header_path = 'images/' . $path;
                 }
-                // for local 
+                // for local
                 // if ($request->file('header')->isValid()) {
                 //     $file = $request->file('header');
                 //     $fileName = time() . '_' . $file->getClientOriginalName();
@@ -453,13 +448,13 @@ class HrSettingController extends Controller
             }
 
             if ($request->hasFile('resource')) {
-                // for live 
+                // for live
                 if ($request->file('resource')->isValid()) {
                     $path = $request->file('resource')->store('');
                     $openlibrary->resource_path = 'images/' . $path;
                 }
 
-                // for local 
+                // for local
                 // if ($request->file('resource')->isValid()) {
                 //     $file = $request->file('resource');
                 //     $fileName = time() . '_' . $file->getClientOriginalName();
@@ -497,7 +492,7 @@ class HrSettingController extends Controller
 
 
             if ($request->hasFile('header')) {
-                // For live 
+                // For live
                 if ($request->file('header')->isValid()) {
 
                     if ($openlibrary->header_path && file_exists(public_path($openlibrary->header_path))) {
@@ -506,7 +501,7 @@ class HrSettingController extends Controller
                     $path = $request->file('header')->store('');
                     $openlibrary->header_path = 'images/' . $path;
                 }
-                // for local 
+                // for local
                 // if ($request->file('header')->isValid()) {
 
 
@@ -522,7 +517,7 @@ class HrSettingController extends Controller
             }
 
             if ($request->hasFile('resource')) {
-                // for live 
+                // for live
                 if ($request->file('resource')->isValid()) {
                     if ($openlibrary->resource_path && file_exists(public_path($openlibrary->resource_path))) {
                         unlink(public_path($openlibrary->resource_path));
@@ -531,7 +526,7 @@ class HrSettingController extends Controller
                     $openlibrary->resource_path = 'images/' . $path;
                 }
 
-                // for local 
+                // for local
                 // if ($request->file('resource')->isValid()) {
                 //     if ($openlibrary->resource_path && file_exists(public_path($openlibrary->resource_path))) {
                 //         unlink(public_path($openlibrary->resource_path));
