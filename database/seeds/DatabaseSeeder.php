@@ -1,7 +1,8 @@
 <?php
 
-use Database\Seeders\CourseTypeSeeder;
-use Database\Seeders\ScormTypeSeeder;
+//use Database\Seeders\CourseTypeSeeder;
+use Database\Seeders\RouteSeeder;
+//use Database\Seeders\ScormTypeSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
