@@ -77,7 +77,7 @@
                                                 <option value="">Please select</option>
                                                 @foreach($access as $item)
                                                     <option
-                                                        value="{{ $item->id }}" >
+                                                        value="{{ $item->name }}" >
                                                         {{ $item->name }}
                                                     </option>
                                                 @endforeach

@@ -298,7 +298,8 @@ class HrSettingController extends Controller
             foreach ($access_ids as $aci) {
                 $access_user = new Access_user();
                 $access_user->user_id = $user->id;
-                $access_user->access_id = $aci;
+//                $access_user->route_id = $aci;
+                $access_user->route_name = $aci;
                 $access_user->company_id = $company->id;
                 $access_user->save();
             }
