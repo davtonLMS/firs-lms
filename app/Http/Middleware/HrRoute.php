@@ -51,7 +51,9 @@ class HrRoute
                     ->exists();
 
                 if (!$hasAccess) {
-                    return response()->json(['message' => 'Unauthorized access to route'], 403);
+//                    return response()->json(['message' => 'Unauthorized access to route'], 403);
+                    session(['error'=>'Access to page denied!']);
+                    return redirect('/logout?access=deny');
                 }
 
                 return $next($request);
