@@ -252,7 +252,7 @@ class HrSettingController extends Controller
             $password = "dvs" . time();
 
             $email = $request->input('email');
-            $is_user_exist = User::where('email', $email)->first();
+            $is_user_exist = User::where('email', $email)->where('company_id',$company->id)->first();
 
             if (is_object($is_user_exist)) {
                 $user = $is_user_exist;
