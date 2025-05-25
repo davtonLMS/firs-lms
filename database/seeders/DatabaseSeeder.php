@@ -2,11 +2,11 @@
 
 namespace Database\Seeders;
 
-use CourseModeSeeder;
-use EmailNotificationSeeder;
-use EmailSeeder;
+use Database\Seeders\CourseModeSeeder;
+use Database\Seeders\EmailNotificationSeeder;
+use Database\Seeders\EmailSeeder;
 use Illuminate\Database\Seeder;
-use UserSeeder;
+use Database\Seeders\UserSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,10 +17,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(CourseModeSeeder::class);
-        $this->call(UserSeeder::class);
-        $this->call([RouteSeeder::class]);
-        $this->call(EmailSeeder::class);
-        $this->call(EmailNotificationSeeder::class);
+        $this->call([
+            CourseModeSeeder::class,
+            UserSeeder::class,
+            RouteSeeder::class,
+            EmailSeeder::class,
+            EmailNotificationSeeder::class,
+        ]);
     }
 }
