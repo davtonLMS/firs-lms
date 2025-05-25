@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(CourseModeSeeder::class);
         $this->call(UserSeeder::class);
+        $this->call(RouteSeeder::class);
 
 //        $this->call(CategorySeeder::class);
     //    $this->call(PlanSeeder::class);

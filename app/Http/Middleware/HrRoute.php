@@ -16,9 +16,9 @@ class HrRoute
      */
     public function handle($request, Closure $next)
     {
-
-        if(is_object(Auth::user()->role)){
-            $role = Auth()->user()->role->slug;
+        $user = Auth::user();
+        if(is_object($user->role)){
+            $role = $user->role->slug;
             if($role == 'hr') {
                 $response = $next($request);
 
@@ -28,9 +28,36 @@ class HrRoute
 
                 return $response;
             }
+
+
         }
 
         session(['error'=>'Access to page denied!']);
         return redirect('/logout?access=deny');
     }
+
+
+
+//    public function handle(Request $request, Closure $next)
+//    {
+//        $user = Auth::user();
+//
+//        // Example: You store permissions in a table like `route_permissions`
+//        // with columns: user_id | route_name (e.g., 'hr/staff/add')
+//
+//        $currentRoute = $request->route()->uri(); // gets current route URI like 'hr/staff/add'
+//        $company = $request->tenant;
+//
+//        $hasAccess = \DB::table('access_user')
+//            ->where('user_id', $user->id)
+//            ->where('company_id', $company->id)
+//            ->where('route_name', $currentRoute)
+//            ->exists();
+//
+//        if (!$hasAccess) {
+//            return response()->json(['message' => 'Unauthorized access to route'], 403);
+//        }
+//
+//        return $next($request);
+//    }
 }
