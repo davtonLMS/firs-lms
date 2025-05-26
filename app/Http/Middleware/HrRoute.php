@@ -21,7 +21,7 @@ class HrRoute
         $user = Auth::user();
         if(is_object($user->role)){
             $role = $user->role->slug;
-            dd($role);
+//            dd($role);
 
             $response = $next($request);
 
