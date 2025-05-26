@@ -33,7 +33,7 @@ class HrRoute
                 return $response;
             } else {
                 $company = $request->tenant;
-                $name = Str::after($request->route()->getName(), 'tenant.');
+                $name = $request->route()->getName();
 
                 $hasAccess = DB::table('access_user')
                     ->where('user_id', $user->id)
