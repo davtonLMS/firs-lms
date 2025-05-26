@@ -38,9 +38,6 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::get('hr/group/delete/{id}', [HrStaffController::class, 'deleteGroup'])->name('hr.DeleteGroup');
 
 
-
-
-
     Route::get('hr/group/disable/{id}', [HrStaffController::class, 'disableGroup'])->name('hr.DisableGroup');
     Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup'])->name('hr.EnableGroup');
 
