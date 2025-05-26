@@ -49,7 +49,7 @@ class RouteSeeder extends Seeder
             $action = $route->getActionName();
 
 
-            $name = Str::after($name, 'tenant.hr. ');
+            $name = Str::after($name, 'tenant.hr.');
 
             if (!$name || Str::startsWith($name, 'generated::')) {
                 continue;
