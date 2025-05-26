@@ -18,6 +18,14 @@ class RouteSeeder extends Seeder
     {
         $routes = Route::getRoutes();
 
+        foreach (Route::getRoutes() as $route) {
+            $name = $route->getName();
+            if ($name !== null && trim($name) === 'tenant.hr.') {
+                dd('Found empty-suffix route:', $route->uri());
+            }
+        }
+        
+
         foreach ($routes as $route) {
             $uri = $route->uri();
             $method = implode('|', $route->methods());
