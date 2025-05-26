@@ -262,7 +262,7 @@ class HrSettingController extends Controller
                 //add hr
                 $user = new User();
                 $user->company_id = $company->id;
-                $user->role_id = Role::getId('user');
+                $user->role_id = Role::getId('staff');
                 $user->phone = time();
                 $user->firstname = $request->input('firstname');
                 $user->email = $email;
@@ -297,7 +297,7 @@ class HrSettingController extends Controller
 
             $access_user = new Access_user();
             $access_user->user_id = $user->id;
-            $access_user->route_name = 'hr.Dashboard';
+            $access_user->route_name = 'tenant.hr.Dashboard';
             $access_user->company_id = $company->id;
             $access_user->save();
             foreach ($access_ids as $aci) {

@@ -214,8 +214,8 @@ class LoginController extends Controller
             }
 
             //check if user records in permission_user
-            $access = new AccessControl();
-            $access->setUserPermissions($user);
+//            $access = new AccessControl();
+//            $access->setUserPermissions($user);
 
             //log user device
             $agent = new Agent();
