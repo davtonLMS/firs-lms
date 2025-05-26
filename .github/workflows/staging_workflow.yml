@@ -25,7 +25,6 @@ jobs:
             # Enter maintenance mode
             php artisan down
 
-
             git fetch origin sandbox
             git reset --hard origin/sandbox
 
