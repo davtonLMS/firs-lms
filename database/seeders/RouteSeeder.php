@@ -18,17 +18,17 @@ class RouteSeeder extends Seeder
     {
         $routes = Route::getRoutes();
 
-        $allRouteNames = [];
-
-        foreach ($routes as $route) {
-            // Get route name safely
-            $name = $route->getName();
-
-            // Just collect the names (you can filter here if you want)
-            if ($name) {
-                $allRouteNames[] = $name;
-            }
-        }
+//        $allRouteNames = [];
+//
+//        foreach ($routes as $route) {
+//            // Get route name safely
+//            $name = $route->getName();
+//
+//            // Just collect the names (you can filter here if you want)
+//            if ($name) {
+//                $allRouteNames[] = $name;
+//            }
+//        }
 
 // Output or inspect route names
 //        dd($allRouteNames);
@@ -57,6 +57,13 @@ class RouteSeeder extends Seeder
 
             // Only include routes starting with 'hr.'
             if (!Str::startsWith($name, 'hr.')) {
+                continue;
+            }
+
+            if($name == 'hr. '){
+                continue;
+            }
+            if($name == 'hr.'){
                 continue;
             }
 
