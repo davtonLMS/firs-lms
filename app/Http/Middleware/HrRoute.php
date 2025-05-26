@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class HrRoute
@@ -34,7 +35,7 @@ class HrRoute
                 $company = $request->tenant;
                 $name = Str::after($request->route()->getName(), 'tenant.');
 
-                $hasAccess = \DB::table('access_user')
+                $hasAccess = DB::table('access_user')
                     ->where('user_id', $user->id)
                     ->where('company_id', $company->id)
                     ->where('route_name', $name)
