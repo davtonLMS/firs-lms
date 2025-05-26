@@ -27,8 +27,8 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     ->name('hr.')
     ->group(function () {
     Route::get('home',  [HrDashboardController::class, 'index'])->name('Dashboard');
-    Route::get('hr',  [HrDashboardController::class, 'index']);
-    Route::get('hr/dashboard',  [HrDashboardController::class, 'index']);
+    Route::get('hr',  [HrDashboardController::class, 'index'])->name('Dashboard');
+    Route::get('hr/dashboard',  [HrDashboardController::class, 'index'])->name('Dashboard');
     Route::any('hr/staff',  [HrStaffController::class, 'index'])->name('Staffs');
     Route::post('hr/staff/add', [HrStaffController::class, 'add'])->name('AddStaff')->middleware('check_subscription');
     Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff'])->name('EditStaff');
