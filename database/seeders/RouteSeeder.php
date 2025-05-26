@@ -21,8 +21,10 @@ class RouteSeeder extends Seeder
         foreach ($routes as $route) {
             $uri = $route->uri();
             $method = implode('|', $route->methods());
-            $name = $route->action['as'] ?? null;
+            $name = $route->getName();
             $action = $route->getActionName();
+
+            dd($name);
 
             if (!$name || Str::startsWith($name, 'generated::')) {
                 continue;
