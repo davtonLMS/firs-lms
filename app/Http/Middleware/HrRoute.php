@@ -36,8 +36,6 @@ class HrRoute
                 $company = $request->tenant;
                 $name = $request->route()->getName();
 
-                dd($name);
-
                 $hasAccess = DB::table('access_user')
                     ->where('user_id', $user->id)
                     ->where('company_id', $company->id)

@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CourseModeSeeder::class,
             UserSeeder::class,
-//            RouteSeeder::class,
+            RouteSeeder::class,
             EmailSeeder::class,
             EmailNotificationSeeder::class,
         ]);
