@@ -35,11 +35,15 @@ class HrRoute
             } else {
                 $company = $request->tenant;
                 $name = $request->route()->getName();
+//                $method = implode('|', $route->methods());
+//                $name = $route->getName();
+                $action = $request->route()->getActionName();
 
                 $hasAccess = DB::table('access_user')
                     ->where('user_id', $user->id)
                     ->where('company_id', $company->id)
-                    ->where('route_name', $name)
+//                    ->where('route_name', $name)
+                    ->where('controller', $action)
                     ->exists();
 
                 if (!$hasAccess) {

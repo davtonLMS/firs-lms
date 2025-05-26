@@ -33,58 +33,5 @@ class RouteSeeder extends Seeder
             }
 
         }
-
-
-
-
-
-
-
-
-//        foreach (Route::getRoutes() as $route) {
-//            $name = $route->getName();
-//            if ($name !== null && trim($name) === 'tenant.hr.') {
-//                log($route);
-////                dd('Found empty-suffix route:', $route->uri());
-//            }
-//        }
-
-
-//        foreach ($routes as $route) {
-//            $uri = $route->uri();
-//            $method = implode('|', $route->methods());
-//            $name = $route->getName();
-//            $action = $route->getActionName();
-//
-//
-//            $name = Str::after($name, 'tenant.');
-//
-//            if (!$name || Str::startsWith($name, 'generated::')) {
-//                continue;
-//            }
-//
-//            // Only include routes starting with 'hr.'
-//            if (!Str::startsWith($name, 'hr.')) {
-//                continue;
-//            }
-//
-//            if($name == 'hr. '){
-//                continue;
-//            }
-//            if($name == 'hr.'){
-//                continue;
-//            }
-//
-//
-//            // Optional: only include HR routes
-//            if (str_starts_with($uri, 'hr')) {
-//                if($name != ""){
-//                    DB::table('route')->updateOrInsert(
-//                        ['uri' => $uri, 'method' => $method], ['name' => $name, 'controller' => $action]
-//                    );
-//                }
-//            }
-//        }
-
     }
 }
