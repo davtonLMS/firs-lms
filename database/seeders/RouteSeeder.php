@@ -24,6 +24,10 @@ class RouteSeeder extends Seeder
             $name = $route->action['as'] ?? null;
             $action = $route->getActionName();
 
+            if (!$name || Str::startsWith($name, 'generated::')) {
+                continue;
+            }
+
             $name = Str::after($name, 'tenant.');
 
             // Optional: only include HR routes
