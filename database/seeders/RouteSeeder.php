@@ -39,8 +39,7 @@ class RouteSeeder extends Seeder
 //            $name = $route->getName();
 //            $action = $route->getActionName();
 
-            if ($name || Str::startsWith($name, 'tenant.hr.')) {
-
+            if (Str::startsWith($name, 'tenant.hr.')) {
                 if($name != ""){
                     DB::table('route')->updateOrInsert(['name' => $name, 'controller' => '']);
                 }
