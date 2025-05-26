@@ -295,15 +295,19 @@ class HrSettingController extends Controller
 
             $access_ids = $request->input('access_id');
 
-            $access_user = new Access_user();
-            $access_user->user_id = $user->id;
-            $access_user->route_name = 'tenant.hr.Dashboard';
-            $access_user->company_id = $company->id;
-            $access_user->save();
+//            $access_user = new Access_user();
+//            $access_user->user_id = $user->id;
+//            $access_user->route_name = 'tenant.hr.Dashboard';
+//            $access_user->company_id = $company->id;
+//            $access_user->save();
+
             foreach ($access_ids as $aci) {
+                $routeModel = Route::where('id',$aci)->first();
                 $access_user = new Access_user();
                 $access_user->user_id = $user->id;
-                $access_user->route_name = $aci;
+                $access_user->route_name = $routeModel->name;
+                $access_user->controller = $routeModel->controller;
+                $access_user->uri = $routeModel->uri;
                 $access_user->company_id = $company->id;
                 $access_user->save();
             }
