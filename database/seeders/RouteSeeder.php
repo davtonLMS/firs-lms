@@ -43,7 +43,6 @@ class RouteSeeder extends Seeder
                 if($name != ""){
                     DB::table('route')->updateOrInsert(['name' => $name, 'controller' => '']);
                 }
-
             }
 
 //            if($name == 'tenant.hr.'){
