@@ -21,7 +21,7 @@ class RouteSeeder extends Seeder
         foreach ($routes as $route) {
             $uri = $route->uri();
             $method = implode('|', $route->methods());
-            $name = $route->getName();
+            $name = $route->action['as'] ?? null;
             $action = $route->getActionName();
 
             $name = Str::after($name, 'tenant.');
