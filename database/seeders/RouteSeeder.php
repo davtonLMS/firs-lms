@@ -18,13 +18,28 @@ class RouteSeeder extends Seeder
     {
         $routes = Route::getRoutes();
 
+        $allRouteNames = [];
+
         foreach (Route::getRoutes() as $route) {
+            // Get route name safely
             $name = $route->getName();
-            if ($name !== null && trim($name) === 'tenant.hr.') {
-                log($route);
-//                dd('Found empty-suffix route:', $route->uri());
+
+            // Just collect the names (you can filter here if you want)
+            if ($name) {
+                $allRouteNames[] = $name;
             }
         }
+
+// Output or inspect route names
+        dd($allRouteNames);
+
+//        foreach (Route::getRoutes() as $route) {
+//            $name = $route->getName();
+//            if ($name !== null && trim($name) === 'tenant.hr.') {
+//                log($route);
+////                dd('Found empty-suffix route:', $route->uri());
+//            }
+//        }
 
 
         foreach ($routes as $route) {
