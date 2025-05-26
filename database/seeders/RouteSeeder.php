@@ -33,13 +33,13 @@ class RouteSeeder extends Seeder
 // Output or inspect route names
 //        dd($allRouteNames);
 
-        foreach ($routes as $name) {
-            if (Str::startsWith($name, 'tenant.hr.')) {
-                if($name != ""){
-                    DB::table('route')->updateOrInsert(['name' => $name, 'controller' => '']);
-                }
-            }
-        }
+//        foreach ($routes as $name) {
+//            if (Str::startsWith($name, 'tenant.hr.')) {
+//                if($name != ""){
+//                    DB::table('route')->updateOrInsert(['name' => $name, 'controller' => '']);
+//                }
+//            }
+//        }
 
 
         foreach ($routes as $route) {
