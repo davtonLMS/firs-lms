@@ -262,7 +262,7 @@ class HrSettingController extends Controller
                 //add hr
                 $user = new User();
                 $user->company_id = $company->id;
-                $user->role_id = Role::getId('hr');
+                $user->role_id = Role::getId('user');
                 $user->phone = time();
                 $user->firstname = $request->input('firstname');
                 $user->email = $email;
