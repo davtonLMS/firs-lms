@@ -20,7 +20,7 @@ class RouteSeeder extends Seeder
 
         $allRouteNames = [];
 
-        foreach (Route::getRoutes() as $route) {
+        foreach ($routes as $route) {
             // Get route name safely
             $name = $route->getName();
 
@@ -31,7 +31,7 @@ class RouteSeeder extends Seeder
         }
 
 // Output or inspect route names
-        dd($allRouteNames);
+//        dd($allRouteNames);
 
 //        foreach (Route::getRoutes() as $route) {
 //            $name = $route->getName();
