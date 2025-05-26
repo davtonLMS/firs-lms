@@ -189,12 +189,12 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
 
     //REPORTS
-    Route::any('hr/reports',  [HrReportController::class, 'index'])->name('hr.ListDepartment');
-    Route::any('hr/report',  [HrReportController::class, 'index'])->name('hr.ListDepartment');
+    Route::any('hr/reports',  [HrReportController::class, 'index'])->name('hr.Reports');
+    Route::any('hr/report',  [HrReportController::class, 'index'])->name('hr.Reports');
     //COMMUNITY
 
-    Route::any('hr/community/groups',  [CommunityController::class, 'groups'])->name('hr.ListDepartment');
-    Route::post('hr/communitygroup/edit',   [CommunityController::class, 'editGroup'])->name('hr.ListDepartment');
+    Route::any('hr/community/groups',  [CommunityController::class, 'groups'])->name('hr.CommunityGroup');
+    Route::post('hr/communitygroup/edit',   [CommunityController::class, 'editGroup'])->name('hr.EditCommunityGroup');
 
 
 

@@ -20,7 +20,7 @@ class RouteSeeder extends Seeder
 
         foreach ($routes as $route) {
             $uri = $route->uri();
-            $method = implode('|', $route->methods()); // e.g., GET|POST
+            $method = implode('|', $route->methods());
             $name = $route->getName();
             $action = $route->getActionName();
 
@@ -28,10 +28,11 @@ class RouteSeeder extends Seeder
 
             // Optional: only include HR routes
             if (str_starts_with($uri, 'hr')) {
-                DB::table('route')->updateOrInsert(
-                    ['uri' => $uri, 'method' => $method],
-                    ['name' => $name, 'controller' => $action]
-                );
+                if($name != ""){
+                    DB::table('route')->updateOrInsert(
+                        ['uri' => $uri, 'method' => $method], ['name' => $name, 'controller' => $action]
+                    );
+                }
             }
         }
 

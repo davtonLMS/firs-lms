@@ -28,20 +28,10 @@ class HrRoute
             $response->header('Expires', ' 0 ');
 
             if($role == 'hr') {
-//                $response = $next($request);
-//                $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
-//                $response->header('Pragma', 'no-cache');
-//                $response->header('Expires', ' 0 ');
-
                 return $response;
             } else {
-//                $currentRoute = $request->route()->uri(); // gets current route URI like 'hr/staff/add'
                 $company = $request->tenant;
-
-                $name = $request->route()->getName();
-                $action = $request->route()->getActionName();
-
-                $name = Str::after($name, 'tenant.');
+                $name = Str::after($request->route()->getName(), 'tenant.');
 
                 $hasAccess = \DB::table('access_user')
                     ->where('user_id', $user->id)
@@ -50,9 +40,7 @@ class HrRoute
                     ->exists();
 
                 if (!$hasAccess) {
-//                    return response()->json(['message' => 'Unauthorized access to route'], 403);
                     session(['error'=>'Access to page denied!']);
-//                    return redirect('/logout?access=deny');
                     return redirect()->back()->with('error', 'Access to page denied!');
                 }
 
