@@ -23,8 +23,8 @@ jobs:
             echo "Deploying application ..."
 
             # Enter maintenance mode
-            (php artisan down --message="The app is being (quickly!) updated. Please try again in a minute."
-  ) || true
+            php artisan down --message="The app is being (quickly!) updated. Please try again in a minute."
+
 
             git fetch origin sandbox
             git reset --hard origin/sandbox
