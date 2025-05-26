@@ -31,7 +31,7 @@ class RouteSeeder extends Seeder
         }
 
 // Output or inspect route names
-        dd($allRouteNames);
+//        dd($allRouteNames);
 
         foreach ($allRouteNames as $name) {
 //            $uri = $route->uri();
