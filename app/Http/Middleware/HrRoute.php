@@ -24,6 +24,7 @@ class HrRoute
 //            dd($role);
 
             $response = $next($request);
+            dd($response);
 
             $response->header('Cache-Control', 'no-cache, no-store, must-revalidate');
             $response->header('Pragma', 'no-cache');
