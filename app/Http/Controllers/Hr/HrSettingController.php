@@ -237,7 +237,7 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['access'] = Route::where('name','!=', '')->get();
+            $this->data['access'] = Route::where('name','!=', '')->where('name','!=','hr.Dashboard')->get();
 
             return view('hr.setting.hr_admins_add')->with($this->data);
         } catch (\Exception $e) {
@@ -295,10 +295,14 @@ class HrSettingController extends Controller
 
             $access_ids = $request->input('access_id');
 
+            $access_user = new Access_user();
+            $access_user->user_id = $user->id;
+            $access_user->route_name = 'hr.Dashboard';
+            $access_user->company_id = $company->id;
+            $access_user->save();
             foreach ($access_ids as $aci) {
                 $access_user = new Access_user();
                 $access_user->user_id = $user->id;
-//                $access_user->route_id = $aci;
                 $access_user->route_name = $aci;
                 $access_user->company_id = $company->id;
                 $access_user->save();
