@@ -42,5 +42,7 @@ class CompanyRolesAuth
 //        }
 
         // none authorized request
+
+        return $next($request);
     }
 }
