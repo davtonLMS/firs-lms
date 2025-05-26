@@ -9,11 +9,41 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-    - name: Deploy to Sandbox
-      uses: appleboy/ssh-action@master
-      with:
-        host: ${{ secrets.SANDBOX_HOST }}
-        USERNAME: ${{ secrets.USERNAME }}
-        PORT: ${{ secrets.PORT }}
-        KEY: ${{ secrets.SSHKEY }}
-        script: 'cd /var/www/sandbox && chmod +x server_deploy.sh && ./server_deploy.sh'
+      - name: Deploy to Sandbox
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SANDBOX_HOST }}
+          USERNAME: ${{ secrets.USERNAME }}
+          PORT: ${{ secrets.PORT }}
+          KEY: ${{ secrets.SSHKEY }}
+          script: |
+            cd /var/www/sandbox
+            set -e
+
+            echo "Deploying application ..."
+
+            # Enter maintenance mode
+            (php artisan down --render 'The app is being (quickly!) updated. Please try again in a minute.') || true
+
+            git fetch origin sandbox
+            git reset --hard origin/sandbox
+
+            php artisan migrate --force
+            php artisan db:seed --force
+
+            php artisan storage:link
+            php artisan queue:restart
+
+            # Set permissions
+            chmod 777 -R bootstrap/cache
+            chmod 777 -R storage/logs
+            chmod 777 -R storage/public
+            chmod 777 -R public/images
+            chmod 777 -R public/upload
+            chmod -R gu+w storage
+            chmod -R guo+w storage
+
+            php artisan optimize
+            php artisan up
+
+            echo "Application deployed!"
