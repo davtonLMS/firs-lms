@@ -161,322 +161,325 @@
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                                 <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
                                 <a class="dropdown-item font-12" href="#" onclick="startFCM()">Allow notification</a>
-                                <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
-                            </div>
-                        </li>
+@if(Auth::user()->sub_admin == '1')
+ <a class="dropdown-item font-12" href="{{ url('hr/dashboard') }}" >Switch To Sub Admin</a>
+@endif
+ <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
+</div>
+</li>
 
-                    </ul>
-                </div>
+</ul>
+</div>
 
-            </nav>
-        </div>
-    </div>
+</nav>
+</div>
+</div>
 
-    <div class="wrapper">
+<div class="wrapper">
 
-        @include('layouts.staff_sidebar')
-        <!-- Sidebar  -->
+@include('layouts.staff_sidebar')
+<!-- Sidebar  -->
 
-        @yield('content')
-        <!-- Page Content  -->
+@yield('content')
+<!-- Page Content  -->
 
-    </div>
-
-
-    <!-- jQuery CDN - Slim version (=without AJAX) -->
-    <script src="{{ asset('hr/js/jquery.min.js') }}"></script>
-    <script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}"></script>
-    <!-- Popper.JS -->
-    {{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
-    <!-- Bootstrap JS -->
-    <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
-
-    {{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
-    {{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
-    <script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
-    <script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
-    <script src="{{ asset('hr/js/utility.js') }}"></script>
-
-    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
-    <!-- Include Popper.js (required for Tippy.js) -->
-    <script src="https://unpkg.com/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-
-    <!-- Include Tippy.js CSS and JS -->
-    <link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
-    <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
-    <script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"></script>
-    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script>
-        // Set up the worker path — required for PDF.js to work properly
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-    </script>
-
-    @include('layouts.dynamic')
-
-    @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
-    <script type="text/javascript">
-        let userName = "Welcome {{Auth::user()->firstname}}"
-        Swal.fire({
-            title: userName,
-            html: 'Please change your password before continuing',
-            // icon: 'error'
-        }).then(function() {
-            window.location = "{{ url('/sf/changepassword') }}";
-        });
-    </script>
-    @endif
-
-    <script>
-        function initTheme() {
-            const darkThemeSelected =
-                localStorage.getItem('darkTheme') !== null &&
-                localStorage.getItem('darkTheme') === 'dark';
-            darkTheme.checked = darkThemeSelected;
-            darkThemeSelected ? document.body.setAttribute('data-theme', 'dark') :
-                document.body.removeAttribute('data-theme');
-        }
-
-        function resetTheme() {
-
-            if (darkTheme.checked) {
-                document.body.setAttribute('data-theme', 'dark');
-                localStorage.setItem('darkTheme', 'dark');
-            } else {
-                document.body.removeAttribute('data-theme');
-                localStorage.removeItem('darkTheme');
-            }
-        }
-    </script>
-
-    <script>
-        const darkTheme = document.getElementById('themeSwitch');
-        // this is here so we can get the body dark mode before the page displays
-        // otherwise the page will be white for a second... 
-        initTheme();
-
-        window.addEventListener('load', () => {
-            if (darkTheme) {
-                initTheme();
-                darkTheme.addEventListener('change', () => {
-                    resetTheme();
-                });
-            }
-        });
-    </script>
-
-    <script>
-        $(document).ready(function() {
-            $(".view").attr('disabled', 'disabled');
-            $('#edit').on('click', function() {
-                $("input").removeAttr('disabled');
-                $('#edit').hide();
-                $('#submit').show();
-            });
-            $('#edit-company').on('hidden.bs.modal', function(event) {
-                $(".view").attr('disabled', 'disabled');
-                $('#edit').show();
-                $('#submit').hide();
-            });
+</div>
 
 
-            // here 
-            function DisplayLibraryFromUrl(fileUrl, previewSelector) {
-                const preview = document.querySelector(previewSelector);
+<!-- jQuery CDN - Slim version (=without AJAX) -->
+<script src="{{ asset('hr/js/jquery.min.js') }}"></script>
+<script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}"></script>
+<!-- Popper.JS -->
+{{--<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" ></script>--}}
+<!-- Bootstrap JS -->
+<script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 
-                if (!fileUrl || !preview) {
-                    console.error("Missing file URL or selectors.");
-                    return;
-                }
+{{--<script src="{{ asset('staff/js/chart.js/dist/Chart.min.js') }}"></script>--}}
+{{--<script src="{{ asset('staff/js/utility.js') }}"></script>--}}
+<script type="text/javascript" src="{{ asset('hr/js/jquery.dataTables.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.select.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/dataTables.bootstrap4.min.js') }}"></script>
+<script type="text/javascript" src="{{ asset('hr/js/bootstrap-datepicker.js') }}"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.flash.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.html5.min.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/buttons/1.6.2/js/buttons.print.min.js"></script>
+<script src="{{ asset('hr/js/utility.js') }}"></script>
 
-                // Reset content
-                preview.innerHTML = '';
+<script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js'></script>
+<!-- Include Popper.js (required for Tippy.js) -->
+<script src="https://unpkg.com/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
 
+<!-- Include Tippy.js CSS and JS -->
+<link rel="stylesheet" href="https://unpkg.com/tippy.js@6.3.7/dist/tippy.css" />
+<script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.min.js"></script>
+<script src="https://unpkg.com/tippy.js@6.3.7/dist/tippy-bundle.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"></script>
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script>
+// Set up the worker path — required for PDF.js to work properly
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+</script>
 
-                const ext = fileUrl.split('.').pop().toLowerCase();
+@include('layouts.dynamic')
 
-                if (ext === 'docx') {
-                    fetch(fileUrl)
-                        .then(response => response.arrayBuffer())
-                        .then(arrayBuffer => mammoth.convertToHtml({
-                            arrayBuffer
-                        }))
-                        .then(result => {
-                            preview.innerHTML = result.value;
-                        })
-                        .catch(err => {
-                            preview.innerHTML = `<p class="text-danger">Error reading Word file</p>`;
-                            console.error(err);
-                        });
+@if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+<script type="text/javascript">
+let userName = "Welcome {{Auth::user()->firstname}}"
+Swal.fire({
+title: userName,
+html: 'Please change your password before continuing',
+// icon: 'error'
+}).then(function() {
+window.location = "{{ url('/sf/changepassword') }}";
+});
+</script>
+@endif
 
-                } else if (ext === 'pdf') {
-                    // fetch(fileUrl)
-                    //     .then(response => response.arrayBuffer())
-                    //     .then(arrayBuffer => {
-                    //         const typedarray = new Uint8Array(arrayBuffer);
-                    //         return pdfjsLib.getDocument(typedarray).promise;
-                    //     })
-                    //     .then(pdf => {
-                    //         const totalPages = pdf.numPages;
+<script>
+function initTheme() {
+const darkThemeSelected =
+localStorage.getItem('darkTheme') !== null &&
+localStorage.getItem('darkTheme') === 'dark';
+darkTheme.checked = darkThemeSelected;
+darkThemeSelected ? document.body.setAttribute('data-theme', 'dark') :
+document.body.removeAttribute('data-theme');
+}
 
-                    //         const renderPages = (pageNum = 1) => {
-                    //             pdf.getPage(pageNum).then(page => {
-                    //                 const viewport = page.getViewport({
-                    //                     scale: 1.5
-                    //                 });
-                    //                 const canvas = document.createElement("canvas");
-                    //                 const context = canvas.getContext("2d");
-                    //                 canvas.height = viewport.height;
-                    //                 canvas.width = viewport.width;
+function resetTheme() {
 
-                    //                 page.render({
-                    //                     canvasContext: context,
-                    //                     viewport
-                    //                 }).promise.then(() => {
-                    //                     preview.appendChild(canvas);
-                    //                     if (pageNum < totalPages) {
-                    //                         renderPages(pageNum + 1);
-                    //                     }
-                    //                 });
-                    //             });
-                    //         };
+if (darkTheme.checked) {
+document.body.setAttribute('data-theme', 'dark');
+localStorage.setItem('darkTheme', 'dark');
+} else {
+document.body.removeAttribute('data-theme');
+localStorage.removeItem('darkTheme');
+}
+}
+</script>
 
-                    //         renderPages();
-                    //     })
-                    //     .catch(err => {
-                    //         preview.innerHTML = `<p class="text-danger">Error reading PDF file</p>`;
-                    //         console.error(err);
-                    //     });
-                    preview.innerHTML = `
-                            <embed 
-                                src="${fileUrl}#toolbar=0" 
-                                type="application/pdf" 
-                                height="700" 
-                                style="width: 100%; background: url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
-                        `;
-                } else {
-                    preview.innerHTML = `<p class="text-warning">Unsupported file format</p>`;
-                }
-            }
+<script>
+const darkTheme = document.getElementById('themeSwitch');
+// this is here so we can get the body dark mode before the page displays
+// otherwise the page will be white for a second...
+initTheme();
 
-            const $resourceDiv = $('#contentDivResources');
-            if ($resourceDiv.length) {
-                console.log("resourceDiv exits");
-                const resourcePath = $resourceDiv.data('resources');
+window.addEventListener('load', () => {
+if (darkTheme) {
+initTheme();
+darkTheme.addEventListener('change', () => {
+resetTheme();
+});
+}
+});
+</script>
 
-                if (resourcePath) {
-                    console.log("Loading resource:", resourcePath);
-                    DisplayLibraryFromUrl(`/${resourcePath}`, '#contentDivResources')
-                }
-
-            } else {
-                console.log("It doesn't exist");
-            }
-
-
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
-            var table = $('#leaders').DataTable({
-                initComplete: function() {
-                    this.api().columns('.select-filter').every(function() {
-                        var column = this;
-                        var colTitle = this.header().innerHTML
-                        var select = $('<div class="col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="' + colTitle + '" placeholder="' + colTitle + '"/></div>')
-                            .prependTo($('#filters-area'))
-                            .on('change', function() {
-                                var val = $.fn.dataTable.util.escapeRegex(
-                                    $(this).val()
-                                );
-
-                                column
-                                    .search(val ? '^' + val + '$' : '', true, false)
-                                    .draw();
-                            });
-
-                        column.data().unique().sort().each(function(d, j) {
-                            // select.append( '<option>'+d+'</option>' )
-                        });
-                    });
-                },
-                // processing: true,
-                // serverSide: true,
-                ajax: 'https://reqres.in/api/users',
-                columns: [{
-                        data: 'id'
-                    },
-                    {
-                        data: 'last_name'
-                    },
-                    {
-                        data: 'id',
-                        render: function(dataField) {
-                            return `<span class="px-3 py-1 text-white result--green">` + dataField + `0</span> `;
-                        }
-                    },
-                    {
-                        data: 'id',
-                        render: function(dataField) {
-                            return `
-                                                        <div class="py-1 px-1 text-white trophy--blue m-0">
-                                                            <img src="{{ asset('staff/img/cup.png') }}" class="img-fluid" />
-                                                            <span class="ml-2">` + dataField + `9</span>
-                                                        </div> `;
-                        }
-                    }
-                ]
-            });
-            $('#searchbox').on('keyup', function() {
-                table.search(this.value).draw();
-            });
+<script>
+$(document).ready(function() {
+$(".view").attr('disabled', 'disabled');
+$('#edit').on('click', function() {
+$("input").removeAttr('disabled');
+$('#edit').hide();
+$('#submit').show();
+});
+$('#edit-company').on('hidden.bs.modal', function(event) {
+$(".view").attr('disabled', 'disabled');
+$('#edit').show();
+$('#submit').hide();
+});
 
 
+// here
+function DisplayLibraryFromUrl(fileUrl, previewSelector) {
+const preview = document.querySelector(previewSelector);
 
-        });
-    </script>
+if (!fileUrl || !preview) {
+console.error("Missing file URL or selectors.");
+return;
+}
+
+// Reset content
+preview.innerHTML = '';
+
+
+const ext = fileUrl.split('.').pop().toLowerCase();
+
+if (ext === 'docx') {
+fetch(fileUrl)
+.then(response => response.arrayBuffer())
+.then(arrayBuffer => mammoth.convertToHtml({
+arrayBuffer
+}))
+.then(result => {
+preview.innerHTML = result.value;
+})
+.catch(err => {
+preview.innerHTML = `<p class="text-danger">Error reading Word file</p>`;
+console.error(err);
+});
+
+} else if (ext === 'pdf') {
+// fetch(fileUrl)
+//     .then(response => response.arrayBuffer())
+//     .then(arrayBuffer => {
+//         const typedarray = new Uint8Array(arrayBuffer);
+//         return pdfjsLib.getDocument(typedarray).promise;
+//     })
+//     .then(pdf => {
+//         const totalPages = pdf.numPages;
+
+//         const renderPages = (pageNum = 1) => {
+//             pdf.getPage(pageNum).then(page => {
+//                 const viewport = page.getViewport({
+//                     scale: 1.5
+//                 });
+//                 const canvas = document.createElement("canvas");
+//                 const context = canvas.getContext("2d");
+//                 canvas.height = viewport.height;
+//                 canvas.width = viewport.width;
+
+//                 page.render({
+//                     canvasContext: context,
+//                     viewport
+//                 }).promise.then(() => {
+//                     preview.appendChild(canvas);
+//                     if (pageNum < totalPages) {
+//                         renderPages(pageNum + 1);
+//                     }
+//                 });
+//             });
+//         };
+
+//         renderPages();
+//     })
+//     .catch(err => {
+//         preview.innerHTML = `<p class="text-danger">Error reading PDF file</p>`;
+//         console.error(err);
+//     });
+preview.innerHTML = `
+<embed
+ src="${fileUrl}#toolbar=0"
+ type="application/pdf"
+ height="700"
+ style="width: 100%; background: url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
+`;
+} else {
+preview.innerHTML = `<p class="text-warning">Unsupported file format</p>`;
+}
+}
+
+const $resourceDiv = $('#contentDivResources');
+if ($resourceDiv.length) {
+console.log("resourceDiv exits");
+const resourcePath = $resourceDiv.data('resources');
+
+if (resourcePath) {
+console.log("Loading resource:", resourcePath);
+DisplayLibraryFromUrl(`/${resourcePath}`, '#contentDivResources')
+}
+
+} else {
+console.log("It doesn't exist");
+}
+
+
+});
+</script>
+<script>
+$(document).ready(function() {
+var table = $('#leaders').DataTable({
+initComplete: function() {
+this.api().columns('.select-filter').every(function() {
+var column = this;
+var colTitle = this.header().innerHTML
+var select = $('<div class="col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="' + colTitle + '" placeholder="' + colTitle + '"/></div>')
+.prependTo($('#filters-area'))
+.on('change', function() {
+ var val = $.fn.dataTable.util.escapeRegex(
+     $(this).val()
+ );
+
+ column
+     .search(val ? '^' + val + '$' : '', true, false)
+     .draw();
+});
+
+column.data().unique().sort().each(function(d, j) {
+// select.append( '<option>'+d+'</option>' )
+});
+});
+},
+// processing: true,
+// serverSide: true,
+ajax: 'https://reqres.in/api/users',
+columns: [{
+data: 'id'
+},
+{
+data: 'last_name'
+},
+{
+data: 'id',
+render: function(dataField) {
+return `<span class="px-3 py-1 text-white result--green">` + dataField + `0</span> `;
+}
+},
+{
+data: 'id',
+render: function(dataField) {
+return `
+                         <div class="py-1 px-1 text-white trophy--blue m-0">
+                             <img src="{{ asset('staff/img/cup.png') }}" class="img-fluid" />
+                             <span class="ml-2">` + dataField + `9</span>
+                         </div> `;
+}
+}
+]
+});
+$('#searchbox').on('keyup', function() {
+table.search(this.value).draw();
+});
 
 
 
-    @if(isset($staff_course_page) && $staff_course_page == 'yes')
-    <script>
-        $(document).ready(function() {
-
-            $('.rateCourseModal').click(function() {
-                var url = $(this).attr("data-url");
-
-                $('#rateForm').get(0).setAttribute('action', url); //this works
-
-                $('#rateCourseModal').modal('show');
-            });
-
-        });
-    </script>
-    @endif
-
-
-    <!-- 3. AddChat JS -->
-    <!-- Modern browsers -->
-    {{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
-    {{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
+});
+</script>
 
 
 
+@if(isset($staff_course_page) && $staff_course_page == 'yes')
+<script>
+$(document).ready(function() {
 
-    {{--DISABLE 2023-05-22<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
-    @include('layouts.firebasepush')
-    {{--<script src="{{ asset('/firebase-messaging-sw.js') }}"></script>--}}
+$('.rateCourseModal').click(function() {
+var url = $(this).attr("data-url");
+
+$('#rateForm').get(0).setAttribute('action', url); //this works
+
+$('#rateCourseModal').modal('show');
+});
+
+});
+</script>
+@endif
+
+
+<!-- 3. AddChat JS -->
+<!-- Modern browsers -->
+{{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
+{{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
+
+
+
+
+{{--DISABLE 2023-05-22<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
+@include('layouts.firebasepush')
+{{--<script src="{{ asset('/firebase-messaging-sw.js') }}"></script>--}}
 </body>
 @include('layouts.notify')
 @include('layouts.trackerJS')

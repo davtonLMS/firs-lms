@@ -56,7 +56,6 @@ class SfDashboardController extends Controller
 
             $this->data['assigned_course'] = Course_user::where('user_id',$user_id)
                 ->where('course_assignment_type_id','!=',$self_enrolled_id)
-//                ->where('status_id','!=',Status::getId('inactive'))
                 ->where('status_id','!=',Status::getId('uncompleted'))
                 ->where('status_id','!=',Status::getId('completed'))
                 ->has('course')
@@ -90,7 +89,7 @@ class SfDashboardController extends Controller
 
 
 
-            $this->data['department_count'] = Department::where('company_id',$company->id)->count(); 
+            $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
             return view('staff.dashboard.staff_dashboard')->with($this->data);
         } catch (\Exception $e){
