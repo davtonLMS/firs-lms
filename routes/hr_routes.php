@@ -25,8 +25,8 @@ Route::any('hr/json/getstaff/{id}',  [HrStaffController::class, 'getJsonStaff'])
 //HR ROUTES
 Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(function () {
     Route::get('home',  [HrDashboardController::class, 'index'])->name('hr.Dashboard');
-    Route::get('hr',  [HrDashboardController::class, 'index'])->name('hr.Dashboard');
-    Route::get('hr/dashboard',  [HrDashboardController::class, 'index'])->name('hr.Dashboard');
+    Route::get('hr',  [HrDashboardController::class, 'index']);
+    Route::get('hr/dashboard',  [HrDashboardController::class, 'index']);
     Route::any('hr/staff',  [HrStaffController::class, 'index'])->name('hr.Staffs');
     Route::post('hr/staff/add', [HrStaffController::class, 'add'])->name('hr.AddStaff')->middleware('check_subscription');
     Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff'])->name('hr.EditStaff');
@@ -187,7 +187,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
 
     //REPORTS
     Route::any('hr/reports',  [HrReportController::class, 'index'])->name('hr.Reports');
-    Route::any('hr/report',  [HrReportController::class, 'index'])->name('hr.Reports');
+    Route::any('hr/report',  [HrReportController::class, 'index']);
     //COMMUNITY
 
     Route::any('hr/community/groups',  [CommunityController::class, 'groups'])->name('hr.CommunityGroup');
