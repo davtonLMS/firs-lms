@@ -23,13 +23,18 @@ jobs:
             echo "Deploying application ..."
 
             # Enter maintenance mode
-            (php artisan down --render 'The app is being (quickly!) updated. Please try again in a minute.') || true
+            (php artisan down --message="The app is being (quickly!) updated. Please try again in a minute."
+  ) || true
 
             git fetch origin sandbox
             git reset --hard origin/sandbox
 
+            # Install/update dependencies
+            composer install --no-interaction --prefer-dist --optimize-autoloader
+
             php artisan migrate --force
             php artisan db:seed --force
+
 
             php artisan storage:link
             php artisan queue:restart
