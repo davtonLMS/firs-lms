@@ -24,13 +24,18 @@ class RouteSeeder extends Seeder
             $name = $route->getName();
             $action = $route->getActionName();
 
-            dd($name);
+
+            $name = Str::after($name, 'tenant.');
 
             if (!$name || Str::startsWith($name, 'generated::')) {
                 continue;
             }
 
-            $name = Str::after($name, 'tenant.');
+            // Only include routes starting with 'hr.'
+            if (!Str::startsWith($name, 'hr.')) {
+                continue;
+            }
+
 
             // Optional: only include HR routes
             if (str_starts_with($uri, 'hr')) {

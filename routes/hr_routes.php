@@ -23,44 +23,46 @@ Route::any('hr/community',  [CommunityController::class, 'index']);
 Route::any('hr/json/getstaff/{id}',  [HrStaffController::class, 'getJsonStaff']);
 
 //HR ROUTES
-Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(function () {
-    Route::get('home',  [HrDashboardController::class, 'index'])->name('hr.Dashboard');
+Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
+    ->name('hr. ')
+    ->group(function () {
+    Route::get('home',  [HrDashboardController::class, 'index'])->name('Dashboard');
     Route::get('hr',  [HrDashboardController::class, 'index']);
     Route::get('hr/dashboard',  [HrDashboardController::class, 'index']);
-    Route::any('hr/staff',  [HrStaffController::class, 'index'])->name('hr.Staffs');
-    Route::post('hr/staff/add', [HrStaffController::class, 'add'])->name('hr.AddStaff')->middleware('check_subscription');
-    Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff'])->name('hr.EditStaff');
-    Route::post('hr/staff/delete', [HrStaffController::class, 'deleteStaffs'])->name('hr.DeleteStaff');
-    Route::get('hr/staff/disable/{id}', [HrStaffController::class, 'disableStaff'])->name('hr.DisableStaff');
-    Route::get('hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff'])->name('hr.EnableStaff');
+    Route::any('hr/staff',  [HrStaffController::class, 'index'])->name('Staffs');
+    Route::post('hr/staff/add', [HrStaffController::class, 'add'])->name('AddStaff')->middleware('check_subscription');
+    Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff'])->name('EditStaff');
+    Route::post('hr/staff/delete', [HrStaffController::class, 'deleteStaffs'])->name('DeleteStaff');
+    Route::get('hr/staff/disable/{id}', [HrStaffController::class, 'disableStaff'])->name('DisableStaff');
+    Route::get('hr/staff/enable/{id}', [HrStaffController::class, 'enableStaff'])->name('EnableStaff');
 
-    Route::post('hr/learninggroup/edit', [HrStaffController::class, 'editGroup'])->name('hr.EditGroup');
-    Route::get('hr/group/delete/{id}', [HrStaffController::class, 'deleteGroup'])->name('hr.DeleteGroup');
+    Route::post('hr/learninggroup/edit', [HrStaffController::class, 'editGroup'])->name('EditGroup');
+    Route::get('hr/group/delete/{id}', [HrStaffController::class, 'deleteGroup'])->name('DeleteGroup');
 
 
-    Route::get('hr/group/disable/{id}', [HrStaffController::class, 'disableGroup'])->name('hr.DisableGroup');
-    Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup'])->name('hr.EnableGroup');
+    Route::get('hr/group/disable/{id}', [HrStaffController::class, 'disableGroup'])->name('DisableGroup');
+    Route::get('hr/group/enable/{id}', [HrStaffController::class, 'enableGroup'])->name('EnableGroup');
 
-    Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload'])->name('hr.UploadBatch');
-    Route::post('hr/group/uploadbatch', [HrStaffController::class, 'uploadLearningGroupBatch'])->name('hr.UploadlearningGroupBatch');
-    Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport'])->name('hr.GroupReport');
-    Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff'])->name('hr.GroupStaffs');
+    Route::post('hr/staff/uploadbatch', [HrStaffController::class, 'upload'])->name('UploadBatch');
+    Route::post('hr/group/uploadbatch', [HrStaffController::class, 'uploadLearningGroupBatch'])->name('UploadlearningGroupBatch');
+    Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport'])->name('GroupReport');
+    Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff'])->name('GroupStaffs');
 
     //DEPARTMENT
-    Route::get('hr/department',  [HrStaffController::class, 'department'])->name('hr.ListDepartment');
-    Route::post('hr/department/save',  [HrStaffController::class, 'saveDepartment'])->name('hr.AddDepartment')->middleware('check_subscription');
-    Route::post('hr/department/edit',  [HrStaffController::class, 'editDepartment'])->name('hr.EditDepartment')->middleware('check_subscription');
-    Route::any('hr/department/staff/{id}',  [HrStaffController::class, 'departmentStaff'])->name('hr.DepartmentStaffs');
-    Route::any('hr/department/removestaff/{id}',  [HrStaffController::class, 'removeDepartmentStaff'])->name('hr.DepartmentRemoveStaff');
-    Route::any('hr/department/delete/{id}',  [HrStaffController::class, 'deleteDepartment'])->name('hr.DeleteDepartment');
+    Route::get('hr/department',  [HrStaffController::class, 'department'])->name('ListDepartment');
+    Route::post('hr/department/save',  [HrStaffController::class, 'saveDepartment'])->name('AddDepartment')->middleware('check_subscription');
+    Route::post('hr/department/edit',  [HrStaffController::class, 'editDepartment'])->name('EditDepartment')->middleware('check_subscription');
+    Route::any('hr/department/staff/{id}',  [HrStaffController::class, 'departmentStaff'])->name('DepartmentStaffs');
+    Route::any('hr/department/removestaff/{id}',  [HrStaffController::class, 'removeDepartmentStaff'])->name('DepartmentRemoveStaff');
+    Route::any('hr/department/delete/{id}',  [HrStaffController::class, 'deleteDepartment'])->name('DeleteDepartment');
 
     //SUBSIDIARY
-    Route::get('hr/subsidiary',  [HrSubsidiaryController::class, 'subsidiary'])->name('hr.ListSubsidiary');
-    Route::post('hr/subsidiary/save',  [HrSubsidiaryController::class, 'saveSubsidiary'])->name('hr.SaveSubsidiary');
-    Route::post('hr/subsidiary/edit',  [HrSubsidiaryController::class, 'editSubsidiary'])->name('hr.EditSubsidiary')->middleware('check_subscription');
-    Route::any('hr/subsidiary/staff/{id}',  [HrSubsidiaryController::class, 'subsidiaryStaff'])->name('hr.SubsidiaryStaff');
-    Route::any('hr/subsidiary/removestaff/{id}',  [HrSubsidiaryController::class, 'removeSubsidiaryStaff'])->name('hr.RemoveSubsidiaryStaff');
-    Route::any('hr/subsidiary/delete/{id}',  [HrSubsidiaryController::class, 'deleteSubsidiary'])->name('hr.DeleteSubsidiary');
+    Route::get('hr/subsidiary',  [HrSubsidiaryController::class, 'subsidiary'])->name('ListSubsidiary');
+    Route::post('hr/subsidiary/save',  [HrSubsidiaryController::class, 'saveSubsidiary'])->name('SaveSubsidiary');
+    Route::post('hr/subsidiary/edit',  [HrSubsidiaryController::class, 'editSubsidiary'])->name('EditSubsidiary')->middleware('check_subscription');
+    Route::any('hr/subsidiary/staff/{id}',  [HrSubsidiaryController::class, 'subsidiaryStaff'])->name('SubsidiaryStaff');
+    Route::any('hr/subsidiary/removestaff/{id}',  [HrSubsidiaryController::class, 'removeSubsidiaryStaff'])->name('RemoveSubsidiaryStaff');
+    Route::any('hr/subsidiary/delete/{id}',  [HrSubsidiaryController::class, 'deleteSubsidiary'])->name('DeleteSubsidiary');
 
     //Division
     Route::get('hr/division',  [HrDivisionController::class, 'division']);
@@ -186,12 +188,12 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
 
     //REPORTS
-    Route::any('hr/reports',  [HrReportController::class, 'index'])->name('hr.Reports');
+    Route::any('hr/reports',  [HrReportController::class, 'index'])->name('Reports');
     Route::any('hr/report',  [HrReportController::class, 'index']);
     //COMMUNITY
 
-    Route::any('hr/community/groups',  [CommunityController::class, 'groups'])->name('hr.CommunityGroup');
-    Route::post('hr/communitygroup/edit',   [CommunityController::class, 'editGroup'])->name('hr.EditCommunityGroup');
+    Route::any('hr/community/groups',  [CommunityController::class, 'groups'])->name('CommunityGroup');
+    Route::post('hr/communitygroup/edit',   [CommunityController::class, 'editGroup'])->name('EditCommunityGroup');
 
 
 
@@ -208,41 +210,41 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::any('hr/access/assignroute/{id}',  [HrAccessController::class, 'assignRoute']);
     Route::post('hr/access/add',  [HrAccessController::class, 'addAccess']);
 
-    Route::get('hr/development',  [HrSettingController::class, 'development'])->name('hr.development');
-    Route::post('hr/development',  [HrSettingController::class, 'developmentSave'])->name('hr.developmentSave');
-    Route::get('hr/billing',  [HrSettingController::class, 'billing'])->name('hr.billing');
-    Route::post('hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling'])->name('hr.getPlanBilling');
-    Route::get('hr/billing/cards',  [HrSettingController::class, 'cards'])->name('hr.cards');
-    Route::any('hr/emailnotification', [HrSettingController::class, 'emailnotification'])->name('hr.emailnotification');
-    Route::any('hr/setting',  [HrSettingController::class, 'setting'])->name('hr.setting');
-    Route::any('hr/company/adsetting',  [HrSettingController::class, 'adSetting'])->name('hr.adSetting');
-    Route::any('hr/company/open-library',  [HrSettingController::class, 'openLibrary'])->name('hr.openLibrary');
-    Route::get('hr/company/profile',  [HrSettingController::class, 'companyProfileView'])->name('hr.companyProfileView');
-    Route::post('hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->name('hr.companyProfileSave')->middleware('check_subscription');
-    Route::get('hr/changepassword',  [HrSettingController::class, 'changePasswordView'])->name('hr.changePasswordView');
-    Route::post('hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->name('hr.changePasswordSave')->middleware('check_subscription');
-    Route::get('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView'])->name('hr.customizeDashboardView');
-    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->name('hr.customizeDashboardSave');
-    Route::get('hr/workflow',  [HrCourseController::class, 'hrWorkflow'])->name('hr.hrWorkflow');
+    Route::get('hr/development',  [HrSettingController::class, 'development'])->name('development');
+    Route::post('hr/development',  [HrSettingController::class, 'developmentSave'])->name('developmentSave');
+    Route::get('hr/billing',  [HrSettingController::class, 'billing'])->name('billing');
+    Route::post('hr/billing/getplan',  [HrSettingController::class, 'getPlanBilling'])->name('getPlanBilling');
+    Route::get('hr/billing/cards',  [HrSettingController::class, 'cards'])->name('cards');
+    Route::any('hr/emailnotification', [HrSettingController::class, 'emailnotification'])->name('emailnotification');
+    Route::any('hr/setting',  [HrSettingController::class, 'setting'])->name('setting');
+    Route::any('hr/company/adsetting',  [HrSettingController::class, 'adSetting'])->name('adSetting');
+    Route::any('hr/company/open-library',  [HrSettingController::class, 'openLibrary'])->name('openLibrary');
+    Route::get('hr/company/profile',  [HrSettingController::class, 'companyProfileView'])->name('companyProfileView');
+    Route::post('hr/company/profile',  [HrSettingController::class, 'companyProfileSave'])->name('companyProfileSave')->middleware('check_subscription');
+    Route::get('hr/changepassword',  [HrSettingController::class, 'changePasswordView'])->name('changePasswordView');
+    Route::post('hr/changepassword',  [HrSettingController::class, 'changePasswordSave'])->name('changePasswordSave')->middleware('check_subscription');
+    Route::get('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardView'])->name('customizeDashboardView');
+    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->name('customizeDashboardSave');
+    Route::get('hr/workflow',  [HrCourseController::class, 'hrWorkflow'])->name('hrWorkflow');
     //    Route::post('hr/dashboard/customize',  [HrSettingController::class, 'customizeDashboardSave'])->middleware('check_subscription');
-    Route::post('hr/uploadopen-library',  [HrSettingController::class, 'uploadOpenLibrary'])->name('hr.uploadOpenLibrary');
-    Route::post('hr/editopen-library',  [HrSettingController::class, 'editOpenLibrary'])->name('hr.editOpenLibrary');
-    Route::get('hr/deleteopen-library/{any}', [HrSettingController::class, 'DeleteOpenLibrary'])->name('hr.DeleteOpenLibrary');
+    Route::post('hr/uploadopen-library',  [HrSettingController::class, 'uploadOpenLibrary'])->name('uploadOpenLibrary');
+    Route::post('hr/editopen-library',  [HrSettingController::class, 'editOpenLibrary'])->name('editOpenLibrary');
+    Route::get('hr/deleteopen-library/{any}', [HrSettingController::class, 'DeleteOpenLibrary'])->name('DeleteOpenLibrary');
     //WEBINAR
-    Route::get('hr/webinar', [HrWebinarController::class, 'index'])->name('hr.Webinars');
-    Route::get('hr/webinar/invitees/{any}', [HrWebinarController::class, 'invitees'])->name('hr.WebinarInvites');
-    Route::get('hr/webinar/registrants/{any}', [HrWebinarController::class, 'registrants'])->name('hr.WebinarRegistrants');
+    Route::get('hr/webinar', [HrWebinarController::class, 'index'])->name('Webinars');
+    Route::get('hr/webinar/invitees/{any}', [HrWebinarController::class, 'invitees'])->name('WebinarInvites');
+    Route::get('hr/webinar/registrants/{any}', [HrWebinarController::class, 'registrants'])->name('WebinarRegistrants');
 
-    Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class, 'attendees'])->name('hr.WebinarAttendees');
-    Route::get('hr/webinar/delete/{any}', [HrWebinarController::class, 'DeleteWebinar'])->name('hr.DeleteWebinar');
+    Route::get('hr/webinar/attendees/{any}', [HrWebinarController::class, 'attendees'])->name('WebinarAttendees');
+    Route::get('hr/webinar/delete/{any}', [HrWebinarController::class, 'DeleteWebinar'])->name('DeleteWebinar');
 
-    Route::any('hr/webinar/export/{any}',  [HrWebinarController::class, 'WebinarExport'])->name('hr.ExportWebinar');
+    Route::any('hr/webinar/export/{any}',  [HrWebinarController::class, 'WebinarExport'])->name('ExportWebinar');
 
-    Route::any('hr/getconsent',  [HrWebinarController::class, 'getconsent'])->name('hr.GetConsent');
-    Route::post('hr/webinar/add',  [HrWebinarController::class, 'add'])->name('hr.AddWebinar');
-    Route::post('hr/webinar/edit',  [HrWebinarController::class, 'edit'])->name('hr.EditWebinar');
+    Route::any('hr/getconsent',  [HrWebinarController::class, 'getconsent'])->name('GetConsent');
+    Route::post('hr/webinar/add',  [HrWebinarController::class, 'add'])->name('AddWebinar');
+    Route::post('hr/webinar/edit',  [HrWebinarController::class, 'edit'])->name('EditWebinar');
 
-    Route::post('hr/webinar/invitees/{any}', [HrWebinarController::class, 'AddInvitees'])->name('hr.AddWebinarInvite');
+    Route::post('hr/webinar/invitees/{any}', [HrWebinarController::class, 'AddInvitees'])->name('AddWebinarInvite');
 });
 
 
