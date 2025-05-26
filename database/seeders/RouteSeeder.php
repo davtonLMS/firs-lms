@@ -21,10 +21,11 @@ class RouteSeeder extends Seeder
         foreach (Route::getRoutes() as $route) {
             $name = $route->getName();
             if ($name !== null && trim($name) === 'tenant.hr.') {
-                dd('Found empty-suffix route:', $route->uri());
+                log($route);
+//                dd('Found empty-suffix route:', $route->uri());
             }
         }
-        
+
 
         foreach ($routes as $route) {
             $uri = $route->uri();
