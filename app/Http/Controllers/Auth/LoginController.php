@@ -192,8 +192,6 @@ class LoginController extends Controller
                 // Optionally: Check email domain or existence
 
                 return redirect()->route('login.zoho');
-
-//                $login = $this->ldapLogin($request->input('email'), $request->input('password'));
             }
 //            } else {
 //                $emailExist = User::where('email',$request->input('email'))->first();
