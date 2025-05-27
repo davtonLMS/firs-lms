@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
+use App\Models\CompanyZoho;
 use App\Models\Role;
 use Illuminate\Http\Request;
 
@@ -15,9 +16,22 @@ use Illuminate\Support\Facades\Auth;
 
 class ZohoController extends Controller
 {
-    public function redirectToZoho()
+    public function redirectToZoho(Request $request)
     {
-        return Socialite::driver('zoho')->redirect();
+//        return Socialite::driver('zoho')->redirect();
+
+        $company_id = $request->query('company_id'); // returns "external"
+
+        $company = Company::where('id',$company_id)->first();
+        $companyZoho = CompanyZoho::where('company_id',$company_id)->first();
+
+        return Socialite::driver('zoho')
+            ->with([
+                'client_id' => $companyZoho->client_id,
+                'client_secret' => $companyZoho->client_secret,
+                'redirect' => $company->custom_domain.'/login/zoho/callback',
+            ])
+            ->redirect();
     }
 
     public function handleZohoCallback()

@@ -193,7 +193,7 @@ class LoginController extends Controller
 
             if($company->login == "zoho") {
                 session(['zoho_login_email' => $request->email]);
-                return redirect()->route('login.zoho');
+                return redirect()->route('login.zoho', ['company_id' => $company->id]);
             }
 
         } else {
