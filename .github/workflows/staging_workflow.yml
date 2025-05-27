@@ -39,15 +39,13 @@ jobs:
             php artisan queue:restart
 
             # Set permissions
-            WEB_USER=www-data
-            sudo chown -R $WEB_USER:$WEB_USER storage bootstrap/cache
-
-            find storage -type d -exec chmod 755 {} \;
-            find storage -type f -exec chmod 644 {} \;
-            find bootstrap/cache -type d -exec chmod 755 {} \;
-            find bootstrap/cache -type f -exec chmod 644 {} \;
-
-            chmod -R ug+w storage bootstrap/cache
+            chmod 777 -R bootstrap/cache
+            chmod 777 -R storage/logs
+            chmod 777 -R storage/public
+            chmod 777 -R public/images
+            chmod 777 -R public/upload
+            chmod -R gu+w storage
+            chmod -R guo+w storage
 
             php artisan optimize
             php artisan up

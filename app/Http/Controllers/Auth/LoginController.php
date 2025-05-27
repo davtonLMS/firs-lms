@@ -172,9 +172,7 @@ class LoginController extends Controller
         $login = false;
 
         if(is_object($company)){
-            if($company->login == "ad"){
-                $login = $this->ldapLogin($request->input('email'), $request->input('password'));
-            } else {
+            if($company->login == ""){
                 $emailExist = User::where('email',$request->input('email'))->first();
                 if(!is_object($emailExist)){
                     $this->guard()->logout();
@@ -183,6 +181,29 @@ class LoginController extends Controller
                 }
                 $login = $this->attemptLogin($request);
             }
+
+            if($company->login == "ad") {
+                $login = $this->ldapLogin($request->input('email'), $request->input('password'));
+            }
+            if($company->login == "zoho") {
+                // Optional: Save to session for later use
+                session(['zoho_login_email' => $request->email]);
+
+                // Optionally: Check email domain or existence
+
+                return redirect()->route('login.zoho');
+
+//                $login = $this->ldapLogin($request->input('email'), $request->input('password'));
+            }
+//            } else {
+//                $emailExist = User::where('email',$request->input('email'))->first();
+//                if(!is_object($emailExist)){
+//                    $this->guard()->logout();
+//                    $request->session()->invalidate();
+//                    return redirect('login')->with('error','account does not exist!');
+//                }
+//                $login = $this->attemptLogin($request);
+//            }
         } else {
             $emailExist = User::where('email',$request->input('email'))->first();
             if(!is_object($emailExist)){
@@ -199,12 +220,6 @@ class LoginController extends Controller
             $user = User::find(Auth::id());
         }
 
-
-
-//        $login = $this->attemptLogin($request);
-//        if($login) {
-//            $user = User::find(Auth::id());
-//        }
 
 
         if($login) {

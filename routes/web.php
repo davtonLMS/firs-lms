@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\Auth\ZohoController;
 use App\Http\Controllers\CaptchaServiceController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
@@ -78,6 +79,9 @@ Route::get('password/reset/{token}', [ResetPasswordController::class, 'showReset
 Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
 Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);
+
+Route::get('/login/zoho', [ZohoController::class, 'redirectToZoho']);
+Route::get('/login/zoho/callback', [ZohoController::class, 'handleZohoCallback']);
 
 
 
