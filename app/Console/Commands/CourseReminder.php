@@ -19,6 +19,7 @@ use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CourseReminder extends Command
 {
@@ -65,7 +66,8 @@ class CourseReminder extends Command
             ->has('company')
             ->has('user')
             ->get();
-        
+            Log::info('Pending course users:', ['count' => $pending->count()]);
+
         if (is_object($pending)) {
             foreach ($pending as $item) {
                 $duration = $item->duration;
@@ -83,11 +85,15 @@ class CourseReminder extends Command
         
                 $halfway = $start->copy()->addDays($start->diffInDays($end) / 2)->startOfDay();
                 $dayBeforeEnd = $end->copy()->subDay()->startOfDay();
-        
+
+         
                 // Check if today is either halfway or 1 day before end
                 if ($today->equalTo($halfway) || $today->equalTo($dayBeforeEnd)) {
+                    
                     $daysLeft = $today->diffInDays($end, false) . " day(s)";
-        
+            
+                
+                    Log::info('TODAY A COURSE REMINDER WAS SENT TO '.  $user->id .' HalfWay-'.$halfway . ' DayBeforEnd- ' . $dayBeforeEnd . ' Start day- ' . $start . ' End day- ' . $end . ' daysLeft- ' . $daysLeft . "\n");
                     $hr = User::where('company_id', $company->id)->where('role_id', Status::getId('hr'))->first();
                     $hrName = is_object($hr) ? $hr->firstname . ' ' . $hr->lastname : '';
         
