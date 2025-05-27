@@ -33,6 +33,8 @@ class ZohoController extends Controller
 
         $company = null;
 
+        dd($emailDomain);
+
         if($emailDomain == 'accionmfb'){
             $company = Company::where('slug',$emailDomain)->first();
         }
