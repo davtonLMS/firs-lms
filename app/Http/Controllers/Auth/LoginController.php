@@ -3,22 +3,14 @@
 namespace App\Http\Controllers\Auth;
 
 use Adldap\Laravel\Facades\Adldap;
-use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
-use App\Models\Role;
 use App\Models\User_company;
-use App\Providers\RouteServiceProvider;
-use App\ThirdParty\Goservice;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Config;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
 

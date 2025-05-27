@@ -39,21 +39,7 @@ class ZohoController extends Controller
         $company = Company::where('custom_domain', $host)->first();
         $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
 
-//        $zohoUser = Socialite::driver('zoho')
-//            ->with([
-//                'client_id' => $companyZoho->client_id,
-//                'client_secret' => $companyZoho->client_secret,
-//                'redirect_uri' => route('login.zoho.callback'),
-//            ])
-//            ->user();
-
-
-
         $code = $request->query('code');
-//        $companyId = session('zoho_company_id');
-
-//        $company = Company::findOrFail($companyId);
-//        $companyZoho = CompanyZoho::where('company_id', $companyId)->firstOrFail();
 
         // Step 1: Exchange code for access token
         $response = Http::asForm()->post('https://accounts.zoho.com/oauth/v2/token', [
