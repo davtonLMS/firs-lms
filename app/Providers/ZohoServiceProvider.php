@@ -2,10 +2,6 @@
 
 namespace App\Providers;
 
-//use SocialiteProviders\Manager\SocialiteWasCalled;
-//use App\Extensions\ZohoExtendSocialite;
-
-
 use Illuminate\Support\ServiceProvider;
 use SocialiteProviders\Manager\SocialiteWasCalled;
 use SocialiteProviders\Zoho\ZohoExtendSocialite;

@@ -194,7 +194,7 @@ return [
         Adldap\Laravel\AdldapAuthServiceProvider::class,
         Aacotroneo\Saml2\Saml2ServiceProvider::class,
         Mews\Captcha\CaptchaServiceProvider::class,
-        App\Providers\ZohoServiceProvider::class,
+//        App\Providers\ZohoServiceProvider::class,
 
 
         /*
