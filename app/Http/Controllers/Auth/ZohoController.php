@@ -31,9 +31,10 @@ class ZohoController extends Controller
 
         $emailDomain = ucfirst($parts[0]);
 
+        $company = null;
 
         if($emailDomain == 'accionmfb'){
-            $company = Company::where('slug',$emailDomain)->get();
+            $company = Company::where('slug',$emailDomain)->first();
         }
 
         $localUser = User::updateOrCreate(
@@ -48,14 +49,6 @@ class ZohoController extends Controller
         Auth::login($localUser);
 
         return redirect('/sf/dashboard');
-    }
-
-    public function getCompanyNameFromEmail($email) {
-        $domain = substr(strrchr($email, "@"), 1); // "example.com"
-        $parts = explode('.', $domain);
-
-        // Return the main domain part (e.g., "example" from "example.com")
-        return ucfirst($parts[0]);
     }
 }
 
