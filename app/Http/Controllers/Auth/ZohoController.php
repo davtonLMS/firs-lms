@@ -81,7 +81,7 @@ class ZohoController extends Controller
         $zohoUser = $userResponse->json();
 
         $localUser = User::updateOrCreate(
-            ['zoho_id' => $zohoUser->ZUID], // this is the zuid
+            ['zoho_id' => $zohoUser['ZUID']], // this is the zuid
             [
                 'firstname' => $zohoUser['First_Name'],
                 'role_id' => Role::getId('staff'),
