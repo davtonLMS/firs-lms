@@ -9,6 +9,7 @@ use App\Models\Role;
 use Illuminate\Http\Request;
 
 
+use Illuminate\Support\Facades\Http;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers;
 use App\User;
@@ -35,18 +36,55 @@ class ZohoController extends Controller
     {
 
         $host = $request->getHost();
-
-        dd($host);
         $company = Company::where('custom_domain', $host)->first();
         $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
 
-        $zohoUser = Socialite::driver('zoho')
-            ->with([
-                'client_id' => $companyZoho->client_id,
-                'client_secret' => $companyZoho->client_secret,
-                'redirect_uri' => route('login.zoho.callback'),
-            ])
-            ->user();
+//        $zohoUser = Socialite::driver('zoho')
+//            ->with([
+//                'client_id' => $companyZoho->client_id,
+//                'client_secret' => $companyZoho->client_secret,
+//                'redirect_uri' => route('login.zoho.callback'),
+//            ])
+//            ->user();
+
+
+
+        $code = $request->query('code');
+//        $companyId = session('zoho_company_id');
+
+//        $company = Company::findOrFail($companyId);
+//        $companyZoho = CompanyZoho::where('company_id', $companyId)->firstOrFail();
+
+        // Step 1: Exchange code for access token
+        $response = Http::asForm()->post('https://accounts.zoho.com/oauth/v2/token', [
+            'grant_type'    => 'authorization_code',
+            'client_id'     => $companyZoho->client_id,
+            'client_secret' => $companyZoho->client_secret,
+            'redirect_uri'  => route('login.zoho.callback'),
+            'code'          => $code,
+        ]);
+
+        if (!$response->ok()) {
+            return response()->json(['error' => 'Failed to get access token', 'details' => $response->json()], 400);
+        }
+
+        $accessToken = $response['access_token'];
+
+        // Step 2: Use access token to fetch user info
+        $userResponse = Http::withToken($accessToken)
+            ->get('https://accounts.zoho.com/oauth/user/info');
+
+        if (!$userResponse->ok()) {
+            return response()->json(['error' => 'Failed to get user info', 'details' => $userResponse->json()], 400);
+        }
+
+        $zohoUser = $userResponse->json();
+
+
+
+
+
+
 
 
         $localUser = User::updateOrCreate(
@@ -61,9 +99,9 @@ class ZohoController extends Controller
 
         Auth::login($localUser);
 
-        $domain = 'https://'.$company->custom_domain.'/sf/dashboard';
+//        $domain = 'https://'.$company->custom_domain.'/sf/dashboard';
 
-        return redirect($domain);
+        return redirect('/sf/dashboard');
     }
 }
 
