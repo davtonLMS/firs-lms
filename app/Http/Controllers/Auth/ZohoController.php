@@ -51,17 +51,6 @@ class ZohoController extends Controller
             ])
             ->user();
 
-        //get email identifier
-//        $domain = substr(strrchr($zohoUser->email, "@"), 1); // "example.com"
-//        $parts = explode('.', $domain);
-//
-//        $emailDomain = ucfirst($parts[0]);
-//
-//        $company = null;
-//
-//        if(strtolower($emailDomain) == 'accionmfb'){
-//            $company = Company::where('slug',$emailDomain)->first();
-//        }
 
         $localUser = User::updateOrCreate(
             ['zoho_id' => $zohoUser->id], // this is the zuid
@@ -75,7 +64,9 @@ class ZohoController extends Controller
 
         Auth::login($localUser);
 
-        return redirect('/sf/dashboard');
+        $domain = 'https://'.$company->custom_domain.'/sf/dashboard';
+
+        return redirect($domain);
     }
 }
 
