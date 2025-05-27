@@ -13,8 +13,8 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
         '667aeda72477189d0494fecd327c3641' => __DIR__ . '/..' . '/symfony/var-dumper/Resources/functions/dump.php',
         '320cde22f66dd4f5d3fd621d3e88b98f' => __DIR__ . '/..' . '/symfony/polyfill-ctype/bootstrap.php',
-        '662a729f963d39afe703c9d9b7ab4a8c' => __DIR__ . '/..' . '/symfony/polyfill-php83/bootstrap.php',
         '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
+        '662a729f963d39afe703c9d9b7ab4a8c' => __DIR__ . '/..' . '/symfony/polyfill-php83/bootstrap.php',
         'a4a119a56e50fbb293281d9a48007e0e' => __DIR__ . '/..' . '/symfony/polyfill-php80/bootstrap.php',
         'f598d06aa772fa33d905e87be6398fb1' => __DIR__ . '/..' . '/symfony/polyfill-intl-idn/bootstrap.php',
         '8825ede83f2f289127722d4e842cf7e8' => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme/bootstrap.php',
@@ -100,6 +100,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
             'Spatie\\Ignition\\' => 16,
             'Spatie\\FlareClient\\' => 19,
             'Spatie\\Backtrace\\' => 17,
+            'SocialiteProviders\\Zoho\\' => 24,
             'SocialiteProviders\\Manager\\' => 27,
         ),
         'R' => 
@@ -390,6 +391,10 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'Spatie\\Backtrace\\' => 
         array (
             0 => __DIR__ . '/..' . '/spatie/backtrace/src',
+        ),
+        'SocialiteProviders\\Zoho\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/socialiteproviders/zoho',
         ),
         'SocialiteProviders\\Manager\\' => 
         array (
@@ -923,6 +928,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Console\\Kernel' => __DIR__ . '/../..' . '/app/Console/Kernel.php',
         'App\\Exceptions\\Handler' => __DIR__ . '/../..' . '/app/Exceptions/Handler.php',
         'App\\Exceptions\\PageException' => __DIR__ . '/../..' . '/app/Exceptions/PageException.php',
+        'App\\Extensions\\ZohoExtendSocialite' => __DIR__ . '/../..' . '/app/Extensions/ZohoExtendSocialite.php',
         'App\\Helpers\\AccessControl' => __DIR__ . '/../..' . '/app/Helpers/AccessControl.php',
         'App\\Http\\Controllers\\Admin\\AdminAccessController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/AdminAccessController.php',
         'App\\Http\\Controllers\\Admin\\CategoryController' => __DIR__ . '/../..' . '/app/Http/Controllers/Admin/CategoryController.php',
@@ -950,6 +956,7 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Http\\Controllers\\Auth\\ResetPasswordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ResetPasswordController.php',
         'App\\Http\\Controllers\\Auth\\SAML2LoginController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/SAML2LoginController.php',
         'App\\Http\\Controllers\\Auth\\VerificationController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/VerificationController.php',
+        'App\\Http\\Controllers\\Auth\\ZohoController' => __DIR__ . '/../..' . '/app/Http/Controllers/Auth/ZohoController.php',
         'App\\Http\\Controllers\\CaptchaServiceController' => __DIR__ . '/../..' . '/app/Http/Controllers/CaptchaServiceController.php',
         'App\\Http\\Controllers\\ChatController' => __DIR__ . '/../..' . '/app/Http/Controllers/ChatController.php',
         'App\\Http\\Controllers\\CommunityController' => __DIR__ . '/../..' . '/app/Http/Controllers/CommunityController.php',
@@ -1152,7 +1159,9 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'App\\Providers\\EventServiceProvider' => __DIR__ . '/../..' . '/app/Providers/EventServiceProvider.php',
         'App\\Providers\\RouteServiceProvider' => __DIR__ . '/../..' . '/app/Providers/RouteServiceProvider.php',
         'App\\Providers\\SAML2ServiceProvider' => __DIR__ . '/../..' . '/app/Providers/SAML2ServiceProvider.php',
+        'App\\Providers\\ZohoServiceProvider' => __DIR__ . '/../..' . '/app/Providers/ZohoServiceProvider.php',
         'App\\Rules\\Captcha' => __DIR__ . '/../..' . '/app/Rules/Captcha.php',
+        'App\\Services\\ZohoProvider' => __DIR__ . '/../..' . '/app/Services/ZohoProvider.php',
         'App\\ThirdParty\\Goservice' => __DIR__ . '/../..' . '/app/ThirdParty/Goservice.php',
         'App\\ThirdParty\\Microsoft' => __DIR__ . '/../..' . '/app/ThirdParty/Microsoft.php',
         'App\\ThirdParty\\Paystack' => __DIR__ . '/../..' . '/app/ThirdParty/Paystack.php',
@@ -14615,6 +14624,8 @@ class ComposerStaticInitebf195afbfc24fbc4c80d6bddf379061
         'SocialiteProviders\\Manager\\OAuth2\\User' => __DIR__ . '/..' . '/socialiteproviders/manager/src/OAuth2/User.php',
         'SocialiteProviders\\Manager\\ServiceProvider' => __DIR__ . '/..' . '/socialiteproviders/manager/src/ServiceProvider.php',
         'SocialiteProviders\\Manager\\SocialiteWasCalled' => __DIR__ . '/..' . '/socialiteproviders/manager/src/SocialiteWasCalled.php',
+        'SocialiteProviders\\Zoho\\Provider' => __DIR__ . '/..' . '/socialiteproviders/zoho/Provider.php',
+        'SocialiteProviders\\Zoho\\ZohoExtendSocialite' => __DIR__ . '/..' . '/socialiteproviders/zoho/ZohoExtendSocialite.php',
         'Spatie\\Backtrace\\Arguments\\ArgumentReducers' => __DIR__ . '/..' . '/spatie/backtrace/src/Arguments/ArgumentReducers.php',
         'Spatie\\Backtrace\\Arguments\\ProvidedArgument' => __DIR__ . '/..' . '/spatie/backtrace/src/Arguments/ProvidedArgument.php',
         'Spatie\\Backtrace\\Arguments\\ReduceArgumentPayloadAction' => __DIR__ . '/..' . '/spatie/backtrace/src/Arguments/ReduceArgumentPayloadAction.php',
