@@ -16,6 +16,7 @@ class RolesAuth
      */
     public function handle($request, Closure $next)
     {
+
         if(is_object(Auth::user()->role)){
             if(Auth::user()->role->slug =='super-admin')
             {

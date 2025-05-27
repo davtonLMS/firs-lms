@@ -29,9 +29,9 @@ class AppServiceProvider extends ServiceProvider
     {
 //        URL::forceScheme('https');
 
-        if (app()->environment('production')) {
-            URL::forceScheme('https');
-        }
+//        if (app()->environment('production')) {
+//            URL::forceScheme('https');
+//        }
 
         Validator::extend('single_word', function ($attribute, $value, $parameters, $validator) {
             return is_string($value) && ! preg_match('/\s/u', $value);

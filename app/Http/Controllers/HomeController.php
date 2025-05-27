@@ -33,21 +33,13 @@ class HomeController extends Controller
     {
         $user = Auth::user();
 
+
         $company = Company::find($user->company_id);
 
         if(is_object($user->role)){
             $role = $user->role;
 
-            $url = 'https://' . config('app.domain');
-
-            if ($request->getHost() == "lms.fcmb.com"){
-                if($role->slug == 'staff'){
-                    $url = 'https://' . $request->getHost() . '/sf/dashboard';
-                } elseif ($role->slug == 'hr'){
-                    $url = 'https://' . $request->getHost() . '/hr/dashboard';
-                }
-                return Redirect::to($url);
-            }
+            $url = 'http://' . config('app.domain');
 
             if($role->slug == 'staff'){
                 $url = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/dashboard';

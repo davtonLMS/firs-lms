@@ -4,20 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
-use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Course;
-use App\Models\Emailcontent;
-use App\Models\Invoice;
-use App\Models\Mail;
-use App\Models\Plan;
 use App\Models\Role;
-use App\Models\Status;
-use App\Models\Subscription;
 use App\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\URL;
 
 class HomeController extends Controller
 {
@@ -42,6 +33,7 @@ class HomeController extends Controller
     {
         try
         {
+
             // Get the current URL without the query string...
             $this->data['company_count'] = Company::count();
             $this->data['courses_count'] = Course::count();

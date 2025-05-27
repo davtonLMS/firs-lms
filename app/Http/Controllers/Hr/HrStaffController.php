@@ -88,6 +88,7 @@ class HrStaffController extends Controller
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
             $this->data['departments'] = $this->data['department'] = Department::where('company_id', $company->id)->orderBy('name', 'asc')->get();
+            $this->data['divisions'] = $this->data['division'] = Division::where('company_id', $company->id)->orderBy('name', 'asc')->get();
             $this->data['staff_tab'] = false;
             $this->data['group_tab'] = false;
             $active_tab = session()->pull('active_tab');
@@ -108,7 +109,6 @@ class HrStaffController extends Controller
             } else {
                 $this->data['staff_tab'] = true;
             }
-
 
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
@@ -133,7 +133,7 @@ class HrStaffController extends Controller
 
             if (isset($_GET['s'])) {
                 $searchTerm = $_GET['s'];
-                $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+                $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')"); 
             }
 
             $this->data['staffs'] = $staffs->paginate(30);
@@ -176,7 +176,7 @@ class HrStaffController extends Controller
                     $group->save();
 
                     if ($group) {
-                        session(['active_tab' => 'group']);
+                        session(['active_tab' => 'group']); 
                         return redirect('hr/staff')->with('success', 'Learning Group Created!');
                     }
                 } else {
@@ -201,6 +201,8 @@ class HrStaffController extends Controller
                 'lastname' => 'required',
                 'gender_id' => 'required',
                 'department_id' => 'required',
+                'division_id' => 'required',
+                'job_title' => 'required',
             ]);
             if ($validator->fails()) {
 
@@ -221,6 +223,8 @@ class HrStaffController extends Controller
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
             $active_status_id = Status::getId('active');
+            $division_id = $request->input('division_id') ?? '';
+            $job_title = $request->input('job_title') ?? '';
 
             //check if email exists in database
             $user_exist = User::where('email', $email)->first();
@@ -255,6 +259,8 @@ class HrStaffController extends Controller
                 $user->email_verified_at = date('Y-m-d');
                 $user->status_id = $active_status_id;
                 $user->password = Hash::make($password);
+                $user->division_id = $division_id;
+                $user->job_title = $job_title;
                 $user->save();
 
 
@@ -346,6 +352,8 @@ class HrStaffController extends Controller
             $staff_id = $request->input('staff_id') ?? '';
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
+            $division_id = $request->input('division_id') ?? '';
+            $job_title = $request->input('job_title') ?? '';
 
             $phone_exist = User::where('phone', $staff_phone)->where('id', '!=', $user->id)->first();
 
@@ -361,6 +369,8 @@ class HrStaffController extends Controller
             $user->phone = $staff_phone;
             $user->staffid = $staff_id;
             $user->stafflevel = $staff_level;
+            $user->division_id = $division_id;
+            $user->job_title = $job_title;
             $user->save();
 
             if ($changeEmail == true) {
@@ -409,11 +419,7 @@ class HrStaffController extends Controller
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {
 
-                    if ($request->getHost() == "lms.fcmb.com") {
-                        $url = 'https://lms.fcmb.com';
-                    } else {
-                        $url = 'https://' . $company->domain . '.' . config('app.domain');
-                    }
+                    $url = 'http://' . $company->domain . '.' . config('app.domain');
 
                     $uploadStaff = new UploadStaff();
                     $path = $request->file('excel')->store('');
@@ -422,12 +428,6 @@ class HrStaffController extends Controller
                     $uploadStaff->company_id = $company->id;
                     $uploadStaff->url = $url;
                     $uploadStaff->save();
-                    //
-                    //                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
-
-
-
-
 
                     $gender_male = Gender::where('name', 'Male')->first();
                     $gender_female = Gender::where('name', 'Female')->first();
@@ -437,13 +437,27 @@ class HrStaffController extends Controller
                     $today = date('Y-m-d');
                     $mail_template = Emailcontent::getContent('welcome-staff');
 
+                    //to save excel in my local
+                    // $rows = Excel::toArray(new ExcelImport(), $request->file('excel'));
+
+                    //to save excel in prod
                     $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
+
+
                     if (is_array($rows[0])) {
                         $i = 0;
                         $m = 0;
+                        // Get the header row (assuming it's the first row)
+                        $header = $rows[0][0];
+                        $lastColumnHeader = isset($header[9]) ? strtolower(trim($header[9])) : '';
+
+                        // dd($header, $lastColumnHeader);
                         foreach ($rows[0] as $item) {
                             # code...
                             if ($i > 0) {
+
+                                $subsidiaryName = '';
+                                $jobTitle = '';
 
                                 $firstname = isset($item[0]) ? $item[0] : '';
                                 $lastname = isset($item[1]) ? $item[1] : '';
@@ -455,6 +469,14 @@ class HrStaffController extends Controller
                                 $departmentName = isset($item[7]) ? $item[7] : '';
                                 $divisionName = isset($item[8]) ? $item[8] : '';
                                 $subsidiaryName = isset($item[9]) ? $item[9] : '';
+
+                                // if ($lastColumnHeader === 'subsidiary') {
+                                //     $subsidiaryName = isset($item[9]) ? $item[9] : '';
+                                //     // Process subsidiary as needed...
+                                // } else {
+                                //     $jobTitle = isset($item[9]) ? $item[9] : '';
+                                //     // Process job title as needed...
+                                // }
 
                                 $departmentSlug = Str::slug($departmentName);
 
@@ -514,7 +536,7 @@ class HrStaffController extends Controller
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
-                                        $password = uniqid();
+                                        $password = 'dav@2345nju';
                                         $user = new User();
                                         $user->company_id = $company->id;
                                         $user->subsidiary_id = $subsidiary->id ?? 0;
@@ -530,6 +552,7 @@ class HrStaffController extends Controller
                                         $user->role_id = $staff_role_id;
                                         $user->email_verified_at = $today;
                                         $user->status_id = $active_status_id;
+                                        $user->job_title = $jobTitle ?? null;
                                         $user->password = Hash::make($password);
                                         $user->save();
 
@@ -557,7 +580,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-                                        SendEmail::dispatch($mail);
+                                        //                                        SendEmail::dispatch($mail);
 
                                         $m++;
                                     }
@@ -571,7 +594,7 @@ class HrStaffController extends Controller
 
             return redirect('hr/staff')->with('success', 'Excel uploaded for processing!');
         } catch (\Exception $e) {
-            throw new PageException($e);
+            throw new PageException($e); 
         }
     }
 
@@ -611,7 +634,7 @@ class HrStaffController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['department_page'] = 'yes';
-            $this->data['pagename'] = 'department';
+            $this->data['pagename'] = 'department'; 
 
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
@@ -625,9 +648,18 @@ class HrStaffController extends Controller
                 $this->data['department'] = Department::where('company_id', $company->id)
                     ->orderBy('id', 'desc')
                     ->paginate($this->page_count);
+            } 
+
+            if (isset($_GET['s'])) {
+                $searchTerm = $_GET['s'];
+                $this->data['department'] = Department::where('company_id', $company->id)
+                    ->where(function ($query) use ($searchTerm) {
+                        $query->where('slug', 'LIKE', "%{$searchTerm}%")
+                              ->orWhere('name', 'LIKE', "%{$searchTerm}%");
+                    })
+                    ->orderBy('id', 'desc')
+                    ->paginate($this->page_count);
             }
-
-
 
             if (isset($_POST) && !empty($_POST)) {
 

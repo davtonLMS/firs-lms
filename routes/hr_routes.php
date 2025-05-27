@@ -81,6 +81,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::post('hr/approve-attendance',  [HrTrainingCalenderController::class, 'approveAttendance']);
     Route::post('hr/mark-attendance-tmc',  [HrTrainingCalenderController::class, 'Markattendance']);
     Route::post('hr/upload-training-calender',  [HrTrainingCalenderController::class, 'uploadCalender']);
+    Route::post('hr/edit-training-calender',  [HrTrainingCalenderController::class, 'EditCalender']);
     Route::post('hr/add-training-calender',  [HrTrainingCalenderController::class, 'addCalender']);
     Route::post('hr/edit-training',  [HrTrainingCalenderController::class, 'EditTraining']);
     Route::post('hr/add-staff-calender',  [HrTrainingCalenderController::class, 'addStaff']);

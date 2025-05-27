@@ -116,7 +116,8 @@
                                                 <th class="text-dark">Full Name</th>
                                                 <th class="text-dark">Email</th>
                                                 <th class="text-dark select-filter">Gender</th>
-                                                <th class="text-dark select-filter">Department</th>
+                                                <th class="text-dark select-filter">Job Title</th>
+                                                <th class="text-dark select-filter">Office</th>
                                                 <th class="text-dark">Registered On</th>
                                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                                             </tr>
@@ -133,6 +134,11 @@
                                                 <td class="text-dark ">
                                                     @if(is_object($sta->gender))
                                                     {{ $sta->gender->name }}
+                                                    @endif
+                                                </td>
+                                                <td class="text-dark ">
+                                                    @if(is_object($sta->subsidiary))
+                                                        {{ $sta->subsidiary->name }}
                                                     @endif
                                                 </td>
                                                 <td class="text-dark">
@@ -152,15 +158,19 @@
 
                                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                         <a class="dropdown-item font-12 editSingleStaff"
-                                                            data-fname="{{ $sta->firstname }}"
-                                                            data-lname="{{ $sta->lastname }}"
-                                                            data-email="{{ $sta->email }}"
-                                                            data-staff_id="{{ $sta->staffid }}"
-                                                            data-staff_level="{{ $sta->stafflevel }}"
-                                                            data-department_id="{{ $sta->department_id }}"
-                                                            data-gender_id="{{ $sta->gender_id }}"
-                                                            data-phone="{{ $sta->phone }}"
-                                                            data-id="{{ $sta->id }}">Edit Detail</a>
+
+                                                                data-fname="{{ $sta->firstname }}"
+                                                                data-lname="{{ $sta->lastname }}"
+                                                                data-email="{{ $sta->email }}"
+                                                                data-staff_id="{{ $sta->staffid }}"
+                                                                data-staff_level="{{ $sta->stafflevel }}"
+                                                                data-department_id="{{ $sta->department_id }}"
+                                                                data-division_id="{{ $sta->division_id }}"
+                                                                data-job_title="{{ $sta->job_title }}"
+                                                                data-gender_id="{{ $sta->gender_id }}"
+                                                                data-phone="{{ $sta->phone }}"
+                                                                data-id="{{ $sta->id }}"
+                                                        >Edit Detail</a>
 
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/report/'.$sta->id) }}">View report</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/course/'.$sta->id) }}">View Courses</a>
@@ -382,33 +392,31 @@
             </div>
         </div>
     </div>
-</div>
-<!-- Learning Group Modal End -->
+
+    <!-- Learning Group Modal End -->
 
 
-@if(345==3)
-<!-- Multiple staff upload Modal -->
-<div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Add Multiple Members of Staff</h6>
-                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">
-                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
-                    </span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
-                    @csrf
-                    <div class="text-center mt-3">
-                        <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid">
-                        <p class="font-13 text-dark mt-3">
-                            <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" download="download" class="text-green">Download</a> and Upload edited xlsx file here to upload staffs
-                        </p>
-                    </div>
-
+    @if(345==3)
+    <!-- Multiple staff upload Modal -->
+    <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document"> 
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Add Multiple Members of Staff</h6>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal"/>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
+                        @csrf
+                        <div class="text-center mt-3">
+                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >
+                            <p class="font-13 text-dark mt-3">
+                                <a href="{{ asset('template/firs_onnboarding_template.xlsx') }}" download="download" class="text-green">Download</a> and Upload edited xlsx file here to upload staffs</p>
+                        </div>
                     <div class="custom-file my-2">
                         <input type="file" name="excel" class="custom-file-input" id="customFile">
                         <div class="dummy-label">
@@ -434,39 +442,38 @@
             </div>
         </div>
     </div>
-</div>
-<!-- Multiple staff upload Modal End -->
-@endif
+    <!-- Multiple staff upload Modal End -->
+    @endif
 
-<!-- Multiple staff upload Modal -->
-<div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Add Multiple Member of Staff</h6>
-                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">
-                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
-                    </span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
-                    @csrf
-                    <div class="text-center mt-3">
-                        <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid">
-                        <p class="font-13 text-dark mt-3">
-                            <a href="{{ asset('template/davton_staff_onboard_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff
-                        </p>
-                    </div>
+    <!-- Multiple staff upload Modal -->
+    <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Add Multiple Member of Staff</h6>
+                    <button   class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">
+                            <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal"/>
+                        </span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('hr/staff/uploadbatch') }}" method="post" enctype="multipart/form-data">
+                        @csrf
+                        <div class="text-center mt-3">
+                            <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >  
+                            <p class="font-13 text-dark mt-3">
+                                <a href="{{ asset('template/firs_onnboarding_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff</p>
+                        </div>
 
-                    <div class="form-group row mt-4">
-                        <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
-                            <label for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
-                                Browse File (XLSX Only)
-                            </label>
-                            <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
-                            <span id="xlsx-chosen">No file chosen</span>
+                        <div class="form-group row mt-4">
+                            <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
+                                <label for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
+                                    Browse File (XLSX Only)
+                                </label>
+                                <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
+                                <span id="xlsx-chosen">No file chosen</span>
+                            </div>
                         </div>
                     </div>
 
@@ -506,12 +513,22 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group col-lg-4">
-                            <input type="text" required="required" name="staff_id" class="form-control rounded-0" placeholder="Staff ID">
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <input type="text" name="staff_phone" class="form-control rounded-0" placeholder="Staff Tel No.">
+                        <div class="form-row">
+                            <div class="form-group col-lg-4">
+                                <input type="text" required="required"  name="staff_id" class="form-control rounded-0" placeholder="Staff ID" >
+                            </div>
+                            <div class="form-group col-lg-4">
+                                <input type="text" name="staff_phone" class="form-control rounded-0" placeholder="Staff Tel No." >
+                            </div>
+                            <div class="form-group col-lg-4">
+                                <select type="text" class="custom-select dim" name="department_id">
+                                    <option>Office</option>
+                                    @foreach($department as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
                         </div>
                         <div class="form-group col-lg-4">
                             <select type="text" class="custom-select dim" name="department_id">
@@ -538,9 +555,24 @@
                         </div>
                     </div>
 
-                    <div class="row mt-5">
-                        <div class="col-lg-4 ml-auto mx-0">
-                            <button class="btn btn-success font-14 btn-block" type="submit">Add User</button>
+                        <div class="form-row">
+                            <div class="form-group col-lg-6">
+                                <input type="text" name="job_title" class="form-control rounded-0" placeholder="Job Title " >
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <select type="text" class="custom-select dim">
+                                    <option>Group</option>
+                                    @foreach($division as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row mt-5">
+                            <div class="col-lg-4 ml-auto mx-0">
+                                <button class="btn btn-success font-14 btn-block" type="submit">Add User</button>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -576,9 +608,21 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="form-group col-lg-4">
-                            <input type="text" id="ess_sid" name="staff_id" class="form-control " placeholder="Staff ID">
+                        <div class="form-row">
+                            <div class="form-group col-lg-4">
+                                <input type="text" id="ess_sid" name="staff_id"   class="form-control " placeholder="Staff ID" >
+                            </div>
+                            <div class="form-group col-lg-4">
+                                <input type="text" id="ess_phone" name="staff_phone"  class="form-control " placeholder="Staff Tel No." >
+                            </div>
+                            <div class="form-group col-lg-4">
+                                <select name="department_id" type="text" id="ess_did" class="custom-select">
+                                    <option>Staff Department</option>
+                                    @foreach($department as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                         <div class="form-group col-lg-4">
                             <input type="text" id="ess_phone" name="staff_phone" class="form-control " placeholder="Staff Tel No.">
@@ -606,12 +650,24 @@
                                 @endforeach
                             </select>
                         </div>
-                    </div>
+                        <div class="form-row">
+                            <div class="form-group col-lg-6">
+                                <input type="text" name="job_title" class="form-control rounded-0" placeholder="Job Title " id="ess_jtitle">
+                            </div>
+                            <div class="form-group col-lg-6">
+                                <select type="text" class="custom-select dim" name="division_id" id="ess_dvid">
+                                    <option>Group</option>
+                                    @foreach($division as $dep)
+                                        <option value="{{ $dep->id }}">{{ $dep->name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
 
-                    <div class="row mt-5">
-                        {{-- </div>--}}
-                        <div class="col-lg-4 ml-auto mx-0" id="submit">
-                            <button type="submit" class="btn btn-success font-14 btn-block">Save</button>
+                        <div class="row mt-5">
+                            <div class="col-lg-4 ml-auto mx-0" id="submit">
+                                <button type="submit" class="btn btn-success font-14 btn-block">Save</button>
+                            </div>
                         </div>
                     </div>
                 </form>

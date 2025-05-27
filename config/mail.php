@@ -48,13 +48,21 @@ return [
 
         'smtp' => [
             'transport' => 'smtp',
-            'host' => env('MAIL_HOST', 'smtp.sendgrid.net'),
-            'port' => env('MAIL_PORT', 587),
+            'host' => env('MAIL_HOST', '10.2.0.147'),
+            'port' => env('MAIL_PORT', 25),
             'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('MAIL_USERNAME','apikey'),
-            'password' => env('MAIL_PASSWORD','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'),
+            'username' => env('MAIL_USERNAME','lms'),
+            'password' => env('MAIL_PASSWORD','password1'),
             'timeout' => null,
             'auth_mode' => null,
+            'verify_peer' => false,
+        ],
+        'stream' => [
+            'ssl' => [
+                'verify_peer' => false,
+                'verify_peer_name' => false,
+                'allow_self_signed' => true,
+            ],
         ],
 
         'ses' => [
@@ -97,7 +105,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'noreply@davtonlms.com'),
-        'name' => env('MAIL_FROM_NAME', 'Davton LMS'),
+        'name' => env('MAIL_FROM_NAME', 'FIRS LMS'),
     ],
 
     /*
