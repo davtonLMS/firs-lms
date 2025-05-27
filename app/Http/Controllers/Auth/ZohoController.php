@@ -18,18 +18,17 @@ class ZohoController extends Controller
 {
     public function redirectToZoho(Request $request)
     {
-//        return Socialite::driver('zoho')->redirect();
 
         $company_id = $request->query('company_id'); // returns "external"
 
-        $company = Company::where('id',$company_id)->first();
+//        $company = Company::where('id',$company_id)->first();
         $companyZoho = CompanyZoho::where('company_id',$company_id)->first();
 
         return Socialite::driver('zoho')
             ->with([
                 'client_id' => $companyZoho->client_id,
                 'client_secret' => $companyZoho->client_secret,
-                'redirect' => 'https://'.$company->custom_domain.'/login/zoho/callback',
+                'redirect' => 'https://davtonlms.com/login/zoho/callback',
             ])
             ->redirect();
     }
@@ -40,7 +39,7 @@ class ZohoController extends Controller
         $host = $request->getHost();
         $company = Company::where('custom_domain', $host)->first();
 
-        $company = Company::where('id',$company->id)->first();
+//        $company = Company::where('id',$company->id)->first();
         $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
 
 
@@ -48,7 +47,7 @@ class ZohoController extends Controller
             ->with([
                 'client_id' => $companyZoho->client_id,
                 'client_secret' => $companyZoho->client_secret,
-                'redirect' => 'https://'.$company->custom_domain.'/login/zoho/callback',
+                'redirect' => 'https://davtonlms.com/login/zoho/callback',
             ])
             ->user();
 
