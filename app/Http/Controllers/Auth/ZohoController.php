@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Role;
 use Illuminate\Http\Request;
 
 
@@ -22,17 +23,17 @@ class ZohoController extends Controller
     {
         $zohoUser = Socialite::driver('zoho')->user();
 
-        dd($zohoUser);
-
-        // Lookup or create user
-        $user = User::firstOrCreate(
-            ['email' => $zohoUser->getEmail()],
-            ['name' => $zohoUser->getName()]
+        $localUser = User::updateOrCreate(
+            ['zoho_id' => $zohoUser->id], // this is the zuid
+            [
+                'firstname' => $zohoUser->name,
+                'role_id' =>Role::getId('staff'),
+                'email' => $zohoUser->email]
         );
 
-        Auth::login($user);
+        Auth::login($localUser);
 
-        return redirect('/dashboard');
+        return redirect('/sf/dashboard');
     }
 }
 
