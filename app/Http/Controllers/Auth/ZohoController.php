@@ -28,7 +28,7 @@ class ZohoController extends Controller
             ->with([
                 'client_id' => $companyZoho->client_id,
                 'client_secret' => $companyZoho->client_secret,
-                'redirect' => 'https://davtonlms.com/login/zoho/callback',
+                'redirect' => route('login.zoho.callback'),
             ])
             ->redirect();
     }
@@ -41,13 +41,13 @@ class ZohoController extends Controller
 
 //        $company = Company::where('id',$company->id)->first();
         $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
-
+        //$domain='https://davtonlms.com/login/zoho/callback'
 
         $zohoUser = Socialite::driver('zoho')
             ->with([
                 'client_id' => $companyZoho->client_id,
                 'client_secret' => $companyZoho->client_secret,
-                'redirect' => 'https://davtonlms.com/login/zoho/callback',
+                'redirect' => route('login.zoho.callback'),
             ])
             ->user();
 
