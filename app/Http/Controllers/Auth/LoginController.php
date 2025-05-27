@@ -168,7 +168,6 @@ class LoginController extends Controller
         $subDomain = explode('.', $host)[0];
         $company = Company::where('domain', $subDomain)->first();
         if(!is_object($company)){
-            dd($host);
             $company = Company::where('custom_domain', $host)->first();
         }
 
