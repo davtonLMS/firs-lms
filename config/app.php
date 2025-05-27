@@ -194,19 +194,16 @@ return [
         Adldap\Laravel\AdldapAuthServiceProvider::class,
         Aacotroneo\Saml2\Saml2ServiceProvider::class,
         Mews\Captcha\CaptchaServiceProvider::class,
-//        App\Providers\ZohoServiceProvider::class,
 
 
         /*
          * Package Service Providers...
          */
-
         /*
          * Application Service Providers...
          */
         App\Providers\AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
-        // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\SAML2ServiceProvider::class,
