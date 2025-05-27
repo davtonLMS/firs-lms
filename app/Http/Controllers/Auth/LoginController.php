@@ -167,11 +167,16 @@ class LoginController extends Controller
         $host = request()->getHost();
         $subDomain = explode('.', $host)[0];
         $company = Company::where('domain', $subDomain)->first();
+        if(!is_object($company)){
+            dd($host);
+            $company = Company::where('custom_domain', $host)->first();
+        }
 
 
         $login = false;
 
         if(is_object($company)){
+
             if($company->login == ""){
                 $emailExist = User::where('email',$request->input('email'))->first();
                 if(!is_object($emailExist)){
@@ -182,26 +187,16 @@ class LoginController extends Controller
                 $login = $this->attemptLogin($request);
             }
 
+
             if($company->login == "ad") {
                 $login = $this->ldapLogin($request->input('email'), $request->input('password'));
             }
+
             if($company->login == "zoho") {
-                // Optional: Save to session for later use
                 session(['zoho_login_email' => $request->email]);
-
-                // Optionally: Check email domain or existence
-
                 return redirect()->route('login.zoho');
             }
-//            } else {
-//                $emailExist = User::where('email',$request->input('email'))->first();
-//                if(!is_object($emailExist)){
-//                    $this->guard()->logout();
-//                    $request->session()->invalidate();
-//                    return redirect('login')->with('error','account does not exist!');
-//                }
-//                $login = $this->attemptLogin($request);
-//            }
+
         } else {
             $emailExist = User::where('email',$request->input('email'))->first();
             if(!is_object($emailExist)){
