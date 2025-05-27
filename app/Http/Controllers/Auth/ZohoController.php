@@ -29,7 +29,7 @@ class ZohoController extends Controller
             ->with([
                 'client_id' => $companyZoho->client_id,
                 'client_secret' => $companyZoho->client_secret,
-                'redirect' => $company->custom_domain.'/login/zoho/callback',
+                'redirect' => 'https://'.$company->custom_domain.'/login/zoho/callback',
             ])
             ->redirect();
     }
@@ -48,7 +48,7 @@ class ZohoController extends Controller
             ->with([
                 'client_id' => $companyZoho->client_id,
                 'client_secret' => $companyZoho->client_secret,
-                'redirect' => $company->custom_domain.'/login/zoho/callback',
+                'redirect' => 'https://'.$company->custom_domain.'/login/zoho/callback',
             ])
             ->user();
 
