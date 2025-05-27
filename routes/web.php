@@ -80,7 +80,7 @@ Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
 Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);
 
-Route::get('/login/zoho', [ZohoController::class, 'redirectToZoho']);
+Route::get('/login/zoho', [ZohoController::class, 'redirectToZoho'])->name('login.zoho');
 Route::get('/login/zoho/callback', [ZohoController::class, 'handleZohoCallback']);
 
 
