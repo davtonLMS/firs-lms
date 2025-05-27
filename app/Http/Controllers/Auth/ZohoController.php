@@ -34,21 +34,35 @@ class ZohoController extends Controller
             ->redirect();
     }
 
-    public function handleZohoCallback()
+    public function handleZohoCallback(Request $request)
     {
-        $zohoUser = Socialite::driver('zoho')->user();
+
+        $host = $request->getHost();
+        $company = Company::where('custom_domain', $host)->first();
+
+        $company = Company::where('id',$company->id)->first();
+        $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
+
+
+        $zohoUser = Socialite::driver('zoho')
+            ->with([
+                'client_id' => $companyZoho->client_id,
+                'client_secret' => $companyZoho->client_secret,
+                'redirect' => $company->custom_domain.'/login/zoho/callback',
+            ])
+            ->user();
 
         //get email identifier
-        $domain = substr(strrchr($zohoUser->email, "@"), 1); // "example.com"
-        $parts = explode('.', $domain);
-
-        $emailDomain = ucfirst($parts[0]);
-
-        $company = null;
-
-        if(strtolower($emailDomain) == 'accionmfb'){
-            $company = Company::where('slug',$emailDomain)->first();
-        }
+//        $domain = substr(strrchr($zohoUser->email, "@"), 1); // "example.com"
+//        $parts = explode('.', $domain);
+//
+//        $emailDomain = ucfirst($parts[0]);
+//
+//        $company = null;
+//
+//        if(strtolower($emailDomain) == 'accionmfb'){
+//            $company = Company::where('slug',$emailDomain)->first();
+//        }
 
         $localUser = User::updateOrCreate(
             ['zoho_id' => $zohoUser->id], // this is the zuid
