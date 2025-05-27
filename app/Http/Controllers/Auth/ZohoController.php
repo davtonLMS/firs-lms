@@ -35,6 +35,8 @@ class ZohoController extends Controller
     {
 
         $host = $request->getHost();
+
+        dd($host);
         $company = Company::where('custom_domain', $host)->first();
         $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
 
