@@ -41,6 +41,7 @@ class ZohoController extends Controller
             [
                 'firstname' => $zohoUser->name,
                 'role_id' =>Role::getId('staff'),
+                'phone' =>$zohoUser->id,
                 'company_id'=>$company->id,
                 'email' => $zohoUser->email]
         );
