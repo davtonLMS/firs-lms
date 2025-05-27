@@ -24,8 +24,7 @@ class ZohoController extends Controller
     {
         $zohoUser = Socialite::driver('zoho')->user();
 
-//        $emailDomain = getCompanyNameFromEmail($zohoUser->email);
-
+        //get email identifier
         $domain = substr(strrchr($zohoUser->email, "@"), 1); // "example.com"
         $parts = explode('.', $domain);
 
@@ -33,9 +32,7 @@ class ZohoController extends Controller
 
         $company = null;
 
-        dd($emailDomain);
-
-        if($emailDomain == 'accionmfb'){
+        if(strtolower($emailDomain) == 'accionmfb'){
             $company = Company::where('slug',$emailDomain)->first();
         }
 
