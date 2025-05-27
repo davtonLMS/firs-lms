@@ -83,11 +83,12 @@ class ZohoController extends Controller
         $localUser = User::updateOrCreate(
             ['zoho_id' => $zohoUser->ZUID], // this is the zuid
             [
-                'firstname' => $zohoUser->First_Name,
+                'firstname' => $zohoUser['First_Name'],
                 'role_id' => Role::getId('staff'),
-                'phone' => $zohoUser->ZUID,
+                'phone' => $zohoUser['ZUID'],
                 'company_id' => $company->id,
-                'email' => $zohoUser->Email]
+                'email' => $zohoUser['Email']
+            ]
         );
 
         Auth::login($localUser);
