@@ -202,7 +202,7 @@
 
 
     <script>
-        // $('#picker').dateTimePicker();
+    if ($('#startDateTimePicker').length) {
         $('#startDateTimePicker').dateTimePicker({
             dateFormat: "YYYY-MM-DD HH:mm",
             locale: 'en',
@@ -215,7 +215,9 @@
             title: "Select Date and Time",
             buttonTitle: "Select"
         });
+    }
 
+    if ($('#endDateTimePicker').length) {
         $('#endDateTimePicker').dateTimePicker({
             dateFormat: "YYYY-MM-DD HH:mm",
             locale: 'en',
@@ -228,7 +230,9 @@
             title: "Select Date and Time",
             buttonTitle: "Select"
         });
-    </script>
+    }
+</script>
+
 
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
