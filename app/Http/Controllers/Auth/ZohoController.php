@@ -80,26 +80,17 @@ class ZohoController extends Controller
 
         $zohoUser = $userResponse->json();
 
-
-
-
-dd($zohoUser);
-
-
-
         $localUser = User::updateOrCreate(
-            ['zoho_id' => $zohoUser->id], // this is the zuid
+            ['zoho_id' => $zohoUser->ZUID], // this is the zuid
             [
-                'firstname' => $zohoUser->name,
-                'role_id' =>Role::getId('staff'),
-                'phone' =>$zohoUser->id,
-                'company_id'=>$company->id,
-                'email' => $zohoUser->email]
+                'firstname' => $zohoUser->First_Name,
+                'role_id' => Role::getId('staff'),
+                'phone' => $zohoUser->ZUID,
+                'company_id' => $company->id,
+                'email' => $zohoUser->Email]
         );
 
         Auth::login($localUser);
-
-//        $domain = 'https://'.$company->custom_domain.'/sf/dashboard';
 
         return redirect('/sf/dashboard');
     }
