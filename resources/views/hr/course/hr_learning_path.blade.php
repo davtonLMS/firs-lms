@@ -121,39 +121,6 @@
         </div>
     </div>
 
-    <!-- Set Course Duration Modal -->
-    <div class="modal fade" id="duration" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Set Course Durationhhh</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="img/modal_cancel.svg" alt="close modal" /></span> </button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ url('hr/course/setduration') }}" method="post">
-                        @csrf
-                        <div class="form-row">
-                            <div class="form-group col-lg-6">
-                                <input type="hidden" id="cid" name="course_id">
-
-                                <div id="picker"> </div>
-                                <input type="hidden" id="result" value="">
-
-
-                                <input
-                                    oninput="javascript: if (this.value.length > this.maxLength) this.value = this.value.slice(0, this.maxLength);"
-                                    type="number" pattern="\d*" class="form-control font-14" name="duration" placeholder="Set Course Duration(Days)" maxlength="10" min="0">
-                            </div>
-                            <div class="form-group col-lg-6">
-                                <button id="departmentSubmit" class="btn btn-success btn-modal btn-block font-14" type="submit" style="height: 35px;">Set</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Set Course Duration Modal End -->
 
     <!-- Learning path Modal -->
     <div class="modal fade" id="path-Modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
@@ -287,37 +254,6 @@
     <!-- Category Modal End -->
 
     <!-- Assign Staff Modal -->
-    <div class="modal fade" id="assign_staff" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
-                    <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                </div>
-                <div class="modal-body">
-                    <form action="{{ url('hr/staff/course/assign/') }}" method="post">
-                        @csrf
-                        <div class="form-row">
-                            <div class="form-group col-lg-12">
-                                <select class="custom-select select2" name="user_id" style="width: 100%; height: 50px !important">
-                                    <option value="">Select Staff</option>
-                                    @foreach($all_staffs as $all)
-                                        <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-row" id="departmentModalItems"></div>
-                        <div class="row mt-5">
-                            <div class="col-lg-3 ml-auto mx-0">
-                                <button type="button" class="btn btn-success btn-block mt-5">Submit</button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
     <!-- Assign Staff Modal End -->
 
     <!--Notification Modal-->
