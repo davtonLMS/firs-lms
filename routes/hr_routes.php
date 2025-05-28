@@ -112,27 +112,28 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::post('hr/pushmsg/send',  [HrPushController::class, 'sendPush']);
 
 
-    Route::any('hr/courses',  [HrCourseController::class, 'index']);
-    Route::get('hr/course/add',  [HrCourseController::class, 'add']);
-    Route::any('hr/course/assignments/{id}',  [HrCourseController::class, 'assignments']);
-    Route::any('hr/course/assignment/staffs/{ref}',  [HrCourseController::class, 'assignmentStaff']);
-    Route::any('hr/course/setduration/{id}',  [HrCourseController::class, 'setDuration']);
-    Route::any('hr/learningpath/setduration/{id}',  [HrCourseController::class, 'LpsetDuration']);
-    Route::any('hr/course/seteditduration/{id}',  [HrCourseController::class, 'setEditDuration']);
-    Route::get('hr/course/requests',  [HrCourseController::class, 'courseRequests']);
+    Route::any('hr/learningpath',  [HrCourseController::class, 'learningpath'])->name('Learning Path');
+    Route::any('hr/courses',  [HrCourseController::class, 'index'])->name('Courses');
+    Route::get('hr/course/add',  [HrCourseController::class, 'add'])->name('Add Course');
+    Route::any('hr/course/assignments/{id}',  [HrCourseController::class, 'assignments'])->name('Course Assignments');
+    Route::any('hr/course/assignment/staffs/{ref}',  [HrCourseController::class, 'assignmentStaff'])->name('Course Assigned Staffs');
+    Route::any('hr/course/setduration/{id}',  [HrCourseController::class, 'setDuration'])->name('Set Course Duration');
+    Route::any('hr/learningpath/setduration/{id}',  [HrCourseController::class, 'LpsetDuration'])->name('Set Learning Path Duration');
+    Route::any('hr/course/seteditduration/{id}',  [HrCourseController::class, 'setEditDuration'])->name('Edit Course Duration');
+    Route::get('hr/course/requests',  [HrCourseController::class, 'courseRequests'])->name('Course Requests');
     //    Route::post('hr/course/setduration',  [HrCourseController::class, 'setDuration']);
-    Route::get('hr/course/addscorm',  [HrCourseController::class, 'addscormView']);
-    Route::post('hr/course/addscorm',  [HrCourseController::class, 'addscorm']);
-    Route::post('hr/course/save',  [HrCourseController::class, 'saveCourse']);
-    Route::any('hr/course/edit/{id}',  [HrCourseController::class, 'edit']);
-    Route::any('hr/course/changescormfile/{id}',  [HrCourseController::class, 'changeScormFile']);
-    Route::any('hr/course/detail/{id}',  [HrCourseController::class, 'detail']);
-    Route::any('course/preview/{id}',  [HrCourseController::class, 'preview']);
-    Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview']);
-    Route::any('hr/scormcourse/preview/{id}',  [HrCourseController::class, 'scormPreview']);
-    Route::get('hr/course/playscorm/{cid}/{slug}', [HrCourseController::class, 'takeScormCoursePreview']);
-    Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase']);
-    Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards']);
+    Route::get('hr/course/addscorm',  [HrCourseController::class, 'addscormView'])->name('Add Scorm View');
+    Route::post('hr/course/addscorm',  [HrCourseController::class, 'addscorm'])->name('Add Scorm');
+    Route::post('hr/course/save',  [HrCourseController::class, 'saveCourse'])->name('Save Course');
+    Route::any('hr/course/edit/{id}',  [HrCourseController::class, 'edit'])->name('Edit Course');
+    Route::any('hr/course/changescormfile/{id}',  [HrCourseController::class, 'changeScormFile'])->name('Change Scorm File');
+    Route::any('hr/course/detail/{id}',  [HrCourseController::class, 'detail'])->name('Course Detail');
+    Route::any('course/preview/{id}',  [HrCourseController::class, 'preview'])->name('Course Preview');
+    Route::any('hr/course/preview/{id}',  [HrCourseController::class, 'preview'])->name('Hr Course Preview');
+    Route::any('hr/scormcourse/preview/{id}',  [HrCourseController::class, 'scormPreview'])->name('Scorm Course Preview');
+    Route::get('hr/course/playscorm/{cid}/{slug}', [HrCourseController::class, 'takeScormCoursePreview'])->name('Play Scorm');
+    Route::any('hr/course/processpayment/{id}',  [HrCourseController::class, 'processPurchase'])->name('Process Payment');
+    Route::any('hr/course/buy/cards/{id}',  [HrSettingController::class, 'courseCards'])->name('Course Cards');
 
 
     //payment route
@@ -143,7 +144,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
 
 
 
-    Route::any('hr/course/report/{id}',  [HrReportController::class, 'courseReport']);
+    Route::any('hr/course/report/{id}',  [HrReportController::class, 'courseReport'])->name('Course Report');
     Route::any('hr/course/quizzes/{id}',  [HrCourseController::class, 'quizzes']);
     Route::get('hr/course/addquiz/{id}',  [HrCourseController::class, 'addquiz']);
     Route::any('hr/quiz/edit/{id}',  [HrCourseController::class, 'editQuiz']);

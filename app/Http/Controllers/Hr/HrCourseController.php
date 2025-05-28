@@ -109,9 +109,66 @@ class HrCourseController extends Controller
                 }
             }
 
-            $this->data['courses'] = $courses->groupBy('course_id')
-                ->orderBy('id', 'desc')
-                ->get();
+            $this->data['courses'] = $courses->groupBy('course_id')->orderBy('id', 'desc')->get();
+
+
+//            $learning_paths = Learning_path::where('company_id', $company->id);
+//            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+//                $fromDate = $_GET['sd'];
+//                $toDate = $_GET['ed'];
+//                if (!empty($_GET['sd']) && !empty($_GET['ed']))
+//                    $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
+//            }
+//            $this->data['learning_paths'] = $learning_paths->get();
+
+            $categories = Category::where('group', 'course');
+            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+                if (!empty($_GET['sd']) && !empty($_GET['ed']))
+                    $categories->whereBetween('created_at', [$fromDate, $toDate]);
+            }
+            $this->data['categories'] = $categories->get();
+
+
+            $this->data['all_staffs'] = User::where('company_id', $company->id)->where('role_id', Role::getId('hr'))->get();
+            $this->data['course_page'] = 'yes';
+            $this->data['set_course_duration'] = 'yes';
+
+            return view('hr.course.hr_course')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function learningpath(Request $request)
+    {
+        try {
+
+            $this->data['company'] = $company = $request->tenant;
+
+//            $courses = Course_company::where('company_id', $company->id)
+//                ->has('course')
+//                ->has('company');
+
+//            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+//                $fromDate = $_GET['sd'];
+//                $toDate = $_GET['ed'];
+//                if (!empty($_GET['sd']) && !empty($_GET['ed']))
+//                    $courses->whereBetween('created_at', [$fromDate, $toDate]);
+//            }
+//
+//            if (isset($_GET['cid'])) {
+//                if (!empty($_GET['cid'])) {
+//                    $courses->whereHas('course', function ($q) {
+//                        $q->where('category_id', $_GET['cid']);
+//                    });
+//                }
+//            }
+
+//            $this->data['courses'] = $courses->groupBy('course_id')
+//                ->orderBy('id', 'desc')
+//                ->get();
 
 
             $learning_paths = Learning_path::where('company_id', $company->id);
@@ -123,7 +180,6 @@ class HrCourseController extends Controller
             }
             $this->data['learning_paths'] = $learning_paths->get();
 
-            //            $categories = Category::where('group','course')->where('company_id',$company->id);
             $categories = Category::where('group', 'course');
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
@@ -134,14 +190,14 @@ class HrCourseController extends Controller
             $this->data['categories'] = $categories->get();
 
 
-            $this->data['all_staffs'] = User::where('company_id', $company->id)
-                ->where('role_id', Role::getId('hr'))
-                ->get();
+//            $this->data['all_staffs'] = User::where('company_id', $company->id)
+//                ->where('role_id', Role::getId('hr'))
+//                ->get();
+//
+//            $this->data['course_page'] = 'yes';
+//            $this->data['set_course_duration'] = 'yes';
 
-            $this->data['course_page'] = 'yes';
-            $this->data['set_course_duration'] = 'yes';
-
-            return view('hr.course.hr_course')->with($this->data);
+            return view('hr.course.hr_learning_path')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -152,25 +208,12 @@ class HrCourseController extends Controller
         try {
 
             $this->data['company'] = $company = $request->tenant;
-
-            //            $this->data['courses'] = Course_user::where('company_id',$company->id)
-            ////                ->groupBy('course_id')
-            //            $this->data['courses'] = DB::table('course_user')
-            ////                ->with(['course','course.courseDuration'])
-            //                ->selectRaw('count(user_id) as user_count')
-            //                ->where('company_id', '=', $company->id)
-            //                ->groupBy('status')
-            //                ->paginate($this->page_count);
-
-
             $this->data['history'] = CourseAssignHistory::where('company_id', $company->id)
                 ->orderBy('id', 'desc')
-                //                ->whereBetween('created_at',[$fromDate, $toDate])
                 ->paginate($this->page_count);
 
             return view('hr.course.hr_course_workflow')->with($this->data);
         } catch (\Exception $e) {
-            dd($e);
             throw new PageException($e);
         }
     }
@@ -260,7 +303,7 @@ class HrCourseController extends Controller
             //                ->where('company_id',$company->id)
             //                ->where('status_id',Status::getId('uncompleted','course'))
             //                ->with('course')
-            //                ->whereNull('visible')->toSql()); 
+            //                ->whereNull('visible')->toSql());
 
             return view('hr.course.hr_staff_courses')->with($this->data);
         } catch (\Exception $e) {
@@ -1937,7 +1980,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_topics_resources')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e); 
+            throw new PageException($e);
         }
     }
 
@@ -2116,13 +2159,13 @@ class HrCourseController extends Controller
             $this->data['completed_status_id'] = Status::getId('completed');
             $this->data['incomplete_status_id'] = Status::getId('uncompleted');
             $this->data['course'] = Course::find($course_id);
-            $this->data['course_staffs_page'] = 'yes'; 
+            $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
             $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id);
 
 
 
-            return view('hr.course.hr_course_staff')->with($this->data); 
+            return view('hr.course.hr_course_staff')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -2286,7 +2329,7 @@ class HrCourseController extends Controller
                 $courseDuration->save();
 
 
-                
+
                 do {
                     $reference = "cus" . $oldCourseUser->course_id . time();
                     $is_exist = Course_user::where('reference', $reference)->first();
@@ -2667,7 +2710,7 @@ class HrCourseController extends Controller
         try {
             $this->data['company'] = $company = $request->tenant;
 
-            //check if user is assigned 
+            //check if user is assigned
             $name = $request->input('name');
             $level_count = $request->input('level');
             $is_exist = Learning_path::where('name', $name)
