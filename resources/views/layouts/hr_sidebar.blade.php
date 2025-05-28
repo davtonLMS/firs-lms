@@ -23,6 +23,12 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'learninggroup'); ?>">
+            <a href="{{ url('hr/learninggroup') }}">
+                <img src="{{ asset('hr/img/staff.svg') }}" alt="STAFF" class="mb-1 mr-3 img-fluid" width="15" /> Staff
+            </a>
+        </li>
+
         <li class="<?php echo setActivePage($pagename,'subsidiary'); ?>">
             <a href="{{ url('hr/subsidiary') }}">
                 <img src="{{ asset('hr/img/department_sidebar.svg') }}" alt="subsidiary" class="mb-1 mr-3 img-fluid" width="15" /> Subsidiary
@@ -56,13 +62,13 @@
 
         <li class="<?php echo setActivePage($pagename,'certificate'); ?>">
             <a href="{{ url('hr/certificate') }}">
-                <img src="{{ asset('hr/img/activity.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Certificates 
+                <img src="{{ asset('hr/img/activity.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Certificates
             </a>
         </li>
 
         <li class="<?php echo setActivePage($pagename,'training-calender'); ?>">
             <a href="{{ url('hr/training-calender') }}">
-                <img src="{{ asset('hr/img/calender.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Training Calendar 
+                <img src="{{ asset('hr/img/calender.svg') }}" alt="courses" class="mb-1 mr-3 img-fluid" width="15" /> Training Calendar
             </a>
         </li>
 

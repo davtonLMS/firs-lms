@@ -843,7 +843,7 @@ class HrStaffController extends Controller
 
                     $getStaffJob->save();
 
-                    // Adding new users to the existing courses 
+                    // Adding new users to the existing courses
 
                     $courseIds = Course_group::where('group_id', $group_id)->pluck('course_id')->toArray();
                     foreach ($courseIds as $course_id) {
@@ -1165,7 +1165,6 @@ class HrStaffController extends Controller
             throw new PageException($e);
         }
     }
-
 
     public function assignStaffGroupRaw(Request $request)
     {
