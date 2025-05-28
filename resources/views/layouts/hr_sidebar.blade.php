@@ -25,7 +25,7 @@
 
         <li class="<?php echo setActivePage($pagename,'learninggroup'); ?>">
             <a href="{{ url('hr/learninggroup') }}">
-                <img src="{{ asset('hr/img/staff.svg') }}" alt="STAFF" class="mb-1 mr-3 img-fluid" width="15" /> Staff
+                <img src="{{ asset('hr/img/staff.svg') }}" alt="STAFF" class="mb-1 mr-3 img-fluid" width="15" /> Learning Group
             </a>
         </li>
 

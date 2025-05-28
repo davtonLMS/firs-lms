@@ -8,6 +8,7 @@ use App\Http\Controllers\Hr\HrCertificateController;
 use App\Http\Controllers\Hr\HrCourseController;
 use App\Http\Controllers\Hr\HrDashboardController;
 use App\Http\Controllers\Hr\HrDivisionController;
+use App\Http\Controllers\Hr\HrLearningGroupController;
 use App\Http\Controllers\Hr\HrPushController;
 use App\Http\Controllers\Hr\HrReportController;
 use App\Http\Controllers\Hr\HrSettingController;
@@ -29,7 +30,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::get('home',  [HrDashboardController::class, 'index'])->name('Home');
     Route::get('hr',  [HrDashboardController::class, 'index'])->name('HRDashboard');
     Route::get('hr/dashboard',  [HrDashboardController::class, 'index'])->name('Dashboard');
-    Route::any('hr/learninggroup',  [HrStaffController::class, 'learninggroup'])->name('Learninggroup');
+    Route::any('hr/learninggroup',  [HrLearningGroupController::class, 'index'])->name('Learninggroup');
 
     Route::any('hr/staff',  [HrStaffController::class, 'index'])->name('Staffs');
     Route::post('hr/staff/add', [HrStaffController::class, 'add'])->name('AddStaff')->middleware('check_subscription');
