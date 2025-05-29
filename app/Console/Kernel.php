@@ -28,11 +28,12 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('command:setinvoice')->daily();
-        $schedule->command('command:courseReminder')->daily();
+//        $schedule->command('command:courseReminder')->daily();
+        $schedule->command('command:courseReminder')->everyMinute();
         $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->daily();
 
-        // $schedule->job(new \App\Console\Commands\CourseReminder)->everyMinute();
+//         $schedule->job(new \App\Console\Commands\CourseReminder)->everyMinute();
         // $schedule->job(new \App\Console\Commands\CourseReminder)->dailyAt('08:00');
     }
 
@@ -48,3 +49,6 @@ class Kernel extends ConsoleKernel
         require base_path('routes/console.php');
     }
 }
+
+
+
