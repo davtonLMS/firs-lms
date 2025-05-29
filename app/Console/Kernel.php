@@ -28,8 +28,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('command:setinvoice')->daily();
-//        $schedule->command('command:courseReminder')->daily();
-        $schedule->command('command:courseReminder')->everyMinute();
+        $schedule->command('command:courseReminder')->daily();
         $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->daily();
 
