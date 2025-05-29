@@ -18,19 +18,13 @@ class SettingSeeder extends Seeder
         //
         $exist = \App\Models\Setting::where('key','site_mode')->first();
         if(!is_object($exist)){
-            DB::table('setting')->insert([
-                'key' => 'site_mode',
-                'value' => 'test',
-            ]);
+            DB::table('setting')->insert(['key' => 'site_mode', 'value' => 'test']);
         }
 
-        $exist = \App\Models\Setting::where('key','admin_email')->first();
-        if(!is_object($exist)){
-            DB::table('setting')->insert([
-                'key' => 'admin_email',
-                'value' => 'oluwafemikorede@gmail.com',
-            ]);
-        }
+//        $exist = \App\Models\Setting::where('key','admin_email')->first();
+//        if(!is_object($exist)){
+//            DB::table('setting')->insert(['key' => 'admin_email', 'value' => '']);
+//        }
 
     }
 }

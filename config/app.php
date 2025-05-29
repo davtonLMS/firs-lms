@@ -68,7 +68,7 @@ return [
 
     'domain' => env('APP_DOMAIN', 'davtonlms.com'),
     'password' => '123456',
-    'control_email' => 'oluwafemikorede@gmail.com',
+    'control_email' => 'tobi@davtonlearn.com',
     'chat_license_key' => 'NIDQ6-WESOW-2GJ3U-8VXF8',
 
     'asset_url' => env('ASSET_URL', 'https://davtonlms.com'),
