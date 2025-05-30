@@ -72,6 +72,8 @@ class ZohoController extends Controller
         $domainParts = explode('.', $parts[1]);
         $emailDomain = $domainParts[0];
 
+
+        Log::info('Emails', ['emailDomain' => $emailDomain,'companydomain'=>$company->domain]);
         if($emailDomain != $company->domain){
             return redirect('/login')->with('error','invalid account!');;
         }
