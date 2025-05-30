@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers;
 use App\User;
@@ -22,6 +23,12 @@ class ZohoController extends Controller
 
         $company_id = $request->query('company_id'); // returns "external"
         $companyZoho = CompanyZoho::where('company_id',$company_id)->first();
+
+//        \Log::info('Zoho code received', ['code' => $code]);
+        Log::info('Token request', [
+            'client_id' => $companyZoho->client_id,
+            'redirect_uri' => route('login.zoho.callback'),
+        ]);
 
         return Socialite::driver('zoho')
             ->with([
@@ -52,6 +59,12 @@ class ZohoController extends Controller
         if (!$response->ok()) {
             return response()->json(['error' => 'Failed to get access token', 'details' => $response->json()], 400);
         }
+
+        Log::info('Zoho code received', ['code' => $code]);
+        Log::info('Token request', [
+            'client_id' => $companyZoho->client_id,
+            'redirect_uri' => route('login.zoho.callback'),
+        ]);
 
 //        $accessToken = $response['access_token'];
         $responseData = $response->json();
