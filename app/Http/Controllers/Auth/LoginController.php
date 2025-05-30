@@ -201,19 +201,10 @@ class LoginController extends Controller
 
         if($login) {
             $user = User::find(Auth::id());
-        }
-
-
-
-        if($login) {
 
             if($user->email_verified_at == null) {
                 return redirect('/logout')->with('error','Please verify account first');
             }
-
-            //check if user records in permission_user
-//            $access = new AccessControl();
-//            $access->setUserPermissions($user);
 
             //log user device
             $agent = new Agent();
@@ -247,7 +238,7 @@ class LoginController extends Controller
 
                 $domain_array = explode('.', $request->getHost());
                 if(count($domain_array) > 2) {
-                    // dd($domain_array);
+
                     //sub-domain detected
                     $sub = $domain_array[0];
                     if ($sub == 'compadmin') {
