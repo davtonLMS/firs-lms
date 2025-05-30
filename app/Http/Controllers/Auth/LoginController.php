@@ -178,7 +178,6 @@ class LoginController extends Controller
                 $login = $this->attemptLogin($request);
             }
 
-
             if($company->login == "ad") {
                 $login = $this->ldapLogin($request->input('email'), $request->input('password'));
             }
