@@ -67,6 +67,17 @@ class ZohoController extends Controller
 
         $zohoUser = $userResponse->json();
 
+
+
+        $parts = explode('@', $zohoUser['Email']);
+        $domainParts = explode('.', $parts[1]);
+        $emailDomain = $domainParts[0];
+
+        if($emailDomain != $company->domain){
+            return redirect('/login')->with('error','invalid account!');;
+        }
+
+
         $localUser = User::updateOrCreate(
             ['zoho_id' => $zohoUser['ZUID']], // this is the zuid
             [
