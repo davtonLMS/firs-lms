@@ -34,11 +34,6 @@ class ZohoController extends Controller
 
     public function handleZohoCallback(Request $request)
     {
-        // Get all query parameters as an associative array
-        $allQueryParams = $request->query();
-
-        dd($allQueryParams); // For debugging - this will dump everything Zoho sent
-
         $host = $request->getHost();
         $company = Company::where('custom_domain', $host)->first();
         $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
@@ -57,6 +52,8 @@ class ZohoController extends Controller
         if (!$response->ok()) {
             return response()->json(['error' => 'Failed to get access token', 'details' => $response->json()], 400);
         }
+
+        dd($response);
 
         $accessToken = $response['access_token'];
 
