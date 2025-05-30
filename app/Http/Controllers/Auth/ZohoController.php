@@ -24,12 +24,6 @@ class ZohoController extends Controller
         $company_id = $request->query('company_id'); // returns "external"
         $companyZoho = CompanyZoho::where('company_id',$company_id)->first();
 
-//        \Log::info('Zoho code received', ['code' => $code]);
-//        Log::info('Token request', [
-//            'client_id' => $companyZoho->client_id,
-//            'redirect_uri' => route('login.zoho.callback'),
-//        ]);
-
         return Socialite::driver('zoho')
             ->with([
                 'client_id' => $companyZoho->client_id,
@@ -60,21 +54,11 @@ class ZohoController extends Controller
             return response()->json(['error' => 'Failed to get access token', 'details' => $response->json()], 400);
         }
 
-        Log::info('Zoho code received', ['code' => $code]);
-        Log::info('Token request', [
-            'client_id' => $companyZoho->client_id,
-            'redirect_uri' => route('login.zoho.callback'),
-        ]);
-
-//        $accessToken = $response['access_token'];
         $responseData = $response->json();
-
-        dd($responseData);
         $accessToken = $responseData['access_token'];
 
         // Step 2: Use access token to fetch user info
-        $userResponse = Http::withToken($accessToken)
-            ->get('https://accounts.zoho.com/oauth/user/info');
+        $userResponse = Http::withToken($accessToken)->get('https://accounts.zoho.com/oauth/user/info');
 
         if (!$userResponse->ok()) {
             return response()->json(['error' => 'Failed to get user info', 'details' => $userResponse->json()], 400);
