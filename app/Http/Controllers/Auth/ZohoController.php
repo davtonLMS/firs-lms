@@ -53,9 +53,9 @@ class ZohoController extends Controller
             return response()->json(['error' => 'Failed to get access token', 'details' => $response->json()], 400);
         }
 
-        dd($response);
-
         $accessToken = $response['access_token'];
+
+        dd($accessToken);
 
         // Step 2: Use access token to fetch user info
         $userResponse = Http::withToken($accessToken)
