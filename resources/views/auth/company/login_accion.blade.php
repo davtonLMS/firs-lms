@@ -50,9 +50,9 @@
 {{--                            <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">--}}
 {{--                        </div>--}}
 
-                        <p class="text-right" style="">
-                            <a href="#" class="mt-3 reset-password--color font-13" id="forgot-pwd">Forgot Password?</a>
-                        </p>
+{{--                        <p class="text-right" style="">--}}
+{{--                            <a href="#" class="mt-3 reset-password--color font-13" id="forgot-pwd">Forgot Password?</a>--}}
+{{--                        </p>--}}
 
                         <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Sign In</button>
 
@@ -60,8 +60,8 @@
                 </div>
             </div>
 
-            <div class="col-lg-5" id="forgot-part" style="display: none;">
-                <div class="row mx-auto">
+{{--            <div class="col-lg-5" id="forgot-part" style="display: none;">--}}
+{{--                <div class="row mx-auto">--}}
 {{--                    <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>--}}
 {{--                    <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="{{ url('password/email') }}" method="post">--}}
 {{--                        @csrf--}}
@@ -77,8 +77,8 @@
 {{--                        </p>--}}
 
 {{--                    </form>--}}
-                </div>
-            </div>
+{{--                </div>--}}
+{{--            </div>--}}
 
         </div>
     </div>
