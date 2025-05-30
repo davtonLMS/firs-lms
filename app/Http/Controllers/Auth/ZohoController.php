@@ -25,10 +25,10 @@ class ZohoController extends Controller
         $companyZoho = CompanyZoho::where('company_id',$company_id)->first();
 
 //        \Log::info('Zoho code received', ['code' => $code]);
-        Log::info('Token request', [
-            'client_id' => $companyZoho->client_id,
-            'redirect_uri' => route('login.zoho.callback'),
-        ]);
+//        Log::info('Token request', [
+//            'client_id' => $companyZoho->client_id,
+//            'redirect_uri' => route('login.zoho.callback'),
+//        ]);
 
         return Socialite::driver('zoho')
             ->with([
