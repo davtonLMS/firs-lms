@@ -34,6 +34,10 @@ class ZohoController extends Controller
 
     public function handleZohoCallback(Request $request)
     {
+        // Get all query parameters as an associative array
+        $allQueryParams = $request->query();
+
+        dd($allQueryParams); // For debugging - this will dump everything Zoho sent
 
         $host = $request->getHost();
         $company = Company::where('custom_domain', $host)->first();
