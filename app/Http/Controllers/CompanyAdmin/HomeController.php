@@ -54,7 +54,7 @@ class HomeController extends Controller
             $this->data['user_count'] = $userCount;
             $this->data['pagename'] = 'dashboard';
             $role_id = Role::getId('staff');
-            $this->data['staff_count'] = User::where('role_id',$role_id)->count();
+            $this->data['staff_count'] = User::whereIn('company_id',$companyArray)->count();
 
             return view('company_admin.home.admin_home')->with($this->data);
         } catch (\Exception $e){
