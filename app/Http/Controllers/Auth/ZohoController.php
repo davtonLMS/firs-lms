@@ -77,7 +77,6 @@ class ZohoController extends Controller
             return redirect('/login')->with('error','invalid account!');;
         }
 
-
         $localUser = User::updateOrCreate(
             ['zoho_id' => $zohoUser['ZUID']], // this is the zuid
             [
