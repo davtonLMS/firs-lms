@@ -73,7 +73,6 @@ class ZohoController extends Controller
         $emailDomain = $domainParts[0];
 
 
-//        Log::info('Emails', ['emailDomain' => $emailDomain,'companydomain'=>$company->domain]);
         if($emailDomain != $company->domain){
             return redirect('/login')->with('error','invalid account!');;
         }
@@ -86,6 +85,7 @@ class ZohoController extends Controller
                 'role_id' => Role::getId('staff'),
                 'phone' => $zohoUser['ZUID'],
                 'company_id' => $company->id,
+                'password_update'=>1,
                 'email' => $zohoUser['Email']
             ]
         );
