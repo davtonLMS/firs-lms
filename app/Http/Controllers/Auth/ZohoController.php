@@ -77,17 +77,46 @@ class ZohoController extends Controller
             return redirect('/login')->with('error','invalid account!');;
         }
 
-        $localUser = User::updateOrCreate(
-            ['zoho_id' => $zohoUser['ZUID']], // this is the zuid
-            [
+        // $localUser = User::updateOrCreate(
+        //     ['zoho_id' => $zohoUser['ZUID']], // this is the zuid
+        //     [
+        //         'firstname' => $zohoUser['First_Name'],
+        //         'role_id' => Role::getId('staff'),
+        //         'phone' => $zohoUser['ZUID'],
+        //         'company_id' => $company->id,
+        //         'password_update'=>1,
+        //         'email' => $zohoUser['Email']
+        //     ]
+        // );
+
+
+        $localUser = User::where('zoho_id', $zohoUser['ZUID'])->first();
+
+        if (!$localUser) {
+            $localUser = User::where('email', $zohoUser['Email'])->first();
+        }
+
+        if ($localUser) {
+            $localUser->update([
+                'zoho_id' => $zohoUser['ZUID'],
                 'firstname' => $zohoUser['First_Name'],
                 'role_id' => Role::getId('staff'),
                 'phone' => $zohoUser['ZUID'],
                 'company_id' => $company->id,
-                'password_update'=>1,
-                'email' => $zohoUser['Email']
-            ]
-        );
+                'password_update' => 1,
+                'email' => $zohoUser['Email'], // keep it updated just in case
+            ]);
+        } else {
+            $localUser = User::create([
+                'zoho_id' => $zohoUser['ZUID'],
+                'firstname' => $zohoUser['First_Name'],
+                'role_id' => Role::getId('staff'),
+                'phone' => $zohoUser['ZUID'],
+                'company_id' => $company->id,
+                'password_update' => 1,
+                'email' => $zohoUser['Email'],
+            ]);
+        }
 
         Auth::login($localUser);
 
