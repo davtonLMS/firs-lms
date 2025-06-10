@@ -100,7 +100,6 @@ class ZohoController extends Controller
             $localUser->update([
                 'zoho_id' => $zohoUser['ZUID'],
                 'firstname' => $zohoUser['First_Name'],
-                'role_id' => Role::getId('staff'),
                 'phone' => $zohoUser['ZUID'],
                 'company_id' => $company->id,
                 'password_update' => 1,
@@ -121,6 +120,7 @@ class ZohoController extends Controller
         Auth::login($localUser);
 
         $role = $localUser->role;
+
         if (is_object($role)) {
             if ($role->slug == 'staff') {
                 return redirect('/sf/dashboard');
