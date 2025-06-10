@@ -22,7 +22,7 @@ class ZohoController extends Controller
     {
 
         $company_id = $request->query('company_id'); // returns "external"
-        $companyZoho = CompanyZoho::where('company_id',$company_id)->first();
+        $companyZoho = CompanyZoho::where('company_id', $company_id)->first();
 
         return Socialite::driver('zoho')
             ->with([
@@ -37,7 +37,7 @@ class ZohoController extends Controller
     {
         $host = $request->getHost();
         $company = Company::where('custom_domain', $host)->first();
-        $companyZoho = CompanyZoho::where('company_id',$company->id)->first();
+        $companyZoho = CompanyZoho::where('company_id', $company->id)->first();
 
         $code = $request->query('code');
 
@@ -73,8 +73,8 @@ class ZohoController extends Controller
         $emailDomain = $domainParts[0];
 
 
-        if($emailDomain != $company->domain){
-            return redirect('/login')->with('error','invalid account!');;
+        if ($emailDomain != $company->domain) {
+            return redirect('/login')->with('error', 'invalid account!');;
         }
 
         // $localUser = User::updateOrCreate(
@@ -120,7 +120,16 @@ class ZohoController extends Controller
 
         Auth::login($localUser);
 
-        return redirect('/sf/dashboard');
+        $role = $localUser->role;
+        if (is_object($role)) {
+            if ($role->slug == 'staff') {
+                return redirect('/sf/dashboard');
+            } else {
+                return redirect('/hr/dashboard');
+            }
+        } else {
+            return redirect('/sf/dashboard');
+        }
+        // return redirect('/sf/dashboard');
     }
 }
-
