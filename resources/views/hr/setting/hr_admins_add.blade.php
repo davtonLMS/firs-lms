@@ -76,10 +76,15 @@
                                             <select name="access_id[]" id="" class="select2" multiple style="width:100%" data-placeholder="Assign access points here">
                                                 <option value="">Please select</option>
                                                 @foreach($access as $item)
-                                                    <option value="{{ $item->id }}" >
+                                                    <!-- <option value="{{ $item->id }}" >
                                                         {{ str_starts_with($item->name, 'tenant.hr.') ? substr($item->name, 10) : $item->name }}
-                                                    </option>
+                                                    </option> -->
+                                                    <option value="{{ $item->id }}">
+    {{ $item->display_label }}
+</option>
+
                                                 @endforeach
+                                                
                                             </select>
 
                                         </div>

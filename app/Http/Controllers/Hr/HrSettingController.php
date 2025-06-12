@@ -237,9 +237,19 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['access'] = Route::where('name','!=', '')->where('name','!=','hr.Dashboard')->get();
+            // $this->data['access'] = Route::where('name','!=', '')->where('name','!=','hr.Dashboard')->get();
+            $this->data['access'] = Route::where('name','!=', '')
+                ->where('name','!=','hr.Dashboard')
+                ->get()
+                ->map(function ($route) {
+                    $label = strtoupper($route->method ?? 'GET') . ' — ' . $route->uri . ' (' . str_replace('tenant.hr.', '', $route->name) . ')';
+                    $route->display_label = $label;
+                    return $route;
+                });
 
-            return view('hr.setting.hr_admins_add')->with($this->data);
+
+            // dd($this->data['access']);
+            return view('hr.setting.hr_admins_add')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
