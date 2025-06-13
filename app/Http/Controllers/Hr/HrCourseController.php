@@ -112,14 +112,14 @@ class HrCourseController extends Controller
             $this->data['courses'] = $courses->groupBy('course_id')->orderBy('id', 'desc')->get();
 
 
-//            $learning_paths = Learning_path::where('company_id', $company->id);
-//            if (isset($_GET['sd']) && isset($_GET['ed'])) {
-//                $fromDate = $_GET['sd'];
-//                $toDate = $_GET['ed'];
-//                if (!empty($_GET['sd']) && !empty($_GET['ed']))
-//                    $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
-//            }
-//            $this->data['learning_paths'] = $learning_paths->get();
+            //            $learning_paths = Learning_path::where('company_id', $company->id);
+            //            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+            //                $fromDate = $_GET['sd'];
+            //                $toDate = $_GET['ed'];
+            //                if (!empty($_GET['sd']) && !empty($_GET['ed']))
+            //                    $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
+            //            }
+            //            $this->data['learning_paths'] = $learning_paths->get();
 
             $categories = Category::where('group', 'course');
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
@@ -147,28 +147,28 @@ class HrCourseController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
-//            $courses = Course_company::where('company_id', $company->id)
-//                ->has('course')
-//                ->has('company');
+            //            $courses = Course_company::where('company_id', $company->id)
+            //                ->has('course')
+            //                ->has('company');
 
-//            if (isset($_GET['sd']) && isset($_GET['ed'])) {
-//                $fromDate = $_GET['sd'];
-//                $toDate = $_GET['ed'];
-//                if (!empty($_GET['sd']) && !empty($_GET['ed']))
-//                    $courses->whereBetween('created_at', [$fromDate, $toDate]);
-//            }
-//
-//            if (isset($_GET['cid'])) {
-//                if (!empty($_GET['cid'])) {
-//                    $courses->whereHas('course', function ($q) {
-//                        $q->where('category_id', $_GET['cid']);
-//                    });
-//                }
-//            }
+            //            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+            //                $fromDate = $_GET['sd'];
+            //                $toDate = $_GET['ed'];
+            //                if (!empty($_GET['sd']) && !empty($_GET['ed']))
+            //                    $courses->whereBetween('created_at', [$fromDate, $toDate]);
+            //            }
+            //
+            //            if (isset($_GET['cid'])) {
+            //                if (!empty($_GET['cid'])) {
+            //                    $courses->whereHas('course', function ($q) {
+            //                        $q->where('category_id', $_GET['cid']);
+            //                    });
+            //                }
+            //            }
 
-//            $this->data['courses'] = $courses->groupBy('course_id')
-//                ->orderBy('id', 'desc')
-//                ->get();
+            //            $this->data['courses'] = $courses->groupBy('course_id')
+            //                ->orderBy('id', 'desc')
+            //                ->get();
 
 
             $learning_paths = Learning_path::where('company_id', $company->id);
@@ -190,12 +190,12 @@ class HrCourseController extends Controller
             $this->data['categories'] = $categories->get();
 
 
-//            $this->data['all_staffs'] = User::where('company_id', $company->id)
-//                ->where('role_id', Role::getId('hr'))
-//                ->get();
-//
-//            $this->data['course_page'] = 'yes';
-//            $this->data['set_course_duration'] = 'yes';
+            //            $this->data['all_staffs'] = User::where('company_id', $company->id)
+            //                ->where('role_id', Role::getId('hr'))
+            //                ->get();
+            //
+            //            $this->data['course_page'] = 'yes';
+            //            $this->data['set_course_duration'] = 'yes';
 
             return view('hr.course.hr_learning_path')->with($this->data);
         } catch (\Exception $e) {
@@ -386,10 +386,12 @@ class HrCourseController extends Controller
                 if ($request->hasFile('zipfile')) {
 
                     if ($request->file('zipfile')->isValid()) {
-                        
+
                         $deleteZipPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug . '.zip';
-                        
+
                         $deleteFolderPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
+
+                         dd($deleteFolderPath, $deleteZipPath);
                         if (is_file($deleteZipPath)) {
                             shell_exec("rm $deleteZipPath");
                         }
@@ -401,7 +403,7 @@ class HrCourseController extends Controller
                         //                        dd("check");
 
                         $zippath = $request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm');
-dd($zippath);
+                       
 
                         $zip = new ZipArchive;
                         $zip_file = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $zippath;

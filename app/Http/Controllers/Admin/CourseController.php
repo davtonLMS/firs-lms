@@ -418,7 +418,7 @@ class CourseController extends Controller
                     if ($request->file('zipfile')->isValid()) {
                         $deleteZipPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug . '.zip';
                         $deleteFolderPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
-                        dd($deleteZipPath);
+                        dd($deleteZipPath, $deleteFolderPath);
                         if (is_file($deleteZipPath)) {
                             shell_exec("rm $deleteZipPath");
                         }
