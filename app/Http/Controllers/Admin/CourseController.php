@@ -400,9 +400,9 @@ class CourseController extends Controller
                         $deleteZipPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug . '.zip';
                         $deleteFolderPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
 
-                        print_r($deleteZipPath, $deleteFolderPath);
+                        // print_r($deleteZipPath, $deleteFolderPath);
                         if (is_file($deleteZipPath)) {
-                            print_r("deleting zip file");
+                            // print_r("deleting zip file");
                             shell_exec("rm $deleteZipPath");
                         }
 
@@ -411,8 +411,8 @@ class CourseController extends Controller
                             shell_exec("rm -rf $deleteFolderPath");
                         }
 
-                                               dd("check");
-                        dd($request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm'));
+                        //                        dd("check");
+                        // dd($request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm'));
                         $zippath = $request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm');
 
 
