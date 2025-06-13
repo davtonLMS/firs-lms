@@ -407,7 +407,7 @@ class CourseController extends Controller
                         }
 
                         if (is_dir($deleteFolderPath)) {
-                            print_r("deleting folder");
+                      
                             shell_exec("rm -rf $deleteFolderPath");
                         }
 
@@ -422,7 +422,7 @@ class CourseController extends Controller
                         $zip->open($zip_file);
 
 
-                        dd($zip);
+                     
                         $xml_exist = false;
                         for ($i = 0; $i < $zip->numFiles; $i++) {
                             $stat = $zip->statIndex($i);
