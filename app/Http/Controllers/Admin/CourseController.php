@@ -411,7 +411,7 @@ class CourseController extends Controller
                             shell_exec("rm -rf $deleteFolderPath");
                         }
 
-                        //                        dd("check");
+                                               dd("check");
                         dd($request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm'));
                         $zippath = $request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm');
 
