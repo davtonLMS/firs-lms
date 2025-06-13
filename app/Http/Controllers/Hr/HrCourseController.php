@@ -386,7 +386,9 @@ class HrCourseController extends Controller
                 if ($request->hasFile('zipfile')) {
 
                     if ($request->file('zipfile')->isValid()) {
+                        
                         $deleteZipPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug . '.zip';
+                        
                         $deleteFolderPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
                         if (is_file($deleteZipPath)) {
                             shell_exec("rm $deleteZipPath");
@@ -399,7 +401,7 @@ class HrCourseController extends Controller
                         //                        dd("check");
 
                         $zippath = $request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm');
-
+dd($zippath);
 
                         $zip = new ZipArchive;
                         $zip_file = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $zippath;

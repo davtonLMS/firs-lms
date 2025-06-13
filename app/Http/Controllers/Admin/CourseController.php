@@ -413,12 +413,12 @@ class CourseController extends Controller
                 $zippath = '';
 
                 $slug = Str::slug($course->name);
-
                 if ($request->hasFile('zipfile')) {
 
                     if ($request->file('zipfile')->isValid()) {
                         $deleteZipPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug . '.zip';
                         $deleteFolderPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
+                        dd($deleteZipPath);
                         if (is_file($deleteZipPath)) {
                             shell_exec("rm $deleteZipPath");
                         }
