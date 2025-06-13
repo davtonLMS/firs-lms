@@ -161,6 +161,16 @@
                                                     <a href="{{ url('course/edit/'.$cou->id) }}" class="dropdown-item font-12">Edit Detail</a>
                                                     @endif
 
+                                                    @if(is_object($cou))
+                                                        
+                                                        @if(is_object($cou->type))
+                                                            @if($cou->type->slug == 'scorm')
+                                                                <a class="dropdown-item font-12" href="{{ url('course/changescormfile/'.$cou->id) }}">Change Scorm File</a>
+                                                            @endif
+                                                        @endif
+
+                                                    @endif
+
                                                     <a class="dropdown-item font-12" href="{{ url('course/detail/'.$cou->id) }}">Course Preview</a>
                                                     <a class="dropdown-item font-12" href="{{ url('course/report/'.$cou->id) }}">View Report</a>
                                                     @if(is_object($cou->type))

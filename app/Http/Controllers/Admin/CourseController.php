@@ -56,7 +56,7 @@ class CourseController extends Controller
     }
 
     /**
-     * Show the application dashboard.
+     * Show the application dashboard. 
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
@@ -396,6 +396,85 @@ class CourseController extends Controller
 
             return view('admin.course.add_course')->with($this->data);
         } catch (\Exception $e){
+            throw new PageException($e);
+        }
+    }
+
+       public function changeScormFile(Request $request, $course_id)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            $this->data['course'] = $course = Course::find($course_id);
+
+
+            if (isset($_POST) && !empty($_POST)) {
+
+                $zippath = '';
+
+                $slug = Str::slug($course->name);
+
+                if ($request->hasFile('zipfile')) {
+
+                    if ($request->file('zipfile')->isValid()) {
+                        $deleteZipPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug . '.zip';
+                        $deleteFolderPath = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
+                        if (is_file($deleteZipPath)) {
+                            shell_exec("rm $deleteZipPath");
+                        }
+
+                        if (is_dir($deleteFolderPath)) {
+                            shell_exec("rm -rf $deleteFolderPath");
+                        }
+
+                        //                        dd("check");
+
+                        $zippath = $request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm');
+
+
+                        $zip = new ZipArchive;
+                        $zip_file = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $zippath;
+                        chmod($zip_file, 0777);
+                        $zip->open($zip_file);
+
+
+
+                        $xml_exist = false;
+                        for ($i = 0; $i < $zip->numFiles; $i++) {
+                            $stat = $zip->statIndex($i);
+                            if (basename($stat['name']) == 'imsmanifest.xml') {
+                                $xml_exist = true;
+                            }
+                        }
+
+
+                        if ($xml_exist == false) {
+                            //delete zip folder
+                            unlink($deleteZipPath);
+                            return back()->with('error', 'zip file is not a valid scorm package');
+                        }
+
+
+
+
+
+                        $zip = new ZipArchive;
+                        $zip_file = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $zippath;
+                        if ($zip->open($zip_file) === TRUE) {
+                            $unzip_path = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $slug;
+                            $zip->extractTo($unzip_path);
+                            $zip->close();
+                        }
+                    }
+                }
+
+
+                return redirect('courses')->with('success', 'scorm file is replaced successfully!');
+            }
+
+
+            return view('admin.course.course_changescorm')->with($this->data);
+        } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
