@@ -333,14 +333,14 @@
           <h1 class="start">CERTIFICATE</h1>
           <h2 class="finish">OF COMPLETION</h2>
           <h4 class="certifies">THIS IS TO CERTIFY THAT</h4>
-          <h3 class="issued-to">Ogechi Ruth Achonye</h3>
+          <h3 class="issued-to">{{ $user->firstname.' '.$user->lastname }}</h3>
         </div>
 
         <p class="text">
-          Has successfully completed Graduate Trainee program on
+          Has successfully completed {{ $course->name }} on
         </p>
         <div class="issued-date">
-          <p class="date">February 13th, 2025</p>
+          <p class="date">{{ $completed_date }}</p>
         </div>
 
         <div class="signature">

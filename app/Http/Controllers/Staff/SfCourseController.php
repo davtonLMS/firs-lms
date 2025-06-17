@@ -2506,6 +2506,10 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/accion";
             }
 
+              if ($company->domain == "test") {
+                $certificate_path = "certificate/accion";
+            }
+
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -2557,6 +2561,10 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/ihatch";
             }
             if ($company->domain == "accionmfb") {
+                $certificate_path = "certificate/accion";
+            }
+
+              if ($company->domain == "test") {
                 $certificate_path = "certificate/accion";
             }
 
@@ -2617,6 +2625,9 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == "accionmfb") {
+                $certificate_path = "certificate/accion";
+            }
+            if ($company->domain == "test") {
                 $certificate_path = "certificate/accion";
             }
 
