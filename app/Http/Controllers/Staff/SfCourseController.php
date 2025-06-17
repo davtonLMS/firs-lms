@@ -100,7 +100,7 @@ class SfCourseController extends Controller
             $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
                 ->with('learningPath', 'learningDuration')
                 ->get();
-
+// dd($this->data['assigned_paths']);
 
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
@@ -177,7 +177,7 @@ class SfCourseController extends Controller
             // @endif
             // dd($this->data['takensurvey']);
 
-            return view('staff.course.staff_course')->with($this->data);
+            return view('staff.course.staff_course')->with($this->data); 
         } catch (\Exception $e) {
             throw new PageException($e);
         }
