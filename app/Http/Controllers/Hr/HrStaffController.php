@@ -580,7 +580,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-                                        //                                        SendEmail::dispatch($mail);
+                                            SendEmail::dispatch($mail);
 
                                         $m++;
                                     }
