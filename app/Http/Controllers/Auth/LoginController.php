@@ -7,12 +7,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\Device;
 use App\Models\User_company;
+use App\Services\MailerService;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
+use Carbon\Carbon;
 
 class LoginController extends Controller
 {
@@ -56,23 +58,22 @@ class LoginController extends Controller
         $domain_array = explode('.', $request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
 
-        if(!is_object($company)){
-            if(count($domain_array) > 2){
+        if (!is_object($company)) {
+            if (count($domain_array) > 2) {
                 //sub-domain detected
                 $sub = $domain_array[0];
                 if (!in_array($sub, ['admin', 'compadmin'])) {
                     $company = Company::where('domain', $sub)->first();
-                    if(!is_object($company)){
-                        return redirect(config('app.url'))->with('error','Company not found');
+                    if (!is_object($company)) {
+                        return redirect(config('app.url'))->with('error', 'Company not found');
                     }
                     $data['company'] = $company;
 
-                    if(is_null($company->design) || $company->design == "") {
+                    if (is_null($company->design) || $company->design == "") {
                         $view = 'auth.company.login_default'; //
                     } else {
                         $view = 'auth.company.login_' . $company->design;
                     }
-
                 } else {
                     $view = 'auth.login';
                 }
@@ -83,7 +84,7 @@ class LoginController extends Controller
             return view($view)->with($data);
         }
 
-        if($company->custom_domain != "") {
+        if ($company->custom_domain != "") {
             $data['company'] = $company;
             return view($company->login_view)->with($data);
         }
@@ -100,7 +101,8 @@ class LoginController extends Controller
         return $this->loggedOut($request) ?: redirect('/');
     }
 
-    public function ldapLogin($username, $password) {
+    public function ldapLogin($username, $password)
+    {
 
         $user = Adldap::search()->users()->find('einstein');
 
@@ -112,19 +114,19 @@ class LoginController extends Controller
 
             if (!is_object($localUser)) {
                 // Create a new user in the DB, mark them as an LDAP user
-//                $companyName = $user->getAttribute('company');
+                //                $companyName = $user->getAttribute('company');
                 $companyName = $user->getAttribute('company') ? $user->getAttribute('company')[0] : 'N/A';
 
 
                 $company = Company::where('name', $companyName)->first();
                 $companyID = 0;
-                if(is_object($company)){
+                if (is_object($company)) {
                     $companyID = $company->id;
                 }
                 $localUser = User::create([
                     'name' => $user->getDisplayName(),
                     'email' => $user->getEmail(),
-                    'company_id'=>$companyID,
+                    'company_id' => $companyID,
                     'source' => 'ldap', // Mark as LDAP user
                     // Add other necessary user fields
                 ]);
@@ -132,12 +134,11 @@ class LoginController extends Controller
 
             Auth::login($localUser);
 
-//            Auth::login($user);
+            //            Auth::login($user);
 
-//            $userModel = User::find(Auth::id());
-//            return redirect()->route('dashboard'); // Redirect to your dashboard or home page
+            //            $userModel = User::find(Auth::id());
+            //            return redirect()->route('dashboard'); // Redirect to your dashboard or home page
             return true;
-
         }
 
         return false;
@@ -159,52 +160,61 @@ class LoginController extends Controller
         $host = request()->getHost();
         $subDomain = explode('.', $host)[0];
         $company = Company::where('domain', $subDomain)->first();
-        if(!is_object($company)){
+        if (!is_object($company)) {
             $company = Company::where('custom_domain', $host)->first();
         }
 
-
         $login = false;
+        $isTrialSubscriptionExpired = $this->checkPlanAndExpiry($company);
 
-        if(is_object($company)){
 
-            if($company->login == ""){
-                $emailExist = User::where('email',$request->input('email'))->first();
-                if(!is_object($emailExist)){
+        if ($isTrialSubscriptionExpired) {
+            // send email to reaching out email info@davtonlearn.com
+
+            $mailService = app(MailerService::class);
+            $mailService->sendTrialExpiryEmailToHR($company);
+
+            return redirect('login')->with('error', 'Your free trial has expired.');
+        }
+
+        if (is_object($company)) {
+
+            if ($company->login == "") {
+                $emailExist = User::where('email', $request->input('email'))->first();
+                if (!is_object($emailExist)) {
                     $this->guard()->logout();
                     $request->session()->invalidate();
-                    return redirect('login')->with('error','account does not exist!');
+                    return redirect('login')->with('error', 'account does not exist!');
                 }
                 $login = $this->attemptLogin($request);
             }
 
-            if($company->login == "ad") {
+            if ($company->login == "ad") {
                 $login = $this->ldapLogin($request->input('email'), $request->input('password'));
             }
 
-            if($company->login == "zoho") {
+            if ($company->login == "zoho") {
                 session(['zoho_login_email' => $request->email]);
                 return redirect()->route('login.zoho', ['company_id' => $company->id]);
             }
-
         } else {
-            $emailExist = User::where('email',$request->input('email'))->first();
-            if(!is_object($emailExist)){
+            $emailExist = User::where('email', $request->input('email'))->first();
+            if (!is_object($emailExist)) {
                 $this->guard()->logout();
                 $request->session()->invalidate();
-                return redirect('login')->with('error','account does not exist!');
+                return redirect('login')->with('error', 'account does not exist!');
             }
             $login = $this->attemptLogin($request);
         }
 
 
 
-        if($login) {
+        if ($login) {
             $user = User::find(Auth::id());
-//            dd($user);
+            //            dd($user);
 
-            if($user->email_verified_at == null) {
-                return redirect('/logout')->with('error','Please verify account first');
+            if ($user->email_verified_at == null) {
+                return redirect('/logout')->with('error', 'Please verify account first');
             }
 
             //log user device
@@ -227,9 +237,9 @@ class LoginController extends Controller
             $status = $user->status;
 
 
-            if(is_object($role)){
-                if($role->slug == 'super-admin'){
-                    return redirect()->to('http://admin.'.getConfig('app.domain'));
+            if (is_object($role)) {
+                if ($role->slug == 'super-admin') {
+                    return redirect()->to('http://admin.' . getConfig('app.domain'));
                 }
 
                 //if subDomain is compadmin
@@ -238,69 +248,67 @@ class LoginController extends Controller
                 //attached showing
 
                 $domain_array = explode('.', $request->getHost());
-                if(count($domain_array) > 2) {
+                if (count($domain_array) > 2) {
                     //sub-domain detected
                     $sub = $domain_array[0];
                     if ($sub == 'compadmin') {
-                        $userCompany = User_company::where('user_id',$user->id)->first();
-                        if(!is_object($userCompany)){
+                        $userCompany = User_company::where('user_id', $user->id)->first();
+                        if (!is_object($userCompany)) {
                             $this->guard()->logout();
                             $request->session()->invalidate();
-                            return redirect('/login')->with('error','Access denied. Please contact your DavtonLMS for further details');
+                            return redirect('/login')->with('error', 'Access denied. Please contact your DavtonLMS for further details');
                         }
 
-                        return redirect()->to('http://compadmin.'.getConfig('app.domain'));
+                        return redirect()->to('http://compadmin.' . getConfig('app.domain'));
                     }
                 }
 
 
-                if($role->slug == 'staff' || $role->slug == 'hr'){
+                if ($role->slug == 'staff' || $role->slug == 'hr') {
 
-                    if(is_object($company)){
-                        if(is_object($company->status)){
-                            if($company->status->slug == 'inactive'){
+                    if (is_object($company)) {
+                        if (is_object($company->status)) {
+                            if ($company->status->slug == 'inactive') {
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
-                                return redirect('/')->with('error','Access denied. Please contact your HR for further details');
+                                return redirect('/')->with('error', 'Access denied. Please contact your HR for further details');
                             }
                         }
 
-                        if($company->custom_domain != "") {
+                        if ($company->custom_domain != "") {
                             $url = 'http://' . $request->getHost();
                         } else {
                             $url = 'http://' . $company->domain . '.' . config('app.domain');
                         }
 
-                        if(is_object($status)){
-                            if($status->slug == 'inactive'){
+                        if (is_object($status)) {
+                            if ($status->slug == 'inactive') {
 
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
 
                                 $url = $url . '/login';
-                                return Redirect::to($url)->with('error','You do not have access to LMS portal. Please contact the HR');
+                                return Redirect::to($url)->with('error', 'You do not have access to LMS portal. Please contact the HR');
                             }
                         }
 
 
 
-                        if($role->slug == 'staff'){
+                        if ($role->slug == 'staff') {
                             $url = $url . '/sf/dashboard';
-                        } elseif ($role->slug == 'hr'){
+                        } elseif ($role->slug == 'hr') {
                             $url = $url . '/hr/dashboard';
                         }
 
                         return Redirect::to($url);
-
                     }
                 }
-
             }
 
             return $this->sendLoginResponse($request);
         } else {
 
-            session(['error' =>'Invalid email or password!, Please try again']);
+            session(['error' => 'Invalid email or password!, Please try again']);
         }
 
         // If the login attempt was unsuccessful we will increment the number of attempts
@@ -322,5 +330,33 @@ class LoginController extends Controller
         }
 
         return redirect($this->redirectPath());
+    }
+
+
+    protected function checkPlanAndExpiry($company)
+    {
+        if (is_object($company)) {
+            $currentPlan = $company->currentExpiredSubscription();
+
+            if (!$currentPlan || !$currentPlan->plan) {
+                return false;
+            }
+
+            $compSubPlan = $currentPlan->plan;
+
+            $isFreeTrial = strtolower($compSubPlan->name) === 'manual';
+
+            $expiryDate = Carbon::parse($currentPlan->enddate);
+            $today = Carbon::today();
+
+            // Check if free trial has expired
+            $isFreeTrialExpired = $expiryDate->lessThanOrEqualTo($today);
+
+            if ($isFreeTrial && $isFreeTrialExpired) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

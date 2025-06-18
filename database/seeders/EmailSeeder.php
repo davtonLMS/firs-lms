@@ -249,5 +249,23 @@ class EmailSeeder extends Seeder
             ]);
         }
 
+
+        $content = 'Hello {{name}},<br><br>';
+        $content .= "We hope you enjoyed your free trial on our platform. Please note that your company's free trial has now expired. To continue enjoying uninterrupted access to your dashboard and features, kindly subscribe to a suitable plan.<br><br>";
+        $content .= 'Staff Count: <b>{{staff_count}}</b><br>';
+        $content .= 'Trial Start Date: <b>{{startdate}}</b><br>';
+        $content .= 'Trial End Date: <b>{{enddate}}</b><br><br>';
+        $content .= 'For subscription or assistance, please reach out to us at <a href="mailto:{{support_email}}">{{support_email}}</a>.<br><br>';
+
+        $exist = \App\Models\Emailcontent::where('slug','expired-free-trial')->first();
+        if(!is_object($exist)){
+            DB::table('emailcontent')->insert([
+                'name' => 'Free Trial Plan Expired',
+                'slug' => 'expired-free-trial',
+                'content'=>$content,
+            ]);
+        }
+
+
     }
 }
