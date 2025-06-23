@@ -58,11 +58,21 @@ class GeneralMail extends Mailable
                 } elseif($this->data['company'] == 'armacademy') {
                     return $this->view($this->data['template'])
 //                        ->from('armacademy@arm.com.ng')
-                        ->from($address = 'armacademy@arm.com.ng', $name = 'ARM Academy')
+                        // ->from($address = 'armacademy@arm.com.ng', $name = 'ARM Academy')
+                       ->from('noreply@davtonlms.com')
                         ->subject($this->data['subject'])
                         ->with([ 'msg' => $this->data['msg']]);
 
-                } elseif($this->data['company'] == 'providusacademy') {
+                }  elseif($this->data['company'] == 'firs') {
+                    return $this->view($this->data['template'])
+                    //    ->from('lms@firs.gov.ng')
+                        ->from('noreply@davtonlms.com')
+                        // ->from($address = 'armacademy@arm.com.ng', $name = 'ARM Academy')
+                        ->subject($this->data['subject'])
+                        ->with([ 'msg' => $this->data['msg']]);
+
+                }
+                elseif($this->data['company'] == 'providusacademy') {
                     return $this->view($this->data['template'])
                         ->from($address = 'hrm@providusbank.com', $name = 'PRODEMY')
                         ->subject($this->data['subject'])
