@@ -49,7 +49,7 @@ class GeneralMail extends Mailable
                     return $this->view($this->data['template'])
                         ->from('etzlms@etranzactng.com')
                         ->subject($this->data['subject'])
-                        ->with(['msg' => $this->data['msg']]);
+                        ->with(['msg' => $this->data['msg']]); 
                 } elseif($this->data['company'] == 'learninghub') {
                     return $this->view($this->data['template'])
                         ->from('learninghub@accionmfb.com')

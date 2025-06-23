@@ -9,6 +9,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
+use Illuminate\Support\Facades\Log;
 
 
 use App\Models\Mail as Mailer;
@@ -48,6 +49,9 @@ class SendEmail implements ShouldQueue
 
         $company = Company::find($mailer->company_id);
 
+        // dd($mailer, $company);
+
+        Log::info('Email Job file company: '.$company);
         $emaildata['subject'] = $mailer->subject;
 
         $emaildata['msg'] = $mailer->content;
@@ -66,22 +70,21 @@ class SendEmail implements ShouldQueue
 
         $emaildata['msg'] = $mailer->content;
 
-        //get email notification status
+        Log::info('Email Job file emaildata:', $emaildata);
+        //get email notification status Solomon123
         $emailNotificationUser = Email_notification_user::where('user_id',$mailer->user_id)
             ->where('email_notification_id', $mailer->email_notification_id)
             ->first();
-
         if(is_object($emailNotificationUser))
         {
             $this->mail->status = 2;
             $this->mail->save();
         } else {
             Mail::to($mailer->to)->send(new GeneralMail($emaildata));
+            Log::info('Email Job file new line: '.$mailer->to);
 
             $this->mail->status = 1;
             $this->mail->save();
         }
-
-
     }
 }

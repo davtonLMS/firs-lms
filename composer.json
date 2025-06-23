@@ -39,7 +39,8 @@
         "mews/captcha": "^3.2",
         "microsoft/microsoft-graph": "^1.18",
         "owen-it/laravel-auditing": "^12.0",
-        "rap2hpoutre/laravel-log-viewer": "^2.0"
+        "rap2hpoutre/laravel-log-viewer": "^2.0",
+        "socialiteproviders/manager": "^4.8"
     },
     "require-dev": {
         "spatie/laravel-ignition": "^1.0",
