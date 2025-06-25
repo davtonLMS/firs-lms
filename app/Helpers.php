@@ -12,6 +12,7 @@ use App\Models\Scorm_log;
 use App\Models\Status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 if(!function_exists('getCertLink')) {
     function getCertLink($id, $created_at)
@@ -122,6 +123,29 @@ if(!function_exists('days_between')){
         $datetime2 = new \DateTime($to_date);
         $interval = $datetime1->diff($datetime2);
         return $interval->days;
+    }
+}
+
+
+if(!function_exists('days_difference')){
+    function days_difference($from, $to) {
+        $fromDate = Carbon::parse($from);
+        $toDate = Carbon::parse($to);
+
+        $diffInMinutes = $fromDate->diffInMinutes($toDate);
+        $diffInHours = $fromDate->diffInHours($toDate);
+        $diffInDays = $fromDate->diffInDays($toDate);
+        $diffInMonths = $fromDate->diffInMonths($toDate);
+
+        if ($diffInMinutes < 60) {
+            return $diffInMinutes . ' minute' . ($diffInMinutes !== 1 ? 's' : '');
+        } elseif ($diffInHours < 24) {
+            return $diffInHours . ' hour' . ($diffInHours !== 1 ? 's' : '');
+        } elseif ($diffInDays < 30) {
+            return $diffInDays . ' day' . ($diffInDays !== 1 ? 's' : '');
+        } else {
+            return $diffInMonths . ' month' . ($diffInMonths !== 1 ? 's' : '');
+        }
     }
 }
 
