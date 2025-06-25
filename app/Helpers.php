@@ -129,23 +129,37 @@ if(!function_exists('days_between')){
 
 if(!function_exists('days_difference')){
     function days_difference($from, $to) {
+        
         $fromDate = Carbon::parse($from);
         $toDate = Carbon::parse($to);
 
-        $diffInMinutes = $fromDate->diffInMinutes($toDate);
-        $diffInHours = $fromDate->diffInHours($toDate);
-        $diffInDays = $fromDate->diffInDays($toDate);
-        $diffInMonths = $fromDate->diffInMonths($toDate);
+        // Get diff in a DateInterval object
+        $diff = $fromDate->diff($toDate);
 
-        if ($diffInMinutes < 60) {
-            return $diffInMinutes . ' minute' . ($diffInMinutes !== 1 ? 's' : '');
-        } elseif ($diffInHours < 24) {
-            return $diffInHours . ' hour' . ($diffInHours !== 1 ? 's' : '');
-        } elseif ($diffInDays < 30) {
-            return $diffInDays . ' day' . ($diffInDays !== 1 ? 's' : '');
-        } else {
-            return $diffInMonths . ' month' . ($diffInMonths !== 1 ? 's' : '');
+        $parts = [];
+
+        if ($diff->y > 0) {
+            $parts[] = $diff->y . ' year' . ($diff->y > 1 ? 's' : '');
         }
+        if ($diff->m > 0) {
+            $parts[] = $diff->m . ' month' . ($diff->m > 1 ? 's' : '');
+        }
+        if ($diff->d > 0) {
+            $parts[] = $diff->d . ' day' . ($diff->d > 1 ? 's' : '');
+        }
+        if ($diff->h > 0) {
+            $parts[] = $diff->h . ' hour' . ($diff->h > 1 ? 's' : '');
+        }
+        if ($diff->i > 0) {
+            $parts[] = $diff->i . ' minute' . ($diff->i > 1 ? 's' : '');
+        }
+
+        // If everything is zero (same time)
+        if (empty($parts)) {
+            return '0 minutes';
+        }
+
+        return implode(', ', $parts);
     }
 }
 
