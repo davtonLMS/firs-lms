@@ -75,6 +75,8 @@ class SendEmail implements ShouldQueue
         $emailNotificationUser = Email_notification_user::where('user_id',$mailer->user_id)
             ->where('email_notification_id', $mailer->email_notification_id)
             ->first();
+
+        Log::info('Email Job file emailNotificationUser:', $emailNotificationUser);
         if(is_object($emailNotificationUser))
         {
             $this->mail->status = 2;
