@@ -76,7 +76,14 @@
 
                                                 <div class="col-lg-6">
                                                     <p class="mb-1">{{ $pat->learningPath->name }}</p>
-                                                    <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                   
+                                                       @if($pat->learningDuration)
+                                                            <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($pat->learningDuration->start)) }} - to {{ date('d M Y', strtotime($pat->learningDuration->end)) }}</p>
+
+                                                        @else
+                                                            <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                        @endif
+                                                    
                                                     <div class="mb-2 row ">
                                                         <div class="col-lg-4 pt-1">
                                                             <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
@@ -121,7 +128,8 @@
 
                                                 <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
                                                     <p class="mb-1">{{ $ass->course->name }}</p>
-                                                    <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p>
+                                                    <!-- <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p> -->
+                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
 
                                                     <?php
                                                     $progress_bar = $ass->progress_bar;
@@ -136,11 +144,11 @@
                                                             <div class="progress">
                                                                 <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
                                                             </div>
-                                                        </div>
+                                                        </div> 
                                                         @else
                                                         <div class="col-lg-7 pt-1">
                                                             <div class="progress">
-                                                                {{-- <div class="bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Completed
+                                                                {{-- <div class="bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Completed 
                                                             </div>--}}
                                                         </div>
                                                     </div>
