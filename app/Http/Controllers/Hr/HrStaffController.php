@@ -202,7 +202,7 @@ class HrStaffController extends Controller
                 'gender_id' => 'required',
                 'department_id' => 'required',
                 'division_id' => 'required',
-                'job_title' => 'required',
+                'job_title' => 'required', 
             ]);
             if ($validator->fails()) {
 

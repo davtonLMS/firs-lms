@@ -494,7 +494,7 @@
 <!-- single staff upload Modal -->
 <div class="modal fade" id="single-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
+        <div class="modal-content" style="padding: 10px;">
             <div class="modal-header">
                 <h6 class="modal-title text-center mx-auto">Add a Staff</h6>
                 <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
@@ -531,14 +531,14 @@
                             </div>
 
                         </div>
-                        <div class="form-group col-lg-4">
+                        <!-- <div class="form-group col-lg-4">
                             <select type="text" class="custom-select dim" name="department_id">
                                 <option>Department</option>
                                 @foreach($department as $dep)
                                 <option value="{{ $dep->id }}">{{ $dep->name }}</option>
                                 @endforeach
                             </select>
-                        </div>
+                        </div> -->
                     </div>
 
                     <div class="form-row">
@@ -561,7 +561,7 @@
                                 <input type="text" name="job_title" class="form-control rounded-0" placeholder="Job Title " >
                             </div>
                             <div class="form-group col-lg-6">
-                                <select type="text" class="custom-select dim">
+                                <select type="text" class="custom-select dim" name="division_id">
                                     <option>Group</option>
                                     @foreach($division as $dep)
                                         <option value="{{ $dep->id }}">{{ $dep->name }}</option>
