@@ -401,7 +401,7 @@
         align-items: center;
         height: 100vh;
         width: 100vw;
-        background-image: url("./assets/bg.jpg");
+        background-image: url("/certs/assets/bg.jpg");
         background-repeat: no-repeat;
         /* background-position: right 25% bottom 45%; */
         background-size: 100% 100%;
@@ -563,7 +563,7 @@
 
       .signature::before {
         content: "";
-        background: url("./assets/signature.png") no-repeat center center/cover;
+        background: url("/certs/assets/signature.png") no-repeat center center/cover;
         position: absolute;
         width: 60%;
         height: 4rem;
@@ -619,7 +619,7 @@
         </div>
       </div>
       <div class="logo">
-        <img src="./assets/logo.png" alt="" />
+        <img src="/certs/assets/logox.png" alt="" />
       </div>
     </div>
   </body>
