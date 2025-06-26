@@ -51,7 +51,7 @@ class SendEmail implements ShouldQueue
 
         // dd($mailer, $company);
 
-        Log::info('Email Job file company: ' . $company);
+        // Log::info('Email Job file company: ' . $company);
         $emaildata['subject'] = $mailer->subject;
 
         $emaildata['msg'] = $mailer->content;
@@ -70,7 +70,7 @@ class SendEmail implements ShouldQueue
 
         $emaildata['msg'] = $mailer->content;
 
-        Log::info('Email Job file emaildata:', $emaildata);
+        // Log::info('Email Job file emaildata:', $emaildata);
         //get email notification status Solomon123
 
         try {

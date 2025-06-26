@@ -85,7 +85,7 @@ class AssignStaffsToGroup implements ShouldQueue
                     $mail->content = $msg;
                     $mail->save();
 
-                    Log::info('Email learning group dispatched to: '.$staff->email); 
+                    // Log::info('Email learning group dispatched to: '.$staff->email); 
                     SendEmail::dispatch($mail);
                 }
             }
