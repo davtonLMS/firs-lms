@@ -31,58 +31,59 @@ class GeneralMail extends Mailable
     public function build()
     {
         //get user
-        if(isset($this->data['attachedfile'])){
+        if (isset($this->data['attachedfile'])) {
             return $this->view('emails.default')
                 ->attach($this->data['attachedfile'])
                 ->subject($this->data['subject'])
-                ->with([ 'msg' => $this->data['msg']]);
+                ->with(['msg' => $this->data['msg']]);
         } else {
-            if(isset($this->data['company'])){
+            if (isset($this->data['company'])) {
 
-//
-                if($this->data['company'] == 'fcmblms'){
+                //
+                if ($this->data['company'] == 'fcmblms') {
                     return $this->view($this->data['template'])
                         ->from('training.academy@fcmb.com')
                         ->subject($this->data['subject'])
-                        ->with([ 'msg' => $this->data['msg']]);
-                } elseif($this->data['company'] == 'etranzactng') {
+                        ->with(['msg' => $this->data['msg']]);
+                } elseif ($this->data['company'] == 'etranzactng') {
                     return $this->view($this->data['template'])
                         ->from('etzlms@etranzactng.com')
                         ->subject($this->data['subject'])
-                        ->with(['msg' => $this->data['msg']]); 
-                } elseif($this->data['company'] == 'learninghub') {
+                        ->with(['msg' => $this->data['msg']]);
+                } elseif ($this->data['company'] == 'learninghub') {
                     return $this->view($this->data['template'])
                         ->from('learninghub@accionmfb.com')
                         ->subject($this->data['subject'])
-                        ->with([ 'msg' => $this->data['msg']]);
-                } elseif($this->data['company'] == 'armacademy') {
+                        ->with(['msg' => $this->data['msg']]);
+                } elseif ($this->data['company'] == 'armacademy') {
                     return $this->view($this->data['template'])
-//                        ->from('armacademy@arm.com.ng')
+                        //                        ->from('armacademy@arm.com.ng')
                         // ->from($address = 'armacademy@arm.com.ng', $name = 'ARM Academy')
-                       ->from('noreply@davtonlms.com')
+                        ->from('noreply@davtonlms.com')
                         ->subject($this->data['subject'])
-                        ->with([ 'msg' => $this->data['msg']]);
-
-                } 
-                elseif($this->data['company'] == 'providusacademy') {
+                        ->with(['msg' => $this->data['msg']]);
+                }elseif ($this->data['company'] == 'learning') {
+                    return $this->view($this->data['template'])
+                        ->from('noreply@davtonlms.com')
+                        ->subject($this->data['subject'])
+                        ->with(['msg' => $this->data['msg']]);
+                }
+                 elseif ($this->data['company'] == 'providusacademy') {
                     return $this->view($this->data['template'])
                         ->from($address = 'hrm@providusbank.com', $name = 'PRODEMY')
                         ->subject($this->data['subject'])
-                        ->with([ 'msg' => $this->data['msg']]);
+                        ->with(['msg' => $this->data['msg']]);
                 } else {
                     return $this->view($this->data['template'])
                         ->subject($this->data['subject'])
-                        ->with([ 'msg' => $this->data['msg']]);
+                        ->with(['msg' => $this->data['msg']]);
                 }
-
             } else {
                 return $this->view($this->data['template'])
                     ->from('noreply@davtonlms.com')
                     ->subject($this->data['subject'])
-                    ->with([ 'msg' => $this->data['msg']]);
+                    ->with(['msg' => $this->data['msg']]);
             }
-
         }
-
     }
 }
