@@ -82,9 +82,9 @@ class SendEmail implements ShouldQueue
             $this->mail->status = 2;
             $this->mail->save();
         } else {
-            Log::info('Email Job file new line: Got here first part ');
+            // Log::info('Email Job file new line: Got here first part ');
             Mail::to($mailer->to)->send(new GeneralMail($emaildata));
-            Log::info('Email Job file new line: ');
+            // Log::info('Email Job file new line: ');
 
             $this->mail->status = 1;
             $this->mail->save();
