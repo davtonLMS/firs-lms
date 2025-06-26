@@ -76,15 +76,15 @@ class SendEmail implements ShouldQueue
             ->where('email_notification_id', $mailer->email_notification_id)
             ->first();
 
-        // Log::info('Email Job file emailNotificationUser:', ['data' => $emailNotificationUser]);
+
         if(is_object($emailNotificationUser))
         {
             $this->mail->status = 2;
             $this->mail->save();
         } else {
-            Log::info('Email Job file new line: Got here first part '.$mailer->to);
+            Log::info('Email Job file new line: Got here first part ');
             Mail::to($mailer->to)->send(new GeneralMail($emaildata));
-            Log::info('Email Job file new line: '.$mailer->to);
+            Log::info('Email Job file new line: ');
 
             $this->mail->status = 1;
             $this->mail->save();
