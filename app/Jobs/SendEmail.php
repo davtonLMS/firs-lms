@@ -10,7 +10,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Facades\Log;
-
+use App\Exceptions\PageException;
 
 use App\Models\Mail as Mailer;
 
@@ -51,43 +51,46 @@ class SendEmail implements ShouldQueue
 
         // dd($mailer, $company);
 
-        Log::info('Email Job file company: '.$company);
+        Log::info('Email Job file company: ' . $company);
         $emaildata['subject'] = $mailer->subject;
 
         $emaildata['msg'] = $mailer->content;
 
-        if(is_object($company)) {
+        if (is_object($company)) {
             $emaildata['company'] = $company->domain;
-            if ($company->url != ""){
+            if ($company->url != "") {
                 Config::set('app.name', $company->name);
             }
         }
 
         $emaildata['template'] = "emails.default";
-        if($mailer->template != ""){
-            $emaildata['template'] = "emails.".$mailer->template;
+        if ($mailer->template != "") {
+            $emaildata['template'] = "emails." . $mailer->template;
         }
 
         $emaildata['msg'] = $mailer->content;
 
         Log::info('Email Job file emaildata:', $emaildata);
         //get email notification status Solomon123
-        $emailNotificationUser = Email_notification_user::where('user_id',$mailer->user_id)
-            ->where('email_notification_id', $mailer->email_notification_id)
-            ->first();
+
+        try {
+            $emailNotificationUser = Email_notification_user::where('user_id', $mailer->user_id)
+                ->where('email_notification_id', $mailer->email_notification_id)
+                ->first();
 
 
-        if(is_object($emailNotificationUser))
-        {
-            $this->mail->status = 2;
-            $this->mail->save();
-        } else {
-            // Log::info('Email Job file new line: Got here first part ');
-            Mail::to($mailer->to)->send(new GeneralMail($emaildata));
-            // Log::info('Email Job file new line: ');
+            if (is_object($emailNotificationUser)) {
+                $this->mail->status = 2;
+                $this->mail->save();
+            } else {
 
-            $this->mail->status = 1;
-            $this->mail->save();
+                Mail::to($mailer->to)->send(new GeneralMail($emaildata));;
+
+                $this->mail->status = 1;
+                $this->mail->save();
+            }
+        } catch (\Throwable $e) {
+            throw new PageException($e);
         }
     }
 }
