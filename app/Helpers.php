@@ -12,6 +12,7 @@ use App\Models\Scorm_log;
 use App\Models\Status;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Carbon\Carbon;
 
 if(!function_exists('getCertLink')) {
     function getCertLink($id, $created_at)
@@ -122,6 +123,43 @@ if(!function_exists('days_between')){
         $datetime2 = new \DateTime($to_date);
         $interval = $datetime1->diff($datetime2);
         return $interval->days;
+    }
+}
+
+
+if(!function_exists('days_difference')){
+    function days_difference($from, $to) {
+        
+        $fromDate = Carbon::parse($from);
+        $toDate = Carbon::parse($to);
+
+        // Get diff in a DateInterval object
+        $diff = $fromDate->diff($toDate);
+
+        $parts = [];
+
+        if ($diff->y > 0) {
+            $parts[] = $diff->y . ' year' . ($diff->y > 1 ? 's' : '');
+        }
+        if ($diff->m > 0) {
+            $parts[] = $diff->m . ' month' . ($diff->m > 1 ? 's' : '');
+        }
+        if ($diff->d > 0) {
+            $parts[] = $diff->d . ' day' . ($diff->d > 1 ? 's' : '');
+        }
+        if ($diff->h > 0) {
+            $parts[] = $diff->h . ' hour' . ($diff->h > 1 ? 's' : '');
+        }
+        if ($diff->i > 0) {
+            $parts[] = $diff->i . ' minute' . ($diff->i > 1 ? 's' : '');
+        }
+
+        // If everything is zero (same time)
+        if (empty($parts)) {
+            return '0 minutes';
+        }
+
+        return implode(', ', $parts);
     }
 }
 
