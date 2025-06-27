@@ -19,7 +19,8 @@ use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Rap2hpoutre\LaravelLogViewer\LogViewerController;
-
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TestMail;
 
 /*
 |--------------------------------------------------------------------------
@@ -114,6 +115,12 @@ Route::get('tmscertview/{id}', [SfCourseController::class,'tmscertview']);
 Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
+
+
+Route::get('/send-test-email', function () {
+    Mail::to('abdullahi.mahmud@firs.gov.ng')->send(new TestMail('Solomon'));
+    return 'Test email sent!';
+});
 
 Route::get('/push-notificaiton', [WebNotificationController::class, 'index'])->name('push-notificaiton');
 Route::post('/store-token', [WebNotificationController::class, 'storeToken'])->name('store.token');
