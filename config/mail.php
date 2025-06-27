@@ -51,7 +51,7 @@ return [
             'host' => env('MAIL_HOST', '10.2.0.147'),
             'port' => env('MAIL_PORT', 25),
             'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('MAIL_USERNAME','lms@firs.gov.ng'),
+            'username' => env('MAIL_USERNAME','lms'),
             'password' => env('MAIL_PASSWORD','LMS@12345'),
             'timeout' => null,
             'auth_mode' => null,
