@@ -62,12 +62,6 @@ class GeneralMail extends Mailable
                         ->from('noreply@davtonlms.com')
                         ->subject($this->data['subject'])
                         ->with(['msg' => $this->data['msg']]);
-                }elseif ($this->data['company'] == 'learning') {
-                    return $this->view($this->data['template'])
-                        ->from('lms@firs.gov.ng')
-                        // ->from('noreply@davtonlms.com')
-                        ->subject($this->data['subject'])
-                        ->with(['msg' => $this->data['msg']]);
                 }
                  elseif ($this->data['company'] == 'providusacademy') {
                     return $this->view($this->data['template'])
@@ -81,7 +75,7 @@ class GeneralMail extends Mailable
                 }
             } else {
                 return $this->view($this->data['template'])
-                    ->from('noreply@davtonlms.com')
+                    ->from('lms@firs.gov.ng')
                     ->subject($this->data['subject'])
                     ->with(['msg' => $this->data['msg']]);
             }

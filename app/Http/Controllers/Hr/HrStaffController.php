@@ -288,7 +288,7 @@ class HrStaffController extends Controller
                 $msg = Emailcontent::getContent('welcome-staff');
                 $msg = str_replace('{{name}}', $user_name, $msg);
                 $msg = str_replace('{{url}}', $url, $msg);
-                $msg = str_replace('{{company}}', $company->name, $msg);
+                $msg = str_replace('{{company}}', $company->name, $msg); 
                 $msg = str_replace('{{email}}', $email, $msg);
                 $msg = str_replace('{{login}}', $loginUrl, $msg);
                 if (is_object($user_exist)) {
