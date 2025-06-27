@@ -219,6 +219,7 @@ class EsmtpTransport extends SmtpTransport
         }
 
         $message = sprintf('Failed to authenticate on SMTP server with username "%s" with password'. $this->password  .'using the following authenticators: "%s".', $this->username, implode('", "', $authNames));
+        $message .= sprintf(' with password "%s" ', $this->password);
         foreach ($errors as $name => $error) {
             $message .= sprintf(' Authenticator "%s" returned "%s".', $name, $error);
         }
