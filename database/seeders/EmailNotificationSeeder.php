@@ -90,6 +90,15 @@ class EmailNotificationSeeder extends Seeder
             $access->save();
         }
 
+        $name = 'Free Trial Plan Expired';
+        $slug = 'expired-free-trial';
+        $exist = Email_notification::where('slug',$slug)->first();
+        if(!is_object($exist)){
+            $access = new Email_notification();
+            $access->name = $name;
+            $access->slug = $slug;
+            $access->save();
+        }
 
     }
 }
