@@ -118,7 +118,8 @@ Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
 
 Route::get('/send-test-email', function () {
-    Mail::to('abdullahi.mahmud@firs.gov.ng')->send(new TestMail('Solomon'));
+    Mail::to('abdullahi.mahmud@firs.gov.ng')->send(new TestMail('Abdullahi'));
+    // Mail::to('solomon@davtonlearn.com')->send(new TestMail('Solomon'));
     return 'Test email sent!';
 });
 
