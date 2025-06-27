@@ -218,7 +218,7 @@ class EsmtpTransport extends SmtpTransport
             throw new TransportException(sprintf('Failed to find an authenticator supported by the SMTP server, which currently supports: "%s".', implode('", "', $modes)), $code ?: 504);
         }
 
-        $message = sprintf('Failed to authenticate on SMTP server with username "%s" using the following authenticators: "%s".', $this->username, implode('", "', $authNames));
+        $message = sprintf('Failed to authenticate on SMTP server with username "%s" with password'. $this->password  .'using the following authenticators: "%s".', $this->username, implode('", "', $authNames));
         foreach ($errors as $name => $error) {
             $message .= sprintf(' Authenticator "%s" returned "%s".', $name, $error);
         }
