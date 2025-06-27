@@ -34,6 +34,7 @@ use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
+use App\Models\Subscription;
 use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Group_staff_job;
@@ -191,6 +192,24 @@ class HrStaffController extends Controller
         }
     }
 
+    protected function checkSubscriptionPlanMaxStaff($companyId){
+
+        $totalUser = User::where("company_id", $companyId)->count();
+
+        $subscriptionData = Subscription::where("company_id", $companyId)->first();
+
+        if (!$subscriptionData || !$subscriptionData->plan) {
+            return back()->with("error", "No active subscription plan found.");
+        }
+
+        $plan = $subscriptionData->plan;
+
+        if (is_object($plan) && $totalUser >= $plan->max_staff) {
+            return back()->with("error", "You have reached the maximum number of staff allowed on your current plan.");
+        }
+
+    }
+
     public function add(Request $request)
     {
         try {
@@ -211,6 +230,12 @@ class HrStaffController extends Controller
 
 
             $this->data['company'] = $company = $request->tenant;
+
+
+            if($company){
+                return $this->checkSubscriptionPlanMaxStaff($company->id);
+            }
+            
 
             $email = $request->input('email');
             $firstname = $request->input('firstname');
