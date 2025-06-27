@@ -47,6 +47,7 @@
                                         Browse File (Zip Only)
                                     </label>
                                     <input name="zipfile" class="form-control" type="file" accept=".zip" required="">
+                                    <p style="color: #999; font-size: 12px;">Maximum upload file size: 300MB</p>
                                 </div>
 
                                 <div class="form-group">
