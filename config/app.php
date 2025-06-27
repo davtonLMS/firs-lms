@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'http://firs.gov.ng'),
+    'url' => env('APP_URL', 'https://firs.gov.ng'),
     'pushKey' => 'AAAABPBDhVs:APA91bHdcEE-5h10lDKHX_vId2Yr7_GDy4yzkH9vkdEAZfeLq6CD674dc8nZ5uPzUbO7arxcEm8Zdim4XPnMSkaMtaowLBQ9GdquSlSdKfi5oy5pStjNJ_FpbOljvF_EMfwvGfHjMUaw',
 
 
@@ -72,7 +72,7 @@ return [
     'control_email' => 'oluwafemikorede@gmail.com',
     'chat_license_key' => 'NIDQ6-WESOW-2GJ3U-8VXF8',
 
-    'asset_url' => env('ASSET_URL', 'http://learning.firs.gov.ng'),
+    'asset_url' => env('ASSET_URL', 'https://learning.firs.gov.ng'),
 
     'logo' => 'site/assets/img/davtonn.png',
     'emaillogo' => 'img/davtonlogoemail.svg',
