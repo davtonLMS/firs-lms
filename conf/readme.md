@@ -3,7 +3,7 @@
 ## Increasing file upload size
 
 -   Copy upload.ini file to apache conf folder
-    `sudo mv /path/to/upload.ini /etc/php/8.3/apache2/conf.d/99-upload.ini`
+    `sudo cp /path/to/upload.ini /etc/php/8.3/apache2/conf.d/99-upload.ini`
 
 -   Restart apache server
 
