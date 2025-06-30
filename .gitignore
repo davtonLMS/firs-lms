@@ -6,6 +6,7 @@
 /storage/*.key
 /scripts
 /rsc
+/vendor/
 scripts/server_deploy.sh
 .env
 .env.backup
