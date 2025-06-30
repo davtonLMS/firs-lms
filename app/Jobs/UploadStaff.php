@@ -23,6 +23,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Log;
 
 class UploadStaff implements ShouldQueue
 {
@@ -82,20 +83,22 @@ class UploadStaff implements ShouldQueue
 
                 if ($isExpired && isset($message) && !$notifiedHR) {
 
+                    Log::error("Account Limit Reached", ['expired' => $isExpired, 'message' => $message]);
+
                     $hrUser = User::where(['company_id' => $company_id, 'role' => 3])->first();
 
 
                     // Send email
                     $subject = "Account Limit Reached — Staff Capacity Exceeded";
-                    $message = Emailcontent::getContent('plan-user-limit-reached');
-                    $message = str_replace('{{name}}', $hrUser->first_name, $message);
-                    $message = str_replace('{{plan_limit}}', $plan_limit, $message);
-                    $message = str_replace('{{staff_count}}', $staff_count, $message);
-                    $message = str_replace('{{support_email}}', 'info@davtonlms.com', $message);
+                    $msg = Emailcontent::getContent('plan-user-limit-reached');
+                    $msg = str_replace('{{name}}', $hrUser->first_name, $msg);
+                    $msg = str_replace('{{plan_limit}}', $plan_limit, $msg);
+                    $msg = str_replace('{{staff_count}}', $staff_count, $msg);
+                    $msg = str_replace('{{support_email}}', 'info@davtonlms.com', $msg);
 
                     $data = [
                         'company_id' => $company_id,
-                        'content' => $message
+                        'content' => $msg
                     ];
 
                     $this->dispatchEmail($subject, $hrUser->email, $data);
