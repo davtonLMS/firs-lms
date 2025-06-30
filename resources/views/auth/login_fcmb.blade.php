@@ -48,7 +48,7 @@
 {{--                                        </div>--}}
 {{--                                    </div>--}}
 {{--                                    <div class="form-floating form-floating-custom mb-3">--}}
-{{--                                        <input type="password" class="form-control" id="input-password" name="password" placeholder="Enter Password">--}}
+{{--                                        <input type="password" class="form-control" id="input-password" autocomplete="off" name="password" placeholder="Enter Password">--}}
 {{--                                        <label for="input-password">Password</label>--}}
 {{--                                        <div class="form-floating-icon">--}}
 {{--                                            <i class="uil uil-padlock"></i>--}}

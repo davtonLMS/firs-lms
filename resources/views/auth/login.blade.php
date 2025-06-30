@@ -25,7 +25,7 @@
 
                             <div class="input-group"><span class="input-group-prepend"><span class="input-group-text"><span class="icon ion-md-lock"></span></span>
                                     </span>
-                                    <input class="form-control" name="password" type="password" placeholder="Password" />
+                                    <input class="form-control" name="password" autocomplete="off" type="password" placeholder="Password" />
                                 </div>
 
                             <p class="text-right mt-3">
