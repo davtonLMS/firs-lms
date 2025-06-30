@@ -1253,43 +1253,48 @@ class HrStaffController extends Controller
                         ->orderBy('id', 'desc')
                         ->first();
 
-                    $All_course_user =  explode(', ', $group_staff->users);
+                    // $All_course_user =  explode(', ', $group_staff->users);
+                    // foreach ($All_course_user as $user_id) {
+                    //     $course = Course::find($course_id);
 
-                    foreach ($All_course_user as $user_id) {
-                        $course = Course::find($course_id);
-                        $is_exist = Course_user::where('user_id', $user_id)
-                            ->where('course_id', $course_id)
-                            ->where('company_id', $company->id)
-                            ->whereNull('visible')
-                            ->first();
+                    //     $is_exist = Course_user::where('user_id', $user_id)
+                    //         ->where('course_id', $course_id)
+                    //         ->where('company_id', $company->id)
+                    //         // ->whereNull('visible')
+                    //         ->first();
 
-                        if (is_object($is_exist)) {
-                            continue;
-                        }
+                    //     if (is_object($is_exist)) {
 
-                        $staff = User::find($user_id);
+                    //         continue;
+                    //     }
 
-                        // dd($staff);
 
-                        $course_user = new Course_user();
-                        $course_user->user_id = $user_id;
-                        $course_user->course_id = $course_id;
-                        $course_user->reference = $reference;
-                        $course_user->assigned_date = date('Y-m-d H:i:s');
-                        $course_user->status_id = Status::getId('not-started');
-                        $course_user->company_id = $company->id;
-                        $course_user->course_duration_id = $course_duration->id;
-                        $course_user->course_mode_id = CourseMode::getId('assigned');
-                        $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-                        $course_user->department_id = $staff->department_id ?? null;
-                        $course_user->save();
-                    }
+                    //     $staff = User::find($user_id);
+                    //     $course_user = new Course_user();
+                    //     $course_user->user_id = $user_id;
+                    //     $course_user->course_id = $course_id;
+                    //     $course_user->reference = $reference;
+                    //     $course_user->assigned_date = now();
+                    //     $course_user->status_id = Status::getId('not-started');
+                    //     $course_user->company_id = $company->id;
+                    //     $course_user->course_duration_id = $course_duration->id;
+                    //     $course_user->course_mode_id = CourseMode::getId('assigned');
+                    //     $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                    //     $course_user->department_id = $staff->department_id ?? null;
+                    //     $course_user->save();
+
+                    // }
+
+
+
+                    // dd("Outside loop");
 
                     //add to  company activity log
                     $company_log = new CompanyActivityLog();
                     $company_log->company_id = $company->id;
                     $company_log->action = "Assigned course to group";
                     $company_log->save();
+                    // dd($company_log);
                     AssignCourseToGroup::dispatch($course_group);
                     session(['success' => 'Course assigned to group!']);
                     return back();
