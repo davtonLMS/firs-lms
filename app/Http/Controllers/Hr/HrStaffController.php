@@ -727,10 +727,10 @@ class HrStaffController extends Controller
                 $groupStaffJob = new Group_staff_job();
                 $groupStaffJob->company_id = $company->id;
                 $groupStaffJob->group_id = $group_id;
-                $groupStaffJob->users = implode(', ', $request->input('user_id'));
+                $groupStaffJob->users = implode(', ', $newUserIds);
                 $groupStaffJob->save();
 
-                $newUserIds = $request->input('user_id');
+                $newUserIds = $newUserIds;
                 foreach ($newUserIds as $key => $userid) {
                     $groupStaff = new Group_staff();
                     $groupStaff->group_id = $group_id;
