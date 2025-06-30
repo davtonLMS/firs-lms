@@ -1269,6 +1269,8 @@ class HrStaffController extends Controller
 
                         $staff = User::find($user_id);
 
+                        // dd($staff);
+
                         $course_user = new Course_user();
                         $course_user->user_id = $user_id;
                         $course_user->course_id = $course_id;
@@ -1279,7 +1281,7 @@ class HrStaffController extends Controller
                         $course_user->course_duration_id = $course_duration->id;
                         $course_user->course_mode_id = CourseMode::getId('assigned');
                         $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-                        $course_user->department_id = $staff->department_id;
+                        $course_user->department_id = $staff->department_id ?? null;
                         $course_user->save();
                     }
 
@@ -1288,9 +1290,9 @@ class HrStaffController extends Controller
                     $company_log->company_id = $company->id;
                     $company_log->action = "Assigned course to group";
                     $company_log->save();
-                    return back();
-                    session(['success' => 'Course assigned to group!']);
                     AssignCourseToGroup::dispatch($course_group);
+                    session(['success' => 'Course assigned to group!']);
+                    return back();
                 } else {
                     session(['error' => 'Unable to assign course!']);
                 }
