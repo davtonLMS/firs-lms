@@ -16,16 +16,16 @@ class EmailSeeder extends Seeder
     public function run()
     {
         $content = 'Hello <span style="color:#009cb2;">{{name}}</span>,<br><br>';
-        $content .= "We're glad you signed up for ".getConfig('app.name')." <br><br>";
+        $content .= "We're glad you signed up for " . getConfig('app.name') . " <br><br>";
         $content .= 'Please <a href="{{verifylink}}" target="_blank">click here</a> to verify your email<br><br>';
-        $content .= "Once again, welcome to ".getConfig('app.name')." <br>";
+        $content .= "Once again, welcome to " . getConfig('app.name') . " <br>";
 
-        $exist = \App\Models\Emailcontent::where('slug','welcome-email')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'welcome-email')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Welcome Email',
                 'slug' => 'welcome-email',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -35,12 +35,12 @@ class EmailSeeder extends Seeder
         $content .= 'Company: <b>{{company}}</b><br>';
         $content .= 'Sub-domain: <b>{{domain}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','welcome-hr')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'welcome-hr')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Welcome HR',
                 'slug' => 'welcome-hr',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -51,12 +51,12 @@ class EmailSeeder extends Seeder
         $content .= 'Username: <b>{{email}}</b><br>';
         $content .= 'Temporary Password: <b>{{password}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','welcome-staff')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'welcome-staff')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Welcome Staff',
                 'slug' => 'welcome-staff',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -69,12 +69,12 @@ class EmailSeeder extends Seeder
         $content .= 'Start Date: <b>{{startdate}}</b><br>';
         $content .= 'End Date: <b>{{enddate}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','new-subscription')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'new-subscription')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'New Subscription',
                 'slug' => 'new-subscription',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -88,12 +88,12 @@ class EmailSeeder extends Seeder
         $content .= 'Start Date: <b>{{startdate}}</b><br>';
         $content .= 'End Date: <b>{{enddate}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','new-subscription-admin')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'new-subscription-admin')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'New Subscription Admin',
                 'slug' => 'new-subscription-admin',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -103,12 +103,12 @@ class EmailSeeder extends Seeder
         $content .= 'Email: <b>{{email}}</b><br>';
         $content .= 'Password: <b>{{password}}</b><br>';
 
-        $exist = Emailcontent::where('slug','add-hr')->first();
-        if(!is_object($exist)){
+        $exist = Emailcontent::where('slug', 'add-hr')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Add HR',
                 'slug' => 'add-hr',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -119,12 +119,12 @@ class EmailSeeder extends Seeder
         $content .= 'Amount Due: <b>{{amount}}</b><br>';
         $content .= 'Plan Count: <b>{{staff_count}}</b><br>';
 
-        $exist = Emailcontent::where('slug','invoice-notification')->first();
-        if(!is_object($exist)){
+        $exist = Emailcontent::where('slug', 'invoice-notification')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Invoice Notification',
                 'slug' => 'invoice-notification',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -135,12 +135,12 @@ class EmailSeeder extends Seeder
         $content .= 'Staff: <b>{{userName}}</b><br>';
         $content .= 'Request Date: <b>{{requestDate}}</b><br>';
 
-        $exist = Emailcontent::where('slug','course-request')->first();
-        if(!is_object($exist)){
+        $exist = Emailcontent::where('slug', 'course-request')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Course Request',
                 'slug' => 'course-request',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -152,12 +152,12 @@ class EmailSeeder extends Seeder
         $content .= 'Time: <b>{{time}}</b><br>';
         $content .= 'Participants: <b>{{participants}}</b><br>';
 
-        $exist = Emailcontent::where('slug','webinar-to-hr')->first();
-        if(!is_object($exist)){
+        $exist = Emailcontent::where('slug', 'webinar-to-hr')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Webinar To Hr',
                 'slug' => 'webinar-to-hr',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -169,12 +169,12 @@ class EmailSeeder extends Seeder
         $content .= 'Time: <b>{{time}}</b><br>';
         $content .= 'Link: <b>{{link}}</b><br>';
 
-        $exist = Emailcontent::where('slug','webinar-to-staff')->first();
-        if(!is_object($exist)){
+        $exist = Emailcontent::where('slug', 'webinar-to-staff')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Webinar To Staff',
                 'slug' => 'webinar-to-staff',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -183,12 +183,12 @@ class EmailSeeder extends Seeder
         $content .= "You have just been added to a learning group on " . config('app.name') . ", see details below...<br><br>";
         $content .= 'Learning Group: <b>{{group}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','add-group')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'add-group')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Add To A Learning Group',
                 'slug' => 'add-group',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -196,12 +196,12 @@ class EmailSeeder extends Seeder
         $content .= "You have just been assigned a course on " . config('app.name') . ", see details below...<br><br>";
         $content .= 'Course: <b>{{course}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','add-course')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'add-course')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Assign Course To Staff',
                 'slug' => 'add-course',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -210,12 +210,12 @@ class EmailSeeder extends Seeder
         $content .= "You have just been added to a Learning Path on " . config('app.name') . ", see details below...<br><br>";
         $content .= 'Learning Path: <b>{{path}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','add-path')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'add-path')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Add To A Learning Path',
                 'slug' => 'add-path',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -225,12 +225,12 @@ class EmailSeeder extends Seeder
         $content .= 'Learning Path: <b>{{learningPath}}</b><br>';
         $content .= 'Course: <b>{{courseName}}</b><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','add-path-course')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'add-path-course')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Add Course To A Learning Path',
                 'slug' => 'add-path-course',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -240,12 +240,12 @@ class EmailSeeder extends Seeder
         $content .= 'Course: <b>{{courseName}}</b><br>';
         $content .= 'Date Assigned: {{dateAssigned}}<b></b><br>';
 
-        $exist = Emailcontent::where('slug','course-reminder')->first();
-        if(!is_object($exist)){
+        $exist = Emailcontent::where('slug', 'course-reminder')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Course Reminder',
                 'slug' => 'course-reminder',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
@@ -257,15 +257,30 @@ class EmailSeeder extends Seeder
         $content .= 'Trial End Date: <b>{{enddate}}</b><br><br>';
         $content .= 'For subscription or assistance, please reach out to us at <a href="mailto:{{support_email}}">{{support_email}}</a>.<br><br>';
 
-        $exist = \App\Models\Emailcontent::where('slug','expired-free-trial')->first();
-        if(!is_object($exist)){
+        $exist = \App\Models\Emailcontent::where('slug', 'expired-free-trial')->first();
+        if (!is_object($exist)) {
             DB::table('emailcontent')->insert([
                 'name' => 'Free Trial Plan Expired',
                 'slug' => 'expired-free-trial',
-                'content'=>$content,
+                'content' => $content,
             ]);
         }
 
+        $content = 'Hello {{name}},<br><br>';
+        $content .= "We hope you're enjoying your experience on our platform.<br><br>";
+        $content .= "Please note that your organization has reached the maximum number of users allowed on your current subscription plan. As a result, you will not be able to add new users until your plan is upgraded.<br><br>";
+        $content .= 'Allowed Staff Limit: <b>{{plan_limit}}</b><br>';
+        $content .= 'Current Staff Count: <b>{{staff_count}}</b><br><br>';
+        $content .= 'To upgrade your plan or for further assistance, kindly reach out to us at <a href="mailto:{{support_email}}">{{support_email}}</a>.<br><br>';
+        $content .= 'Thank you for choosing us.<br><br>';
 
+        $exist = \App\Models\Emailcontent::where('slug', 'plan-user-limit-reached')->first();
+        if (!is_object($exist)) {
+            DB::table('emailcontent')->insert([
+                'name' => 'Plan User Limit Reached',
+                'slug' => 'plan-user-limit-reached',
+                'content' => $content,
+            ]);
+        }
     }
 }
