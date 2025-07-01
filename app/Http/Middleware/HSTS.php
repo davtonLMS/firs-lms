@@ -12,9 +12,12 @@ class HSTS
     {
         $response = $next($request);
 
-        $response->header('Strict-Transport-Security', 'max-age=31536000; includeSubdomains');
+        if ($request->secure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+        }
+        
+        // $response->header('Strict-Transport-Security', 'max-age=31536000; includeSubdomains');
 
         return $response;
     }
-
 }
