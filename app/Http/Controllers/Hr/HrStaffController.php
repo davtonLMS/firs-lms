@@ -1183,6 +1183,7 @@ class HrStaffController extends Controller
 
             $this->data['allstaff'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('hr'))
+                ->select('firstname', 'lastname', 'staffid', "email", 'id')
                 ->get();
 
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
