@@ -117,7 +117,7 @@ class HrStaffController extends Controller
                 ->select('firstname', 'lastname','staffid', 'subsidiary_id','email','id','department','created_at','division_id','stafflevel','job_title', 'gender_id', 'phone')
                 ->orderBy('id', 'desc');
 
-            $staffs->load(['subsidiary', 'gender', 'division']);
+            // $staffs->load(['subsidiary', 'gender', 'division']);
 
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
