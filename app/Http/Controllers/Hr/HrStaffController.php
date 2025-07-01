@@ -111,11 +111,11 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
-            // firstname, lastname, staffid, email, id, subsidiary, department, created_at, division_id, stafflevel, job_title, gender_id, phone
+            // firstname, lastname, staffid, email, id, subsidiary, department_id, created_at, division_id, stafflevel, job_title, gender_id, phone
            
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
-              
+                  ->select('firstname', 'lastname','staffid', 'subsidiary_id','email','id','department_id','created_at','division_id','stafflevel','job_title', 'gender_id', 'phone')
                 ->orderBy('id', 'desc');
 
             // $staffs->load(['subsidiary', 'gender', 'division']);
