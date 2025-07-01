@@ -114,8 +114,10 @@ class HrStaffController extends Controller
             // firstname, lastname, staffid, email, id, subsidiary, department, created_at, division_id, stafflevel, job_title, gender_id, phone
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
-                ->select('firstname', 'lastname','staffid','email','id','subsidiary','department','created_at','division_id','stafflevel','job_title', 'gender_id', 'phone')
+                ->select('firstname', 'lastname','staffid', 'subsidiary_id','email','id','department','created_at','division_id','stafflevel','job_title', 'gender_id', 'phone')
                 ->orderBy('id', 'desc');
+
+            $staffs->load(['subsidiary', 'gender', 'division']);
 
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
                 $fromDate = $_GET['sd'];
@@ -439,6 +441,7 @@ class HrStaffController extends Controller
                     $active_status_id = Status::getId('active');
                     $today = date('Y-m-d');
 
+                    $mail_template = Emailcontent::getContent('welcome-staff');
 
                     //to save excel in my local
                     // $rows = Excel::toArray(new ExcelImport(), $request->file('excel'));
