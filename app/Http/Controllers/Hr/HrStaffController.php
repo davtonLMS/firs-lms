@@ -111,8 +111,10 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
+            // firstname, lastname, staffid, email, id, subsidiary, department, created_at, division_id, stafflevel, job_title, gender_id, phone
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
+                ->select('firstname', 'lastname','staffid','email','id','subsidiary','department','created_at','division_id','stafflevel','job_title', 'gender_id', 'phone')
                 ->orderBy('id', 'desc');
 
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
@@ -1016,7 +1018,8 @@ class HrStaffController extends Controller
                 return back()->with('error', 'group is invalid');
             }
 
-            $this->data['allstaff'] = User::where('company_id', $company->id)->get();
+            $this->data['allstaff'] = User::where('company_id', $company->id)->select('firstname', 'lastname', 'staffid', 'id')->get(); 
+   
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
                 ->with('user')
                 ->orderBy('id', 'desc')
