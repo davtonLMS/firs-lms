@@ -23,6 +23,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class AssignCourseToGroup implements ShouldQueue
 {
@@ -49,7 +50,7 @@ class AssignCourseToGroup implements ShouldQueue
     {
         $course_group = $this->course_group;
         //get users
-        $group_staffs = Group_staff::where('group_id',$course_group->group_id)->has('user')->get();
+        $group_staffs = Group_staff::where('group_id', $course_group->group_id)->has('user')->get();
         $company = Company::find($course_group->company_id);
 
         $status_id = Status::getId('not-started');
@@ -60,20 +61,32 @@ class AssignCourseToGroup implements ShouldQueue
         $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
 
-        $courseDuration = Course_duration::where('course_id',$course_group->course_id)->orderBy('id','desc')->first();
+        $courseDuration = Course_duration::where('course_id', $course_group->course_id)->orderBy('id', 'desc')->first();
         $duration = days_between($courseDuration->start, $courseDuration->end);
-        $daysLeft = $duration. " day(s)";
+        $daysLeft = $duration . " day(s)";
         $rawMsg = Emailcontent::getContent('add-course');
 
         do {
-            $reference = "cus".$course_group->course_id.time();
+            $reference = "cus" . $course_group->course_id . time();
             $is_exist = Course_user::where('reference', $reference)->first();
-        } while(!is_null($is_exist));
+        } while (!is_null($is_exist));
 
         //assign courses to user
-        $staffCount=0;
-        foreach ($group_staffs as $groupStaff)
-        {
+        $staffCount = 0;
+
+        foreach ($group_staffs as $groupStaff) {
+
+            $is_exist = Course_user::where('user_id', $groupStaff->user_id)
+                ->where('course_id', $course_group->course_id)
+                ->where('company_id', $company->id)
+                // ->whereNull('visible')
+                ->first();
+
+            if (is_object($is_exist)) {
+
+                continue;
+            }
+
             $course_user = new Course_user();
             $course_user->company_id = $course_group->company_id;
             $course_user->assigned_date = date('Y-m-d');
@@ -85,7 +98,7 @@ class AssignCourseToGroup implements ShouldQueue
             $course_user->user_id = $groupStaff->user_id;
             $course_user->save();
 
-
+            // Log::info('Got here', ['course_user', $course_user]);
             //send email
             $mail = new Mail;
             $mail->subject = 'Learning Group Course Assignment';
@@ -96,13 +109,13 @@ class AssignCourseToGroup implements ShouldQueue
 
             $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
             if ($company->url != "") {
-                $loginUrl = $company->url.'/login';
+                $loginUrl = $company->url . '/login';
             }
 
 
             $msg = $rawMsg;
             $msg = str_replace('{{course}}', $course_group->course->name, $msg);
-            $msg = str_replace('{{name}}', $groupStaff->user->firstname.' '.$groupStaff->user->lastname, $msg);
+            $msg = str_replace('{{name}}', $groupStaff->user->firstname . ' ' . $groupStaff->user->lastname, $msg);
             $msg = str_replace('{{login}}', $loginUrl, $msg);
             $msg = str_replace('{{duration}}', $daysLeft, $msg);
             $msg = str_replace('{{companyName}}', $company->name, $msg);
@@ -116,8 +129,8 @@ class AssignCourseToGroup implements ShouldQueue
         }
 
         $course_assign = new CourseAssignHistory();
-        $startDate = date('Y-m-d H:i:s',strtotime($courseDuration->start));
-        $endDate = date('Y-m-d H:i:s',strtotime($courseDuration->end));
-        $course_assign->SaveAssignment($course_group->course_id,$course_group->company_id,$courseDuration->id,$staffCount,$startDate,$endDate,'group',$reference);
+        $startDate = date('Y-m-d H:i:s', strtotime($courseDuration->start));
+        $endDate = date('Y-m-d H:i:s', strtotime($courseDuration->end));
+        $course_assign->SaveAssignment($course_group->course_id, $course_group->company_id, $courseDuration->id, $staffCount, $startDate, $endDate, 'group', $reference);
     }
 }
