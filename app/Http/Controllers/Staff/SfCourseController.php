@@ -2470,7 +2470,7 @@ class SfCourseController extends Controller
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
 
             $this->data['user'] = $user = $course_user->user;
-            $this->data['$started_date']= $course_user->start_date ? date('d F', strtotime($course_user->start_date)) : null;
+            $this->data['started_date'] = $course_user->start_date ? date('d F', strtotime($course_user->start_date)) : null;
 
             //check if course has already been saved
             $this->data['course'] =  $course = $course_user->course;
@@ -2491,6 +2491,8 @@ class SfCourseController extends Controller
             }
 
             $certificate_path = $certificate_type->path;
+            // $certificate_path = "certificate/firs";
+
 
             if (is_object($course->company)) {
                 //custom course
@@ -2507,10 +2509,14 @@ class SfCourseController extends Controller
             if ($company->domain == "accionmfb") {
                 $certificate_path = "certificate/accion";
             }
-            
+
             if ($company->domain == "learning") {
                 $certificate_path = "certificate/firs";
             }
+
+            // if ($company->domain == "eonsfleet") {
+            //     $certificate_path = "certificate/firs";
+            // }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -2566,8 +2572,8 @@ class SfCourseController extends Controller
 
             if ($company->domain == "accionmfb") {
                 $certificate_path = "certificate/accion";
-            } 
-            
+            }
+
             if ($company->domain == "learning") {
                 $certificate_path = "certificate/firs";
             }
@@ -2603,7 +2609,7 @@ class SfCourseController extends Controller
             $this->data['company'] = $company = $course_user->company;
             $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
             // $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
-            $this->data['started_date']= $course_user->start_date ? date('d F', strtotime($course_user->start_date)) : null;
+            $this->data['started_date'] = $course_user->start_date ? date('d F', strtotime($course_user->start_date)) : null;
 
 
             if (is_object($company->certificate)) {
@@ -2636,6 +2642,10 @@ class SfCourseController extends Controller
             if ($company->domain == "learning") {
                 $certificate_path = "certificate/firs";
             }
+
+            // if ($company->domain == "eonsfleet") {
+            //     $certificate_path = "certificate/firs";
+            // }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
@@ -2889,7 +2899,7 @@ class SfCourseController extends Controller
 
             $user_id = Auth::id();
             //            $query_data = $query_data->whereRaw( MATCH (title,content) AGAINST ('$searchTerm' IN BOOLEAN MODE)");
-            if (isset($_GET['ctype']) || isset($_GET['s']) || isset($_GET['cctype'])) { 
+            if (isset($_GET['ctype']) || isset($_GET['s']) || isset($_GET['cctype'])) {
                 if (isset($_GET['ctype'])) {
                     if ($_GET['ctype'] == "self") {
                         $this->data['courses'] = Course_company::where('company_id', $company->id)
@@ -2932,7 +2942,7 @@ class SfCourseController extends Controller
                 if (isset($_GET['cctype'])) {
                     if ($_GET['cctype'] != "") {
                         $this->data['courses'] = Course_company::where('company_id', $company->id)
-                            ->whereHas('Course', function ($q){
+                            ->whereHas('Course', function ($q) {
                                 $q->where('category_id', $_GET['cctype']);
                             })
                             ->has('course')
@@ -3063,13 +3073,13 @@ class SfCourseController extends Controller
                 return redirect('sf/course/library')->with('error', 'course already assiged to you');
             }
 
-                $course_user = new Course_user();
-                $course_user->course_id = $course_id;
-                $course_user->user_id = $user_id;
-                $course_user->company_id = $company->id;
-                $course_user->course_mode_id = CourseMode::getId('self-enrolled');
-                $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
-                $course_user->save();
+            $course_user = new Course_user();
+            $course_user->course_id = $course_id;
+            $course_user->user_id = $user_id;
+            $course_user->company_id = $company->id;
+            $course_user->course_mode_id = CourseMode::getId('self-enrolled');
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
+            $course_user->save();
 
             return redirect('sf/course/library')->with('success', 'course enrolled successfully!');
         } catch (\Exception $e) {
