@@ -58,7 +58,7 @@
                             <div class="">
                                 <div class="row mt-3 px-4">
                                     <div class="col-lg-12 mb-5">
-                                        @foreach($assigned_paths as $pat) 
+                                        @foreach($assigned_paths as $pat)
                                         @if(is_object($pat->learningPath))
                                         <?php
                                         $completion = is_null($pat->completion_percentage) ? 0 : $pat->completion_percentage;
@@ -90,9 +90,9 @@
                                                     </div>
                                                     @if($pat->learningDuration)
                                                     <div style="display:inline-flex;gap:10px;">
-                                                    <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($pat->learningDuration->start));}}</span>
-                                                    <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($pat->learningDuration->end));}}</span>
-                                                </div>
+                                                        <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($pat->learningDuration->start));}}</span>
+                                                        <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($pat->learningDuration->end));}}</span>
+                                                    </div>
                                                     <!-- <p class="text-muted small mb-1">End Date {{ date('M Y', strtotime($pat->learningDuration->end)) }}</p> -->
                                                     @endif
                                                 </div>
@@ -169,8 +169,13 @@
                                                 </div>
 
                                                 <div style="display:inline-flex;gap:10px;">
-                                                    <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($ass->duration->start));}}</span>
-                                                    <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($ass->duration->end));}}</span>
+                                                    <?php
+                                                    if (is_object($ass->duration)) {
+
+                                                    ?>
+                                                        <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($ass->duration->start));}}</span>
+                                                        <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($ass->duration->end));}}</span>
+                                                    <?php } ?>
                                                 </div>
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
                                             </div>
@@ -348,7 +353,7 @@
                                                     } else {
                                                         $ratingImg = '';
                                                     }
-                                                    ?> 
+                                                    ?>
                                                     @if($ratingImg != '')
                                                     <img src="{{ asset($ratingImg) }}" alt="rating" class="img-fluid mx-2" />
                                                     @endif
@@ -357,18 +362,18 @@
                                             </div>
 
                                             <div class="col-lg-3">
-                                            @php
-                                                
+                                                @php
+
                                                 $courseId = $comp->course->id;
                                                 $surveyTaken = in_array($courseId, $takensurvey);
-                                        
-                                            @endphp
+
+                                                @endphp
                                                 @if(!$surveyTaken)
-                                                    <div class="show_button mt-lg-4">
-                                                        <div class="mb-3">
-                                                            <a href="{{ url('sf/course/survey/'.$comp->id.'/'.$comp->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block">Take Survey </a>
-                                                        </div>
+                                                <div class="show_button mt-lg-4">
+                                                    <div class="mb-3">
+                                                        <a href="{{ url('sf/course/survey/'.$comp->id.'/'.$comp->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block">Take Survey </a>
                                                     </div>
+                                                </div>
                                                 @endif
                                                 <div class="show_button mt-lg-4">
                                                     <div class="mb-3">
