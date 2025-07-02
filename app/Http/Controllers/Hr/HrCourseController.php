@@ -2260,8 +2260,10 @@ class HrCourseController extends Controller
 
                     //                    $daysLeft = $course_duration->duration. " day(s)";
 
-                    $duration = days_between($course_duration->start, $course_duration->end);
-                    $daysLeft =  $duration . " day(s)";
+                    // $duration = days_between($course_duration->start, $course_duration->end);
+                    // $daysLeft =  $duration . " day(s)";
+
+                    $daysLeft = days_difference($course_duration->start, $course_duration->end);
 
                     $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
 
