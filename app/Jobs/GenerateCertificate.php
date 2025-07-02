@@ -13,6 +13,7 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Exceptions\PageException;
 
 class GenerateCertificate implements ShouldQueue
 {
@@ -56,20 +57,22 @@ class GenerateCertificate implements ShouldQueue
 
         Log::info($file_name);
         if (!is_file($file_name)) {
-            Log::info('Generating certificate for user: ' . $user->email);
-            $name = PDF::loadFile($url);
-            $name->setPaper('a4');
-            $name->setOption('page-offset', 0);
-            $name->setOrientation('landscape');
-            $name->setOption('encoding', 'UTF-8');
-            $name->setOption('margin-top', 0);
-            $name->setOption('viewport-size', '1280x1024');
-            $name->setOption('margin-bottom', 0);
 
-            $name->setTimeout(180);
-
-            $name->save($file_name);
-            chmod($file_name, 0777);
+            try {
+                Log::info('Generating certificate for user: ' . $user->email . $url);
+                $name = PDF::loadFile($url);
+                $name->setPaper('a4');
+                $name->setOption('page-offset', 0);
+                $name->setOrientation('landscape');
+                $name->setOption('encoding', 'UTF-8');
+                $name->setOption('margin-top', 0);
+                $name->setOption('viewport-size', '1280x1024');
+                $name->setOption('margin-bottom', 0);
+                $name->save($file_name);
+                chmod($file_name, 0777);
+            } catch (\Throwable $e) {
+                throw new PageException($e);
+            }
         }
 
         // if ($company->send_certificate == 0) {
