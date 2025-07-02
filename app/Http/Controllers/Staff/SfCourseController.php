@@ -2514,7 +2514,7 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == "learning") {
-                $certificate_path = "certificate/cert1"; 
+                $certificate_path = "certificate/firs"; 
             }
 
             return view($certificate_path)->with($this->data);

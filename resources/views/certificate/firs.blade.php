@@ -21,14 +21,11 @@
       padding: 0;
       margin: 0;
       box-sizing: border-box;
-      --font-family: "Noto Sans KR", sans-serif;
-      --primary-color: #021b26;
-      --primary-color-2: rgb(244 161 96);
     }
 
     body {
       /* font-family: "Baskervville", serif; */
-      font: normal 1rem/1 var(--font-family);
+      font: normal 1rem/1 "Noto Sans KR";
       margin: 0;
       padding: 0;
       background-color: white;
@@ -122,11 +119,6 @@
       justify-items: center;
       align-items: center;
 
-      * {
-        margin: 0;
-      }
-
-
     }
 
     .certificate-container .cert-head .logo {
@@ -145,7 +137,7 @@
 
     .certificate-container .cert-head .owner {
       font-size: 1.35rem;
-      color: var(--primary-color);
+      color: #021b26;
     }
 
     .date-signature {
@@ -159,56 +151,60 @@
       font-weight: 500;
       font-style: normal;
 
-      .from,
-      .to {
-        font-weight: 900;
-        font-size: 1rem;
-        text-transform: capitalize;
-        display: inline-flex;
-        /* font-family: "Merriweather", serif; */
-      }
-      .container {
-        width: 100%;
-        /* height: 816px; */
-        height: 100%;
-        overflow: hidden;
-        margin: auto;
-        background-image: url("/certs/firs/bg.png");
-        background-repeat: no-repeat;
-        /* background-position: center 10% right 80%; */
-        background-size: 100% 100%;
-        position: relative;
-      }
 
-      .to {
-        position: absolute;
-        right: 10px;
-        /* margin-left: -10rem; */
-      }
+    }
 
-      .from .date,
-      .to .date {
-        margin-block: -4px;
-        font-weight: 800;
-        margin-left: 4px;
-      }
+    .from,
+    .to {
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: capitalize;
+      display: inline-flex;
+      /* font-family: "Merriweather", serif; */
+    }
 
-      .from::after,
-      .to::after {
-        position: absolute;
-        content: "";
-        width: 100px;
-        height: 2px;
-        background-color: #000;
-        bottom: 0;
-        /* border: 1px solid black; */
-      }
+    .container {
+      width: 100%;
+      /* height: 816px; */
+      height: 100%;
+      overflow: hidden;
+      margin: auto;
+      background-image: url("/certs/firs/bg.png");
+      background-repeat: no-repeat;
+      /* background-position: center 10% right 80%; */
+      background-size: 100% 100%;
+      position: relative;
+    }
 
-      .from::after {
-        left: 54px;
-      }
+    .to {
+      position: absolute;
+      right: 10px;
+      /* margin-left: -10rem; */
+    }
 
-      /* .merriweather-500 {
+    .from .date,
+    .to .date {
+      margin-block: -4px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .from::after,
+    .to::after {
+      position: absolute;
+      content: "";
+      width: 100px;
+      height: 2px;
+      background-color: #000;
+      bottom: 0;
+      /* border: 1px solid black; */
+    }
+
+    .from::after {
+      left: 54px;
+    }
+
+    /* .merriweather-500 {
   font-family: "Merriweather", serif;
   font-optical-sizing: auto;
   font-weight: 700;
@@ -216,88 +212,90 @@
   font-variation-settings: "wdth" 100;
 } */
 
-      .certificate-container {
-        position: relative;
-        width: 70%;
-        height: 94%;
-        /* height: 80%; */
-        /* border: 1px solid red; */
-        display: flex;
-        flex-direction: column;
-        justify-content: start;
-        align-items: center;
-        margin: 0 auto;
-        padding: 0rem 0 2rem 0;
+    .certificate-container {
+      position: relative;
+      width: 70%;
+      height: 94%;
+      /* height: 80%; */
+      /* border: 1px solid red; */
+      display: flex;
+      flex-direction: column;
+      justify-content: start;
+      align-items: center;
+      margin: 0 auto;
+      padding: 0rem 0 2rem 0;
 
-        .cert-head {
-          display: flex;
-          flex-direction: column;
-          justify-items: center;
-          align-items: center;
 
-          * {
-            margin: 0;
-          }
+    }
 
-          .logo {
-            width: 200px;
-            height: 180px;
-            /* border: 1px solid gray; */
-            margin-top: -1.9rem;
-            margin-bottom: -1rem;
-          }
+    .cert-head {
+      display: flex;
+      flex-direction: column;
+      justify-items: center;
+      align-items: center;
 
-          .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-          }
+    }
 
-          .owner {
-            font-size: 1.35rem;
-            color: var(--primary-color);
-          }
-        }
-      }
+    * {
+      margin: 0;
+    }
 
-      .date-signature {
-        position: fixed;
-        width: 70%;
-        bottom: 9rem;
-        display: inline-flex;
-        padding-inline: 0.625rem;
-        font-family: "Chiron Sung HK", serif;
-        font-optical-sizing: auto;
-        font-weight: 600;
-        font-style: normal;
-        text-align: center;
-        letter-spacing: 3px;
-        line-height: 1.25;
-      }
+    .logo {
+      width: 200px;
+      height: 180px;
+      /* border: 1px solid gray; */
+      margin-top: -1.9rem;
+      margin-bottom: -1rem;
+    }
 
-      .logo {
-        width: 30vw;
-        height: 15vh;
-        /* border: 1px solid gray; */
-      }
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-      .logo img {
-        width: 100%;
-        object-fit: contain;
-        height: 100%;
-      }
+    .owner {
+      font-size: 1.35rem;
+      color: #021b26;
+    }
 
-      .issued-to {
-        font-weight: 700;
-        padding-top: 0.25rem;
-        /* padding-bottom: 1.25rem; */
-        line-height: 1.4;
-        font-size: 3rem;
-        color: var(--primary-color);
-        word-spacing: 0.5rem;
-        z-index: 99;
-        font-weight: 700;
-      }
+    .date-signature {
+      position: fixed;
+      width: 70%;
+      bottom: 9rem;
+      display: inline-flex;
+      padding-inline: 0.625rem;
+      font-family: "Chiron Sung HK", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      font-style: normal;
+      text-align: center;
+      letter-spacing: 3px;
+      line-height: 1.25;
+    }
+
+    .logo {
+      width: 30vw;
+      height: 15vh;
+      /* border: 1px solid gray; */
+    }
+
+    .logo img {
+      width: 100%;
+      object-fit: contain;
+      height: 100%;
+    }
+
+    .issued-to {
+      font-weight: 700;
+      padding-top: 0.25rem;
+      /* padding-bottom: 1.25rem; */
+      line-height: 1.4;
+      font-size: 3rem;
+      color: #021b26;
+      word-spacing: 0.5rem;
+      z-index: 99;
+      font-weight: 700;
     }
 
     /* .text {
