@@ -1720,9 +1720,11 @@ class SfCourseController extends Controller
         $path = base_path('public/certs/');
         $reference = $course_user->id . strtotime($course_user->created_at);
         $file_name = $path . $reference . '.pdf';
-        $url = $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        $url = 'https://'. $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
         $certificate_path = 'certs/' . $reference . '.pdf';
 
+        Log::info($url);
+        Log::info($certificate_path);
 
         $certificate_user = new Certificate_user();
         $certificate_user->company_id = $company->id;
