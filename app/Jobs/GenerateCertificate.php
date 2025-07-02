@@ -39,7 +39,7 @@ class GenerateCertificate implements ShouldQueue
     public function handle()
     {
 
-        $certUser = Certificate_user::where('id',$this->certUser->id)
+        $certUser = Certificate_user::where('id', $this->certUser->id)
             ->has('user')
             ->first();
 
@@ -49,12 +49,12 @@ class GenerateCertificate implements ShouldQueue
         $course = $certUser->course;
         $company = $certUser->company;
 
-        if($company->domain == 'dataleum'){  
+        if ($company->domain == 'dataleum') {
             exit();
         }
 
         Log::info($file_name);
-        if(!is_file($file_name)){
+        if (!is_file($file_name)) {
             Log::info('Generating certificate for user: ' . $user->email);
             $name = PDF::loadFile($url);
             $name->setPaper('a4');
@@ -66,22 +66,23 @@ class GenerateCertificate implements ShouldQueue
             $name->setOption('margin-bottom', 0);
             $name->save($file_name);
             $name->setTimeout(120);
-Log::info('Certificate generated: ' . $file_name);
-            chmod($file_name,0777);
+            Log::info('Certificate generated: ' . $file_name);
+            chmod($file_name, 0777);
         }
 
-        if($company->send_certificate == 0){
+        if ($company->send_certificate == 0) {
             exit();
         }
 
+        Log::info('log before mail goes out:');
 
         $mail = new Mail;
         $mail->subject = 'Certificate of Completion';
         $mail->to = $user->email;
         $mail->company_id = $company->id;
-        $message = "Hello ".$user->firstname.' '.$user->lastname.",<br>";
-        $message .= "You have just completed a course on ".$company->name." LMS, see certificate attached below...<br><br>";
-        $message .= "Course: ".$course->name." <br>";
+        $message = "Hello " . $user->firstname . ' ' . $user->lastname . ",<br>";
+        $message .= "You have just completed a course on " . $company->name . " LMS, see certificate attached below...<br><br>";
+        $message .= "Course: " . $course->name . " <br>";
 
 
         $mail->content = $message;

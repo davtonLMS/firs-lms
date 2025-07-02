@@ -36,7 +36,7 @@
         width: 100vw;
       }
       .container {
-        width: 1056px;
+        width: 100%;
         /* height: 816px; */
         height: 100%;
         overflow: hidden;
@@ -99,7 +99,7 @@
 
       .certificate-container {
         position: relative;
-        width: 75%;
+        width: 70%;
         height: 94%;
         /* height: 80%; */
         /* border: 1px solid red; */
@@ -143,7 +143,7 @@
 
       .date-signature {
         position: fixed;
-        width: 50%;
+        width: 70%;
         bottom: 9rem;
         display: inline-flex;
         padding-inline: 0.625rem;
