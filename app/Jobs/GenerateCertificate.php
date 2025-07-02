@@ -12,6 +12,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class GenerateCertificate implements ShouldQueue
 {
@@ -53,9 +54,9 @@ class GenerateCertificate implements ShouldQueue
             exit();
         }
 
-
+        Log::info($file_name);
         if (!is_file($file_name)) {
-
+            Log::info('Generating certificate for user: ' . $user->email);
             $name = PDF::loadFile($url);
             $name->setPaper('a4');
             $name->setOption('page-offset', 0);
@@ -68,7 +69,8 @@ class GenerateCertificate implements ShouldQueue
             $name->setTimeout(180);
 
             $name->save($file_name);
-
+            $name->setTimeout(120);
+            Log::info('Certificate generated: ' . $file_name);
             chmod($file_name, 0777);
         }
 
@@ -76,6 +78,7 @@ class GenerateCertificate implements ShouldQueue
         //     exit();
         // }
 
+        Log::info('log before mail goes out:');
 
         $mail = new Mail;
         $mail->subject = 'Certificate of Completion';

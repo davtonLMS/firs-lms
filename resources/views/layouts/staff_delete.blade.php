@@ -1,5 +1,4 @@
 <script type="text/javascript">
-
     //*
     //
     // Davton JS
@@ -9,15 +8,15 @@
     //
     //
 
-    function listen (...args) {
+    function listen(...args) {
         return $('body').on(...args);
     }
 
-    function live (...args) {
+    function live(...args) {
         return $(window).on(...args);
     }
 
-    $.fn.scrollbar = function (target) {
+    $.fn.scrollbar = function(target) {
         this.get(0).scrollTrack = this.scrollTrack = this.find('.scroll-slider-track').get(0);
         this.get(0).scrollThumb = this.scrollThumb = this.find('.scroll-slider-thumb').get(0);
         this.get(0).scrollTarget = this.scrollTarget = $(target).get(0);
@@ -51,17 +50,17 @@
 
     $(() => {
 
-        $('body').on('focus blur', '.input-group .form-control, .input-group .custom-select', function (event) {
+        $('body').on('focus blur', '.input-group .form-control, .input-group .custom-select', function(event) {
             var group = $(this).closest('.input-group');
             console.log(group);
             if (event.type.match(/in/)) {
                 group.addClass('input-group-focus');
-            }else if (event.type.match(/out/)) {
+            } else if (event.type.match(/out/)) {
                 group.removeClass('input-group-focus');
             }
         });
 
-        $('.scroll-slider').each(function (index, element) {
+        $('.scroll-slider').each(function(index, element) {
             $(element).scrollbar($(element).data('target'));
         });
 
@@ -73,7 +72,7 @@
         live('scroll load', () => {
             if ($(window).scrollTop() > $('.navbar').outerHeight()) {
                 $('.navbar').addClass('sticky');
-            }else {
+            } else {
                 $('.navbar').removeClass('sticky');
             }
 
@@ -92,7 +91,7 @@
             lastScrollTop = scrollTop
         });
 
-        listen('mouseenter', '.pricing-table', function () {
+        listen('mouseenter', '.pricing-table', function() {
             $(this).addClass('pricing-table-special').siblings().removeClass('pricing-table-special');
         });
 
@@ -117,20 +116,20 @@
 
     var selectItemArr = Array.from(selectItem);
 
-    var addSelectedItemsToArray = function (staffID) {
+    var addSelectedItemsToArray = function(staffID) {
 
         //add to array of selected staff members
-        if(!selectedStaff.includes(staffID)) {
+        if (!selectedStaff.includes(staffID)) {
             selectedStaff.push(staffID);
         }
 
     }
 
-    var removeSelectedItemFromArray = function (staffID) {
+    var removeSelectedItemFromArray = function(staffID) {
 
-        if(selectedStaff.includes){
+        if (selectedStaff.includes) {
 
-            const remove = selectedStaff.filter( function (staff) {
+            const remove = selectedStaff.filter(function(staff) {
                 return staff !== staffID
             })
 
@@ -141,45 +140,45 @@
     }
 
     const selectall = document.querySelector('.selectAll');
+    if (selectall) {
+        selectall.addEventListener('change', function(e) {
 
-    selectall.addEventListener('change', function (e) {
+            if (e.target.checked) {
 
-        if (e.target.checked) {
+                selectItemArr.forEach(function(data) {
 
-            selectItemArr.forEach( function (data) {
+                    data.checked = true;
+                    bulkDeleteBtn.style.opacity = 1;
+                    bulkDisableBtn.style.opacity = 1;
 
-                data.checked = true;
-                bulkDeleteBtn.style.opacity = 1;
-                bulkDisableBtn.style.opacity = 1;
+                    //target the parent of the checkbox for uid
+                    var uid = data.parentElement.parentElement.dataset.uid;
 
-                //target the parent of the checkbox for uid
-                var uid = data.parentElement.parentElement.dataset.uid;
+                    //add the uid for element to array;
+                    addSelectedItemsToArray(uid)
 
-                //add the uid for element to array;
-                addSelectedItemsToArray(uid)
+                })
 
-            })
+            } else {
 
-        } else {
+                selectItemArr.forEach(function(data) {
 
-            selectItemArr.forEach( function (data) {
+                    data.checked = false;
+                    bulkDeleteBtn.style.opacity = .3;
+                    bulkDisableBtn.style.opacity = .3;
 
-                data.checked = false;
-                bulkDeleteBtn.style.opacity = .3;
-                bulkDisableBtn.style.opacity = .3;
+                    //target the parent of the checkbox for uid
+                    var uid = data.parentElement.parentElement.dataset.uid;
 
-                //target the parent of the checkbox for uid
-                var uid = data.parentElement.parentElement.dataset.uid;
+                    //add the uid for element to array;
+                    removeSelectedItemFromArray(uid)
 
-                //add the uid for element to array;
-                removeSelectedItemFromArray(uid)
+                })
 
-            })
+            }
+        })
 
-        }
-
-
-    })
+    }
 
 
 
@@ -187,9 +186,9 @@
 
     selectItemArr.forEach(function(selectStaff) {
 
-        selectStaff.addEventListener('change', function (e) {
+        selectStaff.addEventListener('change', function(e) {
 
-            if ( e.target.checked ) {
+            if (e.target.checked) {
 
                 //target the parent of the checkbox for uid
                 var uid = e.target.parentElement.parentElement.dataset.uid;
@@ -211,7 +210,7 @@
 
             const checkbox = document.querySelector('#select-tick[type="checkbox"]:checked');
 
-            if (checkbox !== null){
+            if (checkbox !== null) {
 
                 bulkDeleteBtn.style.opacity = 1;
                 bulkDisableBtn.style.opacity = 1;
@@ -229,11 +228,11 @@
 
     })
 
-    var revertState = function () {
+    var revertState = function() {
 
         const checkbox = Array.from(document.querySelectorAll('#select-tick[type="checkbox"]:checked'))
 
-        checkbox.forEach(function (e){
+        checkbox.forEach(function(e) {
 
             e.checked = false;
             document.querySelector('.bulk_actions').style.opacity = .3;
@@ -243,45 +242,55 @@
 
     }
 
+    if (bulkDeleteBtn) {
+        bulkDeleteBtn.addEventListener('click', function() {
 
-    bulkDeleteBtn.addEventListener('click', function(){
+            if (selectedStaff.length > 0) {
 
-        if ( selectedStaff.length > 0 ) {
+                var data = {
+                    uid: selectedStaff,
+                    type: 'delete'
+                }
+                console.log(data)
+                sendToBack(data);
+                revertState()
 
-            var data = { uid : selectedStaff, type : 'delete' }
-            console.log(data)
+            }
+
+        })
+    }
+
+if (bulkSelectBtn) {
+    bulkSelectBtn.addEventListener('click', function() {
+
+        if (selectedStaff.length > 0) {
+
+            var data = {
+                uid: selectedStaff,
+                type: 'select'
+            }
             sendToBack(data);
             revertState()
-
         }
 
     })
+    
+}
 
-
-    bulkDisableBtn.addEventListener('click', function(){
-
-        if ( selectedStaff.length > 0 ) {
-
-            var data = { uid : selectedStaff, type : 'disable' }
-            sendToBack(data);
-            revertState()
-        }
-
-    })
 
 
     //-------------- AJAX POST --------------
-    var sendToBack = function (data) {
+    var sendToBack = function(data) {
         var xhr = new XMLHttpRequest();
         xhr.open('POST', '{{ url("/hr/staff/delete") }}');
 
         xhr.setRequestHeader("Content-Type", "application/json");
 
-        xhr.onload = function(){
+        xhr.onload = function() {
             location.reload();
             //console.log('sent data successfully')
             //console.log(this.responseText);
         }
-        xhr.send( JSON.stringify(data) );
+        xhr.send(JSON.stringify(data));
     }
 </script>

@@ -177,7 +177,7 @@
                     @csrf
                     <div class="form-row">
                         <div class="form-group col-lg-9">
-                            <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
+                            <select id="staff-select" multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
                                 <option value="">Select Staff</option>
                                 @foreach($all_staffs as $user)
                                 <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} {{ $user->staffid }}</option>

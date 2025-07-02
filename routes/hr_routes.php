@@ -44,6 +44,8 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::any('hr/group/report/{id}', [HrReportController::class, 'groupReport']);
     Route::any('hr/group/staff/{id}',  [HrStaffController::class, 'groupStaff']);
 
+    Route::any('hr/staff/sort',  [HrStaffController::class, 'StaffSort']);
+
     //DEPARTMENT
     Route::get('hr/department',  [HrStaffController::class, 'department']);
     Route::post('hr/department/save',  [HrStaffController::class, 'saveDepartment'])->middleware('check_subscription');
