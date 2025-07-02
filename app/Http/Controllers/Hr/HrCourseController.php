@@ -2110,6 +2110,8 @@ class HrCourseController extends Controller
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
+                ->select('firstname', 'lastname', 'staffid', 'id')
+                ->limit(30)
                 ->get();
 
             $this->data['course_id'] = $course_id;
@@ -2118,7 +2120,7 @@ class HrCourseController extends Controller
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes'; 
             $this->data['today'] = date('Y-m-d');
-            $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id);
+            $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id); 
 
 
 
