@@ -697,6 +697,7 @@ class HrCourseController extends Controller
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
                 ->where('role_id', Role::getId('staff'))
+                ->select('firstname', 'lastname', 'staffid', 'subsidiary_id', 'email')
                 ->get();
 
             //            $this->data['course_id'] = $course_id;
@@ -1937,7 +1938,7 @@ class HrCourseController extends Controller
 
             return view('hr.course.hr_topics_resources')->with($this->data);
         } catch (\Exception $e) {
-            throw new PageException($e); 
+            throw new PageException($e);
         }
     }
 
@@ -2118,13 +2119,13 @@ class HrCourseController extends Controller
             $this->data['completed_status_id'] = Status::getId('completed');
             $this->data['incomplete_status_id'] = Status::getId('uncompleted');
             $this->data['course'] = Course::find($course_id);
-            $this->data['course_staffs_page'] = 'yes'; 
+            $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
             $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id); 
 
 
 
-            return view('hr.course.hr_course_staff')->with($this->data); 
+            return view('hr.course.hr_course_staff')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -2288,7 +2289,7 @@ class HrCourseController extends Controller
                 $courseDuration->save();
 
 
-                
+
                 do {
                     $reference = "cus" . $oldCourseUser->course_id . time();
                     $is_exist = Course_user::where('reference', $reference)->first();

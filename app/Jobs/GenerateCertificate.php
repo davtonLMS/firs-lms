@@ -48,6 +48,7 @@ class GenerateCertificate implements ShouldQueue
         $user = $certUser->user;
         $course = $certUser->course;
         $company = $certUser->company;
+        $cert_path = public_path($certUser->path);
 
         if ($company->domain == 'dataleum') {
             exit();
@@ -64,6 +65,9 @@ class GenerateCertificate implements ShouldQueue
             $name->setOption('margin-top', 0);
             $name->setOption('viewport-size', '1280x1024');
             $name->setOption('margin-bottom', 0);
+
+            $name->setTimeout(180);
+
             $name->save($file_name);
             $name->setTimeout(120);
             Log::info('Certificate generated: ' . $file_name);
