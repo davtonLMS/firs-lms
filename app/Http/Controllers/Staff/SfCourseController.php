@@ -1723,8 +1723,8 @@ class SfCourseController extends Controller
         $url = 'https://'. $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
         $certificate_path = 'certs/' . $reference . '.pdf';
 
-        Log::info($url);
-        Log::info($certificate_path);
+        // Log::info($url);
+        // Log::info($certificate_path);
 
         $certificate_user = new Certificate_user();
         $certificate_user->company_id = $company->id;

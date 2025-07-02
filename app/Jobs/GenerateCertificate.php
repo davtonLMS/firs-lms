@@ -70,9 +70,9 @@ class GenerateCertificate implements ShouldQueue
             chmod($file_name, 0777);
         }
 
-        if ($company->send_certificate == 0) {
-            exit();
-        }
+        // if ($company->send_certificate == 0) {
+        //     exit();
+        // }
 
         Log::info('log before mail goes out:');
 
