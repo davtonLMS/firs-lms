@@ -59,7 +59,7 @@ class GenerateCertificate implements ShouldQueue
         if (!is_file($file_name)) {
 
             try {
-                Log::info('Generating certificate for user: ' . $user->email . $url);
+                Log::info('Generating certificate for user: ' . $user->email . '  ' . $url);
                 $name = PDF::loadFile($url);
                 $name->setPaper('a4');
                 $name->setOption('page-offset', 0);
