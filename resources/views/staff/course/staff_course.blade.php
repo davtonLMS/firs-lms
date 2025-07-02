@@ -89,7 +89,11 @@
                                                         </div>
                                                     </div>
                                                     @if($pat->learningDuration)
-                                                    <p class="text-muted small mb-1">End Date {{ date('M Y', strtotime($pat->learningDuration->end)) }}</p>
+                                                    <div style="display:inline-flex;gap:10px;">
+                                                    <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($pat->learningDuration->start));}}</span>
+                                                    <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($pat->learningDuration->end));}}</span>
+                                                </div>
+                                                    <!-- <p class="text-muted small mb-1">End Date {{ date('M Y', strtotime($pat->learningDuration->end)) }}</p> -->
                                                     @endif
                                                 </div>
 
@@ -164,6 +168,10 @@
                                                     <?php } ?>
                                                 </div>
 
+                                                <div style="display:inline-flex;gap:10px;">
+                                                    <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($ass->duration->start));}}</span>
+                                                    <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($ass->duration->end));}}</span>
+                                                </div>
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
                                             </div>
 
@@ -240,7 +248,9 @@
 
                                                 </div>
 
-                                                <div class="mb-2 row ">
+                                                <div style="display:inline-flex;gap:10px;">
+                                                    <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($sec->duration->start));}}</span>
+                                                    <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($sec->duration->end));}}</span>
                                                 </div>
                                                 <p class="font-12">{{ $sec->course->synopsis }}</p>
                                             </div>

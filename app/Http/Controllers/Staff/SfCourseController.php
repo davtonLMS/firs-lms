@@ -1720,7 +1720,16 @@ class SfCourseController extends Controller
         $path = base_path('public/certs/');
         $reference = $course_user->id . strtotime($course_user->created_at);
         $file_name = $path . $reference . '.pdf';
-        $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        // $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+
+        $domain = config('app.domain'); // davton.local
+
+        $url = "https://{$domain}/certview/{$course_user->id}?t=now";
+
+        if ($subdomain = $company->domain) {
+            $url = "https://{$subdomain}.{$domain}/certview/{$course_user->id}?t=now";
+        }
+
         $certificate_path = 'certs/' . $reference . '.pdf';
 
 
@@ -2514,15 +2523,16 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/firs";
             }
 
-            // if ($company->domain == "eonsfleet") {
-            //     $certificate_path = "certificate/firs";
-            // }
+            if ($company->domain == "eonsfleet") {
+                $certificate_path = "certificate/firs";
+            }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
+
     public function tmscertview(Request $request, $staff_id,)
     {
         try {

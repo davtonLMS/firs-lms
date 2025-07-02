@@ -104,7 +104,7 @@ class LoginController extends Controller
 
     //     return view($view)->with($data);
     // }
-    
+
     public function showLoginForm(Request $request)
     {
         $data['title'] = 'Login';
@@ -112,18 +112,18 @@ class LoginController extends Controller
         $view = 'auth.firs_login';
 
 
-//        dd(Hash::make('dav@2345nju'));
+        //        dd(Hash::make('dav@2345nju'));
 
 
-//        $mail = new Mail;
-//        $mail->subject = 'Welcome to ' . getConfig('app.name');
-//        $mail->to = 'mahmud.jibril@firs.gov.ng';
-////        $mail->to = 'oluwafemikorede@gmail.com';
-//        $mail->template = 'signup';
-//        $msg = Emailcontent::getContent('welcome-email');
-//        $mail->content = $msg;
-//        $mail->save();
-//        SendEmail::dispatch($mail);
+        //        $mail = new Mail;
+        //        $mail->subject = 'Welcome to ' . getConfig('app.name');
+        //        $mail->to = 'mahmud.jibril@firs.gov.ng';
+        ////        $mail->to = 'oluwafemikorede@gmail.com';
+        //        $mail->template = 'signup';
+        //        $msg = Emailcontent::getContent('welcome-email');
+        //        $mail->content = $msg;
+        //        $mail->save();
+        //        SendEmail::dispatch($mail);
 
 
         $company = Company::where('domain', "learning")->first();
@@ -142,11 +142,12 @@ class LoginController extends Controller
         return $this->loggedOut($request) ?: redirect('/');
     }
 
-    public function ldapLogin($username, $password) {
+    public function ldapLogin($username, $password)
+    {
 
         $user = Adldap::search()->users()->find('einstein');
 
-        dd($user);
+        // dd($user);
 
         if ($user && $user->authenticate($password)) {
             // User is authenticated via LDAP
@@ -154,19 +155,19 @@ class LoginController extends Controller
 
             if (!is_object($localUser)) {
                 // Create a new user in the DB, mark them as an LDAP user
-//                $companyName = $user->getAttribute('company');
+                //                $companyName = $user->getAttribute('company');
                 $companyName = $user->getAttribute('company') ? $user->getAttribute('company')[0] : 'N/A';
 
 
                 $company = Company::where('name', $companyName)->first();
                 $companyID = 0;
-                if(is_object($company)){
+                if (is_object($company)) {
                     $companyID = $company->id;
                 }
                 $localUser = User::create([
                     'name' => $user->getDisplayName(),
                     'email' => $user->getEmail(),
-                    'company_id'=>$companyID,
+                    'company_id' => $companyID,
                     'source' => 'ldap', // Mark as LDAP user
                     // Add other necessary user fields
                 ]);
@@ -174,12 +175,11 @@ class LoginController extends Controller
 
             Auth::login($localUser);
 
-//            Auth::login($user);
+            //            Auth::login($user);
 
-//            $userModel = User::find(Auth::id());
-//            return redirect()->route('dashboard'); // Redirect to your dashboard or home page
+            //            $userModel = User::find(Auth::id());
+            //            return redirect()->route('dashboard'); // Redirect to your dashboard or home page
             return true;
-
         }
 
         return false;
@@ -241,9 +241,9 @@ class LoginController extends Controller
             $status = $user->status;
 
 
-            if(is_object($role)){
-                if($role->slug == 'super-admin'){
-                    return redirect()->to('http://admin.'.getConfig('app.domain'));
+            if (is_object($role)) {
+                if ($role->slug == 'super-admin') {
+                    return redirect()->to('http://admin.' . getConfig('app.domain'));
                 }
 
                 //if subDomain is compadmin
@@ -252,20 +252,20 @@ class LoginController extends Controller
                 //attached showing
 
                 $domain_array = explode('.', $request->getHost());
-                if(count($domain_array) > 2) {
+                if (count($domain_array) > 2) {
                     // dd($domain_array);
                     //sub-domain detected
                     $sub = $domain_array[0];
                     if ($sub == 'compadmin') {
-                        $userCompany = User_company::where('user_id',$user->id)->first();
-                        dd($userCompany);
-                        if(!is_object($userCompany)){
+                        $userCompany = User_company::where('user_id', $user->id)->first();
+                        // dd($userCompany);
+                        if (!is_object($userCompany)) {
                             $this->guard()->logout();
                             $request->session()->invalidate();
-                            return redirect('/login')->with('error','Access denied. Please contact your DavtonLMS for further details');
+                            return redirect('/login')->with('error', 'Access denied. Please contact your DavtonLMS for further details');
                         }
 
-                        return redirect()->to('http://compadmin.'.getConfig('app.domain'));
+                        return redirect()->to('http://compadmin.' . getConfig('app.domain'));
                     }
                 }
 
@@ -285,9 +285,9 @@ class LoginController extends Controller
                         }
 
                         if ($company->custom_domain != "") {
-                            $url = 'http://' . $request->getHost();
+                            $url = 'https://' . $request->getHost();
                         } else {
-                            $url = 'http://' . $company->domain . '.' . config('app.domain');
+                            $url = 'https://' . $company->domain . '.' . config('app.domain');
                         }
 
                         if (is_object($status)) {
@@ -303,7 +303,6 @@ class LoginController extends Controller
                         }
 
 
-
                         if ($role->slug == 'staff') {
                             $url = $url . '/sf/dashboard';
                         } elseif ($role->slug == 'hr') {
@@ -315,9 +314,9 @@ class LoginController extends Controller
                 }
             }
 
+
             return $this->sendLoginResponse($request);
         } else {
-
 
             session(['error' => 'Invalid email or password!, Please try again']);
         }
