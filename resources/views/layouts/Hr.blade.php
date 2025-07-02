@@ -202,36 +202,36 @@
 
 
     <script>
-    if ($('#startDateTimePicker').length) {
-        $('#startDateTimePicker').dateTimePicker({
-            dateFormat: "YYYY-MM-DD HH:mm",
-            locale: 'en',
-            showTime: true,
-            selectData: "now",
-            positionShift: {
-                top: 20,
-                left: 0
-            },
-            title: "Select Date and Time",
-            buttonTitle: "Select"
-        });
-    }
+        if ($('#startDateTimePicker').length) {
+            $('#startDateTimePicker').dateTimePicker({
+                dateFormat: "YYYY-MM-DD HH:mm",
+                locale: 'en',
+                showTime: true,
+                selectData: "now",
+                positionShift: {
+                    top: 20,
+                    left: 0
+                },
+                title: "Select Date and Time",
+                buttonTitle: "Select"
+            });
+        }
 
-    if ($('#endDateTimePicker').length) {
-        $('#endDateTimePicker').dateTimePicker({
-            dateFormat: "YYYY-MM-DD HH:mm",
-            locale: 'en',
-            showTime: true,
-            selectData: "now",
-            positionShift: {
-                top: 20,
-                left: 0
-            },
-            title: "Select Date and Time",
-            buttonTitle: "Select"
-        });
-    }
-</script>
+        if ($('#endDateTimePicker').length) {
+            $('#endDateTimePicker').dateTimePicker({
+                dateFormat: "YYYY-MM-DD HH:mm",
+                locale: 'en',
+                showTime: true,
+                selectData: "now",
+                positionShift: {
+                    top: 20,
+                    left: 0
+                },
+                title: "Select Date and Time",
+                buttonTitle: "Select"
+            });
+        }
+    </script>
 
 
 
@@ -911,6 +911,37 @@
             })
 
         });
+
+        $(document).ready(function() {
+            $('#staff-select').select2({
+                placeholder: 'Search Staff',
+                minimumInputLength: 2,
+                ajax: {
+                    url: '{{ url("hr/staff/sort") }}',
+                    dataType: 'json',
+                    delay: 250,
+                    data: function(params) {
+                        return {
+                            q: params.term
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.map(function(item) {
+                                return {
+                                    id: item.id,
+                                    text: item.firstname + ' ' + item.lastname + ' (' + item.staffid + ')'
+                                };
+                            })
+                        };
+                    },
+                    cache: true
+                }
+            });
+
+            console.log("got here");
+            
+        });
     </script>
     <script type="text/javascript">
         $(document).ready(function() {
@@ -1237,6 +1268,9 @@
 
                 $('#edit-staff-group').modal('show');
             });
+
+
+
         });
     </script>
     @endif
@@ -1421,6 +1455,9 @@
 
                 $('#getCalendarForAssignment').modal('show');
             });
+
+
+
 
         });
     </script>

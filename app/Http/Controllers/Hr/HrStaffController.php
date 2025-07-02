@@ -111,10 +111,11 @@ class HrStaffController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
-            // firstname, lastname, staffid, email, id, subsidiary, department, created_at, division_id, stafflevel, job_title, gender_id, phone
+            // firstname, lastname, staffid, email, id, subsidiary, department_id, created_at, division_id, stafflevel, job_title, gender_id, phone
+
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
-                ->select('firstname', 'lastname','staffid', 'subsidiary_id','email','id','department_id','created_at','division_id','stafflevel','job_title', 'gender_id', 'phone')
+                ->select('firstname', 'lastname', 'staffid', 'subsidiary_id', 'email', 'id', 'department_id', 'created_at', 'division_id', 'stafflevel', 'job_title', 'gender_id', 'phone')
                 ->orderBy('id', 'desc');
 
             // $staffs->load(['subsidiary', 'gender', 'division']);
@@ -926,6 +927,7 @@ class HrStaffController extends Controller
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
+                ->where('role_id', Role::getId('staff'))
                 ->whereRaw('department_id IS NULL or department_id = ?', '0')
                 ->orderBy('id', 'desc')
                 ->get();
@@ -1021,8 +1023,8 @@ class HrStaffController extends Controller
                 return back()->with('error', 'group is invalid');
             }
 
-            $this->data['allstaff'] = User::where('company_id', $company->id)->select('firstname', 'lastname', 'staffid', 'id')->get(); 
-   
+            $this->data['allstaff'] = User::where('company_id', $company->id)->where('role_id', Role::getId('staff'))->select('firstname', 'lastname', 'staffid', 'id')->limit(30)->get();
+
             $this->data['staff'] = Group_staff::where('group_id', $group_id)
                 ->with('user')
                 ->orderBy('id', 'desc')
@@ -1173,6 +1175,21 @@ class HrStaffController extends Controller
         } catch (\Exception $e) {
             throw new PageException($e);
         }
+    }
+
+    public function StaffSort(Request $request)
+    {
+        $this->data['company'] = $company = $request->tenant;
+        $term = $request->input('q');
+
+        $staff = User::where('company_id', $company->id)
+            ->where('firstname', 'like', "%{$term}%")
+            ->orWhere('lastname', 'like', "%{$term}%")
+            ->orWhere('staffid', 'like', "%{$term}%")
+            ->limit(20)
+            ->get(['id', 'firstname', 'lastname', 'staffid']);
+
+        return response()->json($staff);
     }
 
     public function assignCourseToGroup(Request $request, $group_id)
