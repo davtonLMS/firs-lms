@@ -1,340 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-    href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:ital,wght@0,200..900;1,200..900&display=swap"
-    rel="stylesheet"
-    />
-    <!-- <link rel="stylesheet" href="./assets/style.css" /> -->
-    <title>Certificate of Completion</title>
 
-    <style>
-      @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap");
-      @import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap");
-      @import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap");
-      @import url("https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:ital,wght@0,200..900;1,200..900&display=swap");
-      * {
-        padding: 0;
-        margin: 0;
-        box-sizing: border-box;
-        --font-family: "Noto Sans KR", sans-serif;
-        --primary-color: #021b26;
-        --primary-color-2: rgb(244 161 96);
-      }
+<head>
+  <meta charset="UTF-8" />
+  <title>Certificate of Completion</title>
 
-      body {
-        /* font-family: "Baskervville", serif; */
-        font: normal 1rem/1 var(--font-family);
-        margin: 0;
-        padding: 0;
-        background-color: white;
-        height: 100vh;
-        width: 100vw;
-      }
-      .container {
-        width: 1056px;
-        /* height: 816px; */
-        height: 100%;
-        overflow: hidden;
-        margin: auto;
-        background-image: url("/certs/firs/assets/bg.png");
-        background-repeat: no-repeat;
-        /* background-position: center 10% right 80%; */
-        background-size: 100% 100%;
-        position: relative;
-        padding-top: 4rem;
-      }
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Dancing+Script:wght@400..700&family=Chiron+Sung+HK:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet" />
 
-      .noto-sans-kr-400 {
-        font-family: "Noto Sans KR", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 400;
-        font-style: normal;
-      }
-      .noto-sans-kr-500 {
-        font-family: "Noto Sans KR", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 500;
-        font-style: normal;
-      }
+  <style>
+    body {
+      font-family: "Noto Sans KR", sans-serif, Arial, sans-serif;
+      background-color: white;
+      margin: 0;
+      padding: 0;
+    }
 
-      .noto-sans-kr-600 {
-        font-family: "Noto Sans KR", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 600;
-        font-style: normal;
-      }
+    .container {
+      width: 95rem;
+      height: 58rem;
+      margin: auto;
+      background-image: url("/certs/assets/firs/bg.png");
+      background-repeat: no-repeat;
+      background-size: cover;
+      padding-top: 64px;
+      position: relative;
+    }
 
-      .noto-sans-kr-700 {
-        font-family: "Noto Sans KR", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 700;
-        font-style: normal;
-      }
-      .noto-sans-kr-900 {
-        font-family: "Noto Sans KR", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 900;
-        font-style: normal;
-      }
+    .certificate-container {
+      width: 75%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-      .dancing-script-700 {
-        font-family: "Dancing Script", cursive;
-        font-optical-sizing: auto;
-        font-weight: 700;
-        font-style: normal;
-      }
+    .cert-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
 
-      /* .merriweather-500 {
-  font-family: "Merriweather", serif;
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-style: normal;
-  font-variation-settings: "wdth" 100;
-} */
+    .cert-head .logo {
+      width: 200px;
+      height: 150px;
+    }
 
-      .certificate-container {
-        position: relative;
-        width: 75%;
-        height: 94%;
-        /* height: 80%; */
-        /* border: 1px solid red; */
-        display: flex;
-        flex-direction: column;
-        justify-content: start;
-        align-items: center;
-        margin: 0 auto;
-        padding: 0rem 0 2rem 0;
+    .cert-head .logo img {
+      width: 100%;
+      height: auto;
 
-        .cert-head {
-          display: flex;
-          flex-direction: column;
-          justify-items: center;
-          align-items: center;
+    }
 
-          * {
-            margin: 0;
-          }
+    .owner {
+      font-weight: 900;
+      font-size: 22px;
+      color: #021b26;
+      position: relative;
+    }
 
-          .logo {
-            width: 200px;
-            height: 180px;
-            /* border: 1px solid gray; */
-            margin-top: -1.9rem;
-            margin-bottom: -1rem;
-          }
+    .certificate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
 
-          .logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-          }
+    .certificate .logo {
+      width: 300px;
+      height: 150px;
+    }
 
-          .owner {
-            font-size: 1.35rem;
-            color: var(--primary-color);
-          }
-        }
-      }
+    .certificate .logo img {
+      width: 100%;
+      height: auto;
+    }
 
-      .date-signature {
-        position: fixed;
-        width: 50%;
-        bottom: 9rem;
-        display: inline-flex;
-        padding-inline: 0.625rem;
-        font-family: "Chiron Sung HK", serif;
-        font-optical-sizing: auto;
-        font-weight: 500;
-        font-style: normal;
+    .certificate .text {
+      font-size: 16px;
+      letter-spacing: 3px;
+      line-height: 1.5;
+      font-family: "Chiron Sung HK", serif, Georgia, serif;
+      margin-top: -32px;
+    }
 
-        .from,
-        .to {
-          font-weight: 900;
-          font-size: 1rem;
-          text-transform: capitalize;
-          display: inline-flex;
-          /* font-family: "Merriweather", serif; */
-        }
+    .issued-to {
+      font-family: "Dancing Script", cursive, sans-serif;
+      font-size: 64px;
+      font-weight: 700;
+      color: #021b26;
+      margin-top: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+    }
 
-        .from {
-          position: relative;
-        }
 
-        .to {
-          position: absolute;
-          right: 10px;
-          /* margin-left: -10rem; */
-        }
+    .main {
+      text-align: center;
+    }
 
-        .from .date,
-        .to .date {
-          margin-block: -4px;
-          font-weight: 800;
-          margin-left: 4px;
-        }
+    .main p {
+      font-size: 16px;
+      color: #021b26;
+    }
 
-        .from::after,
-        .to::after {
-          position: absolute;
-          content: "";
-          width: 100px;
-          height: 2px;
-          background-color: #000;
-          bottom: 0;
-          /* border: 1px solid black; */
-        }
+    .main .course {
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
 
-        .from::after {
-          left: 54px;
-        }
+    .date-signature {
+      font-family: "Chiron Sung HK", serif, Georgia, serif;
+      font-size: 16px;
+      font-weight: 500;
+      width: 70%;
+      display: flex;
+      justify-content: space-between;
+      position: absolute;
+      bottom: 192px;
+    }
 
-        .to::after {
-          /* width: 150px; */
-          left: 30px;
-        }
-      }
+    .date-signature .from,
+    .date-signature .to {
+      position: relative;
+      font-weight: 500;
+    }
 
-      .main {
-        position: relative;
-        width: 90%;
-        /* border: 1px solid gray; */
-        flex-direction: column;
-        display: flex;
-        justify-items: center;
-        align-items: center;
-        /* padding-block:2rem 1rem; */
+    .date-signature .date {
+      font-weight: 800;
+      margin-left: 5px;
+      border-bottom: 3px solid #021b26;
+      padding-bottom: 4px;
+    }
+  </style>
+</head>
 
-        p {
-          font-weight: 600;
-          font-size: 1rem;
-          color: var(--primary-color);
-          line-height: 2;
-        }
+<body>
+  <div class="container">
+    <div class="certificate-container">
+      <header class="cert-head">
+        <div class="logo">
+          <img src="{{asset('certs/assets/firs/logo.png')}}" />
+        </div>
+        <h2 class="owner">FEDERAL INLAND REVENUE SERVICE</h2>
+      </header>
 
-        .course {
-          font-size: 1.775rem;
-          font-weight: 900;
-          line-height: 36px;
-        }
-      }
+      <div class="certificate">
+        <div class="logo">
+          <img src="{{asset('certs/assets/firs/certlogo.png')}}" />
+        </div>
+        <p class="text">
+          OF PARTICIPATION <br />
+          THIS IS TO CERTIFY THAT
+        </p>
+        <h3 class="issued-to">{{ $user->firstname . ' ' . $user->lastname }}</h3>
+        <span style="height: 3px; width: 80%; background-color: #021b26;"></span>
 
-      .main::before {
-        content: "";
-        position: absolute;
-        width: 100%;
-        height: 2px;
-        background: #000;
-      }
+      </div>
 
-      .certificate {
-        display: inline-flex;
-        gap: 10px;
-        flex-direction: column;
-        justify-content: center;
-        justify-items: center;
-        align-items: center;
+      <div class="main">
+        <p>attended and successfully completed the</p>
+        <h1 class="course">{{ $course->name }}</h1>
+      </div>
 
-        .text {
-          text-transform: uppercase;
-          font-size: 1rem;
-          font-family: "Chiron Sung HK", serif;
-          font-optical-sizing: auto;
-          font-weight: 600;
-          font-style: normal;
-          text-align: center;
-          letter-spacing: 3px;
-          line-height: 1.25;
-        }
-
-        .logo {
-          width: 30vw;
-          height: 15vh;
-          /* border: 1px solid gray; */
-        }
-
-        .logo img {
-          width: 100%;
-          object-fit: contain;
-          height: 100%;
-        }
-
-        .issued-to {
-          font-weight: 700;
-          padding-top: 0.25rem;
-          /* padding-bottom: 1.25rem; */
-          line-height: 1.4;
-          font-size: 3rem;
-          color: var(--primary-color);
-          word-spacing: 0.5rem;
-          z-index: 99;
-          font-weight: 700;
-        }
-      }
-
-      /* .text {
-  font-size: 1.25rem;
-  font-weight: normal;
-  margin-bottom: 1.5rem;
-} */
-
-      .issued-date {
-        width: 13rem;
-        position: relative;
-      }
-
-      .date {
-        font-size: 1rem;
-        font-weight: 500;
-        /* border-bottom: 2px solid black; */
-        /* margin-bottom: 0.5rem; */
-        position: relative;
-        text-align: center;
-      }
-    </style>
-  </head>
-
-  <body>
-    <div class="container">
-      <div class="certificate-container">
-        <header class="cert-head">
-          <div class="logo">
-            <img src="/certs/firs/assets/logo.png" />
-          </div>
-          <h2 class="noto-sans-kr-900 owner">FEDERAL INLAND REVENUE SERVICE</h2>
-        </header>
-
-        <div class="certificate">
-          <div class="logo">
-            <img src="./assets//certlogo.png" alt="" />
-          </div>
-          <p class="text">
-            OF PARTICIPATION <br />
-            THIS IS TO CERTIFY THAT
-          </p>
-          <h3 class="issued-to dancing-script-700">{{ $user->firstname.' '.$user->lastname }}</h3>
+      <div class="date-signature">
+        <div class="from">
+          <span>From:</span>
+          <span class="date">{{ $start_date }}</span>
         </div>
 
-        <div class="main">
-          <p>attended and successfully completed the</p>
-          <h1 class="course">{{ $course->name }}</h1>
-        </div>
-        <div class="date-signature merriweather-500">
-          <div class="from">
-            <span>From:</span>
-            <p class="date">{{ $start_date_from }}</</p>
-          </div>
-
-          <div class="to">
-            <span>to:</span>
-            <div class="date">{{ $completed_date }}</</div>
-          </div>
+        <div class="to">
+          <span>To:</span>
+          <span class="date">{{ $completed_date }}</span>
         </div>
       </div>
     </div>
-  </body>
+  </div>
+</body>
+
 </html>

@@ -129,7 +129,7 @@
                                                 <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
                                                     <p class="mb-1">{{ $ass->course->name }}</p>
                                                     <!-- <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p> -->
-                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
+                                                    <!-- <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p> -->
 
                                                     <?php
                                                     $progress_bar = $ass->progress_bar;
@@ -171,6 +171,10 @@
                                                         <span>{{ $days_left }}</span>
                                                     <?php } ?>
                                                 </div>
+
+                                                @if ($ass->duration && is_object($ass->duration))
+                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
+                                                @endif
 
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
                                             </div>
@@ -248,8 +252,9 @@
 
                                                 </div>
 
-                                                <div class="mb-2 row ">
-                                                </div>
+                                                 @if ($sec->duration && is_object($sec->duration))
+                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($sec->duration->start)) }} - to {{ date('d M Y', strtotime($sec->duration->end)) }}</p>
+                                                @endif
                                                 <p class="font-12">{{ $sec->course->synopsis }}</p>
                                             </div>
 

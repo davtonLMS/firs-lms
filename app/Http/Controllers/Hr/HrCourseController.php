@@ -313,6 +313,8 @@ class HrCourseController extends Controller
 
     public function courseRequests(Request $request)
     {
+        $this->data['pagename'] = 'requests';
+        
         try {
             $this->data['company'] = $company = $request->tenant;
 
