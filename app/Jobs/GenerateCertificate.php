@@ -69,8 +69,6 @@ class GenerateCertificate implements ShouldQueue
             $name->setTimeout(180);
 
             $name->save($file_name);
-            $name->setTimeout(120);
-            Log::info('Certificate generated: ' . $file_name);
             chmod($file_name, 0777);
         }
 
