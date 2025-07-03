@@ -2504,7 +2504,7 @@ class SfCourseController extends Controller
 
             if ($company->domain == "armacademy") {
                 // $certificate_path = "certificate/accion";
-                $certificate_path = "certificate/arm";
+                $certificate_path = "certificate/firs";
             }
             if ($company->domain == "ihatch") {
                 $certificate_path = "certificate/ihatch";
