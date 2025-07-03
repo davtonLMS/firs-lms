@@ -2482,7 +2482,7 @@ class SfCourseController extends Controller
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
 
             $this->data['user'] = $user = $course_user->user;
-            $this->data['start_date'] = $course_user->start_date ? date('d F, Y', strtotime($course_user->start_date)) : null;
+            $this->data['started_date'] = $course_user->start_date ? date('d F, Y', strtotime($course_user->start_date)) : null;
 
             //check if course has already been saved
             $this->data['course'] =  $course = $course_user->course;
@@ -2554,7 +2554,7 @@ class SfCourseController extends Controller
             $this->data['training'] = $training = $training_calender_staff->training;
 
             $this->data['completed_date'] = date('F d,  Y');
-            $this->data['start_date'] = date('d F, Y');
+            $this->data['started_date'] = date('d F, Y');
 
             $this->data['user'] = $user = $training_calender_staff->users;
 
@@ -2626,7 +2626,7 @@ class SfCourseController extends Controller
             $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
-            $this->data['start_date'] = $course_user->start_date ? date('d F,', strtotime($course_user->start_date)) : null;
+            $this->data['started_date'] = $course_user->start_date ? date('d F,', strtotime($course_user->start_date)) : null;
             $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
             // $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
 
