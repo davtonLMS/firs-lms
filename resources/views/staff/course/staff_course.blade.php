@@ -75,8 +75,14 @@
                                                 </div>
 
                                                 <div class="col-lg-6">
-                                                    <p class="mb-1">{{ $pat->learningPath->name }}</p>
-                                                    <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                    <p class="mb-1">{{ $pat->learningPath->name }} </p>
+                                                        @if($pat->learningDuration)
+                                                            <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($pat->learningDuration->start)) }} - to {{ date('d M Y', strtotime($pat->learningDuration->end)) }}</p>
+
+                                                        @else
+                                                            <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                        @endif
+                                                    
                                                     <div class="mb-2 row ">
                                                         <div class="col-lg-4 pt-1">
                                                             <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
@@ -124,8 +130,10 @@
                                                 </div>
 
                                                 <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
-                                                    <p class="mb-1">{{ $ass->course->name }}</p>
-                                                    <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p>
+                                                    <p class="mb-1">{{ $ass->course->name }}  </p>
+                                                      @if(is_object($ass->duration))
+                                                        <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
+                                                    @endif
 
                                                     <?php
                                                     $progress_bar = $ass->progress_bar;
@@ -217,7 +225,10 @@
 
                                             <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
                                                 <p class="mb-1">{{ $sec->course->name }}</p>
-                                                <p class="text-muted small mb-1">Assigned {{ date('M Y',strtotime($sec->created_at)) }}</p>
+                                                    @if(is_object($sec->duration))
+                                                        <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($sec->duration->start)) }} - to {{ date('d M Y', strtotime($sec->duration->end)) }}</p>
+                                                    @endif
+                                             
 
 
                                                 <?php
