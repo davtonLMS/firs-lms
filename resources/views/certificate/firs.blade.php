@@ -231,7 +231,7 @@
       <div class="date-signature">
         <div class="from">
           <span>From:</span>
-          <span class="date">{{ $start_date }}</span>
+          <span class="date">{{ $started_date }}</span>
         </div>
 
         <div class="to">
