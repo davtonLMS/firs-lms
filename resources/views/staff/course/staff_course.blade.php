@@ -169,8 +169,13 @@
                                                 </div>
                                                 @if ($ass->duration && is_object($ass->duration))
                                                 <div style="display:inline-flex;gap:10px;">
-                                                    <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($ass->duration->start));}}</span>
-                                                    <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($ass->duration->end));}}</span>
+                                                    <?php
+                                                    if (is_object($ass->duration)) {
+
+                                                    ?>
+                                                        <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($ass->duration->start));}}</span>
+                                                        <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($ass->duration->end));}}</span>
+                                                    <?php } ?>
                                                 </div>
                                                 @endif
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
