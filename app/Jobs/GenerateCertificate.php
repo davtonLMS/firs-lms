@@ -61,7 +61,6 @@ class GenerateCertificate implements ShouldQueue
             $name->setOption('margin-top', 0);
             $name->setOption('viewport-size', '1280x1024');
             $name->setOption('margin-bottom', 0);
-            $name->setTimeout(180);
             $name->save($file_name);
 
             chmod($file_name, 0777);
