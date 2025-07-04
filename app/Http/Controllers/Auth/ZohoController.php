@@ -99,8 +99,8 @@ class ZohoController extends Controller
         if ($localUser) {
             $localUser->update([
                 'zoho_id' => $zohoUser['ZUID'],
-                'firstname' => $zohoUser['First_Name'],
-                'phone' => $zohoUser['ZUID'],
+                // 'firstname' => $zohoUser['First_Name'],
+                // 'phone' => $zohoUser['ZUID'],
                 'company_id' => $company->id,
                 'password_update' => 1,
                 'email' => $zohoUser['Email'], // keep it updated just in case

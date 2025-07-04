@@ -129,7 +129,11 @@
                                                 <div class="col-lg-6" data-toggle="modal" data-target="#learning_path_draft">
                                                     <p class="mb-1">{{ $ass->course->name }}</p>
                                                     <!-- <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p> -->
-                                                    <!-- <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p> -->
+
+                                                     @if(is_object($ass->duration))
+                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
+                                                    @endif
+
 
                                                     <?php
                                                     $progress_bar = $ass->progress_bar;
