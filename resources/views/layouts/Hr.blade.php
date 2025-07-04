@@ -157,7 +157,8 @@
 
     </div>
 
-    <script src="{{ asset('hr/js/jquery.min.js') }}"></script>
+    <!-- <script src="{{ asset('hr/js/jquery.min.js') }}"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="{{ asset('hr/js/libs/popper.js/1.14.0/umd/popper.min.js') }}"></script>
     <script src="{{ asset('hr/js/bootstrap.min.js') }}"></script>
 
