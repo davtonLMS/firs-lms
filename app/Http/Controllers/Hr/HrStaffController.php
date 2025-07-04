@@ -569,6 +569,7 @@ class HrStaffController extends Controller
                                         $mail->subject = 'Welcome to ' . getConfig('app.name');
                                         $mail->to = $email;
                                         $mail->company_id = $company->id;
+                                        $mail->se = 1;
                                         $user_name =  $user->firstname . ' ' . $user->lastname;
                                         $loginUrl = $url . '/login';
 
@@ -587,7 +588,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-                                        SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 60));
+                                        // SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 60));
 
                                         $m++;
                                     }
