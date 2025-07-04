@@ -2527,7 +2527,7 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == 'eonsfleet') {
-                $certificate_path = "certificate/firs";
+                $certificate_path = "certificate/accion";
             }
 
             if ($company->domain == "test") {
@@ -2663,7 +2663,7 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == 'eonsfleet') {
-                $certificate_path = "certificate/firs";
+                $certificate_path = "certificate/accion";
             }
 
             if ($company->domain == "test") {
