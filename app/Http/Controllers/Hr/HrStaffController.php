@@ -459,7 +459,7 @@ class HrStaffController extends Controller
                         $lastColumnHeader = isset($header[9]) ? strtolower(trim($header[9])) : '';
 
                         // dd($header, $lastColumnHeader);
-                        foreach ($rows[0] as $item) {
+                        foreach ($rows[0] as $index => $item) {
                             # code...
                             if ($i > 0) {
 
@@ -587,7 +587,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-                                        SendEmail::dispatch($mail);
+                                        SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 10));
 
                                         $m++;
                                     }
