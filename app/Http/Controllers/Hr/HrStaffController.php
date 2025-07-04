@@ -587,7 +587,7 @@ class HrStaffController extends Controller
                                         $mail->content = $msg;
                                         $mail->save();
 
-                                        SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 120));
+                                        SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 60));
 
                                         $m++;
                                     }
