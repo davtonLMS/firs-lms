@@ -94,6 +94,7 @@ class AssignCourseToGroup implements ShouldQueue
             $course_user->reference = $reference;
             $course_user->status_id = $status_id;
             $course_user->course_mode_id = $mode_id;
+            $course_user->course_duration_id = $courseDuration->id;
             $course_user->course_assignment_type_id = $assignment_type_id;
             $course_user->user_id = $groupStaff->user_id;
             $course_user->save();
