@@ -55,7 +55,7 @@ class GenerateCertificate implements ShouldQueue
             exit();
         }
 
-        Log::info($file_name);
+        // Log::info($file_name);
         if (!is_file($file_name)) {
 
             try {
@@ -79,7 +79,7 @@ class GenerateCertificate implements ShouldQueue
         //     exit();
         // }
 
-        Log::info('log before mail goes out:');
+        // Log::info('log before certificate mail goes out:');
 
         $mail = new Mail;
         $mail->subject = 'Certificate of Completion';
