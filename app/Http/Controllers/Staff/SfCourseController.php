@@ -100,7 +100,7 @@ class SfCourseController extends Controller
             $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
                 ->with('learningPath', 'learningDuration')
                 ->get();
-// dd($this->data['assigned_paths']);
+            // dd($this->data['assigned_paths']);
 
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
@@ -177,7 +177,7 @@ class SfCourseController extends Controller
             // @endif
             // dd($this->data['takensurvey']);
 
-            return view('staff.course.staff_course')->with($this->data); 
+            return view('staff.course.staff_course')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -186,6 +186,9 @@ class SfCourseController extends Controller
 
     public function inprogress(Request $request)
     {
+
+        $this->data['pagename'] =  'inprogress';
+
         try {
 
             $user_id = Auth::id();
@@ -1719,7 +1722,16 @@ class SfCourseController extends Controller
         $path = base_path('public/certs/');
         $reference = $course_user->id . strtotime($course_user->created_at);
         $file_name = $path . $reference . '.pdf';
-        $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        // $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+
+        $domain = config('app.domain'); // davton.local
+
+        $url = "https://{$domain}/certview/{$course_user->id}?t=now";
+
+        if ($subdomain = $company->domain) {
+            $url = "https://{$subdomain}.{$domain}/certview/{$course_user->id}?t=now";
+        }
+
         $certificate_path = 'certs/' . $reference . '.pdf';
 
 
@@ -1755,6 +1767,7 @@ class SfCourseController extends Controller
         $reference = $course_user->id . strtotime($course_user->created_at);
         $file_name = $path . $reference . '.pdf';
         $url = config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+
         $certificate_path = 'certs/' . $reference . '.pdf';
 
 
@@ -2469,7 +2482,7 @@ class SfCourseController extends Controller
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
 
             $this->data['user'] = $user = $course_user->user;
-            $this->data['start_date_from']= $course_user->start_date ? date('d F', strtotime($course_user->start_date)) : null;
+            $this->data['started_date'] = $course_user->start_date ? date('d F, Y', strtotime($course_user->start_date)) : null;
 
             //check if course has already been saved
             $this->data['course'] =  $course = $course_user->course;
@@ -2509,11 +2522,15 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/accion";
             }
 
-            if($company->domain == 'firs'){
+            if ($company->domain == 'firs') {
                 $certificate_path = "certificate/firs";
             }
 
-              if ($company->domain == "test") {
+            if ($company->domain == 'eonsfleet') {
+                $certificate_path = "certificate/accion";
+            }
+
+            if ($company->domain == "test") {
                 $certificate_path = "certificate/accion";
             }
 
@@ -2537,7 +2554,7 @@ class SfCourseController extends Controller
             $this->data['training'] = $training = $training_calender_staff->training;
 
             $this->data['completed_date'] = date('F d,  Y');
-            $this->data['start_date_from'] = date('d F');
+            $this->data['started_date'] = date('d F, Y');
 
             $this->data['user'] = $user = $training_calender_staff->users;
 
@@ -2572,11 +2589,11 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/accion";
             }
 
-            if($company->domain == 'firs'){
+            if ($company->domain == 'firs') {
                 $certificate_path = "certificate/firs";
             }
 
-              if ($company->domain == "test") {
+            if ($company->domain == "test") {
                 $certificate_path = "certificate/accion";
             }
 
@@ -2609,7 +2626,7 @@ class SfCourseController extends Controller
             $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
-            $this->data['start_date_from']= $course_user->start_date ? date('d F', strtotime($course_user->start_date)) : null;
+            $this->data['started_date'] = $course_user->start_date ? date('d F,', strtotime($course_user->start_date)) : null;
             $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
             // $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
 
@@ -2641,8 +2658,12 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/accion";
             }
 
-            if($company->domain == 'firs'){
+            if ($company->domain == 'firs') {
                 $certificate_path = "certificate/firs";
+            }
+
+            if ($company->domain == 'eonsfleet') {
+                $certificate_path = "certificate/accion";
             }
 
             if ($company->domain == "test") {
@@ -3061,13 +3082,13 @@ class SfCourseController extends Controller
                 return redirect('sf/course/library')->with('error', 'course already assiged to you');
             }
 
-                $course_user = new Course_user();
-                $course_user->course_id = $course_id;
-                $course_user->user_id = $user_id;
-                $course_user->company_id = $company->id;
-                $course_user->course_mode_id = CourseMode::getId('self-enrolled');
-                $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
-                $course_user->save();
+            $course_user = new Course_user();
+            $course_user->course_id = $course_id;
+            $course_user->user_id = $user_id;
+            $course_user->company_id = $company->id;
+            $course_user->course_mode_id = CourseMode::getId('self-enrolled');
+            $course_user->course_assignment_type_id = Course_assignment_type::getId('self-enrollment');
+            $course_user->save();
 
             return redirect('sf/course/library')->with('success', 'course enrolled successfully!');
         } catch (\Exception $e) {

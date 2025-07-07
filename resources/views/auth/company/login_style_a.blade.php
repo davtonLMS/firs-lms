@@ -85,6 +85,7 @@
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/email.svg') }}"  style="width: 16px" class="field--img" alt="email field" />
                         <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        <span class="position-absolute top-0">a</span>
                     </div>
 
                     <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>

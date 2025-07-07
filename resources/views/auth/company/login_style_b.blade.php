@@ -43,6 +43,7 @@
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/password.svg') }}" class="field--img" alt="email field" />
                         <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">
+                        <span class="position-absolute top-0">a</span>
                     </div>
 
                     <p class="text-right">
