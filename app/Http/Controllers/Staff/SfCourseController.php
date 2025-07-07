@@ -2643,9 +2643,9 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/firs";
             }
 
-            // if ($company->domain == "eonsfleet") {
-            //     $certificate_path = "certificate/firs";
-            // }
+            if ($company->domain == "eonsfleet") {
+                $certificate_path = "certificate/firs";
+            }
 
             return view($certificate_path)->with($this->data);
         } catch (\Exception $e) {
