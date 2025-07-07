@@ -176,7 +176,7 @@ class SfCourseController extends Controller
 
             // @if(!$takensurvey)
             // @endif
-            // dd($this->data['takensurvey']);
+            // dd($this->data['assigned_course']);
 
             return view('staff.course.staff_course')->with($this->data);
         } catch (\Exception $e) {
