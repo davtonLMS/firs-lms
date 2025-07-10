@@ -164,7 +164,7 @@
 @if(Auth::user()->sub_admin == '1')
  <a class="dropdown-item font-12" href="{{ url('hr/dashboard') }}" >Switch To Sub Admin</a>
 @endif
- <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
+ <a class="dropdown-item font-12" href="{{ url('sf/setting') }}">Setting</a>
 </div>
 </li>
 

@@ -6,6 +6,8 @@
     <title>{{ $title ?? 'Davton LMS' }}</title>
     <link rel="shortcut icon" href="{{ asset('site/assets/img/favicon.png') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
     <link rel="stylesheet" href="{{ asset('site/css/slick.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/css/intlTelInput.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/css/iziToast.css') }}">
