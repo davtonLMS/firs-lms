@@ -2243,10 +2243,14 @@ class HrCourseController extends Controller
                 $email_notification = Email_notification::getId('assign-course');
                 $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
 
-                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/course';
                 if ($company->url != "") {
-                    $loginUrl = $company->url . '/login';
+                    $loginUrl = $company->url . '/sf/courses';
                 }
+                // $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                // if ($company->url != "") {
+                //     $loginUrl = $company->url . '/login';
+                // }
 
 
                 if ($course_user) {
