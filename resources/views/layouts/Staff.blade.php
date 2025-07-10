@@ -7,8 +7,8 @@
     <!--       <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />-->
     <meta name="description" content="DavtonLearn">
     <meta name="author" content="">
-    <title>{{ $title ?? 'Davton LMS' }}</title>
-    <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">
+    <title>{{ $title ?? 'FIRS LMS' }}</title>
+    <link rel="shortcut icon" href="{{ asset('staff/img/firfavicon.png') }}">
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('staff/css/bootstrap.min.css') }}">
