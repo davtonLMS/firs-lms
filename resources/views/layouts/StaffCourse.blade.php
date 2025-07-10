@@ -639,6 +639,44 @@
         });
     </script>
 {{--@endif--}}
+
+ @if (Auth::check())
+    <script>
+        (function() {
+            let timeout;
+
+            // Time (in milliseconds) before logout: 10 minutes
+            const logoutDelay = 10 * 60 * 1000;
+
+            function resetTimer() {
+                clearTimeout(timeout);
+                timeout = setTimeout(logoutUser, logoutDelay);
+            }
+
+            function logoutUser() {
+                const shouldLogout = confirm("You have been inactive for a while. Do you want to log out?");
+
+                if (shouldLogout) {
+                    // Redirect to logout route
+                    window.location.href = "{{ route('logout') }}";
+                } else {
+                    // Optional: reset the inactivity timer if the user wants to stay
+                    resetTimer();
+                }
+            }
+
+
+            // Events that count as activity
+            ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(event => {
+                window.addEventListener(event, resetTimer);
+            });
+
+            // Start the timer initially
+            resetTimer();
+        })();
+    </script>
+
+    @endif
 </body>
 @include('layouts.firebasepush')
 

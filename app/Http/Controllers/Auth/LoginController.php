@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -54,6 +55,13 @@ class LoginController extends Controller
         $data['title'] = 'Login';
         $data['loginpage'] = 'yes';
         $view = 'auth.login';
+
+        // if (Auth::check()  && $path = $request->get('path')) {
+        //     $url = 'https://' . $request->getHost();
+        //     $url += $path;
+
+        //     return redirect($url);
+        // }
 
         $domain_array = explode('.', $request->getHost());
         $company = Company::where('custom_domain', $request->getHost())->first();
@@ -166,6 +174,7 @@ class LoginController extends Controller
 
         $login = false;
         $isTrialSubscriptionExpired = $this->checkPlanAndExpiry($company);
+        $password = $request->input('password');
 
 
         if ($isTrialSubscriptionExpired) {
@@ -186,6 +195,11 @@ class LoginController extends Controller
                     $request->session()->invalidate();
                     return redirect('login')->with('error', 'account does not exist!');
                 }
+
+                if (!$this->passwordMatch($emailExist && $emailExist->password, $password)) {
+                    return redirect('login')->with(['error' => 'Invalid password!, Please try again']);
+                }
+
                 $login = $this->attemptLogin($request);
             }
 
@@ -204,6 +218,12 @@ class LoginController extends Controller
                 $request->session()->invalidate();
                 return redirect('login')->with('error', 'account does not exist!');
             }
+
+            if ($emailExist && !$this->passwordMatch($emailExist->password, $password)) {
+                return redirect('login')->with(['error' => 'Invalid password!, Please try again']);
+            }
+
+
             $login = $this->attemptLogin($request);
         }
 
@@ -276,9 +296,9 @@ class LoginController extends Controller
                         }
 
                         if ($company->custom_domain != "") {
-                            $url = 'http://' . $request->getHost();
+                            $url = 'https://' . $request->getHost();
                         } else {
-                            $url = 'http://' . $company->domain . '.' . config('app.domain');
+                            $url = 'https://' . $company->domain . '.' . config('app.domain');
                         }
 
                         if (is_object($status)) {
@@ -358,5 +378,10 @@ class LoginController extends Controller
         }
 
         return false;
+    }
+
+    protected function passwordMatch($hashPassword, $password)
+    {
+        return Hash::check($password, $hashPassword);
     }
 }

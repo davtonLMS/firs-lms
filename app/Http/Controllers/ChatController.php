@@ -396,28 +396,28 @@ class ChatController extends Controller
         echo (json_encode($input));
     }
 
-    public function deletecomment($id, Request $request)
+    public function deleteComment($id, Request $request)
     {
         $comment = Comment::find($id);
-        $user = Auth::user();
-        $userRole = $user->role->slug;
-
-        $roles = ['admin', 'super-admin', 'staff', 'hr',];
-
-        // dd($userRole);
 
         if (!$comment) {
             return;
         }
 
-        if (in_array($userRole, $roles) || $comment->user_id == $user->id) {
+        $user = Auth::user();
+        $userRole = $user->role->slug;
+
+        $roles = ['admin', 'super-admin', 'hr'];
+
+        $isOwner = $comment->user_id == $user->id;
+        $hasPrivilegedRole = in_array($userRole, $roles);
+
+        if ($isOwner || $hasPrivilegedRole) {
             $comment->delete();
             session(['success' => 'Comment deleted successfully']);
         }
-
-
-        // return back();
     }
+
 
 
     public function updatecomment($id, Request $request)

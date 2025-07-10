@@ -2653,10 +2653,10 @@ class HrCourseController extends Controller
 
             if (is_object($course_user)) {
 
-                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login?path=/sf/course';
                 $hrName = $hr->firstname . ' ' . $hr->lastname;
                 if ($company->url != "") {
-                    $loginUrl = $company->url . '/login';
+                    $loginUrl = $company->url . '/login?path=/sf/course';
                 }
 
                 //send email
