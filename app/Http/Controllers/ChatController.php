@@ -213,7 +213,7 @@ class ChatController extends Controller
             foreach ($result as $item) {
                 $data[$i]['id'] = (int)$item->id;
 
-                 $data[$i]['parent'] = (int)$item->parent_id !== 0 ? (int)$item->parent_id : null;
+                $data[$i]['parent'] = (int)$item->parent_id !== 0 ? (int)$item->parent_id : null;
 
                 // if ($item->post_parent_id == 0 || $item->parent_id == "") {
                 //     $data[$i]['parent'] =  null;
@@ -301,7 +301,7 @@ class ChatController extends Controller
                 )
             );
         } else {
-            $comment = Comment::where("id",$post_id)->first();
+            $comment = Comment::where("id", $post_id)->first();
         }
 
         // dd($comment);
@@ -309,6 +309,7 @@ class ChatController extends Controller
 
 
         if (isset($_GET['down']) && !empty($_GET['down'])) {
+
             $delete_array['post_like_post_id'] = $post_id;
             $delete_array['post_like_user_id'] = Auth::id();
             Commentlike::delete($delete_array);
@@ -393,5 +394,52 @@ class ChatController extends Controller
         }
         $input['file_url'] = site_url('public/img/comments/' . $name);
         echo (json_encode($input));
+    }
+
+    public function deletecomment($id, Request $request)
+    {
+        $comment = Comment::find($id);
+        $user = Auth::user();
+        $userRole = $user->role->slug;
+
+        $roles = ['admin', 'super-admin', 'staff', 'hr',];
+
+        // dd($userRole);
+
+        if (!$comment) {
+            return;
+        }
+
+        if (in_array($userRole, $roles) || $comment->user_id == $user->id) {
+            $comment->delete();
+            session(['success' => 'Comment deleted successfully']);
+        }
+
+
+        // return back();
+    }
+
+
+    public function updatecomment($id, Request $request)
+    {
+        $comment = Comment::find($id);
+        $user = Auth::user();
+        $userRole = $user->role->slug;
+
+        $roles = ['admin', 'super-admin', 'staff', 'hr',];
+
+        // dd($userRole);
+
+        if (!$comment) {
+            return;
+        }
+
+        if (in_array($userRole, $roles) || $comment->user_id == $user->id) {
+            $comment->content = $request->input('content');
+            $comment->save();
+            session(['success' => 'Comment updated successfully']);
+        }
+
+        // return back();
     }
 }

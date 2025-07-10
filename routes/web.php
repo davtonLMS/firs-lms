@@ -59,6 +59,7 @@ Route::any('postcomment',  [ChatController::class, 'postcomment']);
 Route::any('fetchcomment',  [ChatController::class, 'fetchcomment']);
 Route::any('fetchcomments',  [ChatController::class, 'fetchcomment']);
 Route::any('likecomment/{any}', [ChatController::class, 'likecomment']);
+Route::any('deletecomment/{any}', [ChatController::class, 'deletecomment']);
 
 
 //Auth::routes();

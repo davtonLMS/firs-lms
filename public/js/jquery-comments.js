@@ -980,6 +980,7 @@
         },
 
         deleteComment: function(ev) {
+            
             var self = this;
             var deleteButton = $(ev.currentTarget);
             var commentEl = deleteButton.parents('.comment').first();

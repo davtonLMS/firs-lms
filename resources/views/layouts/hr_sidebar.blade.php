@@ -5,7 +5,7 @@
         </button>
     </div>
 
-    <?php if(!isset($pagename)){ $pagename = '';}  echo $pagename; ?>
+    <?php if(!isset($pagename)){ $pagename = '';} ?>
 
 
     <ul class="list-unstyled components">

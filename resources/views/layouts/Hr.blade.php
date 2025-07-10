@@ -2614,6 +2614,29 @@
                     }
                 },
 
+                deleteComment: function(commentJSON, success, error) {
+                    console.log(commentJSON);
+                    if (isNaN(commentJSON.id)) {
+                        var deleteURL = "<?php echo url('deletecomment/'); ?>/" + commentJSON.id + "?jqcid=yes";
+                    } else {
+                        var deleteURL = "<?php echo url('deletecomment/'); ?>/" + commentJSON.id;
+                    }
+
+                    $.ajax({
+                        type: 'delete',
+                        url: deleteURL,
+                        data: {
+                            comment: commentJSON.id
+                        },
+
+                        success: function() {
+                            success(commentJSON)
+                        },
+
+                        error: error
+                    });
+                }
+
             });
         });
     </script>
