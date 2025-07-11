@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="{{ asset('hr/css/file-upload-with-preview.min.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/css/default/zebra_datepicker.min.css" type="text/css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
 
 
@@ -199,9 +200,10 @@
     {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
     <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
     <script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/zebra_datepicker.min.js"></script>
 
 
-    <script>
+    <!-- <script>
         // $('#picker').dateTimePicker();
         $('#startDateTimePicker').dateTimePicker({
             dateFormat: "YYYY-MM-DD HH:mm",
@@ -228,8 +230,13 @@
             title: "Select Date and Time",
             buttonTitle: "Select"
         });
+    </script> -->
+    
+    <script>
+        $('.inputdatepicker').Zebra_DatePicker({
+            format: 'Y-m-d'
+        });
     </script>
-
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
     <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
@@ -2642,7 +2649,7 @@
     </script>
     @endif
 
-     @if (Auth::check())
+    @if (Auth::check())
     <script>
         (function() {
             let timeout;

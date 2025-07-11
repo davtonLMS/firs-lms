@@ -196,7 +196,7 @@ class LoginController extends Controller
                     return redirect('login')->with('error', 'account does not exist!');
                 }
 
-                if (!$this->passwordMatch($emailExist && $emailExist->password, $password)) {
+                if (!$this->passwordMatch($emailExist->password, $password)) {
                     return redirect('login')->with(['error' => 'Invalid password!, Please try again']);
                 }
 

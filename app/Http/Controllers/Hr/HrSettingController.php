@@ -649,6 +649,12 @@ class HrSettingController extends Controller
 
             $user = Auth::user();
 
+            $company = $request->tenant;
+
+            if($company->domain == "accionmfb") {
+                return back()->with('error', 'You are not allowed to change password on this platform, kindly change on Zoho');
+            }
+
             $current_password = $request->input('current_password');
             $password = $request->input('password');
             $password_confirmation = $request->input('password_confirmation');

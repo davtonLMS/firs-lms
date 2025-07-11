@@ -143,6 +143,7 @@ class HrCourseController extends Controller
 
     public function learningpath(Request $request)
     {
+        $this->data['pagename'] = 'learningpath';
         try {
 
             $this->data['company'] = $company = $request->tenant;

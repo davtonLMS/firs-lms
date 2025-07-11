@@ -16,7 +16,7 @@
             <div class="col-md-12">
                 <div class="row">
                     <div class="col-lg-3 my-2">
-                        <p class="text-green text-uppercase mb-0">Staff</p>
+                        <p class="text-green text-uppercase mb-0">Learning Group</p>
                     </div>
                 </div>
                 <div class="card--dashboard">
@@ -35,10 +35,10 @@
                                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                                 <form id="filters-group" class="row justify-content-end">
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="From Date:">
+                                                        <input required name="sd" class="w-100 form-control font-13 form-border-default inputdatepicker" type="text" placeholder="From Date:" data-zdp_readonly_element="false">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" type="text" placeholder="To Date:">
+                                                        <input required name="ed" class="w-100 form-control font-13 form-border-default inputdatepicker" type="text" placeholder="To Date:" data-zdp_readonly_element="false">
                                                     </div>
                                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                         <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
