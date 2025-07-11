@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Learning Management System</title>
+    <link rel="shortcut icon" href="{{ asset('site/assets/img/firfavicon.png') }}">
     <!-- Bootstrap CDN -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
     <!-- Google Font -->
@@ -261,136 +263,198 @@
         }
     </style>
 </head>
+
 <body>
-<div class="container-fluid">
-    <div class="row">
-        <!-- Left Section: Carousel -->
-        <div class="col-md-6 left-section">
-            <div class="">
-                <div class="slideshow-container">
-                    <div class="mySlides fade">
-                        <div class="mySlidesImage">
-                            <img src="/firsassets/Group2.png" style="width: 100%" />
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Left Section: Carousel -->
+            <div class="col-md-6 left-section">
+                <div class="">
+                    <div class="slideshow-container">
+                        <div class="mySlides fade">
+                            <div class="mySlidesImage">
+                                <img src="/firsassets/Group2.png" style="width: 100%" />
+                            </div>
+                            <div class="text">
+                                <h5>ZACCH ADEDEJI, PHD ~ EXECUTIVE CHAIRMAN</h5>
+                                <p> "Our Learning Management System is more than just a tool—it's an opportunity to grow, connect, and succeed together. By embracing it, we invest in our skills, our potential, and our shared vision for the future. Let’s make learning a cornerstone of our success." </p>
+                            </div>
                         </div>
-                        <div class="text">
-                            <h5>ZACCH ADEDEJI, PHD ~ EXECUTIVE CHAIRMAN</h5>
-                            <p> "Our Learning Management System is more than just a tool—it's an opportunity to grow, connect, and succeed together. By embracing it, we invest in our skills, our potential, and our shared vision for the future. Let’s make learning a cornerstone of our success." </p>
+                        <div class="mySlides fade">
+                            <div class="text2">
+                                <h5>Mission</h5>
+                                <p> We are committed to fair tax administration through responsive and accessible service in order to optimise revenue for national development. </p>
+                            </div>
+                            <div class="mySlidesImage mySlidesImage1">
+                                <img src="{{ asset('firsassets/Group1-.png') }}" style="width: 100%" />
+                            </div>
+                        </div>
+                        <div class="mySlides fade">
+                            <div class="text2">
+                                <h5>Mandate</h5>
+                                <p> To assess, collect and account for revenue accruing to the Nigerian Federation, and administer relevant tax laws. </p>
+                            </div>
+                            <div class="mySlidesImage mySlidesImage1">
+                                <img src="{{ asset('firsassets/Group3.png') }}" style="width: 100%" />
+                            </div>
                         </div>
                     </div>
-                    <div class="mySlides fade">
-                        <div class="text2">
-                            <h5>Mission</h5>
-                            <p> We are committed to fair tax administration through responsive and accessible service in order to optimise revenue for national development. </p>
-                        </div>
-                        <div class="mySlidesImage mySlidesImage1">
-                            <img src="{{ asset('firsassets/Group1-.png') }}" style="width: 100%" />
-                        </div>
-                    </div>
-                    <div class="mySlides fade">
-                        <div class="text2">
-                            <h5>Mandate</h5>
-                            <p> To assess, collect and account for revenue accruing to the Nigerian Federation, and administer relevant tax laws. </p>
-                        </div>
-                        <div class="mySlidesImage mySlidesImage1">
-                            <img src="{{ asset('firsassets/Group3.png') }}" style="width: 100%" />
-                        </div>
+                    <br />
+                    <div class="dots-wrapper">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
                     </div>
                 </div>
-                <br />
-                <div class="dots-wrapper">
-                    <span class="dot"></span>
-                    <span class="dot"></span>
-                    <span class="dot"></span>
+                <div class="flex-new">
+                    <button disabled="disabled" class="button-red">Tax Reforms</button>
+                    <button disabled="disabled" class="button-red-2">Audit</button>
+                    <button disabled="disabled" class="button-red">Compliance</button>
+                    <button disabled="disabled" class="button-red-2">VAT</button>
+                    {{-- <button disabled="disabled" class="button-red">Customs duty</button>--}}
+                    {{-- <button disabled="disabled" class="button-red-2">Levy</button>--}}
+                    <button disabled="disabled" class="button-red">Tax return</button>
+                    <button disabled="disabled" class="button-red-2">Credit</button>
+                    <button disabled="disabled" class="button-red">Taxpayer</button>
+                    <button disabled="disabled" class="button-red-2"> Corporate tax </button>
+                    <button disabled="disabled" class="button-red">Interest</button>
+                    <button disabled="disabled" class="button-red-2">Filing</button>
+                    <button disabled="disabled" class="button-red">Tax lien</button>
+                    <button disabled="disabled" class="button-red-2">Net income</button>
+                    <button disabled="disabled" class="button-red">Tariff</button>
+                    <button disabled="disabled" class="button-red-2"> Revenue service </button>
+                    <button disabled="disabled" class="button-red">Liability</button>
+                    <button disabled="disabled" class="button-red-2">Exemption</button>
                 </div>
             </div>
-            <div class="flex-new">
-                <button disabled="disabled" class="button-red">Tax Reforms</button>
-                <button disabled="disabled" class="button-red-2">Audit</button>
-                <button disabled="disabled" class="button-red">Compliance</button>
-                <button disabled="disabled" class="button-red-2">VAT</button>
-{{--                <button disabled="disabled" class="button-red">Customs duty</button>--}}
-{{--                <button disabled="disabled" class="button-red-2">Levy</button>--}}
-                <button disabled="disabled" class="button-red">Tax return</button>
-                <button disabled="disabled" class="button-red-2">Credit</button>
-                <button disabled="disabled" class="button-red">Taxpayer</button>
-                <button disabled="disabled" class="button-red-2"> Corporate tax </button>
-                <button disabled="disabled" class="button-red">Interest</button>
-                <button disabled="disabled" class="button-red-2">Filing</button>
-                <button disabled="disabled" class="button-red">Tax lien</button>
-                <button disabled="disabled" class="button-red-2">Net income</button>
-                <button disabled="disabled" class="button-red">Tariff</button>
-                <button disabled="disabled" class="button-red-2"> Revenue service </button>
-                <button disabled="disabled" class="button-red">Liability</button>
-                <button disabled="disabled" class="button-red-2">Exemption</button>
+            <!-- Right Section: Login Form -->
+            <div class="col-md-6 right-section" id="login-part">
+                <div class="form-container">
+                    <div class="logo-wrapper">
+                        <img src="{{ asset('firsassets/logo.png') }}" alt="logo" style="width: 100%; height: 100%" />
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="text-start mb-4">Learn more. Be more. Do more.</h5>
+                    </div>
+                    <h3 class="text-start mb-4">Welcome Back!</h3>
+                    <p class="text-start mb-4">Let's learn something new today</p>
+                    <form action="{{ route('login') }}" method="post">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input name="email" type="email" class="form-control" id="email" placeholder="" />
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input name="password" type="password" class="form-control" id="password" placeholder="" autocomplete="off" />
+                        </div>
+                        <div class="form-group form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe" />
+                            <label class="form-check-label" for="rememberMe">Remember Me</label>
+                            <a href="#" class="float-right forgetpass" id="forgot-pwd">Forgot Password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-block">Login</button>
+                    </form>
+                </div>
             </div>
-        </div>
-        <!-- Right Section: Login Form -->
-        <div class="col-md-6 right-section">
-            <div class="form-container">
-                <div class="logo-wrapper">
-                    <img src="{{ asset('firsassets/logo.png') }}" alt="logo" style="width: 100%; height: 100%" />
+
+
+            <div class="col-lg-6 right-section" id="forgot-part" style="display: none;">
+                <!-- <div class="row mx-auto">
+                    <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>
+                    <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="{{ url('password/email') }}" method="post">
+                        @csrf
+                        <div class="form-group input--indent position-relative">
+                            <img src="{{ asset('hr/img/email.svg') }}" style="width: 16px" class="field--img" alt="email field" />
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
+
+                        <p class="text-center">
+                            <a href="#" class="mt-3 reset-password--color" id="back-login">
+                                < Back to Login</a>
+                        </p>
+
+                    </form>
+                </div> -->
+                <div class="form-container">
+                    <div class="logo-wrapper">
+                        <img src="{{ asset('firsassets/logo.png') }}" alt="logo" style="width: 100%; height: 100%" />
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="text-start mb-4">Learn more. Be more. Do more.</h5>
+                    </div>
+                    <h3 class="text-start mb-4">Welcome Back!</h3>
+                    <p class="text-start mb-4">Let's learn something new today</p>
+                    <form id="admin_wrapper" action="{{ url('password/email') }}" method="post">
+                        @csrf
+                        <div class="form-group input--indent position-relative">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
+
+                        <p class="text-center">
+                            <a href="#" class="mt-3 forgetpass" id="back-login">
+                                 Back to Login</a>
+                        </p>
+
+                    </form>
                 </div>
-                <div class="mb-4">
-                    <h5 class="text-start mb-4">Learn more. Be more. Do more.</h5>
-                </div>
-                <h3 class="text-start mb-4">Welcome Back!</h3>
-                <p class="text-start mb-4">Let's learn something new today</p>
-                <form action="{{ route('login') }}" method="post">
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input name="email" type="email" class="form-control" id="email" placeholder="" />
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Password</label>
-                        <input name="password" type="password" class="form-control" id="password" placeholder="" autocomplete="off" />
-                    </div>
-                    <div class="form-group form-check">
-                        <input type="checkbox" class="form-check-input" id="rememberMe" />
-                        <label class="form-check-label" for="rememberMe">Remember Me</label>
-                        <a href="#" class="float-right forgetpass">Forgot Password?</a>
-                    </div>
-                    <button type="submit" class="btn btn-block">Login</button>
-                </form>
             </div>
         </div>
     </div>
-</div>
-<!-- jQuery and Bootstrap Bundle (JS) -->
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
-<!-- jQuery Carousel Initialization -->
-<script>
-    // $(document).ready(function () {
-    //   $("#carouselExampleCaptions").carousel({
-    //     interval: 3000, // Carousel speed: 3 seconds
-    //     pause: "hover",
-    //   });
-    // });
-    let slideIndex = 0;
-    showSlides();
+    <!-- jQuery and Bootstrap Bundle (JS) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+    <!-- jQuery Carousel Initialization -->
+    <script>
+        // $(document).ready(function () {
+        //   $("#carouselExampleCaptions").carousel({
+        //     interval: 3000, // Carousel speed: 3 seconds
+        //     pause: "hover",
+        //   });
+        // });
+        let slideIndex = 0;
+        showSlides();
 
-    function showSlides() {
-        let i;
-        let slides = document.getElementsByClassName("mySlides");
-        let dots = document.getElementsByClassName("dot");
-        for (i = 0; i < slides.length; i++) {
-            slides[i].style.display = "none";
+        function showSlides() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) {
+                slideIndex = 1;
+            }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            slides[slideIndex - 1].style.display = "block";
+            dots[slideIndex - 1].className += " active";
+            setTimeout(showSlides, 4000); // Change image every 2 seconds
         }
-        slideIndex++;
-        if (slideIndex > slides.length) {
-            slideIndex = 1;
-        }
-        for (i = 0; i < dots.length; i++) {
-            dots[i].className = dots[i].className.replace(" active", "");
-        }
-        slides[slideIndex - 1].style.display = "block";
-        dots[slideIndex - 1].className += " active";
-        setTimeout(showSlides, 4000); // Change image every 2 seconds
-    }
-</script>
+
+
+        $("body").delegate("#forgot-pwd", "click", function(e) {
+            e.preventDefault()
+            $('#forgot-part').css('display', 'flex');
+            $('#login-part').hide();
+        })
+
+        $("body").delegate("#back-login", "click", function(e) {
+            e.preventDefault()
+            $('#forgot-part').hide();
+            $('#login-part').show();
+        })
+    </script>
 </body>
+
 </html>
