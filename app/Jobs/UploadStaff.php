@@ -249,23 +249,23 @@ class UploadStaff implements ShouldQueue
         $message = '';
         $isExpired = false;
 
-        $totalUser = User::where("company_id", $companyId)->count();
+        $totalStaff = User::where(["company_id" => $companyId, "role_id" => 5])->count();
 
-        $subscriptionData = Subscription::where("company_id", $companyId)->first();
+        $subscription = Subscription::with('plan')->where("company_id", $companyId)->first();
 
-        if (!$subscriptionData || !$subscriptionData->plan) {
+        if (!$subscription || !$subscription->plan) {
             $message =  "No active subscription plan found.";
             $isExpired = true;
         }
 
-        $plan = $subscriptionData->plan;
+        $plan = $subscription->plan;
 
-        if (is_object($plan) && $totalUser >= $plan->max_staff) {
+        if ((int)$plan->max_staff > 0 && $totalStaff >= (int)$plan->max_staff) {
             $message = "You have reached the maximum number of staff allowed on your current plan.";
             $isExpired = true;
         }
 
-        return [$isExpired, $message, $totalUser, $plan->max_staff];
+        return [$isExpired, $message];
     }
 
 
