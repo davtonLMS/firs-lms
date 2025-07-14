@@ -9,9 +9,11 @@
     <title>Welcome to DavtonLearn</title>
     <link rel="shortcut icon" href="{{ asset('admin/img/favicon.png') }}">
 
+    
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('admin/css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
     <!-- Font Awesome JS -->
     <script defer src="{{ asset('admin/js/solid.js') }}"></script>
@@ -20,105 +22,116 @@
 
 <body class="dashboard-body">
 
-<div class="container mt-lg-5 pt-lg-5">
-    <div class="row mt-lg-5 pt-lg-5 justify-content-center" style="align-items: center">
-        <div class="col-lg-6 text-center mb-3 border-right-lg">
-            <div class="p-md-5 p-4">
-                <img src="{{ asset('admin/img/davtonlogo.svg') }}" class="img-fluid mb-5" alt="davton learn" />
-                <h3 class="" style="color:#202020; font-weight:600">Learn. Onboard. Promote</h3>
+    <div class="container mt-lg-5 pt-lg-5">
+        <div class="row mt-lg-5 pt-lg-5 justify-content-center" style="align-items: center">
+            <div class="col-lg-6 text-center mb-3 border-right-lg">
+                <div class="p-md-5 p-4">
+                    <img src="{{ asset('admin/img/davtonlogo.svg') }}" class="img-fluid mb-5" alt="davton learn" />
+                    <h3 class="" style="color:#202020; font-weight:600">Learn. Onboard. Promote</h3>
 
-                <div class="font-weight-light">
-                    <p>The is the login page for the <b>SUPER ADMIN</b></p>
+                    <div class="font-weight-light">
+                        <p>The is the login page for the <b>SUPER ADMIN</b></p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-lg-5" id="login-part">
-            <div class="row">
-                <h3 class="text-center col-sm-12" style="color:#484747">Account Login</h3>
-                <form class="p-md-5 p-4 col-sm-12" id="admin_wrapper" action="" method="post">
+            <div class="col-lg-5" id="login-part">
+                <div class="row">
+                    <h3 class="text-center col-sm-12" style="color:#484747">Account Login</h3>
+                    <form class="p-md-5 p-4 col-sm-12" id="admin_wrapper" action="" method="post">
+                        @csrf
+                        <div class="form-group input--indent position-relative">
+                            <img src="{{ asset('admin/img/email.svg') }}" class="field--img" alt="email field" style="width: 16px" />
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group input--indent position-relative">
+                            <img src="{{ asset('admin/img/password.svg') }}" class="field--img" alt="email field" />
+                            <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">
+                            <span class="position-absolute" style="top: 10px;right:10px;" id="change"><i class="bi bi-eye" id="icon"></i></span>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Sign In</button>
+
+                        <p class="text-center">
+                            <a href="#" class="mt-3 reset-password--color" id="forgot-pwd">Forgot Password?</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5" id="forgot-part" style="display: none;">
+                <h3 class="text-center" style="color:#484747">Forgot Password</h3>
+                <form class="p-md-5 p-4" id="admin_wrapper" action="{{ url('password/reset') }}" method="post">
                     @csrf
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('admin/img/email.svg') }}" class="field--img" alt="email field" style="width: 16px" />
                         <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
                     </div>
 
-                    <div class="form-group input--indent position-relative">
-                        <img src="{{ asset('admin/img/password.svg') }}" class="field--img" alt="email field" />
-                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">
-                    </div>
-
-                    <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Sign In</button>
+                    <button type="submit" id="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
 
                     <p class="text-center">
-                        <a href="#" class="mt-3 reset-password--color" id="forgot-pwd">Forgot Password?</a>
+                        <a href="#" class="mt-3 reset-password--color" id="back-login">
+                            < Back to Login</a>
                     </p>
+
                 </form>
             </div>
+
         </div>
-
-        <div class="col-lg-5" id="forgot-part" style="display: none;">
-            <h3 class="text-center" style="color:#484747">Forgot Password</h3>
-            <form class="p-md-5 p-4" id="admin_wrapper" action="{{ url('password/reset') }}" method="post">
-                @csrf
-                <div class="form-group input--indent position-relative">
-                    <img src="{{ asset('admin/img/email.svg') }}" class="field--img" alt="email field"  style="width: 16px"/>
-                    <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
-                </div>
-
-                <button type="submit" id="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
-
-                <p class="text-center">
-                    <a href="#" class="mt-3 reset-password--color" id="back-login">< Back to Login</a>
-                </p>
-
-            </form>
-        </div>
-
     </div>
-</div>
 
-<div>
-    <img src="{{ asset('admin/img/footer.png') }}" class="img-fluid" alt="davton learn" />
-</div>
+    <div>
+        <img src="{{ asset('admin/img/footer.png') }}" class="img-fluid" alt="davton learn" />
+    </div>
 
-<footer class="py-0" style="background-color: #14B855" >
-    <div class="container">
-        <div class="row">
-            <div class="col-md-9 mx-auto">
-                <div class="nav flex-row text-center text-uppercase justify-content-center">
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url('terms') }}">Terms Of Use</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="{{ url('terms') }}">Privacy Policy</a></li>
-                    <li class="nav-item"><a class="nav-link text-white" href="javascript:">© 2019 Davtonlearn ALL RIGHTS RESERVED</a></li>
+    <footer class="py-0" style="background-color: #14B855">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-9 mx-auto">
+                    <div class="nav flex-row text-center text-uppercase justify-content-center">
+                        <li class="nav-item"><a class="nav-link text-white" href="{{ url('terms') }}">Terms Of Use</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{{ url('terms') }}">Privacy Policy</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="javascript:">© 2019 Davtonlearn ALL RIGHTS RESERVED</a></li>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</footer>
+    </footer>
 
-<!-- jQuery CDN - Slim version (=without AJAX) -->
-<script src="{{ asset('admin/js/jquery.min.js') }}"></script>
-<!-- Popper.JS -->
-<script src="{{ asset('admin/js/libs/popper.js/1.14.0/umd/popper.min.js') }}" ></script>
-<!-- Bootstrap JS -->
-<script src="{{ asset('admin/js/bootstrap.min.js') }}"></script>
-<script src="{{ asset('admin/js/chart.js/dist/Chart.min.js') }}"></script>
-<script src="{{ asset('admin/js/utility.js') }}"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
-<script>
-    $("body").delegate("#forgot-pwd", "click", function(e){
-        e.preventDefault()
-        $('#forgot-part').show();
-        $('#login-part').hide();
-    })
+    <!-- jQuery CDN - Slim version (=without AJAX) -->
+    <script src="{{ asset('admin/js/jquery.min.js') }}"></script>
+    <!-- Popper.JS -->
+    <script src="{{ asset('admin/js/libs/popper.js/1.14.0/umd/popper.min.js') }}"></script>
+    <!-- Bootstrap JS -->
+    <script src="{{ asset('admin/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('admin/js/chart.js/dist/Chart.min.js') }}"></script>
+    <script src="{{ asset('admin/js/utility.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+    <script>
+        $("body").delegate("#forgot-pwd", "click", function(e) {
+            e.preventDefault()
+            $('#forgot-part').show();
+            $('#login-part').hide();
+        })
 
-    $("body").delegate("#back-login", "click", function(e){
-        e.preventDefault()
-        $('#forgot-part').hide();
-        $('#login-part').show();
-    })
+        $("body").delegate("#back-login", "click", function(e) {
+            e.preventDefault()
+            $('#forgot-part').hide();
+            $('#login-part').show();
+        })
 
-    // $("body").delegate("#submit", "click", function(e){
+        $("#change").on('click', function(event) {
+        event.preventDefault();
+        let $password = $("#password");
+        let isPassword = $password.attr('type') === 'password';
+        $password.attr('type', isPassword ? 'text' : 'password');
+        $('#icon').attr("class", isPassword ? 'bi bi-eye-slash' : 'bi bi-eye')
+    });
+
+        // $("body").delegate("#submit", "click", function(e){
         // e.preventDefault()
         // Swal.showLoading({
         //     title: 'Processing'
@@ -148,10 +161,11 @@
         //         $('#applyModal').modal('hide');
         //     }
         // });
-    // })
-</script>
+        // })
+    </script>
 
 </body>
 
 @include('layouts.notify')
+
 </html>

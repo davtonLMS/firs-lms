@@ -221,7 +221,7 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
 
             $this->data['admins'] = User::where('company_id', $company->id)
-                ->where('sub_admin',1)
+                ->where('sub_admin', 1)
                 ->where('id', '!=', Auth::id())
                 ->get();
 
@@ -238,8 +238,8 @@ class HrSettingController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
             // $this->data['access'] = Route::where('name','!=', '')->where('name','!=','hr.Dashboard')->get();
-            $this->data['access'] = Route::where('name','!=', '')
-                ->where('name','!=','hr.Dashboard')
+            $this->data['access'] = Route::where('name', '!=', '')
+                ->where('name', '!=', 'hr.Dashboard')
                 ->get()
                 ->map(function ($route) {
                     $label = strtoupper($route->method ?? 'GET') . ' — ' . $route->uri . ' (' . str_replace('tenant.hr.', '', $route->name) . ')';
@@ -249,7 +249,7 @@ class HrSettingController extends Controller
 
 
             // dd($this->data['access']);
-            return view('hr.setting.hr_admins_add')->with($this->data); 
+            return view('hr.setting.hr_admins_add')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -263,7 +263,11 @@ class HrSettingController extends Controller
             $password = "dvs" . time();
 
             $email = $request->input('email');
-            $is_user_exist = User::where('email', $email)->where('company_id',$company->id)->first();
+            $is_user_exist = User::where('email', $email)->where('company_id', $company->id)->first();
+
+            if ($company->domain == "accionmfb" && !str_contains($email, '@accionmfb.com')) {
+                return back()->with('error', "Email must be an Accion MFB email address");
+            }
 
             if (is_object($is_user_exist)) {
                 $user = $is_user_exist;
@@ -305,14 +309,14 @@ class HrSettingController extends Controller
 
             $access_ids = $request->input('access_id');
 
-//            $access_user = new Access_user();
-//            $access_user->user_id = $user->id;
-//            $access_user->route_name = 'tenant.hr.Dashboard';
-//            $access_user->company_id = $company->id;
-//            $access_user->save();
+            //            $access_user = new Access_user();
+            //            $access_user->user_id = $user->id;
+            //            $access_user->route_name = 'tenant.hr.Dashboard';
+            //            $access_user->company_id = $company->id;
+            //            $access_user->save();
 
             foreach ($access_ids as $aci) {
-                $routeModel = Route::where('id',$aci)->first();
+                $routeModel = Route::where('id', $aci)->first();
                 $access_user = new Access_user();
                 $access_user->user_id = $user->id;
                 $access_user->route_name = $routeModel->name;
@@ -648,6 +652,12 @@ class HrSettingController extends Controller
             }
 
             $user = Auth::user();
+
+            $company = $request->tenant;
+
+            if ($company->domain == "accionmfb") {
+                return back()->with('error', 'You are not allowed to change password on this platform, kindly change on Zoho');
+            }
 
             $current_password = $request->input('current_password');
             $password = $request->input('password');

@@ -78,6 +78,8 @@ class HrLearningGroupController extends Controller
      */
     public function index(Request $request)
     {
+        $this->data['pagename'] = 'learninggroup';
+
         try {
 
             $this->data['company'] = $company = $request->tenant;
@@ -109,6 +111,7 @@ class HrLearningGroupController extends Controller
                 $this->data['staff_tab'] = true;
             }
 
+            // dd($request->all());
 
             $staffs = User::where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)

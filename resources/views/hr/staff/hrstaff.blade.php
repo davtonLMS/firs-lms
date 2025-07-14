@@ -21,12 +21,12 @@
                 </div>
                 <div class="card--dashboard">
                     <section id="tabs" class="project-tab">
-{{--                        <nav>--}}
-{{--                            <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">--}}
-{{--                                <a class="nav-dash nav-item nav-link @if($staff_tab == true) active @endif text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Staff</a>--}}
-{{--                                <a class="nav-item nav-link text-uppercase @if($group_tab == true) active @endif weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Learning Group</a>--}}
-{{--                            </div>--}}
-{{--                        </nav>--}}
+                        {{-- <nav>--}}
+                        {{-- <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">--}}
+                        {{-- <a class="nav-dash nav-item nav-link @if($staff_tab == true) active @endif text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">Staff</a>--}}
+                        {{-- <a class="nav-item nav-link text-uppercase @if($group_tab == true) active @endif weight-semi-bold py-3" id="nav-other-tab" data-toggle="tab" href="#nav-other" role="tab" aria-controls="nav-other" aria-selected="false">Learning Group</a>--}}
+                        {{-- </div>--}}
+                        {{-- </nav>--}}
                         <div class="tab-content my-3" id="nav-tabContent">
                             <div class="tab-pane fade px-4 show active  " id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
                                 <div class="row">
@@ -566,24 +566,31 @@
                     <div class="form-row">
                         <div class="form-group col-lg-4">
                             <input type="hidden" id="ess_id" name="user_id">
+                            <label for="ess_fname" class="font-12">First name</label>
                             <input type="text" id="ess_fname" name="firstname" class="form-control " placeholder="First Name">
                         </div>
                         <div class="form-group col-lg-4">
+                            <label for="esslname" class="font-12">Last name</label>
                             <input type="text" id="ess_lname" name="lastname" class="form-control " placeholder="Last Name">
                         </div>
                         <div class="form-group col-lg-4">
+                            <label for="ess_email" class="font-12">Email</label>
                             <input type="text" id="ess_email" name="email" class="form-control" placeholder="Email">
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group col-lg-4">
+                            <label for="ess_sid" class="font-12">Staff ID</label>
                             <input type="text" id="ess_sid" name="staff_id" class="form-control " placeholder="Staff ID">
                         </div>
                         <div class="form-group col-lg-4">
+                            <label for="staff_id" class="font-12">Staff Phone Number</label>
                             <input type="text" id="ess_phone" name="staff_phone" class="form-control " placeholder="Staff Tel No.">
                         </div>
                         <div class="form-group col-lg-4">
+                            <label for="ess_did" class="font-12">Staff Department</label>
+
                             <select name="department_id" type="text" id="ess_did" class="custom-select">
                                 <option>Staff Department</option>
                                 @foreach($department as $dep)
@@ -595,10 +602,13 @@
 
                     <div class="form-row">
                         <div class="form-group col-lg-6">
+                            <label for="ess_stafflevel" class="font-12">Staff Level</label>
+
                             <input type="text" id="ess_stafflevel" name="staff_level" class="form-control" placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c">
                         </div>
 
                         <div class="form-group col-lg-6">
+                            <label for="ess_gid" class="font-12">Gender</label>
                             <select type="text" name="gender_id" id="ess_gid" class="custom-select" required>
                                 <option>Select Gender</option>
                                 @foreach($gender as $gen)

@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="{{ asset('hr/css/file-upload-with-preview.min.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/css/default/zebra_datepicker.min.css" type="text/css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
 
 
@@ -199,9 +200,10 @@
     {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
     <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
     <script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/zebra_datepicker.min.js"></script>
 
 
-    <script>
+    <!-- <script>
         // $('#picker').dateTimePicker();
         $('#startDateTimePicker').dateTimePicker({
             dateFormat: "YYYY-MM-DD HH:mm",
@@ -228,8 +230,13 @@
             title: "Select Date and Time",
             buttonTitle: "Select"
         });
+    </script> -->
+    
+    <script>
+        $('.inputdatepicker').Zebra_DatePicker({
+            format: 'Y-m-d'
+        });
     </script>
-
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
     <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
@@ -2574,15 +2581,15 @@
                     if (isNaN(commentJSON.id)) {
                         console.log('not a number');
 
-                        var upvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id ?>";
+                        var upvotesURL = "<?php echo url('likecomment/'); ?>/" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id ?>";
 
-                        var downvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+                        var downvotesURL = "<?php echo url('likecomment/'); ?>/" + commentJSON.id + '?down=yes&jqcid=yes';
 
                     } else {
 
                         console.log('a number');
-                        var upvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id;
-                        var downvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
+                        var upvotesURL = "<?php echo url('likecomment/'); ?>/" + commentJSON.id;
+                        var downvotesURL = "<?php echo url('likecomment/'); ?>/" + commentJSON.id + '?down=yes';
                         console.log(downvotesURL);
                     }
 
@@ -2618,9 +2625,70 @@
                     }
                 },
 
+                deleteComment: function(commentJSON, success, error) {
+                    console.log(commentJSON);
+                    if (isNaN(commentJSON.id)) {
+                        var deleteURL = "<?php echo url('deletecomment/'); ?>/" + commentJSON.id + "?jqcid=yes";
+                    } else {
+                        var deleteURL = "<?php echo url('deletecomment/'); ?>/" + commentJSON.id;
+                    }
+
+                    $.ajax({
+                        type: 'delete',
+                        url: deleteURL,
+                        data: {
+                            comment: commentJSON.id
+                        },
+
+                        success: function() {
+                            success(commentJSON)
+                        },
+
+                        error: error
+                    });
+                }
+
             });
         });
     </script>
+    @endif
+
+    @if (Auth::check())
+    <script>
+        (function() {
+            let timeout;
+
+            // Time (in milliseconds) before logout: 10 minutes
+            const logoutDelay = 10 * 60 * 1000;
+
+            function resetTimer() {
+                clearTimeout(timeout);
+                timeout = setTimeout(logoutUser, logoutDelay);
+            }
+
+            function logoutUser() {
+                const shouldLogout = confirm("You have been inactive for a while. Do you want to log out?");
+
+                if (shouldLogout) {
+                    // Redirect to logout route
+                    window.location.href = "{{ route('logout') }}";
+                } else {
+                    // Optional: reset the inactivity timer if the user wants to stay
+                    resetTimer();
+                }
+            }
+
+
+            // Events that count as activity
+            ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(event => {
+                window.addEventListener(event, resetTimer);
+            });
+
+            // Start the timer initially
+            resetTimer();
+        })();
+    </script>
+
     @endif
 
 
