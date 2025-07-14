@@ -53,6 +53,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Log;
 
 class HrStaffController extends Controller
 {
@@ -208,8 +209,11 @@ class HrStaffController extends Controller
         }
 
         $plan = $subscription->plan;
+        $maxStaff = (int) $plan->max_staff;
 
-        if ((int)$plan->max_staff > 0 && $totalStaff >= (int)$plan->max_staff) {
+        Log::info("Staff count: {$totalStaff}, Max allowed: {$maxStaff}");
+
+        if ($maxStaff > 0 && $totalStaff >= $maxStaff) {
             $message = "You have reached the maximum number of staff allowed on your current plan.";
             $isExpired = true;
         }

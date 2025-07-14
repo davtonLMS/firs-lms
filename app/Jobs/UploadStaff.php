@@ -259,8 +259,9 @@ class UploadStaff implements ShouldQueue
         }
 
         $plan = $subscription->plan;
+        $maxStaff = (int)$plan->max_staff;
 
-        if ((int)$plan->max_staff > 0 && $totalStaff >= (int)$plan->max_staff) {
+        if ($maxStaff > 0 && $totalStaff >= $maxStaff) {
             $message = "You have reached the maximum number of staff allowed on your current plan.";
             $isExpired = true;
         }
