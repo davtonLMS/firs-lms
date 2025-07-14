@@ -322,6 +322,38 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
 
+      @if (Auth::check())
+    <script>
+        (function() {
+            let timeout;
+
+            // Time (in milliseconds) before logout: 10 minutes
+            const logoutDelay = 10 * 60 * 1000;
+
+            function resetTimer() {
+                clearTimeout(timeout);
+                timeout = setTimeout(logoutUser, logoutDelay);
+            }
+
+            function logoutUser() {
+                // Option 1: Redirect to logout route
+                window.location.href = "{{ route('logout') }}";
+
+                // Option 2: If using AJAX or API-based logout, call logout endpoint here
+            }
+
+            // Events that count as activity
+            ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(event => {
+                window.addEventListener(event, resetTimer);
+            });
+
+            // Start the timer initially
+            resetTimer();
+        })();
+    </script>
+
+    @endif
+
     <script type="text/javascript">
         $('#reload').click(function() {
             $.ajax({
@@ -729,37 +761,7 @@
     </script>
     @endif
 
-    @if (Auth::check())
-    <script>
-        (function() {
-            let timeout;
-
-            // Time (in milliseconds) before logout: 10 minutes
-            const logoutDelay = 10 * 60 * 1000;
-
-            function resetTimer() {
-                clearTimeout(timeout);
-                timeout = setTimeout(logoutUser, logoutDelay);
-            }
-
-            function logoutUser() {
-                // Option 1: Redirect to logout route
-                window.location.href = "{{ route('logout') }}";
-
-                // Option 2: If using AJAX or API-based logout, call logout endpoint here
-            }
-
-            // Events that count as activity
-            ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(event => {
-                window.addEventListener(event, resetTimer);
-            });
-
-            // Start the timer initially
-            resetTimer();
-        })();
-    </script>
-
-    @endif
+  
 
     @include('layouts.firebasepush')
 </body>
