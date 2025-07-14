@@ -439,9 +439,13 @@
             })
 
 
-            $('#toggle_fullscreen').on('click', function() {
-                // if already full screen; exit
-                // else go fullscreen
+           jQuery(document).ready(function() {
+            $('#toggle_fullscreen').on('click', function(e) {
+                console.log("Clicked toggle fullscreen");
+                e.preventDefault(); // Prevent default anchor click behavior
+
+                const element = document.getElementById('videoPlayer');
+
                 if (
                     document.fullscreenElement ||
                     document.webkitFullscreenElement ||
@@ -458,18 +462,18 @@
                         document.msExitFullscreen();
                     }
                 } else {
-                    element = $('.vid-player').get(0);
                     if (element.requestFullscreen) {
                         element.requestFullscreen();
                     } else if (element.mozRequestFullScreen) {
                         element.mozRequestFullScreen();
                     } else if (element.webkitRequestFullscreen) {
-                        element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
+                        element.webkitRequestFullscreen();
                     } else if (element.msRequestFullscreen) {
                         element.msRequestFullscreen();
                     }
                 }
             });
+             })
 
             $('.inputdatepicker').datepick({
                 dateFormat: 'yyyy-mm-dd'
