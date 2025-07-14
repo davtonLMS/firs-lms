@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{{ $title ?? 'Davton LMS' }}</title>
-    <link rel="shortcut icon" href="{{ asset('site/assets/img/favicon.png') }}">
+    <title>{{ $title ?? 'FIRS LMS' }}</title>
+    <link rel="shortcut icon" href="{{ asset('site/assets/img/firfavicon.png') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
     <link rel="stylesheet" href="{{ asset('site/css/slick.css') }}" />
     <link rel="stylesheet" href="{{ asset('site/css/intlTelInput.css') }}" />

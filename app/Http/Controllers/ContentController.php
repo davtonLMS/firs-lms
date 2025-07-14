@@ -31,7 +31,7 @@ class ContentController extends Controller
     protected $data = array();
     public function __construct()
     {
-        $this->data['title'] = 'Davton LMS';
+        $this->data['title'] = 'FIRS LMS';
     }
 
 

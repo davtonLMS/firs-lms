@@ -5,6 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Learning Management System</title>
+    <link rel="shortcut icon" href="{{ asset('site/assets/img/firfavicon.png') }}">
     <!-- Bootstrap CDN -->
     <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" /> -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
@@ -336,7 +337,7 @@
                 </div>
             </div>
             <!-- Right Section: Login Form -->
-            <div class="col-md-6 right-section">
+            <div class="col-md-6 right-section" id="login-part">
                 <div class="form-container">
                     <div class="logo-wrapper">
                         <img src="{{ asset('firsassets/logo.png') }}" alt="logo" style="width: 100%; height: 100%" />
@@ -361,9 +362,55 @@
                         <div class="form-group form-check">
                             <input type="checkbox" class="form-check-input" id="rememberMe" />
                             <label class="form-check-label" for="rememberMe">Remember Me</label>
-                            <a href="#" class="float-right forgetpass">Forgot Password?</a>
+                            <a href="#" class="float-right forgetpass" id="forgot-pwd">Forgot Password?</a>
                         </div>
                         <button type="submit" class="btn btn-block">Login</button>
+                    </form>
+                </div>
+            </div>
+
+
+            <div class="col-lg-6 right-section" id="forgot-part" style="display: none;">
+                <!-- <div class="row mx-auto">
+                    <h3 class="text-center col-md-12" style="color:#484747">Forgot Password</h3>
+                    <form class="p-md-5 p-4 col-md-12" id="admin_wrapper" action="{{ url('password/email') }}" method="post">
+                        @csrf
+                        <div class="form-group input--indent position-relative">
+                            <img src="{{ asset('hr/img/email.svg') }}" style="width: 16px" class="field--img" alt="email field" />
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
+
+                        <p class="text-center">
+                            <a href="#" class="mt-3 reset-password--color" id="back-login">
+                                < Back to Login</a>
+                        </p>
+
+                    </form>
+                </div> -->
+                <div class="form-container">
+                    <div class="logo-wrapper">
+                        <img src="{{ asset('firsassets/logo.png') }}" alt="logo" style="width: 100%; height: 100%" />
+                    </div>
+                    <div class="mb-4">
+                        <h5 class="text-start mb-4">Learn more. Be more. Do more.</h5>
+                    </div>
+                    <h3 class="text-start mb-4">Welcome Back!</h3>
+                    <p class="text-start mb-4">Let's learn something new today</p>
+                    <form id="admin_wrapper" action="{{ url('password/email') }}" method="post">
+                        @csrf
+                        <div class="form-group input--indent position-relative">
+                            <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
+
+                        <p class="text-center">
+                            <a href="#" class="mt-3 forgetpass" id="back-login">
+                                 Back to Login</a>
+                        </p>
+
                     </form>
                 </div>
             </div>
@@ -373,11 +420,10 @@
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <!-- <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script> -->
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.7/dist/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script> -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
-    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script> -->
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
     <!-- jQuery Carousel Initialization -->
     <script>
         // $(document).ready(function () {
@@ -415,6 +461,18 @@
             $password.attr('type', isPassword ? 'text' : 'password');
             $('#icon').attr("class", isPassword ? 'bi bi-eye-slash' : 'bi bi-eye')
         });
+
+        $("body").delegate("#forgot-pwd", "click", function(e) {
+            e.preventDefault()
+            $('#forgot-part').css('display', 'flex');
+            $('#login-part').hide();
+        })
+
+        $("body").delegate("#back-login", "click", function(e) {
+            e.preventDefault()
+            $('#forgot-part').hide();
+            $('#login-part').show();
+        })
     </script>
 </body>
 
