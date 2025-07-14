@@ -201,7 +201,7 @@ class HrStaffController extends Controller
 
         $totalStaff = User::where(["company_id"=> $companyId, "role_id" => 5])->count();
 
-        $subscription = Subscription::with('plan')->where("company_id", $companyId)->first();
+        $subscription = Subscription::with('plan')->where("company_id", $companyId)->latest('created_at')->first();
 
         if (!$subscription || !$subscription->plan) {
             $message =  "No active subscription plan found.";
