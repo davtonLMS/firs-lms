@@ -6,6 +6,7 @@ use App\Models\Certificate;
 use App\Models\Certificate_user;
 use App\Models\Company;
 use App\Models\Course_user;
+use App\Models\Status;
 use Illuminate\Console\Command;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Illuminate\Support\Facades\File;
@@ -27,9 +28,12 @@ class GenerateCertificateCommand extends Command
             return Command::FAILURE;
         }
 
+        // $status = Status::where('slug', 'completed')->first();
+
         $completedCourses = Course_user::where('company_id', $company->id)
+            ->where('status_id', Status::getId('completed', 'course'))
             ->whereNotNull('completed_date')
-             ->whereHas('status', fn($query) => $query->where('slug', 'completed'))
+            //  ->whereHas('status', fn($query) => $query->where('slug', 'completed'))
             ->latest()
             ->get();
 
@@ -62,7 +66,7 @@ class GenerateCertificateCommand extends Command
             ->latest()
             ->first();
 
-            // dd($certificateUser);
+        // dd($certificateUser);
 
         if (!$certificateUser || !$certificateUser->user || !$certificateUser->course || !$certificateUser->company) {
             $this->warn("Incomplete certificate user data for user ID: {$courseUser->id}");
