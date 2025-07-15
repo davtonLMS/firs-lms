@@ -7,7 +7,9 @@
     <title>Learning Management System</title>
     <link rel="shortcut icon" href="{{ asset('site/assets/img/firfavicon.png') }}">
     <!-- Bootstrap CDN -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" />
+    <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous" /> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
     <style>
@@ -222,6 +224,13 @@
             animation-duration: 1.5s;
         }
 
+        #change {
+            right: 4px;
+            background: transparent;
+            border: 0;
+            top:5px;
+        }
+
         @keyframes fade {
             from {
                 opacity: 0.4;
@@ -345,7 +354,10 @@
                         </div>
                         <div class="form-group">
                             <label for="password">Password</label>
-                            <input name="password" type="password" class="form-control" id="password" placeholder="" autocomplete="off" />
+                            <div class="position-relative">
+                                <input name="password" type="password" class="form-control" id="password" placeholder="" autocomplete="off" />
+                                <span class="position-absolute right-4 top-0" id="change"><i class="bi bi-eye" id="icon"></i></span>
+                            </div>
                         </div>
                         <div class="form-group form-check">
                             <input type="checkbox" class="form-check-input" id="rememberMe" />
@@ -442,6 +454,13 @@
             setTimeout(showSlides, 4000); // Change image every 2 seconds
         }
 
+        $("#change").on('click', function(event) {
+            event.preventDefault();
+            let $password = $("#password");
+            let isPassword = $password.attr('type') === 'password';
+            $password.attr('type', isPassword ? 'text' : 'password');
+            $('#icon').attr("class", isPassword ? 'bi bi-eye-slash' : 'bi bi-eye')
+        });
 
         $("body").delegate("#forgot-pwd", "click", function(e) {
             e.preventDefault()

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +18,8 @@
 
     @page {
       margin: 0;
-      size: A4 landscape; /* Explicitly set page size */
+      size: A4 landscape;
+      /* Explicitly set page size */
     }
 
     body {
@@ -25,20 +27,25 @@
       background-color: white;
       margin: 0;
       padding: 0;
-      -webkit-print-color-adjust: exact; /* Ensure colors print correctly */
+      -webkit-print-color-adjust: exact;
+      /* Ensure colors print correctly */
     }
 
     .container {
-      width: 1520px; /* Fixed px instead of rem for PDF reliability */
-      height: 928px; /* Fixed px instead of rem for PDF reliability */
+      width: 1520px;
+      /* Fixed px instead of rem for PDF reliability */
+      height: 928px;
+      /* Fixed px instead of rem for PDF reliability */
       margin: auto;
-      background-image: url("{{ asset('certs/firs/bg.png') }}"); /* Use absolute path in production */
+      background-image: url("{{ asset('certs/firs/bg.png') }}");
+      /* Use absolute path in production */
       background-repeat: no-repeat;
       background-size: cover;
       background-position: center;
       padding-top: 64px;
       position: relative;
-      overflow: hidden; /* Prevent content overflow */
+      overflow: hidden;
+      /* Prevent content overflow */
     }
 
     .certificate-container {
@@ -122,7 +129,8 @@
       margin-top: 8px;
       margin-bottom: 8px;
       padding-bottom: 5px;
-      word-wrap: break-word; /* Handle long names */
+      word-wrap: break-word;
+      /* Handle long names */
       max-width: 100%;
     }
 
@@ -150,7 +158,8 @@
       text-transform: uppercase;
       color: #021b26;
       line-height: 1.2;
-      word-wrap: break-word; /* Handle long course names */
+      word-wrap: break-word;
+      /* Handle long course names */
     }
 
     .date-signature {
@@ -163,7 +172,8 @@
       position: absolute;
       bottom: 192px;
       left: 50%;
-      transform: translateX(-50%); /* Center the date-signature section */
+      transform: translateX(-50%);
+      /* Center the date-signature section */
     }
 
     .date-signature .from,
@@ -179,7 +189,40 @@
       border-bottom: 3px solid #021b26;
       padding-bottom: 4px;
       display: inline-block;
-      min-width: 120px; /* Ensure consistent spacing */
+      min-width: 120px;
+      /* Ensure consistent spacing */
+    }
+
+    .director {
+      min-width: 320px;
+      position: absolute;
+      bottom: 75px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+    }
+
+    .director .signature {
+      border-bottom: 3px solid #021b26;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .director .signature img {
+      margin-bottom: -20px;
+    }
+
+    .director h2 {
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 24px;
+      margin-bottom: 12px;
+    }
+
+    .director p {
+      color: red;
+      font-weight: 600;
     }
 
     /* Fallback fonts for PDF generation */
@@ -193,7 +236,7 @@
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      
+
       .container {
         page-break-inside: avoid;
       }
@@ -239,7 +282,19 @@
           <span class="date">{{ $completed_date }}</span>
         </div>
       </div>
+
+       <div class="director">
+          <div class="signature">
+            <img src="{{ asset('certs/firs/signature.png')}}" width="130" />
+          </div>
+          <h2>
+            Director, Career and Skills <br />
+            Development Department
+          </h2>
+          <p>....Simplifying Tax, Maximising Revenue.</p>
+        </div>
     </div>
   </div>
 </body>
+
 </html>

@@ -175,7 +175,7 @@
                                                         <span>{{ $days_left }}</span>
                                                     <?php } ?>
                                                 </div>
-
+                                                @if ($ass->duration && is_object($ass->duration))
                                                 <div style="display:inline-flex;gap:10px;">
                                                     <?php
                                                     if (is_object($ass->duration)) {
@@ -185,6 +185,7 @@
                                                         <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($ass->duration->end));}}</span>
                                                     <?php } ?>
                                                 </div>
+                                                @endif
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
                                             </div>
 
@@ -263,11 +264,13 @@
                                                     <?php } ?>
 
                                                 </div>
+                                                @if ($sec->duration && is_object($sec->duration))
 
                                                 <div style="display:inline-flex;gap:10px;">
                                                     <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($sec->duration->start));}}</span>
                                                     <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($sec->duration->end));}}</span>
                                                 </div>
+                                                @endif
                                                 <p class="font-12">{{ $sec->course->synopsis }}</p>
                                             </div>
 
