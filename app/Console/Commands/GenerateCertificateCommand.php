@@ -29,6 +29,7 @@ class GenerateCertificateCommand extends Command
 
         $completedCourses = Course_user::where('company_id', $company->id)
             ->whereNotNull('completed_date')
+             ->whereHas('status', fn($query) => $query->where('slug', 'completed'))
             ->latest()
             ->get();
 

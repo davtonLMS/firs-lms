@@ -2628,8 +2628,8 @@ class SfCourseController extends Controller
 
             $this->data['company'] = $company = $course_user->company;
             $this->data['started_date'] = $course_user->start_date ? date('d F,', strtotime($course_user->start_date)) : null;
-            // $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
-            $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
+            $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
+            // $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
 
 
             if (is_object($company->certificate)) {
