@@ -2539,6 +2539,7 @@ class SfCourseController extends Controller
             throw new PageException($e);
         }
     }
+
     public function tmscertview(Request $request, $staff_id,)
     {
         try {
