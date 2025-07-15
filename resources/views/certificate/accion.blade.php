@@ -20,7 +20,7 @@
 
     /* @font-face {
       font-family: 'Great Vibes';
-      src: url("{{ asset('certs/fonts/GreatVibes-Regular.ttf') }}") format("truetype");
+      src: url("{{ url('certs/fonts/GreatVibes-Regular.ttf') }}") format("truetype");
       font-weight: normal;
       font-style: normal;
     } */
@@ -40,9 +40,9 @@
       /* height: 794px; */
 
       width: 1520px;
-      height: 928px;
+      height: 850px;
       margin: auto;
-      background-image: url("{{ asset('certs/accions/bg.jpg') }}");
+      background-image: url("{{ url('/certs/accions/bg.jpg') }}");
       background-repeat: no-repeat;
       background-size: 100% 100%;
       background-position: center;
@@ -142,7 +142,7 @@
       /* transform: translateX(-50%); */
       /* width: 60%; */
       /* height: 64px; */
-      /* background-image: url("{{ asset('certs/signature.png') }}"); */
+      /* background-image: url("{{ url('certs/signature.png') }}"); */
       background-repeat: no-repeat;
       background-position: center center;
       background-size: cover;
@@ -221,14 +221,14 @@
 
       <div class="signature">
         <div class="signature-image">
-          <img src="{{ asset('certs/accions/signature.png') }}" width="200" alt="Signature" />
+          <img src="{{ url('/certs/accions/signature.png') }}" width="200" alt="Signature" />
         </div>
         <p class="sign-name">Taiwo Joda</p>
         <p class="title">MD/CEO</p>
       </div>
     </div>
     <div class="logo">
-      <img src="{{ asset('certs/accions/logox.png') }}" alt="Logo" />
+      <img src="{{ url('/certs/accions/logox.png') }}" alt="Logo" />
     </div>
   </div>
 </body>
