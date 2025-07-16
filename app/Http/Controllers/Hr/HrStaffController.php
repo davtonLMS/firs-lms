@@ -51,6 +51,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
 
@@ -587,10 +589,13 @@ class HrStaffController extends Controller
                                         }
                                         $mail->content = $msg;
                                         $mail->save();
-
+                                        
+                                        $this->sendMailWebhook($mail);
                                         // SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 60));
 
                                         $m++;
+
+                                        
                                     }
                                 }
                             }
@@ -606,6 +611,31 @@ class HrStaffController extends Controller
         }
     }
 
+    public function sendMailWebhook($mail)
+    {
+            $payload = [
+                'subject'     => $mail->subject,
+                'to'          => $mail->to,
+                'company_id'  => $mail->company_id,
+                'content'     => $mail->content,
+            ];
+
+        $response = Http::post('https://test.davtonlms.com/api/firsmailwebhook', $payload);
+
+        if ($response->successful()) {
+            Log::info('Mail webhook sent successfully', [
+                'subject' => $mail->subject,
+                'to' => $mail->to,
+                'company_id' => $mail->company_id,
+            ]);
+            return true;
+        } else {
+              Log::info('Failed to send mail webhook', ['response' => $response->body()]);
+            // Log error or throw exception
+            logger()->error('Failed to send mail webhook', ['response' => $response->body()]);
+            return false;
+        }
+    }
     public function uploadLearningGroupBatch(Request $request)
     {
         try {
