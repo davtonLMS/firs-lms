@@ -42,14 +42,15 @@ class CustomResetPasswordNotification extends Notification
      * @param  mixed  $notifiable
      * @return \Illuminate\Notifications\Messages\MailMessage
      */
-    public function toMail($notifiable)
+    public function toMail($notifiable) 
     {
 //dd($notifiable);
-        $company = Company::find($notifiable->company_id);
-        $address = "noreply@davtonlms.com";
+        $company = Company::find($notifiable->company_id); 
+        $address = "lms@firs.gov.ng";
         $name = "FIRS LMS";
         $append = "password/reset/".$this->token."?email=".$notifiable->email;
-        $loginUrl = "https://".$company->domain.".davtonlms.com/".$append;
+        // $loginUrl = "https://".$company->domain.".davtonlms.com/".$append;
+        $loginUrl = "https://learning.firs.gov.ng/".$append;
         if($company->url != "") {
             Config::set('app.name', $company->name." LMS");
             $name = $company->name;
