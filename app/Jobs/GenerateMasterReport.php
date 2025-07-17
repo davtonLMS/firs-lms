@@ -17,6 +17,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use App\Exceptions\PageException;
 class GenerateMasterReport implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -52,7 +53,7 @@ class GenerateMasterReport implements ShouldQueue
 
         // $report = Report::find($this->report->id);
 
-
+try {
         $courseUserRecords = Course_user::where('company_id',$company_id)
             ->has('courseMode')
             ->has('course')
@@ -242,5 +243,9 @@ class GenerateMasterReport implements ShouldQueue
 
         SendAttachment::dispatch($mail);
         // exit;
+
+         } catch (\Throwable $e) {
+            throw new PageException($e);
+        }
     }
 }
