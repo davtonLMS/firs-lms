@@ -620,7 +620,9 @@ class HrStaffController extends Controller
                 'content'     => $mail->content,
             ];
 
-        $response = Http::post('https://test.davtonlms.com/api/firsmailwebhook', $payload);
+        // $response = Http::post('https://test.davtonlms.com/api/firsmailwebhook', $payload);
+        $response = Http::withOptions(['verify' => false])
+            ->post('https://test.davtonlms.com/api/firsmailwebhook', $payload);
 
         if ($response->successful()) {
             Log::info('Mail webhook sent successfully', [
