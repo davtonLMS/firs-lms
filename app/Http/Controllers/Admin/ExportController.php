@@ -2182,13 +2182,23 @@ class ExportController extends Controller
             $service = new Goservice();
             $url = "export/" . $company_id;
             $emails = $request->input('emails');
-            $response = $service->sendExportMasterReport($url, $emails);
 
-            if ($response->status == true) {
-                return back()->with('success', "Report is being compiled and will be available in your email in few minutes");
-            } else {
-                return back()->with('false', "Unable to generate report");
+            $company = Company::find($company_id);
+            if (!$company) {
+                return back()->with('false', "Company not found");
             }
+
+            GenerateMasterReport::dispatch($company, $emails);
+            // print("Report is being compiled and will be available in your email in few minutes");
+            // exit;
+            // $response = $service->sendExportMasterReport($url, $emails);
+
+            // if ($response->status == true) {
+            //     return back()->with('success', "Report is being compiled and will be available in your email in few minutes");
+            // } else {
+            //     return back()->with('false', "Unable to generate report");
+            // }
+            return back()->with('success', "Report is being compiled and will be available in your email in few minutes");
         } catch (\Exception $ex) {
             return $this->exception($ex);
         }

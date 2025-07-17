@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\Company;
 use App\Models\Course_user;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
@@ -15,7 +16,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-
+use Illuminate\Support\Facades\Log;
 class GenerateMasterReport implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -26,11 +27,18 @@ class GenerateMasterReport implements ShouldQueue
      * @return void
      */
     protected $report;
+    protected $company;
+    protected $mailto;
 
-    public function __construct(Report $report)
+    public function __construct(Company $company, $mailto )
     {
-        $this->report = $report;
+        $this->company = $company;
+        $this->mailto = $mailto;
     }
+    // public function __construct(Report $report)
+    // {
+    //     $this->report = $report;
+    // }
 
     /**
      * Execute the job.
@@ -40,9 +48,10 @@ class GenerateMasterReport implements ShouldQueue
     public function handle()
     {
 
-        $company_id = $this->report->company_id;
+        $company_id = $this->company->id;
 
-        $report = Report::find($this->report->id);
+        // $report = Report::find($this->report->id);
+
 
         $courseUserRecords = Course_user::where('company_id',$company_id)
             ->has('courseMode')
@@ -50,6 +59,8 @@ class GenerateMasterReport implements ShouldQueue
             ->has('user')
             ->orderBy('id','desc')
             ->get();
+
+            // Log::info($courseUserRecords);
 
         $tz = 'Africa/Lagos';
 
@@ -138,11 +149,12 @@ class GenerateMasterReport implements ShouldQueue
 
         $path = base_path('public/report_exports/');
         $filename = $path.uniqid().'master_reports.csv';
+        $filename = 'master_reports.csv';
         $now = gmdate("D, d M Y H:i:s");
 
-        header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
-        header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
-        header("Last-Modified: {$now} GMT");
+        // header("Expires: Tue, 03 Jul 2001 06:00:00 GMT");
+        // header("Cache-Control: max-age=0, no-cache, must-revalidate, proxy-revalidate");
+        // header("Last-Modified: {$now} GMT");
 
         // force download
 //        header("Content-Type: application/force-download");
@@ -150,12 +162,25 @@ class GenerateMasterReport implements ShouldQueue
 //        header("Content-Type: application/download");
 
         // disposition / encoding on response body
-        header("Content-Disposition: attachment;filename={$filename}");
-        header("Content-Transfer-Encoding: binary");
+        // header("Content-Disposition: attachment;filename={$filename}");
+        // header("Content-Transfer-Encoding: binary");
 
         // create a file pointer connected to the output stream
-        $output = fopen('php://output', 'w');
+        // $output = fopen('php://output', 'w');
+        // $output = fopen('php://temp', 'r+');
 
+        $publicPath = public_path('report_exports');
+
+        // Create the directory if it doesn't exist
+        if (!file_exists($publicPath)) {
+            mkdir($publicPath, 0755, true);
+        }
+
+        // Use static filename
+        $filename = 'master_report.csv';
+        $fullPath = $publicPath . '/' . $filename;
+
+        $output = fopen($fullPath, 'w');
         // output the column headings
         fputcsv($output,
             array(
@@ -199,21 +224,23 @@ class GenerateMasterReport implements ShouldQueue
             $i++;
         }
 
+        // rewind($output);
+        // $csvContent = stream_get_contents($output);
         fclose($output);
 
-        $report->filepath = $filename;
-        $report->save();
+        // $report->filepath = $filename;
+        // $report->save();
 
 
         $mail = new Mail;
         $mail->subject = 'Master Report';
-        $mail->to = 'oluwafemikorede@gmail.com';
+        $mail->to = $this->mailto;
         $mail->company_id = $company_id;
         $mail->content = "Hello HR, Your report has been generated. Find File attached";
-        $mail->template = $filename;
+        $mail->template = $fullPath;
         $mail->save();
 
         SendAttachment::dispatch($mail);
-        exit;
+        // exit;
     }
 }
