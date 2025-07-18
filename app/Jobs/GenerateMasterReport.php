@@ -78,6 +78,7 @@ class GenerateMasterReport implements ShouldQueue
                 $array['staff_email'] = is_object($item->user) ? $item->user->email : '';
                 $array['staff_level'] = is_object($item->user) ? $item->user->stafflevel : '';
                 $array['department'] = '';
+                Log::info('Fetched count inside loop: ' . $i);
                 if (is_object($item->user)) {
                     if (is_object($item->user->department)) {
                         $array['department'] = $item->user->department->name;
@@ -147,6 +148,7 @@ class GenerateMasterReport implements ShouldQueue
                 }
 
                 array_push($courseStaffs, $array);
+                 Log::info('Fetched count inside loop 151: ' . count($courseStaffs));
             }
             Log::info('Writing CSV');
             $path = base_path('public/report_exports/');
