@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
-
+use Illuminate\Support\Facades\Log;
 class ExportController extends Controller
 {
     /**
@@ -2187,7 +2187,7 @@ class ExportController extends Controller
             if (!$company) {
                 return back()->with('false', "Company not found");
             }
-
+             Log::info(' GenerateMasterReport Job started');
             GenerateMasterReport::dispatch($company, $emails);
             // print("Report is being compiled and will be available in your email in few minutes");
             // exit;
@@ -2198,6 +2198,8 @@ class ExportController extends Controller
             // } else {
             //     return back()->with('false', "Unable to generate report");
             // }
+
+            Log::info(' GenerateMasterReport before response ');
             return back()->with('success', "Report is being compiled and will be available in your email in few minutes");
         } catch (\Exception $ex) {
             return $this->exception($ex);
