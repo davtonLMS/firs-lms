@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Certificate of Completion</title>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 
   <style>
     * {
@@ -26,7 +27,7 @@
     } */
 
     body {
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
       margin: 0;
       padding: 0;
       background-color: white;
@@ -71,7 +72,7 @@
       margin: 0;
       font-weight: bold;
       letter-spacing: 6px;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
     }
 
     .finish {
@@ -82,7 +83,7 @@
       line-height: 1.4;
       letter-spacing: 10px;
       margin-bottom: 12px;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
     }
 
     .certifies {
@@ -90,7 +91,7 @@
       color: #000;
       font-weight: normal;
       margin: 0;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
     }
 
     .issued-to {
@@ -111,7 +112,7 @@
       font-size: 20px;
       font-weight: normal;
       margin-bottom: 24px;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
     }
 
     .issued-date {
@@ -125,14 +126,14 @@
       text-align: center;
       padding-bottom: 10px;
       border-bottom: 3px solid black;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
     }
 
     .signature {
       width: 208px;
       border-top: 3px solid black;
       text-align: center;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos", "Times New Roman", serif;
     }
 
     .signature-image {
@@ -154,13 +155,13 @@
       font-size: 24px;
       margin-top: 13px;
       line-height: 1.6;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos","Times New Roman", serif;
     }
 
     .title {
       font-size: 14px;
       font-weight: 600;
-      font-family: "Times New Roman", serif;
+      font-family: "Tinos","Times New Roman", serif;
     }
 
     .logo {
