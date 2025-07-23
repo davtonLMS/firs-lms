@@ -62,7 +62,7 @@ $today = now()->format('Y-m-d');
                                                             <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
                                                                 <option value="">Select Staff</option>
                                                                 @foreach($all_staffs as $user)
-                                                                <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} {{ $user->staffid }}</option>
+                                                                <option value="{{ $user->id }}">{{ $user->firstname ? $user->firstname.' '.$user->lastname : $user->lastname }} {{ $user->staffid }}</option>
                                                                 @endforeach
                                                             </select>
 
@@ -198,7 +198,7 @@ $today = now()->format('Y-m-d');
                                                     <tr>
 
                                                         <td class="">{{ $i }}</td>
-                                                        <td class="">{{ $staff->users->firstname }}</td>
+                                                        <td class="">{{ $staff->users?->firstname ?  $staff->users->firstname : ""}}</td>
                                                         <td class="">{{ $staff->users->lastname }}</td>
                                                         <td class="">{{ $staff->users->email }}</td>
                                                         <td class="">{{ $staff->users->gender->name }}</td>
