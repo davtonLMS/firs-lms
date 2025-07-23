@@ -228,7 +228,7 @@
             right: 4px;
             background: transparent;
             border: 0;
-            top:5px;
+            top: 5px;
         }
 
         @keyframes fade {
@@ -408,7 +408,7 @@
 
                         <p class="text-center">
                             <a href="#" class="mt-3 forgetpass" id="back-login">
-                                 Back to Login</a>
+                                Back to Login</a>
                         </p>
 
                     </form>
@@ -424,6 +424,7 @@
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.12.9/dist/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+    <script src="{{asset('/js/notify.js')}}"></script>
     <!-- jQuery Carousel Initialization -->
     <script>
         // $(document).ready(function () {
