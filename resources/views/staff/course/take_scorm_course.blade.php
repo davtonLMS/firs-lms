@@ -36,7 +36,7 @@
 {{--                </div>--}}
 
                 <div class="card--dashboard">
-                    <div class="row">
+                    <div class="row"> 
 
                         @if(isset($module_page) && $module_page == true)
                         <div class="col-lg-3 mx-auto">
