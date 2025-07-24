@@ -30,6 +30,12 @@
   Header set X-Content-Type-Options nosniff
   
   Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    <FilesMatch "\.(html|js|css|xml|json|jpg|png|svg|woff|woff2)$">
+      Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+      Header set Pragma "no-cache"
+      Header set Expires "0"
+    </FilesMatch>
 </IfModule>
 
 Header add Access-Control-Allow-Origin "*"
