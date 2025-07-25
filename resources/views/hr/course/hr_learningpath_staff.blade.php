@@ -134,11 +134,11 @@
                                 @endforeach
                             </select> -->
 
-                            <select class="js-example-basic-multiple select2" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important" required>
-                                <option value="">Select Staff</option>
-                                @foreach($staffs as $sta)
+                            <select class="select-search-staff-user" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important" required>
+                                <!-- <option value="">Select Staff</option> -->
+                                <!-- @foreach($staffs as $sta)
                                 <option value="{{ $sta->id }}">{{ $sta->firstname.' '.$sta->lastname }}</option>
-                                @endforeach
+                                @endforeach -->
                             </select>
                         </div>
                     </div>

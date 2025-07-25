@@ -231,7 +231,7 @@
             buttonTitle: "Select"
         });
     </script> -->
-    
+
     <script>
         $('.inputdatepicker').Zebra_DatePicker({
             format: 'Y-m-d'
@@ -439,41 +439,41 @@
             })
 
 
-           jQuery(document).ready(function() {
-            $('#toggle_fullscreen').on('click', function(e) {
-                console.log("Clicked toggle fullscreen");
-                e.preventDefault(); // Prevent default anchor click behavior
+            jQuery(document).ready(function() {
+                $('#toggle_fullscreen').on('click', function(e) {
+                    console.log("Clicked toggle fullscreen");
+                    e.preventDefault(); // Prevent default anchor click behavior
 
-                const element = document.getElementById('videoPlayer');
+                    const element = document.getElementById('videoPlayer');
 
-                if (
-                    document.fullscreenElement ||
-                    document.webkitFullscreenElement ||
-                    document.mozFullScreenElement ||
-                    document.msFullscreenElement
-                ) {
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.mozCancelFullScreen) {
-                        document.mozCancelFullScreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    } else if (document.msExitFullscreen) {
-                        document.msExitFullscreen();
+                    if (
+                        document.fullscreenElement ||
+                        document.webkitFullscreenElement ||
+                        document.mozFullScreenElement ||
+                        document.msFullscreenElement
+                    ) {
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        } else if (document.mozCancelFullScreen) {
+                            document.mozCancelFullScreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        } else if (document.msExitFullscreen) {
+                            document.msExitFullscreen();
+                        }
+                    } else {
+                        if (element.requestFullscreen) {
+                            element.requestFullscreen();
+                        } else if (element.mozRequestFullScreen) {
+                            element.mozRequestFullScreen();
+                        } else if (element.webkitRequestFullscreen) {
+                            element.webkitRequestFullscreen();
+                        } else if (element.msRequestFullscreen) {
+                            element.msRequestFullscreen();
+                        }
                     }
-                } else {
-                    if (element.requestFullscreen) {
-                        element.requestFullscreen();
-                    } else if (element.mozRequestFullScreen) {
-                        element.mozRequestFullScreen();
-                    } else if (element.webkitRequestFullscreen) {
-                        element.webkitRequestFullscreen();
-                    } else if (element.msRequestFullscreen) {
-                        element.msRequestFullscreen();
-                    }
-                }
-            });
-             })
+                });
+            })
 
             $('.inputdatepicker').datepick({
                 dateFormat: 'yyyy-mm-dd'
@@ -1023,6 +1023,46 @@
         });
     </script>
 
+    <script>
+        $(document).ready(function() {
+            // fetch user
+            $(".select-search-staff-user").select2({
+                placeholder: 'Search users...',
+                minimumInputLength: 3,
+                ajax: {
+                    url: "{{ route('tenant.hr.staff.search') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function(params) {
+                        return {
+                            q: params.term
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.map(function(user) {
+                                return {
+                                    id: user.id,
+                                    text: `${user.firstname} ${user.lastname} (${user.staffid})`
+                                };
+                            })
+                        };
+                    },
+                    cache: true
+                },
+                templateResult: function(user) {
+                    if (!user.id) return user.text; // For loading placeholder
+                    return `${user.text}`;
+                },
+                templateSelection: function(user) {
+                    return user.text || user.id;
+                }
+            });
+
+
+        });
+    </script>
+
     @if(isset($topic_page) && $topic_page == 'yes')
     <script>
         $(document).ready(function() {
@@ -1463,7 +1503,7 @@
         });
     </script>
     @endif
-    
+
 
     @if(isset($add_resource) && $add_resource == 'yes')
     <script>
@@ -1527,7 +1567,7 @@
     </script>
     @endif
 
-     @if (Auth::check())
+    @if (Auth::check())
     <script>
         (function() {
             let timeout;
@@ -1658,6 +1698,7 @@
                 $('#submit').hide();
             });
         });
+
 
         $('.js-data-example-ajax').select2({
             ajax: {
@@ -1937,6 +1978,7 @@
                 templateSelection: formatRepoSelection
 
             })
+
             $('.select-cat').select2({
                 placeholder: "Select Categories",
                 dropdownParent: $("#create-webinar"),

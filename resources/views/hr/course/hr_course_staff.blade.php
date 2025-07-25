@@ -176,34 +176,34 @@
                 <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post" id="assignForm">
                     @csrf
                     <div class="modal-body">
-                        <nav>
+                        <!-- <nav>
                             <div class="nav nav-tabs" id="nav-tab" role="tablist">
                                 <button class="nav-link active" id="nav-via-email-tab" data-toggle="tab" data-target="#nav-via-email" type="button" role="tab" aria-controls="nav-via-email" aria-selected="true">Via Email</button>
                                 <button class="nav-link" id="nav-user-select-tab" data-toggle="tab" data-target="#nav-user-select" type="button" role="tab" aria-controls="nav-user-select" aria-selected="false">Via User Selection</button>
                             </div>
-                        </nav>
+                        </nav> -->
 
-                        <div class="tab-content pt-3" id="nav-tabContent">
+                        <!-- <div class="tab-content pt-3" id="nav-tabContent"> -->
                             <!-- Via Email -->
-                            <div class="tab-pane fade show active" id="nav-via-email" role="tabpanel" aria-labelledby="nav-via-email-tab">
+                            <!-- <div class="tab-pane fade show active" id="nav-via-email" role="tabpanel" aria-labelledby="nav-via-email-tab">
                                 <div class="form-group">
                                     <label for="emails">Enter Email(s) (comma separated)</label>
                                     <textarea name="emails" id="emails" class="form-control" rows="3" placeholder="e.g. user1@example.com, user2@example.com"></textarea>
                                 </div>
-                            </div>
+                            </div> -->
 
                             <!-- Via User Selection -->
-                            <div class="tab-pane fade" id="nav-user-select" role="tabpanel" aria-labelledby="nav-user-select-tab">
+                            <!-- <div class="tab-pane fade" id="nav-user-select" role="tabpanel" aria-labelledby="nav-user-select-tab"> -->
                                 <div class="form-group">
-                                    <label for="user_id">Select Staff</label>
-                                    <select multiple class="custom-select select2" name="user_id[]" id="user_id" style="width: 100%; height: 40px !important">
-                                        @foreach($all_staffs as $user)
+                                    <!-- <label for="user_id">Select Staff</label> -->
+                                    <select multiple class="custom-select select-search-staff-user" name="user_id[]" id="user_id" style="width: 100%; height: 40px !important">
+                                        <!-- @foreach($all_staffs as $user)
                                         <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} ({{ $user->staffid }})</option>
-                                        @endforeach
+                                        @endforeach -->
                                     </select>
                                 </div>
-                            </div>
-                        </div>
+                            <!-- </div> -->
+                        <!-- </div> -->
 
                         <div class="form-group mt-3 text-right">
                             <button id="assignSubmit" class="btn btn-success btn-modal" type="submit">Assign</button>

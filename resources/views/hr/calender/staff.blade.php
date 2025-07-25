@@ -59,11 +59,11 @@ $today = now()->format('Y-m-d');
                                                     <div class="form-group row mt-4">
                                                         <div class="col-lg-4"></div>
                                                         <div class="form-group col-lg-4">
-                                                            <select multiple class="custom-select select2" name="user_id[]" style="width: 100%; height: 40px !important">
-                                                                <option value="">Select Staff</option>
+                                                            <select multiple class="custom-select select-search-staff-user" name="user_id[]" style="width: 100%; height: 40px !important">
+                                                                <!-- <option value="">Select Staff</option>
                                                                 @foreach($all_staffs as $user)
                                                                 <option value="{{ $user->id }}">{{ $user->firstname ? $user->firstname.' '.$user->lastname : $user->lastname }} {{ $user->staffid }}</option>
-                                                                @endforeach
+                                                                @endforeach -->
                                                             </select>
 
                                                             <input type="hidden" required="required" name="tcalender_id" class="form-control rounded-0 calendar_id" value="{{ $training->trainingcalender_id }}">
