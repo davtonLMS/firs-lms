@@ -29,7 +29,7 @@
                                             <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                             <form id="filters-area" class="row justify-content-end">
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                    <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                                    <input name="min" class="w-100 form-control font-13 form-border-default datepicker" id="min" type="text" placeholder="From Date:">
                                                 </div>
                                                 <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                                     <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">

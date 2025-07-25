@@ -1463,6 +1463,7 @@
         });
     </script>
     @endif
+    
 
     @if(isset($add_resource) && $add_resource == 'yes')
     <script>
@@ -2690,7 +2691,6 @@
     </script>
     @endif
 
-   
 
 
     <!-- 3. AddChat JS -->
