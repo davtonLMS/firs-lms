@@ -2318,47 +2318,61 @@ class HrCourseController extends Controller
         }
     }
 
-    public function assignStaffCouseViaEmail($course_id, Request $request)
+    public function assignStaffCourseViaEmail(int $courseId, Request $request)
     {
 
         try {
             $company = $request->tenant;
 
-            if ($request->hasFile('excel') && $request->file('excel')->isValid()) {
-
-
-                $file = request()->file('excel');
-                $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
-
-                $path = $file->storeAs('', $filename);
-
-                $path = Storage::path($path);
-
-                $rows = Excel::toArray(new ExcelImport(), $path);
-
-                $jobs = [];
-
-                if ($path && is_array($rows[0])) {
-                    $i = 0;
-                    foreach ($rows[0] as $key => $item) {
-
-                        if ($i > 0) {
-                            // initialize job
-                            $email = trim($item[0]);
-                            $jobs[] = new AssignStaffToCourseViaEmailUpload($company, $course_id, $email, $i);
-                        }
-                        $i++;
-                    }
-                }
-
-                $batch = Bus::batch($jobs)->dispatch();
-
-                session('success',"Operation is currently running in background");
-
-                return back()->data(["batchId" => $batch->id, "progress" => $batch->progress, "status" => $batch->status]);
+            if (!$request->hasFile('excel') || !$request->file('excel')->isValid()) {
+                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'Invalid or missing Excel file.']);
             }
-        } catch (\Exception $err) {
-            throw new PageException($err);
+
+            // Store file
+            $file = $request->file('excel');
+            $filename = uniqid('excel_', true) . '.' . $file->getClientOriginalExtension();
+            $storedPath = $file->storeAs('temp_uploads', $filename);
+
+            if (!$storedPath) {
+                return back()->withErrors(['excel' => 'File upload failed.']);
+            }
+
+            $absolutePath = Storage::path($storedPath);
+            $rows = Excel::toArray(new ExcelImport(), $absolutePath);
+            $rows = $rows[0] ?? [];
+
+            if (empty($rows)) {
+                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'Excel file is empty or not readable.']);
+            }
+
+            // Remove header row
+            array_shift($rows);
+
+            // dd($rows);
+
+            $jobs = collect($rows)->map(function ($row, $index) use ($company, $courseId) {
+        // dd($courseId);
+
+                $email = trim($row[0]);
+                return new AssignStaffToCourseViaEmailUpload($company->id, $courseId, $email, $index + 1);
+            })->filter()->toArray();
+
+            if (empty($jobs)) {
+                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'No valid rows found in Excel.']);
+            }
+
+            $batch = Bus::batch($jobs)->then(function (Batch $batch) use ($storedPath) {
+                Storage::delete($storedPath);
+            })->dispatch();
+
+            return  redirect("hr/course/staff/$courseId")->with([
+                'success' => 'Operation is running in the background.',
+                'batchId' => $batch->id,
+                'progress' => $batch->progress(),
+                'status' => $batch->status,
+            ]);
+        } catch (\Throwable $e) {
+            throw new PageException($e);
         }
     }
 

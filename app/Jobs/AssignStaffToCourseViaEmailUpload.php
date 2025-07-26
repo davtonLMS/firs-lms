@@ -3,80 +3,85 @@
 namespace App\Jobs;
 
 use App\Actions\CourseAssignment;
-use App\Import\ExcelImport;
+use App\Exceptions\PageException;
 use App\Models\Company;
 use App\Models\Course_user;
 use App\User;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
-use Maatwebsite\Excel\Facades\Excel;
 
 class AssignStaffToCourseViaEmailUpload implements ShouldQueue
 {
     use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public $unregisteredEmails;
+    public function __construct(
+        public int $companyId,
+        public string $courseId,
+        public string $email,
+        public int $index
+    ) {}
 
-    public function __construct(public $companyId, public $course_id, public $email, public $index)
+    public function handle(): void
     {
-        $this->unregisteredEmails = [];
-    }
-
-
-    public function handle()
-    {
-        $company_id = $this->companyId;
-        $course_id = $this->course_id;
-        $email = $this->email;
-
-        if ($this->batch()->cancelled()) {
+        if ($this->batch()?->cancelled()) {
             return;
         }
 
-        try {
-            $company = Company::find($company_id);
-            Log::info("🔥 AssignStaffToCourseViaEmailUpload started", [
-                'company' => $company->name,
-                'course_id' => $course_id,
-                'email' => $email
-            ]);
+        // Log::warning('email encountered', [
+        //     'email' => $this->email,
+        //     'course_id' => $this->courseId
+        // ]);
 
-            $user = User::whereIn('email', $email)->first;
+        try {
+            $company = Company::findOrFail($this->companyId);
+            $user = User::where('email', $this->email)->first();
 
             if (!$user) {
-                // send ema
-                $this->unregisteredEmails[] = $email;
-
-                Log::info("Email to assign $email to a course", [
-                    "massage" => "email not registered",
-                    'course_id' => $course_id,
+                Log::warning('Unregistered email encountered', [
+                    'email' => $this->email,
+                    'course_id' => $this->courseId,
                     'company' => $company->name
                 ]);
+                return;
             }
 
-            if ($user) {
-                do {
-                    $reference = "cus" . $this->course_id . time();
-                    $is_exist = Course_user::where('reference', $reference)->first();
-                } while (!is_null($is_exist));
-                // notify admin/hr on list of not found emails
+            $reference = $this->generateUniqueReference();
 
-                $action = new CourseAssignment();
-                $action->execute($company, $course_id, $user->id, $this->index, $reference);
-            }
+            $action = new CourseAssignment();
+
+            $action->execute(
+                $company,
+                $this->courseId,
+                $user->id,
+                $this->index,
+                $reference
+            );
+
+            Log::info('User assigned successfully', [
+                'email' => $this->email,
+                'reference' => $reference
+            ]);
         } catch (\Throwable $th) {
-            //throw $th;
-            Log::error('AssignStaffToCourseViaEmailUpload failed', [
+            Log::error('Failed to assign staff to course', [
                 'message' => $th->getMessage(),
                 'trace' => $th->getTraceAsString(),
             ]);
+
+            throw new PageException($th);
         }
+    }
+
+    protected function generateUniqueReference(): string
+    {
+        do {
+            $reference = 'cus' . $this->courseId . now()->timestamp;
+        } while (Course_user::where('reference', $reference)->exists());
+
+        return $reference;
     }
 }

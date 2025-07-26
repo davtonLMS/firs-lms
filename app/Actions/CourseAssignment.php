@@ -16,18 +16,31 @@ use App\Models\Mail;
 use App\Models\Role;
 use App\Models\Status;
 use App\User;
+use Illuminate\Support\Facades\Log;
 
 class CourseAssignment
 {
 
     public function execute($company, $course_id, $user_id, $assignedCount, $reference)
     {
+
+        Log::info("data", [$company, $course_id, $user_id, $assignedCount, $reference]);
+
+
         $courseDuration =  Course_duration::where('company_id', $company->id)
             ->where('course_id', $course_id)
             ->orderBy('id', 'desc')
             ->first();
 
         // $assignedCount = 0;
+
+        if (!$courseDuration) {
+            Log::error("Course duration not found", [
+                'company_id' => $company->id,
+                'course_id' => $course_id,
+            ]);
+            throw new \Exception("Course duration not found for course ID {$course_id}");
+        }
 
 
         $course = Course::find($course_id);
