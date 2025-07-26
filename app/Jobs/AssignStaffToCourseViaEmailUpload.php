@@ -13,6 +13,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 
 class AssignStaffToCourseViaEmailUpload implements ShouldQueue
@@ -47,6 +48,8 @@ class AssignStaffToCourseViaEmailUpload implements ShouldQueue
                     'course_id' => $this->courseId,
                     'company' => $company->name
                 ]);
+                $key = "missing_emails_batch_" . $this->batchId;
+                Cache::push($key, $this->email);
                 return;
             }
 

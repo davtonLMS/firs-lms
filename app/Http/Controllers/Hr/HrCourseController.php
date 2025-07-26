@@ -52,6 +52,7 @@ use Illuminate\Support\Facades\Storage;
 
 use Illuminate\Bus\Batch;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Cache;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -2351,7 +2352,7 @@ class HrCourseController extends Controller
             // dd($rows);
 
             $jobs = collect($rows)->map(function ($row, $index) use ($company, $courseId) {
-        // dd($courseId);
+                // dd($courseId);
 
                 $email = trim($row[0]);
                 return new AssignStaffToCourseViaEmailUpload($company->id, $courseId, $email, $index + 1);
@@ -2363,7 +2364,16 @@ class HrCourseController extends Controller
 
             $batch = Bus::batch($jobs)->then(function (Batch $batch) use ($storedPath) {
                 Storage::delete($storedPath);
-            })->dispatch();
+            })->finally(function (Batch $batch) {
+                $key = "missing_emails_batch_" . $batch->id;
+                $missingEmails = Cache::get($key, []);
+
+                if (!empty($missingEmails)) {
+                    // Send email to admin
+                    // Mail::to('admin@example.com')->send(new \App\Mail\MissingStaffEmails($missingEmails));
+                    // Cache::forget($key); // Clean up
+                }
+            })->allowFailures()->dispatch();
 
             return  redirect("hr/course/staff/$courseId")->with([
                 'success' => 'Operation is running in the background.',

@@ -1361,6 +1361,7 @@ class HrStaffController extends Controller
         $search = $request->get('q');
 
         $users = User::where(["company_id" => $company->id, "role_id" => Role::getId('staff')])
+            ->orWhere("role_id", Role::getId('hr'))
             ->where(function ($query) use ($search) {
                 $query->where('firstname', 'like', "%{$search}%")
                     ->orWhere('lastname', 'like', "%{$search}%")

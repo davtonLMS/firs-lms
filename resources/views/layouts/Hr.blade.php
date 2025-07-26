@@ -260,6 +260,8 @@
             fileChosen.textContent = this.files[0].name
         })
     </script>
+
+
     <script type="text/javascript">
         $(document).on('click', '.help .dropdown-menu', function(e) {
             e.stopPropagation();
@@ -504,6 +506,7 @@
                 fileChosen.textContent = this.files[0].name
             })
         });
+
 
 
         $(document).ready(function() {
