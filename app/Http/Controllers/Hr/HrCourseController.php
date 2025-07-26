@@ -47,7 +47,11 @@ use App\Models\UploadStaff;
 use App\Models\Videotype;
 use App\User;
 use App\Actions\CourseAssignment;
-use App\Jobs\AssignCourseToStaffMoreThan15;
+use App\Jobs\AssignStaffToCourseViaEmailUpload;
+use Illuminate\Support\Facades\Storage;
+
+use Illuminate\Bus\Batch;
+use Illuminate\Support\Facades\Bus;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -2202,138 +2206,108 @@ class HrCourseController extends Controller
                 return redirect('hr/courses')->with('error', 'Please set a duration for this course, before assigning');
             }
 
-            //check if user is assigned
             $userIds = $request->input('user_id');
-
-            if ($request->filled('emails')) {
-                $emails = array_map('trim', explode(',', $request->emails));
-
-                $users = User::whereIn('email', $emails)->get();
-                $foundEmails = $users->pluck('email')->toArray();
-
-                // Find emails not registered
-                $unregisteredEmails = array_diff($emails, $foundEmails);
-
-
-                $userIds = $users->pluck("id")->toArray();
-
-                // notify admin/hr on list of not found emails
-
-            }
-
-
             if (!is_array($userIds)) {
                 return back()->with('error', 'operation denied');
             }
 
-            // $assignedCount = 0;
+            $assignedCount = 0;
 
             do {
                 $reference = "cus" . $course_id . time();
                 $is_exist = Course_user::where('reference', $reference)->first();
             } while (!is_null($is_exist));
 
-            
-            if(count($userIds) > 15){
-                // trigger job
-                AssignCourseToStaffMoreThan15::dispatch($course_id, $company, $userIds, $reference);
+            foreach ($userIds as $user_id) {
 
-                return back()->with("success", "Operation is currenly running in background");
+                $course = Course::find($course_id);
+                $is_exist = Course_user::where('user_id', $user_id)
+                    ->where('course_id', $course_id)
+                    ->where('company_id', $company->id)
+                    ->whereNull('visible')
+                    ->first();
+
+                // dd($is_exist);
+                if (is_object($is_exist)) {
+                    continue;
+                }
+
+                $staff = User::find($user_id);
+
+                $course_user = new Course_user();
+                $course_user->user_id = $user_id;
+                $course_user->course_id = $course_id;
+                $course_user->reference = $reference;
+                $course_user->assigned_date = date('Y-m-d H:i:s');
+                $course_user->status_id = Status::getId('not-started');
+                $course_user->company_id = $company->id;
+                $course_user->course_duration_id = $course_duration->id;
+                $course_user->course_mode_id = CourseMode::getId('assigned');
+                $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                $course_user->department_id = $staff->department_id;
+                $course_user->save();
+
+                $email_notification = Email_notification::getId('assign-course');
+                $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+
+                $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/course';
+                if ($company->url != "") {
+                    $loginUrl = $company->url . '/sf/courses';
+                }
+                // $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                // if ($company->url != "") {
+                //     $loginUrl = $company->url . '/login';
+                // }
+
+
+                if ($course_user) {
+
+                    //send email
+                    $mail = new Mail;
+                    $mail->subject = 'Course Assignment';
+                    $mail->to = $staff->email;
+                    $mail->user_id = $staff->id;
+                    $mail->company_id = $company->id;
+                    $mail->email_notification_id = $email_notification_id;
+                    $user_name =  $staff->firstname . ' ' . $staff->lastname;
+
+                    //                    $daysLeft = $course_duration->duration. " day(s)";
+
+                    // $duration = days_between($course_duration->start, $course_duration->end);
+                    // $daysLeft =  $duration . " day(s)";
+
+                    $daysLeft = days_difference($course_duration->start, $course_duration->end);
+
+                    $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
+
+
+                    $msg = Emailcontent::getContent('add-course');
+                    $msg = str_replace('{{course}}', $course->name, $msg);
+                    $msg = str_replace('{{name}}', $user_name, $msg);
+                    $msg = str_replace('{{login}}', $loginUrl, $msg);
+                    $msg = str_replace('{{duration}}', $daysLeft, $msg);
+                    $msg = str_replace('{{hrName}}', $hrName, $msg);
+                    $msg = str_replace('{{companyName}}', $company->name, $msg);
+                    $mail->content = $msg;
+                    $mail->template = 'company';
+                    $mail->save();
+
+                    SendEmail::dispatch($mail);
+                }
+                $assignedCount++;
             }
 
+            $course_assign = new CourseAssignHistory();
+            $startDate = date('Y-m-d H:i:s', strtotime($course_duration->start));
+            $endDate = date('Y-m-d H:i:s', strtotime($course_duration->end));
+            $course_assign->SaveAssignment($course_id, $company->id, $course_duration->id, $assignedCount, $startDate, $endDate, 'staff', $reference);
 
-            // foreach ($userIds as $user_id) {
+            //add to  company activity log
+            $company_log = new CompanyActivityLog();
+            $company_log->company_id = $company->id;
+            $company_log->action = "Assigned course to multiple staffs";
+            $company_log->save();
 
-            //     $course = Course::find($course_id);
-            //     $is_exist = Course_user::where('user_id', $user_id)
-            //         ->where('course_id', $course_id)
-            //         ->where('company_id', $company->id)
-            //         ->whereNull('visible')
-            //         ->first();
-
-            //     // dd($is_exist);
-            //     if (is_object($is_exist)) {
-            //         continue;
-            //     }
-
-            //     $staff = User::find($user_id);
-
-            //     $course_user = new Course_user();
-            //     $course_user->user_id = $user_id;
-            //     $course_user->course_id = $course_id;
-            //     $course_user->reference = $reference;
-            //     $course_user->assigned_date = date('Y-m-d H:i:s');
-            //     $course_user->status_id = Status::getId('not-started');
-            //     $course_user->company_id = $company->id;
-            //     $course_user->course_duration_id = $course_duration->id;
-            //     $course_user->course_mode_id = CourseMode::getId('assigned');
-            //     $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-            //     $course_user->department_id = $staff->department_id;
-            //     $course_user->save();
-
-            //     $email_notification = Email_notification::getId('assign-course');
-            //     $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
-
-            //     $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/sf/course';
-            //     if ($company->url != "") {
-            //         $loginUrl = $company->url . '/sf/courses';
-            //     }
-            //     // $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-            //     // if ($company->url != "") {
-            //     //     $loginUrl = $company->url . '/login';
-            //     // }
-
-
-            //     if ($course_user) {
-
-            //         //send email
-            //         $mail = new Mail;
-            //         $mail->subject = 'Course Assignment';
-            //         $mail->to = $staff->email;
-            //         $mail->user_id = $staff->id;
-            //         $mail->company_id = $company->id;
-            //         $mail->email_notification_id = $email_notification_id;
-            //         $user_name =  $staff->firstname . ' ' . $staff->lastname;
-
-            //         //                    $daysLeft = $course_duration->duration. " day(s)";
-
-            //         // $duration = days_between($course_duration->start, $course_duration->end);
-            //         // $daysLeft =  $duration . " day(s)";
-
-            //         $daysLeft = days_difference($course_duration->start, $course_duration->end);
-
-            //         $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
-
-
-            //         $msg = Emailcontent::getContent('add-course');
-            //         $msg = str_replace('{{course}}', $course->name, $msg);
-            //         $msg = str_replace('{{name}}', $user_name, $msg);
-            //         $msg = str_replace('{{login}}', $loginUrl, $msg);
-            //         $msg = str_replace('{{duration}}', $daysLeft, $msg);
-            //         $msg = str_replace('{{hrName}}', $hrName, $msg);
-            //         $msg = str_replace('{{companyName}}', $company->name, $msg);
-            //         $mail->content = $msg;
-            //         $mail->template = 'company';
-            //         $mail->save();
-
-            //         SendEmail::dispatch($mail);
-            //     }
-            //     $assignedCount++;
-            // }
-
-            // $course_assign = new CourseAssignHistory();
-            // $startDate = date('Y-m-d H:i:s', strtotime($course_duration->start));
-            // $endDate = date('Y-m-d H:i:s', strtotime($course_duration->end));
-            // $course_assign->SaveAssignment($course_id, $company->id, $course_duration->id, $assignedCount, $startDate, $endDate, 'staff', $reference);
-
-            // //add to  company activity log
-            // $company_log = new CompanyActivityLog();
-            // $company_log->company_id = $company->id;
-            // $company_log->action = "Assigned course to multiple staffs";
-            // $company_log->save();
-
-            $action = new CourseAssignment();
-            $action->execute($course_id, $userIds, $reference, $company);
             // return back();
 
 
@@ -2341,6 +2315,50 @@ class HrCourseController extends Controller
         } catch (\Exception $e) {
             // dd($e->getMessage());
             throw new PageException($e);
+        }
+    }
+
+    public function assignStaffCouseViaEmail($course_id, Request $request)
+    {
+
+        try {
+            $company = $request->tenant;
+
+            if ($request->hasFile('excel') && $request->file('excel')->isValid()) {
+
+
+                $file = request()->file('excel');
+                $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+
+                $path = $file->storeAs('', $filename);
+
+                $path = Storage::path($path);
+
+                $rows = Excel::toArray(new ExcelImport(), $path);
+
+                $jobs = [];
+
+                if ($path && is_array($rows[0])) {
+                    $i = 0;
+                    foreach ($rows[0] as $key => $item) {
+
+                        if ($i > 0) {
+                            // initialize job
+                            $email = trim($item[0]);
+                            $jobs[] = new AssignStaffToCourseViaEmailUpload($company, $course_id, $email, $i);
+                        }
+                        $i++;
+                    }
+                }
+
+                $batch = Bus::batch($jobs)->dispatch();
+
+                session('success',"Operation is currently running in background");
+
+                return back()->data(["batchId" => $batch->id, "progress" => $batch->progress, "status" => $batch->status]);
+            }
+        } catch (\Exception $err) {
+            throw new PageException($err);
         }
     }
 

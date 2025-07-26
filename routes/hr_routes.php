@@ -106,6 +106,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::any('hr/reassign/course_user/{id}',  [HrCourseController::class, 'reAssignStaffCourse']);
     Route::get('hr/unassign/course_user/{id}',  [HrCourseController::class, 'unAssignStaffCourse']);
     Route::post('hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
+    Route::post('hr/staff/course/assignviaemail/{id}',  [HrCourseController::class, 'assignStaffCouseViaEmail'])->name("hr.course.assign_staff_via_email");
 
 
     //PUSH MESSAGES

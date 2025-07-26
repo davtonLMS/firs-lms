@@ -68,7 +68,15 @@
 
                 <div class="text-right">
                     <div class="col-lg-3 my-4 text-right ml-auto">
-                        <button class="text-white btn btn-green btn-sm font-13 btn-block" data-toggle="modal" data-target="#assign_staff_to_group"> Add Staff to Course</button>
+                        <!-- <button class="text-white btn btn-green btn-sm font-13 btn-block" data-toggle="modal" data-target="#assign_staff_to_group"> Add Staff to Course</button> -->
+
+                        <button class="text-white btn btn-green btn-sm font-13 btn-block dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add Staff to Course </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>
+                            <hr class="p-0 m-0">
+                            <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#assign_staff_to_group">Single Upload</button>
+                        </div>
+
                     </div>
                 </div>
 
@@ -84,15 +92,15 @@
                 <div class="card--dashboard mt-4 p-3">
                     <table id="staff" class="table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                        <div class="row text-center mb-3">
-                            <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
-                                <input type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
-                            </div>
+                        <div class="row text-center mb-3 float-right" style="width: 40%;">
+                            <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
+                                <input type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;width:50%" />
+                            <!-- </div> -->
+                            <a href="{{ $exportUrl }}" class="btn btn-primary  font-14 ml-3 export-table"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         </div>
 
-                        <hr>
+                        <!-- <hr> -->
 
-                        <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
@@ -184,25 +192,25 @@
                         </nav> -->
 
                         <!-- <div class="tab-content pt-3" id="nav-tabContent"> -->
-                            <!-- Via Email -->
-                            <!-- <div class="tab-pane fade show active" id="nav-via-email" role="tabpanel" aria-labelledby="nav-via-email-tab">
+                        <!-- Via Email -->
+                        <!-- <div class="tab-pane fade show active" id="nav-via-email" role="tabpanel" aria-labelledby="nav-via-email-tab">
                                 <div class="form-group">
                                     <label for="emails">Enter Email(s) (comma separated)</label>
                                     <textarea name="emails" id="emails" class="form-control" rows="3" placeholder="e.g. user1@example.com, user2@example.com"></textarea>
                                 </div>
                             </div> -->
 
-                            <!-- Via User Selection -->
-                            <!-- <div class="tab-pane fade" id="nav-user-select" role="tabpanel" aria-labelledby="nav-user-select-tab"> -->
-                                <div class="form-group">
-                                    <!-- <label for="user_id">Select Staff</label> -->
-                                    <select multiple class="custom-select select-search-staff-user" name="user_id[]" id="user_id" style="width: 100%; height: 40px !important">
-                                        <!-- @foreach($all_staffs as $user)
+                        <!-- Via User Selection -->
+                        <!-- <div class="tab-pane fade" id="nav-user-select" role="tabpanel" aria-labelledby="nav-user-select-tab"> -->
+                        <div class="form-group">
+                            <!-- <label for="user_id">Select Staff</label> -->
+                            <select multiple class="custom-select select-search-staff-user" name="user_id[]" id="user_id" style="width: 100%; height: 40px !important">
+                                <!-- @foreach($all_staffs as $user)
                                         <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} ({{ $user->staffid }})</option>
                                         @endforeach -->
-                                    </select>
-                                </div>
-                            <!-- </div> -->
+                            </select>
+                        </div>
+                        <!-- </div> -->
                         <!-- </div> -->
 
                         <div class="form-group mt-3 text-right">
@@ -231,6 +239,55 @@
     </div>
 </div>
 <!-- Assign Staff to Group Modal End -->
+
+<!-- upload -->
+ <div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-center mx-auto">Assign Multiple Staff to Course</h6>
+                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ url('hr/staff/course/assignviaemail/'.$course_id) }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="text-center mt-3">
+                        <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid">
+                        <p class="font-13 text-dark mt-3">
+                            <a href="{{ asset('template/davton_assign_multiple_user_to_course_via_email_template.xlsx') }}" download="download" class="text-green">Download</a> and Upload edited xlsx file here to upload staffs
+                        </p>
+                    </div>
+
+                    <div class="custom-file my-2">
+                        <input type="file" name="excel" class="custom-file-input" id="customFile">
+                        <div class="dummy-label">
+
+                        </div>
+                        <label class="custom-file-label" for="customFile">Choose file</label>
+                    </div>
+
+
+
+                    <div class="row mt-5">
+                        {{-- <div class="col-lg-9 ml-auto mx-0">--}}
+                        {{-- <p class="font-13 mt-2">Download our xlsx document.--}}
+                        {{-- <a class="text-blue ml-3" href="{{ asset('template/davton_staff_onboard_template.xlsx') }}">Download</a>--}}
+                        {{-- </p>--}}
+                        {{-- </div>--}}
+
+                        <div class="col-lg-3 ml-auto mx-0">
+                            <button type="submit" class="btn btn-success btn-block">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <!-- Assign Course to Staff Modal -->
@@ -284,20 +341,20 @@
     </div>
 </div>
 <!-- Assign Course to Staff Modal End -->
- <script>
-        document.getElementById('assignForm').addEventListener('submit', function (e) {
-            // Determine active tab
-            const activeTab = document.querySelector('.nav-link.active').id;
+<script>
+    document.getElementById('assignForm').addEventListener('submit', function(e) {
+        // Determine active tab
+        const activeTab = document.querySelector('.nav-link.active').id;
 
-            if (activeTab === 'nav-via-email-tab') {
-                // Disable user_id selection so it doesn't submit
-                document.getElementById('user_id').disabled = true;
-            } else {
-                // Disable email textarea
-                document.getElementById('emails').disabled = true;
-            }
-        });
-    </script>
+        if (activeTab === 'nav-via-email-tab') {
+            // Disable user_id selection so it doesn't submit
+            document.getElementById('user_id').disabled = true;
+        } else {
+            // Disable email textarea
+            document.getElementById('emails').disabled = true;
+        }
+    });
+</script>
 
 
 @endsection

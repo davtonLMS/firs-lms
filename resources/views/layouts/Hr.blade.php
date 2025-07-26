@@ -1024,6 +1024,34 @@
     </script>
 
     <script>
+        // datatable
+        function initServerSideTable(selector, ajaxUrl, columns) {
+            return $(selector).DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: ajaxUrl,
+                    data: function(d) {
+                        d.search = $('.searchitem').val();
+                    }
+                },
+                columns: columns,
+                initComplete: function() {
+                    this.api().columns('.select-filter').every(function() {
+                        var column = this;
+                        var colTitle = this.header().innerHTML
+                        column.data().unique().sort().each(function(d, j) {
+                            // select.append( '<option>'+d+'</option>' )
+                        });
+                    });
+                },
+                order: [], // default no ordering
+                lengthMenu: [5, 10, 25, 50, 100],
+                pageLength: 10,
+            });
+        }
+
+
         $(document).ready(function() {
             // fetch user
             $(".select-search-staff-user").select2({
@@ -1203,6 +1231,11 @@
     @if(isset($staff_page) && $staff_page == 'yes')
     <script>
         $(document).ready(function() {
+
+            const currentPath = window.location.pathname;
+
+            console.log(currentPath)
+
             var table = $('.staff_table').DataTable({
                 initComplete: function() {
                     this.api().columns('.select-filter').every(function() {
