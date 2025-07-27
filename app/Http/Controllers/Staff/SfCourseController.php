@@ -602,13 +602,13 @@ class SfCourseController extends Controller
                     return redirect('sf/course/playscorm/' . $course->slug)->with('error', 'Module not found');
                 }
 
-                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html';
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html?v=' . time();
                 $this->data['course_name'] = $module->name;
                 $this->data['module_id'] =  $module->id;
                 $this->data['created_at'] = $module->created_at;
             } else {
 
-                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html';
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html?v=' . time();
                 $this->data['course_name'] = $course->name;
                 $this->data['created_at'] = $course->created_at;
             }
@@ -888,13 +888,13 @@ class SfCourseController extends Controller
                     return redirect('sf/course/playscorm/' . $course->slug)->with('error', 'Module not found');
                 }
 
-                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html';
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $module->slug . '/index_lms.html?v=' . time();
                 $this->data['course_name'] = $module->name;
                 $this->data['module_id'] =  $module->id;
                 $this->data['created_at'] = $module->created_at;
             } else {
 
-                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html';
+                $this->data['scorm_link'] = $baseDomain . 'scorm_zip/' . $course->slug . '/index_lms.html?v=' . time();
                 $this->data['course_name'] = $course->name;
                 $this->data['created_at'] = $course->created_at;
             }

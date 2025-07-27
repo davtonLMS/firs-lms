@@ -87,23 +87,35 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (count($_GET) > 0) {
-                if (isset($_GET['s'])) {
-                    $searchTerm = $_GET['s'];
-                    $this->data['training'] = Training::where('trainingcalender_id', $id)
-                        ->where(function ($query) use ($searchTerm) {
-                            $query->where('title', 'LIKE', "%{$searchTerm}%");
-                        })
-                        ->orderBy('created_at', 'desc')
-                        ->paginate(20);
-                }
-            } else {
-                $this->data['training'] = Training::where('trainingcalender_id', $id)
-                    ->orderBy('created_at', 'desc')
-                    ->paginate(20);
+
+            $searchTerm = $request->query('s'); // cleaner than $_GET
+
+            $query = Training::where('trainingcalender_id', $id);
+
+            if (!empty($searchTerm)) {
+                $query->where(function ($q) use ($searchTerm) {
+                    $q->where('title', 'LIKE', "%{$searchTerm}%");
+                });
             }
 
-            // dd($this->data['training']);
+            $this->data['training'] = $query->orderBy('created_at', 'desc')->paginate(20);
+            // if (count($_GET) > 0) {
+            //     if (isset($_GET['s'])) {
+            //         $searchTerm = $_GET['s'];
+            //         $this->data['training'] = Training::where('trainingcalender_id', $id)
+            //             ->where(function ($query) use ($searchTerm) {
+            //                 $query->where('title', 'LIKE', "%{$searchTerm}%");
+            //             })
+            //             ->orderBy('created_at', 'desc')
+            //             ->paginate(20);
+            //     }
+            // } else {
+            //     $this->data['training'] = Training::where('trainingcalender_id', $id)
+            //         ->orderBy('created_at', 'desc')
+            //         ->paginate(20);
+            // }
+
+            // dd($this->data['training']); 
             return view('hr.calender.modify')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -112,7 +124,7 @@ class HrTrainingCalenderController extends Controller
     public function addStaffview(Request $request, $tcid, $id)
     {
         try {
-            $this->data['company'] = $company = $request->tenant; 
+            $this->data['company'] = $company = $request->tenant;
 
 
             $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
@@ -426,8 +438,8 @@ class HrTrainingCalenderController extends Controller
                                     $training->description = $training_description;
                                     $training->type = $training_type;
                                     $training->category = $training_cat;
-                                    $training->start_date = $formattedStartDatetime;
-                                    $training->end_date = $formattedEndDatetime;
+                                    $training->start_date = $formatedSD;
+                                    $training->end_date = $formatedED;
                                     $training->start_time = $formattedTimeST;
                                     $training->end_time =  $formattedTimeET;
                                     $training->recurring = $training_recurring;
@@ -493,14 +505,24 @@ class HrTrainingCalenderController extends Controller
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
             // dd($request->all());
+
+            $startDateTime = Carbon::parse($request->start_date);
+            $endDateTime = Carbon::parse($request->end_date);
+
             $training = new Training();
             $training->trainingcalender_id = $request->calendar_id;
             $training->title = $request->title;
 
             $training->type = $request->mode;
 
-            $training->start_date = $request->start_date;
-            $training->end_date = $request->end_date;
+            // $training->start_date = $request->start_date;
+            // $training->end_date = $request->end_date;
+
+            $training->start_date = $startDateTime->toDateString(); // e.g., "2025-07-24"
+            $training->start_time = $startDateTime->toTimeString(); // e.g., "00:33:00"
+
+            $training->end_date = $endDateTime->toDateString(); // e.g., "2025-07-25"
+            $training->end_time = $endDateTime->toTimeString(); 
 
             $training->instructor = $request->instructor;
             $training->extra_material_link = $request->material_link;
@@ -528,10 +550,18 @@ class HrTrainingCalenderController extends Controller
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
 
+            $startDateTime = Carbon::parse($request->start_date);
+            $endDateTime = Carbon::parse($request->end_date);
+
             $tc = Training::find($request->training_id);
             $tc->title = $request->title;
-            $tc->start_date = $request->start_date;
-            $tc->end_date = $request->end_date;
+            // $tc->start_date = $request->start_date;
+            // $tc->end_date = $request->end_date;
+            $tc->start_date = $startDateTime->toDateString(); // e.g., "2025-07-24"
+            $tc->start_time = $startDateTime->toTimeString(); // e.g., "00:33:00"
+
+            $tc->end_date = $endDateTime->toDateString(); // e.g., "2025-07-25"
+            $tc->end_time = $endDateTime->toTimeString(); 
             $tc->type = $request->mode;
             if ($request->instructor) {
                 $tc->instructor = $request->instructor;
