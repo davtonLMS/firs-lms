@@ -199,7 +199,7 @@ class HrStaffController extends Controller
         $message = '';
         $isExpired = false;
 
-        $totalStaff = User::where(["company_id"=> $companyId, "role_id" => 5])->count();
+        $totalStaff = User::where(["company_id" => $companyId, "role_id" => 5])->count();
 
         $subscription = Subscription::with('plan')->where("company_id", $companyId)->latest('created_at')->first();
 
@@ -1353,5 +1353,25 @@ class HrStaffController extends Controller
         } catch (\Exception $e) {
             throw new PageException($e);
         }
+    }
+
+    public function getStaff(Request $request)
+    {
+        $company = $request->tenant;
+        $search = $request->get('q');
+
+        $users = User::where(["company_id" => $company->id, "role_id" => Role::getId('staff')])
+            ->orWhere("role_id", Role::getId('hr'))
+            ->where(function ($query) use ($search) {
+                $query->where('firstname', 'like', "%{$search}%")
+                    ->orWhere('lastname', 'like', "%{$search}%")
+                    ->orWhereRaw("CONCAT(firstname, ' ', lastname) LIKE ?", ["%{$search}%"])
+                    ->orWhere('staffid', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%");
+            })
+            ->orderBy('created_at', 'desc')
+            ->limit(20)->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
+
+        return response()->json($users);
     }
 }

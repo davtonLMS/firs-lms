@@ -197,11 +197,11 @@
                         @csrf
                         <div class="form-row">
                             <div class="form-group col-lg-9">
-                                <select class="form-control custom-select select2 font-12" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important" required>
-                                    <option value="">Select Staff</option>
+                                <select class="form-control custom-select select-search-staff-user font-12" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important" required>
+                                    <!-- <option value="">Select Staff</option>
                                     @foreach($allstaff as $all)
                                         <option value="{{ $all->id }}">{{ $all->firstname.' '.$all->lastname.' '.$all->staffid }}</option>
-                                    @endforeach
+                                    @endforeach -->
                                 </select>
                             </div>
                             <div class="form-group col-lg-3">

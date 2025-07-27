@@ -93,7 +93,7 @@
 {{--                                        <td class="text-">Stage</td>--}}
                                         <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>
                                         <td class="text-" style="min-width: 100px">
-                                            <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editPathModal" data-id="{{ $lea->id }}" data-name="{{ $lea->name }}" data-level="{{ $lea->level }}" data-toggle="modal">Edit Detail</button>
+                                            <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editPathModal" data-target="#edit-path-modal" data-id="{{ $lea->id }}" data-name="{{ $lea->name }}" data-level="{{ $lea->level }}" data-toggle="modal">Edit Detail</button>
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 <i class="fa fa-caret-down"></i>
                                             </a>

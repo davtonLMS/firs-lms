@@ -20,7 +20,14 @@ use App\Models\Role;
 use App\Models\Subsidiary;
 use App\Models\TrainingCalenderStaff;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
+
+use App\Jobs\UploadStaffEmailForMarkAttendance;
+use Illuminate\Support\Facades\Storage;
+
+use Illuminate\Bus\Batch;
+use Illuminate\Support\Facades\Bus;
 
 class HrTrainingCalenderController extends Controller
 {
@@ -641,6 +648,7 @@ class HrTrainingCalenderController extends Controller
                     }
                 }
             }
+
             if ($subsidiary) {
                 foreach ($subsidiary as $dept_id) {
                     // Get all staff members associated with the subsidiary
@@ -664,6 +672,7 @@ class HrTrainingCalenderController extends Controller
                     }
                 }
             }
+
             if ($division) {
                 foreach ($division as $dept_id) {
                     // Get all staff members associated with the division
@@ -689,14 +698,89 @@ class HrTrainingCalenderController extends Controller
                 }
             }
 
-
-
             session(['success' => 'Staff Added to Training Calender successfully!']);
             return back();
         } catch (\Exception $e) {
             throw new PageException($e);
         }
     }
+
+    public function uploadFileForMaxStaffAssignment(Request $request)
+    {
+
+        try {
+            $company = $request->tenant;
+            $validator = Validator::make($request->all(), [
+                'tcalender_id' => 'required',
+                'calendar_id' => 'required',
+                'excel' => 'required|mimes:xlsx,xls'
+            ]);
+
+            if ($validator->fails()) {
+                return back()->with('error', $validator->messages()->first());
+            }
+
+            $calendar_id = $request->calendar_id;
+            $tcalender_id = $request->tcalender_id;
+
+            if (!$request->hasFile('excel') || !$request->file('excel')->isValid()) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'Invalid or missing Excel file.']);
+            }
+
+            // Store file
+            $file = $request->file('excel');
+            $filename = uniqid('excel_', true) . '.' . $file->getClientOriginalExtension();
+            $storedPath = $file->storeAs('temp_uploads', $filename);
+
+            if (!$storedPath) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'File upload failed.']);
+            }
+
+            $absolutePath = Storage::path($storedPath);
+            $rows = Excel::toArray(new ExcelImport(), $absolutePath);
+            $rows = $rows[0] ?? [];
+
+            if (empty($rows)) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")
+                    ->withErrors(['excel' => 'Excel file is empty or not readable.']);
+            }
+
+            // Remove header row
+            array_shift($rows);
+
+            $jobs = collect($rows)->map(function ($row) use ($tcalender_id, $calendar_id, $company) {
+                $email = trim($row[0]);
+                return new UploadStaffEmailForMarkAttendance($company->id, $email, $tcalender_id, $calendar_id);
+            })->filter()->toArray();
+
+            if (empty($jobs)) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'No valid rows found in Excel.']);
+            }
+
+            $batch = Bus::batch($jobs)->then(function (Batch $batch) use ($storedPath) {
+                Storage::delete($storedPath);
+            })->finally(function (Batch $batch) {
+                $key = "missing_emails_batch_" . $batch->id;
+                $missingEmails = Cache::get($key, []);
+
+                if (!empty($missingEmails)) {
+                    // Send email to admin
+                    // Mail::to('admin@example.com')->send(new \App\Mail\MissingStaffEmails($missingEmails));
+                    // Cache::forget($key); // Clean up
+                }
+            })->dispatch();
+
+            return  redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->with([
+                'success' => 'Operation is running in the background.',
+                'batchId' => $batch->id,
+                'progress' => $batch->progress(),
+                'status' => $batch->status,
+            ]);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
     public function deleteStaff(Request $request)
     {
 

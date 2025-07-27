@@ -47,7 +47,7 @@
                                                 </div>
                                                 <div class="form-row d-stage" >
                                                     <div class="form-group col-lg-12">
-                                                        <select class="js-example-basic-multiple" name="course_ids[]" multiple="multiple" required>
+                                                        <select class="js-example-basic-multiple select2" name="course_ids[]" multiple="multiple" required>
                                                             @foreach($courses as $cou)
                                                             <option value="{{ $cou->course_id }}">{{ $cou->course->name }}</option>
                                                             @endforeach

@@ -231,7 +231,7 @@
             buttonTitle: "Select"
         });
     </script> -->
-    
+
     <script>
         $('.inputdatepicker').Zebra_DatePicker({
             format: 'Y-m-d'
@@ -260,6 +260,8 @@
             fileChosen.textContent = this.files[0].name
         })
     </script>
+
+
     <script type="text/javascript">
         $(document).on('click', '.help .dropdown-menu', function(e) {
             e.stopPropagation();
@@ -439,41 +441,41 @@
             })
 
 
-           jQuery(document).ready(function() {
-            $('#toggle_fullscreen').on('click', function(e) {
-                console.log("Clicked toggle fullscreen");
-                e.preventDefault(); // Prevent default anchor click behavior
+            jQuery(document).ready(function() {
+                $('#toggle_fullscreen').on('click', function(e) {
+                    console.log("Clicked toggle fullscreen");
+                    e.preventDefault(); // Prevent default anchor click behavior
 
-                const element = document.getElementById('videoPlayer');
+                    const element = document.getElementById('videoPlayer');
 
-                if (
-                    document.fullscreenElement ||
-                    document.webkitFullscreenElement ||
-                    document.mozFullScreenElement ||
-                    document.msFullscreenElement
-                ) {
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.mozCancelFullScreen) {
-                        document.mozCancelFullScreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    } else if (document.msExitFullscreen) {
-                        document.msExitFullscreen();
+                    if (
+                        document.fullscreenElement ||
+                        document.webkitFullscreenElement ||
+                        document.mozFullScreenElement ||
+                        document.msFullscreenElement
+                    ) {
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        } else if (document.mozCancelFullScreen) {
+                            document.mozCancelFullScreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        } else if (document.msExitFullscreen) {
+                            document.msExitFullscreen();
+                        }
+                    } else {
+                        if (element.requestFullscreen) {
+                            element.requestFullscreen();
+                        } else if (element.mozRequestFullScreen) {
+                            element.mozRequestFullScreen();
+                        } else if (element.webkitRequestFullscreen) {
+                            element.webkitRequestFullscreen();
+                        } else if (element.msRequestFullscreen) {
+                            element.msRequestFullscreen();
+                        }
                     }
-                } else {
-                    if (element.requestFullscreen) {
-                        element.requestFullscreen();
-                    } else if (element.mozRequestFullScreen) {
-                        element.mozRequestFullScreen();
-                    } else if (element.webkitRequestFullscreen) {
-                        element.webkitRequestFullscreen();
-                    } else if (element.msRequestFullscreen) {
-                        element.msRequestFullscreen();
-                    }
-                }
-            });
-             })
+                });
+            })
 
             $('.inputdatepicker').datepick({
                 dateFormat: 'yyyy-mm-dd'
@@ -504,6 +506,7 @@
                 fileChosen.textContent = this.files[0].name
             })
         });
+
 
 
         $(document).ready(function() {
@@ -1023,6 +1026,74 @@
         });
     </script>
 
+    <script>
+        // datatable
+        function initServerSideTable(selector, ajaxUrl, columns) {
+            return $(selector).DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: ajaxUrl,
+                    data: function(d) {
+                        d.search = $('.searchitem').val();
+                    }
+                },
+                columns: columns,
+                initComplete: function() {
+                    this.api().columns('.select-filter').every(function() {
+                        var column = this;
+                        var colTitle = this.header().innerHTML
+                        column.data().unique().sort().each(function(d, j) {
+                            // select.append( '<option>'+d+'</option>' )
+                        });
+                    });
+                },
+                order: [], // default no ordering
+                lengthMenu: [5, 10, 25, 50, 100],
+                pageLength: 10,
+            });
+        }
+
+
+        $(document).ready(function() {
+            // fetch user
+            $(".select-search-staff-user").select2({
+                placeholder: 'Search users...',
+                minimumInputLength: 3,
+                ajax: {
+                    url: "{{ route('tenant.hr.staff.search') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function(params) {
+                        return {
+                            q: params.term
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data.map(function(user) {
+                                return {
+                                    id: user.id,
+                                    text: `${user.firstname} ${user.lastname} (${user.staffid})`
+                                };
+                            })
+                        };
+                    },
+                    cache: true
+                },
+                templateResult: function(user) {
+                    if (!user.id) return user.text; // For loading placeholder
+                    return `${user.text}`;
+                },
+                templateSelection: function(user) {
+                    return user.text || user.id;
+                }
+            });
+
+
+        });
+    </script>
+
     @if(isset($topic_page) && $topic_page == 'yes')
     <script>
         $(document).ready(function() {
@@ -1163,6 +1234,11 @@
     @if(isset($staff_page) && $staff_page == 'yes')
     <script>
         $(document).ready(function() {
+
+            const currentPath = window.location.pathname;
+
+            console.log(currentPath)
+
             var table = $('.staff_table').DataTable({
                 initComplete: function() {
                     this.api().columns('.select-filter').every(function() {
@@ -1464,6 +1540,7 @@
     </script>
     @endif
 
+
     @if(isset($add_resource) && $add_resource == 'yes')
     <script>
         $(document).ready(function() {
@@ -1526,7 +1603,7 @@
     </script>
     @endif
 
-     @if (Auth::check())
+    @if (Auth::check())
     <script>
         (function() {
             let timeout;
@@ -1657,6 +1734,7 @@
                 $('#submit').hide();
             });
         });
+
 
         $('.js-data-example-ajax').select2({
             ajax: {
@@ -1936,6 +2014,7 @@
                 templateSelection: formatRepoSelection
 
             })
+
             $('.select-cat').select2({
                 placeholder: "Select Categories",
                 dropdownParent: $("#create-webinar"),
@@ -2690,7 +2769,6 @@
     </script>
     @endif
 
-   
 
 
     <!-- 3. AddChat JS -->

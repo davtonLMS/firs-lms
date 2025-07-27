@@ -119,8 +119,8 @@
                                             @foreach($all_staffs as $staf)
                                                 <option value="{{ $staf->id }}">{{ $staf->firstname.' '.$staf->lastname }}</option>
                                             @endforeach
-{{--                                            <option value="2">Two</option>--}}
-{{--                                            <option value="3">Three</option>--}}
+                                            {{-- <option value="2">Two</option>--}}
+                                            {{--<option value="3">Three</option>--}}
                                         </select>
                                     </div>
                                     <div class="form-group col-lg-3">

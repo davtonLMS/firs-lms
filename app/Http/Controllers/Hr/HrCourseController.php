@@ -46,6 +46,13 @@ use App\Models\Subsidiary;
 use App\Models\UploadStaff;
 use App\Models\Videotype;
 use App\User;
+use App\Actions\CourseAssignment;
+use App\Jobs\AssignStaffToCourseViaEmailUpload;
+use Illuminate\Support\Facades\Storage;
+
+use Illuminate\Bus\Batch;
+use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Facades\Cache;
 
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -315,7 +322,7 @@ class HrCourseController extends Controller
     public function courseRequests(Request $request)
     {
         $this->data['pagename'] = 'requests';
-        
+
         try {
             $this->data['company'] = $company = $request->tenant;
 
@@ -405,11 +412,11 @@ class HrCourseController extends Controller
                             shell_exec("rm -rf $deleteFolderPath");
                         }
 
-                                              
+
                         //                        dd("check");
 
                         $zippath = $request->file('zipfile')->storeAs('', $slug . '.zip', 'scorm');
-                       
+
 
                         $zip = new ZipArchive;
                         $zip_file = public_path('scorm_zip') . DIRECTORY_SEPARATOR . $zippath;
@@ -2183,6 +2190,9 @@ class HrCourseController extends Controller
 
     public function assignStaffCourse(Request $request, $course_id)
     {
+
+        // dd($request->all());
+
         try {
             $this->data['company'] = $company = $request->tenant;
 
@@ -2197,9 +2207,7 @@ class HrCourseController extends Controller
                 return redirect('hr/courses')->with('error', 'Please set a duration for this course, before assigning');
             }
 
-            //check if user is assigned
             $userIds = $request->input('user_id');
-
             if (!is_array($userIds)) {
                 return back()->with('error', 'operation denied');
             }
@@ -2210,7 +2218,6 @@ class HrCourseController extends Controller
                 $reference = "cus" . $course_id . time();
                 $is_exist = Course_user::where('reference', $reference)->first();
             } while (!is_null($is_exist));
-
 
             foreach ($userIds as $user_id) {
 
@@ -2301,11 +2308,80 @@ class HrCourseController extends Controller
             $company_log->company_id = $company->id;
             $company_log->action = "Assigned course to multiple staffs";
             $company_log->save();
-            return back();
+
+            // return back();
 
 
             return back()->with('success', 'operation successful');
         } catch (\Exception $e) {
+            // dd($e->getMessage());
+            throw new PageException($e);
+        }
+    }
+
+    public function assignStaffCourseViaEmail(int $courseId, Request $request)
+    {
+
+        try {
+            $company = $request->tenant;
+
+            if (!$request->hasFile('excel') || !$request->file('excel')->isValid()) {
+                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'Invalid or missing Excel file.']);
+            }
+
+            // Store file
+            $file = $request->file('excel');
+            $filename = uniqid('excel_', true) . '.' . $file->getClientOriginalExtension();
+            $storedPath = $file->storeAs('temp_uploads', $filename);
+
+            if (!$storedPath) {
+                return back()->withErrors(['excel' => 'File upload failed.']);
+            }
+
+            $absolutePath = Storage::path($storedPath);
+            $rows = Excel::toArray(new ExcelImport(), $absolutePath);
+            $rows = $rows[0] ?? [];
+
+            if (empty($rows)) {
+                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'Excel file is empty or not readable.']);
+            }
+
+            // Remove header row
+            array_shift($rows);
+
+            // dd($rows);
+
+            $jobs = collect($rows)->map(function ($row, $index) use ($company, $courseId) {
+                // dd($courseId);
+
+                $email = trim($row[0]);
+                return new AssignStaffToCourseViaEmailUpload($company->id, $courseId, $email, $index + 1);
+            })->filter()->toArray();
+
+            if (empty($jobs)) {
+                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'No valid rows found in Excel.']);
+            }
+
+            $batch = Bus::batch($jobs)->then(function (Batch $batch) use ($storedPath) {
+                Storage::delete($storedPath);
+            })->finally(function (Batch $batch) {
+                $key = "missing_emails_batch_" . $batch->id;
+                $missingEmails = Cache::get($key, []);
+
+                if (!empty($missingEmails)) {
+                    // Send email to admin
+                    // Mail::to('admin@example.com')->send(new \App\Mail\MissingStaffEmails($missingEmails));
+                    // Cache::forget($key); // Clean up
+                }
+            })->allowFailures()->dispatch();
+
+            return  redirect("hr/course/staff/$courseId")->with([
+                'success' => 'Operation is running in the background.',
+                'batchId' => $batch->id,
+                'progress' => $batch->progress(),
+                'status' => $batch->status,
+            ]);
+        } catch (\Throwable $e) {
             throw new PageException($e);
         }
     }
@@ -2954,9 +3030,31 @@ class HrCourseController extends Controller
                 ->orderBy('id', 'desc')
                 ->get();
 
-            $this->data['learning_staffs'] = Learning_path_staff::where('learning_path_id', $learning_path_id)
-                ->with('user')
+            $query = Learning_path_staff::where('learning_path_id', $learning_path_id);
+
+            $search = $request->input('q');
+
+            if ($search) {
+                $query->whereHas('user', function ($q) use ($search, $company) {
+                    $q->where('company_id', $company->id)
+                        ->where('role_id', Role::getId('staff'))
+                        ->where(function ($q) use ($search) {
+                            $q->where('name', 'like', "%$search%")
+                                ->orWhere('email', 'like', "%$search%");
+                        });
+                });
+            } else {
+                // Filter by company and role even without search
+                $query->whereHas('user', function ($q) use ($company) {
+                    $q->where('company_id', $company->id)
+                        ->where('role_id', Role::getId('staff'));
+                });
+            }
+
+            $learning_staffs = $query->with(['user', 'user.department'])
                 ->paginate($this->page_count);
+
+            $this->data['learning_staffs'] = $learning_staffs;
 
             return view('hr.course.hr_learningpath_staff')->with($this->data);
         } catch (\Exception $e) {

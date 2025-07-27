@@ -32,6 +32,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::get('hr/dashboard',  [HrDashboardController::class, 'index'])->name('Dashboard');
     Route::any('hr/learninggroup',  [HrLearningGroupController::class, 'index'])->name('Learninggroup');
 
+    Route::get('hr/searchStaff', [HrStaffController::class, 'getStaff'])->name("staff.search");
     Route::any('hr/staff',  [HrStaffController::class, 'index'])->name('Staffs');
     Route::post('hr/staff/add', [HrStaffController::class, 'add'])->name('AddStaff')->middleware('check_subscription');
     Route::post('hr/staff/edit', [HrStaffController::class, 'editStaff'])->name('EditStaff');
@@ -88,6 +89,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::post('hr/approve-attendance',  [HrTrainingCalenderController::class, 'approveAttendance']);
     Route::post('hr/mark-attendance-tmc',  [HrTrainingCalenderController::class, 'Markattendance']);
     Route::post('hr/upload-training-calender',  [HrTrainingCalenderController::class, 'uploadCalender']);
+    Route::post('hr/upload-training-calender-staff',  [HrTrainingCalenderController::class, 'uploadFileForMaxStaffAssignment']);
     Route::post('hr/add-training-calender',  [HrTrainingCalenderController::class, 'addCalender']);
     Route::post('hr/edit-training',  [HrTrainingCalenderController::class, 'EditTraining']);
     Route::post('hr/add-staff-calender',  [HrTrainingCalenderController::class, 'addStaff']);
@@ -105,6 +107,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::any('hr/reassign/course_user/{id}',  [HrCourseController::class, 'reAssignStaffCourse']);
     Route::get('hr/unassign/course_user/{id}',  [HrCourseController::class, 'unAssignStaffCourse']);
     Route::post('hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
+    Route::post('hr/staff/course/assignviaemail/{id}',  [HrCourseController::class, 'assignStaffCourseViaEmail'])->name("hr.course.assign_staff_via_email");
 
 
     //PUSH MESSAGES
