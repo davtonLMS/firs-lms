@@ -1361,13 +1361,12 @@ class HrStaffController extends Controller
         $search = $request->get('q');
 
         $query = User::where("company_id", $company->id)
-            ->where(function ($q) use ($search) {
+            ->where(function ($q) {
                 $q->where("role_id", Role::getId('staff'))
                     ->orWhere("role_id", Role::getId('hr'));
-            })->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $search . "')")
-            ->orWhereRaw("CONCAT(firstname, ' ', lastname) LIKE ?", ["%{$search}%"]);
+            })->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $search . "')");
 
-        $users = $query->limit(20)->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
+        $users = $query->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
 
         return response()->json($users);
     }

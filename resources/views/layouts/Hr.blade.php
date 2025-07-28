@@ -1094,6 +1094,21 @@
         });
     </script>
 
+    @if (isset($batchId))
+    <script>
+        $(document).ready(function() {
+            $.ajax({
+                type: 'get',
+                url: "{{ route('tenant.hr.trackprogress',$batchId ) }}",
+                success: function(data) {
+                    console.log(data)
+                },
+                error: error
+            });
+        })
+    </script>
+    @endif
+
     @if(isset($topic_page) && $topic_page == 'yes')
     <script>
         $(document).ready(function() {

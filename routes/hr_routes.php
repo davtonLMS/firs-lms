@@ -17,6 +17,7 @@ use App\Http\Controllers\Hr\HrSubsidiaryController;
 use App\Http\Controllers\Hr\HrTrainingCalenderController;
 use App\Http\Controllers\Hr\HrWebinarController;
 use App\Http\Controllers\PaymentControllers;
+use App\Http\Controllers\TrackBatchableJobController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/',  [LoginController::class, 'login']);
@@ -96,7 +97,6 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::post('hr/delete-staff-calender',  [HrTrainingCalenderController::class, 'deleteStaff']);
     Route::post('hr/delete-training-calender',  [HrTrainingCalenderController::class, 'deleteTC']);
     Route::post('hr/edit-training-calender',  [HrTrainingCalenderController::class, 'EditCalender']);
-
 
     //assign courses
     Route::any('hr/assign/coursegroup/{id}',  [HrStaffController::class, 'assignCourseToGroup'])->middleware('check_subscription');
@@ -279,3 +279,5 @@ Route::any('hr/export/webinar',  [ExportController::class, 'hrWebinar']);
 Route::any('hr/export/reports/{id}',  [ExportController::class, 'hrReports']);
 Route::any('hr/export/masterreport/{id}',  [ExportController::class, 'hrMasterReports']);
 Route::any('hr/mail/loginreminder/{id}',  [ExportController::class, 'hrLoginReminder']);
+
+Route::get("hr/batch/{batchId}",[TrackBatchableJobController::class])->name("hr.trackprogress");
