@@ -1360,17 +1360,14 @@ class HrStaffController extends Controller
         $company = $request->tenant;
         $search = $request->get('q');
 
-        $users = User::where(["company_id" => $company->id, "role_id" => Role::getId('staff')])
-            ->orWhere("role_id", Role::getId('hr'))
-            ->where(function ($query) use ($search) {
-                $query->where('firstname', 'like', "%{$search}%")
-                    ->orWhere('lastname', 'like', "%{$search}%")
-                    ->orWhereRaw("CONCAT(firstname, ' ', lastname) LIKE ?", ["%{$search}%"])
-                    ->orWhere('staffid', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%");
-            })
-            ->orderBy('created_at', 'desc')
-            ->limit(20)->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
+        $query = User::where("company_id", $company->id)
+            ->where(function ($q) use ($search) {
+                $q->where("role_id", Role::getId('staff'))
+                    ->orWhere("role_id", Role::getId('hr'));
+            })->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $search . "')")
+            ->orWhereRaw("CONCAT(firstname, ' ', lastname) LIKE ?", ["%{$search}%"]);
+
+        $users = $query->limit(20)->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
 
         return response()->json($users);
     }

@@ -1059,7 +1059,7 @@
             // fetch user
             $(".select-search-staff-user").select2({
                 placeholder: 'Search users...',
-                minimumInputLength: 3,
+                minimumInputLength: 1,
                 ajax: {
                     url: "{{ route('tenant.hr.staff.search') }}",
                     dataType: 'json',
