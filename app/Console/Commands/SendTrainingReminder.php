@@ -42,7 +42,7 @@ class SendTrainingReminder extends Command
         //     ->whereTime('start_time', $oneHourFromNow)
         //     ->with(['trainingCalender', 'students'])
         //     ->get();
-
+  Log::info("Sending reminder function ran here for training at {$today} and time {$oneHourFromNow}");
         $TrainingCalenderStaff = TrainingCalenderStaff::whereHas('training', function ($query) use ($today, $oneHourFromNow) {
             $query->whereDate('start_date', $today)
             ->whereRaw("start_time = ?", [$oneHourFromNow]);
