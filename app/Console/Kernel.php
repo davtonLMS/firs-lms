@@ -31,7 +31,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('command:courseReminder')->daily();
         $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->daily();
-        $schedule->command('command:trainingreminder')->everyMinute();
+        $schedule->command('command:trainingreminder')->everyFiveMinutes();
         // $schedule->command('reminder:training')->hourly();
         // $schedule->job(new \App\Console\Commands\CourseReminder)->everyMinute();
         // $schedule->job(new \App\Console\Commands\CourseReminder)->dailyAt('08:00');
