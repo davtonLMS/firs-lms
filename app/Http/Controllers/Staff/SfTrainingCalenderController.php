@@ -155,14 +155,14 @@ class SfTrainingCalenderController extends Controller
                     ];
 
                     // Check for upcoming events
-                    if ($startDate->isBetween($currentDate, $currentDate->copy()->addDays(2))) {
+                    if ($startDateTime->greaterThanOrEqualTo($currentDate) && $startDateTime->lessThanOrEqualTo($currentDate->copy()->addDays(2))) {
                         $dayLabel = $startDate->isToday() ? 'Today' : ($startDate->isTomorrow() ? 'Tomorrow' : $startDate->format('l'));
 
                         $recentEvents[] = [
                             'title' => $trainingData->title,
                             'date' => $startDate->format('m/d/Y'),
                             'day' => $dayLabel,
-                            'time' => $startDateTime->format('g A') . ' - ' . $endDateTime->format('g A'),
+                            'time' => $startDateTime->format('g:i A') . ' - ' . $endDateTime->format('g:i A'),
                             'description' => $trainingData->description,
                             'type' => $trainingData->type,
                             'icon' => $icon,
@@ -174,6 +174,7 @@ class SfTrainingCalenderController extends Controller
 
                 $colorIndex++;
             }
+            // dd($recentEvents, $currentDate);
 
             // Sort recent events by day and date
             usort($recentEvents, function ($a, $b) {
@@ -184,7 +185,7 @@ class SfTrainingCalenderController extends Controller
 
             $this->data['events'] = $events;
             $this->data['recentEvents'] = $recentEvents;
-            // dd( count($this->data['events']), $this->data['events']); 
+            // dd( count($this->data['events']), $this->data['events']);  
             $this->data['today'] = $today = now()->startOfDay();
 
 

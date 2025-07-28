@@ -1360,6 +1360,7 @@ class HrStaffController extends Controller
         $company = $request->tenant;
         $search = $request->get('q');
 
+
         $users = User::where(["company_id" => $company->id, "role_id" => Role::getId('staff')])
             ->orWhere("role_id", Role::getId('hr'))
             ->where(function ($query) use ($search) {
@@ -1370,7 +1371,7 @@ class HrStaffController extends Controller
                     ->orWhere('email', 'like', "%{$search}%");
             })
             ->orderBy('created_at', 'desc')
-            ->limit(20)->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
+            ->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
 
         return response()->json($users);
     }

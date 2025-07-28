@@ -17,7 +17,7 @@ class SendTrainingReminder extends Command
      *
      * @var string
      */
-    protected $signature = 'reminder:training';
+    protected $signature = 'command:trainingreminder';
 
     /**
      * The console command description.
