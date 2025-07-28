@@ -34,22 +34,39 @@ class SendTrainingReminder extends Command
     public function handle()
     {
         // Adjust field names as needed
-        $now = Carbon::now();
-        $today = $now->toDateString();
-        $oneHourFromNow = $now->copy()->addHour()->format('H:i:s');
+        // $now = Carbon::now();
+        // $today = $now->toDateString();
+        // $oneHourFromNow = $now->copy()->addHour()->format('H:i:s');
 
-        // $trainings = Training::whereDate('start_date', $today)
-        //     ->whereTime('start_time', $oneHourFromNow)
-        //     ->with(['trainingCalender', 'students'])
+        // // $trainings = Training::whereDate('start_date', $today)
+        // //     ->whereTime('start_time', $oneHourFromNow)
+        // //     ->with(['trainingCalender', 'students'])
+        // //     ->get();
+        // //   Log::info("Sending reminder function ran here for training at {$today} and time {$oneHourFromNow}");
+        // $TrainingCalenderStaff = TrainingCalenderStaff::whereHas('training', function ($query) use ($today, $oneHourFromNow) {
+        //     $query->whereDate('start_date', $today)
+        //         ->whereRaw("start_time = ?", [$oneHourFromNow]);
+        // })
+        //     ->with(['users', 'training', 'trainingCalender']) // Eager-load user and training
         //     ->get();
-//   Log::info("Sending reminder function ran here for training at {$today} and time {$oneHourFromNow}");
-        $TrainingCalenderStaff = TrainingCalenderStaff::whereHas('training', function ($query) use ($today, $oneHourFromNow) {
-            $query->whereDate('start_date', $today)
-            ->whereRaw("start_time = ?", [$oneHourFromNow]);
 
+
+        $now = now();
+        $oneHourFromNow = $now->copy()->addHour();
+        $fromTime = $oneHourFromNow->copy()->subMinutes(5)->format('H:i:s');
+        $toTime = $oneHourFromNow->copy()->addMinutes(5)->format('H:i:s');
+
+        $today = $now->toDateString();
+
+        Log::info("Sending reminder between {$fromTime} and {$toTime} on {$today}");
+
+        $TrainingCalenderStaff = TrainingCalenderStaff::whereHas('training', function ($query) use ($today, $fromTime, $toTime) {
+            $query->whereDate('start_date', $today)
+                ->whereBetween('start_time', [$fromTime, $toTime]);
         })
-            ->with(['users', 'training', 'trainingCalender']) // Eager-load user and training
+            ->with(['users', 'training', 'trainingCalender'])
             ->get();
+
 
         foreach ($TrainingCalenderStaff as $student) {
             $training = $student->training;
