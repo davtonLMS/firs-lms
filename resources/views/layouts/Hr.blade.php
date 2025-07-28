@@ -1101,9 +1101,20 @@
                 type: 'get',
                 url: "{{ route('tenant.hr.trackprogress',$batchId ) }}",
                 success: function(data) {
-                    console.log(data)
+                    let status = "info";
+                    if (data?.status == 'completed') {
+                        status = data?.status;
+                    }
+
+                    // $.toast({
+                    //     text: ``,
+                    //     position: 'top-right',
+                    //     loaderBg: '#FFFFFF',
+                    //     showHideTransition: 'fade',
+                    // });
+
                 },
-                error: error
+                error: (error) => console.log(error)
             });
         })
     </script>

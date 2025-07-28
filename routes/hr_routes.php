@@ -280,4 +280,4 @@ Route::any('hr/export/reports/{id}',  [ExportController::class, 'hrReports']);
 Route::any('hr/export/masterreport/{id}',  [ExportController::class, 'hrMasterReports']);
 Route::any('hr/mail/loginreminder/{id}',  [ExportController::class, 'hrLoginReminder']);
 
-Route::get("hr/batch/{batchId}",[TrackBatchableJobController::class])->name("hr.trackprogress");
+Route::get("hr/batch/{batch_id}",TrackBatchableJobController::class)->name("hr.trackprogress");

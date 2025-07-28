@@ -156,7 +156,7 @@ class HrTrainingCalenderController extends Controller
             if (Cache::has("batchemailstatus")) {
                 $cacheBatchRaw = json_decode(Cache::get("batchemailstatus"), true);
                 $cacheBatch = collect($cacheBatchRaw)->sortByDesc('updated_at')->where("type", '=', 'trainingcalendar')->first(); 
-                
+   
                 $this->data['batchId'] = $cacheBatch['batchId'];
             }
 

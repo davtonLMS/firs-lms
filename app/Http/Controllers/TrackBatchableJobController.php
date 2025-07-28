@@ -12,14 +12,14 @@ class TrackBatchableJobController extends Controller
     {
         $batch = Bus::findBatch($batch_id);
 
-        if ($batch->failed()) {
-            return response()->json([
-                'status' => 'failed',
-                'error' => $batch->failedJob()->exception->getMessage(),
-            ], 500);
-        }
+        // if ($batch->failed()) {
+        //     return response()->json([
+        //         'status' => 'failed',
+        //         'error' => $batch->failedJob()->exception->getMessage(),
+        //     ], 500);
+        // }
 
-        if ($batch->progress() === 100) {
+        if ($batch->progress() == 100) {
             // Remove batch from cache
             $this->removeCache($batch->id);
 
@@ -28,6 +28,8 @@ class TrackBatchableJobController extends Controller
                 'progress' => $batch->progress(),
             ]);
         }
+
+        $this->update($batch_id, ['status' => $batch->status, 'progress' => $batch->progress()]);
 
         return response()->json([
             'status' => 'processing',
@@ -48,5 +50,21 @@ class TrackBatchableJobController extends Controller
         }
 
         return false;
+    }
+
+    protected function update($batchId, $data)
+    {
+        if (Cache::has("batchemailstatus")) {
+            $batchesRaw = json_decode(Cache::get("batchemailstatus"), true);
+
+            if (array_key_exists($batchId, $batchesRaw)) {
+               $cacheBatch = $batchesRaw[$batchId];
+                $batchesRaw[$batchId] = [...$cacheBatch, ...$data, "update_at"  => now()->toDateTimeString()];
+
+                // var_dump($batchesRaw[$batchId]);
+
+                 Cache::put("batchemailstatus", json_encode($batchesRaw));
+            }
+        }
     }
 }
