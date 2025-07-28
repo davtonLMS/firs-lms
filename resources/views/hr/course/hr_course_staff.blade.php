@@ -253,34 +253,28 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form action="{{ url('hr/staff/course/assignviaemail/'.$course_id) }}" method="post" enctype="multipart/form-data">
+                 <form action="{{ url('hr/staff/course/assignviaemail/'.$course_id) }}" method="post" enctype="multipart/form-data">
                     @csrf
                     <div class="text-center mt-3">
                         <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid">
                         <p class="font-13 text-dark mt-3">
-                            <a href="{{ asset('template/davton_assign_multiple_user_to_course_via_email_template.xlsx') }}" download="download" class="text-green">Download</a> and Upload edited xlsx file here to upload staffs
+                            <a href="{{ asset('template/davton_assign_multiple_user_to_course_via_email_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff
                         </p>
                     </div>
 
-                    <div class="custom-file my-2">
-                        <input type="file" name="excel" class="custom-file-input" id="customFile">
-                        <div class="dummy-label">
-
+                    <div class="form-group row mt-4">
+                        <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
+                            <label for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
+                                Browse File (XLSX Only)
+                            </label>
+                            <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
+                            <span id="xlsx-chosen">No file chosen</span>
                         </div>
-                        <label class="custom-file-label" for="customFile">Choose file</label>
                     </div>
 
-
-
                     <div class="row mt-5">
-                        {{-- <div class="col-lg-9 ml-auto mx-0">--}}
-                        {{-- <p class="font-13 mt-2">Download our xlsx document.--}}
-                        {{-- <a class="text-blue ml-3" href="{{ asset('template/davton_staff_onboard_template.xlsx') }}">Download</a>--}}
-                        {{-- </p>--}}
-                        {{-- </div>--}}
-
                         <div class="col-lg-3 ml-auto mx-0">
-                            <button type="submit" class="btn btn-success btn-block">Submit</button>
+                            <button class="btn btn-success btn-block">Submit</button>
                         </div>
                     </div>
                 </form>

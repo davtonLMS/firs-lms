@@ -153,6 +153,13 @@ class HrTrainingCalenderController extends Controller
             $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
                 ->orderBy('id', 'desc')->get();
 
+            if (Cache::has("batchemailstatus")) {
+                $cacheBatchRaw = json_decode(Cache::get("batchemailstatus"), true);
+                $cacheBatch = collect($cacheBatchRaw)->sortByDesc('updated_at')->where("type", '=', 'trainingcalendar')->first(); 
+   
+                $this->data['batchId'] = $cacheBatch['batchId'];
+            }
+
 
             return view('hr.calender.staff')->with($this->data);
         } catch (\Exception $e) {
@@ -757,9 +764,8 @@ class HrTrainingCalenderController extends Controller
                 return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'No valid rows found in Excel.']);
             }
 
-            $batch = Bus::batch($jobs)->then(function (Batch $batch) use ($storedPath) {
+            $batch = Bus::batch($jobs)->then(function (Batch $batch) {})->finally(function (Batch $batch)  use ($storedPath) {
                 Storage::delete($storedPath);
-            })->finally(function (Batch $batch) {
                 $key = "missing_emails_batch_" . $batch->id;
                 $missingEmails = Cache::get($key, []);
 
@@ -770,11 +776,21 @@ class HrTrainingCalenderController extends Controller
                 }
             })->dispatch();
 
-            return  redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->with([
-                'success' => 'Operation is running in the background.',
+
+            $batches = json_decode(Cache::get('batchemailstatus', '{}'), true);
+
+            $batches[$batch->id] = [
                 'batchId' => $batch->id,
                 'progress' => $batch->progress(),
                 'status' => $batch->status,
+                "type" => "trainingcalendar",
+                'update_at' => now()->toDateTimeString()
+            ];
+
+            Cache::put("batchemailstatus", json_encode($batches));
+
+            return  redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->with([
+                'success' => 'Operation is running in the background.'
             ]);
         } catch (\Exception $e) {
             throw new PageException($e);
