@@ -2894,6 +2894,8 @@ class HrCourseController extends Controller
                 ->has('user')
                 ->get();
 
+            // dd($staff);
+
             if (isset($_POST) && !empty($_POST)) {
 
                 $courses = $request->input('course_ids');
@@ -2934,9 +2936,9 @@ class HrCourseController extends Controller
                                 //send email
                                 $mail = new Mail;
                                 $mail->subject = 'Learning Path Course Assignment';
-                                $mail->to = $userStaff->email;
-                                $mail->company_id = $company->id;
-                                $mail->user_id = $userStaff->id;
+                                $mail->to = $userStaff->user->email;
+                                $mail->company_id = $company->company_id;
+                                $mail->user_id = $userStaff->user_id;
                                 $mail->email_notification_id = $email_notification_id;
                                 $user_name =  $userStaff->firstname . ' ' . $userStaff->lastname;
 
@@ -2992,7 +2994,7 @@ class HrCourseController extends Controller
     {
         try {
 
-            $this->data['company'] = $company = $request->tenant;
+            $this->data['company'] = $company = $request->tenant; 
 
             $this->data['title'] = 'Manage Learning Path Level Courses';
             $this->data['learning_path_level'] = Learning_path_level::find($learning_path_level_id);

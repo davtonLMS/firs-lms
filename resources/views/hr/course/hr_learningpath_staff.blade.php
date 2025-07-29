@@ -78,7 +78,7 @@
                                             <td class="">{{ $i }}</td>
                                             <td class="">{{ ($staff->user->firstname ?? '') . ' ' . ($staff->user->lastname ?? '') }}</td>
 
-                                            <td class="">{{ $staff->user->department->name  }}</td>
+                                            <td class="">{{ ($staff->user->department->name ?? '') }}</td>
                                             <td class="">{{ ($staff->user->email ?? '') }}</td>
                                             <td class="" style="min-width: 100px">
                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">

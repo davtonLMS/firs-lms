@@ -236,13 +236,22 @@ class SfCourseController extends Controller
 
             // dd($userId, $this->data['learning_path']);
 
+            // $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
+            //     ->orderBy('name', 'asc')
+            //     ->get();
+
+            // $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
+            //     ->orderBy('name', 'asc')
+            //     ->pluck('id');
+
             $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
-                ->orderBy('name', 'asc')
+                ->orderByRaw('CAST(name AS UNSIGNED) ASC')
                 ->get();
 
             $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
-                ->orderBy('name', 'asc')
+                ->orderByRaw('CAST(name AS UNSIGNED) ASC')
                 ->pluck('id');
+
 
             $this->data['compeleted_courses'] = Course_user::where('learning_path_id', $learning_path->id)
                 ->whereIn('learning_path_level_id', $plucklevels)  // Filter by the level IDs from the learning path
@@ -450,7 +459,7 @@ class SfCourseController extends Controller
 
 
 
-            return view('staff.course.take_course')->with($this->data); 
+            return view('staff.course.take_course')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
