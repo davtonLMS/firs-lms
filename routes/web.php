@@ -143,3 +143,6 @@ Addchat::routes();
 Route::get('invoice/view/{id}', [TransactionController::class,'invoiceView']);
 
 
+// Route::get('/phpinfo', function () {
+//     phpinfo();
+// });
