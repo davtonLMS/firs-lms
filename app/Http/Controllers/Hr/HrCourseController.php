@@ -1177,7 +1177,7 @@ class HrCourseController extends Controller
                 return redirect('hr/course/detail/' . $course_id);
             }
 
-            // dd($this->data['can_download']);
+            // dd($this->data['primary_content']);
 
             return view('hr.course.hrCoursePreview')->with($this->data);
         } catch (\Exception $e) {

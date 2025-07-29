@@ -58,7 +58,7 @@ class SendTrainingReminder extends Command
 
         $today = $now->toDateString();
 
-        Log::info("Sending reminder between {$fromTime} and {$toTime} on {$today}");
+        // Log::info("Sending reminder between {$fromTime} and {$toTime} on {$today}");
 
         $TrainingCalenderStaff = TrainingCalenderStaff::whereHas('training', function ($query) use ($today, $fromTime, $toTime) {
             $query->whereDate('start_date', $today)
