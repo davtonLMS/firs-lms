@@ -96,6 +96,7 @@
                         <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
+                                <th class="text-dark text-center">S/N</th>
                                 <th class="text-dark">Full Name</th>
                                 <th class="text-dark select-filter">Department</th>
                                 <th class="text-dark select-filter">Gender</th>
@@ -109,6 +110,7 @@
                             @for($i=0; $i<count($courseStaffs); $i++)
                                 <?php $item = $courseStaffs[$i]; ?>
                                 <tr>
+                                <td class="text-dark text-center"><input class="selectUserid" name="id" data-userid="{{ $item['id'] }}"  type="checkbox"/></td>
                                 <td class="text-dark text-center">{{ $item['i'] }}</td>
                                 <td class="text-dark">{{ $item['user_name'] }} {{ $item['staffid'] }}</td>
                                 <td class="text-dark">{{ $item['department'] }}</td>
