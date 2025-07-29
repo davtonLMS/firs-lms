@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="{{ asset('hr/css/dataTables.bootstrap4.min.css') }}">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.css">
+
 
     <link rel="stylesheet" href="{{ asset('hr/css/SETH_CUSTOM_STYLES.css') }}">
 
@@ -200,7 +202,7 @@
     {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
     <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
     <script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
 
     <script>
         if ($('#startDateTimePicker').length) {
@@ -941,7 +943,7 @@
             });
 
             console.log("got here");
-            
+
         });
     </script>
     <script type="text/javascript">
@@ -1430,6 +1432,7 @@
                 },
                 lengthMenu: [5, 10, 20, 50, 100, 200, 500],
             });
+
             $('.searchitem').on('keyup', function() {
                 table.column(1).search(this.value).draw();
                 $(this).parent().parent().parent().find('.export-table').show();
@@ -1437,6 +1440,141 @@
                     $(this).parent().parent().parent().find('.export-table').hide();
                 }
             });
+
+            // check/uncheck all boxes
+            $('#selectall').on('click', function() {
+                var checked = this.checked;
+                var selectedIds = [];
+
+                // Loop through all rows
+                table.rows().every(function() {
+                    var checkbox = $(this.node()).find('input.row-checkbox');
+
+                    // Set checkbox state
+                    checkbox.prop('checked', checked);
+
+                    // Collect user IDs if checked
+                    if (checked) {
+                        var userId = checkbox.data('userid');
+                        if (userId !== undefined) {
+                            selectedIds.push(userId);
+                        }
+                    }
+                });
+
+                // Update data-selectedids attribute
+                $('#selectall').attr('data-selectedids', JSON.stringify(selectedIds));
+
+                // Toggle visibility of #showaction
+                if (checked) {
+                    $('#showaction').removeClass('none');
+                } else {
+                    $('#showaction').addClass('none');
+                }
+            });
+
+
+            // check/uncheck individual boxe
+            $(document).on('change', '.row-checkbox', function() {
+                let selectedIds = [];
+
+                // Loop through all checked checkboxes
+                $('.row-checkbox:checked').each(function() {
+                    let userId = $(this).data('userid');
+                    if (userId !== undefined) {
+                        selectedIds.push(userId);
+                    }
+                });
+
+                // Update data-selectedids attribute on #selectall
+                $('#selectall').attr('data-selectedids', JSON.stringify(selectedIds));
+
+                // Toggle #showaction based on selection
+                if (selectedIds.length > 0) {
+                    $('#showaction').removeClass('none');
+                } else {
+                    $('#showaction').addClass('none');
+                }
+
+                // Update #selectall checkbox based on whether all checkboxes are selected
+                let total = $('.row-checkbox').length;
+                let checked = $('.row-checkbox:checked').length;
+                $('#selectall').prop('checked', total === checked);
+            });
+
+            function postRequest(path, data) {
+
+                $.ajaxSetup({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    }
+                });
+
+                $.ajax({
+                    url: `/hr/${path}/course_users`,
+                    method: 'post',
+                    data: {
+                        ids: data,
+                        courseId: "{{$course_id}}"
+                    },
+                    success: (data) => {
+                        console.log(data);
+
+                        $.toast({
+                            text: data?.message,
+                            icon: 'info',
+                            position: 'top-right',
+                            loaderBg: '#ffffff',
+                            hideAfter: 3000,
+                        });
+                        // window.location.reload();
+                    },
+                    error: () => {}
+                })
+            }
+
+            $("#showaction .unassign").on('click', function() {
+                var userIds = $('#selectall').attr('data-selectedids');
+                var action = $(this).attr('data-action');
+
+                // console.log(userIds, action);
+                postRequest(action, JSON.parse(userIds))
+
+
+            });
+
+            $("#showaction .reassign").on('click', function() {
+                var userIds = JSON.parse($('#selectall').attr('data-selectedids'));
+                var action = $(this).attr('data-action');
+
+                // console.log(userIds, action);
+
+                // Show the modal (replace #yourModalId with your actual modal ID)
+                var modal = $('#select-calendar');
+                modal.modal('show');
+
+                // let form = $()
+
+                // Remove any previous userIds inputs inside the modal (to avoid duplicates)
+                modal.find('#set-calendar-to-reassign input[name="userIds[]"]').remove();
+
+                // Add the hidden input with userIds
+                userIds.forEach(element => {
+
+                    $('<input>')
+                        .attr({
+                            type: 'hidden',
+                            name: 'ids[]',
+                            value: element,
+                            "data-ids": element
+                        })
+                        .appendTo(modal.find('#set-calendar-to-reassign'));
+                });
+            });
+
+
+
+
 
 
             // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
