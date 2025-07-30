@@ -95,6 +95,7 @@
                         <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         <thead class="border-top--0">
                             <tr>
+                                <th class="text-dark text-center"><input id="selectall" type="checkbox" /></th>
                                 <th class="text-dark text-center">#</th>
                                 <th class="text-dark">Full Name</th>
                                 <th class="text-dark select-filter">Department</th>
@@ -109,6 +110,7 @@
                             @for($i=0; $i<count($courseStaffs); $i++)
                                 <?php $item = $courseStaffs[$i]; ?>
                                 <tr>
+                                <td class="text-dark text-center"><input class="row-checkbox" name="id" data-incompleteid="{{$incomplete_status_id}}" data-statusid="{{$item['status_id']}}" data-userid="{{ $item['id'] }}" type="checkbox" /></td>
                                 <td class="text-dark text-center">{{ $item['i'] }}</td>
                                 <td class="text-dark">{{ $item['user_name'] }} {{ $item['staffid'] }}</td>
                                 <td class="text-dark">{{ $item['department'] }}</td>
@@ -147,12 +149,17 @@
                                     //                                        echo $fullLink;
                                     ?>
 
-                                    <a style="color: {{ $hexValue }}" {{ $styleColor }} href="{{ $url }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
+                                    <a style="color: {{ $hexValue }}" {{ $styleColor }} href="{{ $url }}" data-action-name="{{ $title }}" data-id="{{ $item['id'] }}" onclick="return confirm('Are you sure!')" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline">{{ $title }}</a>
                                 </td>
                                 </tr>
                                 @endfor
                         </tbody>
                     </table>
+
+                    <div class="inline-flex items-center none" id="showaction">
+                        <button class="btn btn-outline-warning btn-sm font-12 reassign" data-action="reassign">Re-assign</button>
+                        <button class="btn btn-outline-success btn-sm ml-1 font-12 unassign" data-action="unassign">Un-assign</button>
+                    </div>
                 </div>
                 @endif
             </div>
@@ -248,5 +255,54 @@
 </div>
 <!-- Assign Course to Staff Modal End -->
 
+
+<!-- select start and end date -->
+<div class="modal fade" id="select-calendar" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-center mx-auto">Select Calendar to Re-assign Course</h6>
+                <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                        <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
+                    </span> </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{url('/hr/reassign/course_users')}}" method="post" id="set-calendar-to-reassign">
+                    @csrf
+                    <div class="form-row">
+                        <div class="col-lg-12 my-2">
+                            <div class="px-3 py-2">
+                                <input type="hidden" name="userIds[]" class="none">
+                                <input type="hidden" name="courseId" value="{{$course_id}}" class="none">
+
+                                <div class="form-group row">
+                                    <div class="form-group col-lg-12">
+                                        <p class="weight-semi-bold">Start Date and Time</p>
+                                        <input name="start" type="datetime-local" id="startDateTimePicker" class="form-control datepicker" value="" data-zdp_readonly_element="false">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <div class="form-group col-lg-12">
+                                        <p class="weight-semi-bold">End Date and Time</p>
+                                        <input name="end" type="datetime-local" class="form-control datepicker" id="endDateTimePicker" value="" data-zdp_readonly_element="false">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row mt-1 text-center">
+                                <div class="form-group col-lg-8 mx-auto">
+                                    <div class="px-3 py-2">
+                                        <button type="submit" class="font-13 w-100 text-white btn btn-green px-5 md-btn-block my-2">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 @endsection

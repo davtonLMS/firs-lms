@@ -6,6 +6,7 @@ use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 use App\Import\ExcelImport;
 use App\Jobs\AssignCourseToAllStaff;
+use App\Jobs\InitReassignOrUnAssignCourseMaxUser;
 use App\Jobs\SendEmail;
 use App\Models\Category;
 use App\Models\Company;
@@ -53,6 +54,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Bus;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -692,7 +694,7 @@ class HrCourseController extends Controller
 
             $this->data['courseStaffs'] = $courseStaffs;
 
-            //            dd($courseStaffs);
+            //    dd($courseStaffs);
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
@@ -703,11 +705,11 @@ class HrCourseController extends Controller
             //            $this->data['course_id'] = $course_id;
             $this->data['completed_status_id'] = Status::getId('completed');
             $this->data['incomplete_status_id'] = Status::getId('uncompleted');
+
             //            $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
             //            $this->data['exportUrl'] = url('hr/export/course/staff/'.$course_id);
-
 
 
             return view('hr.course.hr_course_workflow_staffs')->with($this->data);
@@ -2025,6 +2027,7 @@ class HrCourseController extends Controller
 
     public function staff(Request $request, $course_id)
     {
+
         try {
             $this->data['company'] = $company = $request->tenant;
 
@@ -2121,10 +2124,10 @@ class HrCourseController extends Controller
             $this->data['course'] = Course::find($course_id);
             $this->data['course_staffs_page'] = 'yes';
             $this->data['today'] = date('Y-m-d');
-            $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id); 
+            $this->data['exportUrl'] = url('hr/export/course/staff/' . $course_id);
 
 
-
+            $this->data['pagetitle'] = "";
             return view('hr.course.hr_course_staff')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -3320,6 +3323,58 @@ class HrCourseController extends Controller
             return back();
         } catch (\Exception $e) {
             throw new PageException($e);
+        }
+    }
+
+    public function assignAndReassignMult(string $action, Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'ids' => 'required|array',
+            'ids.*' => 'string',
+            'start' => 'required_if:action,reassign|date|nullable',
+            'end' => 'required_if:action,reassign|date|nullable',
+            'courseId' => 'required|string',
+        ]);
+
+        if ($validator->fails()) {
+            $msg = $validator->messages()->first();
+            return $request->ajax()
+                ? response()->json(['message' => $msg], 422)
+                : redirect("hr/course/staff/{$request->courseId}")->with("error", $msg);
+        }
+
+        $validated = $validator->validated();
+
+        try {
+            $company = $request->tenant; // Consider explicitly typing this
+            $courseUserIds = $validated['ids'];
+            $data = [
+                'start' => $validated['start'] ?? null,
+                'end' => $validated['end'] ?? null,
+                'userIds' => $courseUserIds,
+                "courseId" => $validated['courseId']
+            ];
+
+            $courseUsers = Course_user::whereIn('id', $courseUserIds)->get();
+
+            if ($courseUsers->isEmpty()) {
+                return response()->json(['message' => "No course users found"], 404);
+            }
+
+            $hrName = Auth::user()?->fullname ?? 'HR';
+
+            $batch = Bus::batch([
+                new InitReassignOrUnAssignCourseMaxUser($company, $data, $action, $hrName)
+            ])->allowFailures()->dispatch();
+
+            $message = "Operation is running in background";
+
+            return $request->ajax()
+                ? response()->json(["message" => $message, 'data' => ["batchId" => $batch->id]], 202)
+                : redirect("hr/course/staff/{$request->courseId}")->with("success", $message);
+        } catch (\Throwable $e) {
+            report($e);
+            throw new PageException($e->getMessage(), 500);
         }
     }
 }

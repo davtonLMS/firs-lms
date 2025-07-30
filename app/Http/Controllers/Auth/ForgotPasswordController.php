@@ -25,7 +25,7 @@ class ForgotPasswordController extends Controller
     public function sendResetLinkEmail(Request $request)
     {
 
-      
+
         $this->validateEmail($request);
 
         // We will send the password reset link to this user. Once we have attempted
@@ -33,10 +33,10 @@ class ForgotPasswordController extends Controller
         // need to show to the user. Finally, we'll send out a proper response.
         $response = $this->broker()->sendResetLink($this->credentials($request));
 
-        session(['success'=>'An email has been sent to reset your password!']);
-            return $response == Password::RESET_LINK_SENT
-                ? $this->sendResetLinkResponse($request, $response)
-                : $this->sendResetLinkFailedResponse($request, $response);
+        session(['success' => 'An email has been sent to reset your password!']);
 
+        return $response == Password::RESET_LINK_SENT
+            ? $this->sendResetLinkResponse($request, $response)
+            : $this->sendResetLinkFailedResponse($request, $response);
     }
 }
