@@ -5,6 +5,7 @@ namespace App\Jobs;
 use App\Actions\CourseAssignment;
 use App\Exceptions\PageException;
 use App\Models\Company;
+use App\Models\Course;
 use App\Models\Course_user;
 use App\User;
 use Illuminate\Bus\Batchable;
@@ -21,7 +22,7 @@ class AssignStaffToCourseViaEmailUpload implements ShouldQueue
     use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     public function __construct(
-        public int $companyId,
+        public Company $company,
         public string $courseId,
         public string $email,
         public int $index
@@ -33,23 +34,22 @@ class AssignStaffToCourseViaEmailUpload implements ShouldQueue
             return;
         }
 
-        // Log::warning('email encountered', [
-        //     'email' => $this->email,
-        //     'course_id' => $this->courseId
-        // ]);
 
         try {
-            $company = Company::findOrFail($this->companyId);
+
+            Log::warning('email encountered', [
+                'email' => $this->email,
+                'course_id' => $this->courseId,
+                "company" => json_encode($this->company)
+            ]);
+
+            $company = $this->company;
             $user = User::where('email', $this->email)->first();
 
             if (!$user) {
-                Log::warning('Unregistered email encountered', [
-                    'email' => $this->email,
-                    'course_id' => $this->courseId,
-                    'company' => $company->name
-                ]);
-                $key = "missing_emails_batch_" . $this->batchId;
-                Cache::push($key, $this->email);
+                //send notification to admin about email not found
+                Log::error("email not found", ['email' => $this->email]);
+
                 return;
             }
 
@@ -57,10 +57,12 @@ class AssignStaffToCourseViaEmailUpload implements ShouldQueue
 
             $action = new CourseAssignment();
 
+            $course = Course::find($this->courseId);
+
             $action->execute(
                 $company,
-                $this->courseId,
-                $user->id,
+                $user,
+                $course,
                 $this->index,
                 $reference
             );
@@ -75,7 +77,7 @@ class AssignStaffToCourseViaEmailUpload implements ShouldQueue
                 'trace' => $th->getTraceAsString(),
             ]);
 
-            throw new PageException($th);
+            throw new PageException($th->getMessage());
         }
     }
 

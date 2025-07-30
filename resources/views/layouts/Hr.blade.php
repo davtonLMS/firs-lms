@@ -98,6 +98,10 @@
     @endif
 </head>
 
+@php
+    $value = Cache::get('your_cache_key');
+@endphp
+
 <body class="dashboard-body">
     <!-- 2. AddChat widget -->
     <div id="addchat_app" data-baseurl="<?= url('') ?>" data-csrfname="<?= 'X-CSRF-Token' ?>" data-csrftoken="<?= csrf_token() ?>"></div>
