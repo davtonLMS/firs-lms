@@ -3225,8 +3225,7 @@ class SfCourseController extends Controller
             $certPath = base_path('public/' . $certificate->path);
 
             if (!file_exists($certPath)) {
-
-                dd($certPath);
+                // dd($certPath);
                 GenerateCertificate::dispatch($certificate);
 
                 return response()->json([
