@@ -583,24 +583,26 @@
                     cancelButton: "btn btn-danger btn-sm",
                     title: "font-16"
                 },
-               
+
             });
 
-            initiateCountdown(seconds)
-            initiateDownload();
+            initiateCountdown(seconds, certLink)
+            initiateDownload(certLink);
         }
 
-        function initiateDownload() {
+        function initiateDownload(certlink) {
             const downloadBtn = document.getElementById('downloadNow');
+
+
             downloadBtn.addEventListener('click', () => {
-                window.open(certLink, '_blank');
+                window.open(certlink, '_blank');
                 Swal.close();
             });
         }
 
-        function initiateCountdown(seconds) {
+        function initiateCountdown(seconds, certlink) {
             const countdownEl = document.getElementById('countdown');
-
+            const downloadBtn = document.getElementById('downloadNow');
 
             const interval = setInterval(() => {
                 seconds--;
@@ -611,6 +613,8 @@
                     downloadBtn.disabled = false;
                     downloadBtn.textContent = 'Download';
                 }
+
+                downloadBtn.attr("data-downloadlink", certlink);
             }, 1000);
         }
     </script>
