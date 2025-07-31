@@ -493,7 +493,9 @@
 
     <!-- download certificate -->
     @if (isset($allowDownload))
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+
 
     <script>
         $(document).on('click', '.generateCert', function() {
@@ -571,36 +573,45 @@
             Swal.fire({
                 title: 'Regenerating Certificate...',
                 html: `
-            <p class="font-12">You can download your certificate in <strong><span id="countdown">${seconds}</span> seconds</strong>.</p>
-            <button id="downloadNow" class="btn btn-success btn-sm" style="display:inline-block;" disabled>Download</button>
-        `,
+                    <p class="font-12">You can download your certificate in <strong><span id="countdown">${seconds}</span> seconds</strong>.</p>
+                    <button id="downloadNow" class="btn btn-success btn-sm" style="display:inline-block;" disabled>Download</button>
+                `,
                 allowOutsideClick: false,
                 showConfirmButton: false,
                 showCancelButton: true,
                 customClass: {
-                    cancelButton: "btn btn-danger btn-sm"
+                    cancelButton: "btn btn-danger btn-sm",
+                    title: "font-16"
                 },
-                didOpen: () => {
-                    const countdownEl = document.getElementById('countdown');
-                    const downloadBtn = document.getElementById('downloadNow');
-
-                    const interval = setInterval(() => {
-                        seconds--;
-                        countdownEl.textContent = seconds;
-
-                        if (seconds <= 0) {
-                            clearInterval(interval);
-                            downloadBtn.disabled = false;
-                            downloadBtn.textContent = 'Download';
-                        }
-                    }, 1000);
-
-                    downloadBtn.addEventListener('click', () => {
-                        window.open(certLink, '_blank');
-                        Swal.close();
-                    });
-                }
+               
             });
+
+            initiateCountdown(seconds)
+            initiateDownload();
+        }
+
+        function initiateDownload() {
+            const downloadBtn = document.getElementById('downloadNow');
+            downloadBtn.addEventListener('click', () => {
+                window.open(certLink, '_blank');
+                Swal.close();
+            });
+        }
+
+        function initiateCountdown(seconds) {
+            const countdownEl = document.getElementById('countdown');
+
+
+            const interval = setInterval(() => {
+                seconds--;
+                countdownEl.textContent = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    downloadBtn.disabled = false;
+                    downloadBtn.textContent = 'Download';
+                }
+            }, 1000);
         }
     </script>
 
