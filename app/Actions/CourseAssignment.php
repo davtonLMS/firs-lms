@@ -3,6 +3,7 @@
 namespace App\Actions;
 
 use App\Jobs\SendEmail;
+use App\Models\Company;
 use App\Models\CompanyActivityLog;
 use App\Models\Course;
 use App\Models\Course_assignment_type;
@@ -21,14 +22,14 @@ use Illuminate\Support\Facades\Log;
 class CourseAssignment
 {
 
-    public function execute($company, $course_id, $user_id, $assignedCount, $reference)
+    public function execute(Company $company, User $user, Course $course, $assignedCount, $reference)
     {
 
-        Log::info("data", [$company, $course_id, $user_id, $assignedCount, $reference]);
+        Log::info("data", [$company->id, $course->id, $user->id, $assignedCount, $reference]);
 
 
         $courseDuration =  Course_duration::where('company_id', $company->id)
-            ->where('course_id', $course_id)
+            ->where('course_id', $course->id)
             ->orderBy('id', 'desc')
             ->first();
 
@@ -37,15 +38,13 @@ class CourseAssignment
         if (!$courseDuration) {
             Log::error("Course duration not found", [
                 'company_id' => $company->id,
-                'course_id' => $course_id,
+                'course_id' => $course->id,
             ]);
-            throw new \Exception("Course duration not found for course ID {$course_id}");
+            throw new \Exception("Course duration not found for course ID {$course->id}");
         }
 
-
-        $course = Course::find($course_id);
-        $is_exist = Course_user::where('user_id', $user_id)
-            ->where('course_id', $course_id)
+        $is_exist = Course_user::where('user_id', $user->id)
+            ->where('course_id', $course->id)
             ->where('company_id', $company->id)
             ->whereNull('visible')
             ->first();
@@ -53,8 +52,8 @@ class CourseAssignment
         // dd($is_exist);
         if (!is_object($is_exist)) {
 
-            $staff = User::find($user_id);
-            $course_user = $this->handleAssignment($company->id, $user_id, $course_id, $reference, $courseDuration->id, $staff->department_id);
+            $staff = $user;
+            $course_user = $this->handleAssignment($company->id, $user->id, $course->id, $reference, $courseDuration->id, $staff->department_id);
 
             $email_notification = Email_notification::getId('assign-course');
             $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
@@ -65,7 +64,6 @@ class CourseAssignment
             }
 
             if ($course_user) {
-
 
                 //send email
                 $mail = new Mail;
@@ -101,7 +99,7 @@ class CourseAssignment
             $course_assign = new CourseAssignHistory();
             $startDate = date('Y-m-d H:i:s', strtotime($courseDuration->start));
             $endDate = date('Y-m-d H:i:s', strtotime($courseDuration->end));
-            $course_assign->SaveAssignment($course_id, $company->id, $courseDuration->id, $assignedCount, $startDate, $endDate, 'staff', $reference);
+            $course_assign->SaveAssignment($course->id, $company->id, $courseDuration->id, $assignedCount, $startDate, $endDate, 'staff', $reference);
 
             //add to  company activity log
             $company_log = new CompanyActivityLog();

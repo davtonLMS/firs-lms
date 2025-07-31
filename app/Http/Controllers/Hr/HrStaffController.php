@@ -210,7 +210,7 @@ class HrStaffController extends Controller
 
         $plan = $subscription->plan;
         $maxStaff = (int) $plan->max_staff;
-
+        
         Log::info("Staff count: {$totalStaff}, Max allowed: {$maxStaff}");
 
         if ($maxStaff > 0 && $totalStaff >= $maxStaff) {

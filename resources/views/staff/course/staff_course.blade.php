@@ -58,7 +58,7 @@
                             <div class="">
                                 <div class="row mt-3 px-4">
                                     <div class="col-lg-12 mb-5">
-                                        @foreach($assigned_paths as $pat) 
+                                        @foreach($assigned_paths as $pat)
                                         @if(is_object($pat->learningPath))
                                         <?php
                                         $completion = is_null($pat->completion_percentage) ? 0 : $pat->completion_percentage;
@@ -76,14 +76,14 @@
 
                                                 <div class="col-lg-6">
                                                     <p class="mb-1">{{ $pat->learningPath->name }}</p>
-                                                   
-                                                       @if($pat->learningDuration)
-                                                            <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($pat->learningDuration->start)) }} - to {{ date('d M Y', strtotime($pat->learningDuration->end)) }}</p>
 
-                                                        @else
-                                                            <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
-                                                        @endif
-                                                    
+                                                    @if($pat->learningDuration)
+                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($pat->learningDuration->start)) }} - to {{ date('d M Y', strtotime($pat->learningDuration->end)) }}</p>
+
+                                                    @else
+                                                    <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                    @endif
+
                                                     <div class="mb-2 row ">
                                                         <div class="col-lg-4 pt-1">
                                                             <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
@@ -130,7 +130,7 @@
                                                     <p class="mb-1">{{ $ass->course->name }}</p>
                                                     <!-- <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($ass->created_at)) }}</p> -->
 
-                                                     @if(is_object($ass->duration))
+                                                    @if(is_object($ass->duration))
                                                     <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
                                                     @endif
 
@@ -148,11 +148,11 @@
                                                             <div class="progress">
                                                                 <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
                                                             </div>
-                                                        </div> 
+                                                        </div>
                                                         @else
                                                         <div class="col-lg-7 pt-1">
                                                             <div class="progress">
-                                                                {{-- <div class="bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Completed 
+                                                                {{-- <div class="bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Completed
                                                             </div>--}}
                                                         </div>
                                                     </div>
@@ -177,7 +177,7 @@
                                                 </div>
 
                                                 @if ($ass->duration && is_object($ass->duration))
-                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
+                                                <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
                                                 @endif
 
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
@@ -256,8 +256,8 @@
 
                                                 </div>
 
-                                                 @if ($sec->duration && is_object($sec->duration))
-                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($sec->duration->start)) }} - to {{ date('d M Y', strtotime($sec->duration->end)) }}</p>
+                                                @if ($sec->duration && is_object($sec->duration))
+                                                <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($sec->duration->start)) }} - to {{ date('d M Y', strtotime($sec->duration->end)) }}</p>
                                                 @endif
                                                 <p class="font-12">{{ $sec->course->synopsis }}</p>
                                             </div>
@@ -355,7 +355,7 @@
                                                     } else {
                                                         $ratingImg = '';
                                                     }
-                                                    ?> 
+                                                    ?>
                                                     @if($ratingImg != '')
                                                     <img src="{{ asset($ratingImg) }}" alt="rating" class="img-fluid mx-2" />
                                                     @endif
@@ -364,18 +364,18 @@
                                             </div>
 
                                             <div class="col-lg-3">
-                                            @php
-                                                
+                                                @php
+
                                                 $courseId = $comp->course->id;
                                                 $surveyTaken = in_array($courseId, $takensurvey);
-                                        
-                                            @endphp
+
+                                                @endphp
                                                 @if(!$surveyTaken)
-                                                    <div class="show_button mt-lg-4">
-                                                        <div class="mb-3">
-                                                            <a href="{{ url('sf/course/survey/'.$comp->id.'/'.$comp->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block">Take Survey </a>
-                                                        </div>
+                                                <div class="show_button mt-lg-4">
+                                                    <div class="mb-3">
+                                                        <a href="{{ url('sf/course/survey/'.$comp->id.'/'.$comp->course->slug) }}" class="btn btn-green font-12 width-150 md-btn-block">Take Survey </a>
                                                     </div>
+                                                </div>
                                                 @endif
                                                 <div class="show_button mt-lg-4">
                                                     <div class="mb-3">
@@ -384,7 +384,11 @@
                                                 </div>
                                                 <div class="show_button mt-lg-4">
                                                     <div class="mb-3">
-                                                        <a download="" href="{{ getCertLink($comp->id, $comp->created_at) }}" class="btn btn-green font-12 width-150 md-btn-block">Download Certificate</a>
+                                                        @php
+                                                        $allowDownload = true;
+                                                        @endphp
+                                                        <a href="javascript:(0)" data-downloadLink="{{ getCertLink($comp->id, $comp->created_at) }}" data-createAt="{{$comp->created_at}}" data-token="{{csrf_token()}}" data-course-user-id="{{$comp->id}}" data-course-slug="{{$comp->course->slug}}" class="generateCert btn btn-green font-12 width-150 md-btn-block">Download Certificate</a>
+                                                        <!-- <a download="" href="{{ getCertLink($comp->id, $comp->created_at) }}" class="btn btn-green font-12 width-150 md-btn-block">Download Certificate</a> -->
                                                     </div>
                                                 </div>
                                             </div>
@@ -398,7 +402,9 @@
                         </div>
                     </div>
 
-                    <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-uncompleted-tab">
+                    <
+
+                        <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-uncompleted-tab">
                         <div class="">
 
                             <div class="row mt-3 px-4">
@@ -453,13 +459,13 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
             </div>
-
-            </section>
         </div>
 
+        </section>
     </div>
+
+</div>
 </div>
 </div>
 

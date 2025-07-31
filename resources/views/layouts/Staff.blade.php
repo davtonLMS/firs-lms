@@ -7,6 +7,8 @@
     <!--       <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />-->
     <meta name="description" content="DavtonLearn">
     <meta name="author" content="">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>{{ $title ?? 'Davton LMS' }}</title>
     <link rel="shortcut icon" href="{{ asset('staff/img/favicon.png') }}">
 
@@ -220,6 +222,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"></script>
     <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
     <script>
         // Set up the worker path — required for PDF.js to work properly
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
@@ -488,6 +491,120 @@
         });
     </script>
 
+    <!-- download certificate -->
+    @if (isset($allowDownload))
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        $(document).on('click', '.generateCert', function() {
+            const $btn = $(this);
+            const courseUserId = $btn.data('course-user-id');
+            const slug = $btn.data('course-slug');
+            const certLink = $btn.data('downloadlink');
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    'Accept': 'application/json'
+                }
+            });
+
+            $.ajax({
+                url: `{{ route('tenant.staff.generateCert') }}`,
+                method: 'POST',
+                data: {
+                    course_user_id: courseUserId,
+                    slug
+                },
+                success: function(res) {
+                    if (res.type === 'exist') {
+                        Swal.fire({
+                            title: 'Certificate already exists',
+                            text: 'Would you like to regenerate or download the existing certificate?',
+                            icon: 'info',
+                            showCancelButton: true,
+                            confirmButtonText: 'Regenerate',
+                            cancelButtonText: 'Download',
+                            customClass: {
+                                cancelButton: "btn btn-success btn-sm",
+                                confirmButton: "btn btn-info btn-sm",
+                                title: "font-16",
+                                htmlContainer: "font-14"
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Trigger regenerate request
+                                $.ajax({
+                                    url: `{{ route('tenant.staff.generateCert') }}`,
+                                    method: 'POST',
+                                    data: {
+                                        course_user_id: courseUserId,
+                                        slug,
+                                        type: 'regenerate'
+                                    },
+                                    success: function(regRes) {
+                                        showCountdown(regRes?.url);
+                                    },
+                                    error: function() {
+                                        Swal.fire('Error', 'Could not regenerate certificate.', 'error');
+                                    }
+                                });
+                            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                                window.open(certLink, '_blank');
+                            }
+                        });
+                    } else {
+                        // Handle new certificate generation case here
+                        showCountdown(res.url);
+                    }
+                },
+                error: function() {
+                    Swal.fire('Error', 'Something went wrong.', 'error');
+                }
+            });
+        });
+
+        // Countdown modal (45–60s)
+        function showCountdown(certLink) {
+            let seconds = 90;
+
+            Swal.fire({
+                title: 'Regenerating Certificate...',
+                html: `
+            <p class="font-12">You can download your certificate in <strong><span id="countdown">${seconds}</span> seconds</strong>.</p>
+            <button id="downloadNow" class="btn btn-success btn-sm" style="display:inline-block;" disabled>Download</button>
+        `,
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                showCancelButton: true,
+                customClass: {
+                    cancelButton: "btn btn-danger btn-sm"
+                },
+                didOpen: () => {
+                    const countdownEl = document.getElementById('countdown');
+                    const downloadBtn = document.getElementById('downloadNow');
+
+                    const interval = setInterval(() => {
+                        seconds--;
+                        countdownEl.textContent = seconds;
+
+                        if (seconds <= 0) {
+                            clearInterval(interval);
+                            downloadBtn.disabled = false;
+                            downloadBtn.textContent = 'Download';
+                        }
+                    }, 1000);
+
+                    downloadBtn.addEventListener('click', () => {
+                        window.open(certLink, '_blank');
+                        Swal.close();
+                    });
+                }
+            });
+        }
+    </script>
+
+    @endif
 
 
     @if(isset($staff_course_page) && $staff_course_page == 'yes')
@@ -506,7 +623,7 @@
     </script>
     @endif
 
-    
+
 
 
     <!-- 3. AddChat JS -->

@@ -56,6 +56,8 @@ use Illuminate\Support\Facades\Validator;
 use Jenssegers\Agent\Agent;
 use PhpParser\Node\Expr\AssignOp\Mod;
 
+use Illuminate\Support\Facades\Storage;
+
 //use Validator;
 
 class SfCourseController extends Controller
@@ -3152,6 +3154,100 @@ class SfCourseController extends Controller
             return view('staff.course.course_detail')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
+        }
+    }
+
+    public function generateCompletedCoursePdfCertAsync(Request $request)
+    {
+        try {
+            if (!$request->ajax()) {
+                return response()->json(['message' => 'Invalid request'], 400);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'course_user_id' => 'required|numeric',
+                'slug' => 'required|string',
+                'type' => 'sometimes|string'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['message' => $validator->messages()->first()], 422);
+            }
+
+            $validated = $validator->validated();
+            $type = $validated['type'] ?? null;
+            $courseUserId = $validated['course_user_id'];
+
+            $completeStatusId = Status::getId('completed');
+
+
+            $courseUser = Course_user::where([
+                'id' => $courseUserId,
+                'user_id' => Auth::id(),
+                'status_id' => $completeStatusId,
+            ])->orderByDesc('id')
+                ->has('status')
+                ->first();
+
+            // return $courseUser->toArray();
+            if (!$courseUser) {
+                return response()->json([
+                    'message' => 'Record not found, kindly complete your course',
+                    'status' => 'error'
+                ], 404);
+            }
+
+            $certificate = Certificate_user::where([
+                'course_id' => $courseUser->course_id,
+                'user_id'   => Auth::id()
+            ])->orderByDesc('created_at')
+                ->first();
+
+                // return $certificate->toArray();
+
+            // If no certificate exists or forced regeneration
+            if (!$certificate || $type === 'regenerate') {
+                if ($certificate) {
+                    GenerateCertificate::dispatch($certificate);
+                } else {
+                    // Consider passing courseUser ID or object if needed in job
+                    // GenerateCertificate::dispatchNow($courseUser);
+                }
+
+                return response()->json([
+                    'message' => 'Certificate generation started',
+                    'status' => 'processing',
+                    'url' => getCertLink($courseUser->id, $courseUser->created_at)
+                ], 202);
+            }
+
+            // Validate file existence
+            $certPath = base_path('public/' . $certificate->path);
+
+            if (!file_exists($certPath)) {
+
+                dd($certPath);
+                GenerateCertificate::dispatch($certificate);
+
+                return response()->json([
+                    'message' => 'Certificate file not found, regenerating...',
+                    'status' => 'processing',
+                    'url' => getCertLink($courseUser->id, $courseUser->created_at)
+                ], 202);
+            }
+
+            // Certificate exists
+            return response()->json([
+                'status' => 'success',
+                'type' => 'exist',
+                'url' => getCertLink($courseUser->id, $courseUser->created_at)
+            ]);
+        } catch (\Throwable $th) {
+            report($th); // Optional: log exception
+            return response()->json([
+                'message' => 'An error occurred while generating certificate',
+                'status' => 'error'
+            ], 500);
         }
     }
 }

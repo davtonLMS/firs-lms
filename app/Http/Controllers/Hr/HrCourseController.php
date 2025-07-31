@@ -48,6 +48,8 @@ use App\Models\Videotype;
 use App\User;
 use App\Actions\CourseAssignment;
 use App\Jobs\AssignStaffToCourseViaEmailUpload;
+use App\Jobs\InitAssignMaxUserToCourse;
+
 use Illuminate\Support\Facades\Storage;
 
 use Illuminate\Bus\Batch;
@@ -2319,14 +2321,27 @@ class HrCourseController extends Controller
         }
     }
 
-    public function assignStaffCourseViaEmail(int $courseId, Request $request)
+    public function assignMaxStaffToCourseViaEmailAsync(int $courseId, Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            "excel" => 'required|mimes:xlsx,xls'
+        ]);
+
+        if ($validator->fails()) {
+            $message = $validator->messages()->first();
+            return redirect("hr/course/staff/$courseId")->with('error', $message);
+        }
 
         try {
             $company = $request->tenant;
 
-            if (!$request->hasFile('excel') || !$request->file('excel')->isValid()) {
-                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'Invalid or missing Excel file.']);
+            $course_duration = Course_duration::where('company_id', $company->id)
+                ->where('course_id', $courseId)
+                ->orderBy('id', 'desc')
+                ->first();
+
+            if (!$course_duration) {
+                return redirect("hr/course/staff/$courseId")->with('error', "Please set a duration for this course, before assigning");
             }
 
             // Store file
@@ -2339,6 +2354,8 @@ class HrCourseController extends Controller
             }
 
             $absolutePath = Storage::path($storedPath);
+
+
             $rows = Excel::toArray(new ExcelImport(), $absolutePath);
             $rows = $rows[0] ?? [];
 
@@ -2349,31 +2366,21 @@ class HrCourseController extends Controller
             // Remove header row
             array_shift($rows);
 
-            // dd($rows);
+            // $jobs = collect($rows)->map(function ($row, $index)  use ($company, $courseId) {
+            //     $email = trim($row[0]);
+            //     if (empty($email)) return null;
+            //     return new AssignStaffToCourseViaEmailUpload($company, $courseId, $email, $index + 1);
+            // })->filter()->toArray();
 
-            $jobs = collect($rows)->map(function ($row, $index) use ($company, $courseId) {
-                // dd($courseId);
+            // $batch = Bus::batch($jobs)->then(function (Batch $batch) {})
+            $batch = Bus::batch([
+                new InitAssignMaxUserToCourse($rows, $company, $courseId)
+            ])->then(function (Batch $batch) {})
+                ->finally(function (Batch $batch) use ($storedPath) {
+                    Storage::delete($storedPath);
+                })->allowFailures()->dispatch();
 
-                $email = trim($row[0]);
-                return new AssignStaffToCourseViaEmailUpload($company->id, $courseId, $email, $index + 1);
-            })->filter()->toArray();
 
-            if (empty($jobs)) {
-                return redirect("hr/course/staff/$courseId")->withErrors(['excel' => 'No valid rows found in Excel.']);
-            }
-
-            $batch = Bus::batch($jobs)->then(function (Batch $batch) use ($storedPath) {
-                Storage::delete($storedPath);
-            })->finally(function (Batch $batch) {
-                $key = "missing_emails_batch_" . $batch->id;
-                $missingEmails = Cache::get($key, []);
-
-                if (!empty($missingEmails)) {
-                    // Send email to admin
-                    // Mail::to('admin@example.com')->send(new \App\Mail\MissingStaffEmails($missingEmails));
-                    // Cache::forget($key); // Clean up
-                }
-            })->allowFailures()->dispatch();
 
             return  redirect("hr/course/staff/$courseId")->with([
                 'success' => 'Operation is running in the background.',
