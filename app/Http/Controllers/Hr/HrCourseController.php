@@ -2996,12 +2996,86 @@ class HrCourseController extends Controller
             throw new PageException($e);
         }
     }
+    public function addLearningPathLevels(Request $request)
+    {
+        try {
+
+            
+            $this->data['company'] = $company = $request->tenant;
+
+
+            $validator = Validator::make($request->all(), [
+                'learningpath_id' => 'required|integer|exists:learning_path,id',
+                'name' => 'required',
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",", $validator->messages()->all());
+                return back()->with('error', $error_msg);
+            }
+
+
+            // Get the last level number for the learning path
+            $lastLevel = Learning_path_level::where('learning_path_id', $request->learningpath_id)
+                ->orderByDesc('name')  // Assuming 'name' holds the numeric value of the level
+                ->first();
+
+            // dd($lastLevel);
+
+            $newLevelNumber = $lastLevel ? intval($lastLevel->name) + 1 : 1; // Start from 1 if no levels exist
+
+            // Create the new level
+            $newLevel = new Learning_path_level();
+            $newLevel->learning_path_id = $request->learningpath_id;
+            $newLevel->name = $newLevelNumber;
+            $newLevel->slug = $request->name;
+            $newLevel->save();
+
+            return back()->with('success', 'New level added successfully.');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+    public function editLearningPathLevelSlug(Request $request)
+    {
+        try {
+
+            
+            $this->data['company'] = $company = $request->tenant;
+
+            $validator = Validator::make($request->all(), [
+                'learningpathlevel_id' => 'required|integer|exists:learning_path_level,id',
+                'name' => 'required',
+            ]);
+
+            if ($validator->fails()) {
+                $error_msg = implode(",", $validator->messages()->all());
+                return back()->with('error', $error_msg);
+            }
+
+            // Get the learning path level
+            $level = Learning_path_level::find($request->learningpathlevel_id);
+            if (!$level) {
+                session(['error' => 'Learning path level not found!']);
+                return back();
+            }
+
+            // Update the slug
+            $level->slug = $request->name;
+            $level->save();
+
+            return back()->with('success', 'Learning path level name updated successfully.');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    
+    }
 
     public function learningPathCourses(Request $request, $learning_path_level_id)
     {
         try {
 
-            $this->data['company'] = $company = $request->tenant; 
+            $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Manage Learning Path Level Courses';
             $this->data['learning_path_level'] = Learning_path_level::find($learning_path_level_id);

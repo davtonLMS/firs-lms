@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Exceptions\PageException;
 use App\Models\Company;
 use App\Models\TrainingCalenderStaff;
 use App\User;
@@ -14,6 +15,9 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
+use App\Models\Training;
+use App\Models\Trainingcalender;
+use App\Models\Mail;
 
 class UploadStaffEmailForMarkAttendance implements ShouldQueue
 {
@@ -41,6 +45,8 @@ class UploadStaffEmailForMarkAttendance implements ShouldQueue
         $tcid = $this->tcid;
         $cid = $this->cid;
 
+        $training = Training::find($cid);
+        $trainingCalender = TrainingCalender::find($tcid);
         if ($this->batch()?->cancelled()) {
             return;
         }
@@ -68,9 +74,29 @@ class UploadStaffEmailForMarkAttendance implements ShouldQueue
                 $trainingStaff->user_id = $user->id;
                 $trainingStaff->training_id = $cid;
                 $trainingStaff->save();
+
+                if ($user && $training && $trainingCalender) {
+                    $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                    $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                    $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                    $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                    $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                    $mailer = new Mail();
+                    $mailer->subject = 'Training Enrollment Notification';
+                    $mailer->to = $user->email;
+                    $mailer->content = $emailContent;
+                    $mailer->company_id = $trainingCalender->company_id;
+                    $mailer->save();
+
+                    SendEmail::dispatch($mailer);
+                    Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                } else {
+                    Log::warning("Could not send enrollment email to user ID: {$user->id} – data missing");
+                }
             }
-        } catch (\Throwable $th) {
-            //throw $th;
+        } catch (\Exception $e) {
+            throw new PageException($e);
         }
     }
 }

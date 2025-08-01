@@ -243,7 +243,7 @@ class SfCourseController extends Controller
             //     ->get();
 
             // $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
-            //     ->orderBy('name', 'asc')
+            //     ->orderBy('name', 'asc') 
             //     ->pluck('id');
 
             $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)

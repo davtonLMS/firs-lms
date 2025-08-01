@@ -192,6 +192,8 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::any('hr/learningpath/uploadbatch/{id}', [HrCourseController::class, 'MultipleassignStaffToLearningPath']);
     Route::any('hr/learningpath/setup/{id}', [HrCourseController::class, 'setupLearningPath']);
     Route::any('hr/learningpath/levels/{id}',  [HrCourseController::class, 'learningPathLevels']);
+    Route::any('hr/learningpath/addlevel',  [HrCourseController::class, 'addLearningPathLevels']);
+    Route::any('hr/learningpath/editlevelslug',  [HrCourseController::class, 'editLearningPathLevelSlug']);
     Route::any('hr/learningpath/courses/{id}',  [HrCourseController::class, 'learningPathCourses']);
 
     //REPORTS

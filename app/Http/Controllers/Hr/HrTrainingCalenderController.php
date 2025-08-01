@@ -29,6 +29,10 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Bus\Batch;
 use Illuminate\Support\Facades\Bus;
 
+use Illuminate\Support\Facades\Log;
+use App\Models\Mail;
+use App\Jobs\SendEmail;
+
 class HrTrainingCalenderController extends Controller
 {
     protected $page_count = 30;
@@ -155,8 +159,8 @@ class HrTrainingCalenderController extends Controller
 
             if (Cache::has("batchemailstatus")) {
                 $cacheBatchRaw = json_decode(Cache::get("batchemailstatus"), true);
-                $cacheBatch = collect($cacheBatchRaw)->sortByDesc('updated_at')->where("type", '=', 'trainingcalendar')->first(); 
-   
+                $cacheBatch = collect($cacheBatchRaw)->sortByDesc('updated_at')->where("type", '=', 'trainingcalendar')->first();
+
                 $this->data['batchId'] = $cacheBatch['batchId'];
             }
 
@@ -536,7 +540,7 @@ class HrTrainingCalenderController extends Controller
             $training->start_time = $startDateTime->toTimeString(); // e.g., "00:33:00"
 
             $training->end_date = $endDateTime->toDateString(); // e.g., "2025-07-25"
-            $training->end_time = $endDateTime->toTimeString(); 
+            $training->end_time = $endDateTime->toTimeString();
 
             $training->instructor = $request->instructor;
             $training->extra_material_link = $request->material_link;
@@ -575,7 +579,7 @@ class HrTrainingCalenderController extends Controller
             $tc->start_time = $startDateTime->toTimeString(); // e.g., "00:33:00"
 
             $tc->end_date = $endDateTime->toDateString(); // e.g., "2025-07-25"
-            $tc->end_time = $endDateTime->toTimeString(); 
+            $tc->end_time = $endDateTime->toTimeString();
             $tc->type = $request->mode;
             if ($request->instructor) {
                 $tc->instructor = $request->instructor;
@@ -612,6 +616,10 @@ class HrTrainingCalenderController extends Controller
             $subsidiary = $request->subsidiary;
             $division = $request->division;
 
+            $training = Training::find($calendar_id);
+            $trainingCalender = TrainingCalender::find($tcalender_id);
+
+            // dd($training, $trainingCalender);
             if ($userIds) {
                 foreach ($userIds as $user_id) {
                     $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
@@ -628,6 +636,27 @@ class HrTrainingCalenderController extends Controller
                     $trainingStaff->user_id = $user_id;
                     $trainingStaff->training_id = $calendar_id;
                     $trainingStaff->save();
+
+                    $user = User::find($user_id);
+                    if ($user && $training && $trainingCalender) {
+                        $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                        $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                        $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                        $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                        $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                        $mailer = new Mail();
+                        $mailer->subject = 'Training Enrollment Notification';
+                        $mailer->to = $user->email;
+                        $mailer->content = $emailContent;
+                        $mailer->company_id = $trainingCalender->company_id;
+                        $mailer->save();
+
+                        SendEmail::dispatch($mailer);
+                        Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                    } else {
+                        Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                    }
                 }
             }
 
@@ -652,6 +681,27 @@ class HrTrainingCalenderController extends Controller
                         $trainingStaff->user_id = $user_id;
                         $trainingStaff->training_id = $calendar_id;
                         $trainingStaff->save();
+
+                        $user = User::find($user_id);
+                        if ($user && $training && $trainingCalender) {
+                            $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                            $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                            $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                            $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                            $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                            $mailer = new Mail();
+                            $mailer->subject = 'Training Enrollment Notification';
+                            $mailer->to = $user->email;
+                            $mailer->content = $emailContent;
+                            $mailer->company_id = $trainingCalender->company_id;
+                            $mailer->save();
+
+                            SendEmail::dispatch($mailer);
+                            Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                        } else {
+                            Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                        }
                     }
                 }
             }
@@ -676,6 +726,27 @@ class HrTrainingCalenderController extends Controller
                         $trainingStaff->user_id = $user_id;
                         $trainingStaff->training_id = $calendar_id;
                         $trainingStaff->save();
+
+                        $user = User::find($user_id);
+                        if ($user && $training && $trainingCalender) {
+                            $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                            $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                            $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                            $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                            $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                            $mailer = new Mail();
+                            $mailer->subject = 'Training Enrollment Notification';
+                            $mailer->to = $user->email;
+                            $mailer->content = $emailContent;
+                            $mailer->company_id = $trainingCalender->company_id;
+                            $mailer->save();
+
+                            SendEmail::dispatch($mailer);
+                            Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                        } else {
+                            Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                        }
                     }
                 }
             }
@@ -701,6 +772,26 @@ class HrTrainingCalenderController extends Controller
                         $trainingStaff->user_id = $user_id;
                         $trainingStaff->training_id = $calendar_id;
                         $trainingStaff->save();
+                        $user = User::find($user_id);
+                        if ($user && $training && $trainingCalender) {
+                            $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                            $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                            $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                            $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                            $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                            $mailer = new Mail();
+                            $mailer->subject = 'Training Enrollment Notification';
+                            $mailer->to = $user->email;
+                            $mailer->content = $emailContent;
+                            $mailer->company_id = $trainingCalender->company_id;
+                            $mailer->save();
+
+                            SendEmail::dispatch($mailer);
+                            Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                        } else {
+                            Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                        }
                     }
                 }
             }

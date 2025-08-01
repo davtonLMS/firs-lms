@@ -99,7 +99,7 @@
 </head>
 
 @php
-    $value = Cache::get('your_cache_key');
+$value = Cache::get('your_cache_key');
 @endphp
 
 <body class="dashboard-body">
@@ -434,7 +434,7 @@
 
             // document.getElementById('editresource-upload').addEventListener('change', function() {
             //     console.log("Her heheheh");
-            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen'; 
             //     document.getElementById('editresource-chosen').textContent = fileName;
 
             // });
@@ -730,6 +730,19 @@
                 $('#edit_id').val(id);
 
                 $('#edit-calender-modal').modal('show');
+            });
+
+            $('.EditLearningLevelBtn').click(function() {
+
+                $('#learningpathlevel_id').val('');
+                $('#learningpathlevel_name').val('');
+                var id = $(this).attr("data-id");
+                var slug = $(this).attr("data-slug");
+
+                $('#learningpathlevel_id').val(id);
+                $('#learningpathlevel_name').val(slug);
+
+                $('#path-Modal-EditLevelName').modal('show');
             });
 
             $('.DeleteStafftrain').click(function() {
