@@ -42,8 +42,8 @@
                                     <div class="col-lg-2 col-md-4 mb-2">
                                         <select name="score" class="custom-select select2 filter font-18 w-100" name="department_filter">
                                             <option value="">Score</option>
-                                            <option value="0">0</option>
-                                            <option value="1">1 - 49</option>
+                                            <option value="0">0 -49</option>
+                                            <!-- <option value="1">1 - 49</option> -->
                                             <option value="2">50 - 59</option>
                                             <option value="3">60 - 69</option>
                                             <option value="4">70 - 79</option>

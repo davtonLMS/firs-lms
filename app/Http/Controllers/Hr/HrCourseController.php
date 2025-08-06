@@ -2068,14 +2068,14 @@ class HrCourseController extends Controller
                 if (isset($_GET['score']) && !empty($_GET['score'])) {
                     $filterScore = $_GET['score'];
 
-                    if ($filterScore == 0) {
-                        if ($array['aggregate_score'] == 0) {
-                            array_push($courseStaffs, $array);
-                        }
-                    }
+                    // if ($filterScore == 0) {
+                    //     if ($array['aggregate_score'] == 0) {
+                    //         array_push($courseStaffs, $array);
+                    //     }
+                    // }
 
                     if ($filterScore == 1) {
-                        if ($array['aggregate_score'] >= 1 && $array['aggregate_score'] <= 49) {
+                        if ($array['aggregate_score'] >= 0 && $array['aggregate_score'] <= 49) {
                             array_push($courseStaffs, $array);
                         }
                     }
