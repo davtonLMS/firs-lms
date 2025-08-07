@@ -173,6 +173,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::any('hr/staff/course/{id}',  [HrCourseController::class, 'staffCourses']);
     Route::get('hr/course/approverequest/{id}',  [HrCourseController::class, 'approveStaffCourseRequest']);
     Route::get('hr/course/declinerequest/{id}',  [HrCourseController::class, 'declineStaffCourseRequest']);
+    Route::get('hr/learningpath/staff/courses/view/{slug}',  [HrCourseController::class, 'learningPathCoursesView']);
 
     Route::post('hr/assignstafftocourse',  [HrCourseController::class, 'assignStaffCourseRaw']);
     Route::post('hr/assignstafftogroup',  [HrStaffController::class, 'assignStaffGroupRaw']);

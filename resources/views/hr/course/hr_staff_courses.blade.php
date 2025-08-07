@@ -1,7 +1,7 @@
 @extends('layouts.Hr')
 @section('content')
 
-    <!-- Page Content  -->
+    <!-- Page Content  --> 
     <div id="content">
 
 
@@ -78,6 +78,64 @@
                                 <div class="">
                                     <div class="row mt-3 px-4">
                                         <div class="col-lg-12 mb-5">
+                                            @foreach($assigned_paths as $pat)
+                                                @if(is_object($pat->learningPath))
+                                                <?php
+                                                $completion = is_null($pat->completion_percentage) ? 0 : $pat->completion_percentage;
+                                                ?>
+                                                <div data-filter-item data-filter-name="project management">
+                                                    <div class="d-flex flex-column flex-lg-row border-bottom py-3 my-3 course_info">
+                                                        <div class="col-lg-3" data-toggle="modal" data-target="#rate_course">
+                                                            <div style="background-image: url({{ asset('images/LuRasqqzqkWMWnTfbyw6Rxcj3B2xWFjgVX6zbPPS.jpeg') }});
+                                                                            height: 150px;
+                                                                            width: 100%;
+                                                                            background-size: cover;
+                                                                            background-repeat: no-repeat">
+                                                            </div>
+                                                        </div>
+
+                                                        <div class="col-lg-6">
+                                                            <p class="mb-1">{{ $pat->learningPath->name }} </p>
+                                                                @if($pat->learningDuration)
+                                                                    <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($pat->learningDuration->start)) }} - to {{ date('d M Y', strtotime($pat->learningDuration->end)) }}</p>
+
+                                                                @else
+                                                                    <p class="text-muted small mb-1">Assigned {{ date('M Y', strtotime($pat->created_at)) }}</p>
+                                                                @endif
+                                                            
+                                                            <div class="mb-2 row ">
+                                                                <div class="col-lg-4 pt-1">
+                                                                    <button class="btn btn-primary weight-semi-bold font-11 py-0 weight-semi-bold rounded-0 btn-block" type="button">Learning Path </button>
+                                                                </div>
+
+                                                                <div class="col-lg-7 pt-1">
+                                                                    <div class="progress">
+                                                                        <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $completion }}%;" aria-valuenow="{{ $completion }}" aria-valuemin="0" aria-valuemax="100">{{ $completion }}% Completed</div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            @if($pat->learningDuration)
+                                                            <div style="display:inline-flex;gap:10px;">
+                                                                <span class="font-12 font-bold">Start date: {{date("Y-m-d", strtotime($pat->learningDuration->start));}}</span>
+                                                                <span class="font-12 font-bold">End date: {{date("Y-m-d", strtotime($pat->learningDuration->end));}}</span>
+                                                            </div>
+                                                            <!-- <p class="text-muted small mb-1">End Date {{ date('M Y', strtotime($pat->learningDuration->end)) }}</p> --> 
+                                                            @endif
+                                                        </div>
+
+                                                        <div class="col-lg-3">
+                                                            <div class="show_button mt-lg-4">
+                                                                <div class="mb-3">
+                                                                    <a href="{{ url('hr/learningpath/staff/courses/view/'.$pat->learningPath->slug) }}" class="btn btn-green font-12 width-150 md-btn-block" type="button">View Courses</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                                @endif
+                                            @endforeach
+
                                             @foreach($assigned_course as $ass)
                                                 @if(is_object($ass->course))
                                                     <div data-filter-item data-filter-name="project management">
@@ -105,7 +163,7 @@
                                                                 <div class="mb-2 row ">
                                                                     <div class="col-lg-7 pt-1">
                                                                         <div class="progress">
-                                                                            <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                            <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $progress_bar }}% Completed</div>
                                                                         </div>
                                                                     </div>
 

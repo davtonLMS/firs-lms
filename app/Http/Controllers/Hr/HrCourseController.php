@@ -200,8 +200,57 @@ class HrCourseController extends Controller
         }
     }
 
-    public function staffCourses(Request $request, $user_id)
+        public function learningPathCoursesView(Request $request, $slug)
     {
+        try {
+
+            $validator = Validator::make(['slug' => $slug], [
+                'slug' => 'required|exists:learning_path,slug',
+            ]);
+            if ($validator->fails()) {
+                return back()->with('error', implode(" | ", $validator->messages()->all()));
+            }
+            $completedStatusId = Status::getId('completed');
+            $userId = Auth::id();
+            $this->data['learning_path'] = $learning_path = Learning_path::where('slug', $slug)->first();
+
+            // dd($userId, $this->data['learning_path']);
+
+            $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
+                ->orderByRaw('CAST(name AS UNSIGNED) ASC')
+                ->get();
+
+            $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
+                ->orderBy('name', 'asc')
+                ->pluck('id');
+
+            $this->data['compeleted_courses'] = Course_user::where('learning_path_id', $learning_path->id)
+                ->whereIn('learning_path_level_id', $plucklevels)  // Filter by the level IDs from the learning path
+                ->where('status_id', $completedStatusId) // Assuming this is the status ID for completed courses
+                ->where('user_id', $userId)
+                ->pluck('course_id') // Assuming `course_id` is the field for the completed course ID
+                ->toArray();
+            // dd($this->data['compeleted_courses']);
+
+            $this->data['allowedStatusIDs'] = array();
+
+            $notStartedID = Status::getId(config('status.NotStarted'));
+            $inProgressID = Status::getId(config('status.InProgress'));
+
+            array_push($this->data['allowedStatusIDs'], $notStartedID);
+            array_push($this->data['allowedStatusIDs'], $inProgressID);
+
+            $this->data['company'] = $company = $request->tenant;
+
+            // dd("got here");
+            return view('hr.course.hr_staff_learningpath_courses')->with($this->data);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function staffCourses(Request $request, $user_id)
+    { 
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['staff'] = User::find($user_id);
@@ -214,22 +263,60 @@ class HrCourseController extends Controller
             $type_allstaff_id = Course_assignment_type::getId('all-staff');
             $type_staff_id = Course_assignment_type::getId('staff');
 
+
+                   $uncompletedID = Status::getId('uncompleted');
+            $completedID = Status::getId('completed');
+            $inProgressID = Status::getId('in-progress');
+            $requestedID = CourseMode::getId('requested');
+
+
+            // $this->data['requested_course'] = Course_request::where('user_id', $user_id)
+            //     ->where('company_id', $company->id)
+            //     ->whereNull('status_id')
+            //     ->get();
+
             $this->data['requested_course'] = Course_request::where('user_id', $user_id)
-                ->where('company_id', $company->id)
-                ->whereNull('status_id')
+            ->whereNull('status_id')
+            ->with('course')
+            ->orderBy('id', 'desc')
+            ->get();
+
+            $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
+                ->with('learningPath', 'learningDuration')
                 ->get();
 
-            $this->data['assigned_course'] = Course_user::where('user_id', $user_id)
+
+            // $this->data['assigned_course'] = Course_user::where('user_id', $user_id)
+            //     ->has('course')
+            //     ->has('duration')
+            //     ->has('user')
+            //     ->where('company_id', $company->id)
+            //     ->whereIn(
+            //         'course_assignment_type_id',
+            //         [$type_department_id, $type_group_id, $type_allstaff_id, $type_staff_id]
+            //     )
+            //     ->paginate($this->page_count);
+
+            
+            $this->data['assigned_course'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
                 ->has('course')
                 ->has('duration')
                 ->has('user')
-                ->where('company_id', $company->id)
+                ->where(function ($query) {
+                    $query->where('course_mode_id', NULL)
+                        ->orWhere('course_mode_id', '!=', CourseMode::getId('requested'));
+                })
                 ->whereIn(
                     'course_assignment_type_id',
                     [$type_department_id, $type_group_id, $type_allstaff_id, $type_staff_id]
                 )
+                ->where('status_id', '!=', $uncompletedID)
+                ->where('status_id', '!=', $completedID)
+                ->where('status_id', '!=', $inProgressID)
+                ->orderBy('id', 'desc')
+                ->whereNull('visible')
                 ->paginate($this->page_count);
-
+// dd($this->data['assigned_course']);s
 
             $this->data['selfenrolled_course'] = Course_user::where('user_id', $user_id)
                 ->where('company_id', $company->id)

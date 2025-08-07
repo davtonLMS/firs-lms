@@ -235,10 +235,10 @@ class SfCourseController extends Controller
 
             // dd($userId, $this->data['learning_path']);
 
-            $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
-                ->orderBy('name', 'asc')
+            $this->data['levels'] =Learning_path_level::where('learning_path_id', $learning_path->id)
+                ->orderByRaw('CAST(name AS UNSIGNED) ASC')
                 ->get();
-
+                
             $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
                 ->orderBy('name', 'asc')
                 ->pluck('id');

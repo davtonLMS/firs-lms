@@ -136,44 +136,38 @@
                                                     @endif
 
                                                     <?php
-                                                    $progress_bar = $ass->progress_bar;
-                                                    if (is_null($ass->progress_bar)) {
-                                                        $progress_bar = 0;
-                                                    }
+                                                        $progress_bar = $ass->progress_bar;
+                                                        if(is_null($ass->progress_bar))
+                                                        {
+                                                            $progress_bar = 0;
+                                                        }
                                                     ?>
                                                     <div class="mb-2 row ">
 
-                                                        @if($inprogress_status_id == $ass->status_id)
-                                                        <div class="col-lg-7 pt-1">
+                                                         <div class="col-lg-7 pt-1">
                                                             <div class="progress">
-                                                                <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $ass->progress_bar }}% Completed</div>
+                                                                <div class="progress-bar bg-warning text-dark" role="progressbar" style="width: {{ $progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{ $progress_bar }}% Completed</div>
                                                             </div>
                                                         </div>
-                                                        @else
-                                                        <div class="col-lg-7 pt-1">
-                                                            <div class="progress">
-                                                                {{-- <div class="bg-warning text-dark" role="progressbar" style="width: {{ $ass->progress_bar }}%;" aria-valuenow="{{ $progress_bar }}" aria-valuemin="0" aria-valuemax="100">&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Completed
-                                                            </div>--}}
-                                                        </div>
-                                                    </div>
-                                                    @endif
 
-                                                    <?php
-                                                    if (is_object($ass->duration)) {
-                                                        $courseStartDate = date("Y-m-d", strtotime($ass->duration->start));
-                                                        $courseEndDate = date("Y-m-d", strtotime($ass->duration->end));
-                                                        $duration = days_between($courseStartDate, $courseEndDate);
-                                                        $today = date('Y-m-d');
+                                                        <?php
+                                                            if(is_object($ass->duration))
+                                                            {
+                                                            $courseStartDate = date("Y-m-d", strtotime($ass->duration->start));
+                                                            $courseEndDate = date("Y-m-d", strtotime($ass->duration->end));
+                                                            $duration = days_between($courseStartDate, $courseEndDate);
+                                                            $today = date('Y-m-d');
 
-                                                        $days_between = days_between($courseStartDate, $today);
-                                                        if ($days_between > $duration) {
-                                                            $days_left = "0 day left";
-                                                        } else {
-                                                            $days_left = $duration - $days_between . " day(s) left";
-                                                        }
-                                                    ?>
-                                                        <span>{{ $days_left }}</span>
-                                                    <?php } ?>
+                                                            $days_between = days_between($courseStartDate, $today);
+                                                            if($days_between > $duration)
+                                                            {
+                                                                $days_left = "0 day left";
+                                                            } else {
+                                                                $days_left = $duration - $days_between." day(s) left";
+                                                            }
+                                                            ?>
+                                                            <span>{{ $days_left }}</span>
+                                                            <?php } ?>
                                                 </div>
                                                 @if ($ass->duration && is_object($ass->duration))
                                                 <div style="display:inline-flex;gap:10px;">

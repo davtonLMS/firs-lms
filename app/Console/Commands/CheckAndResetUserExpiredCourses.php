@@ -42,7 +42,7 @@ class CheckAndResetUserExpiredCourses extends Command
             $expiredDurations = Course_duration::where('end', "<", $now)->pluck("course_id");
 
             if (!$expiredDurations) {
-                $this->info("No expired courses found");
+                Log::info("No expired courses found");
                 return;
             }
 
