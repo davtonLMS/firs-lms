@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Course_duration;
 use App\Models\Course_user;
 use App\Models\Status;
 use Carbon\Carbon;
@@ -37,32 +38,27 @@ class CheckAndResetUserExpiredCourses extends Command
             $inprogresstatusId = Status::getId('in-progress');
             $uncompletestatusId = Status::getId('uncompleted');
 
-            // Log::info("checking course user of status != $status");
+            //   GEt course durations that have expired
+            $expiredDurations = Course_duration::where('end', "<", $now)->pluck("course_id");
 
-            Course_user::with('duration')
+            if (!$expiredDurations) {
+                $this->info("No expired courses found");
+                return;
+            }
+
+            Log::info("Expired courses found: ", json_encode($expiredDurations));
+
+            // update course_users where course has expired and status
+            $updated  = Course_user::whereIn("course_id", $expiredDurations)
                 ->where('status_id', $notstartedstatusId)
-                ->orWhere('status_id', $inprogresstatusId)
-                ->orWhere('status_id', Status::getId('not-started'))
-                ->chunk(100, function ($courseUsers) use ($now, $uncompletestatusId) {
-                    foreach ($courseUsers as $user) {
-                        // Log::debug("status before update: " . $user->status_id);
-                        $endDate = optional($user->duration)->end;
+                ->orWhere("status_id", $inprogresstatusId)
+                ->update([
+                    'status_id' => $uncompletestatusId,
+                    "passmark" => null,
+                    "score" => null
+                ]);
 
-                        // Log::debug("course duration endate: " . $user->duration->end);
-
-
-                        if ($endDate && $now->diffInDays($endDate, false) <= 0) {
-                            // $user->update(['status_id' => $status]);
-                            $user->status_id = $uncompletestatusId;
-                            $user->passmark = null;
-                            $user->score = null;
-                            $user->save();
-                            // Log::debug("status after update: {$user->status_id}");
-                        }
-                    }
-                });
-
-            $this->info('Expired course users have been marked as uncompleted.');
+            Log::info("Marked $updated course");
         } catch (\Throwable $th) {
             throw $th;
         }
