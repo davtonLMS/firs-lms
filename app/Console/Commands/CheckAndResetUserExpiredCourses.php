@@ -33,13 +33,16 @@ class CheckAndResetUserExpiredCourses extends Command
     {
         try {
             $now = Carbon::now();
-            $status = Status::getId('uncompleted');
+            $notstartedstatusId = Status::getId('not-started');
+            $inprogresstatusId = Status::getId('in-progress');
+            $uncompletestatusId = Status::getId('uncompleted');
 
-            Log::info("checking course user of status != $status");
+            // Log::info("checking course user of status != $status");
 
             Course_user::with('duration')
-                ->where('status_id', '!=', $status)
-                ->chunk(100, function ($courseUsers) use ($now, $status) {
+                ->where('status_id', $notstartedstatusId)
+                ->where('status_id', '!=', $inprogresstatusId)
+                ->chunk(100, function ($courseUsers) use ($now, $uncompletestatusId) {
                     foreach ($courseUsers as $user) {
                         // Log::debug("status before update: " . $user->status_id);
                         $endDate = optional($user->duration)->end;
@@ -49,7 +52,7 @@ class CheckAndResetUserExpiredCourses extends Command
 
                         if ($endDate && $now->diffInDays($endDate, false) <= 0) {
                             // $user->update(['status_id' => $status]);
-                            $user->status_id = $status;
+                            $user->status_id = $uncompletestatusId;
                             $user->passmark = null;
                             $user->score = null;
                             $user->save();
