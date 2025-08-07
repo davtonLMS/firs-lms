@@ -41,7 +41,8 @@ class CheckAndResetUserExpiredCourses extends Command
 
             Course_user::with('duration')
                 ->where('status_id', $notstartedstatusId)
-                ->where('status_id', '!=', $inprogresstatusId)
+                ->orWhere('status_id', $inprogresstatusId)
+                ->orWhere('status_id', Status::getId('not-started'))
                 ->chunk(100, function ($courseUsers) use ($now, $uncompletestatusId) {
                     foreach ($courseUsers as $user) {
                         // Log::debug("status before update: " . $user->status_id);
