@@ -102,7 +102,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])->group(func
     Route::get('hr/unassign/course_user/{id}',  [HrCourseController::class, 'unAssignStaffCourse']);
     Route::post('hr/staff/course/assign/{id}',  [HrCourseController::class, 'assignStaffCourse']);
 
-    Route::post('hr/{action}/course_users',  [HrCourseController::class, 'assignAndReassignMult']);
+    Route::post('hr/{action}/course_users',  [HrCourseController::class, 'assignAndReassignMult'])->name("hr.maxre-unassignment");
 
 
     //PUSH MESSAGES

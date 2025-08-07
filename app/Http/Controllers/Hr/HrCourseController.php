@@ -272,6 +272,8 @@ class HrCourseController extends Controller
 
     public function courseRequests(Request $request)
     {
+        $this->data['pagename'] = 'requests';
+        
         try {
             $this->data['company'] = $company = $request->tenant;
 
@@ -2068,14 +2070,14 @@ class HrCourseController extends Controller
                 if (isset($_GET['score']) && !empty($_GET['score'])) {
                     $filterScore = $_GET['score'];
 
-                    if ($filterScore == 0) {
-                        if ($array['aggregate_score'] == 0) {
-                            array_push($courseStaffs, $array);
-                        }
-                    }
+                    // if ($filterScore == 0) {
+                    //     if ($array['aggregate_score'] == 0) {
+                    //         array_push($courseStaffs, $array);
+                    //     }
+                    // }
 
                     if ($filterScore == 1) {
-                        if ($array['aggregate_score'] >= 1 && $array['aggregate_score'] <= 49) {
+                        if ($array['aggregate_score'] >= 0 && $array['aggregate_score'] <= 49) {
                             array_push($courseStaffs, $array);
                         }
                     }
@@ -2304,6 +2306,8 @@ class HrCourseController extends Controller
                 $oldCourseUser->course_mode_id = CourseMode::getId('assigned');
                 $oldCourseUser->course_duration_id = $courseDuration->id;
                 $oldCourseUser->course_assignment_type_id = Course_assignment_type::getId('staff');
+                $oldCourseUser->score = null;
+                $oldCourseUser->passmark = null;
                 $oldCourseUser->save();
 
                 // redoing this part to just update the old course user no need to create new one

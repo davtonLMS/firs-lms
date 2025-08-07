@@ -187,6 +187,7 @@ class SfCourseController extends Controller
 
     public function inprogress(Request $request)
     {
+        $this->data['pagename'] = 'inprogress';
         try {
 
             $user_id = Auth::id();
