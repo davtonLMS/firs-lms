@@ -31,6 +31,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('command:courseReminder')->daily();
         $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->daily();
+        $schedule->command('courses:check-expired')->daily();
     }
 
     /**
@@ -40,7 +41,7 @@ class Kernel extends ConsoleKernel
      */
     protected function commands()
     {
-        $this->load(__DIR__.'/Commands');
+        $this->load(__DIR__ . '/Commands');
 
         require base_path('routes/console.php');
     }
