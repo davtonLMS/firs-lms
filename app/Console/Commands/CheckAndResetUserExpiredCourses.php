@@ -41,17 +41,19 @@ class CheckAndResetUserExpiredCourses extends Command
                 ->where('status_id', '!=', $status)
                 ->chunk(100, function ($courseUsers) use ($now, $status) {
                     foreach ($courseUsers as $user) {
-                        Log::debug("status before update: " . $user->status_id);
+                        // Log::debug("status before update: " . $user->status_id);
                         $endDate = optional($user->duration)->end;
 
-                        Log::debug("course duration endate: " . $user->duration->end);
+                        // Log::debug("course duration endate: " . $user->duration->end);
 
 
                         if ($endDate && $now->diffInDays($endDate, false) <= 0) {
                             // $user->update(['status_id' => $status]);
                             $user->status_id = $status;
+                            $user->passmark = null;
+                            $user->score = null;
                             $user->save();
-                            Log::debug("status after update: {$user->status_id}");
+                            // Log::debug("status after update: {$user->status_id}");
                         }
                     }
                 });

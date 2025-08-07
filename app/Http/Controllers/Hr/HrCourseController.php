@@ -2305,6 +2305,7 @@ class HrCourseController extends Controller
                 $oldCourseUser->course_duration_id = $courseDuration->id;
                 $oldCourseUser->course_assignment_type_id = Course_assignment_type::getId('staff');
                 $oldCourseUser->score = null;
+                $oldCourseUser->passmark = null;
                 $oldCourseUser->save();
 
                 // redoing this part to just update the old course user no need to create new one
