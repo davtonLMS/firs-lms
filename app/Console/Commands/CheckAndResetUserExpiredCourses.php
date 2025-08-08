@@ -46,7 +46,7 @@ class CheckAndResetUserExpiredCourses extends Command
                 return;
             }
 
-            Log::info("Expired courses found: ", json_encode($expiredDurations));
+            // Log::info("Expired courses found: ", $expiredDurations->count());
 
             // update course_users where course has expired and status
             $updated  = Course_user::whereIn("course_id", $expiredDurations)
