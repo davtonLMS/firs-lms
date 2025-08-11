@@ -66,6 +66,7 @@ class ReassignCourseMaxUser implements ShouldQueue
             $this->courseUser->course_assignment_type_id = Course_assignment_type::getId('staff');
             $this->courseUser->score = null;
             $this->courseUser->passmark = null;
+            $this->courseUser->progress_bar = null;
             $this->courseUser->save();
 
             $course_assign = new CourseAssignHistory();
