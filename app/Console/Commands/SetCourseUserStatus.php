@@ -8,6 +8,7 @@ use App\Models\Learning_path_duration;
 use App\Models\Status;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Console\Command;
+use Carbon\Carbon;
 
 class SetCourseUserStatus extends Command
 {
@@ -43,6 +44,7 @@ class SetCourseUserStatus extends Command
     public function handle()
     {
         $today = date('Y-m-d');
+        $now = Carbon::now();
 
         $completeStatusID = Status::getId('completed');
         $incompleteStatusID = Status::getId('uncompleted');
@@ -91,27 +93,28 @@ class SetCourseUserStatus extends Command
                 //     }
                 // }
 
-                $courseEndDate = null;
+                $courseEndDateTime = null;
 
                 // ✅ If learning_path_id exists, check learning_path_durations table
                 if (!empty($item->learning_path_id)) {
                     $lpDuration = Learning_path_duration::where('learning_path_id', $item->learning_path_id)->first();
                     if ($lpDuration) {
-                        $courseEndDate = date("Y-m-d", strtotime($lpDuration->end));
+                        $courseEndDateTime = Carbon::parse($lpDuration->end);
                     }
                 }
                 // ✅ Else fallback to normal course duration
                 elseif (is_object($item->duration)) {
-                    $courseEndDate = date("Y-m-d", strtotime($item->duration->end));
+                    $courseEndDateTime = Carbon::parse($item->duration->end);
                 }
 
-                // ✅ Update status if end date exists and has passed
-                if ($courseEndDate && $courseEndDate < $today) {
+                Log::info("courseEndDateTime: {$courseEndDateTime}");
+
+                // ✅ Compare using full datetime
+                if ($courseEndDateTime && $courseEndDateTime->lt($now)) {
                     $item->status_id = $incompleteStatusID;
                     $item->save();
+                    Log::info("Updated Course User ID: {$item->id} to status ID: {$item->status_id}");
                 }
-
-                Log::info("Updated Course User ID: " . $item->id . " to status ID: " . $item->status_id);
             }
         }
     }
