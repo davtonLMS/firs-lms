@@ -381,12 +381,22 @@ class SfCourseController extends Controller
                 //this is the first time of taking course
                 //set progress bar to 25
                 if (is_object($course_user)) {
-                    //                    $course_user->progress_bar = 25;
+                    $course_user->progress_bar = 25;
                     $course_user->status_id = Status::getId('in-progress');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
                 }
+            } else {
+                // Subsequent views: add 5% but cap at 60%
+                $newProgress = $course_user->progress_bar + 5;
+                if ($newProgress > 60) {
+                    $newProgress = 60;
+                }
+                $course_user->progress_bar = $newProgress;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->save();
             }
+
 
             //check if course has any quiz
             //            $hasQuiz = Quiz::where('course_id',$course->id)->count();
@@ -656,7 +666,7 @@ class SfCourseController extends Controller
     {
         try {
 
-
+            
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
             $courseStatusID = Status::getId('completed');
@@ -683,7 +693,6 @@ class SfCourseController extends Controller
                 ->where('user_id', $user_id)
                 ->where('course_id', $learning_path_course->course_id)
                 ->first();
-
 
 
             if (!is_object($course_user)) {
@@ -827,8 +836,6 @@ class SfCourseController extends Controller
             }
 
 
-
-
             //get retake count
             if (!is_object($course)) {
                 return redirect("sf/course")->with('error', 'Course does not exist!');
@@ -868,6 +875,9 @@ class SfCourseController extends Controller
                 ->where('course_user_id', $course_user->id)
                 ->count();
 
+            // dd($view_count, $course_user->id, $course->id);
+
+
             if ($view_count == 0) {
                 //update course user
                 //this is the first time of taking course
@@ -876,7 +886,17 @@ class SfCourseController extends Controller
                 $course_user->status_id = Status::getId('in-progress');
                 $course_user->start_date = date('Y-m-d H:i:s');
                 $course_user->save();
+            } else {
+                // Subsequent views: add 5% but cap at 60%
+                $newProgress = $course_user->progress_bar + 5;
+                if ($newProgress > 60) {
+                    $newProgress = 60;
+                }
+                $course_user->progress_bar = $newProgress;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->save();
             }
+
 
 
             //get course modules
@@ -3203,7 +3223,7 @@ class SfCourseController extends Controller
             ])->orderByDesc('created_at')
                 ->first();
 
-                // return $certificate->toArray();
+            // return $certificate->toArray();
 
             // If no certificate exists or forced regeneration
             if (!$certificate || $type === 'regenerate') {
