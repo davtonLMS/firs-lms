@@ -84,15 +84,15 @@
                 <div class="card--dashboard mt-4 p-3">
                     <table id="staff" class="table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                        <div class="row text-center mb-3">
-                            <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
-                                <input type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
-                            </div>
+                        <div class="float-right mb-3" style="display:flex; align-items: center;">
+                            <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
+                                <input type="text" placeholder="Search Staff Name" class="searchitems font-13 form-border-default bg-trans px-2" style="height: 35px;" />
+                            <!-- </div> -->
+                            <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 export-table ml-3"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         </div>
 
-                        <hr>
+                        <!-- <hr> -->
 
-                        <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 mb-3 export-table"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center"><input id="selectall" type="checkbox" /></th>
@@ -112,7 +112,7 @@
                                 <tr>
                                 <td class="text-dark text-center"><input class="row-checkbox" name="id" data-incompleteid="{{$incomplete_status_id}}" data-statusid="{{$item['status_id']}}" data-userid="{{ $item['id'] }}" type="checkbox" /></td>
                                 <td class="text-dark text-center">{{ $item['i'] }}</td>
-                                <td class="text-dark">{{ $item['user_name'] }} {{ $item['staffid'] }}</td>
+                                <td class="text-dark" data-fullname="{{ $item['user_name'] }}">{{ $item['user_name'] }} {{ $item['staffid'] }}</td>
                                 <td class="text-dark">{{ $item['department'] }}</td>
                                 <td class="text-dark">{{ $item['gender'] }}</td>
                                 <td class="text-dark">{{ $item['aggregate_score'] }}</td>
