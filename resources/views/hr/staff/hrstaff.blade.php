@@ -106,8 +106,7 @@
 
                                         <div class="float-right mb-3" style="width: 40%;">
                                             <form action="" method="get">
-                                                <input name="s" type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px; width: 50%;display:inline;" />
-
+                                                <input name="s" type="text" placeholder="Search Staff Name" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px; width: 50%;display:inline;" />
                                             </form>
                                             <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary font-14 ml-3 export-table">
                                                 <i class="fa fa-file-code mr-1"></i> Export Table

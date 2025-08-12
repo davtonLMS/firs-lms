@@ -94,7 +94,7 @@
 
                         <div class="row text-center mb-3 float-right" style="width: 40%;">
                             <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
-                            <input type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;width:50%" />
+                            <input type="text" placeholder="Search Staff Name" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;width:50%" />
                             <!-- </div> -->
                             <a href="{{ $exportUrl }}" class="btn btn-primary  font-14 ml-3 export-table"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         </div>

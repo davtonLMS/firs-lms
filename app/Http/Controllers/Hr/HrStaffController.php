@@ -210,7 +210,7 @@ class HrStaffController extends Controller
 
         $plan = $subscription->plan;
         $maxStaff = (int) $plan->max_staff;
-        
+
         Log::info("Staff count: {$totalStaff}, Max allowed: {$maxStaff}");
 
         if ($maxStaff > 0 && $totalStaff >= $maxStaff) {
@@ -858,10 +858,21 @@ class HrStaffController extends Controller
             }
 
             $this->data['allstaff'] = User::where('company_id', $company->id)->get();
-            $this->data['staff'] = Group_staff::where('group_id', $group_id)
-                ->with('user')
-                ->orderBy('id', 'desc')
-                ->paginate($this->page_count);
+            // $this->data['staff'] = Group_staff::where('group_id', $group_id)
+            //     ->with('user')
+            //     ->orderBy('id', 'desc')
+            //     ->paginate($this->page_count);
+
+            $staffs = Group_staff::where('group_id', $group_id)->with('user');
+
+            if ($searchTerm = $request->get('s')) {
+                // $searchTerm = $_GET['s'];
+                $staffs->whereHas('user', function ($query) use ($searchTerm) {
+                    $query->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+                });
+            }
+
+            $this->data['staff'] = $staffs->orderBy('id', 'desc')->paginate($this->page_count);
 
             //add staff to group
             if (isset($_POST) && !empty($_POST)) {
