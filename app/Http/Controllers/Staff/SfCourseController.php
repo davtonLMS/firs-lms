@@ -3164,6 +3164,8 @@ class SfCourseController extends Controller
                 return response()->json(['message' => 'Invalid request'], 400);
             }
 
+            $company = $request->tenant;
+            
             $validator = Validator::make($request->all(), [
                 'course_user_id' => 'required|numeric',
                 'slug' => 'required|string',
@@ -3207,12 +3209,13 @@ class SfCourseController extends Controller
 
             // If no certificate exists or forced regeneration
             if (!$certificate || $type === 'regenerate') {
-                if ($certificate) {
-                    GenerateCertificate::dispatch($certificate);
-                } else {
-                    // Consider passing courseUser ID or object if needed in job
-                    // GenerateCertificate::dispatchNow($courseUser);
-                }
+                $this->generateCertificate($company, $courseUser);
+                // if ($certificate) {
+                //     GenerateCertificate::dispatch($certificate);
+                // } else {
+                //     // Consider passing courseUser ID or object if needed in job
+                //     // GenerateCertificate::dispatchNow($courseUser);
+                // }
 
                 return response()->json([
                     'message' => 'Certificate generation started',
