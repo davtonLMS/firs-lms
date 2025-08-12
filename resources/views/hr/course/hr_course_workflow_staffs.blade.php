@@ -86,7 +86,7 @@
 
                             <div class="row text-center mb-3">
                                 <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
-                                    <input type="text" placeholder="Search Staff Name" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
+                                    <input type="text" placeholder="Search Staff Name" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
                                 </div>
                             </div>
 

@@ -1186,24 +1186,47 @@
     </script>
     @endif
 
-    @if(isset($staff_page) && $staff_page == 'yes')
+    @if((isset($staff_page) && $staff_page == 'yes') || (isset($staff)))
     <script>
         $(document).ready(function() {
             var table = $('.staff_table').DataTable({
                 initComplete: function() {
-                    this.api().columns('.select-filter').every(function() {
+
+                    var api = this.api();
+
+                    api.columns('.select-filter').every(function() {
                         var column = this;
                         var colTitle = this.header().innerHTML
                         column.data().unique().sort().each(function(d, j) {
                             // select.append( '<option>'+d+'</option>' )
                         });
                     });
+
+                    api.settings()[0]._fullnameIndex = api.columns().header().toArray()
+                        .findIndex(function(th) {
+                            var headerText = $(th).text().trim().toLowerCase();
+                            return headerText.includes('name') || headerText.includes('username');
+                        });
+
                 },
                 lengthMenu: [5, 10, 20, 50, 100, 200, 500],
             });
 
-            $('.searchitem').on('keyup', function() {
-                table.column(1).search(this.value).draw();
+            $('.searchitems').on('keyup', function() {
+
+                var usernameColIndex = table.settings()[0]._fullnameIndex;
+
+                // console.log(usernameColIndex)
+
+                // table.column(2).search(this.value).draw();
+
+                if (usernameColIndex !== -1) {
+                    table.column(usernameColIndex).search(this.value).draw();
+                } else {
+                    // Fallback: global search if username column not found
+                    table.search(this.value).draw();
+                }
+
                 $('.export-table').show();
                 if ($(this).val() != '') {
                     $('.export-table').hide();
@@ -1400,6 +1423,8 @@
     </script>
     @endif
 
+
+
     @if(isset($course_staffs_page) && $course_staffs_page == 'yes')
     <script>
         $(document).ready(function() {
@@ -1426,15 +1451,35 @@
                         column.data().unique().sort().each(function(d, j) {
                             select.children().append('<option>' + d + '</option>')
                         });
+
                     });
+                    var api = this.api();
+
+                    api.settings()[0]._staffnameColIndex = api.columns().header().toArray()
+                        .findIndex(function(th) {
+                            var headerText = $(th).text().trim().toLowerCase();
+                            return headerText.includes('name') || headerText.includes('username');
+                        });
                     console.log("draw() callback; initializing Select2's.");
                     $('.fif').select2();
                 },
                 lengthMenu: [5, 10, 20, 50, 100, 200, 500],
             });
 
-            $('.searchitem').on('keyup', function() {
-                table.column(1).search(this.value).draw();
+
+
+            $('.searchitems').on('keyup', function() {
+                // table.column(2).search(this.value).draw();
+
+                var staffnameColIndex = table.settings()[0]._staffnameColIndex;
+
+                if (staffnameColIndex !== -1) {
+                    table.column(staffnameColIndex).search(this.value).draw();
+                } else {
+                    // Fallback: global search if username column not found
+                    table.search(this.value).draw();
+                }
+
                 $(this).parent().parent().parent().find('.export-table').show();
                 if ($(this).val() != '') {
                     $(this).parent().parent().parent().find('.export-table').hide();

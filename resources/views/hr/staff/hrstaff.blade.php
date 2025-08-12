@@ -33,7 +33,7 @@
                                     <div class="col-sm-12">
                                         <div class="row">
                                             <div class="col-lg-2 my-2">
-                                                <input type="text" id="searchbox" placeholder="Search Staff" class="form-control form-control-sm font-13 form-border-default bg-trans" />
+                                                <input type="text" id="searchbox" placeholder="Search Staff" class="searchitem form-control form-control-sm font-13 form-border-default bg-trans" />
                                             </div>
 
                                             <div class="col-lg-12">
@@ -94,19 +94,19 @@
                                 <div class="card--dashboard mt-4 p-3">
                                     <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
 
-                                        <div class="row text-center mb-3">
-                                            <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2">
-                                                <form action="" method="get">
-                                                    <input name="s" type="text" placeholder="Search Staff Name" class="searchitems form-control form-control-sm font-13 form-border-default bg-trans" style="height: 35px;" />
-                                                </form>
-                                            </div>
+                                        <div class="mb-3 float-right" style="display:flex; align-items: center;">
+                                            <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
+                                                <!-- <form action="" method="get"> -->
+                                                    <input name="s" type="text" placeholder="Search Staff Name" class="px-2 searchitems font-13 form-border-default bg-trans" style="height: 35px;" />
+                                                <!-- </form> -->
+                                            <!-- </div> -->
+                                            <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary font-14 ml-2 export-table">
+                                                <i class="fa fa-file-code mr-1"></i> Export Table
+                                            </a>
                                         </div>
+                                        
+                                        <!-- <hr> -->
 
-                                        <hr>
-
-                                        <a href="{{ url('hr/export/staff') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table">
-                                            <i class="fa fa-file-code mr-1"></i> Export Table
-                                        </a>
                                         <thead class="border-top--0">
                                             <tr>
                                                 <th class="text-dark text-center selectAll">
@@ -129,7 +129,7 @@
                                                     <input type="checkbox" id="select-tick">
                                                 </td>
                                                 <td class="text-dark">{{ $i }}</td>
-                                                <td class="text-dark">{{ $sta->firstname.' '.$sta->lastname }} {{ $sta->staffid }}</td>
+                                                <td class="text-dark" data-fullname="{{ $sta->firstname.' '.$sta->lastname }}">{{ $sta->firstname.' '.$sta->lastname }} {{ $sta->staffid }}</td>
                                                 <td class="text-dark">{{ $sta->email }}</td>
                                                 <td class="text-dark ">
                                                     @if(is_object($sta->gender))
@@ -669,9 +669,9 @@
 
                     </div>
                     <!-- <div class="row mt-5"> -->
-                        <div class="col-lg-4 ml-auto mx-0" id="submit">
+                    <div class="col-lg-4 ml-auto mx-0" id="submit">
                         <button type="submit" class="btn btn-success font-14 btn-block ml-auto">Save</button>
-                        </div>
+                    </div>
                     <!-- </div> -->
             </div>
 
