@@ -273,7 +273,7 @@ class HrCourseController extends Controller
     public function courseRequests(Request $request)
     {
         $this->data['pagename'] = 'requests';
-        
+
         try {
             $this->data['company'] = $company = $request->tenant;
 
@@ -2032,6 +2032,7 @@ class HrCourseController extends Controller
 
         try {
             $this->data['company'] = $company = $request->tenant;
+            $searchTerm = $request->get('s');
 
 
             $records = Course_user::where('course_id', $course_id)
@@ -2044,7 +2045,9 @@ class HrCourseController extends Controller
             }
 
 
-            $staffs = $records->has('user')->get();
+            $staffs = $records->with('user')->whereHas('user', function ($query) use ($searchTerm) {
+                if ($searchTerm) $query->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+            })->get();
 
 
             // dd($staffs);
@@ -2895,19 +2898,27 @@ class HrCourseController extends Controller
     public function learningPathStaff(Request $request, $learning_path_id)
     {
         try {
+            $searchTerm = $request->get('s');
 
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['title'] = 'Manage Learning Path Staffs';
             $this->data['learning_path_id'] = $learning_path_id;
 
+
+
             $this->data['staffs'] = User::where('role_id', Role::getId('staff'))
                 ->where('company_id', $company->id)
                 ->orderBy('id', 'desc')
                 ->get();
 
+
+
             $this->data['learning_staffs'] = Learning_path_staff::where('learning_path_id', $learning_path_id)
                 ->with('user')
+                ->whereHas('user', function ($query) use ($searchTerm) {
+                    if ($searchTerm) $query->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+                })
                 ->paginate($this->page_count);
 
             return view('hr.course.hr_learningpath_staff')->with($this->data);
