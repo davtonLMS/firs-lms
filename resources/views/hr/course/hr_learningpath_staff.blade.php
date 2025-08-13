@@ -62,6 +62,12 @@
 
                             <div class="card--dashboard mt-4 p-3">
                                 <table id="staff" class="staff_table data_table table-responsive-lg leaders dataTables_wrapper table table-striped" style="width:100%">
+                                    <div class="float-right mb-3" style="display:flex; align-items: center;">
+                                        <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
+                                        <form method="get">
+                                            <input type="text" name='s' placeholder="Search Staff Name" class="searchitems font-13 form-border-default bg-trans px-2" style="height: 35px;" />
+                                        </form>
+                                    </div>
                                     <thead class="border-top--0">
                                         <tr>
                                             <th class="text-dark text-center">#</th>

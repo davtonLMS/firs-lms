@@ -86,7 +86,9 @@
 
                         <div class="float-right mb-3" style="display:flex; align-items: center;">
                             <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
-                                <input type="text" placeholder="Search Staff Name" class="searchitems font-13 form-border-default bg-trans px-2" style="height: 35px;" />
+                                <form method="get">
+                                    <input type="text" name='s' placeholder="Search Staff Name" class="searchitems font-13 form-border-default bg-trans px-2" style="height: 35px;" />
+                                </form>
                             <!-- </div> -->
                             <a href="{{ $exportUrl }}" class="btn btn-primary float-right font-14 export-table ml-3"><i class="fa fa-file-code mr-1"></i> Export Table</a>
                         </div>
