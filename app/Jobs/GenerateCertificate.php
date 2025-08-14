@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\Certificate;
 use App\Models\Certificate_user;
 use App\Models\Mail;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
@@ -47,6 +48,13 @@ class GenerateCertificate implements ShouldQueue
         $user = $certUser->user;
         $course = $certUser->course;
         $company = $certUser->company;
+
+        //get certificate type
+        $certificate_type = Certificate::where('id', $company->certificate_id)->first();
+
+        if (!is_object($certificate_type)) {
+            $certificate_type = Certificate::where('slug', 'default')->first();
+        }
 
         if ($company->domain == 'dataleum') {
             exit();

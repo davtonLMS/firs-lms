@@ -1274,7 +1274,7 @@ $value = Cache::get('your_cache_key');
     </script>
     @endif
 
-    @if(isset($staff_page) && $staff_page == 'yes')
+    @if((isset($staff_page) && $staff_page == 'yes') || isset($staff))
     <script>
         $(document).ready(function() {
 
@@ -1284,19 +1284,39 @@ $value = Cache::get('your_cache_key');
 
             var table = $('.staff_table').DataTable({
                 initComplete: function() {
-                    this.api().columns('.select-filter').every(function() {
+
+                    var api = this.api();
+
+                    api.columns('.select-filter').every(function() {
                         var column = this;
                         var colTitle = this.header().innerHTML
                         column.data().unique().sort().each(function(d, j) {
                             // select.append( '<option>'+d+'</option>' )
                         });
                     });
+
+                    api.settings()[0]._staffnameColIndex = api.columns().header().toArray()
+                        .findIndex(function(th) {
+                            var headerText = $(th).text().trim().toLowerCase();
+                            return headerText.includes('name') || headerText.includes('username');
+                        });
                 },
                 lengthMenu: [5, 10, 20, 50, 100, 200, 500],
             });
 
-            $('.searchitem').on('keyup', function() {
-                table.column(1).search(this.value).draw();
+            $('.searchitems').on('keyup', function() {
+                let staffnameColIndex = table.settings()[0]._staffnameColIndex;
+                // table.column(1).search(this.value).draw();
+
+                // console.log("staffnameColIndex", staffnameColIndex, "search value", this.value);
+
+                if (staffnameColIndex !== -1) {
+                    table.column(staffnameColIndex).search(this.value).draw();
+                } else {
+                    // Fallback: global search if username column not found
+                    table.search(this.value).draw();
+                }
+
                 $('.export-table').show();
                 if ($(this).val() != '') {
                     $('.export-table').hide();
@@ -1492,7 +1512,9 @@ $value = Cache::get('your_cache_key');
             var table = $('#staff').DataTable({
 
                 initComplete: function() {
-                    this.api().columns('.select-filter').every(function() {
+                    let api = this.api();
+
+                    api.columns('.select-filter').every(function() {
                         var column = this;
                         var colTitle = this.header().innerHTML
                         // var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
@@ -1513,13 +1535,29 @@ $value = Cache::get('your_cache_key');
                             select.children().append('<option>' + d + '</option>')
                         });
                     });
+
+                    api.settings()[0]._staffnameColIndex = api.columns().header().toArray()
+                        .findIndex(function(th) {
+                            var headerText = $(th).text().trim().toLowerCase();
+                            return headerText.includes('name') || headerText.includes('username');
+                        });
                     console.log("draw() callback; initializing Select2's.");
                     $('.fif').select2();
                 },
                 lengthMenu: [5, 10, 20, 50, 100, 200, 500],
             });
-            $('.searchitem').on('keyup', function() {
-                table.column(1).search(this.value).draw();
+            $('.searchitems').on('keyup', function() {
+                // table.column(1).search(this.value).draw();
+
+                const staffnameColIndex = table.settings()[0]._staffnameColIndex;
+
+                if (staffnameColIndex !== -1) {
+                    table.column(staffnameColIndex).search(this.value).draw();
+                } else {
+                    // Fallback: global search if username column not found
+                    table.search(this.value).draw();
+                }
+
                 $(this).parent().parent().parent().find('.export-table').show();
                 if ($(this).val() != '') {
                     $(this).parent().parent().parent().find('.export-table').hide();
