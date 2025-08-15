@@ -90,9 +90,9 @@
 
                         <div class="mb-3 float-right" style="display:flex; align-items: center;">
                             <!-- <div class="col-lg-3 col-md-4 col-sm-6 mx-auto mb-2"> -->
-                            <!-- <form action="" method="get"> -->
-                            <input name="s" type="text" placeholder="Search Staff Name" class="px-2 searchitems font-13 form-border-default bg-trans" style="height: 35px;" />
-                            <!-- </form> -->
+                            <form action="" method="get">
+                                <input name="s" type="text" placeholder="Search Staff Name" class="px-2 searchitems font-13 form-border-default bg-trans" style="height: 35px;" />
+                            </form>
                             <!-- </div> -->
                             <a href="{{ url('hr/export/groupstaff/'.$group_id) }}" onclick="return confirm('Are you sure?')" class="btn btn-primary font-14 ml-2 export-table">
                                 <i class="fa fa-file-code mr-1"></i> Export Table

@@ -412,6 +412,7 @@ class HrStaffController extends Controller
 
             if ($request->input('type') == "delete") {
                 DB::table('users')->whereIn('id', $request->input('uid'))->delete();
+                DB::table('group_staff')->whereIn('user_id', $request->input('uid'))->delete();
             }
             return response()->json(['status' => true], 200);
         } catch (\Exception $e) {
@@ -589,13 +590,11 @@ class HrStaffController extends Controller
                                         }
                                         $mail->content = $msg;
                                         $mail->save();
-                                        
+
                                         $this->sendMailWebhook($mail);
                                         // SendEmail::dispatch($mail)->delay(now()->addSeconds( $index * 60));
 
                                         $m++;
-
-                                        
                                     }
                                 }
                             }
@@ -613,12 +612,12 @@ class HrStaffController extends Controller
 
     public function sendMailWebhook($mail)
     {
-            $payload = [
-                'subject'     => $mail->subject,
-                'to'          => $mail->to,
-                'company_id'  => $mail->company_id,
-                'content'     => $mail->content,
-            ];
+        $payload = [
+            'subject'     => $mail->subject,
+            'to'          => $mail->to,
+            'company_id'  => $mail->company_id,
+            'content'     => $mail->content,
+        ];
 
         // $response = Http::post('https://test.davtonlms.com/api/firsmailwebhook', $payload);
         $response = Http::withOptions(['verify' => false])
@@ -632,7 +631,7 @@ class HrStaffController extends Controller
             ]);
             return true;
         } else {
-              Log::info('Failed to send mail webhook', ['response' => $response->body()]);
+            Log::info('Failed to send mail webhook', ['response' => $response->body()]);
             // Log error or throw exception
             logger()->error('Failed to send mail webhook', ['response' => $response->body()]);
             return false;
@@ -1048,6 +1047,7 @@ class HrStaffController extends Controller
     public function groupStaff(Request $request, $group_id)
     {
         try {
+
             $this->data['company'] = $company = $request->tenant;
 
             $this->data['group_id'] = $group_id;
@@ -1058,9 +1058,16 @@ class HrStaffController extends Controller
 
             $this->data['allstaff'] = User::where('company_id', $company->id)->where('role_id', Role::getId('staff'))->select('firstname', 'lastname', 'staffid', 'id')->limit(30)->get();
 
-            $this->data['staff'] = Group_staff::where('group_id', $group_id)
-                ->with('user')
-                ->orderBy('id', 'desc')
+            $staffs = Group_staff::where('group_id', $group_id)
+                ->with('user');
+
+            if ($search = $request->get('s')) {
+                $staffs->whereHas('user', function ($query) use ($search) {
+                    $query->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $search . "')");
+                });
+            }
+
+            $this->data['staff'] = $staffs->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
             //add staff to group
