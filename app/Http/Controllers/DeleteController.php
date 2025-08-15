@@ -27,7 +27,7 @@ class DeleteController extends Controller
             // delete user from group staff
             $user = Group_staff::where('user_id', $id)->first();
             
-            if (!$user) {
+            if ($user) {
                 $user->delete();
             }
         } else {
