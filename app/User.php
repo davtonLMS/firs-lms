@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\Models\Group_staff;
 use App\Notifications\CustomResetPasswordNotification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -84,5 +85,9 @@ class User extends Authenticatable
     public function selfEnrolledCourse()
     {
         return $this->hasMany('App\Models\Course_user','user_id')->where('course_assignment_type_id',6)->count();
+    }
+
+    public function group(){
+        return $this->hasOne(Group_staff::class, 'user_id', 'id');
     }
 }

@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
+use App\Models\Group_staff;
 use App\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DeleteController extends Controller
 {
@@ -18,12 +20,17 @@ class DeleteController extends Controller
         // dd($table, $id, "here");
 
 
-        if ($table == 'users')
-        {
+        if ($table == 'users') {
 
             $table = 'App\User';
-        }
-        else{
+
+            // delete user from group staff
+            $user = Group_staff::where('user_id', $id)->first();
+            
+            if (!$user) {
+                $user->delete();
+            }
+        } else {
 
             if ($table == 'learning_path_staff') {
                 $table = 'App\Models\\' . ucfirst($table);
@@ -33,7 +40,7 @@ class DeleteController extends Controller
                     $learning_path_id = $model->learning_path_id;
                     $Coursetable = 'App\Models\\' . ucfirst('Course_user');
                     $course_user =  $Coursetable::where('user_id', $user_id)->where('learning_path_id', $learning_path_id)->delete();
-                    
+
                     $destroy = $table::destroy($id);
                 }
                 return back();
@@ -119,6 +126,6 @@ class DeleteController extends Controller
             $Coursetable = 'App\Models\\' . ucfirst('Course_user');
             $course_user =  $Coursetable::where('user_id', $user_id)->where('learning_path_id', $learning_path_id)->delete();
         }
-       return "deleted";
+        return "deleted";
     }
 }
