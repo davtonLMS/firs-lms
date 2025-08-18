@@ -339,10 +339,15 @@ class HrCourseController extends Controller
 
             $this->data['uncompleted_course'] = Course_user::where('user_id', $user_id)
                 ->where('company_id', $company->id)
-                ->where('status_id', Status::getId('uncompleted', 'course'))
+                 ->whereIn('status_id', [
+                    Status::getId('uncompleted', 'course'),
+                    Status::getId('failed', 'course'),
+                ])
                 ->with('course')
                 ->whereNull('visible')
                 ->paginate($this->page_count);
+            
+
 
 
             //            Log::notice(Course_user::where('user_id',$user_id)

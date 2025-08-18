@@ -151,8 +151,16 @@ class SfCourseController extends Controller
 
             $this->data['uncompleted_courses'] = Course_user::where('user_id', $user_id)
                 ->with('course')
-                ->where('status_id', Status::getId('uncompleted', 'course'))
+                ->whereIn('status_id', [
+                    Status::getId('uncompleted', 'course'),
+                    Status::getId('failed', 'course'),
+                ])
                 ->paginate($this->page_count);
+
+            // $this->data['uncompleted_courses'] = Course_user::where('user_id', $user_id)
+            //     ->with('course')
+            //     ->where('status_id', Status::getId('uncompleted', 'course'))
+            //     ->paginate($this->page_count);
 
 
 
@@ -235,10 +243,10 @@ class SfCourseController extends Controller
 
             // dd($userId, $this->data['learning_path']);
 
-            $this->data['levels'] =Learning_path_level::where('learning_path_id', $learning_path->id)
+            $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
                 ->orderByRaw('CAST(name AS UNSIGNED) ASC')
                 ->get();
-                
+
             $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
                 ->orderBy('name', 'asc')
                 ->pluck('id');
@@ -1722,7 +1730,7 @@ class SfCourseController extends Controller
         $reference = $course_user->id . strtotime($course_user->created_at);
         $file_name = $path . $reference . '.pdf';
 
-        $url = 'https://'. $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
+        $url = 'https://' . $company->domain . '.' . config('app.domain') . "/certview/" . $course_user->id . "?t=now";
         $certificate_path = 'certs/' . $reference . '.pdf';
 
         // Log::info($url);
@@ -2515,7 +2523,7 @@ class SfCourseController extends Controller
             }
 
             if ($company->domain == "learning") {
-                $certificate_path = "certificate/firs"; 
+                $certificate_path = "certificate/firs";
             }
 
             return view($certificate_path)->with($this->data);
