@@ -292,8 +292,11 @@ class SfCourseController extends Controller
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
             $this->data['course'] = $course = $course_user->course;
 
+
+            // dd( $course_user->duration);
             //get course duration
-            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            $courseDuration = $course_user->duration;
+            // $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
 
             if ($this->data['course_user']->learning_path_id) {
                 $lpDuration = Learning_path_duration::where('learning_path_id', $this->data['course_user']->learning_path_id)->where('company_id', $company->id)->latest()->first();
@@ -517,7 +520,8 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = $course_user->course;
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            // $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            $courseDuration = $course_user->duration;
 
             if ($course_user->learning_path_id) {
                 $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
@@ -803,6 +807,7 @@ class SfCourseController extends Controller
             //get course duration
             $lpDuration = Learning_path_duration::where('learning_path_id', $learning_path_course->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
+            
 
             if (is_object($lpDuration)) {
                 $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
