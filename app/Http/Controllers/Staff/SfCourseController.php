@@ -107,6 +107,10 @@ class SfCourseController extends Controller
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
 
+            // $usercourses = Course_user::where('user_id', $user_id)->get();
+
+            // dd($usercourses);
+
             $this->data['assigned_course'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
                 ->with(['course', 'duration'])
                 ->where(function ($query) {
@@ -524,7 +528,8 @@ class SfCourseController extends Controller
             $courseDuration = $course_user->duration;
 
             if ($course_user->learning_path_id) {
-                $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
+                // $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
+                $lpDuration = $course_user->learningPathDuration;
 
                 if (is_object($lpDuration)) {
                     $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
@@ -666,6 +671,7 @@ class SfCourseController extends Controller
             throw new PageException($e);
         }
     }
+    
     public function takeLearingPathCourse(Request $request, $course_id, $lpcid)
     {
         try {
@@ -822,7 +828,8 @@ class SfCourseController extends Controller
                     return redirect("sf/course")->with('error', 'Learning path duration has expired!');
                 }
             } else {
-                $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+                // $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+                $courseDuration = $course_user->duration;
 
 
                 if (is_object($courseDuration)) {
