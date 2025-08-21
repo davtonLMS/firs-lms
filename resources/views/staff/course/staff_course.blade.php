@@ -95,9 +95,9 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    @if($pat->learningDuration)
+                                                    <!-- @if($pat->learningDuration)
                                                     <p class="text-muted small mb-1">End Date {{ date('M Y', strtotime($pat->learningDuration->end)) }}</p>
-                                                    @endif
+                                                    @endif -->
                                                 </div>
 
                                                 <div class="col-lg-3">
@@ -176,9 +176,9 @@
                                                     <?php } ?>
                                                 </div>
 
-                                                @if ($ass->duration && is_object($ass->duration))
+                                                <!-- @if ($ass->duration && is_object($ass->duration))
                                                 <p class="text-muted small mb-1">From {{ date('d M Y', strtotime($ass->duration->start)) }} - to {{ date('d M Y', strtotime($ass->duration->end)) }}</p>
-                                                @endif
+                                                @endif -->
 
                                                 <p class="font-12">{{ $ass->course->synopsis }}</p>
                                             </div>
@@ -402,7 +402,6 @@
                         </div>
                     </div>
 
-                    <
 
                         <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-uncompleted-tab">
                         <div class="">
