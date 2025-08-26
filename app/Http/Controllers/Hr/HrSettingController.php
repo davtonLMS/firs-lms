@@ -163,7 +163,7 @@ class HrSettingController extends Controller
 
         if (isset($_POST) && !empty($_POST)) {
 
-            //delete the existing records
+            //delete the existing records 
             Email_notification_user::where('user_id', Auth::id())->delete();
 
             $email_notification_ids = $request->input('email_notification_ids');
@@ -501,7 +501,7 @@ class HrSettingController extends Controller
     public function editOpenLibrary(Request $request)
     {
         try {
-            dd($request->all());
+            // dd($request->all());
 
             $this->data['company'] = $company = $request->tenant;
 
@@ -593,7 +593,7 @@ class HrSettingController extends Controller
             }
             OpenLibrary::where("id", $library_id)->delete();
 
-            return redirect('hr/company/open-librar')->with('success', 'Open Library deleted successfully');
+            return redirect('hr/company/open-library')->with('success', 'Open Library deleted successfully');
         } catch (\Exception $e) {
             throw new PageException($e);
         }
