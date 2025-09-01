@@ -188,6 +188,12 @@ class HrCourseController extends Controller
                 if (!empty($_GET['sd']) && !empty($_GET['ed']))
                     $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
             }
+
+            if(isset($_GET['pname'])){
+                $search = $_GET['pname'];
+                $learning_paths->whereRaw("MATCH (`name`) AGAINST ('" . $search . "')");
+            }
+
             $this->data['learning_paths'] = $learning_paths->get();
 
             $categories = Category::where('group', 'course');
