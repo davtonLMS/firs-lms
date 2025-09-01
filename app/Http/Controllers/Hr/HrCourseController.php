@@ -3207,7 +3207,7 @@ class HrCourseController extends Controller
                         $course_duration = Course_duration::where('company_id', $company->id)
                             ->where('course_id', $l_path_c->course_id)
                             ->orderBy('id', 'desc')
-                            ->first();
+                            ->first(); 
 
                         //assign user to course user table
                         $course_user = new Course_user();
@@ -3219,7 +3219,7 @@ class HrCourseController extends Controller
                         $course_user->assigned_date = date('Y-m-d H:i:s');
                         $course_user->status_id = Status::getId('not-started');
                         $course_user->company_id = $company->id;
-                        $course_user->course_duration_id = $course_duration->id;
+                        $course_user->course_duration_id = $course_duration->id ?? 1;
                         $course_user->course_mode_id = CourseMode::getId('assigned');
                         $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
                         $course_user->department_id = $staff->department_id;
@@ -3510,7 +3510,7 @@ class HrCourseController extends Controller
                                                 $course_user->assigned_date = date('Y-m-d H:i:s');
                                                 $course_user->status_id = Status::getId('not-started');
                                                 $course_user->company_id = $company->id;
-                                                $course_user->course_duration_id = $course_duration->id;
+                                                $course_user->course_duration_id = $course_duration->id ?? 1;
                                                 $course_user->course_mode_id = CourseMode::getId('assigned');
                                                 $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
                                                 $course_user->department_id = $user->department_id;
