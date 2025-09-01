@@ -107,7 +107,7 @@ class SetCourseUserStatus extends Command
                     $courseEndDateTime = Carbon::parse($item->duration->end);
                 }
 
-                Log::info("courseEndDateTime: {$courseEndDateTime}");
+                // Log::info("courseEndDateTime: {$courseEndDateTime}");
 
                 // ✅ Compare using full datetime
                 if ($courseEndDateTime && $courseEndDateTime->lt($now)) {
