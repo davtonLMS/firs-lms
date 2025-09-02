@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
+use App\Http\Controllers\Auth\OIDCAuthController;
 use App\Http\Controllers\CaptchaServiceController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
@@ -81,7 +82,7 @@ Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);
 
 
-
+Route::get('/davton/oidc/redirect', [OIDCAuthController::class, 'handleOIDCredirect']);
 
 Route::get('logout', [LoginController::class, 'logout']);
 Route::post('/captcha-validation', [CaptchaServiceController::class, 'capthcaFormValidate']);
