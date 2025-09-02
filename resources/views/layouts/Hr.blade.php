@@ -1275,7 +1275,10 @@ $value = Cache::get('your_cache_key');
     @endif
 
     @if((isset($staff_page) && $staff_page == 'yes') || isset($staff))
+
+    
     <script>
+
         $(document).ready(function() {
 
             const currentPath = window.location.pathname;
@@ -1305,9 +1308,10 @@ $value = Cache::get('your_cache_key');
             });
 
             $('.searchitems').on('keyup', function() {
-                let staffnameColIndex = table.settings()[0]._staffnameColIndex;
+                let staffnameColIndex = table.settings()[0]?._staffnameColIndex;
                 // table.column(1).search(this.value).draw();
 
+                console.log(table.settings()[0])
                 // console.log("staffnameColIndex", staffnameColIndex, "search value", this.value);
 
                 if (staffnameColIndex !== -1) {
@@ -1549,7 +1553,9 @@ $value = Cache::get('your_cache_key');
             $('.searchitems').on('keyup', function() {
                 // table.column(1).search(this.value).draw();
 
-                const staffnameColIndex = table.settings()[0]._staffnameColIndex;
+                console.log(table.settings()[0])
+
+                const staffnameColIndex = table.settings()[0]?._staffnameColIndex;
 
                 if (staffnameColIndex !== -1) {
                     table.column(staffnameColIndex).search(this.value).draw();
