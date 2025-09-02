@@ -32,10 +32,10 @@
                                 <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
                                 <form id="filters-area" class="row justify-content-end">
                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                        <input name="min" class="w-100 form-control font-13 form-border-default" id="min" type="text" placeholder="From Date:">
+                                        <input name="min" class="w-100 form-control font-13 form-border-default inputdatepicker" id="min" type="text" placeholder="From Date:">
                                     </div>
                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                        <input name="max" class="w-100 form-control font-13 form-border-default" id="max" type="text" placeholder="To Date:">
+                                        <input name="max" class="w-100 form-control font-13 form-border-default inputdatepicker" id="max" type="text" placeholder="To Date:">
                                     </div>
                                     <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
                                         <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
@@ -119,14 +119,14 @@
                     @csrf
                     <div class="form-row">
                         <div class="form-group col-lg-9">
-                            <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important">
+                            <select class="form-control custom-select select-search-staff-user font-12" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important">
+                            </select>
+                           {{-- <select class="form-control custom-select select2 font-12" name="user_id" style="width: 100%; height: 50px !important">
                                 <option value="">Select Staff</option>
                                 @foreach($all_staffs as $staf)
                                 <option value="{{ $staf->id }}">{{ $staf->firstname.' '.$staf->lastname }}</option>
                                 @endforeach
-                                {{-- <option value="2">Two</option>--}}
-                                {{--<option value="3">Three</option>--}}
-                            </select>
+                            </select>--}}
                         </div>
                         <div class="form-group col-lg-3">
                             <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Add</button>

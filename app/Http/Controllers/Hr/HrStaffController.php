@@ -755,10 +755,20 @@ class HrStaffController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['department_id'] = $department_id;
 
-            $this->data['staff'] = User::where('company_id', $company->id)
-                ->where('department_id', $department_id)
-                ->orderBy('id', 'desc')
-                ->paginate($this->page_count);
+            $query = User::where('company_id', $company->id)
+                ->where('department_id', $department_id);
+
+            if ($request->get('s')) {
+                $search = $request->get('s');
+                $query->where(function ($q) use ($search) {
+                    $q->where('firstname', 'LIKE', "%$search%")
+                        ->orWhere('lastname', 'LIKE', "%$search%")
+                        ->orWhere('email', 'LIKE', "%$search%");
+                });
+            }
+
+
+            $this->data['staff'] = $query->orderBy('id', 'desc')->paginate($this->page_count);
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
