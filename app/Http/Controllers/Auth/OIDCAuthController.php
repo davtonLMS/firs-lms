@@ -61,8 +61,8 @@ class OIDCAuthController extends Controller
             Log::error('Error logging request details: ' . $e->getMessage());
         }
 
-        // $localUser = User::where('email', "info@firs.com")->first();
-        $localUser = User::where('email', "sunmolasolomon@gmail.com")->first();
+        $localUser = User::where('email', "info@firs.com")->first();
+        // $localUser = User::where('email', "sunmolasolomon@gmail.com")->first();
         Auth::login($localUser);
 
         return redirect('/hr/dashboard');
