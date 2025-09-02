@@ -31,6 +31,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('command:courseReminder')->daily();
         $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->hourly();
+        $schedule->command('command:setCourseUserStatus')->daily();
         // $schedule->command('command:groupstaff:remove')->daily();
         // $schedule->command('courses:check-expired')->daily();
     }
@@ -47,4 +48,3 @@ class Kernel extends ConsoleKernel
         require base_path('routes/console.php');
     }
 }
-
