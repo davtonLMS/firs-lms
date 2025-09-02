@@ -87,8 +87,8 @@ class AssignCourseToAllStaffChunk implements ShouldQueue
 
                 $msg = str_replace(
                     ['{{course}}', '{{name}}', '{{login}}', '{{duration}}', '{{hrName}}', '{{companyName}}'],
-                    ['Course', $user_name, $loginUrl, $this->daysLeft, $this->hrName, $this->companyName],
-                    $this->templateMessage
+                    [$this->course_id->name, $user_name, $loginUrl, $this->daysLeft, $this->hrName, $this->companyName],
+                    $this->templateMessage 
                 );
 
                 $mail = new Mail();
