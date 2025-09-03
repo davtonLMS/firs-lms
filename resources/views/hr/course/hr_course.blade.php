@@ -22,7 +22,7 @@
                             <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
                                 <a class="nav-dash nav-item nav-link active text-uppercase weight-semi-bold py-3" id="nav-home-tab" data-toggle="tab" href="#nav-home" role="tab" aria-controls="nav-home" aria-selected="true">COURSES</a>
 
-                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-path-tab" data-toggle="tab" href="#nav-path" role="tab" aria-controls="nav-path" aria-selected="false">LEARNING PATH</a>
+{{--                                <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-path-tab" data-toggle="tab" href="#nav-path" role="tab" aria-controls="nav-path" aria-selected="false">LEARNING PATH</a>--}}
 
                                 <a class="nav-item nav-link text-uppercase weight-semi-bold py-3" id="nav-cat-tab" data-toggle="tab" href="#nav-cat" role="tab" aria-controls="nav-cat" aria-selected="false">CATEGORIES</a>
                             </div>
@@ -211,86 +211,86 @@
 
                             </div>
 
-                            <div class="tab-pane fade" id="nav-path" role="tabpanel" aria-labelledby="nav-path-tab">
-                                <div class="row">
-                                    <div class="col-sm-12">
-                                        <div class="row">
-                                            <div class="col-lg-2 my-2">
-                                                <input type="text" id="searchbox-group" placeholder="Search Learning Path" class="form-control form-control-sm font-13 form-border-default bg-trans" />
-                                            </div>
+{{--                            <div class="tab-pane fade" id="nav-path" role="tabpanel" aria-labelledby="nav-path-tab">--}}
+{{--                                <div class="row">--}}
+{{--                                    <div class="col-sm-12">--}}
+{{--                                        <div class="row">--}}
+{{--                                            <div class="col-lg-2 my-2">--}}
+{{--                                                <input type="text" id="searchbox-group" placeholder="Search Learning Path" class="form-control form-control-sm font-13 form-border-default bg-trans" />--}}
+{{--                                            </div>--}}
 
-                                            <div class="col-lg-12">
-                                                <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>
-                                                <form id="filters-group" class="row justify-content-end">
-                                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">
-                                                    </div>
-                                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">
-                                                        <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>
-                                                    </div>
-                                                </form>
-                                            </div>
+{{--                                            <div class="col-lg-12">--}}
+{{--                                                <span class="mr-1 mt-1 align-self-baseline d-none">Sort: </span>--}}
+{{--                                                <form id="filters-group" class="row justify-content-end">--}}
+{{--                                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">--}}
+{{--                                                        <input required name="sd" class="inputdatepicker w-100 form-control font-13 form-border-default" id="min-group" type="text" placeholder="From Date:">--}}
+{{--                                                    </div>--}}
+{{--                                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">--}}
+{{--                                                        <input required name="ed" class="inputdatepicker w-100 form-control font-13 form-border-default" id="max-group" type="text" placeholder="To Date:">--}}
+{{--                                                    </div>--}}
+{{--                                                    <div class="col-lg-2 col-md-4 col-sm-6 mb-3">--}}
+{{--                                                        <button class="btn btn-green font-13 w-100" style="min-width: 110px;height: 34px"><i class="fa fa-search mr-1"></i> Search</button>--}}
+{{--                                                    </div>--}}
+{{--                                                </form>--}}
+{{--                                            </div>--}}
 
-                                            <div class="col-lg-12 text-right dropleft ml-auto mb-3">
-                                                <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
-                                            </div>
-                                        </div>
-                                    </div>
+{{--                                            <div class="col-lg-12 text-right dropleft ml-auto mb-3">--}}
+{{--                                                <button   class="btn btn-outline--green my-4 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+{{--                                    </div>--}}
 
-                                </div>
+{{--                                </div>--}}
 
 
-                                @if(isset($learning_paths) && $learning_paths->count() == 0)
-                                <div class="px-4 py-5 mt-5 text-center d-nones">
-                                    <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />
-                                    <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Path added at the moment.</p>
-                                    <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>
+{{--                                @if(isset($learning_paths) && $learning_paths->count() == 0)--}}
+{{--                                <div class="px-4 py-5 mt-5 text-center d-nones">--}}
+{{--                                    <img src="{{ asset('hr/img/sad.png') }}" class="img-fluid mt-5" />--}}
+{{--                                    <p class="mb-0 mt-3 font-weight-light font-13">You currently have no Learning Path added at the moment.</p>--}}
+{{--                                    <p class="mb-0 font-weight-light font-13">Click “Add New Course” to create new course.</p>--}}
 
-                                    <button   class="btn btn-outline--green my-2 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>
-                                </div>
-                                @else
-                                <table id="learning_path" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">
+{{--                                    <button   class="btn btn-outline--green my-2 font-12" data-toggle="modal" data-target="#path-Modal">+ Create Learning Path</button>--}}
+{{--                                </div>--}}
+{{--                                @else--}}
+{{--                                <table id="learning_path" class="data_table leaders dataTables_wrapper table table-striped" style="width:100%">--}}
 
-                                    <a href="{{ url('hr/export/learningpath') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>
-                                    <thead class="border-top--0">
-                                    <tr>
-                                        <th class="text-dark text-center">#</th>
-                                        <th class="text-dark">Path Title</th>
-                                        <th class="text-dark group-filter">Level</th>
-                                        <th class="text-dark">Created On</th>
-                                        <th class="text-dark" style="min-width: 100px">ACTION</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @foreach($learning_paths as $lea)
-                                        <tr>
-                                        <td class="">{{ $m }}</td>
-                                        <td class="text-">{{ $lea->name }}</td>
-                                        <td class="text-">{{ $lea->level }}</td>
+{{--                                    <a href="{{ url('hr/export/learningpath') }}" onclick="return confirm('Are you sure?')" class="btn btn-primary float-right font-14 mb-3 export-table" ><i class="fa fa-file-code mr-1"></i> Export Table</a>--}}
+{{--                                    <thead class="border-top--0">--}}
+{{--                                    <tr>--}}
+{{--                                        <th class="text-dark text-center">#</th>--}}
+{{--                                        <th class="text-dark">Path Title</th>--}}
+{{--                                        <th class="text-dark group-filter">Level</th>--}}
+{{--                                        <th class="text-dark">Created On</th>--}}
+{{--                                        <th class="text-dark" style="min-width: 100px">ACTION</th>--}}
+{{--                                    </tr>--}}
+{{--                                    </thead>--}}
+{{--                                    <tbody>--}}
+{{--                                    @foreach($learning_paths as $lea)--}}
+{{--                                        <tr>--}}
+{{--                                        <td class="">{{ $m }}</td>--}}
+{{--                                        <td class="text-">{{ $lea->name }}</td>--}}
+{{--                                        <td class="text-">{{ $lea->level }}</td>--}}
 {{--                                        <td class="text-">Stage</td>--}}
-                                        <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>
-                                        <td class="text-" style="min-width: 100px">
-                                            <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editPathModal" data-id="{{ $lea->id }}" data-name="{{ $lea->name }}" data-level="{{ $lea->level }}" data-toggle="modal">Edit Detail</button>
-                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                                <i class="fa fa-caret-down"></i>
-                                            </a>
-                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/levels/'.$lea->id) }}">Manage Levels</a>
-                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/staff/'.$lea->id) }}">Assign Staff</a>
-                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/setduration/'.$lea->id) }}" >Set Learning path Duration</a>
-                                                <a class="dropdown-item font-12" href="{{ url('delete/learning_path/'.$lea->id) }}" onclick="return confirm('Are you sure? Deleting this record will delete all attached levels, courses and staff')">Delete</a>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                        <?php $m++; ?>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                                @endif
-                            </div>
+{{--                                        <td class="text-">{{ date('Y-m-d', strtotime($lea->created_at)) }}</td>--}}
+{{--                                        <td class="text-" style="min-width: 100px">--}}
+{{--                                            <button class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline editPathModal" data-id="{{ $lea->id }}" data-name="{{ $lea->name }}" data-level="{{ $lea->level }}" data-toggle="modal">Edit Detail</button>--}}
+{{--                                            <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">--}}
+{{--                                                <i class="fa fa-caret-down"></i>--}}
+{{--                                            </a>--}}
+{{--                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">--}}
+{{--                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/levels/'.$lea->id) }}">Manage Levels</a>--}}
+{{--                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/staff/'.$lea->id) }}">Assign Staff</a>--}}
+{{--                                                <a class="dropdown-item font-12" href="{{ url('hr/learningpath/setduration/'.$lea->id) }}" >Set Learning path Duration</a>--}}
+{{--                                                <a class="dropdown-item font-12" href="{{ url('delete/learning_path/'.$lea->id) }}" onclick="return confirm('Are you sure? Deleting this record will delete all attached levels, courses and staff')">Delete</a>--}}
+{{--                                            </div>--}}
+{{--                                        </td>--}}
+{{--                                    </tr>--}}
+{{--                                        <?php $m++; ?>--}}
+{{--                                    @endforeach--}}
+{{--                                    </tbody>--}}
+{{--                                </table>--}}
+{{--                                @endif--}}
+{{--                            </div>--}}
 
                             <div class="tab-pane fade" id="nav-cat" role="tabpanel" aria-labelledby="nav-cat-tab">
                                 <div class="row">

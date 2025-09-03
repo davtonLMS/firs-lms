@@ -80,7 +80,6 @@ $today = now()->format('Y-m-d');
                                                     <!-- <a class="dropdown-item font-12 modifyCalenderBtn"  data-id="{{ $calender->id }}" data-training="{{ json_encode($calender->training) }}" data-staffs="{{ json_encode($calender->calender_staffs) }}" data-title="{{ $calender->title }}">Modify Calender Old</a> -->
                                                     <!-- data-toggle="modal" data-target="#modify-calender-modal" --> 
                                                    
-
                                                     <a class="dropdown-item font-12 editCalenderBtn" data-id="{{ $calender->id }}" data-title="{{$calender->title }}" data-end="{{ $calender->end_date }}" data-start="{{ $calender->start_date }}">Edit Training Calender</a>
                                                     <a class="dropdown-item font-12 text-danger DeleteTC" data-id="{{ $calender->id }}">Delete </a>
                                                 </div>
@@ -176,6 +175,7 @@ $today = now()->format('Y-m-d');
     </div>
 </div>
 
+
 <!-- Edit Calender Modal  -->
 <div class="modal fade" id="edit-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true" style="margin-top: -50px">
      <div class="modal-dialog modal-dialog-centered" role="document">
@@ -223,7 +223,6 @@ $today = now()->format('Y-m-d');
          </div>
      </div>
  </div>
-
 
 <!-- Display Calender Modal  -->
 <div class="modal fade" id="modify-calender-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
@@ -587,17 +586,17 @@ $today = now()->format('Y-m-d');
                                             <div class="row">
                                                 <div class="col-lg-4">
                                                     <span>Category</span>
-                                                    <input type="checkbox" id="select-tick" class="">
+                                                    <input type="checkbox" id="select-tick"  class="">
                                                 </div>
                                                 <div class="col-lg-4">
                                                     <span>Subsidiary</span>
-                                                    <input type="checkbox" id="select-tick" class="">
+                                                    <input type="checkbox" id="select-tick"  class="">
                                                 </div>
                                                 <div class="col-lg-4">
                                                     <span>Division</span>
-                                                    <input type="checkbox" id="select-tick" class="">
+                                                    <input type="checkbox" id="select-tick"  class="">
                                                 </div>
-
+                                               
                                             </div>
 
                                             <input type="hidden" required="required" name="calendar_id" class="form-control rounded-0 calendar_id" placeholder="Enter name of Instructor" id="calendar_id">

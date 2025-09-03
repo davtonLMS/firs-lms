@@ -34,6 +34,7 @@ use App\Models\Division;
 use App\Models\Email_notification;
 use App\Models\Emailcontent;
 use App\Models\Gender;
+use App\Models\Subscription;
 use App\Models\Group;
 use App\Models\Group_staff;
 use App\Models\Group_staff_job;
@@ -55,6 +56,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Log;
 
 class HrStaffController extends Controller
 {
@@ -91,7 +93,6 @@ class HrStaffController extends Controller
             $staff_role_id = Role::getId('staff');
             $this->data['gender'] = Gender::all();
             $this->data['departments'] = $this->data['department'] = Department::where('company_id', $company->id)->orderBy('name', 'asc')->get();
-            $this->data['divisions'] = $this->data['division'] = Division::where('company_id', $company->id)->orderBy('name', 'asc')->get();
             $this->data['staff_tab'] = false;
             $this->data['group_tab'] = false;
             $active_tab = session()->pull('active_tab');
@@ -199,6 +200,34 @@ class HrStaffController extends Controller
         }
     }
 
+    protected function checkSubscriptionPlanMaxStaff($companyId)
+    {
+
+        $message = '';
+        $isExpired = false;
+
+        $totalStaff = User::where(["company_id" => $companyId, "role_id" => 5])->count();
+
+        $subscription = Subscription::with('plan')->where("company_id", $companyId)->latest('created_at')->first();
+
+        if (!$subscription || !$subscription->plan) {
+            $message =  "No active subscription plan found.";
+            $isExpired = true;
+        }
+
+        $plan = $subscription->plan;
+        $maxStaff = (int) $plan->max_staff;
+
+        Log::info("Staff count: {$totalStaff}, Max allowed: {$maxStaff}");
+
+        if ($maxStaff > 0 && $totalStaff >= $maxStaff) {
+            $message = "You have reached the maximum number of staff allowed on your current plan.";
+            $isExpired = true;
+        }
+
+        return [$isExpired, $message];
+    }
+
     public function add(Request $request)
     {
         try {
@@ -209,8 +238,6 @@ class HrStaffController extends Controller
                 'lastname' => 'required',
                 'gender_id' => 'required',
                 'department_id' => 'required',
-                'division_id' => 'required',
-                'job_title' => 'required',
             ]);
             if ($validator->fails()) {
 
@@ -222,6 +249,14 @@ class HrStaffController extends Controller
 
             $this->data['company'] = $company = $request->tenant;
 
+
+            [$isExpired, $message] = $this->checkSubscriptionPlanMaxStaff($company->id);
+
+            if ($isExpired && isset($message)) {
+                return back()->with('error', $message);
+            }
+
+
             $email = $request->input('email');
             $firstname = $request->input('firstname');
             $lastname = $request->input('lastname');
@@ -231,8 +266,6 @@ class HrStaffController extends Controller
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
             $active_status_id = Status::getId('active');
-            $division_id = $request->input('division_id') ?? '';
-            $job_title = $request->input('job_title') ?? '';
 
             //check if email exists in database
             $user_exist = User::where('email', $email)->first();
@@ -267,8 +300,6 @@ class HrStaffController extends Controller
                 $user->email_verified_at = date('Y-m-d');
                 $user->status_id = $active_status_id;
                 $user->password = Hash::make($password);
-                $user->division_id = $division_id;
-                $user->job_title = $job_title;
                 $user->save();
 
 
@@ -360,8 +391,6 @@ class HrStaffController extends Controller
             $staff_id = $request->input('staff_id') ?? '';
             $staff_phone = $request->input('staff_phone');
             $staff_level = $request->input('staff_level') ?? '';
-            $division_id = $request->input('division_id') ?? '';
-            $job_title = $request->input('job_title') ?? '';
 
             $phone_exist = User::where('phone', $staff_phone)->where('id', '!=', $user->id)->first();
 
@@ -377,8 +406,6 @@ class HrStaffController extends Controller
             $user->phone = $staff_phone;
             $user->staffid = $staff_id;
             $user->stafflevel = $staff_level;
-            $user->division_id = $division_id;
-            $user->job_title = $job_title;
             $user->save();
 
             if ($changeEmail == true) {
@@ -428,7 +455,11 @@ class HrStaffController extends Controller
             if ($request->hasFile('excel')) {
                 if ($request->file('excel')->isValid()) {
 
-                    $url = 'https://' . $company->domain . '.' . config('app.domain');
+                    if ($request->getHost() == "lms.fcmb.com") {
+                        $url = 'https://lms.fcmb.com';
+                    } else {
+                        $url = 'https://' . $company->domain . '.' . config('app.domain');
+                    }
 
                     $uploadStaff = new UploadStaff();
                     $path = $request->file('excel')->store('');
@@ -437,6 +468,12 @@ class HrStaffController extends Controller
                     $uploadStaff->company_id = $company->id;
                     $uploadStaff->url = $url;
                     $uploadStaff->save();
+                    //
+                    //                    \App\Jobs\UploadStaff::dispatch($uploadStaff);
+
+
+
+
 
                     $gender_male = Gender::where('name', 'Male')->first();
                     $gender_female = Gender::where('name', 'Female')->first();
@@ -444,6 +481,7 @@ class HrStaffController extends Controller
                     $staff_role_id = Role::getId('staff');
                     $active_status_id = Status::getId('active');
                     $today = date('Y-m-d');
+                    $mail_template = Emailcontent::getContent('welcome-staff');
 
                     $mail_template = Emailcontent::getContent('welcome-staff');
 
@@ -452,8 +490,6 @@ class HrStaffController extends Controller
 
                     //to save excel in prod
                     $rows = Excel::toArray(new ExcelImport(), $uploadStaff->path);
-
-
                     if (is_array($rows[0])) {
                         $i = 0;
                         $m = 0;
@@ -466,9 +502,6 @@ class HrStaffController extends Controller
                             # code...
                             if ($i > 0) {
 
-                                $subsidiaryName = '';
-                                $jobTitle = '';
-
                                 $firstname = isset($item[0]) ? $item[0] : '';
                                 $lastname = isset($item[1]) ? $item[1] : '';
                                 $email   = isset($item[2]) ? $item[2] : '';
@@ -479,14 +512,6 @@ class HrStaffController extends Controller
                                 $departmentName = isset($item[7]) ? $item[7] : '';
                                 $divisionName = isset($item[8]) ? $item[8] : '';
                                 $subsidiaryName = isset($item[9]) ? $item[9] : '';
-
-                                // if ($lastColumnHeader === 'subsidiary') {
-                                //     $subsidiaryName = isset($item[9]) ? $item[9] : '';
-                                //     // Process subsidiary as needed...
-                                // } else {
-                                //     $jobTitle = isset($item[9]) ? $item[9] : '';
-                                //     // Process job title as needed...
-                                // }
 
                                 $departmentSlug = Str::slug($departmentName);
 
@@ -546,7 +571,7 @@ class HrStaffController extends Controller
                                         $user = $user_exist;
                                     } else {
                                         //check if phone exists in database
-                                        $password = 'dav@2345nju';
+                                        $password = uniqid();
                                         $user = new User();
                                         $user->company_id = $company->id;
                                         $user->subsidiary_id = $subsidiary->id ?? 0;
@@ -562,7 +587,6 @@ class HrStaffController extends Controller
                                         $user->role_id = $staff_role_id;
                                         $user->email_verified_at = $today;
                                         $user->status_id = $active_status_id;
-                                        $user->job_title = $jobTitle ?? null;
                                         $user->password = Hash::make($password);
                                         $user->save();
 
@@ -641,144 +665,26 @@ class HrStaffController extends Controller
     {
         try {
             $company = $request->tenant;
-            $group_id = $request->input('group_id');
-            $getStaffJob = Group_staff_job::where('company_id', $company->id)->where('group_id', $request->input('group_id'))->first();
-            $newUserIds =  $this->ExtractIDfromUpload($request->file('excel'), $company, $request->input('group_id'));
 
-            if (empty($newUserIds)) {
+            if ($request->hasFile('excel')) {
+                if ($request->file('excel')->isValid()) {
 
-                return back()->with('error', 'No valid user record or already user in this learning group found in the uploaded Excel file.');
+                    $onboard = new Onboardgroup();
+                    $path = $request->file('excel')->store('');
+                    $onboard->filepath = public_path('images/' . $path);
+                    $onboard->company_id = $company->id;
+                    $onboard->group_id = $request->input('group_id');
+                    $onboard->save();
+
+
+                    $service = new Goservice();
+                    $response = $service->onboardGroup($onboard->id);
+
+                    //                    dd($response);
+
+                    return back()->with('success', "Excel uploaded for processing!");
+                }
             }
-
-
-            if (is_object($getStaffJob)) {
-
-                $existingUsers = explode(', ', $getStaffJob->users);
-                if (!is_array($newUserIds)) {
-                    $newUserIds = [$newUserIds];
-                }
-
-                $updatedUsers = array_unique(array_merge($existingUsers, $newUserIds));
-                $getStaffJob->users = implode(', ', $updatedUsers);
-
-                $getStaffJob->save();
-
-                // Adding new users to the existing courses 
-
-                $courseIds = Course_group::where('group_id', $group_id)->pluck('course_id')->toArray();
-                foreach ($courseIds as $course_id) {
-                    //check if duration has been set for course
-                    $course_duration = Course_duration::where('company_id', $company->id)
-                        ->where('course_id', $course_id)
-                        ->orderBy('id', 'desc')
-                        ->first();
-
-
-                    if (!is_object($course_duration)) {
-                        return redirect('hr/staff')->with('error', 'Please set a duration for this course, before assigning');
-                    }
-
-                    do {
-                        $reference = "cus" . $course_id . time();
-                        $is_exist = Course_user::where('reference', $reference)->first();
-                    } while (!is_null($is_exist));
-
-
-                    foreach ($newUserIds as $user_id) {
-                        $course = Course::find($course_id);
-                        $is_exist = Course_user::where('user_id', $user_id)
-                            ->where('course_id', $course_id)
-                            ->where('company_id', $company->id)
-                            ->whereNull('visible')
-                            ->first();
-
-                        if (is_object($is_exist)) {
-                            continue;
-                        }
-
-                        $staff = User::find($user_id);
-
-
-                        $course_user = new Course_user();
-                        $course_user->user_id = $user_id;
-                        $course_user->course_id = $course_id;
-                        $course_user->reference = $reference;
-                        $course_user->assigned_date = date('Y-m-d H:i:s');
-                        $course_user->status_id = Status::getId('not-started');
-                        $course_user->company_id = $company->id;
-                        $course_user->course_duration_id = $course_duration->id;
-                        $course_user->course_mode_id = CourseMode::getId('assigned');
-                        $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-                        $course_user->department_id = $staff->department_id;
-                        $course_user->save();
-
-                        $email_notification = Email_notification::getId('assign-course');
-                        $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
-
-                        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                        if ($company->url != "") {
-                            $loginUrl = $company->url . '/login';
-                        }
-
-                        if ($course_user) {
-                            //send email
-                            $mail = new Mail;
-                            $mail->subject = 'Learning Group Course Assignment';
-                            $mail->to = $staff->email;
-                            $mail->user_id = $staff->id;
-                            $mail->company_id = $company->id;
-                            $mail->email_notification_id = $email_notification_id;
-                            $user_name =  $staff->firstname . ' ' . $staff->lastname;
-
-
-                            $duration = days_between($course_duration->start, $course_duration->end);
-                            $daysLeft =  $duration . " day(s)";
-
-                            $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
-
-
-                            $msg = Emailcontent::getContent('add-course');
-                            $msg = str_replace('{{course}}', $course->name, $msg);
-                            $msg = str_replace('{{name}}', $user_name, $msg);
-                            $msg = str_replace('{{login}}', $loginUrl, $msg);
-                            $msg = str_replace('{{duration}}', $daysLeft, $msg);
-                            $msg = str_replace('{{hrName}}', $hrName, $msg);
-                            $msg = str_replace('{{companyName}}', $company->name, $msg);
-                            $mail->content = $msg;
-                            $mail->template = 'company';
-                            $mail->save();
-
-                            SendEmail::dispatch($mail);
-                        }
-                    }
-                }
-
-                $newUniqueUsers = array_diff($newUserIds, $existingUsers);
-                foreach ($newUniqueUsers as $newUserId) {
-                    $groupStaff = new Group_staff();
-                    $groupStaff->group_id = $group_id;
-                    $groupStaff->user_id = $newUserId;
-                    $groupStaff->save();
-                }
-                AssignStaffsToGroup::dispatch($getStaffJob);
-            } else {
-                $groupStaffJob = new Group_staff_job();
-                $groupStaffJob->company_id = $company->id;
-                $groupStaffJob->group_id = $group_id;
-                $groupStaffJob->users = implode(', ', $newUserIds);
-                $groupStaffJob->save();
-
-                $newUserIds = $newUserIds;
-                foreach ($newUserIds as $key => $userid) {
-                    $groupStaff = new Group_staff();
-                    $groupStaff->group_id = $group_id;
-                    $groupStaff->user_id = $userid;
-                    $groupStaff->save();
-                }
-                AssignStaffsToGroup::dispatch($groupStaffJob);
-            }
-            // return $newUserIds;
-
 
             return back()->with('success', 'Excel uploaded for processing!');
         } catch (\Exception $e) {
@@ -786,52 +692,6 @@ class HrStaffController extends Controller
         }
     }
 
-
-    public function ExtractIDfromUpload($file, $company, $group_id)
-    {
-        if ($file->isValid()) {
-
-            // $onboard = new Onboardgroup();
-            // $path = $file->store('');
-            // $onboard->filepath = public_path('images/' . $path);
-            // $onboard->company_id = $company->id;
-            // $onboard->group_id = $group_id;
-            // $onboard->save();
-
-            //to save excel in my local
-            // $rows = Excel::toArray(new ExcelImport(), $request->file('excel'));
-
-            //to save excel in prod
-            // $rows = Excel::toArray(new ExcelImport(), $onboard->filepath);
-
-
-            // Directly parse the uploaded file without storing it
-            $rows = Excel::toArray([], $file);
-
-            $userIds = [];
-
-            if (is_array($rows[0])) {
-                foreach ($rows[0] as $index => $row) {
-                    if ($index === 0) continue; // Skip header row
-
-                    $email = isset($row[0]) ? trim($row[0]) : null;
-
-                    if ($email) {
-                        $user = User::where('email', $email)
-                            ->where('company_id', $company->id)
-                            ->select('id')
-                            ->first();
-
-                        if ($user) {
-                            $userIds[] = $user->id;
-                        }
-                    }
-                }
-            }
-
-            return $userIds;
-        }
-    }
     public function department(Request $request)
     {
         try {
@@ -853,16 +713,7 @@ class HrStaffController extends Controller
                     ->paginate($this->page_count);
             }
 
-            if (isset($_GET['s'])) {
-                $searchTerm = $_GET['s'];
-                $this->data['department'] = Department::where('company_id', $company->id)
-                    ->where(function ($query) use ($searchTerm) {
-                        $query->where('slug', 'LIKE', "%{$searchTerm}%")
-                            ->orWhere('name', 'LIKE', "%{$searchTerm}%");
-                    })
-                    ->orderBy('id', 'desc')
-                    ->paginate($this->page_count);
-            }
+
 
             if (isset($_POST) && !empty($_POST)) {
 
@@ -952,10 +803,20 @@ class HrStaffController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['department_id'] = $department_id;
 
-            $this->data['staff'] = User::where('company_id', $company->id)
-                ->where('department_id', $department_id)
-                ->orderBy('id', 'desc')
-                ->paginate($this->page_count);
+            $query = User::where('company_id', $company->id)
+                ->where('department_id', $department_id);
+
+            if ($request->get('s')) {
+                $search = $request->get('s');
+                $query->where(function ($q) use ($search) {
+                    $q->where('firstname', 'LIKE', "%$search%")
+                        ->orWhere('lastname', 'LIKE', "%$search%")
+                        ->orWhere('email', 'LIKE', "%$search%");
+                });
+            }
+
+
+            $this->data['staff'] = $query->orderBy('id', 'desc')->paginate($this->page_count);
 
 
             $this->data['all_staffs'] = User::where('company_id', $company->id)
@@ -1088,7 +949,7 @@ class HrStaffController extends Controller
 
                     $getStaffJob->save();
 
-                    // Adding new users to the existing courses 
+                    // Adding new users to the existing courses
 
                     $courseIds = Course_group::where('group_id', $group_id)->pluck('course_id')->toArray();
                     foreach ($courseIds as $course_id) {
@@ -1135,46 +996,6 @@ class HrStaffController extends Controller
                             $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
                             $course_user->department_id = $staff->department_id;
                             $course_user->save();
-
-
-                            $email_notification = Email_notification::getId('assign-course');
-                            $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
-
-                            $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
-                            if ($company->url != "") {
-                                $loginUrl = $company->url . '/login';
-                            }
-
-                            if ($course_user) {
-                                //send email
-                                $mail = new Mail;
-                                $mail->subject = 'Learning Group Course Assignment';
-                                $mail->to = $staff->email;
-                                $mail->user_id = $staff->id;
-                                $mail->company_id = $company->id;
-                                $mail->email_notification_id = $email_notification_id;
-                                $user_name =  $staff->firstname . ' ' . $staff->lastname;
-
-
-                                $duration = days_between($course_duration->start, $course_duration->end);
-                                $daysLeft =  $duration . " day(s)";
-
-                                $hrName = Auth::user()->firstname . ' ' . Auth::user()->lastname;
-
-
-                                $msg = Emailcontent::getContent('add-course');
-                                $msg = str_replace('{{course}}', $course->name, $msg);
-                                $msg = str_replace('{{name}}', $user_name, $msg);
-                                $msg = str_replace('{{login}}', $loginUrl, $msg);
-                                $msg = str_replace('{{duration}}', $daysLeft, $msg);
-                                $msg = str_replace('{{hrName}}', $hrName, $msg);
-                                $msg = str_replace('{{companyName}}', $company->name, $msg);
-                                $mail->content = $msg;
-                                $mail->template = 'company';
-                                $mail->save();
-
-                                SendEmail::dispatch($mail);
-                            }
                         }
                     }
 
@@ -1317,51 +1138,44 @@ class HrStaffController extends Controller
                         ->orderBy('id', 'desc')
                         ->first();
 
-                    // $All_course_user =  explode(', ', $group_staff->users);
-                    // foreach ($All_course_user as $user_id) {
-                    //     $course = Course::find($course_id);
+                    $All_course_user =  explode(', ', $group_staff->users);
 
-                    //     $is_exist = Course_user::where('user_id', $user_id)
-                    //         ->where('course_id', $course_id)
-                    //         ->where('company_id', $company->id)
-                    //         // ->whereNull('visible')
-                    //         ->first();
+                    foreach ($All_course_user as $user_id) {
+                        $course = Course::find($course_id);
+                        $is_exist = Course_user::where('user_id', $user_id)
+                            ->where('course_id', $course_id)
+                            ->where('company_id', $company->id)
+                            ->whereNull('visible')
+                            ->first();
 
-                    //     if (is_object($is_exist)) {
+                        if (is_object($is_exist)) {
+                            continue;
+                        }
 
-                    //         continue;
-                    //     }
+                        $staff = User::find($user_id);
 
-
-                    //     $staff = User::find($user_id);
-                    //     $course_user = new Course_user();
-                    //     $course_user->user_id = $user_id;
-                    //     $course_user->course_id = $course_id;
-                    //     $course_user->reference = $reference;
-                    //     $course_user->assigned_date = now();
-                    //     $course_user->status_id = Status::getId('not-started');
-                    //     $course_user->company_id = $company->id;
-                    //     $course_user->course_duration_id = $course_duration->id;
-                    //     $course_user->course_mode_id = CourseMode::getId('assigned');
-                    //     $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
-                    //     $course_user->department_id = $staff->department_id ?? null;
-                    //     $course_user->save();
-
-                    // }
-
-
-
-                    // dd("Outside loop");
+                        $course_user = new Course_user();
+                        $course_user->user_id = $user_id;
+                        $course_user->course_id = $course_id;
+                        $course_user->reference = $reference;
+                        $course_user->assigned_date = date('Y-m-d H:i:s');
+                        $course_user->status_id = Status::getId('not-started');
+                        $course_user->company_id = $company->id;
+                        $course_user->course_duration_id = $course_duration->id;
+                        $course_user->course_mode_id = CourseMode::getId('assigned');
+                        $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                        $course_user->department_id = $staff->department_id;
+                        $course_user->save();
+                    }
 
                     //add to  company activity log
                     $company_log = new CompanyActivityLog();
                     $company_log->company_id = $company->id;
                     $company_log->action = "Assigned course to group";
                     $company_log->save();
-                    // dd($company_log);
-                    AssignCourseToGroup::dispatch($course_group);
-                    session(['success' => 'Course assigned to group!']);
                     return back();
+                    session(['success' => 'Course assigned to group!']);
+                    AssignCourseToGroup::dispatch($course_group);
                 } else {
                     session(['error' => 'Unable to assign course!']);
                 }
@@ -1473,7 +1287,6 @@ class HrStaffController extends Controller
             throw new PageException($e);
         }
     }
-
 
     public function assignStaffGroupRaw(Request $request)
     {
@@ -1624,5 +1437,21 @@ class HrStaffController extends Controller
         } catch (\Exception $e) {
             throw new PageException($e);
         }
+    }
+
+    public function getStaff(Request $request)
+    {
+        $company = $request->tenant;
+        $search = $request->get('q');
+
+        $query = User::where("company_id", $company->id)
+            ->where(function ($q) {
+                $q->where("role_id", Role::getId('staff'))
+                    ->orWhere("role_id", Role::getId('hr'));
+            })->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $search . "')");
+
+        $users = $query->get(['id', 'firstname', 'lastname', 'email', 'staffid']);
+
+        return response()->json($users);
     }
 }

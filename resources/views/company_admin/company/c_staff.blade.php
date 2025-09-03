@@ -466,7 +466,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ $upload_staffs_url }}" method="post" enctype="multipart/form-data">
+                            <form action="" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="text-center mt-3">
                                     <img src="{{ asset('admin/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid" >
@@ -486,12 +486,6 @@
 
 
                                 <div class="row">
-{{--                                    <div class="col-lg-9 ml-auto mx-0">--}}
-{{--                                        <p class="font-13 mt-2">Download our xlsx document.--}}
-{{--                                            <a class="text-blue ml-3" download="download" href="{{ asset('template/davton_staff_onboard_template.xlsx') }}">Download</a>--}}
-{{--                                        </p>--}}
-{{--                                    </div>--}}
-
                                     <div class="col-lg-3 ml-auto mx-0">
                                         <button type="submit" class="btn btn-success btn-block">Submit</button>
                                     </div>
@@ -517,7 +511,7 @@
                             </button>
                         </div>
                         <div class="modal-body">
-                            <form action="{{ $add_staff_url }}" method="post" enctype="multipart/form-data" >
+                            <form action="" method="post" enctype="multipart/form-data" >
                                 @csrf
                                 <div class="form-row">
                                     <div class="form-group col-lg-4">
@@ -606,70 +600,6 @@
             </div>
             <!-- Add Staff to Company Modal End -->
 
-            @if(848484==33)
-            <!-- Assign Course to Staff Modal -->
-            <div class="modal fade" id="old_assign_course_to_staff" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
-                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
-                                    <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
-                                </span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-                            <form>
-                                <div class="form-row">
-                                    <div class="form-group col-lg-9">
-                                        <select class="custom-select select2" name="course_name" style="width: 100%; height: 40px !important">
-                                            <option value="">Select Course</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-lg-3">
-                                        <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="button">Assign</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Assign Course to Staff Modal End -->
-
-            <!-- Assign Staff to Group Modal -->
-            <div class="modal fade" id="old_assign_staff_to_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered" role="document">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h6 class="modal-title text-center mx-auto">Assign Staff to Group</h6>
-                            <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true"><img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" /></span> </button>
-                        </div>
-                        <div class="modal-body">
-                            <form>
-                                <div class="form-row">
-                                    <div class="form-group col-lg-9">
-                                        <select class="custom-select select2" name="course_name" style="width: 100%; height: 40px !important">
-                                            <option value="">Select Learning Group</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-lg-3">
-                                        <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="button">Assign</button>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Assign Staff to Group Modal End -->
-            @endif
 
             <!-- Assign Staff to Group Modal -->
             <div class="modal fade" id="assign_staff_to_group" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">

@@ -48,10 +48,10 @@
                         <a href="{{ url('hr/department') }}">
                             <div class="step-cards step-card--purple">
                                 <div class="px-3 pt-4 pb-2 position-relative">
-                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Office</p>
-                                    <p class="mb-0 text-white--dim">You have {{ $department_count }} offices.</p>
+                                    <p class="weight-semi-bold font-35 text-white mb-0 mt-4">Department</p>
+                                    <p class="mb-0 text-white--dim">You have {{ $department_count }} Department.</p>
                                     <img src="{{ asset('hr/img/staff_card.png') }}" class="img-fluid position-absolute card-image" />
-                                    <button class="btn btn-white mt-1 font-12 py-1">Manage Office</button>
+                                    <button class="btn btn-white mt-1 font-12 py-1">Manage Department</button>
                                 </div>
                             </div>
                         </a>

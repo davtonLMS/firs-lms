@@ -173,51 +173,54 @@ $isPdf = Str::endsWith($primary_content, '.pdf');
 
                                 <div class="player" id="videoPlayer">
                                     @if($isPdf)
-                                    @if($can_download == 1)
-                                    <iframe class="sproutvideo-player"
-                                        data-resource_id=""
-                                        data-resume_time=""
-                                        data-url="{{ $primary_content }}"
-                                        data-user_id="{{ auth()->id() }}"
-                                        data-course_user_id=""
-                                        data-course_id=""
-                                        data-company_id=""
-                                        src="{{ $primary_content }}" height="400"
-                                        style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
-                                        allowfullscreen></iframe>
-                                    @else
+                                        @if($can_download == 1)
+                                            <iframe class="sproutvideo-player"
+                                                data-resource_id=""
+                                                data-resume_time=""
+                                                data-url="{{ $primary_content }}"
+                                                data-user_id="{{ auth()->id() }}"
+                                                data-course_user_id=""
+                                                data-course_id=""
+                                                data-company_id=""
+                                                src="{{ $primary_content }}" height="400"
+                                                style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
+                                                allow="fullscreen"
+                                                allowfullscreen></iframe>
+                                        @else
 
-                                    <embed src="{{ $primary_content }}#toolbar=0" type="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" class="sproutvideo-player">
-                                
-                                    @endif
+                                            <embed src="{{ $primary_content }}#toolbar=0" type="" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" class="sproutvideo-player">
+                                    
+                                        @endif
 
                                     @else
 
                                     @if(is_object($primary_content))
-                                    <iframe class="sproutvideo-player"
-                                        data-resource_id="{{ $primary_content->id }}"
-                                        data-resume_time="{{ $primary_content->progress ?? false }}"
-                                        data-url="{{ $primary_content->content }}"
-                                        data-user_id="{{ auth()->id() }}"
-                                        data-course_user_id="{{ $course_user_id }}"
-                                        data-course_id="{{ $primary_content->course_id }}"
-                                        data-company_id="{{ $primary_content->company_id }}"
-                                        src="{{ $primary_content->content }}" height="400"
-                                        style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
-                                        allowfullscreen></iframe>
+                                        <iframe class="sproutvideo-player"
+                                            data-resource_id="{{ $primary_content->id }}"
+                                            data-resume_time="{{ $primary_content->progress ?? false }}"
+                                            data-url="{{ $primary_content->content }}"
+                                            data-user_id="{{ auth()->id() }}"
+                                            data-course_user_id="{{ $course_user_id }}"
+                                            data-course_id="{{ $primary_content->course_id }}"
+                                            data-company_id="{{ $primary_content->company_id }}"
+                                            src="{{ $primary_content->content }}" height="400"
+                                            style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
+                                            allow="fullscreen"
+                                            allowfullscreen></iframe>
 
                                     @else
-                                    <iframe class="sproutvideo-player"
-                                        data-resource_id=""
-                                        data-resume_time=""
-                                        data-url="{{ $primary_content }}"
-                                        data-user_id="{{ auth()->id() }}"
-                                        data-course_user_id=""
-                                        data-course_id=""
-                                        data-company_id=""
-                                        src="{{ $primary_content }}" height="400"
-                                        style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
-                                        allowfullscreen></iframe>
+                                        <iframe class="sproutvideo-player"
+                                            data-resource_id=""
+                                            data-resume_time=""
+                                            data-url="{{ $primary_content }}"
+                                            data-user_id="{{ auth()->id() }}"
+                                            data-course_user_id=""
+                                            data-course_id=""
+                                            data-company_id=""
+                                            src="{{ $primary_content }}" height="400"
+                                            style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;"
+                                            allow="fullscreen"
+                                            allowfullscreen></iframe>
                                     @endif
                                     @endif
                                 </div>

@@ -90,8 +90,9 @@ class RouteServiceProvider extends ServiceProvider
 
     protected function mapAdminRoutes()
     {
-        $base_domain = config('app.admin_domain');
-        $domain = "http://".$base_domain;
+        $base_domain = config('app.domain');
+        $domain = 'admin.'.$base_domain;
+
         Route::domain($domain)
             ->middleware('web')
             ->namespace($this->admin_namespace)

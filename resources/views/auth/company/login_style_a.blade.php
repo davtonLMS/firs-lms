@@ -11,6 +11,8 @@
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
     <!-- Our Custom CSS -->
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
 
@@ -50,7 +52,7 @@
         <div class="col-lg-6 align-items-center order-1 order-lg-2" id="login-part">
             <div class="row mx-auto">
                 <div class="text-center col-md-12 mt-4 mt-lg-0">
-                    <img src="{{ asset($company->logo) }}"  class="img-fluid mb-5" alt="firs" style="width: 100px" />
+                    <img src="{{ asset($company->logo) }}"  class="img-fluid mb-5" alt="davton learn" />
                 </div>
                 <h3 class="text-center col-md-12" style="color:#484747">Account Login</h3>
                 <form class="p-md-5 p-4  col-md-12" id="admin_wrapper" action="" method="post">
@@ -63,6 +65,7 @@
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/password.svg') }}"  class="field--img" alt="email field" />
                         <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">
+                        <span class="position-absolute" style="top: 10px;right:10px;" id="change"><i class="bi bi-eye" id="icon"></i></span>
                     </div>
 
                     <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Sign In</button>
@@ -85,6 +88,7 @@
                     <div class="form-group input--indent position-relative">
                         <img src="{{ asset('hr/img/email.svg') }}"  style="width: 16px" class="field--img" alt="email field" />
                         <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                        <span class="position-absolute top-0">a</span>
                     </div>
 
                     <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
@@ -121,6 +125,14 @@
         $('#forgot-part').hide();
         $('#login-part').show();
     })
+
+    $("#change").on('click', function(event) {
+            event.preventDefault();
+            let $password = $("#password");
+            let isPassword = $password.attr('type') === 'password';
+            $password.attr('type', isPassword ? 'text' : 'password');
+            $('#icon').attr("class", isPassword ? 'bi bi-eye-slash' : 'bi bi-eye')
+        });
 </script>
 
 </body>

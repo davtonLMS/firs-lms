@@ -87,8 +87,8 @@ $today = now()->format('Y-m-d');
                                         @foreach($training as $calender)
                                         @php
 
-                                        $startDate = Carbon::parse($calender->start_date)->format('d, M Y');
-                                        $endDate = Carbon::parse($calender->end_date)->format('d, M Y');
+                                            $startDate = Carbon::parse($calender->start_date)->format('d, M Y');
+                                            $endDate = Carbon::parse($calender->end_date)->format('d, M Y');
                                         @endphp
                                         <tr>
 

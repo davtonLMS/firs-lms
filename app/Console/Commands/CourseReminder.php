@@ -19,6 +19,7 @@ use Barryvdh\Snappy\Facades\SnappyPdf as PDF;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class CourseReminder extends Command
 {
@@ -57,7 +58,7 @@ class CourseReminder extends Command
         $today = Carbon::today();
         $complete_status_id = Status::getId('completed');
         $incomplete_status_id = Status::getId('uncompleted');
-        
+
         $pending = Course_user::whereNotIn('status_id', [$complete_status_id, $incomplete_status_id])
             ->orderBy('id', 'desc')
             ->has('course')
@@ -65,38 +66,94 @@ class CourseReminder extends Command
             ->has('company')
             ->has('user')
             ->get();
-        
+
+        Log::info('Pending course users:', ['count' => $pending->count()]);
+
         if (is_object($pending)) {
             foreach ($pending as $item) {
                 $duration = $item->duration;
-        
+
                 if (!$duration || !$duration->start || !$duration->end) {
                     continue;
                 }
-        
+
                 $company = $item->company;
                 $course = $item->course;
                 $user = $item->user;
-        
+
                 $start = Carbon::parse($duration->start)->startOfDay();
                 $end = Carbon::parse($duration->end)->startOfDay();
-        
+
                 $halfway = $start->copy()->addDays($start->diffInDays($end) / 2)->startOfDay();
+                $threeDaysBeforeEnd = $end->copy()->subDays(3)->startOfDay();
                 $dayBeforeEnd = $end->copy()->subDay()->startOfDay();
-        
+
+                $shouldSend = false;
+                $daysLeft = $today->diffInDays($end, false) . " day(s)";
+
+                // 📅 Send reminder on Monday
+                if ($today->isMonday() && $today->between($start, $end)) {
+                    Log::info("Weekly reminder for user {$user->id}");
+                    $shouldSend = true;
+                }
+
+                // 🔔 3 days before end
+                if ($today->equalTo($threeDaysBeforeEnd)) {
+                    Log::info("3-day reminder for user {$user->id}");
+                    $shouldSend = true;
+                }
+
+                // ⏰ 1 day before end
+                if ($today->equalTo($dayBeforeEnd)) {
+                    Log::info("Final day reminder for user {$user->id}");
+                    $shouldSend = true;
+                }
+
                 // Check if today is either halfway or 1 day before end
-                if ($today->equalTo($halfway) || $today->equalTo($dayBeforeEnd)) {
-                    $daysLeft = $today->diffInDays($end, false) . " day(s)";
-        
+                // if ($today->equalTo($halfway) || $today->equalTo($dayBeforeEnd)) {
+
+                //     $daysLeft = $today->diffInDays($end, false) . " day(s)";
+
+
+                //     Log::info('TODAY A COURSE REMINDER WAS SENT TO ' .  $user->id . ' HalfWay-' . $halfway . ' DayBeforEnd- ' . $dayBeforeEnd . ' Start day- ' . $start . ' End day- ' . $end . ' daysLeft- ' . $daysLeft . "\n");
+                //     $hr = User::where('company_id', $company->id)->where('role_id', Status::getId('hr'))->first();
+                //     $hrName = is_object($hr) ? $hr->firstname . ' ' . $hr->lastname : '';
+
+                //     $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
+                //     if (!empty($company->url)) {
+                //         $loginUrl = $company->url . '/login';
+                //     }
+
+                //     // Prepare email content
+                //     $msg = Emailcontent::getContent('course-reminder');
+                //     $msg = str_replace('{{courseName}}', $course->name, $msg);
+                //     $msg = str_replace('{{userName}}', $user->firstname . ' ' . $user->lastname, $msg);
+                //     $msg = str_replace('{{daysLeft}}', $daysLeft, $msg);
+                //     $msg = str_replace('{{login}}', $loginUrl, $msg);
+                //     $msg = str_replace('{{hrName}}', $hrName, $msg);
+                //     $msg = str_replace('{{companyName}}', $company->name, $msg);
+
+                //     // Send email
+                //     $mailer = new Mail();
+                //     $mailer->subject = 'Course Reminder';
+                //     $mailer->company_id = $company->id;
+                //     $mailer->to = $user->email;
+                //     $mailer->content = $msg;
+                //     $mailer->template = 'company';
+                //     $mailer->save();
+
+                //     SendEmail::dispatch($mailer);
+                // }
+
+                if ($shouldSend) {
                     $hr = User::where('company_id', $company->id)->where('role_id', Status::getId('hr'))->first();
                     $hrName = is_object($hr) ? $hr->firstname . ' ' . $hr->lastname : '';
-        
+
                     $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login';
                     if (!empty($company->url)) {
                         $loginUrl = $company->url . '/login';
                     }
-        
-                    // Prepare email content
+
                     $msg = Emailcontent::getContent('course-reminder');
                     $msg = str_replace('{{courseName}}', $course->name, $msg);
                     $msg = str_replace('{{userName}}', $user->firstname . ' ' . $user->lastname, $msg);
@@ -104,8 +161,7 @@ class CourseReminder extends Command
                     $msg = str_replace('{{login}}', $loginUrl, $msg);
                     $msg = str_replace('{{hrName}}', $hrName, $msg);
                     $msg = str_replace('{{companyName}}', $company->name, $msg);
-        
-                    // Send email
+
                     $mailer = new Mail();
                     $mailer->subject = 'Course Reminder';
                     $mailer->company_id = $company->id;
@@ -113,13 +169,11 @@ class CourseReminder extends Command
                     $mailer->content = $msg;
                     $mailer->template = 'company';
                     $mailer->save();
-        
+
                     SendEmail::dispatch($mailer);
                 }
             }
         }
-        
-
     }
     // public function handle()
     // {

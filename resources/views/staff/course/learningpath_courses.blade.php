@@ -6,7 +6,7 @@
     <nav id="navbar" class="navbar navbar-expand-lg navbar-light bg-light d-none display border">
         <div class="container-fluid">
             <button id="sidebarCollapse" class="btn bg-trans d-inline-block d-lg-none ml-auto" type="button">
-                <i alt="menu" class="fas fa-align-justify text-consolidated"></i>
+                <i alt="menu" class="fas fa-align-justify text-consolidated"></i> 
             </button>
         </div>
     </nav>

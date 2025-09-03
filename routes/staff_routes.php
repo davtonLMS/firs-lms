@@ -35,6 +35,8 @@ Route::middleware(['staff_route','timespent_tracker'])->group(function () {
     Route::get('sf/course/play/{cid}/{slug}', [SfCourseController::class,'takeCourse']);
     Route::get('sf/course/complete/{slug}', [SfCourseController::class,'completeCourse']);
     Route::get('sf/getpdf/{id}', [SfCourseController::class, 'pdfview']);
+    
+    Route::post('sf/course/generate-complete-certificate', [SfCourseController::class,'generateCompletedCoursePdfCertAsync'])->withoutMiddleware('timespent_tracker')->name("staff.generateCert");
 
     Route::post('sf/course/complete', [SfCourseController::class,'completeCourseAuto'])->name('mark_course_completed');
     Route::post('sf/course/save-progress', [SfCourseController::class,'saveCourseProgress'])->name('mark_course_progress');

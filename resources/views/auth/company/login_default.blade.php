@@ -12,6 +12,8 @@
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
     <!-- Our Custom CSS -->
     <link rel="stylesheet" href="{{ asset('hr/css/style.css') }}">
 
@@ -48,6 +50,7 @@
                         <div class="form-group input--indent position-relative">
                             <img src="{{ asset('hr/img/password.svg') }}" class="field--img" alt="email field" />
                             <input type="password" class="form-control" id="password" name="password" placeholder="Enter your Password">
+                            <span class="position-absolute" style="top: 10px;right:10px;" id="change"><i class="bi bi-eye" id="icon"></i></span>
                         </div>
 
                         <p class="text-right" style="">
@@ -155,6 +158,14 @@
             }
         });
     })
+
+    $("#change").on('click', function(event) {
+            event.preventDefault();
+            let $password = $("#password");
+            let isPassword = $password.attr('type') === 'password';
+            $password.attr('type', isPassword ? 'text' : 'password');
+            $('#icon').attr("class", isPassword ? 'bi bi-eye-slash' : 'bi bi-eye')
+        });
 </script>
 
 </body>

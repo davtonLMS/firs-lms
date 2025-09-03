@@ -35,29 +35,29 @@ class AccessControl
         session(['role_permissions'=>$permission_array]);
     }
 
-    public function setUserPermissions(User $user)
-    {
-
-        $permission_array = array();
-        $access_modules = $user->accessPaths;
-
-        if(is_object($access_modules)){
-            foreach ($access_modules as $item)
-            {
-                $routes = Access_routes::where('access_id',$item->access_id)->get();
-
-                if(is_object($routes)){
-                    foreach ($routes as $key) {
-                        if(is_object($key->route)){
-                            array_push($permission_array, $key->route->name.'@'.$key->route->method);
-                        }
-                    }
-                }
-            }
-        }
-
-        session(['user_permissions'=>$permission_array]);
-    }
+//    public function setUserPermissions(User $user)
+//    {
+//
+//        $permission_array = array();
+//        $access_modules = $user->accessPaths;
+//
+//        if(is_object($access_modules)){
+//            foreach ($access_modules as $item)
+//            {
+//                $routes = Access_routes::where('access_id',$item->access_id)->get();
+//
+//                if(is_object($routes)){
+//                    foreach ($routes as $key) {
+//                        if(is_object($key->route)){
+//                            array_push($permission_array, $key->route->name.'@'.$key->route->method);
+//                        }
+//                    }
+//                }
+//            }
+//        }
+//
+//        session(['user_permissions'=>$permission_array]);
+//    }
 
     public function updateRoutes($routepath = '')
     {

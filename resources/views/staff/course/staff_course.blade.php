@@ -390,7 +390,11 @@
                                                 </div>
                                                 <div class="show_button mt-lg-4">
                                                     <div class="mb-3">
-                                                        <a download="" href="{{ getCertLink($comp->id, $comp->created_at) }}" class="btn btn-green font-12 width-150 md-btn-block">Download Certificate</a>
+                                                        @php
+                                                        $allowDownload = true;
+                                                        @endphp
+                                                        <a href="javascript:(0)" data-downloadLink="{{ getCertLink($comp->id, $comp->created_at) }}" data-createAt="{{$comp->created_at}}" data-token="{{csrf_token()}}" data-course-user-id="{{$comp->id}}" data-course-slug="{{$comp->course->slug}}" class="generateCert btn btn-green font-12 width-150 md-btn-block">Download Certificate</a>
+                                                        <!-- <a download="" href="{{ getCertLink($comp->id, $comp->created_at) }}" class="btn btn-green font-12 width-150 md-btn-block">Download Certificate</a> -->
                                                     </div>
                                                 </div>
                                             </div>
@@ -403,6 +407,7 @@
                             </div>
                         </div>
                     </div>
+
 
                     <div class="tab-pane fade" id="nav-uncompleted" role="tabpanel" aria-labelledby="nav-uncompleted-tab">
                         <div class="">

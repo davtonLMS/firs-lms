@@ -4,12 +4,11 @@ namespace App\Console\Commands;
 
 use App\Models\Course_duration;
 use App\Models\Course_user;
-use App\Models\Status;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Log;
 use App\Models\Learning_path_duration;
-
+use App\Models\Status;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Console\Command;
+use Carbon\Carbon;
 
 class SetCourseUserStatus extends Command
 {

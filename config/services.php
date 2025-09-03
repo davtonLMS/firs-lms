@@ -30,4 +30,14 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'zoho' => [
+        'client_id' => env('ZOHO_CLIENT_ID'),
+        'client_secret' => env('ZOHO_CLIENT_SECRET'),
+        'redirect' => env('ZOHO_REDIRECT_URI'),
+        'authorize_url' => 'https://accounts.zoho.com/oauth/v2/auth',
+        'token_url' => 'https://accounts.zoho.com/oauth/v2/token',
+        'userinfo_url' => 'https://www.zohoapis.com/crm/v2/users',
+    ],
+
+
 ];

@@ -8,7 +8,6 @@ use App\Http\Controllers\Controller;
 use App\Jobs\GenerateCertificate;
 use App\Jobs\SendAttachment;
 use App\Jobs\SendEmail;
-use App\Models\Category;
 use App\Models\Certificate;
 use App\Models\Certificate_user;
 use App\Models\Company;
@@ -57,6 +56,8 @@ use Illuminate\Support\Facades\Validator;
 use Jenssegers\Agent\Agent;
 use PhpParser\Node\Expr\AssignOp\Mod;
 
+use Illuminate\Support\Facades\Storage;
+
 //use Validator;
 
 class SfCourseController extends Controller
@@ -66,7 +67,7 @@ class SfCourseController extends Controller
      *
      * @return void
      */
-    protected $page_count = 15;
+    protected $page_count = 30;
     protected $data = array();
     public function __construct()
     {
@@ -101,10 +102,14 @@ class SfCourseController extends Controller
             $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
                 ->with('learningPath', 'learningDuration')
                 ->get();
-
+            // dd($this->data['assigned_paths']);
 
 
             $self_enrolled_id = Course_assignment_type::getId('self-enrollment');
+
+            // $usercourses = Course_user::where('user_id', $user_id)->get();
+
+            // dd($usercourses);
 
             $this->data['assigned_course'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
                 ->with(['course', 'duration'])
@@ -243,13 +248,22 @@ class SfCourseController extends Controller
 
             // dd($userId, $this->data['learning_path']);
 
+            // $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
+            //     ->orderBy('name', 'asc')
+            //     ->get();
+
+            // $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
+            //     ->orderBy('name', 'asc') 
+            //     ->pluck('id');
+
             $this->data['levels'] = Learning_path_level::where('learning_path_id', $learning_path->id)
                 ->orderByRaw('CAST(name AS UNSIGNED) ASC')
                 ->get();
 
             $plucklevels = Learning_path_level::where('learning_path_id', $learning_path->id)
-                ->orderBy('name', 'asc')
+                ->orderByRaw('CAST(name AS UNSIGNED) ASC')
                 ->pluck('id');
+
 
             $this->data['compeleted_courses'] = Course_user::where('learning_path_id', $learning_path->id)
                 ->whereIn('learning_path_level_id', $plucklevels)  // Filter by the level IDs from the learning path
@@ -288,8 +302,11 @@ class SfCourseController extends Controller
             $this->data['course_user'] = $course_user = Course_user::find($course_user_id);
             $this->data['course'] = $course = $course_user->course;
 
+
+            // dd( $course_user->duration);
             //get course duration
-            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            $courseDuration = $course_user->duration;
+            // $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
 
             if ($this->data['course_user']->learning_path_id) {
                 $lpDuration = Learning_path_duration::where('learning_path_id', $this->data['course_user']->learning_path_id)->where('company_id', $company->id)->latest()->first();
@@ -377,12 +394,22 @@ class SfCourseController extends Controller
                 //this is the first time of taking course
                 //set progress bar to 25
                 if (is_object($course_user)) {
-                    //                    $course_user->progress_bar = 25;
+                    $course_user->progress_bar = 25;
                     $course_user->status_id = Status::getId('in-progress');
                     $course_user->start_date = date('Y-m-d');
                     $course_user->save();
                 }
+            } else {
+                // Subsequent views: add 5% but cap at 60%
+                $newProgress = $course_user->progress_bar + 5;
+                if ($newProgress > 60) {
+                    $newProgress = 60;
+                }
+                $course_user->progress_bar = $newProgress;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->save();
             }
+
 
             //check if course has any quiz
             //            $hasQuiz = Quiz::where('course_id',$course->id)->count();
@@ -503,10 +530,12 @@ class SfCourseController extends Controller
             $this->data['course'] = $course = $course_user->course;
 
             //get course duration
-            $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            // $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+            $courseDuration = $course_user->duration;
 
             if ($course_user->learning_path_id) {
-                $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
+                // $lpDuration = Learning_path_duration::where('learning_path_id', $course_user->learning_path_id)->where('company_id', $company->id)->latest()->first();
+                $lpDuration = $course_user->learningPathDuration;
 
                 if (is_object($lpDuration)) {
                     $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
@@ -648,11 +677,12 @@ class SfCourseController extends Controller
             throw new PageException($e);
         }
     }
+    
     public function takeLearingPathCourse(Request $request, $course_id, $lpcid)
     {
         try {
 
-
+            
             $this->data['title'] = 'Course Preview';
             $this->data['company'] = $company = $request->tenant;
             $courseStatusID = Status::getId('completed');
@@ -679,7 +709,6 @@ class SfCourseController extends Controller
                 ->where('user_id', $user_id)
                 ->where('course_id', $learning_path_course->course_id)
                 ->first();
-
 
 
             if (!is_object($course_user)) {
@@ -790,6 +819,7 @@ class SfCourseController extends Controller
             //get course duration
             $lpDuration = Learning_path_duration::where('learning_path_id', $learning_path_course->learning_path_id)->where('company_id', $company->id)->latest()->first();
 
+            
 
             if (is_object($lpDuration)) {
                 $courseStartDate = date("Y-m-d", strtotime($lpDuration->start));
@@ -804,7 +834,8 @@ class SfCourseController extends Controller
                     return redirect("sf/course")->with('error', 'Learning path duration has expired!');
                 }
             } else {
-                $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+                // $courseDuration = Course_duration::where('course_id', $course->id)->where('company_id', $company->id)->latest()->first();
+                $courseDuration = $course_user->duration;
 
 
                 if (is_object($courseDuration)) {
@@ -821,8 +852,6 @@ class SfCourseController extends Controller
                     }
                 }
             }
-
-
 
 
             //get retake count
@@ -864,6 +893,9 @@ class SfCourseController extends Controller
                 ->where('course_user_id', $course_user->id)
                 ->count();
 
+            // dd($view_count, $course_user->id, $course->id);
+
+
             if ($view_count == 0) {
                 //update course user
                 //this is the first time of taking course
@@ -872,7 +904,17 @@ class SfCourseController extends Controller
                 $course_user->status_id = Status::getId('in-progress');
                 $course_user->start_date = date('Y-m-d H:i:s');
                 $course_user->save();
+            } else {
+                // Subsequent views: add 5% but cap at 60%
+                $newProgress = $course_user->progress_bar + 5;
+                if ($newProgress > 60) {
+                    $newProgress = 60;
+                }
+                $course_user->progress_bar = $newProgress;
+                $course_user->status_id = Status::getId('in-progress');
+                $course_user->save();
             }
+
 
 
             //get course modules
@@ -1463,7 +1505,7 @@ class SfCourseController extends Controller
         $name->setOption('margin-bottom', 0);
         $name->save($file_name);
 
-        dd($certificate_path);
+        dd($file_name);
         chmod($file_name, 0777);
     }
 
@@ -2515,15 +2557,25 @@ class SfCourseController extends Controller
                 // $certificate_path = "certificate/accion";
                 $certificate_path = "certificate/firs";
             }
+
             if ($company->domain == "ihatch") {
                 $certificate_path = "certificate/ihatch";
             }
+
             if ($company->domain == "accionmfb") {
                 $certificate_path = "certificate/accion";
             }
 
             if ($company->domain == "learning") {
                 $certificate_path = "certificate/firs";
+            }
+
+            if ($company->domain == 'eonsfleet') {
+                $certificate_path = "certificate/accion";
+            }
+
+            if ($company->domain == "test") {
+                $certificate_path = "certificate/accion";
             }
 
             return view($certificate_path)->with($this->data);
@@ -2548,6 +2600,7 @@ class SfCourseController extends Controller
 
             $this->data['started_date'] = date('F d, Y');
             $this->data['completed_date'] = date('F d,  Y');
+            $this->data['started_date'] = date('d F, Y');
 
             $this->data['user'] = $user = $training_calender_staff->users;
 
@@ -2578,13 +2631,16 @@ class SfCourseController extends Controller
             if ($company->domain == "ihatch") {
                 $certificate_path = "certificate/ihatch";
             }
-
             if ($company->domain == "accionmfb") {
                 $certificate_path = "certificate/accion";
             }
 
             if ($company->domain == "learning") {
                 $certificate_path = "certificate/firs";
+            }
+
+            if ($company->domain == "test") {
+                $certificate_path = "certificate/accion";
             }
 
             return view($certificate_path)->with($this->data);
@@ -2616,6 +2672,7 @@ class SfCourseController extends Controller
             $this->data['course']  = $course = $course_user->course;
 
             $this->data['company'] = $company = $course_user->company;
+            $this->data['started_date'] = $course_user->start_date ? date('d F,', strtotime($course_user->start_date)) : null;
             $this->data['completed_date'] = date('F d,  Y', strtotime($certificate_user->created_at));
             // $this->data['completed_date'] = date('F d,  Y', strtotime($course_user->completed_date));
             $this->data['started_date'] = $course_user->start_date ? date('F d, Y', strtotime($course_user->start_date)) : null;
@@ -2648,7 +2705,7 @@ class SfCourseController extends Controller
                 $certificate_path = "certificate/accion";
             }
 
-            if ($company->domain == "learning") {
+            if ($company->domain == 'firs') {
                 $certificate_path = "certificate/firs";
             }
 
@@ -3001,9 +3058,8 @@ class SfCourseController extends Controller
                 $this->data['course_pool'] = array_merge($course_user, $course_request);
             }
 
-            $categories = Category::where('group', 'course');
 
-            $this->data['categories'] = $categories->get();
+
             return view('staff.course.library')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -3142,6 +3198,102 @@ class SfCourseController extends Controller
             return view('staff.course.course_detail')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
+        }
+    }
+
+    public function generateCompletedCoursePdfCertAsync(Request $request)
+    {
+        try {
+            if (!$request->ajax()) {
+                return response()->json(['message' => 'Invalid request'], 400);
+            }
+
+            $company = $request->tenant;
+            
+            $validator = Validator::make($request->all(), [
+                'course_user_id' => 'required|numeric',
+                'slug' => 'required|string',
+                'type' => 'sometimes|string'
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['message' => $validator->messages()->first()], 422);
+            }
+
+            $validated = $validator->validated();
+            $type = $validated['type'] ?? null;
+            $courseUserId = $validated['course_user_id'];
+
+            $completeStatusId = Status::getId('completed');
+
+
+            $courseUser = Course_user::where([
+                'id' => $courseUserId,
+                'user_id' => Auth::id(),
+                'status_id' => $completeStatusId,
+            ])->orderByDesc('id')
+                ->has('status')
+                ->first();
+
+            // return $courseUser->toArray();
+            if (!$courseUser) {
+                return response()->json([
+                    'message' => 'Record not found, kindly complete your course',
+                    'status' => 'error'
+                ], 404);
+            }
+
+            $certificate = Certificate_user::where([
+                'course_id' => $courseUser->course_id,
+                'user_id'   => Auth::id()
+            ])->orderByDesc('created_at')
+                ->first();
+
+            // return $certificate->toArray();
+
+            // If no certificate exists or forced regeneration
+            if (!$certificate || $type === 'regenerate') {
+                $this->generateCertificate($company, $courseUser);
+                // if ($certificate) {
+                //     GenerateCertificate::dispatch($certificate);
+                // } else {
+                //     // Consider passing courseUser ID or object if needed in job
+                //     // GenerateCertificate::dispatchNow($courseUser);
+                // }
+
+                return response()->json([
+                    'message' => 'Certificate generation started',
+                    'status' => 'processing',
+                    'url' => getCertLink($courseUser->id, $courseUser->created_at)
+                ], 202);
+            }
+
+            // Validate file existence
+            $certPath = base_path('public/' . $certificate->path);
+
+            if (!file_exists($certPath)) {
+                // dd($certPath);
+                GenerateCertificate::dispatch($certificate);
+
+                return response()->json([
+                    'message' => 'Certificate file not found, regenerating...',
+                    'status' => 'processing',
+                    'url' => getCertLink($courseUser->id, $courseUser->created_at)
+                ], 202);
+            }
+
+            // Certificate exists
+            return response()->json([
+                'status' => 'success',
+                'type' => 'exist',
+                'url' => getCertLink($courseUser->id, $courseUser->created_at)
+            ]);
+        } catch (\Throwable $th) {
+            report($th); // Optional: log exception
+            return response()->json([
+                'message' => 'An error occurred while generating certificate',
+                'status' => 'error'
+            ], 500);
         }
     }
 }

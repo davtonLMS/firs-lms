@@ -43,26 +43,13 @@ class HrDivisionController extends Controller
             $this->data['pagename'] = 'division';
 
             if (count($_GET) > 0) {
-                if (isset($_GET['sd']) && isset($_GET['ed'])) {
-                    $fromDate = $_GET['sd'];
-                    $toDate = $_GET['ed'];
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
 
-                    $this->data['division'] = Division::where('company_id', $company->id)
-                        ->orderBy('id', 'desc')
-                        ->whereBetween('created_at', [$fromDate, $toDate])
-                        ->paginate($this->page_count);
-                }
-                
-                if (isset($_GET['s'])) {
-                    $searchTerm = $_GET['s'];
-                    $this->data['division'] = Division::where('company_id', $company->id)
-                        ->where(function ($query) use ($searchTerm) {
-                            $query->where('slug', 'LIKE', "%{$searchTerm}%")
-                                ->orWhere('name', 'LIKE', "%{$searchTerm}%");
-                        })
-                        ->orderBy('id', 'desc')
-                        ->paginate($this->page_count);
-                }
+                $this->data['division'] = Division::where('company_id', $company->id)
+                    ->orderBy('id', 'desc')
+                    ->whereBetween('created_at', [$fromDate, $toDate])
+                    ->paginate($this->page_count);
             } else {
                 $this->data['division'] = Division::where('company_id', $company->id)
                     ->orderBy('id', 'desc')
@@ -161,9 +148,14 @@ class HrDivisionController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $this->data['division_id'] = $division_id;
 
-            $this->data['staff'] = User::where('company_id', $company->id)
-                ->where('division_id', $division_id)
-                ->orderBy('id', 'desc')
+            $staffs = User::where('company_id', $company->id)
+                ->where('division_id', $division_id);
+
+            if ($seachTerm = $request->get('s')) {
+                $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $seachTerm . "')");
+            }
+
+            $this->data['staff'] = $staffs->orderBy('id', 'desc')
                 ->paginate($this->page_count);
 
 

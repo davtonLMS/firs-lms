@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'FIRS LMS'),
+    'name' => env('APP_NAME', 'DavtonLMS'),
 
     /*
     |--------------------------------------------------------------------------
@@ -39,7 +39,7 @@ return [
     |
     */
 
-    'debug' => (bool) env('APP_DEBUG', true),
+    'debug' => (bool) env('APP_DEBUG', false),
 
     /*
     |--------------------------------------------------------------------------
@@ -52,7 +52,7 @@ return [
     |
     */
 
-    'url' => env('APP_URL', 'https://firs.gov.ng'),
+    'url' => env('APP_URL', 'https://davtonlms.com'),
     'pushKey' => 'AAAABPBDhVs:APA91bHdcEE-5h10lDKHX_vId2Yr7_GDy4yzkH9vkdEAZfeLq6CD674dc8nZ5uPzUbO7arxcEm8Zdim4XPnMSkaMtaowLBQ9GdquSlSdKfi5oy5pStjNJ_FpbOljvF_EMfwvGfHjMUaw',
 
 
@@ -66,13 +66,12 @@ return [
     'GOOGLE_RECAPTCHA_SECRET'=>'6LdKVnAjAAAAANpoELkzWMmh18MYOm3LqbiFM95g',
 
 
-    'domain' => env('APP_DOMAIN', 'firs.gov.ng'),
-    'admin_domain' => env('ADMIN_DOMAIN', 'learningadmin.firs.gov.ng'),
+    'domain' => env('APP_DOMAIN', 'davtonlms.com'),
     'password' => '123456',
-    'control_email' => 'oluwafemikorede@gmail.com',
+    'control_email' => 'tobi@davtonlearn.com',
     'chat_license_key' => 'NIDQ6-WESOW-2GJ3U-8VXF8',
 
-    'asset_url' => env('ASSET_URL', 'https://learning.firs.gov.ng'),
+    'asset_url' => env('ASSET_URL', 'https://davtonlms.com'),
 
     'logo' => 'site/assets/img/davtonn.png',
     'emaillogo' => 'img/davtonlogoemail.svg',
@@ -89,7 +88,7 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    'timezone' => 'Africa/Lagos',
 
     /*
     |--------------------------------------------------------------------------
@@ -196,16 +195,15 @@ return [
         Aacotroneo\Saml2\Saml2ServiceProvider::class,
         Mews\Captcha\CaptchaServiceProvider::class,
 
+
         /*
          * Package Service Providers...
          */
-
         /*
          * Application Service Providers...
          */
         App\Providers\AppServiceProvider::class,
         App\Providers\AuthServiceProvider::class,
-        // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\SAML2ServiceProvider::class,

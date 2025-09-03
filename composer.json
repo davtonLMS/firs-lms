@@ -30,7 +30,7 @@
         "jenssegers/agent": "^2.6",
         "josiasmontag/laravel-recaptchav3": "^1.0",
         "laravel/framework": "^9.0",
-        "laravel/socialite": "^5.0",
+        "laravel/socialite": "^5.1",
         "laravel/tinker": "^2.0",
         "laravel/ui": "^3.0",
         "league/oauth2-client": "^2.5",
@@ -40,7 +40,8 @@
         "microsoft/microsoft-graph": "^1.18",
         "owen-it/laravel-auditing": "^12.0",
         "rap2hpoutre/laravel-log-viewer": "^2.0",
-        "socialiteproviders/manager": "^4.8"
+        "socialiteproviders/manager": "^4.8",
+        "socialiteproviders/zoho": "*"
     },
     "require-dev": {
         "spatie/laravel-ignition": "^1.0",
@@ -67,7 +68,7 @@
             "App\\": "app/"
         },
         "classmap": [
-            "database/seeds",
+            "database/seeders",
             "database/factories"
         ]
     },
