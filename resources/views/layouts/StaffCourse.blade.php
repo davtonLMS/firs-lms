@@ -681,19 +681,20 @@
                 },
 
                 upvoteComment: function(commentJSON, success, error) {
-                    console.log(commentJSON);
+                    console.log("a: ",commentJSON);
                     if (isNaN(commentJSON.id)) {
                         console.log('not a number');
 
-                        var upvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course->id ?>";
+                        var upvotesURL = "<?php echo url('likecomment'); ?>" + `/${commentJSON.id }` + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course->id ?>";
 
-                        var downvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+                        var downvotesURL = "<?php echo url('likecomment'); ?>" + `/${commentJSON.id}` + '?down=yes&jqcid=yes';
 
                     } else {
 
                         console.log('a number');
-                        var upvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id;
-                        var downvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
+                        var upvotesURL = "<?php echo url('likecomment'); ?>" + `/${commentJSON.id}`;
+                        var downvotesURL = `<?php echo url('likecomment') . '/'; ?>${commentJSON.id}?down=yes`;
+
                         console.log(downvotesURL);
                     }
 
@@ -732,9 +733,9 @@
             });
         });
     </script>
-{{--@endif--}}
+    {{--@endif--}}
 
- 
+
 </body>
 @include('layouts.firebasepush')
 

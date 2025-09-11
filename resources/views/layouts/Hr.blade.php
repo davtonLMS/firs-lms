@@ -207,6 +207,7 @@ $value = Cache::get('your_cache_key');
     {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
     <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
     <script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/zebra_datepicker.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
 
     <script>
@@ -1313,7 +1314,6 @@ $value = Cache::get('your_cache_key');
 
     @if((isset($staff_page) && $staff_page == 'yes') || (isset($staff)))
     <script>
-
         $(document).ready(function() {
 
             const currentPath = window.location.pathname;
@@ -1582,7 +1582,6 @@ $value = Cache::get('your_cache_key');
                         });
 
                     });
-                    var api = this.api();
 
                     api.settings()[0]._staffnameColIndex = api.columns().header().toArray()
                         .findIndex(function(th) {

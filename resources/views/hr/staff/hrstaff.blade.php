@@ -116,7 +116,8 @@
                                                 <th class="text-dark">Full Name</th>
                                                 <th class="text-dark">Email</th>
                                                 <th class="text-dark select-filter">Gender</th>
-                                                <th class="text-dark select-filter">Department</th>
+                                                <th class="text-dark select-filter">Job Title</th>
+                                                <th class="text-dark select-filter">Office</th>
                                                 <th class="text-dark">Registered On</th>
                                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                                             </tr>
@@ -563,7 +564,7 @@
                 <div class="form-group col-lg-6">
                     <select type="text" class="custom-select dim" name="division_id">
                         <option>Group</option>
-                        @foreach($division as $dep)
+                        @foreach($groups as $dep)
                         <option value="{{ $dep->id }}">{{ $dep->name }}</option>
                         @endforeach
                     </select>
@@ -668,7 +669,7 @@
                             <div class="form-group col-lg-6">
                                 <select type="text" class="custom-select dim" name="division_id" id="ess_dvid">
                                     <option>Group</option>
-                                    @foreach($division as $dep)
+                                    @foreach($groups as $dep)
                                     <option value="{{ $dep->id }}">{{ $dep->name }}</option>
                                     @endforeach
                                 </select>

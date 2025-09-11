@@ -63,7 +63,6 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Validator;
 use Maatwebsite\Excel\Facades\Excel;
-use Illuminate\Support\Facades\Bus;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -123,14 +122,15 @@ class HrCourseController extends Controller
             $this->data['courses'] = $courses->groupBy('course_id')->orderBy('id', 'desc')->get();
 
 
-            //            $learning_paths = Learning_path::where('company_id', $company->id);
-            //            if (isset($_GET['sd']) && isset($_GET['ed'])) {
-            //                $fromDate = $_GET['sd'];
-            //                $toDate = $_GET['ed'];
-            //                if (!empty($_GET['sd']) && !empty($_GET['ed']))
-            //                    $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
-            //            }
-            //            $this->data['learning_paths'] = $learning_paths->get();
+            $learning_paths = Learning_path::where('company_id', $company->id);
+            if (isset($_GET['sd']) && isset($_GET['ed'])) {
+                $fromDate = $_GET['sd'];
+                $toDate = $_GET['ed'];
+                if (!empty($_GET['sd']) && !empty($_GET['ed']))
+                    $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
+            }
+            $this->data['learning_paths'] = $learning_paths->get();
+
 
             $categories = Category::where('group', 'course');
             if (isset($_GET['sd']) && isset($_GET['ed'])) {
@@ -191,7 +191,7 @@ class HrCourseController extends Controller
                     $learning_paths->whereBetween('created_at', [$fromDate, $toDate]);
             }
 
-            if(isset($_GET['pname'])){
+            if (isset($_GET['pname'])) {
                 $search = $_GET['pname'];
                 $learning_paths->whereRaw("MATCH (`name`) AGAINST ('" . $search . "')");
             }
@@ -259,7 +259,7 @@ class HrCourseController extends Controller
         }
     }
 
-        public function learningPathCoursesView(Request $request, $slug)
+    public function learningPathCoursesView(Request $request, $slug)
     {
         try {
 
@@ -309,7 +309,7 @@ class HrCourseController extends Controller
     }
 
     public function staffCourses(Request $request, $user_id)
-    { 
+    {
         try {
             $this->data['company'] = $company = $request->tenant;
             $this->data['staff'] = User::find($user_id);
@@ -323,7 +323,7 @@ class HrCourseController extends Controller
             $type_staff_id = Course_assignment_type::getId('staff');
 
 
-                   $uncompletedID = Status::getId('uncompleted');
+            $uncompletedID = Status::getId('uncompleted');
             $completedID = Status::getId('completed');
             $inProgressID = Status::getId('in-progress');
             $requestedID = CourseMode::getId('requested');
@@ -335,10 +335,10 @@ class HrCourseController extends Controller
             //     ->get();
 
             $this->data['requested_course'] = Course_request::where('user_id', $user_id)
-            ->whereNull('status_id')
-            ->with('course')
-            ->orderBy('id', 'desc')
-            ->get();
+                ->whereNull('status_id')
+                ->with('course')
+                ->orderBy('id', 'desc')
+                ->get();
 
             $this->data['assigned_paths'] = Learning_path_staff::where('user_id', $user_id)
                 ->with('learningPath', 'learningDuration')
@@ -356,7 +356,7 @@ class HrCourseController extends Controller
             //     )
             //     ->paginate($this->page_count);
 
-            
+
             $this->data['assigned_course'] = Course_user::where('user_id', $user_id)->where('learning_path_id', null)
                 ->has('course')
                 ->has('duration')
@@ -375,7 +375,7 @@ class HrCourseController extends Controller
                 ->orderBy('id', 'desc')
                 ->whereNull('visible')
                 ->paginate($this->page_count);
-// dd($this->data['assigned_course']);s
+            // dd($this->data['assigned_course']);s
 
             $this->data['selfenrolled_course'] = Course_user::where('user_id', $user_id)
                 ->where('company_id', $company->id)
@@ -398,14 +398,14 @@ class HrCourseController extends Controller
 
             $this->data['uncompleted_course'] = Course_user::where('user_id', $user_id)
                 ->where('company_id', $company->id)
-                 ->whereIn('status_id', [
+                ->whereIn('status_id', [
                     Status::getId('uncompleted', 'course'),
                     Status::getId('failed', 'course'),
                 ])
                 ->with('course')
                 ->whereNull('visible')
                 ->paginate($this->page_count);
-            
+
 
 
 
@@ -3110,7 +3110,7 @@ class HrCourseController extends Controller
     {
         try {
 
-            
+
             $this->data['company'] = $company = $request->tenant;
 
 
@@ -3150,7 +3150,7 @@ class HrCourseController extends Controller
     {
         try {
 
-            
+
             $this->data['company'] = $company = $request->tenant;
 
             $validator = Validator::make($request->all(), [
@@ -3178,7 +3178,6 @@ class HrCourseController extends Controller
         } catch (\Exception $e) {
             throw new PageException($e);
         }
-    
     }
 
     public function learningPathCourses(Request $request, $learning_path_level_id)
@@ -3305,7 +3304,7 @@ class HrCourseController extends Controller
                         $course_duration = Course_duration::where('company_id', $company->id)
                             ->where('course_id', $l_path_c->course_id)
                             ->orderBy('id', 'desc')
-                            ->first(); 
+                            ->first();
 
                         //assign user to course user table
                         $course_user = new Course_user();
