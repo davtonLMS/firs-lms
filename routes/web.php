@@ -82,7 +82,7 @@ Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);
 
 
-Route::get('/davton/oidc/redirect', [OIDCAuthController::class, 'handleOIDCredirect']);
+
 
 Route::get('logout', [LoginController::class, 'logout']);
 Route::post('/captcha-validation', [CaptchaServiceController::class, 'capthcaFormValidate']);
@@ -146,4 +146,21 @@ Route::get('invoice/view/{id}', [TransactionController::class,'invoiceView']);
 
 Route::get('/phpinfo', function () {
     phpinfo();
+});
+
+Route::get('/davton/oidc/redirect', [OIDCAuthController::class, 'handleOIDCredirect']);
+
+Route::group(['prefix' => 'auth/oidc', 'as' => 'oidc.'], function () {
+    // Show login page
+    Route::get('/login', [OIDCAuthController::class, 'showLogin'])->name('login');
+    
+    // Handle OIDC callback
+    Route::get('/callback', [OIDCAuthController::class, 'handleOIDCredirect'])->name('callback');
+    
+    // Handle logout
+    Route::post('/logout', [OIDCAuthController::class, 'logout'])->name('logout');
+    Route::get('/logout', [OIDCAuthController::class, 'logout'])->name('logout.get');
+    
+    // Token refresh endpoint (for AJAX calls)
+    Route::post('/refresh-token', [OIDCAuthController::class, 'refreshToken'])->name('refresh.token');
 });
