@@ -220,7 +220,7 @@ class HrSettingController extends Controller
 
             $this->data['pagename'] = 'admins';
 
-            $admins = User::where('company_id', $company->id)
+            $admins = User::with('accessPaths')->where('company_id', $company->id)
                 ->where('sub_admin', 1)
                 ->where('id', '!=', Auth::id());
 
@@ -230,6 +230,14 @@ class HrSettingController extends Controller
             }
 
             $this->data['admins'] = $admins->paginate(10);
+            $this->data['access'] = Route::where('name', '!=', '')
+                ->where('name', '!=', 'hr.Dashboard')
+                ->get()
+                ->map(function ($route) {
+                    $label = strtoupper($route->method ?? 'GET') . ' — ' . $route->uri . ' (' . str_replace('tenant.hr.', '', $route->name) . ')';
+                    $route->display_label = $label;
+                    return $route;
+                });
 
             return view('hr.setting.hr_admins')->with($this->data);
         } catch (\Exception $e) {
@@ -338,16 +346,66 @@ class HrSettingController extends Controller
             foreach ($access_ids as $aci) {
                 $routeModel = Route::where('id', $aci)->first();
                 $access_user = new Access_user();
-                $access_user->route_name = $routeModel->name;
-                $access_user->controller = $routeModel->controller;
-                $access_user->uri = $routeModel->uri;
-                $access_user->company_id = $company->id;
+                $access_user->access_id = $aci;
+                // $access_user->route_name = $routeModel->name;
+                // $access_user->controller = $routeModel->controller;
+                // $access_user->uri = $routeModel->uri;
+                // $access_user->company_id = $company->id;
                 $access_user->user_id = $user->id;
                 $access_user->save();
             }
 
 
             return redirect('hr/admins')->with('success', 'Admin added successfully');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function adminsEdit(Request $request)
+    {
+        // dd($request->all());
+
+        try {
+            $company = $request->tenant;
+
+            $user = User::where('id', $request->user_id)
+                ->where('company_id', $company->id)
+                ->firstOrFail();
+
+            // Validate company-specific email
+            if ($company->domain == "accionmfb" && !str_contains($user->email, '@accionmfb.com')) {
+                return back()->with('error', "Email must be an Accion MFB email address");
+            }
+
+            $access_ids = $request->input('access_id', []);
+            if (empty($access_ids)) {
+                return back()->with('error', 'Access ID is required');
+            }
+
+            // Fetch all route models at once
+            $routes = Route::whereIn('id', $access_ids)->get()->keyBy('id');
+
+            // First delete old access not in new list
+            Access_user::where('user_id', $user->id)
+                ->whereNotIn('access_id', $access_ids)
+                ->delete();
+
+            // Add/update new access
+            foreach ($access_ids as $aci) {
+                $routeModel = $routes[$aci];
+
+                $access_user = new Access_user();
+                $access_user->access_id = $aci;
+                // $access_user->route_name = $routeModel->name;
+                // $access_user->controller = $routeModel->controller;
+                // $access_user->uri = $routeModel->uri;
+                // $access_user->company_id = $company->id;
+                $access_user->user_id = $user->id;
+                $access_user->save();
+            }
+
+            return redirect('hr/admins')->with('success', 'Admin updated successfully');
         } catch (\Exception $e) {
             throw new PageException($e);
         }

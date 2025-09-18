@@ -217,6 +217,7 @@ Route::middleware(['hr_route', 'company_role', 'timespent_tracker'])
     Route::post('hr/admin/profile',  [HrSettingController::class, 'adminProfileSave']);
     Route::get('hr/admins/add',  [HrSettingController::class, 'adminsAdd']);
     Route::post('hr/admins/add',  [HrSettingController::class, 'adminsSave']);
+    Route::put('hr/admins/edit',  [HrSettingController::class, 'adminsEdit']);
 
     Route::get('hr/access',  [HrAccessController::class, 'index']);
     Route::get('hr/access/updateroute',  [HrAccessController::class, 'routes']);

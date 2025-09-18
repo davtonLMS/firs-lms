@@ -41,7 +41,6 @@
                             </div>
                         </div>
                         <hr class="my-0" />
-
                         <div class="p-4 row">
                             <div class="col-lg-8">
                                 <div class="border border-bottom-0 rounded">
@@ -102,7 +101,9 @@
                                                         </a>
                                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
                                                             <a class="dropdown-item font-12 editAdminUser" data-toggle="modal"
-                                                                data-name="{{ $adm->name }}" data-id="{{ $adm->id }}">Edit
+                                                                data-name="{{ $adm->name }}" data-id="{{ $adm->id }}"
+                                                                data-fname="{{$adm->firstname }}"
+                                                                data-access="{{ $adm->accessPaths->pluck("access_id") }}">Edit
                                                                 Detail</a>
 
                                                             <a class="dropdown-item font-12"
@@ -230,5 +231,58 @@
         </div>
     </div>
     <!-- Department Modal End -->
+
+
+    <!-- Edit admin Modal -->
+    <div class="modal fade" id="editAdminstaff" tabindex="-1" role="dialog" aria-labelledby="editSingleStaff"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title text-center mx-auto">Edit Staff Detail</h6>
+                    <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
+                            <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
+                        </span> </button>
+                </div>
+                <div class="modal-body">
+                    <form action="{{ url('hr/admins/edit') }}" method="post">
+                        @csrf
+                        @method('PUT')
+                        <input type="hidden" id="ess_id" name="user_id">
+                        <div class="form-row">
+                           
+                            <div class="form-group col-lg-10">
+                                <select name="access_id[]" id="ess_access" class="select2" multiple style="width:100%"
+                                    data-placeholder="Assign access points here">
+                                    <option value="">Please select</option>
+                                    @foreach($access as $item)
+                                        <!-- <option value="{{ $item->id }}" >
+                                                                                                        {{ str_starts_with($item->name, 'tenant.hr.') ? substr($item->name, 10) : $item->name }}
+                                                                                                    </option> -->
+                                        <option value="{{ $item->id }}">
+                                            {{ $item->display_label }}
+                                        </option>
+
+                                    @endforeach
+
+                                </select>
+                            </div>
+
+
+                        </div>
+
+                        <!-- <div class="row mt-5"> -->
+                        <div class="col-lg-4 ml-auto mx-0" id="submit">
+                            <button type="submit" class="btn btn-success font-14 btn-block ml-auto">Save</button>
+                        </div>
+                        <!-- </div> -->
+                </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- single staff upload Modal End -->
 
 @endsection
