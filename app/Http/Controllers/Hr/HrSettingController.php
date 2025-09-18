@@ -220,10 +220,16 @@ class HrSettingController extends Controller
 
             $this->data['pagename'] = 'admins';
 
-            $this->data['admins'] = User::where('company_id', $company->id)
+            $admins = User::where('company_id', $company->id)
                 ->where('sub_admin', 1)
-                ->where('id', '!=', Auth::id())
-                ->get();
+                ->where('id', '!=', Auth::id());
+
+            if (isset($_GET['s'])) {
+                $searchTerm = $_GET['s'];
+                $admins->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+            }
+
+            $this->data['admins'] = $admins->paginate(10);
 
             return view('hr.setting.hr_admins')->with($this->data);
         } catch (\Exception $e) {
@@ -237,6 +243,13 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
             $this->data['company'] = $company = $request->tenant;
 
+            $staff_role_id = Role::getId('staff');
+            $staffs = User::where('company_id', $company->id)
+                ->where('role_id', $staff_role_id)
+                ->select('firstname', 'lastname', 'email', 'id')
+                ->orderBy('id', 'desc');
+
+            $this->data['staffs'] = $staffs;
             // $this->data['access'] = Route::where('name','!=', '')->where('name','!=','hr.Dashboard')->get();
             $this->data['access'] = Route::where('name', '!=', '')
                 ->where('name', '!=', 'hr.Dashboard')
@@ -259,8 +272,10 @@ class HrSettingController extends Controller
     {
         try {
             $company = $request->tenant;
-
             $password = "dvs" . time();
+
+
+
 
             $email = $request->input('email');
             $is_user_exist = User::where('email', $email)->where('company_id', $company->id)->first();
@@ -269,9 +284,11 @@ class HrSettingController extends Controller
                 return back()->with('error', "Email must be an Accion MFB email address");
             }
 
+
             if (is_object($is_user_exist)) {
                 $user = $is_user_exist;
-                User::where('email', $email)->update(['sub_admin' => 1]);
+                // User::where('email', $email)->update(['sub_admin' => 1]);
+                $user->update(['sub_admin' => 1]);
             } else {
                 //add hr
                 $user = new User();
@@ -306,23 +323,26 @@ class HrSettingController extends Controller
                 SendEmail::dispatch($mail);
             }
 
+            $access_ids = $request->input('access_id', []);
+            if (empty($access_ids)) {
+                return back()->with('error', 'Access ID is required');
+            }
 
-            $access_ids = $request->input('access_id');
 
-            //            $access_user = new Access_user();
-            //            $access_user->user_id = $user->id;
-            //            $access_user->route_name = 'tenant.hr.Dashboard';
-            //            $access_user->company_id = $company->id;
-            //            $access_user->save();
+            // $access_user = new Access_user();
+            // $access_user->user_id = $user->id;
+            // $access_user->route_name = 'tenant.hr.Dashboard';
+            // $access_user->company_id = $company->id;
+            // $access_user->save();
 
             foreach ($access_ids as $aci) {
                 $routeModel = Route::where('id', $aci)->first();
                 $access_user = new Access_user();
-                $access_user->user_id = $user->id;
                 $access_user->route_name = $routeModel->name;
                 $access_user->controller = $routeModel->controller;
                 $access_user->uri = $routeModel->uri;
                 $access_user->company_id = $company->id;
+                $access_user->user_id = $user->id;
                 $access_user->save();
             }
 
@@ -506,7 +526,7 @@ class HrSettingController extends Controller
             $this->data['company'] = $company = $request->tenant;
 
 
-            $openlibrary =  OpenLibrary::where('company_id', $company->id)->where('id', $request->input('library_id'))->first();
+            $openlibrary = OpenLibrary::where('company_id', $company->id)->where('id', $request->input('library_id'))->first();
             if (!is_object($openlibrary)) {
                 return back()->with('error', 'Open Library record not found!');
             }

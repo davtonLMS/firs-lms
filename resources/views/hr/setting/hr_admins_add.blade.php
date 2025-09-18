@@ -69,6 +69,22 @@
                                             <label for="email" class="small">Email</label>
                                             <input type="email" class="form-control form-control-sm" id="email" placeholder="name@example.com" name="email">
                                         </div>
+
+                                        {{--<div class="form-group col-lg-10">
+                                            <select name="staffids[]" id="" class="custom-select select2 select-search-staff-user" multiple style="width:100%" data-placeholder="Select Staff">
+                                                <option value="">Select staff</option>
+                                                @foreach($staffs as $staff)
+                                                    <!-- <option value="{{ $staff->id }}" >
+                                                        {{ str_starts_with($staff->name, 'tenant.hr.') ? substr($staff->name, 10) : $staff->name }}
+                                                    </option> -->
+                                                    <option value="{{ $staff->id }}">
+                                                        {{ $staff->firstname . ' '. $staff->lastname }}
+                                                    </option>
+
+                                                @endforeach
+                                                
+                                            </select>
+                                        </div>--}}
                                     </div>
 
                                     <div class="form-row">

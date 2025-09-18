@@ -115,9 +115,9 @@ class HrStaffController extends Controller
 
             // firstname, lastname, staffid, email, id, subsidiary, department_id, created_at, division_id, stafflevel, job_title, gender_id, phone
 
-            $staffs = User::where('company_id', $company->id)
+            $staffs = User::with(['status'])->where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
-                ->select('firstname', 'lastname', 'staffid', 'subsidiary_id', 'email', 'id', 'department_id', 'created_at', 'division_id', 'stafflevel', 'job_title', 'gender_id', 'phone')
+                ->select('firstname', 'lastname', 'staffid', 'subsidiary_id', 'email', 'id', 'department_id', 'created_at', 'division_id', 'stafflevel', 'job_title', 'gender_id', 'phone', "status_id")
                 ->orderBy('id', 'desc');
 
             // $staffs->load(['subsidiary', 'gender', 'division']);
@@ -145,6 +145,9 @@ class HrStaffController extends Controller
             }
 
             $this->data['staffs'] = $staffs->paginate(30);
+
+
+            // dd($staffs->paginate(1));
 
 
             $this->data['company_courses'] = Course_company::where('company_id', $company->id)
@@ -192,6 +195,9 @@ class HrStaffController extends Controller
                     return redirect('hr/staff')->with('error', 'Learning Group already exists!');
                 }
             }
+
+
+            // dd($this->data);
 
             return view('hr.staff.hrstaff')->with($this->data);
         } catch (\Exception $e) {

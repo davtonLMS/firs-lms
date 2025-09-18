@@ -118,6 +118,7 @@
                                                 <th class="text-dark select-filter">Gender</th>
                                                 <th class="text-dark select-filter">Job Title</th>
                                                 <th class="text-dark select-filter">Office</th>
+                                                <th class="text-dark select-filter">Status</th>
                                                 <th class="text-dark">Registered On</th>
                                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                                             </tr>
@@ -144,6 +145,11 @@
                                                 <td class="text-dark">
                                                     @if(is_object($sta->department))
                                                     {{ $sta->department->name }}
+                                                    @endif
+                                                </td>
+                                                <td class="text-dark">
+                                                    @if(is_object($sta->status))
+                                                    {{ $sta->status->name }}
                                                     @endif
                                                 </td>
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($sta->created_at)) }}</td>
@@ -176,6 +182,7 @@
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_staff_to_group" data-id="{{ $sta->id }}">Assign Staff to Group</a>
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff" data-id="{{ $sta->id }}">Assign Course</a>
                                                         <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>
+
                                                         @if(is_object($sta->status))
                                                         @if($sta->status->slug == 'inactive')
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/enable/'.$sta->id) }}" onclick="return confirm('Are you sure')">Enable Staff </a>

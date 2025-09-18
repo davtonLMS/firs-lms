@@ -3225,16 +3225,14 @@ class HrCourseController extends Controller
                 ->orderBy('id', 'desc')
                 ->get();
 
-
-
-            $this->data['learning_staffs'] = Learning_path_staff::where('learning_path_id', $learning_path_id)
+                $learning_staffs = Learning_path_staff::where('learning_path_id', $learning_path_id)
                 ->with('user')
                 ->whereHas('user', function ($query) use ($searchTerm) {
                     if ($searchTerm) $query->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
-                })
-                ->paginate($this->page_count);
+                });
 
-            $this->data['learning_staffs'] = $learning_staffs;
+
+            $this->data['learning_staffs'] = $learning_staffs->paginate($this->page_count);
 
             return view('hr.course.hr_learningpath_staff')->with($this->data);
         } catch (\Exception $e) {
