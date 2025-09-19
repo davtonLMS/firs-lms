@@ -144,7 +144,7 @@ class HrStaffController extends Controller
                 $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
             }
 
-            $this->data['staffs'] = $staffs->paginate(30);
+            $this->data['staffs'] = $staffs->paginate(30); 
 
 
             $this->data['company_courses'] = Course_company::where('company_id', $company->id)

@@ -202,6 +202,7 @@ class LoginController extends Controller
         if (!is_object($emailExist)) {
             $this->guard()->logout();
             $request->session()->invalidate();
+            // dd('no account');
             return redirect('login')->with('error', 'account does not exist!');
         }
 
