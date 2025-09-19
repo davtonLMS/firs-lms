@@ -54,7 +54,7 @@ class CheckAndResetUserExpiredCourses extends Command
                 ->orWhere("status_id", $inprogresstatusId)
                 ->update([
                     'status_id' => $uncompletestatusId,
-                    "passmark" => null,
+                    // "passmark" => null,
                     "score" => null
                 ]);
 
