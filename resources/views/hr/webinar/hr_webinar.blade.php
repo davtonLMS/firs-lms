@@ -162,10 +162,10 @@ $today = now()->format('Y-m-d');
                             <div class="tab-pane fade show active px-3" id="nav-single-staff" role="tabpanel" aria-labelledby="nav-single-staff-tab">
                                 <div class="row">
                                     <div class="form-group col-lg-9 select2-webinar">
-                                        <select class="create-webinars w-100 contact check1" name="staffs[]" id="select-contact" multiple="multiple">
-                                            @foreach($staffs as $item)
+                                        <select class="custom-select select-search-staff-user" name="staffs[]" id="select-contact" multiple="multiple">
+                                            {{--@foreach($staffs as $item)
                                             <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
-                                            @endforeach
+                                            @endforeach--}}
                                         </select>
                                     </div>
                                     <div class="form-group col-lg-3">
