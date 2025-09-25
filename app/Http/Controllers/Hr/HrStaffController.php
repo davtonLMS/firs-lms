@@ -144,7 +144,7 @@ class HrStaffController extends Controller
                 $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
             }
 
-            $this->data['staffs'] = $staffs->paginate(30);
+            $this->data['staffs'] = $staffs->paginate(30); 
 
 
             // dd($staffs->paginate(1));

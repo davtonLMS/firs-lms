@@ -3,41 +3,333 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
 use Illuminate\Http\Request;
 use App\Models\Role;
+use App\Services\OIDCService;
 use App\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class OIDCAuthController extends Controller
 {
+    protected $oidcService;
+
+    public function __construct(OIDCService $oidcService)
+    {
+        $this->oidcService = $oidcService;
+    }
+
+    public function showLogin()
+    {
+        if (Auth::check()) {
+            return $this->redirectToDashboard(Auth::user());
+        }
+
+        $authData = $this->oidcService->getAuthorizationUrl();
+
+        // dd($authData);
+        return view('auth.oidc-login', [
+            'auth_url' => $authData['url'],
+        ]);
+    }
+
+    /**
+     * Handle OIDC redirect callback
+     */
     public function handleOIDCredirect(Request $request)
     {
         try {
-            $host = $request->getHost();
+            // Log the complete request for debugging
+            $this->logRequestDetails($request);
 
-            // Collect headers
+            // Check for error in callback
+            if ($request->has('error')) {
+                Log::error('OIDC Callback Error', [
+                    'error' => $request->get('error'),
+                    'error_description' => $request->get('error_description'),
+                ]);
+
+                return redirect()->route('oidc.login')
+                    ->withErrors(['oidc' => 'Authentication failed: ' . $request->get('error_description', $request->get('error'))]);
+            }
+
+            // Validate required parameters
+            if (!$request->has('code') || !$request->has('state')) {
+                Log::error('OIDC Callback Missing Parameters', [
+                    'has_code' => $request->has('code'),
+                    'has_state' => $request->has('state'),
+                ]);
+
+                return redirect()->route('oidc.login')
+                    ->withErrors(['oidc' => 'Invalid callback parameters']);
+            }
+
+            // // Validate state for CSRF protection
+            // if (!$this->oidcService->validateState($request->get('state'))) {
+            //     Log::error('OIDC State Validation Failed', [
+            //         'received_state' => $request->get('state'),
+            //         'session_state' => session('oidc_state'),
+            //     ]);
+
+            //     return redirect()->route('oidc.login')
+            //         ->withErrors(['oidc' => 'Invalid state parameter. Possible CSRF attack.']);
+            // }
+
+            // Exchange code for tokens
+            $tokenResult = $this->oidcService->exchangeCodeForTokens($request->get('code'));
+
+            if (!$tokenResult['success']) {
+                Log::error('OIDC Token Exchange Failed', ['error' => $tokenResult['error']]);
+
+                return redirect()->route('oidc.login')
+                    ->withErrors(['oidc' => 'Failed to exchange authorization code for tokens']);
+            }
+
+            $tokenData = $tokenResult['data'];
+
+            // Get user information
+            $userInfoResult = $this->oidcService->getUserInfo($tokenData['access_token']);
+
+            if (!$userInfoResult['success']) {
+                Log::error('OIDC UserInfo Failed', ['error' => $userInfoResult['error']]);
+
+                return redirect()->route('oidc.login')
+                    ->withErrors(['oidc' => 'Failed to get user information']);
+            }
+
+            $userData = $userInfoResult['data'];
+            Log::info('OIDC Login Success', [
+                'userData' => $userData,
+                'email' => $userData['email'] ?? null,
+                'role' => $userData['role'] ?? 'none',
+            ]);
+            // Find or create user
+            $user = $this->findOrCreateUser($userData, $tokenData);
+
+            if (!$user) {
+                return redirect()->route('oidc.login')
+                    ->withErrors(['oidc' => 'Failed to create or find user account']);
+            }
+
+            // Store OIDC session data
+            $this->storeOIDCSession($tokenData);
+
+            // Log the user in
+            Auth::login($user);
+
+            Log::info('OIDC Login Success', [
+                'user_id' => $user->id,
+                'email' => $user->email,
+                'role' => $user->role->name ?? 'none',
+            ]);
+
+            // Redirect to appropriate dashboard
+            return $this->redirectToDashboard($user);
+        } catch (\Exception $e) {
+            Log::error('OIDC Callback Exception', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return redirect()->route('oidc.login')
+                ->withErrors(['oidc' => 'An unexpected error occurred during authentication']);
+        }
+    }
+
+
+    public function logout(Request $request)
+    {
+        $user = Auth::user();
+
+        Log::info('OIDC Logout', [
+            'user_id' => $user->id ?? null,
+            'email' => $user->email ?? null,
+        ]);
+
+        // Clear Laravel session
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        // Get OIDC logout URL
+        $logoutUrl = $this->oidcService->getLogoutUrl();
+
+        // Redirect to OIDC provider logout or home
+        if ($logoutUrl) {
+            return redirect($logoutUrl);
+        }
+
+        return redirect()->route('oidc.login')
+            ->with('success', 'You have been logged out successfully');
+    }
+
+
+    /**
+     * Find or create user from OIDC data
+     */
+    protected function findOrCreateUser(array $userData, array $tokenData): ?User
+    {
+        try {
+
+            $company = Company::where('domain', 'learning')->first();
+            $email = $userData['email'] ?? null;
+            $name = $userData['name'] ?? $userData['given_name'] . ' ' . $userData['family_name'] ?? 'Unknown User';
+            $oidcSubject = $userData['sub'] ?? null;
+
+            if (!$email) {
+                Log::error('OIDC User Creation Failed - No Email', ['user_data' => $userData]);
+                return null;
+            }
+
+            // Try to find existing user by email
+            $user = User::where('email', $email)->first();
+
+            if ($user) {
+                // Update existing user with OIDC data
+                // $user->update([
+                //     'oidc_subject' => $oidcSubject,
+                //     'name' => $name,
+                // ]);
+
+                Log::info('OIDC User existing trying to login', [
+                    'user_id' => $user->id,
+                    'email' => $email,
+                ]);
+            } else {
+                // Create new user
+                $user = User::create([
+                    'firstname' => $name,
+                    'email' => $email,
+                    'password' => Hash::make(uniqid()), // Random password since we use OIDC
+                    'role_id' => Role::getId('staff'),
+                    'company_id' => $company->id,
+                    'password_update' => 1,
+
+                ]);
+
+
+
+                Log::info('OIDC User Created', [
+                    'user_id' => $user->id,
+                    'email' => $email,
+                ]);
+            }
+
+            return $user;
+        } catch (\Exception $e) {
+            Log::error('OIDC User Creation Exception', [
+                'message' => $e->getMessage(),
+                'user_data' => $userData,
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return null;
+        }
+    }
+
+
+
+    protected function determineUserRole(array $userData): ?Role
+    {
+        try {
+            // Check if role is provided in OIDC claims
+            $oidcRole = $userData['role'] ?? $userData['roles'] ?? $userData['groups'] ?? null;
+
+            if (is_array($oidcRole)) {
+                $oidcRole = $oidcRole[0] ?? null; // Take first role if multiple
+            }
+
+            $roleMappings = config('oidc.role_mapping');
+
+            // Try to map OIDC role to local role
+            if ($oidcRole && isset($roleMappings[$oidcRole])) {
+                $localRoleName = $roleMappings[$oidcRole];
+                return Role::where('name', $localRoleName)->first();
+            }
+
+            // Default to 'user' role if no specific role found
+            return Role::where('name', 'user')->first();
+        } catch (\Exception $e) {
+            Log::error('Role Determination Failed', [
+                'message' => $e->getMessage(),
+                'user_data' => $userData,
+            ]);
+
+            // Return default user role
+            return Role::where('name', 'user')->first();
+        }
+    }
+
+    /**
+     * Store OIDC session data
+     */
+    protected function storeOIDCSession(array $tokenData): void
+    {
+        session([
+            'oidc_access_token' => $tokenData['access_token'],
+            'oidc_refresh_token' => $tokenData['refresh_token'] ?? null,
+            'oidc_token_expires' => now()->addSeconds($tokenData['expires_in'] ?? 3600),
+            'oidc_token_type' => $tokenData['token_type'] ?? 'Bearer',
+        ]);
+    }
+
+    /**
+     * Redirect to appropriate dashboard based on user role
+     */
+    protected function redirectToDashboard(User $user)
+    {
+        $dashboardRedirects = config('oidc.dashboard_redirects');
+        $userRole = $user->role->name ?? 'user';
+
+        // $redirectUrl = $dashboardRedirects[$userRole] ?? $dashboardRedirects['default'];
+        $redirectUrl = '';
+
+        $role = $user->role;
+        if (is_object($role)) {
+            if ($role->slug == 'staff') {
+                $redirectUrl = '/sf/dashboard';
+            } else {
+                $redirectUrl = '/hr/dashboard';
+            }
+        } else {
+            $redirectUrl = '/sf/dashboard';
+        }
+
+        Log::info('Dashboard Redirect', [
+            'user_id' => $user->id,
+            'role' => $userRole,
+            'redirect_url' => $redirectUrl,
+        ]);
+
+        return redirect($redirectUrl);
+    }
+
+    /**
+     * Log request details for debugging
+     */
+    protected function logRequestDetails(Request $request): void
+    {
+        try {
             $headers = [];
             foreach ($request->headers->all() as $key => $value) {
                 $headers[$key] = is_array($value) ? implode(', ', $value) : $value;
             }
 
-            // Collect query parameters
             $queryParams = [];
             foreach ($request->query() as $key => $value) {
                 $queryParams[$key] = is_array($value) ? json_encode($value) : $value;
             }
 
-            // Collect POST/Form data
             $inputData = [];
             foreach ($request->input() as $key => $value) {
                 $inputData[$key] = is_array($value) ? json_encode($value) : $value;
             }
 
-            // Single comprehensive log entry
             Log::info('OIDC CALLBACK - COMPLETE REQUEST DUMP', [
                 'basic_info' => [
-                    'host' => $host,
+                    'host' => $request->getHost(),
                     'method' => $request->method(),
                     'full_url' => $request->fullUrl(),
                     'path' => $request->path(),
@@ -48,7 +340,6 @@ class OIDCAuthController extends Controller
                 'headers' => $headers,
                 'query_parameters' => $queryParams,
                 'post_form_data' => $inputData,
-                'raw_body' => $request->getContent(),
                 'server_info' => [
                     'server_name' => $request->server('SERVER_NAME'),
                     'request_uri' => $request->server('REQUEST_URI'),
@@ -60,11 +351,105 @@ class OIDCAuthController extends Controller
         } catch (\Exception $e) {
             Log::error('Error logging request details: ' . $e->getMessage());
         }
-
-        $localUser = User::where('email', "info@firs.com")->first();
-        // $localUser = User::where('email', "sunmolasolomon@gmail.com")->first();
-        Auth::login($localUser);
-
-        return redirect('/hr/dashboard');
     }
+
+    /**
+     * Refresh OIDC token
+     */
+    public function refreshToken(Request $request)
+    {
+        try {
+            $refreshToken = session('oidc_refresh_token');
+
+            if (!$refreshToken) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No refresh token available'
+                ]);
+            }
+
+            $result = $this->oidcService->refreshAccessToken($refreshToken);
+
+            if ($result['success']) {
+                $this->storeOIDCSession($result['data']);
+
+                return response()->json([
+                    'success' => true,
+                    'message' => 'Token refreshed successfully',
+                    'expires_in' => $result['data']['expires_in'] ?? null
+                ]);
+            } else {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Token refresh failed: ' . $result['error']
+                ]);
+            }
+        } catch (\Exception $e) {
+            Log::error('Token Refresh Exception', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Token refresh exception: ' . $e->getMessage()
+            ]);
+        }
+    }
+    // public function handleOIDCredirect(Request $request)
+    // {
+    //     try {
+    //         $host = $request->getHost();
+
+    //         // Collect headers
+    //         $headers = [];
+    //         foreach ($request->headers->all() as $key => $value) {
+    //             $headers[$key] = is_array($value) ? implode(', ', $value) : $value;
+    //         }
+
+    //         // Collect query parameters
+    //         $queryParams = [];
+    //         foreach ($request->query() as $key => $value) {
+    //             $queryParams[$key] = is_array($value) ? json_encode($value) : $value;
+    //         }
+
+    //         // Collect POST/Form data
+    //         $inputData = [];
+    //         foreach ($request->input() as $key => $value) {
+    //             $inputData[$key] = is_array($value) ? json_encode($value) : $value;
+    //         }
+
+    //         // Single comprehensive log entry
+    //         Log::info('OIDC CALLBACK - COMPLETE REQUEST DUMP', [
+    //             'basic_info' => [
+    //                 'host' => $host,
+    //                 'method' => $request->method(),
+    //                 'full_url' => $request->fullUrl(),
+    //                 'path' => $request->path(),
+    //                 'query_string' => $request->getQueryString(),
+    //                 'user_agent' => $request->userAgent(),
+    //                 'ip_address' => $request->ip(),
+    //             ],
+    //             'headers' => $headers,
+    //             'query_parameters' => $queryParams,
+    //             'post_form_data' => $inputData,
+    //             'raw_body' => $request->getContent(),
+    //             'server_info' => [
+    //                 'server_name' => $request->server('SERVER_NAME'),
+    //                 'request_uri' => $request->server('REQUEST_URI'),
+    //                 'http_host' => $request->server('HTTP_HOST'),
+    //                 'https' => $request->isSecure() ? 'Yes' : 'No',
+    //             ],
+    //             'all_request_data' => $request->all(),
+    //         ]);
+    //     } catch (\Exception $e) {
+    //         Log::error('Error logging request details: ' . $e->getMessage());
+    //     }
+
+    //     $localUser = User::where('email', "info@firs.com")->first();
+    //     // $localUser = User::where('email', "sunmolasolomon@gmail.com")->first();
+    //     Auth::login($localUser);
+
+    //     return redirect('/hr/dashboard');
+    // }
 }

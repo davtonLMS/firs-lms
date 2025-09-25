@@ -427,6 +427,27 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
     <script src="{{asset('/js/notify.js')}}"></script>
     <!-- jQuery Carousel Initialization -->
+
+    <script>
+        @if(session('error'))
+        Swal.fire({
+            icon: 'error',
+            title: 'Invalid Login Credentials',
+            text: '{{ session('error ') }}',
+            confirmButtonColor: '#b42f1e'
+        });
+        @endif
+
+        @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: '{{ session('success ') }}',
+            confirmButtonColor: '#b42f1e'
+        });
+        @endif
+    </script>
+
     <script>
         // $(document).ready(function () {
         //   $("#carouselExampleCaptions").carousel({

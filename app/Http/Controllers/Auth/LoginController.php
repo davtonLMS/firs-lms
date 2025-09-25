@@ -3,19 +3,27 @@
 namespace App\Http\Controllers\Auth;
 
 use Adldap\Laravel\Facades\Adldap;
+use App\Helpers\AccessControl;
 use App\Http\Controllers\Controller;
+use App\Jobs\SendEmail;
 use App\Models\Company;
 use App\Models\Device;
+use App\Models\Emailcontent;
+use App\Models\Mail;
+use App\Models\Role;
 use App\Models\User_company;
-use App\Services\MailerService;
+use App\Providers\RouteServiceProvider;
+use App\ThirdParty\Goservice;
 use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -87,54 +95,6 @@ class LoginController extends Controller
     //             return view($view)->with($data);
     //         }
     //         return redirect(config('app.url'))->with('error', 'Company not found');
-    //     }
-
-    //     if ($company->custom_domain != "") {
-    //         $data['company'] = $company;
-    //         return view($company->login_view)->with($data);
-    //     }
-
-    //     return view($view)->with($data);
-    // }
-
-    // public function showLoginForm(Request $request)
-    // {
-    //     $data['title'] = 'Login';
-    //     $data['loginpage'] = 'yes';
-    //     $view = 'auth.login';
-
-    //     // if (Auth::check()  && $path = $request->get('path')) {
-    //     //     $url = 'https://' . $request->getHost();
-    //     //     $url += $path;
-
-    //     //        dd(Hash::make('dav@2345nju'));
-
-    //     $domain_array = explode('.', $request->getHost());
-    //     $company = Company::where('custom_domain', $request->getHost())->first();
-
-    //     //        $mail = new Mail;
-    //     //        $mail->subject = 'Welcome to ' . getConfig('app.name');
-    //     //        $mail->to = 'mahmud.jibril@firs.gov.ng';
-    //     ////        $mail->to = 'oluwafemikorede@gmail.com';
-    //     //        $mail->template = 'signup';
-    //     //        $msg = Emailcontent::getContent('welcome-email');
-    //     //        $mail->content = $msg;
-    //     //        $mail->save();
-    //     //        SendEmail::dispatch($mail);
-
-    //                 if (is_null($company->design) || $company->design == "") {
-    //                     $view = 'auth.company.login_default'; //
-    //                 } else {
-    //                     $view = 'auth.company.login_' . $company->design;
-    //                 }
-    //             } else {
-    //                 $view = 'auth.login';
-    //             }
-
-    //             return view($view)->with($data);
-    //         }
-
-    //         return view($view)->with($data);
     //     }
 
     //     if ($company->custom_domain != "") {
@@ -227,10 +187,7 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        //$validate = $this->validateLogin($request);
-
-
-        // dd($request->all());
+        $validate = $this->validateLogin($request);
 
         // If the class is using the ThrottlesLogins trait, we can automatically throttle
         // the login attempts for this application. We'll key this by the username and
@@ -241,77 +198,29 @@ class LoginController extends Controller
             return $this->sendLockoutResponse($request);
         }
 
-        $host = request()->getHost();
-        $subDomain = explode('.', $host)[0];
-        $company = Company::where('domain', $subDomain)->first();
-        if (!is_object($company)) {
-            $company = Company::where('custom_domain', $host)->first();
-        }
-
-        $login = false;
-        $isTrialSubscriptionExpired = $this->checkPlanAndExpiry($company);
-        $password = $request->input('password');
-
-
-        if ($isTrialSubscriptionExpired) {
-            // send email to reaching out email info@davtonlearn.com
-
-            $mailService = app(MailerService::class);
-            $mailService->sendTrialExpiryEmailToHR($company);
-
-            return redirect('login')->with('error', 'Your free trial has expired.');
-        }
-
-        if (is_object($company)) {
-
-            if ($company->login == "") {
-                $emailExist = User::where('email', $request->input('email'))->first();
-                if (!is_object($emailExist)) {
-                    $this->guard()->logout();
-                    $request->session()->invalidate();
-                    return redirect('login')->with('error', 'account does not exist!');
-                }
-
-                if (!$this->passwordMatch($emailExist->password, $password)) {
-                    return redirect('login')->with(['error' => 'Invalid password!, Please try again']);
-                }
-
-                $login = $this->attemptLogin($request);
-            }
-
-            if ($company->login == "ad") {
-                $login = $this->ldapLogin($request->input('email'), $request->input('password'));
-            }
-
-            if ($company->login == "zoho") {
-                session(['zoho_login_email' => $request->email]);
-                return redirect()->route('login.zoho', ['company_id' => $company->id]);
-            }
-        } else {
-            $emailExist = User::where('email', $request->input('email'))->first();
-            if (!is_object($emailExist)) {
-                $this->guard()->logout();
-                $request->session()->invalidate();
-                return redirect('login')->with('error', 'account does not exist!');
-            }
-
-            if ($emailExist && !$this->passwordMatch($emailExist->password, $password)) {
-                return redirect('login')->with(['error' => 'Invalid password!, Please try again']);
-            }
-
-
-            $login = $this->attemptLogin($request);
+        $emailExist = User::where('email', $request->input('email'))->first();
+        if (!is_object($emailExist)) {
+            $this->guard()->logout();
+            $request->session()->invalidate();
+            // dd('no account');
+            return redirect('login')->with('error', 'account does not exist!');
         }
 
 
 
+        $login = $this->attemptLogin($request);
         if ($login) {
             $user = User::find(Auth::id());
-            //            dd($user);
+        }
 
+        if ($login) {
             if ($user->email_verified_at == null) {
                 return redirect('/logout')->with('error', 'Please verify account first');
             }
+
+            //check if user records in permission_user
+            $access = new AccessControl();
+            $access->setUserPermissions($user);
 
             //log user device
             $agent = new Agent();
@@ -365,8 +274,11 @@ class LoginController extends Controller
                 if ($role->slug == 'staff' || $role->slug == 'hr') {
 
                     if (is_object($company)) {
+                        //                        dd($company);
                         if (is_object($company->status)) {
+                            //                            dd($company->status);
                             if ($company->status->slug == 'inactive') {
+                                //                                dd($company->status->slug);
                                 $this->guard()->logout();
                                 $request->session()->invalidate();
                                 return redirect('/')->with('error', 'Access denied. Please contact your HR for further details');
@@ -380,6 +292,7 @@ class LoginController extends Controller
                         }
 
                         if (is_object($status)) {
+                            //                            dd($status);
                             if ($status->slug == 'inactive') {
 
                                 $this->guard()->logout();
@@ -428,38 +341,5 @@ class LoginController extends Controller
         }
 
         return redirect($this->redirectPath());
-    }
-
-
-    protected function checkPlanAndExpiry($company)
-    {
-        if (is_object($company)) {
-            $currentPlan = $company->currentExpiredSubscription();
-
-            if (!$currentPlan || !$currentPlan->plan) {
-                return false;
-            }
-
-            $compSubPlan = $currentPlan->plan;
-
-            $isFreeTrial = strtolower($compSubPlan->name) === 'manual';
-
-            $expiryDate = Carbon::parse($currentPlan->enddate);
-            $today = Carbon::today();
-
-            // Check if free trial has expired
-            $isFreeTrialExpired = $expiryDate->lessThanOrEqualTo($today);
-
-            if ($isFreeTrial && $isFreeTrialExpired) {
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    protected function passwordMatch($hashPassword, $password)
-    {
-        return Hash::check($password, $hashPassword);
     }
 }
