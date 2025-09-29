@@ -5,7 +5,7 @@
         <div class="container">
             <nav class="navbar">
                 <a class="navbar-brand mx-auto" href="{{ url('home') }}">
-                    <img src="{{ asset('assets/img/davtonn.png') }}" alt="" height="25"/>
+                    <img src="{{ asset('assets/img/firslogo.jpeg') }}" alt="" height="25"/>
                 </a>
             </nav>
             <div class="text-center pt-4">

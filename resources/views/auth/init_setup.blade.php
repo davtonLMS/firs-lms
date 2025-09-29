@@ -131,7 +131,7 @@
 
             <div class="col-md-4">
                 <div class="px-4 pt-5 pb-2 position-relative text-center">
-                    <img src="{{ asset('site/assets/img/davtonn.png') }}" class="img-fluid" alt="davton learn" style="width: 200px;" />
+                    <img src="{{ asset('site/assets/img/firslogo.jpeg') }}" class="img-fluid" alt="davton learn" style="width: 200px;" />
                 </div>
             </div>
 

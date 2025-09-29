@@ -74,7 +74,7 @@ return [
 
     'asset_url' => env('ASSET_URL', 'https://learning.firs.gov.ng'),
 
-    'logo' => 'site/assets/img/davtonn.png',
+    'logo' => 'site/assets/img/firslogo.jpeg',
     'emaillogo' => 'img/davtonlogoemail.svg',
     'inlogo' => 'admin/img/logo.svg',
 
