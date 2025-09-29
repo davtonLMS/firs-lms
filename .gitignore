@@ -1,7 +1,7 @@
 /node_modules
-/public/hot
-/public/storage
-/public/images
+# /public/hot
+# /public/storage
+# /public/images
 /public/scorm_zip
 /storage/*.key
 /scripts
@@ -20,5 +20,5 @@ scripts/note.txt
 .DS_Store 
 /public/.DS_Store
 .github/workflows/firs_workflow.yml
-/public/web.config
-/public
+# /public/web.config
+# /public

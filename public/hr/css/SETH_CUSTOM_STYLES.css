@@ -1,0 +1,45 @@
+.table td{
+    vertical-align: middle !important;
+    cursor: pointer;
+}
+
+.custom-flex{
+
+    display: flex;
+    align-items: center;
+
+}
+
+.delete-selected{
+
+    width: 15px;
+    height: 15px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px;
+
+}
+
+.delete-selected img{
+
+    width: 100%;
+
+}
+
+.bulk_actions{
+
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+    font-size: 13px;
+    opacity: .3;
+    cursor: pointer;
+    color: red;
+
+}
+
+#bulk-disable{
+    color: #000;
+}
