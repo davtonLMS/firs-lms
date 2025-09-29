@@ -195,6 +195,7 @@
                 "issues": "https://github.com/Adldap2/Adldap2-Laravel/issues",
                 "source": "https://github.com/Adldap2/Adldap2-Laravel/tree/v6.1.7"
             },
+            "abandoned": true,
             "install-path": "../adldap2/adldap2-laravel"
         },
         {
