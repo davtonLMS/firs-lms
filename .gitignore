@@ -21,3 +21,4 @@ scripts/note.txt
 /public/.DS_Store
 .github/workflows/firs_workflow.yml
 /public/web.config
+/public
