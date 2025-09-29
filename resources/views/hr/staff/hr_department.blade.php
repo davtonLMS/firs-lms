@@ -17,7 +17,7 @@
 
                     <div class="row">
                         <div class="col-lg-12 my-2">
-                            <p class="text-green text-uppercase mb-0">Department</p>
+                            <p class="text-green text-uppercase mb-0">Office</p>
                         </div>
 
                         <div class="col-lg-2 my-2">
@@ -41,7 +41,7 @@
                     </div>
 
                     <div class="text-right mt-3">
-                        <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add New Department</button>
+                        <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add New Office</button>
                     </div>
 
                     @if(isset($department) && $department->count() == 0)
@@ -51,7 +51,7 @@
                             <p class="mb-0 mt-3 font-weight-light font-13">You currently have no department at the moment.</p>
                             <p class="mb-0 font-weight-light font-13">Click “Add New Department” to create a new department.</p>
 
-                            <button type="button" class="btn btn-green my-4" data-toggle="modal" data-target="#dept-modal">Add New Department</button>
+                            <button type="button" class="btn btn-green my-4" data-toggle="modal" data-target="#dept-modal">Add New Office</button>
                         </div>
                     </div>
                     @else
@@ -62,7 +62,7 @@
                             <thead class="border-top--0">
                             <tr>
                                 <th class="text-dark text-center">#</th>
-                                <th class="text-dark">Department</th>
+                                <th class="text-dark">Office</th>
                                 <th class="text-dark select-filter">Staff</th>
                                 <th class="text-dark">Date Created</th>
                                 <th class="text-dark" style="min-width: 100px">Action</th>

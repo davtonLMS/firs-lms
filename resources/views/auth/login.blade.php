@@ -6,7 +6,7 @@
         <div class="container">
 {{--            <nav class="navbar d-none">--}}
 {{--                <a class="navbar-brand mx-auto" href="dist/index.html">--}}
-{{--                    <img src="assets/img/davtonn.png" alt="" height="25"/>--}}
+{{--                    <img src="assets/img/firslogo.jpeg" alt="" height="25"/>--}}
 {{--                </a>--}}
 {{--            </nav>--}}
             <div class="text-center">

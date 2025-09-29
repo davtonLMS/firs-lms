@@ -75,7 +75,7 @@ class GeneralMail extends Mailable
 
             } else {
                 return $this->view($this->data['template'])
-                    ->from('noreply@davtonlms.com')
+                    ->from('lms@firs.gov.ng')
                     ->subject($this->data['subject'])
                     ->with([ 'msg' => $this->data['msg']]);
             }

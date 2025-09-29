@@ -17,7 +17,7 @@
 
                     <div class="row">
                         <div class="col-lg-12 my-2">
-                            <p class="text-green text-uppercase mb-0">Division</p>
+                            <p class="text-green text-uppercase mb-0">Group</p>
                         </div>
 
                         <div class="col-lg-2 my-2">
@@ -41,7 +41,7 @@
                     </div>
 
                     <div class="text-right mt-3">
-                        <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add Division</button>
+                        <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add Group</button>
                     </div>
 
                     @if(isset($division) && $division->count() == 0)

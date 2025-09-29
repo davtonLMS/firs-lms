@@ -20,7 +20,7 @@
         <div class="navbar navbar-expand-md navbar-light fixed-top">
             <div class="menu-container">
                 <div class="menu">
-                    <a class="logo" href="index.html" style="width: 270px;"><img src="assets/img/davtonn.png" class="w-100" alt="Logo" /></a>
+                    <a class="logo" href="index.html" style="width: 270px;"><img src="assets/img/firslogo.jpeg" class="w-100" alt="Logo" /></a>
                     <ul class="clearfix d-menu">
                         <li><a href="partner.html">Become a Partner</a></li>
                         <li><a href="individual.html">For Individuals</a></li>
