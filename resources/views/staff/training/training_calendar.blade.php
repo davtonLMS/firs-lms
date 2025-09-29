@@ -24,7 +24,7 @@
         font-size: 0.7rem;
         font-weight: bold;
         margin-bottom: 10px;
-        text-transform: uppercase; 
+        text-transform: uppercase;
         color: #fff;
     }
 
@@ -295,6 +295,7 @@
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        // console.log(@json($events))
         var calendarEl = document.getElementById('calendar');
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'timeGridWeek',
@@ -306,7 +307,7 @@
                 right: 'dayGridMonth,timeGridDay,timeGridWeek,listYear'
             },
             slotMinTime: '08:00:00', // Start at 8 AM
-            slotMaxTime: '22:00:00', // End at 10 PM
+            slotMaxTime: '22:00:00', // End at 10 PM 
             // views: {
             //     listYear: {
             //         type: 'listYear',
@@ -330,7 +331,6 @@
                 return '';
             },
             events: @json($events),
-
             // Attach a custom tooltip using Tippy.js
             eventDidMount: function(info) {
                 const event = info.event;

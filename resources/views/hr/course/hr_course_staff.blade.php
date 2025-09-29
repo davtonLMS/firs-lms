@@ -68,7 +68,15 @@
 
                 <div class="text-right">
                     <div class="col-lg-3 my-4 text-right ml-auto">
-                        <button class="text-white btn btn-green btn-sm font-13 btn-block" data-toggle="modal" data-target="#assign_staff_to_group"> Add Staff to Course</button>
+                        <!-- <button class="text-white btn btn-green btn-sm font-13 btn-block" data-toggle="modal" data-target="#assign_staff_to_group"> Add Staff to Course</button> -->
+
+                        <button class="text-white btn btn-green btn-sm font-13 btn-block dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> Add Staff to Course </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#multiple-modal">Multiple Upload</button>
+                            <hr class="p-0 m-0">
+                            <button class="btn dropdown-item font-12" data-toggle="modal" data-target="#assign_staff_to_group">Single Upload</button>
+                        </div>
+
                     </div>
                 </div>
 
@@ -182,7 +190,44 @@
                 </button>
             </div>
             <div class="modal-body">
-                <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post">
+                <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post" id="assignForm">
+                    @csrf
+                    <div class="modal-body">
+                        <!-- <nav>
+                            <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                                <button class="nav-link active" id="nav-via-email-tab" data-toggle="tab" data-target="#nav-via-email" type="button" role="tab" aria-controls="nav-via-email" aria-selected="true">Via Email</button>
+                                <button class="nav-link" id="nav-user-select-tab" data-toggle="tab" data-target="#nav-user-select" type="button" role="tab" aria-controls="nav-user-select" aria-selected="false">Via User Selection</button>
+                            </div>
+                        </nav> -->
+
+                        <!-- <div class="tab-content pt-3" id="nav-tabContent"> -->
+                        <!-- Via Email -->
+                        <!-- <div class="tab-pane fade show active" id="nav-via-email" role="tabpanel" aria-labelledby="nav-via-email-tab">
+                                <div class="form-group">
+                                    <label for="emails">Enter Email(s) (comma separated)</label>
+                                    <textarea name="emails" id="emails" class="form-control" rows="3" placeholder="e.g. user1@example.com, user2@example.com"></textarea>
+                                </div>
+                            </div> -->
+
+                        <!-- Via User Selection -->
+                        <!-- <div class="tab-pane fade" id="nav-user-select" role="tabpanel" aria-labelledby="nav-user-select-tab"> -->
+                        <div class="form-group">
+                            <!-- <label for="user_id">Select Staff</label> -->
+                            <select multiple class="custom-select select-search-staff-user" name="user_id[]" id="user_id" style="width: 100%; height: 40px !important">
+                                <!-- @foreach($all_staffs as $user)
+                                        <option value="{{ $user->id }}">{{ $user->firstname.' '.$user->lastname }} ({{ $user->staffid }})</option>
+                                        @endforeach -->
+                            </select>
+                        </div>
+                        <!-- </div> -->
+                        <!-- </div> -->
+
+                        <div class="form-group mt-3 text-right">
+                            <button id="assignSubmit" class="btn btn-success btn-modal" type="submit">Assign</button>
+                        </div>
+                    </div>
+                </form>
+                <!-- <form action="{{ url('hr/staff/course/assign/'.$course_id) }}" method="post">
                     @csrf
                     <div class="form-row">
                         <div class="form-group col-lg-9">
@@ -197,12 +242,55 @@
                             <button id="departmentSubmit" class="btn btn-success btn-modal btn-block" type="submit">Assign</button>
                         </div>
                     </div>
-                </form>
+                </form> -->
             </div>
         </div>
     </div>
 </div>
 <!-- Assign Staff to Group Modal End -->
+
+<!-- upload -->
+<div class="modal fade" id="multiple-modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title text-center mx-auto">Assign Multiple Staff to Course</h6>
+                <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">
+                        <img src="{{ asset('hr/img/modal_cancel.svg') }}" alt="close modal" />
+                    </span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form action="{{ url('hr/staff/course/assignviaemail/'.$course_id) }}" method="post" enctype="multipart/form-data">
+                    @csrf
+                    <div class="text-center mt-3">
+                        <img src="{{ asset('hr/img/xls.svg') }}" alt="multiple staff upload" class="img-fluid">
+                        <p class="font-13 text-dark mt-3">
+                            <a href="{{ asset('template/davton_assign_multiple_user_to_course_via_email_template.xlsx') }}" class="text-green">Download</a> and Upload edited xlsx file here to upload staff
+                        </p>
+                    </div>
+
+                    <div class="form-group row mt-4">
+                        <div class="col-lg-12 mx-auto col-4 my-2 upload-btn-wrapper">
+                            <label for="xlsx-upload" class="p-3 custom-file-upload btn btn-green btn-upload btn-block font-13" style="line-height: 0;position: relative;">
+                                Browse File (XLSX Only)
+                            </label>
+                            <input id="xlsx-upload" name='excel' type="file" accept=".xls,.xlsx" required="">
+                            <span id="xlsx-chosen">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <div class="row mt-5">
+                        <div class="col-lg-3 ml-auto mx-0">
+                            <button class="btn btn-success btn-block">Submit</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <!-- Assign Course to Staff Modal -->
@@ -256,6 +344,20 @@
     </div>
 </div>
 <!-- Assign Course to Staff Modal End -->
+<script>
+    document.getElementById('assignForm').addEventListener('submit', function(e) {
+        // Determine active tab
+        const activeTab = document.querySelector('.nav-link.active').id;
+
+        if (activeTab === 'nav-via-email-tab') {
+            // Disable user_id selection so it doesn't submit
+            document.getElementById('user_id').disabled = true;
+        } else {
+            // Disable email textarea
+            document.getElementById('emails').disabled = true;
+        }
+    });
+</script>
 
 
 <!-- select start and end date -->

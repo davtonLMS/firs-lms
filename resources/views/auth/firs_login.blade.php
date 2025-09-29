@@ -348,6 +348,7 @@
                     <h3 class="text-start mb-4">Welcome Back!</h3>
                     <p class="text-start mb-4">Let's learn something new today</p>
                     <form action="{{ route('login') }}" method="post">
+                        @csrf 
                         <div class="form-group">
                             <label for="email">Email</label>
                             <input name="email" type="email" class="form-control" id="email" placeholder="" />

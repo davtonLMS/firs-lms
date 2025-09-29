@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Models\Certificate;
 use App\Models\Certificate_user;
 use App\Models\Mail;
 use Barryvdh\Snappy\Facades\SnappyPdf as PDF;

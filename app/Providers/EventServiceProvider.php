@@ -23,9 +23,14 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         Registered::class => [
             SendEmailVerificationNotification::class,
-//            Saml2LoginEvent::class,
+        ],
+
+        \SocialiteProviders\Manager\SocialiteWasCalled::class => [
+            \SocialiteProviders\Zoho\ZohoExtendSocialite::class . '@handle',
         ],
     ];
+
+
 
     /**
      * Register any events for your application.

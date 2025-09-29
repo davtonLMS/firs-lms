@@ -25,8 +25,11 @@ class User extends Authenticatable
      * @var array
      */
     protected $hidden = [
-        'password', 'remember_token',
+        'password',
+        'remember_token',
     ];
+
+    protected $appends = ['fullname'];
 
     /**
      * The attributes that should be cast to native types.
@@ -39,7 +42,7 @@ class User extends Authenticatable
 
     public function role()
     {
-        return $this->belongsTo('App\Models\Role','role_id');
+        return $this->belongsTo('App\Models\Role', 'role_id');
     }
 
     public function status()
@@ -79,12 +82,20 @@ class User extends Authenticatable
 
     public function accessPaths()
     {
-        return $this->hasMany('App\Models\Access_user','user_id');
+        return $this->hasMany('App\Models\Access_user', 'user_id');
     }
 
     public function selfEnrolledCourse()
     {
-        return $this->hasMany('App\Models\Course_user','user_id')->where('course_assignment_type_id',6)->count();
+        return $this->hasMany('App\Models\Course_user', 'user_id')->where('course_assignment_type_id', 6)->count();
+    }
+
+
+
+
+    public function getFullnameAttribute()
+    {
+        return "{$this->firstname} {$this->lastname}";
     }
 
     public function group(){

@@ -20,8 +20,7 @@ use Classiebit\Addchat\Facades\Addchat;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Rap2hpoutre\LaravelLogViewer\LogViewerController;
-use Illuminate\Support\Facades\Mail;
-use App\Mail\TestMail;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -60,6 +59,7 @@ Route::any('postcomment',  [ChatController::class, 'postcomment']);
 Route::any('fetchcomment',  [ChatController::class, 'fetchcomment']);
 Route::any('fetchcomments',  [ChatController::class, 'fetchcomment']);
 Route::any('likecomment/{any}', [ChatController::class, 'likecomment']);
+Route::any('deletecomment/{any}', [ChatController::class, 'deletecomment']);
 
 
 //Auth::routes();
@@ -80,6 +80,9 @@ Route::get('password/reset/{token}', [ResetPasswordController::class, 'showReset
 Route::post('resetpassword', [ResetPasswordController::class, 'reset']);
 Route::post('password/reset', [ResetPasswordController::class, 'reset']);
 Route::any('signup', [RegisterController::class, 'signup']);
+
+Route::get('/login/zoho', [ZohoController::class, 'redirectToZoho'])->name('login.zoho');
+Route::get('/login/zoho/callback', [ZohoController::class, 'handleZohoCallback'])->name('login.zoho.callback');
 
 
 
@@ -116,13 +119,6 @@ Route::get('tmscertview/{id}', [SfCourseController::class,'tmscertview']);
 // Route::get('certview/{id}', [SfCourseController::class,'certview']);
 Route::get('certhrview/{id}', [SfCourseController::class,'certhrview']);
 
-
-
-Route::get('/send-test-email', function () {
-    Mail::to('abdullahi.mahmud@firs.gov.ng')->send(new TestMail('Abdullahi'));
-    // Mail::to('solomon@davtonlearn.com')->send(new TestMail('Solomon'));
-    return 'Test email sent!';
-});
 
 Route::get('/push-notificaiton', [WebNotificationController::class, 'index'])->name('push-notificaiton');
 Route::post('/store-token', [WebNotificationController::class, 'storeToken'])->name('store.token');

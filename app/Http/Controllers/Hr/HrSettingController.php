@@ -19,6 +19,7 @@ use App\Models\Emailcontent;
 use App\Models\Mail;
 use App\Models\Plan;
 use App\Models\Role;
+use App\Models\Route;
 use App\Models\Setting;
 use App\Models\State;
 use App\Models\Subscription;
@@ -162,10 +163,10 @@ class HrSettingController extends Controller
 
         if (isset($_POST) && !empty($_POST)) {
 
-            //delete the existing records
+            //delete the existing records 
             Email_notification_user::where('user_id', Auth::id())->delete();
 
-            $email_notification_ids = $request->input('email_notification_ids');
+            $email_notification_ids = $request->input('email_notification_ids') ?? [];
 
             //get array difference
             $array_diff = array_diff($em_toArray, $email_notification_ids);
@@ -219,10 +220,24 @@ class HrSettingController extends Controller
 
             $this->data['pagename'] = 'admins';
 
-            $this->data['admins'] = User::where('company_id', $company->id)
-                ->where('role_id', Role::getId('hr'))
-                ->where('id', '!=', Auth::id())
-                ->get();
+            $admins = User::with('accessPaths')->where('company_id', $company->id)
+                ->where('sub_admin', 1)
+                ->where('id', '!=', Auth::id());
+
+            if (isset($_GET['s'])) {
+                $searchTerm = $_GET['s'];
+                $admins->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
+            }
+
+            $this->data['admins'] = $admins->paginate(10);
+            $this->data['access'] = Route::where('name', '!=', '')
+                ->where('name', '!=', 'hr.Dashboard')
+                ->get()
+                ->map(function ($route) {
+                    $label = strtoupper($route->method ?? 'GET') . ' — ' . $route->uri . ' (' . str_replace('tenant.hr.', '', $route->name) . ')';
+                    $route->display_label = $label;
+                    return $route;
+                });
 
             return view('hr.setting.hr_admins')->with($this->data);
         } catch (\Exception $e) {
@@ -236,8 +251,25 @@ class HrSettingController extends Controller
             $this->data['pagename'] = 'admins';
             $this->data['company'] = $company = $request->tenant;
 
-            $this->data['access'] = Access::where('type', 'hr')->get();
+            $staff_role_id = Role::getId('staff');
+            $staffs = User::where('company_id', $company->id)
+                ->where('role_id', $staff_role_id)
+                ->select('firstname', 'lastname', 'email', 'id')
+                ->orderBy('id', 'desc');
 
+            $this->data['staffs'] = $staffs;
+            // $this->data['access'] = Route::where('name','!=', '')->where('name','!=','hr.Dashboard')->get();
+            $this->data['access'] = Route::where('name', '!=', '')
+                ->where('name', '!=', 'hr.Dashboard')
+                ->get()
+                ->map(function ($route) {
+                    $label = strtoupper($route->method ?? 'GET') . ' — ' . $route->uri . ' (' . str_replace('tenant.hr.', '', $route->name) . ')';
+                    $route->display_label = $label;
+                    return $route;
+                });
+
+
+            // dd($this->data['access']);
             return view('hr.setting.hr_admins_add')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -248,38 +280,35 @@ class HrSettingController extends Controller
     {
         try {
             $company = $request->tenant;
-
             $password = "dvs" . time();
 
-            $email = $request->input('email');
-            $is_exist = User::where('email', $email)->first();
 
-            if (is_object($is_exist)) {
-                return redirect('hr/admins')->with('error', 'Unable to add admin, Email exists!');
+
+
+            $email = $request->input('email');
+            $is_user_exist = User::where('email', $email)->where('company_id', $company->id)->first();
+
+            if ($company->domain == "accionmfb" && !str_contains($email, '@accionmfb.com')) {
+                return back()->with('error', "Email must be an Accion MFB email address");
             }
 
-            //add hr
-            $user = new User();
-            $user->company_id = $company->id;
-            $user->role_id = Role::getId('hr');
-            $user->phone = time();
-            $user->firstname = $request->input('firstname');
-            $user->email = $email;
-            $user->password = Hash::make($password);
-            $user->email_verified_at = date('Y-m-d');
-            $user->save();
 
-            if ($user) {
-                //attach user to access paths
-                $access_ids = $request->input('access_id');
-
-                foreach ($access_ids as $aci) {
-                    $access_user = new Access_user();
-                    $access_user->user_id = $user->id;
-                    $access_user->access_id = $aci;
-                    $access_user->save();
-                }
-
+            if (is_object($is_user_exist)) {
+                $user = $is_user_exist;
+                // User::where('email', $email)->update(['sub_admin' => 1]);
+                $user->update(['sub_admin' => 1]);
+            } else {
+                //add hr
+                $user = new User();
+                $user->company_id = $company->id;
+                $user->role_id = Role::getId('staff');
+                $user->phone = time();
+                $user->firstname = $request->input('firstname');
+                $user->email = $email;
+                $user->sub_admin = 1;
+                $user->password = Hash::make($password);
+                $user->email_verified_at = date('Y-m-d');
+                $user->save();
 
                 //send email
                 $mail = new Mail;
@@ -300,12 +329,83 @@ class HrSettingController extends Controller
                 $mail->save();
 
                 SendEmail::dispatch($mail);
-            } else {
-                return redirect('hr/admins')->with('error', 'Unable to add admin, Email exists!');
             }
-            //             }
+
+            $access_ids = $request->input('access_id', []);
+            if (empty($access_ids)) {
+                return back()->with('error', 'Access ID is required');
+            }
+
+
+            // $access_user = new Access_user();
+            // $access_user->user_id = $user->id;
+            // $access_user->route_name = 'tenant.hr.Dashboard';
+            // $access_user->company_id = $company->id;
+            // $access_user->save();
+
+            foreach ($access_ids as $aci) {
+                $routeModel = Route::where('id', $aci)->first();
+                $access_user = new Access_user();
+                $access_user->access_id = $aci;
+                // $access_user->route_name = $routeModel->name;
+                // $access_user->controller = $routeModel->controller;
+                // $access_user->uri = $routeModel->uri;
+                // $access_user->company_id = $company->id;
+                $access_user->user_id = $user->id;
+                $access_user->save();
+            }
+
 
             return redirect('hr/admins')->with('success', 'Admin added successfully');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    public function adminsEdit(Request $request)
+    {
+        // dd($request->all());
+
+        try {
+            $company = $request->tenant;
+
+            $user = User::where('id', $request->user_id)
+                ->where('company_id', $company->id)
+                ->firstOrFail();
+
+            // Validate company-specific email
+            if ($company->domain == "accionmfb" && !str_contains($user->email, '@accionmfb.com')) {
+                return back()->with('error', "Email must be an Accion MFB email address");
+            }
+
+            $access_ids = $request->input('access_id', []);
+            if (empty($access_ids)) {
+                return back()->with('error', 'Access ID is required');
+            }
+
+            // Fetch all route models at once
+            $routes = Route::whereIn('id', $access_ids)->get()->keyBy('id');
+
+            // First delete old access not in new list
+            Access_user::where('user_id', $user->id)
+                ->whereNotIn('access_id', $access_ids)
+                ->delete();
+
+            // Add/update new access
+            foreach ($access_ids as $aci) {
+                $routeModel = $routes[$aci];
+
+                $access_user = new Access_user();
+                $access_user->access_id = $aci;
+                // $access_user->route_name = $routeModel->name;
+                // $access_user->controller = $routeModel->controller;
+                // $access_user->uri = $routeModel->uri;
+                // $access_user->company_id = $company->id;
+                $access_user->user_id = $user->id;
+                $access_user->save();
+            }
+
+            return redirect('hr/admins')->with('success', 'Admin updated successfully');
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -402,7 +502,7 @@ class HrSettingController extends Controller
             $this->data['category'] = Category::where('company_id', $company->id)
                 ->orderBy('id', 'desc')->get();
 
-            return view('hr.setting.openlibrary')->with($this->data); 
+            return view('hr.setting.openlibrary')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -437,12 +537,12 @@ class HrSettingController extends Controller
 
 
             if ($request->hasFile('header')) {
-                // For live 
+                // For live
                 if ($request->file('header')->isValid()) {
                     $path = $request->file('header')->store('');
                     $openlibrary->header_path = 'images/' . $path;
                 }
-                // for local 
+                // for local
                 // if ($request->file('header')->isValid()) {
                 //     $file = $request->file('header');
                 //     $fileName = time() . '_' . $file->getClientOriginalName();
@@ -453,13 +553,13 @@ class HrSettingController extends Controller
             }
 
             if ($request->hasFile('resource')) {
-                // for live 
+                // for live
                 if ($request->file('resource')->isValid()) {
                     $path = $request->file('resource')->store('');
                     $openlibrary->resource_path = 'images/' . $path;
                 }
 
-                // for local 
+                // for local
                 // if ($request->file('resource')->isValid()) {
                 //     $file = $request->file('resource');
                 //     $fileName = time() . '_' . $file->getClientOriginalName();
@@ -479,12 +579,12 @@ class HrSettingController extends Controller
     public function editOpenLibrary(Request $request)
     {
         try {
-            dd($request->all());
+            // dd($request->all());
 
             $this->data['company'] = $company = $request->tenant;
 
 
-            $openlibrary =  OpenLibrary::where('company_id', $company->id)->where('id', $request->input('library_id'))->first();
+            $openlibrary = OpenLibrary::where('company_id', $company->id)->where('id', $request->input('library_id'))->first();
             if (!is_object($openlibrary)) {
                 return back()->with('error', 'Open Library record not found!');
             }
@@ -497,7 +597,7 @@ class HrSettingController extends Controller
 
 
             if ($request->hasFile('header')) {
-                // For live 
+                // For live
                 if ($request->file('header')->isValid()) {
 
                     if ($openlibrary->header_path && file_exists(public_path($openlibrary->header_path))) {
@@ -506,7 +606,7 @@ class HrSettingController extends Controller
                     $path = $request->file('header')->store('');
                     $openlibrary->header_path = 'images/' . $path;
                 }
-                // for local 
+                // for local
                 // if ($request->file('header')->isValid()) {
 
 
@@ -522,7 +622,7 @@ class HrSettingController extends Controller
             }
 
             if ($request->hasFile('resource')) {
-                // for live 
+                // for live
                 if ($request->file('resource')->isValid()) {
                     if ($openlibrary->resource_path && file_exists(public_path($openlibrary->resource_path))) {
                         unlink(public_path($openlibrary->resource_path));
@@ -531,7 +631,7 @@ class HrSettingController extends Controller
                     $openlibrary->resource_path = 'images/' . $path;
                 }
 
-                // for local 
+                // for local
                 // if ($request->file('resource')->isValid()) {
                 //     if ($openlibrary->resource_path && file_exists(public_path($openlibrary->resource_path))) {
                 //         unlink(public_path($openlibrary->resource_path));
@@ -571,7 +671,7 @@ class HrSettingController extends Controller
             }
             OpenLibrary::where("id", $library_id)->delete();
 
-            return redirect('hr/company/open-librar')->with('success', 'Open Library deleted successfully');
+            return redirect('hr/company/open-library')->with('success', 'Open Library deleted successfully');
         } catch (\Exception $e) {
             throw new PageException($e);
         }
@@ -630,6 +730,12 @@ class HrSettingController extends Controller
             }
 
             $user = Auth::user();
+
+            $company = $request->tenant;
+
+            if ($company->domain == "accionmfb") {
+                return back()->with('error', 'You are not allowed to change password on this platform, kindly change on Zoho');
+            }
 
             $current_password = $request->input('current_password');
             $password = $request->input('password');

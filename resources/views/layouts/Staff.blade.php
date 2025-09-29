@@ -161,7 +161,10 @@
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                                 <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
                                 <a class="dropdown-item font-12" href="#" onclick="startFCM()">Allow notification</a>
-                                <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
+                                @if(Auth::user()->sub_admin == '1')
+                                <a class="dropdown-item font-12" href="{{ url('hr/dashboard') }}">Switch To Sub Admin</a>
+                                @endif
+                                <a class="dropdown-item font-12" href="{{ url('sf/setting') }}">Setting</a>
                             </div>
                         </li>
 
@@ -217,12 +220,51 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js"></script>
     <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
     <script>
         // Set up the worker path — required for PDF.js to work properly
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
     </script>
 
     @include('layouts.dynamic')
+
+    @if (Auth::check())
+    <script>
+        (function() {
+            let timeout;
+
+            // Time (in milliseconds) before logout: 10 minutes
+            const logoutDelay = 10 * 60 * 1000;
+
+            function resetTimer() {
+                clearTimeout(timeout);
+                timeout = setTimeout(logoutUser, logoutDelay);
+            }
+
+            function logoutUser() {
+                const shouldLogout = confirm("You have been inactive for a while. Do you want to log out?");
+
+                if (shouldLogout) {
+                    // Redirect to logout route
+                    window.location.href = "{{ route('logout') }}";
+                } else {
+                    // Optional: reset the inactivity timer if the user wants to stay
+                    resetTimer();
+                }
+            }
+
+
+            // Events that count as activity
+            ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(event => {
+                window.addEventListener(event, resetTimer);
+            });
+
+            // Start the timer initially
+            resetTimer();
+        })();
+    </script>
+
+    @endif
 
     @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
@@ -263,7 +305,7 @@
     <script>
         const darkTheme = document.getElementById('themeSwitch');
         // this is here so we can get the body dark mode before the page displays
-        // otherwise the page will be white for a second... 
+        // otherwise the page will be white for a second...
         initTheme();
 
         window.addEventListener('load', () => {
@@ -291,7 +333,7 @@
             });
 
 
-            // here 
+            // here
             function DisplayLibraryFromUrl(fileUrl, previewSelector) {
                 const preview = document.querySelector(previewSelector);
 
@@ -359,12 +401,12 @@
                     //         console.error(err);
                     //     });
                     preview.innerHTML = `
-                            <embed 
-                                src="${fileUrl}#toolbar=0" 
-                                type="application/pdf" 
-                                height="700" 
-                                style="width: 100%; background: url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
-                        `;
+<embed
+ src="${fileUrl}#toolbar=0"
+ type="application/pdf"
+ height="700"
+ style="width: 100%; background: url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
+`;
                 } else {
                     preview.innerHTML = `<p class="text-warning">Unsupported file format</p>`;
                 }
@@ -430,10 +472,10 @@
                         data: 'id',
                         render: function(dataField) {
                             return `
-                                                        <div class="py-1 px-1 text-white trophy--blue m-0">
-                                                            <img src="{{ asset('staff/img/cup.png') }}" class="img-fluid" />
-                                                            <span class="ml-2">` + dataField + `9</span>
-                                                        </div> `;
+                         <div class="py-1 px-1 text-white trophy--blue m-0">
+                             <img src="{{ asset('staff/img/cup.png') }}" class="img-fluid" />
+                             <span class="ml-2">` + dataField + `9</span>
+                         </div> `;
                         }
                     }
                 ]
@@ -447,6 +489,135 @@
         });
     </script>
 
+    <!-- download certificate -->
+    @if (isset($allowDownload))
+    <!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+
+
+    <script>
+        $(document).on('click', '.generateCert', function() {
+            const $btn = $(this);
+            const courseUserId = $btn.data('course-user-id');
+            const slug = $btn.data('course-slug');
+            const certLink = $btn.data('downloadlink');
+
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                    'Accept': 'application/json'
+                }
+            });
+
+            $.ajax({
+                url: `{{ route('tenant.staff.generateCert') }}`,
+                method: 'POST',
+                data: {
+                    course_user_id: courseUserId,
+                    slug
+                },
+                success: function(res) {
+                    if (res.type === 'exist') {
+                        Swal.fire({
+                            title: 'Certificate already exists',
+                            text: 'Would you like to regenerate or download the existing certificate?',
+                            icon: 'info',
+                            showCancelButton: true,
+                            confirmButtonText: 'Regenerate',
+                            cancelButtonText: 'Download',
+                            customClass: {
+                                cancelButton: "btn btn-success btn-sm",
+                                confirmButton: "btn btn-info btn-sm",
+                                title: "font-16",
+                                htmlContainer: "font-14"
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Trigger regenerate request
+                                $.ajax({
+                                    url: `{{ route('tenant.staff.generateCert') }}`,
+                                    method: 'POST',
+                                    data: {
+                                        course_user_id: courseUserId,
+                                        slug,
+                                        type: 'regenerate'
+                                    },
+                                    success: function(regRes) {
+                                        showCountdown(regRes?.url);
+                                    },
+                                    error: function() {
+                                        Swal.fire('Error', 'Could not regenerate certificate.', 'error');
+                                    }
+                                });
+                            } else if (result.dismiss === Swal.DismissReason.cancel) {
+                                window.open(certLink, '_blank');
+                            }
+                        });
+                    } else {
+                        // Handle new certificate generation case here
+                        showCountdown(res.url);
+                    }
+                },
+                error: function() {
+                    Swal.fire('Error', 'Something went wrong.', 'error');
+                }
+            });
+        });
+
+        // Countdown modal (45–60s)
+        function showCountdown(certLink) {
+            let seconds = 90;
+
+            Swal.fire({
+                title: 'Regenerating Certificate...',
+                html: `
+                    <p class="font-12">You can download your certificate in <strong><span id="countdown">${seconds}</span> seconds</strong>.</p>
+                    <button id="downloadNow" class="btn btn-success btn-sm" style="display:inline-block;" disabled>Download</button>
+                `,
+                allowOutsideClick: false,
+                showConfirmButton: false,
+                showCancelButton: true,
+                customClass: {
+                    cancelButton: "btn btn-danger btn-sm",
+                    title: "font-16"
+                },
+
+            });
+
+            initiateCountdown(seconds, certLink)
+            initiateDownload(certLink);
+        }
+
+        function initiateDownload(certlink) {
+            const downloadBtn = document.getElementById('downloadNow');
+
+
+            downloadBtn.addEventListener('click', () => {
+                window.open(certlink, '_blank');
+                Swal.close();
+            });
+        }
+
+        function initiateCountdown(seconds, certlink) {
+            const countdownEl = document.getElementById('countdown');
+            const downloadBtn = document.getElementById('downloadNow');
+
+            const interval = setInterval(() => {
+                seconds--;
+                countdownEl.textContent = seconds;
+
+                if (seconds <= 0) {
+                    clearInterval(interval);
+                    downloadBtn.disabled = false;
+                    downloadBtn.textContent = 'Download';
+                }
+
+                downloadBtn.attr("data-downloadlink", certlink);
+            }, 1000);
+        }
+    </script>
+
+    @endif
 
 
     @if(isset($staff_course_page) && $staff_course_page == 'yes')
@@ -464,6 +635,8 @@
         });
     </script>
     @endif
+
+
 
 
     <!-- 3. AddChat JS -->

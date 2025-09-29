@@ -156,11 +156,14 @@
                     <div class="modal-body">
                         <div class="form-row">
                             <div class="form-group col-lg-9 select2-webinar">
-                                <select class="create-webinars w-100 contact check1" name="hr[]" id="select-contact" multiple="multiple">
+                                 <select class="custom-select select2" name="hr[]" style="width: 100%; height: 50px !important" multiple>
+
+                                </select>
+                                {{--<select class="create-webinars w-100 contact check1" name="hr[]" id="select-contact" multiple="multiple">
                                     @foreach($hr as $item)
                                         <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
                                     @endforeach
-                                </select>
+                                </select>--}}
                             </div>
                             <div class="form-group col-lg-3">
                                 <div class="custom-control custom-checkbox mt-2">

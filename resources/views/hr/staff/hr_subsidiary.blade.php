@@ -40,7 +40,7 @@
                         </div>
                     </div>
 
-                    <div class="text-right mt-3">
+                    <div class="text-right mt-3 mb-3">
                         <button class="btn btn-green py-1 font-13" type="button" data-toggle="modal" data-target="#dept-modal">Add Subsidiary</button>
                     </div>
 

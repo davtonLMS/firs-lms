@@ -20,7 +20,6 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Facades\Log;
 
 class AssignStaffsToGroup implements ShouldQueue
 {
@@ -85,7 +84,6 @@ class AssignStaffsToGroup implements ShouldQueue
                     $mail->content = $msg;
                     $mail->save();
 
-                    // Log::info('Email learning group dispatched to: '.$staff->email); 
                     SendEmail::dispatch($mail);
                 }
             }

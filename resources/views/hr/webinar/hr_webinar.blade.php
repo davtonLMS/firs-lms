@@ -162,10 +162,10 @@ $today = now()->format('Y-m-d');
                             <div class="tab-pane fade show active px-3" id="nav-single-staff" role="tabpanel" aria-labelledby="nav-single-staff-tab">
                                 <div class="row">
                                     <div class="form-group col-lg-9 select2-webinar">
-                                        <select class="create-webinars w-100 contact check1" name="staffs[]" id="select-contact" multiple="multiple">
-                                            @foreach($staffs as $item)
+                                        <select class="custom-select select-search-staff-user" name="staffs[]" id="select-contact" multiple="multiple">
+                                            {{--@foreach($staffs as $item)
                                             <option value="{{ $item->id }}"> {{ $item->firstname.' '.$item->lastname }}</option>
-                                            @endforeach
+                                            @endforeach--}}
                                         </select>
                                     </div>
                                     <div class="form-group col-lg-3">
@@ -184,13 +184,13 @@ $today = now()->format('Y-m-d');
                                             <div class="row">
                                                 <div class="col-lg-4 col-4">
                                                     <div class="custom-checkky m-1" data-target="#category-view">
-                                                        <span>Department</span>
+                                                        <span>Office/Department</span>
                                                         <input type="checkbox" class="select-tick">
                                                     </div>
 
                                                     <div class="mt-3" id="category-view" class="toggle-view" style="display: none;">
                                                         <select multiple class="custom-select select2" name="department[]" style="width: 100%; height: 40px !important">
-                                                            <option value="">Select Department</option>
+                                                            <option value="">Select Office/Department</option>
                                                             @foreach($department as $dept)
                                                             <option value="{{ $dept->id }}">{{ $dept->name }}
                                                                 @if(is_object($dept->staff))
@@ -204,13 +204,13 @@ $today = now()->format('Y-m-d');
 
                                                 <div class="col-lg-4 col-4">
                                                     <div class="custom-checkky m-1" data-target="#subsidiary-view">
-                                                        <span>Subsidiary</span>
+                                                        <span>Job Title</span>
                                                         <input type="checkbox" class="select-tick">
                                                     </div>
 
                                                     <div class="mt-3" id="subsidiary-view" class="toggle-view" style="display: none;">
                                                         <select multiple class="custom-select select2" name="subsidiary[]" style="width: 100%; height: 40px !important">
-                                                            <option value="">Select Subsidiary</option>
+                                                            <option value="">Select Job title</option>
                                                             @foreach($subsidiary as $subs)
                                                             <option value="{{ $subs->id }}">{{ $subs->name }}
                                                                 @if(is_object($subs->staff))
@@ -224,12 +224,12 @@ $today = now()->format('Y-m-d');
 
                                                 <div class="col-lg-4 col-4 ">
                                                     <div class="custom-checkky m-1" data-target="#division-view">
-                                                        <span>Division</span>
+                                                        <span>Group</span>
                                                         <input type="checkbox" class="select-tick">
                                                     </div>
 
                                                     <div class="mt-3" id="division-view" class="toggle-view" style="display: none;"> <select multiple class="custom-select select2" name="division[]" style="width: 100%; height: 40px !important">
-                                                            <option value="">Select Division</option>
+                                                            <option value="">Select Group</option>
                                                             @foreach($division as $div)
                                                             <option value="{{ $div->id }}">{{ $div->name }}
                                                                 @if(is_object($div->staff))

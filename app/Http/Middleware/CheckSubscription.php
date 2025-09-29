@@ -16,7 +16,6 @@ class CheckSubscription
      */
     public function handle(Request $request, Closure $next)
     {
-        return $next($request);
         $subscription = $request->subscription;
 
         if(is_null($subscription))

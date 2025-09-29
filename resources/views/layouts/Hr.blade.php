@@ -32,11 +32,16 @@
     <link rel="stylesheet" href="{{ asset('hr/css/file-upload-with-preview.min.css') }}">
     <link rel="stylesheet" href="{{ asset('hr/css/jquery.minicolors.css') }}">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/css/default/zebra_datepicker.min.css"
+        type="text/css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/css/nice-select.min.css" />
 
 
     <!-- 1. Addchat css -->
-    {{-- <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
+    {{--
+    <link href="<?php echo asset('assets/addchat/css/addchat.min.css') ?>" rel="stylesheet">--}}
     <link href="<?= asset('addchat/css/addchat.min.css') ?>" rel="stylesheet">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery-comments.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('css/jquery.datepick.css') }}">
@@ -68,59 +73,66 @@
         }
     </style>
 
-    @if(isset($course_staff) && $course_staff =='yes')
-    <style>
-        .form-control {
-            font-size: 1rem;
-            color: #B7B7B7;
-        }
+    @if(isset($course_staff) && $course_staff == 'yes')
+        <style>
+            .form-control {
+                font-size: 1rem;
+                color: #B7B7B7;
+            }
 
-        .custom-select {
-            color: #4F4F4F;
-        }
+            .custom-select {
+                color: #4F4F4F;
+            }
 
-        #learning_path_draft .modal-dialog {
-            max-width: 440px !important;
-        }
-    </style>
+            #learning_path_draft .modal-dialog {
+                max-width: 440px !important;
+            }
+        </style>
     @endif
 
     @if(isset($preview_page) && $preview_page == 'yes')
-    <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />
+        <link href="https://unpkg.com/video.js@7/dist/video-js.min.css" rel="stylesheet" />
     @endif
 
     @if(isset($webinarpage) && $webinarpage == 'yes')
-    <link href="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/css/select2.min.css" rel="stylesheet" />
-    <style type="text/css">
-        .select2-container--default .select2-search--inline .select2-search__field {
-            width: 100% !important;
-        }
-    </style>
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.0.12/dist/css/select2.min.css" rel="stylesheet" />
+        <style type="text/css">
+            .select2-container--default .select2-search--inline .select2-search__field {
+                width: 100% !important;
+            }
+        </style>
     @endif
 </head>
 
+@php
+    $value = Cache::get('your_cache_key');
+@endphp
+
 <body class="dashboard-body">
     <!-- 2. AddChat widget -->
-    <div id="addchat_app" data-baseurl="<?= url('') ?>" data-csrfname="<?= 'X-CSRF-Token' ?>" data-csrftoken="<?= csrf_token() ?>"></div>
+    <div id="addchat_app" data-baseurl="<?= url('') ?>" data-csrfname="<?= 'X-CSRF-Token' ?>"
+        data-csrftoken="<?= csrf_token() ?>"></div>
 
     <div class="top_nav">
         <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
-        <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
+        <div class="container-fluid dashboard_nav p-0" style="background-color: #eb2121">
             <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
                 <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
                     <a class="navbar-brand px-4 mx-auto" href="#">
-                        <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="Davton logo">
+                        <img src="{{ asset($company->logo ?? '') }}" class="mw-100" alt="Davton logo">
                     </a>
                 </div>
-                <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
+                <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation"
+                    style="right: 15px; position: absolute;">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse p-3" id="navbarNav">
                     <ul class="nav navbar-nav ml-auto">
 
                         <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
-                            <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
+                            <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown"
+                                aria-haspopup="true" aria-expanded="false">
+                                {{ Auth::user()->firstname . ' ' . Auth::user()->lastname }}
                             </a>
 
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
@@ -137,25 +149,26 @@
 
     <div class="wrapper">
         @if(isset($subscription) && is_object($subscription))
-        <?php $days_expire = days_between(date('Y-m-d'), $subscription->enddate); ?>
-        @if($days_expire < 15)
+            <?php    $days_expire = days_between(date('Y-m-d'), $subscription->enddate); ?>
+            @if($days_expire < 15)
 
-            <a href="{{ url('hr/billing') }}" class="billing-wrapper" style="">
-            <div class="payment-alert alert alert-danger alert-dismissible fade show py-2 text-white font-14" role="alert">
-                <i class="fa fa-exclamation-triangle mr-2"></i>
-                Your subscription expires in {{ $days_expire }} days
-                <button type="button" class="close py-1" data-dismiss="alert" aria-label="Close">
-                    <span class="font-14 mt-3" aria-hidden="true"><i class="fa fa-times"></i></span>
-                </button>
-            </div>
-            </a>
+                <a href="{{ url('hr/billing') }}" class="billing-wrapper" style="">
+                    <div class="payment-alert alert alert-danger alert-dismissible fade show py-2 text-white font-14"
+                        role="alert">
+                        <i class="fa fa-exclamation-triangle mr-2"></i>
+                        Your subscription expires in {{ $days_expire }} days
+                        <button type="button" class="close py-1" data-dismiss="alert" aria-label="Close">
+                            <span class="font-14 mt-3" aria-hidden="true"><i class="fa fa-times"></i></span>
+                        </button>
+                    </div>
+                </a>
             @endif
-            @endif
+        @endif
 
-            <!-- Sidebar  -->
-            @include('layouts.hr_sidebar')
-            <!-- Page Content  -->
-            @yield('content')
+        <!-- Sidebar  -->
+        @include('layouts.hr_sidebar')
+        <!-- Page Content  -->
+        @yield('content')
 
     </div>
 
@@ -181,7 +194,7 @@
     @if(isset($dashboard_view) && $dashboard_view == 'yes')
 
     @else
-    <script src="{{ asset('hr/js/utility.js') }}"></script>
+        <script src="{{ asset('hr/js/utility.js') }}"></script>
     @endif
     <script src="{{ asset('hr/js/file-upload-with-preview.min.js') }}"></script>
 
@@ -199,9 +212,11 @@
 
 
     <script src="{{ asset('datetimepicker/datetimepicker.js') }}"></script>
-    {{--<script src="/path/to/cdn/jquery.min.js"></script>--}}
+    {{--
+    <script src="/path/to/cdn/jquery.min.js"></script>--}}
     <script src="{{ asset('datetimepicker/moment-with-locales.min.js') }}"></script>
     <script src="{{ asset('/pdfjs/lib/webviewer.min.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/zebra_datepicker@latest/dist/zebra_datepicker.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js"></script>
 
     <script>
@@ -237,6 +252,11 @@
     </script>
 
 
+    <script>
+        $('.inputdatepicker').Zebra_DatePicker({
+            format: 'Y-m-d'
+        });
+    </script>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-nice-select/1.1.0/js/jquery.nice-select.min.js"></script>
     <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
@@ -247,7 +267,7 @@
     </script>
 
     @if(!isset($training))
-    @include('layouts.staff_delete')
+        @include('layouts.staff_delete')
     @endif
 
     <script type="text/javascript">
@@ -256,23 +276,25 @@
 
         const fileChosen = document.getElementById('xlsx-chosen');
 
-        actualBtn.addEventListener('change', function() {
+        actualBtn.addEventListener('change', function () {
             fileChosen.textContent = this.files[0].name
         })
     </script>
+
+
     <script type="text/javascript">
-        $(document).on('click', '.help .dropdown-menu', function(e) {
+        $(document).on('click', '.help .dropdown-menu', function (e) {
             e.stopPropagation();
         });
 
-        $(document).ready(function() {
+        $(document).ready(function () {
 
 
             const headeractualBtn = document.getElementById('header-upload');
 
             const headerfileChosen = document.getElementById('header-chosen');
 
-            headeractualBtn.addEventListener('change', function() {
+            headeractualBtn.addEventListener('change', function () {
                 headerfileChosen.textContent = this.files[0].name
             })
 
@@ -280,7 +302,7 @@
 
             const resourcefileChosen = document.getElementById('resource-chosen');
 
-            resourceactualBtn.addEventListener('change', function() {
+            resourceactualBtn.addEventListener('change', function () {
                 resourcefileChosen.textContent = this.files[0].name
             })
 
@@ -365,7 +387,7 @@
 
 
             //Open library preview
-            $('.Libray-preview').click(function() {
+            $('.Libray-preview').click(function () {
                 console.log("clicked this part Libray-preview");
                 var resources = $(this).attr("data-resources");
 
@@ -379,7 +401,7 @@
             });
 
             // Edit library button 
-            $('.EditLibraryResource').click(function() {
+            $('.EditLibraryResource').click(function () {
 
                 $('#edittitle').val('');
                 $('#editdescription').val('');
@@ -417,7 +439,7 @@
             //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
             //     document.getElementById('editheader-chosen').textContent = fileName;
             // });
-            editheaderUpload.addEventListener('change', function() {
+            editheaderUpload.addEventListener('change', function () {
                 console.log("Her editheaderUpload");
                 editheaderChosen.textContent = this.files[0].name
             })
@@ -428,48 +450,52 @@
 
             // document.getElementById('editresource-upload').addEventListener('change', function() {
             //     console.log("Her heheheh");
-            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
+            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen'; 
             //     document.getElementById('editresource-chosen').textContent = fileName;
 
             // });
 
-            editresourceUpload.addEventListener('change', function() {
+            editresourceUpload.addEventListener('change', function () {
                 console.log("Her editresourceChosen");
                 editresourceChosen.textContent = this.files[0].name
             })
 
 
-            $('#toggle_fullscreen').on('click', function() {
-                // if already full screen; exit
-                // else go fullscreen
-                if (
-                    document.fullscreenElement ||
-                    document.webkitFullscreenElement ||
-                    document.mozFullScreenElement ||
-                    document.msFullscreenElement
-                ) {
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.mozCancelFullScreen) {
-                        document.mozCancelFullScreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    } else if (document.msExitFullscreen) {
-                        document.msExitFullscreen();
+            jQuery(document).ready(function () {
+                $('#toggle_fullscreen').on('click', function (e) {
+                    console.log("Clicked toggle fullscreen");
+                    e.preventDefault(); // Prevent default anchor click behavior
+
+                    const element = document.getElementById('videoPlayer');
+
+                    if (
+                        document.fullscreenElement ||
+                        document.webkitFullscreenElement ||
+                        document.mozFullScreenElement ||
+                        document.msFullscreenElement
+                    ) {
+                        if (document.exitFullscreen) {
+                            document.exitFullscreen();
+                        } else if (document.mozCancelFullScreen) {
+                            document.mozCancelFullScreen();
+                        } else if (document.webkitExitFullscreen) {
+                            document.webkitExitFullscreen();
+                        } else if (document.msExitFullscreen) {
+                            document.msExitFullscreen();
+                        }
+                    } else {
+                        if (element.requestFullscreen) {
+                            element.requestFullscreen();
+                        } else if (element.mozRequestFullScreen) {
+                            element.mozRequestFullScreen();
+                        } else if (element.webkitRequestFullscreen) {
+                            element.webkitRequestFullscreen();
+                        } else if (element.msRequestFullscreen) {
+                            element.msRequestFullscreen();
+                        }
                     }
-                } else {
-                    element = $('.vid-player').get(0);
-                    if (element.requestFullscreen) {
-                        element.requestFullscreen();
-                    } else if (element.mozRequestFullScreen) {
-                        element.mozRequestFullScreen();
-                    } else if (element.webkitRequestFullscreen) {
-                        element.webkitRequestFullscreen(Element.ALLOW_KEYBOARD_INPUT);
-                    } else if (element.msRequestFullscreen) {
-                        element.msRequestFullscreen();
-                    }
-                }
-            });
+                });
+            })
 
             $('.inputdatepicker').datepick({
                 dateFormat: 'yyyy-mm-dd'
@@ -496,26 +522,27 @@
 
             const fileChosen = document.getElementById('pdf-chosen');
 
-            actualBtn.addEventListener('change', function() {
+            actualBtn.addEventListener('change', function () {
                 fileChosen.textContent = this.files[0].name
             })
         });
 
 
-        $(document).ready(function() {
+
+        $(document).ready(function () {
             $(".view").attr('disabled', 'disabled');
-            $('#edit').on('click', function() {
+            $('#edit').on('click', function () {
                 $(".view").removeAttr('disabled');
                 $('#edit').hide();
                 $('#submit').show();
             });
-            $('#edit-single-staff').on('hidden.bs.modal', function(event) {
+            $('#edit-single-staff').on('hidden.bs.modal', function (event) {
                 $(".view").attr('disabled', 'disabled');
                 $('#edit').show();
                 $('#submit').hide();
             });
 
-            $('.assignToDepartment').click(function() {
+            $('.assignToDepartment').click(function () {
                 var id = $(this).attr("data-id");
 
                 console.log("this is id")
@@ -525,50 +552,50 @@
                 $('#assign_course_to_dept').modal('show');
             });
 
-            $('.assignToSubsidiary').click(function() {
+            $('.assignToSubsidiary').click(function () {
                 var id = $(this).attr("data-id");
 
                 $('#ass_dept_id').val(id);
                 $('#assign_course_to_subs').modal('show');
             });
 
-            $('.assignToDivision').click(function() {
+            $('.assignToDivision').click(function () {
                 var id = $(this).attr("data-id");
 
                 $('#ass_dept_id').val(id);
                 $('#assign_course_to_divs').modal('show');
             });
 
-            $('#nav-home-tab').click(function() {
+            $('#nav-home-tab').click(function () {
                 $('#training-idid').show();
                 $('#staff-idid').hide();
             });
 
-            $('#nav-other-tab').click(function() {
+            $('#nav-other-tab').click(function () {
                 $('#training-idid').hide();
                 $('#staff-idid').show();
             });
-            $('#addsingle-home-tab').click(function() {
+            $('#addsingle-home-tab').click(function () {
                 // $('#training-idid').show();
                 // $('#staff-idid').hide();
             });
 
-            $('#addcat-other-tab').click(function() {
+            $('#addcat-other-tab').click(function () {
                 // $('#training-idid').hide();
                 // $('#staff-idid').show();
             });
 
-            $('.certy-main').click(function() {
+            $('.certy-main').click(function () {
                 $('#normal-certy').show();
                 $('#custom-certy').hide();
             });
 
-            $('.certy-custom').click(function() {
+            $('.certy-custom').click(function () {
                 $('#custom-certy').show();
                 $('#normal-certy').hide();
             });
 
-            $('#certificate-proceed-btn').click(function() {
+            $('#certificate-proceed-btn').click(function () {
                 $('#certify-first').hide();
                 $('#certify-second').show();
                 $('#back-btn-certy').show();
@@ -576,7 +603,7 @@
                 $('#newDialog-cert').removeClass('modal-dialog-new').addClass('modal-dialog');
             });
 
-            $('#back-btn-certy').click(function() {
+            $('#back-btn-certy').click(function () {
                 $('#certify-first').show();
                 $('#certify-second').hide();
                 $('#back-btn-certy').hide();
@@ -584,14 +611,14 @@
                 $('#newDialog-cert').removeClass('modal-dialog').addClass('modal-dialog-new');
             });
 
-            $('#new-certi-temp-upload').click(function() {
+            $('#new-certi-temp-upload').click(function () {
                 $('#certify-first').hide();
                 $('#certify-second').hide();
                 $('#certify-new').show();
                 $('#back-btn-certy').show();
             });
 
-            $(".custom-checkky").click(function(event) {
+            $(".custom-checkky").click(function (event) {
                 let checkbox = $(this).find(".select-tick");
 
                 // Toggle checkbox state ONLY if clicking on the div, not the checkbox itself
@@ -610,14 +637,14 @@
             });
 
             // Handle direct checkbox clicks properly
-            $(".select-tick").click(function(event) {
+            $(".select-tick").click(function (event) {
                 event.stopPropagation(); // Prevent double triggering
                 let parentDiv = $(this).closest(".custom-checkky");
                 parentDiv.trigger("click"); // Simulate a div click
             });
 
 
-            $('.modifyCalenderBtn').click(function() {
+            $('.modifyCalenderBtn').click(function () {
 
                 var trainings = $(this).attr("data-training");
                 var staffs = $(this).attr("data-staffs");
@@ -694,7 +721,7 @@
                 $('#modify-calender-modal').modal('show');
             });
 
-            $('.editCalenderBtn').click(function() {
+            $('.editCalenderBtn').click(function () {
 
                 $('#start_date_edit').val('');
                 $('#end_date_edit').val('');
@@ -708,6 +735,7 @@
                 if (start) {
                     var formattedStart = start.split(" ")[0]; // Get only "YYYY-MM-DD"
                     $('#start_date_edit').val(formattedStart);
+
                 }
 
                 if (end) {
@@ -720,7 +748,20 @@
                 $('#edit-calender-modal').modal('show');
             });
 
-            $('.DeleteStafftrain').click(function() {
+            $('.EditLearningLevelBtn').click(function () {
+
+                $('#learningpathlevel_id').val('');
+                $('#learningpathlevel_name').val('');
+                var id = $(this).attr("data-id");
+                var slug = $(this).attr("data-slug");
+
+                $('#learningpathlevel_id').val(id);
+                $('#learningpathlevel_name').val(slug);
+
+                $('#path-Modal-EditLevelName').modal('show');
+            });
+
+            $('.DeleteStafftrain').click(function () {
                 console.log("clicked this DeleteStafftrain");
 
                 // Access the data attribute if needed
@@ -745,14 +786,14 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         // Handle success response
                         console.log(response.message);
                         alert('Staff deleted successfully!');
                         $(`[data-staff-train="${staffTrainId}"]`).closest('tr').remove();
                         location.reload();
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         // Handle error response
                         console.error('Error:', error);
                         alert('Failed to delete staff. Please try again.');
@@ -774,7 +815,7 @@
 
             });
 
-            $('#modal-tc-list').on('click', '.DeleteTC', function() {
+            $('#modal-tc-list').on('click', '.DeleteTC', function () {
                 console.log("clicked this DeleteTC");
 
                 // Access the data attribute if needed
@@ -795,24 +836,24 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
+                    success: function (response) {
                         // Handle success response
                         console.log(response.message);
                         alert('Training deleted successfully!');
 
                         location.reload();
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         // Handle error response
                         console.error('Error:', error);
-                        alert('Failed to delete training calender. Please try again.');
+                        alert('Failed to delete staff. Please try again.');
                     }
                 });
 
 
             });
 
-            $('.TrainingEditBtn').click(function() {
+            $('.TrainingEditBtn').click(function () {
                 console.log("clicked this part that's editable");
 
                 // var training = $(this).attr("data-training");
@@ -866,7 +907,7 @@
             var add_button = $("#webinar-speakeradd"); //Add button ID
 
             var x = 1; //initlal text box count
-            $(add_button).click(function(e) { //on add input button click
+            $(add_button).click(function (e) { //on add input button click
                 e.preventDefault();
                 if (x < max_fields) { //max input box allowed
                     x++; //text box increment
@@ -906,7 +947,7 @@
                 }
             });
 
-            $(wrapper).on("click", ".remove_field_spk", function(e) { //user click on remove text
+            $(wrapper).on("click", ".remove_field_spk", function (e) { //user click on remove text
                 e.preventDefault();
                 // $(this).parent('div').remove();
                 $(this).closest('.row').remove();
@@ -915,7 +956,7 @@
 
         });
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#staff-select').select2({
                 placeholder: 'Search Staff',
                 minimumInputLength: 2,
@@ -923,14 +964,14 @@
                     url: '{{ url("hr/staff/sort") }}',
                     dataType: 'json',
                     delay: 250,
-                    data: function(params) {
+                    data: function (params) {
                         return {
                             q: params.term
                         };
                     },
-                    processResults: function(data) {
+                    processResults: function (data) {
                         return {
-                            results: data.map(function(item) {
+                            results: data.map(function (item) {
                                 return {
                                     id: item.id,
                                     text: item.firstname + ' ' + item.lastname + ' (' + item.staffid + ')'
@@ -947,8 +988,8 @@
         });
     </script>
     <script type="text/javascript">
-        $(document).ready(function() {
-            $('#toggle-card').on('click', function() {
+        $(document).ready(function () {
+            $('#toggle-card').on('click', function () {
                 $('#attendance-card').stop(true).slideToggle(300);
             });
 
@@ -957,20 +998,20 @@
                 $('#excluded-count').text(`(${checkedCount}) Selected for Attendance`);
             }
 
-            $('#search-input-8492').on('input', function() {
+            $('#search-input-8492').on('input', function () {
                 const searchValue = $(this).val().toLowerCase();
-                $('.list-item-8492').each(function() {
+                $('.list-item-8492').each(function () {
                     const name = $(this).text().toLowerCase().replace(/\s+/g, ' ');
                     $(this).toggle(name.includes(searchValue));
                 });
             });
 
-            $('#user-list').on('change', 'input[type="checkbox"]', function() {
+            $('#user-list').on('change', 'input[type="checkbox"]', function () {
                 updateSelectedCount();
             });
 
 
-            $('#select-all-btn').on('click', function() {
+            $('#select-all-btn').on('click', function () {
                 const allChecked = $('.list-item-8492 input[type="checkbox"]:checked').length === $('.list-item-8492 input[type="checkbox"]').length;
                 $('.list-item-8492 input[type="checkbox"]').prop('checked', !allChecked);
                 $(this).text(allChecked ? 'Mark all student present' : 'Unmark all');
@@ -992,24 +1033,24 @@
                             staff_ids: staffIds,
                             training_id: training_id,
                         },
-                        success: function(response) {
+                        success: function (response) {
                             alert('Attendance status changed successfully!');
                             console.log(response);
                             // location.reload();
                         },
-                        error: function() {
+                        error: function () {
                             alert('Something went wrong!');
                         }
                     });
                 }
             }
 
-            $('#selectAll').on('change', function() {
+            $('#selectAll').on('change', function () {
                 $('.staff-checkbox').prop('checked', this.checked);
                 toggleSelectedButtons();
             });
 
-            $('.staff-checkbox').on('change', function() {
+            $('.staff-checkbox').on('change', function () {
                 toggleSelectedButtons();
             });
 
@@ -1024,23 +1065,23 @@
                 }
             }
 
-            $('#approveAll').click(function() {
+            $('#approveAll').click(function () {
                 sendRequest('approve', 'all');
             });
 
-            $('#declineAll').click(function() {
+            $('#declineAll').click(function () {
                 sendRequest('decline', 'all');
             });
 
-            $('#approveSelected').click(function() {
-                let selectedIds = $('.staff-checkbox:checked').map(function() {
+            $('#approveSelected').click(function () {
+                let selectedIds = $('.staff-checkbox:checked').map(function () {
                     return this.value;
                 }).get();
                 sendRequest('approve', selectedIds);
             });
 
-            $('#declineSelected').click(function() {
-                let selectedIds = $('.staff-checkbox:checked').map(function() {
+            $('#declineSelected').click(function () {
+                let selectedIds = $('.staff-checkbox:checked').map(function () {
                     return this.value;
                 }).get();
                 sendRequest('decline', selectedIds);
@@ -1049,1503 +1090,1666 @@
         });
     </script>
 
-    @if(isset($topic_page) && $topic_page == 'yes')
     <script>
-        $(document).ready(function() {
-
-            $('.editTopicModal').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-                var position = $(this).attr("data-position");
-
-                $('#topic_name').val(name);
-                $('#topic_id').val(id);
-                $('#topic_position').val(position);
-
-                $('#edit_topic').modal('show');
-            });
-
-        });
-    </script>
-    @endif
-
-    @if(isset($course_page) && $course_page == 'yes')
-    <script>
-        $(document).ready(function() {
-
-            $('[data-toggle="tooltip"]').tooltip()
-            var table = $('#courses').DataTable({
-                initComplete: function() {
-                    this.api().columns('.select-filter').every(function() {
-                        var column = this;
-                        var colTitle = this.header().innerHTML
-                        var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="' + colTitle + '" placeholder="' + colTitle + '"/></div>')
-                            .prependTo($('#filters-area'))
-                            .on('change', function() {
-                                var val = $.fn.dataTable.util.escapeRegex(
-                                    $(this).val()
-                                );
-
-                                column
-                                    .search(val ? '^' + val + '$' : '', true, false)
-                                    .draw();
-                            });
-
-                        column.data().unique().sort().each(function(d, j) {
-                            // select.append( '<option>'+d+'</option>' ) 
-                        });
-                    });
+        // datatable
+        function initServerSideTable(selector, ajaxUrl, columns) {
+            return $(selector).DataTable({
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: ajaxUrl,
+                    data: function (d) {
+                        d.search = $('.searchitem').val();
+                    }
                 },
-                lengthMenu: [5, 10, 20, 50, 100, 200, 500],
-            });
-            $('.searchitem').on('keyup', function() {
-                table.column(1).search(this.value).draw();
-                $(this).parent().parent().parent().find('.export-table').show();
-                if ($(this).val() != '') {
-                    $(this).parent().parent().parent().find('.export-table').hide();
-                }
-            });
-
-            $('#min, #max').change(function() {
-                table.draw();
-            });
-
-
-            $('.editPathModal').click(function() {
-                var name = $(this).attr("data-name");
-                var level = $(this).attr("data-level");
-                var id = $(this).attr("data-id");
-
-                $('#path_name').val(name);
-                $('#path_id').val(id);
-                $('#path_level').val(level);
-
-                $('#edit-path-Modal').modal('show');
-            });
-
-            $('.editCategory').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-
-                $('#cat_name').val(name);
-                $('#cat_id').val(id);
-
-                $('#edit-category-modal').modal('show');
-            });
-
-
-            $('.editLearningGroup').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-
-                $('#groupName').val(name);
-                $('#groupId').val(id);
-
-                $('#edit-staff-group').modal('show');
-            });
-
-        });
-    </script>
-    @endif
-
-    @if(isset($module_page) && $module_page == 'yes')
-    <script>
-        $(document).ready(function() {
-
-            $('.editModule').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-
-                $('#mod_name').val(name);
-                $('#mod_id').val(id);
-
-                $('#edit_Module').modal('show');
-            });
-
-            $('.editCategory').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-
-                $('#cat_name').val(name);
-                $('#cat_id').val(id);
-
-                $('#edit-category-modal').modal('show');
-            });
-
-
-            $('.editLearningGroup').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-
-                $('#groupName').val(name);
-                $('#groupId').val(id);
-
-                $('#edit-staff-group').modal('show');
-            });
-        });
-    </script>
-    @endif
-
-    @if((isset($staff_page) && $staff_page == 'yes') || (isset($staff)))
-    <script>
-        $(document).ready(function() {
-            var table = $('.staff_table').DataTable({
-                initComplete: function() {
-
-                    var api = this.api();
-
-                    api.columns('.select-filter').every(function() {
+                columns: columns,
+                initComplete: function () {
+                    this.api().columns('.select-filter').every(function () {
                         var column = this;
                         var colTitle = this.header().innerHTML
-                        column.data().unique().sort().each(function(d, j) {
+                        column.data().unique().sort().each(function (d, j) {
                             // select.append( '<option>'+d+'</option>' )
                         });
                     });
-
-                    api.settings()[0]._fullnameIndex = api.columns().header().toArray()
-                        .findIndex(function(th) {
-                            var headerText = $(th).text().trim().toLowerCase();
-                            return headerText.includes('name') || headerText.includes('username');
-                        });
-
                 },
-                lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+                order: [], // default no ordering
+                lengthMenu: [5, 10, 25, 50, 100],
+                pageLength: 10,
             });
+        }
 
-            $('.searchitems').on('keyup', function() {
 
-                var usernameColIndex = table.settings()[0]._fullnameIndex;
-
-                // console.log(usernameColIndex)
-
-                // table.column(2).search(this.value).draw();
-
-                if (usernameColIndex !== -1) {
-                    table.column(usernameColIndex).search(this.value).draw();
-                } else {
-                    // Fallback: global search if username column not found
-                    table.search(this.value).draw();
+        $(document).ready(function () {
+            // fetch user
+            $(".select-search-staff-user").select2({
+                placeholder: 'Search users...',
+                minimumInputLength: 1,
+                ajax: {
+                    url: "{{ route('tenant.hr.staff.search') }}",
+                    dataType: 'json',
+                    delay: 250,
+                    data: function (params) {
+                        return {
+                            q: params.term
+                        };
+                    },
+                    processResults: function (data) {
+                        return {
+                            results: data.map(function (user) {
+                                return {
+                                    id: user.id,
+                                    text: `${user.firstname} ${user.lastname} (${user.staffid})`
+                                };
+                            })
+                        };
+                    },
+                    cache: true
+                },
+                templateResult: function (user) {
+                    if (!user.id) return user.text; // For loading placeholder
+                    return `${user.text}`;
+                },
+                templateSelection: function (user) {
+                    return user.text || user.id;
                 }
-
-                $('.export-table').show();
-                if ($(this).val() != '') {
-                    $('.export-table').hide();
-                }
             });
-
-
-            // Event listener to the two range filtering inputs to redraw on input
-            $('#min, #max').change(function() {
-                table.draw();
-            });
-
-            $('.assignCourseToGroupModal').click(function() {
-                var groupID = $(this).attr("data-id");
-
-                // $('#groupName').val(name);
-                $('#assignCourseGroupId').val(groupID);
-
-                $('#assign_course_to_staff_group').modal('show');
-            });
-
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
-
-            $('.editSingleStaff').click(function() {
-                var firstname = $(this).attr("data-fname");
-                var lastname = $(this).attr("data-lname");
-                var email = $(this).attr("data-email");
-                var phone = $(this).attr("data-phone");
-                var staff_id = $(this).attr("data-staff_id");
-                var staff_level = $(this).attr("data-staff_level");
-                var department_id = $(this).attr("data-department_id");
-                var gender_id = $(this).attr("data-gender_id");
-                var division_id = $(this).attr("data-division_id");
-                var job_title = $(this).attr("data-job_title");
-                var id = $(this).attr("data-id");
-
-                console.log("firstname", firstname);
-
-                $('#ess_fname').val(firstname);
-                $('#ess_lname').val(lastname);
-                $('#ess_email').val(email);
-                $('#ess_phone').val(phone);
-                $('#ess_sid').val(staff_id);
-                $('#ess_stafflevel').val(staff_level);
-                $('#ess_did').val(department_id);
-                $('#ess_jtitle').val(job_title);
-                $('#ess_dvid').val(division_id);
-                $('#ess_gid').val(gender_id);
-                $('#ess_id').val(id);
-
-                $('#edit-single-staff').modal('show');
-            });
-
-
-
-            $('.editLearningGroup').click(function() {
-                var name = $(this).attr("data-name");
-                var id = $(this).attr("data-id");
-
-                $('#groupName').val(name);
-                $('#groupId').val(id);
-
-                $('#edit-staff-group').modal('show');
-            });
-
 
 
         });
     </script>
+
+    @if (isset($batchId))
+        <script>
+            $(document).ready(function () {
+                $.ajax({
+                    type: 'get',
+                    url: "{{ route('tenant.hr.trackprogress', $batchId) }}",
+                    success: function (data) {
+                        let status = "info";
+                        if (data?.status == 'completed') {
+                            status = data?.status;
+                        }
+
+                        // $.toast({
+                        //     text: ``,
+                        //     position: 'top-right',
+                        //     loaderBg: '#FFFFFF',
+                        //     showHideTransition: 'fade',
+                        // });
+
+                    },
+                    error: (error) => console.log(error)
+                });
+            })
+        </script>
     @endif
 
-    @if(isset($department_page) && $department_page == 'yes')
+    @if(isset($topic_page) && $topic_page == 'yes')
+        <script>
+            $(document).ready(function () {
+
+                $('.editTopicModal').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+                    var position = $(this).attr("data-position");
+
+                    $('#topic_name').val(name);
+                    $('#topic_id').val(id);
+                    $('#topic_position').val(position);
+
+                    $('#edit_topic').modal('show');
+                });
+
+            });
+        </script>
+    @endif
+
+    @if(isset($course_page) && $course_page == 'yes')
+        <script>
+            $(document).ready(function () {
+
+                $('[data-toggle="tooltip"]').tooltip()
+                var table = $('#courses').DataTable({
+                    initComplete: function () {
+                        this.api().columns('.select-filter').every(function () {
+                            var column = this;
+                            var colTitle = this.header().innerHTML
+                            var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control  font-13 form-border-default w-100" name="' + colTitle + '" placeholder="' + colTitle + '"/></div>')
+                                .prependTo($('#filters-area'))
+                                .on('change', function () {
+                                    var val = $.fn.dataTable.util.escapeRegex(
+                                        $(this).val()
+                                    );
+
+                                    column
+                                        .search(val ? '^' + val + '$' : '', true, false)
+                                        .draw();
+                                });
+
+                            column.data().unique().sort().each(function (d, j) {
+                                // select.append( '<option>'+d+'</option>' ) 
+                            });
+                        });
+                    },
+                    lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+                });
+                $('.searchitem').on('keyup', function () {
+                    table.column(1).search(this.value).draw();
+                    $(this).parent().parent().parent().find('.export-table').show();
+                    if ($(this).val() != '') {
+                        $(this).parent().parent().parent().find('.export-table').hide();
+                    }
+                });
+
+                $('#min, #max').change(function () {
+                    table.draw();
+                });
+
+
+                $('.editPathModal').click(function () {
+                    var name = $(this).attr("data-name");
+                    var level = $(this).attr("data-level");
+                    var id = $(this).attr("data-id");
+
+                    $('#path_name').val(name);
+                    $('#path_id').val(id);
+                    $('#path_level').val(level);
+
+                    $('#edit-path-Modal').modal('show');
+                });
+
+                $('.editCategory').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#cat_name').val(name);
+                    $('#cat_id').val(id);
+
+                    $('#edit-category-modal').modal('show');
+                });
+
+
+                $('.editLearningGroup').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#groupName').val(name);
+                    $('#groupId').val(id);
+
+                    $('#edit-staff-group').modal('show');
+                });
+
+            });
+        </script>
+    @endif
+
+    @if(isset($module_page) && $module_page == 'yes')
+        <script>
+            $(document).ready(function () {
+
+                $('.editModule').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#mod_name').val(name);
+                    $('#mod_id').val(id);
+
+                    $('#edit_Module').modal('show');
+                });
+
+                $('.editCategory').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#cat_name').val(name);
+                    $('#cat_id').val(id);
+
+                    $('#edit-category-modal').modal('show');
+                });
+
+
+                $('.editLearningGroup').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#groupName').val(name);
+                    $('#groupId').val(id);
+
+                    $('#edit-staff-group').modal('show');
+                });
+            });
+        </script>
+    @endif
+
+    @if((isset($staff_page) && $staff_page == 'yes') || (isset($staff)))
+        <script>
+            $(document).ready(function () {
+
+                const currentPath = window.location.pathname;
+
+                console.log(currentPath)
+
+                var table = $('.staff_table').DataTable({
+                    initComplete: function () {
+
+                        var api = this.api();
+
+                        api.columns('.select-filter').every(function () {
+                            var column = this;
+                            var colTitle = this.header().innerHTML
+                            column.data().unique().sort().each(function (d, j) {
+                                // select.append( '<option>'+d+'</option>' )
+                            });
+                        });
+
+                        api.settings()[0]._fullnameIndex = api.columns().header().toArray()
+                            .findIndex(function (th) {
+                                var headerText = $(th).text().trim().toLowerCase();
+                                return headerText.includes('name') || headerText.includes('username');
+                            });
+
+                    },
+                    lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+                });
+
+                $('.searchitems').on('keyup', function () {
+
+                    var usernameColIndex = table.settings()[0]._fullnameIndex;
+
+                    // console.log(usernameColIndex)
+
+                    // table.column(2).search(this.value).draw();
+
+                    if (usernameColIndex !== -1) {
+                        table.column(usernameColIndex).search(this.value).draw();
+                    } else {
+                        // Fallback: global search if username column not found
+                        table.search(this.value).draw();
+                    }
+
+                    $('.export-table').show();
+                    if ($(this).val() != '') {
+                        $('.export-table').hide();
+                    }
+                });
+
+
+                // Event listener to the two range filtering inputs to redraw on input
+                $('#min, #max').change(function () {
+                    table.draw();
+                });
+
+                $('.assignCourseToGroupModal').click(function () {
+                    var groupID = $(this).attr("data-id");
+
+                    // $('#groupName').val(name);
+                    $('#assignCourseGroupId').val(groupID);
+
+                    $('#assign_course_to_staff_group').modal('show');
+                });
+
+            });
+        </script>
+        <script>
+            $(document).ready(function () {
+
+                $('.editSingleStaff').click(function () {
+                    var firstname = $(this).attr("data-fname");
+                    var lastname = $(this).attr("data-lname");
+                    var email = $(this).attr("data-email");
+                    var phone = $(this).attr("data-phone");
+                    var staff_id = $(this).attr("data-staff_id");
+                    var staff_level = $(this).attr("data-staff_level");
+                    var department_id = $(this).attr("data-department_id");
+                    var gender_id = $(this).attr("data-gender_id");
+                    var id = $(this).attr("data-id");
+
+                    console.log("firstname", firstname);
+
+                    $('#ess_fname').val(firstname);
+                    $('#ess_lname').val(lastname);
+                    $('#ess_email').val(email);
+                    $('#ess_phone').val(phone);
+                    $('#ess_sid').val(staff_id);
+                    $('#ess_stafflevel').val(staff_level);
+                    $('#ess_did').val(department_id);
+                    $('#ess_gid').val(gender_id);
+                    $('#ess_id').val(id);
+
+                    $('#edit-single-staff').modal('show');
+                });
+
+
+
+                $('.editLearningGroup').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#groupName').val(name);
+                    $('#groupId').val(id);
+
+                    $('#edit-staff-group').modal('show');
+                });
+
+
+
+            });
+        </script>
+    @endif
+
     <script>
-        $(document).ready(function() {
-            $('.editDept').click(function() {
-                var name = $(this).attr("data-name");
+        $(document).ready(function () {
+
+            $('.editAdminUser').click(function () {
+
+                var access_ids = $(this).attr("data-access");
                 var id = $(this).attr("data-id");
 
-                $('#edit_dept_name').val(name);
-                $('#edit_dept_id').val(id);
 
-                $('#edit-department').modal('show');
+                console.log(access_ids)
+
+                // If it's a comma-separated string, convert to array
+                if (typeof access_ids === "string") {
+                    access_ids = access_ids.replace(/[\[\]\s]/g, "").split(",");
+                }
+
+                $('#ess_access').val(access_ids).trigger('change');
+                $('#ess_id').val(id);
+
+                $('#editAdminstaff').modal('show');
             });
+
 
 
         });
     </script>
+
+    @if(isset($department_page) && $department_page == 'yes')
+        <script>
+            $(document).ready(function () {
+                $('.editDept').click(function () {
+                    var name = $(this).attr("data-name");
+                    var id = $(this).attr("data-id");
+
+                    $('#edit_dept_name').val(name);
+                    $('#edit_dept_id').val(id);
+
+                    $('#edit-department').modal('show');
+                });
+
+
+            });
+        </script>
     @endif
 
     @if(isset($set_course_duration) && $set_course_duration == 'yes')
-    <script>
-        // $(document).ready(function (){
-        //     $('.setDuration').click(function() {
-        //         var cid = $(this).attr("data-cid");
-        //
-        //         $('#cid').val(cid);
-        //
-        //         $('#duration').modal('show');
-        //     });
-        //
-        //
-        // });
+        <script>
+            // $(document).ready(function (){
+            //     $('.setDuration').click(function() {
+            //         var cid = $(this).attr("data-cid");
+            //
+            //         $('#cid').val(cid);
+            //
+            //         $('#duration').modal('show');
+            //     });
+            //
+            //
+            // });
 
-        $(document).on('click', '.set_duration', function() {
-            id = $(this).attr('data-cid');
-            $('#cid').val(id);
-            $('#duration').modal('show');
-        });
-    </script>
+            $(document).on('click', '.set_duration', function () {
+                id = $(this).attr('data-cid');
+                $('#cid').val(id);
+                $('#duration').modal('show');
+            });
+        </script>
     @endif
 
     @if(isset($report_staff_page) && $report_staff_page == 'yes')
-    <script>
-        var color = "20A354"
+        <script>
+            var color = "20A354"
 
-        var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
+            var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
 
-        var barChartData = {
-            labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
-            datasets: [{
-                label: 'Course Completion',
-                backgroundColor: `#${color}`,
-                borderColor: `#${color}`,
-                borderWidth: 1,
-                data: [20, 19, 13, 50, 95]
-            }, {
-                label: 'Uncompleted Course ',
-                backgroundColor: "#E5E5E5",
-                borderColor: "#E5E5E5",
-                borderWidth: 1,
-                data: [
-                    57, 79, 20, 47, 60,
-                ]
-            }]
+            var barChartData = {
+                labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
+                datasets: [{
+                    label: 'Course Completion',
+                    backgroundColor: `#${color}`,
+                    borderColor: `#${color}`,
+                    borderWidth: 1,
+                    data: [20, 19, 13, 50, 95]
+                }, {
+                    label: 'Uncompleted Course ',
+                    backgroundColor: "#E5E5E5",
+                    borderColor: "#E5E5E5",
+                    borderWidth: 1,
+                    data: [
+                        57, 79, 20, 47, 60,
+                    ]
+                }]
 
-        };
+            };
 
-        var ctx = document.getElementById('overall_data');
+            var ctx = document.getElementById('overall_data');
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: barChartData,
-            options: {
-                scales: {
-                    xAxes: [{
-                        ticks: {
-                            fontSize: '11',
-                            fontColor: '#969da5'
-                        },
-                        gridLines: {
-                            color: 'rgba(0,0,0,0.05)',
-                            zeroLineColor: 'rgba(0,0,0,0.05)'
-                        },
-                        barThickness: 5,
-                        categoryPercentage: 0.2
-                    }],
-                    yAxes: [{
-                        ticks: {
-                            beginAtZero: true
-                        },
-                        gridLines: {
-                            color: 'rgba(0,0,0,0.05)',
-                            zeroLineColor: '#6896f9'
-                        }
-                    }]
-                },
-                legend: {
-                    display: false
-                },
-                animation: {
-                    animateScale: true
+            new Chart(ctx, {
+                type: 'bar',
+                data: barChartData,
+                options: {
+                    scales: {
+                        xAxes: [{
+                            ticks: {
+                                fontSize: '11',
+                                fontColor: '#969da5'
+                            },
+                            gridLines: {
+                                color: 'rgba(0,0,0,0.05)',
+                                zeroLineColor: 'rgba(0,0,0,0.05)'
+                            },
+                            barThickness: 5,
+                            categoryPercentage: 0.2
+                        }],
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            },
+                            gridLines: {
+                                color: 'rgba(0,0,0,0.05)',
+                                zeroLineColor: '#6896f9'
+                            }
+                        }]
+                    },
+                    legend: {
+                        display: false
+                    },
+                    animation: {
+                        animateScale: true
+                    }
                 }
-            }
-        });
-    </script>
+            });
+        </script>
     @endif
 
     @if(isset($course_staff) && $course_staff == 'yes')
-    <script>
-        $('[data-search]').on('keyup', function() {
-            var searchVal = $(this).val();
-            var filterItems = $('[data-filter-item]');
+        <script>
+            $('[data-search]').on('keyup', function () {
+                var searchVal = $(this).val();
+                var filterItems = $('[data-filter-item]');
 
-            if (searchVal != '') {
-                filterItems.addClass('hidden');
-                $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
-            } else {
-                filterItems.removeClass('hidden');
-            }
-        });
-    </script>
+                if (searchVal != '') {
+                    filterItems.addClass('hidden');
+                    $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+                } else {
+                    filterItems.removeClass('hidden');
+                }
+            });
+        </script>
     @endif
 
 
 
     @if(isset($course_staffs_page) && $course_staffs_page == 'yes')
-    <script>
-        $(document).ready(function() {
-            var table = $('#staff').DataTable({
+        <script>
+            $(document).ready(function () {
+                var table = $('#staff').DataTable({
 
-                initComplete: function() {
-                    this.api().columns('.select-filter').every(function() {
-                        var column = this;
-                        var colTitle = this.header().innerHTML
-                        // var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
-                        var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><select class="custom-select fif font-14 w-100" name="department_filter"><option value="">' + colTitle + '</option></select></div>')
-                            // .appendTo( $('#filters-area') )
-                            .prependTo($('#filters-area'))
-                            .on('change', function() {
-                                var val = $.fn.dataTable.util.escapeRegex(
-                                    $(this).find(':selected').val()
-                                );
+                    initComplete: function () {
+                        let api = this.api();
 
-                                column
-                                    .search(val ? '^' + val + '$' : '', true, false)
-                                    .draw();
+                        api.columns('.select-filter').every(function () {
+                            var column = this;
+                            var colTitle = this.header().innerHTML
+                            // var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><input type="text" class="form-control font-13 form-border-default w-100" name="'+colTitle+'" placeholder="'+colTitle+'"/></div>')
+                            var select = $('<div class="col-lg-2 col-md-4 col-sm-6 mb-3"><select class="custom-select fif font-14 w-100" name="department_filter"><option value="">' + colTitle + '</option></select></div>')
+                                // .appendTo( $('#filters-area') )
+                                .prependTo($('#filters-area'))
+                                .on('change', function () {
+                                    var val = $.fn.dataTable.util.escapeRegex(
+                                        $(this).find(':selected').val()
+                                    );
+
+                                    column
+                                        .search(val ? '^' + val + '$' : '', true, false)
+                                        .draw();
+                                });
+
+                            column.data().unique().sort().each(function (d, j) {
+                                select.children().append('<option>' + d + '</option>')
                             });
 
-                        column.data().unique().sort().each(function(d, j) {
-                            select.children().append('<option>' + d + '</option>')
                         });
 
+                        api.settings()[0]._staffnameColIndex = api.columns().header().toArray()
+                            .findIndex(function (th) {
+                                var headerText = $(th).text().trim().toLowerCase();
+                                return headerText.includes('name') || headerText.includes('username');
+                            });
+                        console.log("draw() callback; initializing Select2's.");
+                        $('.fif').select2();
+                    },
+                    lengthMenu: [5, 10, 20, 50, 100, 200, 500],
+                });
+
+
+
+                $('.searchitems').on('keyup', function () {
+                    // table.column(2).search(this.value).draw();
+
+                    var staffnameColIndex = table.settings()[0]._staffnameColIndex;
+
+                    if (staffnameColIndex !== -1) {
+                        table.column(staffnameColIndex).search(this.value).draw();
+                    } else {
+                        // Fallback: global search if username column not found
+                        table.search(this.value).draw();
+                    }
+
+                    $(this).parent().parent().parent().find('.export-table').show();
+                    if ($(this).val() != '') {
+                        $(this).parent().parent().parent().find('.export-table').hide();
+                    }
+                });
+
+                // check/uncheck all boxes
+                $('#selectall').on('click', function () {
+                    var checked = this.checked;
+                    var selectedIds = [];
+
+                    // Loop through all rows
+                    table.rows().every(function () {
+                        var checkbox = $(this.node()).find('input.row-checkbox');
+
+                        // Set checkbox state
+                        checkbox.prop('checked', checked);
+
+                        // Collect user IDs if checked
+                        if (checked) {
+                            var userId = checkbox.data('userid');
+                            if (userId !== undefined) {
+                                selectedIds.push(userId);
+                            }
+                        }
                     });
-                    var api = this.api();
 
-                    api.settings()[0]._staffnameColIndex = api.columns().header().toArray()
-                        .findIndex(function(th) {
-                            var headerText = $(th).text().trim().toLowerCase();
-                            return headerText.includes('name') || headerText.includes('username');
-                        });
-                    console.log("draw() callback; initializing Select2's.");
-                    $('.fif').select2();
-                },
-                lengthMenu: [5, 10, 20, 50, 100, 200, 500],
-            });
+                    // Update data-selectedids attribute
+                    $('#selectall').attr('data-selectedids', JSON.stringify(selectedIds));
 
-
-
-            $('.searchitems').on('keyup', function() {
-                // table.column(2).search(this.value).draw();
-
-                var staffnameColIndex = table.settings()[0]._staffnameColIndex;
-
-                if (staffnameColIndex !== -1) {
-                    table.column(staffnameColIndex).search(this.value).draw();
-                } else {
-                    // Fallback: global search if username column not found
-                    table.search(this.value).draw();
-                }
-
-                $(this).parent().parent().parent().find('.export-table').show();
-                if ($(this).val() != '') {
-                    $(this).parent().parent().parent().find('.export-table').hide();
-                }
-            });
-
-            // check/uncheck all boxes
-            $('#selectall').on('click', function() {
-                var checked = this.checked;
-                var selectedIds = [];
-
-                // Loop through all rows
-                table.rows().every(function() {
-                    var checkbox = $(this.node()).find('input.row-checkbox');
-
-                    // Set checkbox state
-                    checkbox.prop('checked', checked);
-
-                    // Collect user IDs if checked
+                    // Toggle visibility of #showaction
                     if (checked) {
-                        var userId = checkbox.data('userid');
+                        $('#showaction').removeClass('none');
+                    } else {
+                        $('#showaction').addClass('none');
+                    }
+                });
+
+
+                // check/uncheck individual boxe
+                $(document).on('change', '.row-checkbox', function () {
+                    let selectedIds = [];
+
+                    // Loop through all checked checkboxes
+                    $('.row-checkbox:checked').each(function () {
+                        let userId = $(this).data('userid');
                         if (userId !== undefined) {
                             selectedIds.push(userId);
                         }
+                    });
+
+                    // Update data-selectedids attribute on #selectall
+                    $('#selectall').attr('data-selectedids', JSON.stringify(selectedIds));
+
+                    // Toggle #showaction based on selection
+                    if (selectedIds.length > 0) {
+                        $('#showaction').removeClass('none');
+                    } else {
+                        $('#showaction').addClass('none');
                     }
+
+                    // Update #selectall checkbox based on whether all checkboxes are selected
+                    let total = $('.row-checkbox').length;
+                    let checked = $('.row-checkbox:checked').length;
+                    $('#selectall').prop('checked', total === checked);
                 });
 
-                // Update data-selectedids attribute
-                $('#selectall').attr('data-selectedids', JSON.stringify(selectedIds));
+                function postRequest(path, data) {
 
-                // Toggle visibility of #showaction
-                if (checked) {
-                    $('#showaction').removeClass('none');
-                } else {
-                    $('#showaction').addClass('none');
+                    $.ajaxSetup({
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        }
+                    });
+
+                    $.ajax({
+                        url: `/hr/${path}/course_users`,
+                        method: 'post',
+                        data: {
+                            ids: data,
+                            courseId: "{{$course_id}}"
+                        },
+                        success: (data) => {
+                            console.log(data);
+
+                            $.toast({
+                                text: data?.message,
+                                icon: 'info',
+                                position: 'top-right',
+                                loaderBg: '#ffffff',
+                                hideAfter: 3000,
+                            });
+                            // window.location.reload();
+                        },
+                        error: () => { }
+                    })
                 }
-            });
+
+                $("#showaction .unassign").on('click', function () {
+                    var userIds = $('#selectall').attr('data-selectedids');
+                    var action = $(this).attr('data-action');
+
+                    // console.log(userIds, action);
+                    postRequest(action, JSON.parse(userIds))
 
 
-            // check/uncheck individual boxe
-            $(document).on('change', '.row-checkbox', function() {
-                let selectedIds = [];
-
-                // Loop through all checked checkboxes
-                $('.row-checkbox:checked').each(function() {
-                    let userId = $(this).data('userid');
-                    if (userId !== undefined) {
-                        selectedIds.push(userId);
-                    }
                 });
 
-                // Update data-selectedids attribute on #selectall
-                $('#selectall').attr('data-selectedids', JSON.stringify(selectedIds));
+                $("#showaction .reassign").on('click', function () {
+                    var userIds = JSON.parse($('#selectall').attr('data-selectedids'));
+                    var action = $(this).attr('data-action');
 
-                // Toggle #showaction based on selection
-                if (selectedIds.length > 0) {
-                    $('#showaction').removeClass('none');
-                } else {
-                    $('#showaction').addClass('none');
-                }
+                    // console.log(userIds, action);
 
-                // Update #selectall checkbox based on whether all checkboxes are selected
-                let total = $('.row-checkbox').length;
-                let checked = $('.row-checkbox:checked').length;
-                $('#selectall').prop('checked', total === checked);
-            });
+                    // Show the modal (replace #yourModalId with your actual modal ID)
+                    var modal = $('#select-calendar');
+                    modal.modal('show');
 
-            function postRequest(path, data) {
+                    // let form = $()
 
-                $.ajaxSetup({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    }
+                    // Remove any previous userIds inputs inside the modal (to avoid duplicates)
+                    modal.find('#set-calendar-to-reassign input[name="userIds[]"]').remove();
+
+                    // Add the hidden input with userIds
+                    userIds.forEach(element => {
+
+                        $('<input>')
+                            .attr({
+                                type: 'hidden',
+                                name: 'ids[]',
+                                value: element,
+                                "data-ids": element
+                            })
+                            .appendTo(modal.find('#set-calendar-to-reassign'));
+                    });
                 });
 
-                $.ajax({
-                    url: `/hr/${path}/course_users`,
-                    method: 'post',
-                    data: {
-                        ids: data,
-                        courseId: "{{$course_id}}"
-                    },
-                    success: (data) => {
-                        console.log(data);
-
-                        $.toast({
-                            text: data?.message,
-                            icon: 'info',
-                            position: 'top-right',
-                            loaderBg: '#ffffff',
-                            hideAfter: 3000,
-                        });
-                        // window.location.reload();
-                    },
-                    error: () => {}
-                })
-            }
-
-            $("#showaction .unassign").on('click', function() {
-                var userIds = $('#selectall').attr('data-selectedids');
-                var action = $(this).attr('data-action');
-
-                // console.log(userIds, action);
-                postRequest(action, JSON.parse(userIds))
 
 
-            });
 
-            $("#showaction .reassign").on('click', function() {
-                var userIds = JSON.parse($('#selectall').attr('data-selectedids'));
-                var action = $(this).attr('data-action');
 
-                // console.log(userIds, action);
 
-                // Show the modal (replace #yourModalId with your actual modal ID)
-                var modal = $('#select-calendar');
-                modal.modal('show');
+                // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
+                // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
 
-                // let form = $()
-
-                // Remove any previous userIds inputs inside the modal (to avoid duplicates)
-                modal.find('#set-calendar-to-reassign input[name="userIds[]"]').remove();
-
-                // Add the hidden input with userIds
-                userIds.forEach(element => {
-
-                    $('<input>')
-                        .attr({
-                            type: 'hidden',
-                            name: 'ids[]',
-                            value: element,
-                            "data-ids": element
-                        })
-                        .appendTo(modal.find('#set-calendar-to-reassign'));
+                // Event listener to the two range filtering inputs to redraw on input
+                $('#min, #max').change(function () {
+                    table.draw();
                 });
+
+
+                $('.getCalendarForAssignmentModal').click(function () {
+                    console.log("getCalendarForAssignmentModal works");
+
+                    $("#getCalendarForAssignmentForm").attr("action", $(this).attr("data-url")); //Will set it
+
+
+                    $('#getCalendarForAssignment').modal('show');
+                });
+
+
+
+
             });
-
-
-
-
-
-
-            // $("#min").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-            // $("#max").datepicker({format: 'dd/mm/yyyy', autoclose:true, onSelect: function () { table.draw(); }, changeMonth: true, changeYear: true });
-
-            // Event listener to the two range filtering inputs to redraw on input
-            $('#min, #max').change(function() {
-                table.draw();
-            });
-
-
-            $('.getCalendarForAssignmentModal').click(function() {
-                console.log("getCalendarForAssignmentModal works");
-
-                $("#getCalendarForAssignmentForm").attr("action", $(this).attr("data-url")); //Will set it
-
-
-                $('#getCalendarForAssignment').modal('show');
-            });
-
-
-
-
-        });
-    </script>
+        </script>
     @endif
 
     @if(isset($add_course) && $add_course == 'yes')
-    <script>
-        var myUpload = new FileUploadWithPreview('myUploader', {
-            text: {
-                chooseFile: 'Upload Course Photo..',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-            });
-        });
-    </script>
-    <script>
-        $("#free").change(function() {
-            if (this.checked) {
-                $('.cost').prop('disabled', 'true')
-            } else {
-                $('.cost').removeAttr('disabled')
-            }
-        });
-    </script>
-    @endif
-
-    @if(isset($add_resource) && $add_resource == 'yes')
-    <script>
-        $(document).ready(function() {
-            $('.c-type').on('change', function() {
-                var c = $(this).val();
-                $(".group").hide();
-
-                var placeholder = '';
-                switch (c) {
-                    case "youtube":
-                        placeholder = 'Enter youtube embed link e.g https://www.youtube.com/embed/OaLK_Q0ey_w';
-                        break;
-
-                    case "vimeo":
-                        placeholder = 'Enter vimeo embed link e.g https://player.vimeo.com/video/336812660';
-                        break;
-
-                    case "sprout":
-                        placeholder = 'Enter sprout embed link e.g https://videos.sproutvideo.com/embed/2898d2bb141ce2c990/2a3ed5a6d9baecd1';
-                        break;
-
-                    case "google":
-                        placeholder = 'Enter google drive embed link e.g https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
-                        break;
-
-                    case "sharepoint":
-                        placeholder = 'Enter sharepoint embed link e.g https://player.sharepoint.com/video/336812660';
-                        break;
+        <script>
+            var myUpload = new FileUploadWithPreview('myUploader', {
+                text: {
+                    chooseFile: 'Upload Course Photo..',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
                 }
-
-                $("#input").attr("placeholder", placeholder);
-                $("#input").show();
-
             })
 
-            $('#file-upload').change(function() {
-                var i = $(this).prev('label').clone();
-                var file = $('#file-upload')[0].files[0].name;
-                $(this).prev('label').text(file);
-            });
+            $('input.cost').keyup(function (event) {
 
-        });
-    </script>
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+        </script>
+        <script>
+            $("#free").change(function () {
+                if (this.checked) {
+                    $('.cost').prop('disabled', 'true')
+                } else {
+                    $('.cost').removeAttr('disabled')
+                }
+            });
+        </script>
+    @endif
+
+
+    @if(isset($add_resource) && $add_resource == 'yes')
+        <script>
+            $(document).ready(function () {
+                $('.c-type').on('change', function () {
+                    var c = $(this).val();
+                    $(".group").hide();
+
+                    var placeholder = '';
+                    switch (c) {
+                        case "youtube":
+                            placeholder = 'Enter youtube embed link e.g https://www.youtube.com/embed/OaLK_Q0ey_w';
+                            break;
+
+                        case "vimeo":
+                            placeholder = 'Enter vimeo embed link e.g https://player.vimeo.com/video/336812660';
+                            break;
+
+                        case "sprout":
+                            placeholder = 'Enter sprout embed link e.g https://videos.sproutvideo.com/embed/2898d2bb141ce2c990/2a3ed5a6d9baecd1';
+                            break;
+
+                        case "google":
+                            placeholder = 'Enter google drive embed link e.g https://drive.google.com/file/d/1ctAO9CeDB_RRWn8Xm_yOVLIZG8Phl_dZ/preview';
+                            break;
+
+                        case "sharepoint":
+                            placeholder = 'Enter sharepoint embed link e.g https://player.sharepoint.com/video/336812660';
+                            break;
+                    }
+
+                    $("#input").attr("placeholder", placeholder);
+                    $("#input").show();
+
+                })
+
+                $('#file-upload').change(function () {
+                    var i = $(this).prev('label').clone();
+                    var file = $('#file-upload')[0].files[0].name;
+                    $(this).prev('label').text(file);
+                });
+
+            });
+        </script>
     @endif
 
     @if(isset($preview_page) && $preview_page == 'yes')
-    <script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
+        <script src="https://vjs.zencdn.net/7.5.5/video.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-youtube/2.6.0/Youtube.min.js"></script>
 
-    <script>
-        $(document).ready(function() {
-            $('.play-item').on('click', function() {
-                var categoryType = $(this).attr('categoryType');
-                id = $(this).attr('id');
-                $('.play-item').css('color', 'black')
-                $(this).css('color', '#00923a')
-                $('.vid-player').attr('src', id)
+        <script>
+            $(document).ready(function () {
+                $('.play-item').on('click', function () {
+                    var categoryType = $(this).attr('categoryType');
+                    id = $(this).attr('id');
+                    $('.play-item').css('color', 'black')
+                    $(this).css('color', '#00923a')
+                    $('.vid-player').attr('src', id)
+                })
             })
-        })
-    </script>
+        </script>
+    @endif
+
+    @if (Auth::check())
+        <script>
+                (function () {
+                    let timeout;
+
+                    // Time (in milliseconds) before logout: 10 minutes
+                    const logoutDelay = 10 * 60 * 1000;
+
+                    function resetTimer() {
+                        clearTimeout(timeout);
+                        timeout = setTimeout(logoutUser, logoutDelay);
+                    }
+
+                    function logoutUser() {
+                        const shouldLogout = confirm("You have been inactive for a while. Do you want to log out?");
+
+                        if (shouldLogout) {
+                            // Redirect to logout route
+                            window.location.href = "{{ route('logout') }}";
+                        } else {
+                            // Optional: reset the inactivity timer if the user wants to stay
+                            resetTimer();
+                        }
+                    }
+
+                    // Events that count as activity
+                    ['mousemove', 'keydown', 'scroll', 'click', 'touchstart'].forEach(event => {
+                        window.addEventListener(event, resetTimer);
+                    });
+
+                    // Start the timer initially
+                    resetTimer();
+                })();
+        </script>
+
     @endif
 
     @if(isset($course_report_page) && $course_report_page == 'yes')
-    <script>
-        var color = "20A354"
+        <script>
+            var color = "20A354"
 
-        var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
+            var MONTHS = ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'];
 
-        var barChartData = {
-            labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
-            datasets: [{
-                label: 'Course Completion',
-                backgroundColor: `#${color}`,
-                borderColor: `#${color}`,
-                borderWidth: 1,
-                data: [20, 19, 13, 50, 95]
-            }, {
-                label: 'Uncompleted Course ',
-                backgroundColor: "#E5E5E5",
-                borderColor: "#E5E5E5",
-                borderWidth: 1,
-                data: [
-                    57, 79, 20, 47, 60,
-                ]
-            }]
+            var barChartData = {
+                labels: ['Apr 22', 'Apr 23', 'Apr 24', 'Apr 25', 'Apr 26'],
+                datasets: [{
+                    label: 'Course Completion',
+                    backgroundColor: `#${color}`,
+                    borderColor: `#${color}`,
+                    borderWidth: 1,
+                    data: [20, 19, 13, 50, 95]
+                }, {
+                    label: 'Uncompleted Course ',
+                    backgroundColor: "#E5E5E5",
+                    borderColor: "#E5E5E5",
+                    borderWidth: 1,
+                    data: [
+                        57, 79, 20, 47, 60,
+                    ]
+                }]
 
-        };
+            };
 
-        var ctx = document.getElementById('overall_data');
+            var ctx = document.getElementById('overall_data');
 
-        new Chart(ctx, {
-            type: 'bar',
-            data: barChartData,
-            options: {
-                scales: {
-                    xAxes: [{
-                        ticks: {
-                            fontSize: '11',
-                            fontColor: '#969da5'
-                        },
-                        gridLines: {
-                            color: 'rgba(0,0,0,0.05)',
-                            zeroLineColor: 'rgba(0,0,0,0.05)'
-                        },
-                        barThickness: 5,
-                        categoryPercentage: 0.2
-                    }],
-                    yAxes: [{
-                        ticks: {
-                            beginAtZero: true
-                        },
-                        gridLines: {
-                            color: 'rgba(0,0,0,0.05)',
-                            zeroLineColor: '#6896f9'
-                        }
-                    }]
-                },
-                legend: {
-                    display: false
-                },
-                animation: {
-                    animateScale: true
+            new Chart(ctx, {
+                type: 'bar',
+                data: barChartData,
+                options: {
+                    scales: {
+                        xAxes: [{
+                            ticks: {
+                                fontSize: '11',
+                                fontColor: '#969da5'
+                            },
+                            gridLines: {
+                                color: 'rgba(0,0,0,0.05)',
+                                zeroLineColor: 'rgba(0,0,0,0.05)'
+                            },
+                            barThickness: 5,
+                            categoryPercentage: 0.2
+                        }],
+                        yAxes: [{
+                            ticks: {
+                                beginAtZero: true
+                            },
+                            gridLines: {
+                                color: 'rgba(0,0,0,0.05)',
+                                zeroLineColor: '#6896f9'
+                            }
+                        }]
+                    },
+                    legend: {
+                        display: false
+                    },
+                    animation: {
+                        animateScale: true
+                    }
                 }
-            }
-        });
-    </script>
+            });
+        </script>
     @endif
 
     @if(isset($webinar_page) && $webinar_page == 'yes')
-    <script>
-        $('[data-search]').on('keyup', function() {
-            var searchVal = $(this).val();
-            var filterItems = $('[data-filter-item]');
+        <script>
+            $('[data-search]').on('keyup', function () {
+                var searchVal = $(this).val();
+                var filterItems = $('[data-filter-item]');
 
-            if (searchVal != '') {
-                filterItems.addClass('hidden');
-                $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
-            } else {
-                filterItems.removeClass('hidden');
-            }
-        });
-    </script>
-    <script>
-        $(document).ready(function() {
-            $(".view").attr('disabled', 'disabled');
-            $('#edit').on('click', function() {
-                $(".view").removeAttr('disabled');
-                $('#edit').hide();
-                $('#submit').show();
+                if (searchVal != '') {
+                    filterItems.addClass('hidden');
+                    $('[data-filter-item][data-filter-name*="' + searchVal.toLowerCase() + '"]').removeClass('hidden');
+                } else {
+                    filterItems.removeClass('hidden');
+                }
             });
-            $('#webinar').on('hidden.bs.modal', function(event) {
+        </script>
+        <script>
+            $(document).ready(function () {
                 $(".view").attr('disabled', 'disabled');
-                $('#edit').show();
-                $('#submit').hide();
+                $('#edit').on('click', function () {
+                    $(".view").removeAttr('disabled');
+                    $('#edit').hide();
+                    $('#submit').show();
+                });
+                $('#webinar').on('hidden.bs.modal', function (event) {
+                    $(".view").attr('disabled', 'disabled');
+                    $('#edit').show();
+                    $('#submit').hide();
+                });
             });
-        });
-
-        $('.js-data-example-ajax').select2({
-            ajax: {
-                url: 'https://reqres.in/api/users',
-                dataType: 'json'
-                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
-            }
-        });
-
-        $("#check1").change(function() {
-            if (this.checked) {
-                $('.check1').prop('disabled', 'true')
-            } else {
-                $('.check1').removeAttr('disabled')
-            }
-        });
-
-        $("#check2").change(function() {
-            if (this.checked) {
-                $('.check2').prop('disabled', 'true')
-            } else {
-                $('.check2').removeAttr('disabled')
-            }
-        });
-
-        $("#check3").change(function() {
-            if (this.checked) {
-                $('.check3').prop('disabled', 'true')
-            } else {
-                $('.check3').removeAttr('disabled')
-            }
-        });
-
-        $("#check4").change(function() {
-            if (this.checked) {
-                $('.check4').prop('disabled', 'true')
-            } else {
-                $('.check4').removeAttr('disabled')
-            }
-        });
 
 
-
-        var myUpload = new FileUploadWithPreview('myUploader', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $('.js-data-example-ajax').select2({
+                ajax: {
+                    url: 'https://reqres.in/api/users',
+                    dataType: 'json'
+                    // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+                }
             });
-        });
 
-
-
-        var myUpload = new FileUploadWithPreview('myUploaderUpdate', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $("#check1").change(function () {
+                if (this.checked) {
+                    $('.check1').prop('disabled', 'true')
+                } else {
+                    $('.check1').removeAttr('disabled')
+                }
             });
-        });
-    </script>
+
+            $("#check2").change(function () {
+                if (this.checked) {
+                    $('.check2').prop('disabled', 'true')
+                } else {
+                    $('.check2').removeAttr('disabled')
+                }
+            });
+
+            $("#check3").change(function () {
+                if (this.checked) {
+                    $('.check3').prop('disabled', 'true')
+                } else {
+                    $('.check3').removeAttr('disabled')
+                }
+            });
+
+            $("#check4").change(function () {
+                if (this.checked) {
+                    $('.check4').prop('disabled', 'true')
+                } else {
+                    $('.check4').removeAttr('disabled')
+                }
+            });
+
+
+
+            var myUpload = new FileUploadWithPreview('myUploader', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            $('input.cost').keyup(function (event) {
+
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+
+
+
+            var myUpload = new FileUploadWithPreview('myUploaderUpdate', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            $('input.cost').keyup(function (event) {
+
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+        </script>
     @endif
 
     @if(isset($webinarpage) && $webinarpage == 'yes')
-    <script>
-        $(document).ready(function() {
+        <script>
+            $(document).ready(function () {
 
-            var max_fields = 5;
-            var x = 1;
+                var max_fields = 5;
+                var x = 1;
 
-            $('.adminEditWebinar').click(function() {
-                var id = $(this).attr("data-id");
-                var name = $(this).attr("data-name");
-                var link = $(this).attr("data-link");
-                var date = $(this).attr("data-date");
-                var start_time = $(this).attr("data-start_time");
-                var end_time = $(this).attr("data-end_time");
-                var cost = $(this).attr("data-cost");
-                var participants = $(this).attr("data-participants");
-                var description = $(this).attr("data-description");
-                // var speaker = $(this).attr("data-speaker");
-                // var speaker_bio = $(this).attr("data-speaker_bio");
+                $('.adminEditWebinar').click(function () {
+                    var id = $(this).attr("data-id");
+                    var name = $(this).attr("data-name");
+                    var link = $(this).attr("data-link");
+                    var date = $(this).attr("data-date");
+                    var start_time = $(this).attr("data-start_time");
+                    var end_time = $(this).attr("data-end_time");
+                    var cost = $(this).attr("data-cost");
+                    var participants = $(this).attr("data-participants");
+                    var description = $(this).attr("data-description");
+                    // var speaker = $(this).attr("data-speaker");
+                    // var speaker_bio = $(this).attr("data-speaker_bio");
 
-                var speaker = JSON.parse($(this).attr("data-speaker"));
-                var speaker_bio = JSON.parse($(this).attr("data-speaker_bio"));
+                    var speaker = JSON.parse($(this).attr("data-speaker"));
+                    var speaker_bio = JSON.parse($(this).attr("data-speaker_bio"));
 
-                console.log("speaker", speaker);
-                console.log("speaker_bio", speaker_bio);
-
-
-
-                $('#web_id').val(id);
-                $('#web_name').val(name);
-                $('#web_link').val(link);
-                $('#web_date').val(date);
-                $('#web_start_time').val(start_time);
-                $('#web_end_time').val(end_time);
-                $('#web_cost').val(cost);
-                $('#web_participants').val(participants);
-                $('#web_speaker').val(speaker);
-                $('#web_speaker_bio').val(speaker_bio);
-                $('#web_description').val(description);
-
-
-                $('#edit-webinar-speaker-wrapper').html(""); // clear first
-
-                Object.keys(speaker).forEach(function(key) {
-                    let name = speaker[key] ?? '';
-                    let bio = speaker_bio[key] ?? '';
-                    x++;
-                    $('#edit-webinar-speaker-wrapper').append(`
-                        <div class="row">
-                            <div class="form-group col-lg-4">
-                                <div class="input-group mb-3 col-sm-12 px-0">
-                                    <input 
-                                        name="speaker[${key}]" 
-                                        type="text" 
-                                        value="${name}" 
-                                        placeholder="Enter Speaker's Name" 
-                                        class="form-control w-100 mb-3"
-                                    >
-                                </div>
-                            </div>
-                            <div class="form-group col-lg-6">
-                                <textarea 
-                                    name="speaker_bio[${key}]" 
-                                    placeholder="Enter Speaker's Bio" 
-                                    class="form-control" 
-                                    rows="3"
-                                >${bio}</textarea>
-                            </div>
-                            <div class="form-group col-lg-2">
-                                <button 
-                                    type="button" 
-                                    class="btn btn-success btn-block remove_field_spk_edit"
-                                >
-                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                    `);
-                });
-                $('#editWebinar').modal('show');
-            });
+                    console.log("speaker", speaker);
+                    console.log("speaker_bio", speaker_bio);
 
 
 
-            $("#edit-webinar-speaker-wrapper").on("click", ".remove_field_spk_edit", function(e) { //user click on remove text
+                    $('#web_id').val(id);
+                    $('#web_name').val(name);
+                    $('#web_link').val(link);
+                    $('#web_date').val(date);
+                    $('#web_start_time').val(start_time);
+                    $('#web_end_time').val(end_time);
+                    $('#web_cost').val(cost);
+                    $('#web_participants').val(participants);
+                    $('#web_speaker').val(speaker);
+                    $('#web_speaker_bio').val(speaker_bio);
+                    $('#web_description').val(description);
 
-                e.preventDefault();
-                // $(this).parent('div').remove();
-                $(this).closest('.row').remove();
-                x--;
-            })
-            //initlal text box count
-            $("#edit-add-speaker").click(function(e) { //on add input button click
-                e.preventDefault();
-                if (x < max_fields) { //max input box allowed
-                    x++; //text box increment
-                    $("#edit-webinar-speaker-wrapper").append(`
-                            <div class="row">
-                                <div class="form-group col-lg-4">
-                                    <div class="input-group mb-3 col-sm-12 px-0">
-                                        <input 
-                                            name="speaker[${x}]" 
-                                            type="text" 
-                                            placeholder="Enter Speaker's Name" 
-                                            class="form-control w-100 mb-3"
+
+                    $('#edit-webinar-speaker-wrapper').html(""); // clear first
+
+                    Object.keys(speaker).forEach(function (key) {
+                        let name = speaker[key] ?? '';
+                        let bio = speaker_bio[key] ?? '';
+                        x++;
+                        $('#edit-webinar-speaker-wrapper').append(`
+                                <div class="row">
+                                    <div class="form-group col-lg-4">
+                                        <div class="input-group mb-3 col-sm-12 px-0">
+                                            <input 
+                                                name="speaker[${key}]" 
+                                                type="text" 
+                                                value="${name}" 
+                                                placeholder="Enter Speaker's Name" 
+                                                class="form-control w-100 mb-3"
+                                            >
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-lg-6">
+                                        <textarea 
+                                            name="speaker_bio[${key}]" 
+                                            placeholder="Enter Speaker's Bio" 
+                                            class="form-control" 
+                                            rows="3"
+                                        >${bio}</textarea>
+                                    </div>
+                                    <div class="form-group col-lg-2">
+                                        <button 
+                                            type="button" 
+                                            class="btn btn-success btn-block remove_field_spk_edit"
                                         >
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </div>
-                                <div class="form-group col-lg-6">
-                                    <textarea 
-                                        name="speaker_bio[${x}]" 
-                                        placeholder="Enter Speaker's Bio" 
-                                        class="form-control" 
-                                        rows="3"
-                                    ></textarea>
-                                </div>
-                                <div class="form-group col-lg-2">
-                                    <button 
-                                        type="button" 
-                                        class="btn btn-success btn-block remove_field_spk_edit" 
-                                        id="webinar-speakeradd"
-                                    >
-                                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-                        `);
+                            `);
+                    });
+                    $('#editWebinar').modal('show');
+                });
+
+
+
+                $("#edit-webinar-speaker-wrapper").on("click", ".remove_field_spk_edit", function (e) { //user click on remove text
+
+                    e.preventDefault();
+                    // $(this).parent('div').remove();
+                    $(this).closest('.row').remove();
+                    x--;
+                })
+                //initlal text box count
+                $("#edit-add-speaker").click(function (e) { //on add input button click
+                    e.preventDefault();
+                    if (x < max_fields) { //max input box allowed
+                        x++; //text box increment
+                        $("#edit-webinar-speaker-wrapper").append(`
+                                    <div class="row">
+                                        <div class="form-group col-lg-4">
+                                            <div class="input-group mb-3 col-sm-12 px-0">
+                                                <input 
+                                                    name="speaker[${x}]" 
+                                                    type="text" 
+                                                    placeholder="Enter Speaker's Name" 
+                                                    class="form-control w-100 mb-3"
+                                                >
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-lg-6">
+                                            <textarea 
+                                                name="speaker_bio[${x}]" 
+                                                placeholder="Enter Speaker's Bio" 
+                                                class="form-control" 
+                                                rows="3"
+                                            ></textarea>
+                                        </div>
+                                        <div class="form-group col-lg-2">
+                                            <button 
+                                                type="button" 
+                                                class="btn btn-success btn-block remove_field_spk_edit" 
+                                                id="webinar-speakeradd"
+                                            >
+                                               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                `);
+                    }
+                });
+
+
+                $('.chat-conversation').hide();
+
+                function formatRepo(repo) {
+                    if (repo.loading) {
+                        return repo.text;
+                    }
+
+                    var $container = $(
+                        "<div class='select2-result-repository clearfix'>" +
+                        "<div class='select2-result-repository__title'></div>" +
+                        "</div>" +
+                        "</div>" +
+                        "</div>"
+                    );
+
+                    $container.find(".select2-result-repository__title").text(repo.first_name);
+
+                    return $container;
                 }
-            });
 
-
-            $('.chat-conversation').hide();
-
-            function formatRepo(repo) {
-                if (repo.loading) {
-                    return repo.text;
+                function formatRepoSelection(repo) {
+                    return repo.first_name || repo.text;
                 }
 
-                var $container = $(
-                    "<div class='select2-result-repository clearfix'>" +
-                    "<div class='select2-result-repository__title'></div>" +
-                    "</div>" +
-                    "</div>" +
-                    "</div>"
-                );
+                $(".create-webinars").select2();
 
-                $container.find(".select2-result-repository__title").text(repo.first_name);
-
-                return $container;
-            }
-
-            function formatRepoSelection(repo) {
-                return repo.first_name || repo.text;
-            }
-
-            $(".create-webinars").select2();
-
-            $('.create-webinar').select2({
-                placeholder: "Select Users",
-                dropdownParent: $("#create-webinar"),
-                ajax: {
-                    url: "{{ url('gethrs') }}",
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return {
-                            q: params.term, // search term
-                            page: params.page
-                        };
+                $('.create-webinar').select2({
+                    placeholder: "Select Users",
+                    dropdownParent: $("#create-webinar"),
+                    ajax: {
+                        url: "{{ url('gethrs') }}",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
                     },
-                    processResults: function(data, params) {
-                        params.page = params.page || 1;
-                        return {
-                            results: data.data,
-                            pagination: {
-                                more: (params.page * 30) < data.total_count
-                            }
-                        };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1,
-                templateResult: formatRepo,
-                templateSelection: formatRepoSelection
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
 
+                })
+
+                $('.select-cat').select2({
+                    placeholder: "Select Categories",
+                    dropdownParent: $("#create-webinar"),
+                    ajax: {
+                        url: "https://reqres.in/api/users",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+
+                })
+
+                $('.edit-cat').select2({
+                    placeholder: "Select Categories",
+                    dropdownParent: $("#edit-webinar"),
+                    ajax: {
+                        url: "https://reqres.in/api/users",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+                })
             })
-            $('.select-cat').select2({
-                placeholder: "Select Categories",
-                dropdownParent: $("#create-webinar"),
-                ajax: {
-                    url: "https://reqres.in/api/users",
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return {
-                            q: params.term, // search term
-                            page: params.page
-                        };
-                    },
-                    processResults: function(data, params) {
-                        params.page = params.page || 1;
-                        return {
-                            results: data.data,
-                            pagination: {
-                                more: (params.page * 30) < data.total_count
-                            }
-                        };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1,
-                templateResult: formatRepo,
-                templateSelection: formatRepoSelection
-
-            })
-
-            $('.edit-cat').select2({
-                placeholder: "Select Categories",
-                dropdownParent: $("#edit-webinar"),
-                ajax: {
-                    url: "https://reqres.in/api/users",
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return {
-                            q: params.term, // search term
-                            page: params.page
-                        };
-                    },
-                    processResults: function(data, params) {
-                        params.page = params.page || 1;
-                        return {
-                            results: data.data,
-                            pagination: {
-                                more: (params.page * 30) < data.total_count
-                            }
-                        };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1,
-                templateResult: formatRepo,
-                templateSelection: formatRepoSelection
-            })
-        })
 
 
-        $(document).ready(function() {
-            $(".view").attr('disabled', 'disabled');
-            $('#edit').on('click', function() {
-                $(".view").removeAttr('disabled');
-                $('#edit').hide();
-                $('#submit').show();
-            });
-            $('#webinar').on('hidden.bs.modal', function(event) {
+            $(document).ready(function () {
                 $(".view").attr('disabled', 'disabled');
-                $('#edit').show();
-                $('#submit').hide();
+                $('#edit').on('click', function () {
+                    $(".view").removeAttr('disabled');
+                    $('#edit').hide();
+                    $('#submit').show();
+                });
+                $('#webinar').on('hidden.bs.modal', function (event) {
+                    $(".view").attr('disabled', 'disabled');
+                    $('#edit').show();
+                    $('#submit').hide();
+                });
             });
-        });
 
-        $('.js-data-example-ajax').select2({
-            ajax: {
-                url: 'https://reqres.in/api/users',
-                dataType: 'json'
-                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
-            }
-        });
-
-        $("#check1").change(function() {
-            if (this.checked) {
-                $('.check1').prop('disabled', 'true')
-            } else {
-                $('.check1').removeAttr('disabled')
-            }
-        });
-
-        $("#check2").change(function() {
-            if (this.checked) {
-                $('.check2').prop('disabled', 'true')
-            } else {
-                $('.check2').removeAttr('disabled')
-            }
-        });
-
-        $("#check3").change(function() {
-            if (this.checked) {
-                $('.check3').prop('disabled', 'true')
-            } else {
-                $('.check3').removeAttr('disabled')
-            }
-        });
-
-        $("#check4").change(function() {
-            if (this.checked) {
-                $('.check4').prop('disabled', 'true')
-            } else {
-                $('.check4').removeAttr('disabled')
-            }
-        });
-
-
-        var myUpload = new FileUploadWithPreview('myUploader', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        var myUpload2 = new FileUploadWithPreview('myUploader2', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $('.js-data-example-ajax').select2({
+                ajax: {
+                    url: 'https://reqres.in/api/users',
+                    dataType: 'json'
+                    // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+                }
             });
-        });
 
-
-        var myUpload = new FileUploadWithPreview('myUploaderUpdate', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $("#check1").change(function () {
+                if (this.checked) {
+                    $('.check1').prop('disabled', 'true')
+                } else {
+                    $('.check1').removeAttr('disabled')
+                }
             });
-        });
-    </script>
+
+            $("#check2").change(function () {
+                if (this.checked) {
+                    $('.check2').prop('disabled', 'true')
+                } else {
+                    $('.check2').removeAttr('disabled')
+                }
+            });
+
+            $("#check3").change(function () {
+                if (this.checked) {
+                    $('.check3').prop('disabled', 'true')
+                } else {
+                    $('.check3').removeAttr('disabled')
+                }
+            });
+
+            $("#check4").change(function () {
+                if (this.checked) {
+                    $('.check4').prop('disabled', 'true')
+                } else {
+                    $('.check4').removeAttr('disabled')
+                }
+            });
+
+
+            var myUpload = new FileUploadWithPreview('myUploader', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            var myUpload2 = new FileUploadWithPreview('myUploader2', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            $('input.cost').keyup(function (event) {
+
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+
+
+            var myUpload = new FileUploadWithPreview('myUploaderUpdate', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            $('input.cost').keyup(function (event) {
+
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+        </script>
     @endif
 
     @if(isset($comGroupPage) && $comGroupPage == 'yes')
-    <script>
-        $(document).ready(function() {
+        <script>
+            $(document).ready(function () {
 
-            $('.editGroupModal').click(function() {
-                var id = $(this).attr("data-id");
-                var name = $(this).attr("data-name");
-
-
-                $('#grp_id').val(id);
-                $('#grp_name').val(name);
-                $('#editInterestGroup').modal('show');
-            });
+                $('.editGroupModal').click(function () {
+                    var id = $(this).attr("data-id");
+                    var name = $(this).attr("data-name");
 
 
-            $('.chat-conversation').hide();
+                    $('#grp_id').val(id);
+                    $('#grp_name').val(name);
+                    $('#editInterestGroup').modal('show');
+                });
 
-            function formatRepo(repo) {
-                if (repo.loading) {
-                    return repo.text;
+
+                $('.chat-conversation').hide();
+
+                function formatRepo(repo) {
+                    if (repo.loading) {
+                        return repo.text;
+                    }
+
+                    var $container = $(
+                        "<div class='select2-result-repository clearfix'>" +
+                        "<div class='select2-result-repository__title'></div>" +
+                        "</div>" +
+                        "</div>" +
+                        "</div>"
+                    );
+
+                    $container.find(".select2-result-repository__title").text(repo.first_name);
+
+                    return $container;
                 }
 
-                var $container = $(
-                    "<div class='select2-result-repository clearfix'>" +
-                    "<div class='select2-result-repository__title'></div>" +
-                    "</div>" +
-                    "</div>" +
-                    "</div>"
-                );
+                function formatRepoSelection(repo) {
+                    return repo.first_name || repo.text;
+                }
 
-                $container.find(".select2-result-repository__title").text(repo.first_name);
+                $(".create-webinars").select2();
 
-                return $container;
-            }
-
-            function formatRepoSelection(repo) {
-                return repo.first_name || repo.text;
-            }
-
-            $(".create-webinars").select2();
-
-            $('.create-webinar').select2({
-                placeholder: "Select Users",
-                dropdownParent: $("#create-webinar"),
-                ajax: {
-                    url: "{{ url('gethrs') }}",
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return {
-                            q: params.term, // search term
-                            page: params.page
-                        };
+                $('.create-webinar').select2({
+                    placeholder: "Select Users",
+                    dropdownParent: $("#create-webinar"),
+                    ajax: {
+                        url: "{{ url('gethrs') }}",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
                     },
-                    processResults: function(data, params) {
-                        params.page = params.page || 1;
-                        return {
-                            results: data.data,
-                            pagination: {
-                                more: (params.page * 30) < data.total_count
-                            }
-                        };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1,
-                templateResult: formatRepo,
-                templateSelection: formatRepoSelection
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
 
+                })
+
+                $('.select-cat').select2({
+                    placeholder: "Select Categories",
+                    dropdownParent: $("#create-webinar"),
+                    ajax: {
+                        url: "https://reqres.in/api/users",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+
+                })
+
+                $('.edit-cat').select2({
+                    placeholder: "Select Categories",
+                    dropdownParent: $("#edit-webinar"),
+                    ajax: {
+                        url: "https://reqres.in/api/users",
+                        dataType: 'json',
+                        delay: 250,
+                        data: function (params) {
+                            return {
+                                q: params.term, // search term
+                                page: params.page
+                            };
+                        },
+                        processResults: function (data, params) {
+                            params.page = params.page || 1;
+                            return {
+                                results: data.data,
+                                pagination: {
+                                    more: (params.page * 30) < data.total_count
+                                }
+                            };
+                        },
+                        cache: true
+                    },
+                    minimumInputLength: 1,
+                    templateResult: formatRepo,
+                    templateSelection: formatRepoSelection
+                })
             })
 
-            $('.select-cat').select2({
-                placeholder: "Select Categories",
-                dropdownParent: $("#create-webinar"),
-                ajax: {
-                    url: "https://reqres.in/api/users",
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return {
-                            q: params.term, // search term
-                            page: params.page
-                        };
-                    },
-                    processResults: function(data, params) {
-                        params.page = params.page || 1;
-                        return {
-                            results: data.data,
-                            pagination: {
-                                more: (params.page * 30) < data.total_count
-                            }
-                        };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1,
-                templateResult: formatRepo,
-                templateSelection: formatRepoSelection
 
-            })
-
-            $('.edit-cat').select2({
-                placeholder: "Select Categories",
-                dropdownParent: $("#edit-webinar"),
-                ajax: {
-                    url: "https://reqres.in/api/users",
-                    dataType: 'json',
-                    delay: 250,
-                    data: function(params) {
-                        return {
-                            q: params.term, // search term
-                            page: params.page
-                        };
-                    },
-                    processResults: function(data, params) {
-                        params.page = params.page || 1;
-                        return {
-                            results: data.data,
-                            pagination: {
-                                more: (params.page * 30) < data.total_count
-                            }
-                        };
-                    },
-                    cache: true
-                },
-                minimumInputLength: 1,
-                templateResult: formatRepo,
-                templateSelection: formatRepoSelection
-            })
-        })
-
-
-        $(document).ready(function() {
-            $(".view").attr('disabled', 'disabled');
-            $('#edit').on('click', function() {
-                $(".view").removeAttr('disabled');
-                $('#edit').hide();
-                $('#submit').show();
-            });
-            $('#webinar').on('hidden.bs.modal', function(event) {
+            $(document).ready(function () {
                 $(".view").attr('disabled', 'disabled');
-                $('#edit').show();
-                $('#submit').hide();
+                $('#edit').on('click', function () {
+                    $(".view").removeAttr('disabled');
+                    $('#edit').hide();
+                    $('#submit').show();
+                });
+                $('#webinar').on('hidden.bs.modal', function (event) {
+                    $(".view").attr('disabled', 'disabled');
+                    $('#edit').show();
+                    $('#submit').hide();
+                });
             });
-        });
 
-        $('.js-data-example-ajax').select2({
-            ajax: {
-                url: 'https://reqres.in/api/users',
-                dataType: 'json'
-                // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
-            }
-        });
-
-        $("#check1").change(function() {
-            if (this.checked) {
-                $('.check1').prop('disabled', 'true')
-            } else {
-                $('.check1').removeAttr('disabled')
-            }
-        });
-
-        $("#check2").change(function() {
-            if (this.checked) {
-                $('.check2').prop('disabled', 'true')
-            } else {
-                $('.check2').removeAttr('disabled')
-            }
-        });
-
-        $("#check3").change(function() {
-            if (this.checked) {
-                $('.check3').prop('disabled', 'true')
-            } else {
-                $('.check3').removeAttr('disabled')
-            }
-        });
-
-        $("#check4").change(function() {
-            if (this.checked) {
-                $('.check4').prop('disabled', 'true')
-            } else {
-                $('.check4').removeAttr('disabled')
-            }
-        });
-
-
-        var myUpload = new FileUploadWithPreview('myUploader', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        var myUpload2 = new FileUploadWithPreview('myUploader2', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $('.js-data-example-ajax').select2({
+                ajax: {
+                    url: 'https://reqres.in/api/users',
+                    dataType: 'json'
+                    // Additional AJAX parameters go here; see the end of this chapter for the full code of this example
+                }
             });
-        });
 
-
-        var myUpload = new FileUploadWithPreview('myUploaderUpdate', {
-            text: {
-                chooseFile: 'Upload Webinar Cover',
-                browse: 'Upload',
-                selectedCount: 'files selected'
-            }
-        })
-
-        $('input.cost').keyup(function(event) {
-
-            // skip for arrow keys
-            if (event.which >= 37 && event.which <= 40) return;
-
-            // format number
-            $(this).val(function(index, value) {
-                return value
-                    .replace(/\D/g, "")
-                    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+            $("#check1").change(function () {
+                if (this.checked) {
+                    $('.check1').prop('disabled', 'true')
+                } else {
+                    $('.check1').removeAttr('disabled')
+                }
             });
-        });
-    </script>
+
+            $("#check2").change(function () {
+                if (this.checked) {
+                    $('.check2').prop('disabled', 'true')
+                } else {
+                    $('.check2').removeAttr('disabled')
+                }
+            });
+
+            $("#check3").change(function () {
+                if (this.checked) {
+                    $('.check3').prop('disabled', 'true')
+                } else {
+                    $('.check3').removeAttr('disabled')
+                }
+            });
+
+            $("#check4").change(function () {
+                if (this.checked) {
+                    $('.check4').prop('disabled', 'true')
+                } else {
+                    $('.check4').removeAttr('disabled')
+                }
+            });
+
+
+            var myUpload = new FileUploadWithPreview('myUploader', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            var myUpload2 = new FileUploadWithPreview('myUploader2', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            $('input.cost').keyup(function (event) {
+
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+
+
+            var myUpload = new FileUploadWithPreview('myUploaderUpdate', {
+                text: {
+                    chooseFile: 'Upload Webinar Cover',
+                    browse: 'Upload',
+                    selectedCount: 'files selected'
+                }
+            })
+
+            $('input.cost').keyup(function (event) {
+
+                // skip for arrow keys
+                if (event.which >= 37 && event.which <= 40) return;
+
+                // format number
+                $(this).val(function (index, value) {
+                    return value
+                        .replace(/\D/g, "")
+                        .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                });
+            });
+        </script>
     @endif
 
     @if(isset($billing_page) && $billing_page == 'yes')
-    <script>
-        $('.pricing-select').niceSelect();
+        <script>
+            $('.pricing-select').niceSelect();
 
-        $(document).ready(function() {
-            // cal_price();
-            function addCommas(nStr) {
-                nStr += '';
-                var x = nStr.split('.');
-                var x1 = x[0];
-                var x2 = x.length > 1 ? '.' + x[1] : '';
-                var rgx = /(\d+)(\d{3})/;
-                while (rgx.test(x1)) {
-                    x1 = x1.replace(rgx, '$1' + ',' + '$2');
+            $(document).ready(function () {
+                // cal_price();
+                function addCommas(nStr) {
+                    nStr += '';
+                    var x = nStr.split('.');
+                    var x1 = x[0];
+                    var x2 = x.length > 1 ? '.' + x[1] : '';
+                    var rgx = /(\d+)(\d{3})/;
+                    while (rgx.test(x1)) {
+                        x1 = x1.replace(rgx, '$1' + ',' + '$2');
+                    }
+                    return x1 + x2;
                 }
-                return x1 + x2;
-            }
 
-            function cal_price() {
-                var planArray = {
-                    !!str_replace('&quot;', '', $plan) !!
+                function cal_price() {
+                    var planArray = {
+                            !!str_replace('&quot;', '', $plan)!!
                 };
 
                 size = $('#staff-size').val();
@@ -2604,180 +2808,180 @@
                 $('#total-cost').html('Your licence cost ' + sign + addCommas(cost) + ' ' + term)
             }
 
-            $('#staff-size').on('input', function() {
+                    $('#staff-size').on('input', function () {
                 cal_price();
             })
 
-            $('#payment-plan').on('change', function() {
+                    $('#payment-plan').on('change', function () {
                 cal_price();
             })
 
-            $('#currency').on('change', function() {
+                    $('#currency').on('change', function () {
                 cal_price();
             })
 
-            $(".curr .current").on('DOMSubtreeModified', function() {
+                    $(".curr .current").on('DOMSubtreeModified', function () {
                 $(this).addClass($(this).html())
                 // if ($(this).html() == 'USD')
                 //   (alert('uy'))
             });
-        })
+                })
 
-        function validate(evt) {
-            var theEvent = evt || window.event;
+            function validate(evt) {
+                var theEvent = evt || window.event;
 
-            // Handle paste
-            if (theEvent.type === 'paste') {
-                key = event.clipboardData.getData('text/plain');
-            } else {
-                // Handle key press
-                var key = theEvent.keyCode || theEvent.which;
-                key = String.fromCharCode(key);
+                // Handle paste
+                if (theEvent.type === 'paste') {
+                    key = event.clipboardData.getData('text/plain');
+                } else {
+                    // Handle key press
+                    var key = theEvent.keyCode || theEvent.which;
+                    key = String.fromCharCode(key);
+                }
+                var regex = /[0-9]|\./;
+                if (!regex.test(key)) {
+                    theEvent.returnValue = false;
+                    if (theEvent.preventDefault) theEvent.preventDefault();
+                }
             }
-            var regex = /[0-9]|\./;
-            if (!regex.test(key)) {
-                theEvent.returnValue = false;
-                if (theEvent.preventDefault) theEvent.preventDefault();
-            }
-        }
-    </script>
+        </script>
     @endif
 
     @if(isset($dashboard_view) && $dashboard_view == 'yes')
 
-    <script>
-        $(document).ready(function() {
+        <script>
+            $(document).ready(function () {
 
-            $('.demo').each(function() {
-                $(this).minicolors({
-                    control: $(this).attr('data-control') || 'hue',
-                    defaultValue: $(this).attr('data-defaultValue') || '',
-                    format: $(this).attr('data-format') || 'hex',
-                    keywords: $(this).attr('data-keywords') || '',
-                    inline: $(this).attr('data-inline') === 'true',
-                    letterCase: $(this).attr('data-letterCase') || 'lowercase',
-                    opacity: $(this).attr('data-opacity'),
-                    position: $(this).attr('data-position') || 'bottom',
-                    swatches: $(this).attr('data-swatches') ? $(this).attr('data-swatches').split('|') : [],
-                    change: function(value, opacity) {
-                        if (!value) return;
-                        if (opacity) value += ', ' + opacity;
-                        if (typeof console === 'object') {
-                            // console.log(value);
-                        }
-                    },
-                    theme: 'bootstrap'
+                $('.demo').each(function () {
+                    $(this).minicolors({
+                        control: $(this).attr('data-control') || 'hue',
+                        defaultValue: $(this).attr('data-defaultValue') || '',
+                        format: $(this).attr('data-format') || 'hex',
+                        keywords: $(this).attr('data-keywords') || '',
+                        inline: $(this).attr('data-inline') === 'true',
+                        letterCase: $(this).attr('data-letterCase') || 'lowercase',
+                        opacity: $(this).attr('data-opacity'),
+                        position: $(this).attr('data-position') || 'bottom',
+                        swatches: $(this).attr('data-swatches') ? $(this).attr('data-swatches').split('|') : [],
+                        change: function (value, opacity) {
+                            if (!value) return;
+                            if (opacity) value += ', ' + opacity;
+                            if (typeof console === 'object') {
+                                // console.log(value);
+                            }
+                        },
+                        theme: 'bootstrap'
+                    });
+
                 });
 
             });
 
-        });
+            $(document).ready(function () {
 
-        $(document).ready(function() {
-
-            $('[data-toggle="tooltip"]').tooltip()
-        });
+                $('[data-toggle="tooltip"]').tooltip()
+            });
 
 
-        var fileInput = document.getElementById("logo_image");
-        // listening on when someone selects a file
-        fileInput.onchange = function(e) {
-            e.preventDefault();
+            var fileInput = document.getElementById("logo_image");
+            // listening on when someone selects a file
+            fileInput.onchange = function (e) {
+                e.preventDefault();
 
-            // get the file someone selected
-            var file = fileInput.files && fileInput.files[0];
+                // get the file someone selected
+                var file = fileInput.files && fileInput.files[0];
 
-            // create an image element with that selected file
-            var img = new Image();
-            img.src = window.URL.createObjectURL(file);
+                // create an image element with that selected file
+                var img = new Image();
+                img.src = window.URL.createObjectURL(file);
 
-            // as soon as the image has been loaded
-            img.onload = function() {
-                var width = img.naturalWidth,
-                    height = img.naturalHeight;
+                // as soon as the image has been loaded
+                img.onload = function () {
+                    var width = img.naturalWidth,
+                        height = img.naturalHeight;
 
-                // unload it
-                window.URL.revokeObjectURL(img.src);
+                    // unload it
+                    window.URL.revokeObjectURL(img.src);
 
-                // check its dimensions
-                if (width <= 250 && height <= 40) {
-                    //     // it fits
-                } else {
-                    //     // it doesn't fit, unset the value
-                    //     // post an error
-                    //     fileInput.value = ""
-                    srcc = "{{ asset('hr/img/placeholder-logo.png') }}"
-                    $('#logo_placeholder').attr('src', srcc)
-                    //     alert("Logo dimensions must not exceed 250px x 40px")
-                }
+                    // check its dimensions
+                    if (width <= 250 && height <= 40) {
+                        //     // it fits
+                    } else {
+                        //     // it doesn't fit, unset the value
+                        //     // post an error
+                        //     fileInput.value = ""
+                        srcc = "{{ asset('hr/img/placeholder-logo.png') }}"
+                        $('#logo_placeholder').attr('src', srcc)
+                        //     alert("Logo dimensions must not exceed 250px x 40px")
+                    }
+                };
+
             };
-
-        };
-    </script>
+        </script>
     @endif
 
-    @if(isset($comment_page) && $comment_page =='yes')
-    <script type="text/javascript">
-        $(function() {
-            $('#comments-container').comments({
-                <?php
+    @if(isset($comment_page) && $comment_page == 'yes')
+        <script type="text/javascript">
+            $(function () {
+                $('#comments-container').comments({
+                    <?php
 
-                $user_id = Auth::id();
-
-
-                $chat_image =  asset('hr/img/user.png');
-
-                ?>
-
-                profilePictureURL: "<?php echo $chat_image; ?>",
-                currentUserId: "<?php echo $user_id; ?>",
-                roundProfilePictures: true,
-                enablePinging: false,
-                enableAttachments: false,
+        $user_id = Auth::id();
 
 
-                getComments: function(success, error) {
-                    var course_id = "<?php echo $course_id; ?>";
-                    var post_url = "<?php echo url('fetchcomments'); ?>";
-                    setTimeout(function() {
+        $chat_image = asset('hr/img/user.png');
 
-                        $.ajaxSetup({
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            }
-                        });
-                        $.post(post_url, {
-                            'id': course_id
-                        }, function(data) {
-                            console.log(data);
-                            success(data);
-                        }, "json");
-                    }, 500);
+                        ?>
+
+                        profilePictureURL: "<?php    echo $chat_image; ?>",
+                    currentUserId: "<?php    echo $user_id; ?>",
+                    roundProfilePictures: true,
+                    enablePinging: false,
+                    enableAttachments: false,
 
 
+                    getComments: function (success, error) {
+                        var course_id = "<?php    echo $course_id; ?>";
+                        var post_url = "<?php    echo url('fetchcomments'); ?>";
+                        setTimeout(function () {
 
-                },
+                            $.ajaxSetup({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                }
+                            });
+                            $.post(post_url, {
+                                'id': course_id
+                            }, function (data) {
+                                console.log(data);
+                                success(data);
+                            }, "json");
+                        }, 500);
 
-                postComment: function(data, success, error) {
 
-                    console.log(data['created']);
-                    // console.log(data['content']);
-                    if (isNaN(data['id']) && isNaN(data['parent'])) {
-                        var url = "<?php echo url('postcomment?jqcid=yes'); ?>";
-                    } else {
-                        var url = "<?php echo url('postcomment'); ?>";
 
-                    }
+                    },
 
-                    setTimeout(function() {
-                        $.ajaxSetup({
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            }
-                        });
+                    postComment: function (data, success, error) {
 
-                        $.post(url, {
-                                'course_id': "<?php echo $course_id; ?>",
+                        console.log(data['created']);
+                        // console.log(data['content']);
+                        if (isNaN(data['id']) && isNaN(data['parent'])) {
+                            var url = "<?php    echo url('postcomment?jqcid=yes'); ?>";
+                        } else {
+                            var url = "<?php    echo url('postcomment'); ?>";
+
+                        }
+
+                        setTimeout(function () {
+                            $.ajaxSetup({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                }
+                            });
+
+                            $.post(url, {
+                                'course_id': "<?php    echo $course_id; ?>",
                                 'content': data['content'],
                                 // 'content_pings':ping_data,
                                 'parent': data['parent'],
@@ -2786,73 +2990,100 @@
                                 'raw_created': data['created']
                             },
 
-                            success(data)
-                        );
-                    }, 500);
+                                success(data)
+                            );
+                        }, 500);
 
 
-                },
+                    },
 
-                upvoteComment: function(commentJSON, success, error) {
-                    console.log(commentJSON);
-                    if (isNaN(commentJSON.id)) {
-                        console.log('not a number');
+                    upvoteComment: function (commentJSON, success, error) {
+                        console.log(commentJSON);
+                        if (isNaN(commentJSON.id)) {
+                            console.log('not a number');
 
-                        var upvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php echo $course_id ?>";
+                            var upvotesURL = "<?php    echo url('likecomment/'); ?>/" + commentJSON.id + "?jqcid=yes&time=" + commentJSON.created + "&eid=<?php    echo $course_id ?>";
 
-                        var downvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes&jqcid=yes';
+                            var downvotesURL = "<?php    echo url('likecomment/'); ?>/" + commentJSON.id + '?down=yes&jqcid=yes';
 
-                    } else {
+                        } else {
 
-                        console.log('a number');
-                        var upvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id;
-                        var downvotesURL = "<?php echo url('likecomment/'); ?>" + commentJSON.id + '?down=yes';
-                        console.log(downvotesURL);
-                    }
+                            console.log('a number');
+                            var upvotesURL = "<?php    echo url('likecomment/'); ?>/" + commentJSON.id;
+                            var downvotesURL = "<?php    echo url('likecomment/'); ?>/" + commentJSON.id + '?down=yes';
+                            console.log(downvotesURL);
+                        }
 
 
-                    console.log(commentJSON.user_has_upvoted);
+                        console.log(commentJSON.user_has_upvoted);
 
-                    if (commentJSON.user_has_upvoted) {
+                        if (commentJSON.user_has_upvoted) {
+                            $.ajax({
+                                type: 'post',
+                                url: upvotesURL,
+                                data: {
+                                    comment: commentJSON.id
+                                },
+
+                                success: function () {
+                                    success(commentJSON)
+                                },
+
+                                error: error
+                            });
+
+                        } else {
+
+                            $.ajax({
+                                type: 'post',
+                                url: downvotesURL,
+                                success: function () {
+                                    success(commentJSON)
+                                },
+
+                                error: error
+                            });
+                        }
+                    },
+
+                    deleteComment: function (commentJSON, success, error) {
+                        console.log(commentJSON);
+                        if (isNaN(commentJSON.id)) {
+                            var deleteURL = "<?php    echo url('deletecomment/'); ?>/" + commentJSON.id + "?jqcid=yes";
+                        } else {
+                            var deleteURL = "<?php    echo url('deletecomment/'); ?>/" + commentJSON.id;
+                        }
+
                         $.ajax({
-                            type: 'post',
-                            url: upvotesURL,
+                            type: 'delete',
+                            url: deleteURL,
                             data: {
                                 comment: commentJSON.id
                             },
 
-                            success: function() {
-                                success(commentJSON)
-                            },
-
-                            error: error
-                        });
-
-                    } else {
-
-                        $.ajax({
-                            type: 'post',
-                            url: downvotesURL,
-                            success: function() {
+                            success: function () {
                                 success(commentJSON)
                             },
 
                             error: error
                         });
                     }
-                },
 
+                });
             });
-        });
-    </script>
+        </script>
     @endif
+
 
 
     <!-- 3. AddChat JS -->
     <!-- Modern browsers -->
-    {{--<script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
-    {{--<script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
-    {{--DISABLE 2023-05-22<script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
+    {{--
+    <script type="module" src="{{ asset('assets/addchat/js/addchat.min.js') }}"></script>--}}
+    {{--
+    <script nomodule src="{{ asset('assets/addchat/js/addchat-legacy.min.js') }} "></script>--}}
+    {{--DISABLE 2023-05-22
+    <script src="<?= asset('addchat/js/addchat.min.js') ?>"></script>--}}
     @include('layouts.firebasepush')
 </body>
 @include('layouts.notify')

@@ -53,7 +53,7 @@ class CourseReminder extends Command
      *
      * @return int
      */
-    public function handle()
+     public function handle()
     {
         //get due loans
         $today = Carbon::today();

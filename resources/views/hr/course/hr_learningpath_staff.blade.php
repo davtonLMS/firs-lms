@@ -74,7 +74,7 @@
                                             <th class="text-dark">Full Name</th>
                                             <th class="text-dark select-filter">Department</th>
                                             <th class="text-dark">Email</th>
-                                            <th class="text-dark" style="min-width: 100px">ACTION</th>
+                                            <th class="text-dark" style="min-width: 100px" data-name="action">ACTION</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -83,7 +83,7 @@
                                             <td class="">{{ $i }}</td>
                                             <td class="">{{ ($staff->user->firstname ?? '') . ' ' . ($staff->user->lastname ?? '') }}</td>
 
-                                            <td class="">{{ $staff->name  }}</td>
+                                            <td class="">{{ ($staff->user->department->name ?? '') }}</td>
                                             <td class="">{{ ($staff->user->email ?? '') }}</td>
                                             <td class="" style="min-width: 100px">
                                                 <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -139,11 +139,11 @@
                                 @endforeach
                             </select> -->
 
-                            <select class="js-example-basic-multiple" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important" required>
-                                <option value="">Select Staff</option>
-                                @foreach($staffs as $sta)
+                            <select class="select-search-staff-user" name="user_id[]" multiple="multiple" style="width: 100%; height: 50px !important" required>
+                                <!-- <option value="">Select Staff</option> -->
+                                <!-- @foreach($staffs as $sta)
                                 <option value="{{ $sta->id }}">{{ $sta->firstname.' '.$sta->lastname }}</option>
-                                @endforeach
+                                @endforeach -->
                             </select>
                         </div>
                     </div>

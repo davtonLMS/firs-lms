@@ -20,7 +20,18 @@ use App\Models\Role;
 use App\Models\Subsidiary;
 use App\Models\TrainingCalenderStaff;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Validator;
+
+use App\Jobs\UploadStaffEmailForMarkAttendance;
+use Illuminate\Support\Facades\Storage;
+
+use Illuminate\Bus\Batch;
+use Illuminate\Support\Facades\Bus;
+
+use Illuminate\Support\Facades\Log;
+use App\Models\Mail;
+use App\Jobs\SendEmail;
 
 class HrTrainingCalenderController extends Controller
 {
@@ -87,23 +98,35 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('created_at', 'desc')
                 ->first();
 
-            if (count($_GET) > 0) {
-                if (isset($_GET['s'])) {
-                    $searchTerm = $_GET['s'];
-                    $this->data['training'] = Training::where('trainingcalender_id', $id)
-                        ->where(function ($query) use ($searchTerm) {
-                            $query->where('title', 'LIKE', "%{$searchTerm}%");
-                        })
-                        ->orderBy('created_at', 'desc')
-                        ->paginate(20);
-                }
-            } else {
-                $this->data['training'] = Training::where('trainingcalender_id', $id)
-                    ->orderBy('created_at', 'desc')
-                    ->paginate(20);
+
+            $searchTerm = $request->query('s'); // cleaner than $_GET
+
+            $query = Training::where('trainingcalender_id', $id);
+
+            if (!empty($searchTerm)) {
+                $query->where(function ($q) use ($searchTerm) {
+                    $q->where('title', 'LIKE', "%{$searchTerm}%");
+                });
             }
 
-            // dd($this->data['training']);
+            $this->data['training'] = $query->orderBy('created_at', 'desc')->paginate(20);
+            // if (count($_GET) > 0) {
+            //     if (isset($_GET['s'])) {
+            //         $searchTerm = $_GET['s'];
+            //         $this->data['training'] = Training::where('trainingcalender_id', $id)
+            //             ->where(function ($query) use ($searchTerm) {
+            //                 $query->where('title', 'LIKE', "%{$searchTerm}%");
+            //             })
+            //             ->orderBy('created_at', 'desc')
+            //             ->paginate(20);
+            //     }
+            // } else {
+            //     $this->data['training'] = Training::where('trainingcalender_id', $id)
+            //         ->orderBy('created_at', 'desc')
+            //         ->paginate(20);
+            // }
+
+            // dd($this->data['training']); 
             return view('hr.calender.modify')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
@@ -112,7 +135,7 @@ class HrTrainingCalenderController extends Controller
     public function addStaffview(Request $request, $tcid, $id)
     {
         try {
-            $this->data['company'] = $company = $request->tenant; 
+            $this->data['company'] = $company = $request->tenant;
 
 
             $this->data['training'] = Training::where('trainingcalender_id', $tcid)->where('id', $id)->first();
@@ -133,6 +156,13 @@ class HrTrainingCalenderController extends Controller
                 ->orderBy('id', 'desc')->get();
             $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
                 ->orderBy('id', 'desc')->get();
+
+            if (Cache::has("batchemailstatus")) {
+                $cacheBatchRaw = json_decode(Cache::get("batchemailstatus"), true);
+                $cacheBatch = collect($cacheBatchRaw)->sortByDesc('updated_at')->where("type", '=', 'trainingcalendar')->first();
+
+                $this->data['batchId'] = $cacheBatch['batchId'];
+            }
 
 
             return view('hr.calender.staff')->with($this->data);
@@ -358,7 +388,7 @@ class HrTrainingCalenderController extends Controller
                 'title' => 'required',
                 'start_date' => 'required',
                 'end_date' => 'required',
-         
+                'excel' => 'required',
             ]);
             if ($validator->fails()) {
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
@@ -426,8 +456,8 @@ class HrTrainingCalenderController extends Controller
                                     $training->description = $training_description;
                                     $training->type = $training_type;
                                     $training->category = $training_cat;
-                                    $training->start_date = $formattedStartDatetime;
-                                    $training->end_date = $formattedEndDatetime;
+                                    $training->start_date = $formatedSD;
+                                    $training->end_date = $formatedED;
                                     $training->start_time = $formattedTimeST;
                                     $training->end_time =  $formattedTimeET;
                                     $training->recurring = $training_recurring;
@@ -493,14 +523,24 @@ class HrTrainingCalenderController extends Controller
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
             // dd($request->all());
+
+            $startDateTime = Carbon::parse($request->start_date);
+            $endDateTime = Carbon::parse($request->end_date);
+
             $training = new Training();
             $training->trainingcalender_id = $request->calendar_id;
             $training->title = $request->title;
 
             $training->type = $request->mode;
 
-            $training->start_date = $request->start_date;
-            $training->end_date = $request->end_date;
+            // $training->start_date = $request->start_date;
+            // $training->end_date = $request->end_date;
+
+            $training->start_date = $startDateTime->toDateString(); // e.g., "2025-07-24"
+            $training->start_time = $startDateTime->toTimeString(); // e.g., "00:33:00"
+
+            $training->end_date = $endDateTime->toDateString(); // e.g., "2025-07-25"
+            $training->end_time = $endDateTime->toTimeString();
 
             $training->instructor = $request->instructor;
             $training->extra_material_link = $request->material_link;
@@ -528,10 +568,18 @@ class HrTrainingCalenderController extends Controller
                 return back()->with('error', implode(" | ", $validator->messages()->all()));
             }
 
+            $startDateTime = Carbon::parse($request->start_date);
+            $endDateTime = Carbon::parse($request->end_date);
+
             $tc = Training::find($request->training_id);
             $tc->title = $request->title;
-            $tc->start_date = $request->start_date;
-            $tc->end_date = $request->end_date;
+            // $tc->start_date = $request->start_date;
+            // $tc->end_date = $request->end_date;
+            $tc->start_date = $startDateTime->toDateString(); // e.g., "2025-07-24"
+            $tc->start_time = $startDateTime->toTimeString(); // e.g., "00:33:00"
+
+            $tc->end_date = $endDateTime->toDateString(); // e.g., "2025-07-25"
+            $tc->end_time = $endDateTime->toTimeString();
             $tc->type = $request->mode;
             if ($request->instructor) {
                 $tc->instructor = $request->instructor;
@@ -568,6 +616,10 @@ class HrTrainingCalenderController extends Controller
             $subsidiary = $request->subsidiary;
             $division = $request->division;
 
+            $training = Training::find($calendar_id);
+            $trainingCalender = TrainingCalender::find($tcalender_id);
+
+            // dd($training, $trainingCalender);
             if ($userIds) {
                 foreach ($userIds as $user_id) {
                     $is_exist = TrainingCalenderStaff::where('user_id', $user_id)
@@ -584,6 +636,27 @@ class HrTrainingCalenderController extends Controller
                     $trainingStaff->user_id = $user_id;
                     $trainingStaff->training_id = $calendar_id;
                     $trainingStaff->save();
+
+                    $user = User::find($user_id);
+                    if ($user && $training && $trainingCalender) {
+                        $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                        $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                        $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                        $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                        $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                        $mailer = new Mail();
+                        $mailer->subject = 'Training Enrollment Notification';
+                        $mailer->to = $user->email;
+                        $mailer->content = $emailContent;
+                        $mailer->company_id = $trainingCalender->company_id;
+                        $mailer->save();
+
+                        SendEmail::dispatch($mailer);
+                        Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                    } else {
+                        Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                    }
                 }
             }
 
@@ -608,9 +681,31 @@ class HrTrainingCalenderController extends Controller
                         $trainingStaff->user_id = $user_id;
                         $trainingStaff->training_id = $calendar_id;
                         $trainingStaff->save();
+
+                        $user = User::find($user_id);
+                        if ($user && $training && $trainingCalender) {
+                            $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                            $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                            $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                            $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                            $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                            $mailer = new Mail();
+                            $mailer->subject = 'Training Enrollment Notification';
+                            $mailer->to = $user->email;
+                            $mailer->content = $emailContent;
+                            $mailer->company_id = $trainingCalender->company_id;
+                            $mailer->save();
+
+                            SendEmail::dispatch($mailer);
+                            Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                        } else {
+                            Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                        }
                     }
                 }
             }
+
             if ($subsidiary) {
                 foreach ($subsidiary as $dept_id) {
                     // Get all staff members associated with the subsidiary
@@ -631,9 +726,31 @@ class HrTrainingCalenderController extends Controller
                         $trainingStaff->user_id = $user_id;
                         $trainingStaff->training_id = $calendar_id;
                         $trainingStaff->save();
+
+                        $user = User::find($user_id);
+                        if ($user && $training && $trainingCalender) {
+                            $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                            $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                            $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                            $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                            $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                            $mailer = new Mail();
+                            $mailer->subject = 'Training Enrollment Notification';
+                            $mailer->to = $user->email;
+                            $mailer->content = $emailContent;
+                            $mailer->company_id = $trainingCalender->company_id;
+                            $mailer->save();
+
+                            SendEmail::dispatch($mailer);
+                            Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                        } else {
+                            Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                        }
                     }
                 }
             }
+
             if ($division) {
                 foreach ($division as $dept_id) {
                     // Get all staff members associated with the division
@@ -655,11 +772,29 @@ class HrTrainingCalenderController extends Controller
                         $trainingStaff->user_id = $user_id;
                         $trainingStaff->training_id = $calendar_id;
                         $trainingStaff->save();
+                        $user = User::find($user_id);
+                        if ($user && $training && $trainingCalender) {
+                            $emailContent = 'Hello ' . $user->firstname . ' ' . $user->lastname . ',<br><br>';
+                            $emailContent .= "You have been enrolled in a training session. See details below:<br><br>";
+                            $emailContent .= 'Training: <b>' . $training->title . '</b><br>';
+                            $emailContent .= 'Date: <b>' . $training->start_date . '</b><br>';
+                            $emailContent .= 'Time: <b>' . $training->start_time . '</b><br>';
+
+                            $mailer = new Mail();
+                            $mailer->subject = 'Training Enrollment Notification';
+                            $mailer->to = $user->email;
+                            $mailer->content = $emailContent;
+                            $mailer->company_id = $trainingCalender->company_id;
+                            $mailer->save();
+
+                            SendEmail::dispatch($mailer);
+                            Log::info("Enrollment email sent to {$user->email} for training: {$training->title}");
+                        } else {
+                            Log::warning("Could not send enrollment email to user ID: {$user_id} – data missing");
+                        }
                     }
                 }
             }
-
-
 
             session(['success' => 'Staff Added to Training Calender successfully!']);
             return back();
@@ -667,6 +802,92 @@ class HrTrainingCalenderController extends Controller
             throw new PageException($e);
         }
     }
+
+    public function uploadFileForMaxStaffAssignment(Request $request)
+    {
+
+        try {
+            $company = $request->tenant;
+            $validator = Validator::make($request->all(), [
+                'tcalender_id' => 'required',
+                'calendar_id' => 'required',
+                'excel' => 'required|mimes:xlsx,xls'
+            ]);
+
+            if ($validator->fails()) {
+                return back()->with('error', $validator->messages()->first());
+            }
+
+            $calendar_id = $request->calendar_id;
+            $tcalender_id = $request->tcalender_id;
+
+            if (!$request->hasFile('excel') || !$request->file('excel')->isValid()) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'Invalid or missing Excel file.']);
+            }
+
+            // Store file
+            $file = $request->file('excel');
+            $filename = uniqid('excel_', true) . '.' . $file->getClientOriginalExtension();
+            $storedPath = $file->storeAs('temp_uploads', $filename);
+
+            if (!$storedPath) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'File upload failed.']);
+            }
+
+            $absolutePath = Storage::path($storedPath);
+            $rows = Excel::toArray(new ExcelImport(), $absolutePath);
+            $rows = $rows[0] ?? [];
+
+            if (empty($rows)) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")
+                    ->withErrors(['excel' => 'Excel file is empty or not readable.']);
+            }
+
+            // Remove header row
+            array_shift($rows);
+
+            $jobs = collect($rows)->map(function ($row) use ($tcalender_id, $calendar_id, $company) {
+                $email = trim($row[0]);
+                return new UploadStaffEmailForMarkAttendance($company->id, $email, $tcalender_id, $calendar_id);
+            })->filter()->toArray();
+
+            if (empty($jobs)) {
+                return redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->withErrors(['excel' => 'No valid rows found in Excel.']);
+            }
+
+            $batch = Bus::batch($jobs)->then(function (Batch $batch) {})->finally(function (Batch $batch)  use ($storedPath) {
+                Storage::delete($storedPath);
+                $key = "missing_emails_batch_" . $batch->id;
+                $missingEmails = Cache::get($key, []);
+
+                if (!empty($missingEmails)) {
+                    // Send email to admin
+                    // Mail::to('admin@example.com')->send(new \App\Mail\MissingStaffEmails($missingEmails));
+                    // Cache::forget($key); // Clean up
+                }
+            })->dispatch();
+
+
+            $batches = json_decode(Cache::get('batchemailstatus', '{}'), true);
+
+            $batches[$batch->id] = [
+                'batchId' => $batch->id,
+                'progress' => $batch->progress(),
+                'status' => $batch->status,
+                "type" => "trainingcalendar",
+                'update_at' => now()->toDateTimeString()
+            ];
+
+            Cache::put("batchemailstatus", json_encode($batches));
+
+            return  redirect("hr/training-calender/training/staffs/$tcalender_id/$calendar_id")->with([
+                'success' => 'Operation is running in the background.'
+            ]);
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
     public function deleteStaff(Request $request)
     {
 

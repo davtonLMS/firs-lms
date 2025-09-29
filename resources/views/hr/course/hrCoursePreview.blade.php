@@ -144,7 +144,7 @@ $isPdf = Str::endsWith($primary_content, '.pdf');
                                 <div class="player">
                                     @if($isPdf)
                                         @if($can_download == 1)
-                                            <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen>
+                                            <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allow="fullscreen" allowfullscreen>
                                             </iframe>
                                         @else
                                             <!-- downloadable here  -->  
@@ -153,7 +153,7 @@ $isPdf = Str::endsWith($primary_content, '.pdf');
                                             </iframe> -->
                                         @endif
                                     @else
-                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allowfullscreen>
+                                        <iframe class="vid-player" src="{{ $primary_content }}" height="400" style="width: 100%;background:url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;" allow="fullscreen" allowfullscreen>
                                         </iframe>
                                     @endif
 
