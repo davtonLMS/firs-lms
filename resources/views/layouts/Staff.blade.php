@@ -121,7 +121,7 @@
 </head>
 
 <body class="dashboard-body">
-    <!-- 2. AddChat widget -->
+    <!-- 2. AddChat widget  this is kust-->    
     <div id="addchat_app"
         data-baseurl="<?= url('') ?>"
         data-csrfname="<?= 'X-CSRF-Token' ?>"
