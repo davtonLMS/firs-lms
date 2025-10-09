@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Redirect;
 use Jenssegers\Agent\Agent;
+use App\Services\OIDCService;
 
 class LoginController extends Controller
 {
@@ -52,9 +53,12 @@ class LoginController extends Controller
      *
      * @return void
      */
-    public function __construct()
+
+    protected $oidcService;
+    public function __construct(OIDCService $oidcService)
     {
         $this->middleware('guest')->except('logout');
+        $this->oidcService = $oidcService;
     }
 
 
@@ -128,8 +132,10 @@ class LoginController extends Controller
 
         $company = Company::where('domain', "learning")->first();
         $data['company'] = $company;
+        $authData = $this->oidcService->getAuthorizationUrl();
+        $data['auth_url'] = $authData['url'];
 
-
+        // dd($data['authData']);
         return view($view)->with($data);
     }
 

@@ -1120,7 +1120,7 @@
 
 
         $(document).ready(function () {
-            // fetch user
+            // fetch user 
             $(".select-search-staff-user").select2({
                 placeholder: 'Search users...',
                 minimumInputLength: 1,

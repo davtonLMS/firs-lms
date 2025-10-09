@@ -231,6 +231,28 @@
             top: 5px;
         }
 
+        .error-message {
+            margin-bottom: 20px;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            text-align: left;
+        }
+
+        .success-message {
+            margin-bottom: 20px;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            text-align: left;
+        }
+
         @keyframes fade {
             from {
                 opacity: 0.4;
@@ -345,9 +367,9 @@
                     <div class="mb-4">
                         <h5 class="text-start mb-4">Learn more. Be more. Do more.</h5>
                     </div>
-                    <h3 class="text-start mb-4">Welcome Back!</h3>
+                    <h3 class="text-start mb-4">Welcome Back! </h3>
                     <p class="text-start mb-4">Let's learn something new today</p>
-                    <form action="{{ route('login') }}" method="post">
+                    <!-- <form action="{{ route('login') }}" method="post">
                         @csrf 
                         <div class="form-group">
                             <label for="email">Email</label>
@@ -366,7 +388,23 @@
                             <a href="#" class="float-right forgetpass" id="forgot-pwd">Forgot Password?</a>
                         </div>
                         <button type="submit" class="btn btn-block">Login</button>
-                    </form>
+                    </form> -->
+
+                    <a href="{{ $auth_url }}" class="btn btn-block">
+                        Login with SSO
+                    </a>
+
+                    @if (session('success'))
+                        <div class="success-message">
+                            <strong>Success:</strong> {{ session('success') }}
+                        </div>
+                    @endif
+
+                    @if ($errors->has('oidc'))
+                        <div class="error-message">
+                            <strong>Authentication Error:</strong> {{ $errors->first('oidc') }}
+                        </div>
+                    @endif
                 </div>
             </div>
 
@@ -408,7 +446,7 @@
                         <button type="submit" class="btn btn-green btn-block mt-5 mb-4">Submit</button>
 
                         <p class="text-center">
-                            <a href="#" class="mt-3 forgetpass" id="back-login">
+                            <a href="{{ $auth_url }}" class="mt-3 forgetpass" id="back-login">
                                 Back to Login</a>
                         </p>
 
@@ -433,7 +471,8 @@
         Swal.fire({
             icon: 'error',
             title: 'Invalid Login Credentials',
-            text: '{{ session('error ') }}',
+            text: '{{ session('
+            error ') }}',
             confirmButtonColor: '#b42f1e'
         });
         @endif
@@ -442,7 +481,8 @@
         Swal.fire({
             icon: 'success',
             title: 'Success',
-            text: '{{ session('success ') }}',
+            text: '{{ session('
+            success ') }}',
             confirmButtonColor: '#b42f1e'
         });
         @endif

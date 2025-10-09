@@ -704,7 +704,7 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
+                <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6> 
                 <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
                         <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
                     </span> </button>
@@ -714,7 +714,7 @@
                     @csrf
                     <div class="form-row">
                         <div class="form-group col-lg-9">
-                            <select class="custom-select select2" name="course_id" style="width: 100%; height: 40px !important">
+                            <select class="custom-select select2" name="course_id[]" multiple style="width: 100%; height: 40px !important">
                                 <option value="">Select Course</option>
                                 @foreach($company_courses as $coc)
                                 <option value="{{ $coc->course->id }}">{{ $coc->course->name }}</option>

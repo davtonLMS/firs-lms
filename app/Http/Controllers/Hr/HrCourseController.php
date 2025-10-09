@@ -2789,14 +2789,15 @@ class HrCourseController extends Controller
         }
     }
 
-    public function assignStaffCourseRaw(Request $request)
+    public function assignStaffCourseRawOld(Request $request)
     {
         try {
 
             $this->data['company'] = $company = $request->tenant;
 
-            //check if user is assigned
+            //check if user is assigned 
             $course_id = $request->input('course_id');
+
             $course = Course::find($course_id);
 
             //check if duration has been set for course
@@ -2891,6 +2892,179 @@ class HrCourseController extends Controller
         } catch (\Exception $e) {
             throw new PageException($e);
         }
+    }
+
+    public function assignStaffCourseRaw(Request $request)
+    {
+        try {
+            $this->data['company'] = $company = $request->tenant;
+
+            // Get array of course IDs
+            $course_ids = $request->input('course_id', []);
+
+            // Validate that courses were selected
+            if (empty($course_ids)) {
+                return back()->with('error', 'Please select at least one course');
+            }
+
+            $user_id = $request->input('assign_course_to_staff_id');
+            $staff = User::find($user_id);
+
+            if (!is_object($staff)) {
+                return back()->with('error', 'Staff not found');
+            }
+
+            $staff_department_id = $staff->department_id ?? 0;
+
+            $assigned_count = 0;
+            $updated_count = 0;
+            $errors = [];
+
+
+            // dd($staff);
+
+            // Loop through each selected course
+            foreach ($course_ids as $course_id) {
+                $course = Course::find($course_id);
+
+                if (!is_object($course)) {
+                    $errors[] = "Course ID {$course_id} not found";
+                    continue;
+                }
+
+                // Check if duration has been set for course
+                $duration = Course_duration::where('company_id', $company->id)
+                    ->where('course_id', $course_id)
+                    ->orderBy('id', 'desc')
+                    ->first();
+
+                // If no duration, create one with 3 days from now
+                if (!is_object($duration)) {
+                    $duration = new Course_duration();
+                    $duration->company_id = $company->id;
+                    $duration->course_id = $course_id;
+                    $duration->start = date('Y-m-d H:i:s');
+                    $duration->end = date('Y-m-d H:i:s', strtotime('+3 days'));
+                    $duration->save();
+                }
+
+                // Check if user is already assigned to this course
+                $course_user = Course_user::where('user_id', $user_id)
+                    ->where('company_id', $company->id)
+                    ->where('course_id', $course_id)
+                    ->first();
+
+                if (is_object($course_user)) {
+                    // Update existing assignment
+                    $course_user->assigned_date = date('Y-m-d H:i:s');
+                    $course_user->status_id = Status::getId('not-started');
+                    $course_user->course_duration_id = $duration->id;
+                    $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                    $course_user->course_mode_id = CourseMode::getId('assigned');
+                    $course_user->department_id = $staff_department_id;
+                    $course_user->save();
+
+                    $reference = $course_user->reference;
+                    $updated_count++;
+                } else {
+                    // Create new assignment
+                    do {
+                        $reference = "cus" . $course_id . time() . rand(100, 999);
+                        $is_exist = Course_user::where('reference', $reference)->first();
+                    } while (!is_null($is_exist));
+
+                    $course_user = new Course_user();
+                    $course_user->user_id = $user_id;
+                    $course_user->course_id = $course_id;
+                    $course_user->reference = $reference;
+                    $course_user->company_id = $company->id;
+                    $course_user->assigned_date = date('Y-m-d H:i:s');
+                    $course_user->status_id = Status::getId('not-started');
+                    $course_user->course_duration_id = $duration->id;
+                    $course_user->course_assignment_type_id = Course_assignment_type::getId('staff');
+                    $course_user->course_mode_id = CourseMode::getId('assigned');
+                    $course_user->department_id = $staff_department_id;
+                    $course_user->save();
+
+                    $assigned_count++;
+                }
+
+                // Send email notification
+                $this->sendCourseAssignmentEmail($course_user, $course, $staff, $duration, $company);
+
+                // Save course assignment history
+                $course_assign = new CourseAssignHistory();
+                $startDate = date('Y-m-d H:i:s', strtotime($duration->start));
+                $endDate = date('Y-m-d H:i:s', strtotime($duration->end));
+                $course_assign->SaveAssignment(
+                    $course_id,
+                    $company->id,
+                    $duration->id,
+                    1,
+                    $startDate,
+                    $endDate,
+                    'staff',
+                    $reference
+                );
+            }
+
+            // Build success message
+            $message = '';
+            if ($assigned_count > 0) {
+                $message .= "{$assigned_count} course(s) assigned successfully. ";
+            }
+            if ($updated_count > 0) {
+                $message .= "{$updated_count} existing course(s) updated. ";
+            }
+            if (!empty($errors)) {
+                $message .= "Errors: " . implode(', ', $errors);
+            }
+
+            return back()->with('success', $message ?: 'No courses were assigned');
+        } catch (\Exception $e) {
+            throw new PageException($e);
+        }
+    }
+
+    // Extract email sending to a separate method for cleaner code
+    private function sendCourseAssignmentEmail($course_user, $course, $staff, $duration, $company)
+    {
+        $templateMessage = Emailcontent::getContent('add-course');
+        $email_notification = Email_notification::getId('assign-course');
+        $email_notification_id = is_object($email_notification) ? $email_notification->id : '';
+        $daysLeft = days_between($duration->start, $duration->end) . " day(s)";
+        $hr = User::where('company_id', $company->id)
+            ->where('role_id', Role::getId('hr'))
+            ->first();
+
+        $loginUrl = 'https://' . $company->domain . '.' . config('app.domain') . '/login?path=/sf/course';
+        $hrName = is_object($hr) ? ($hr->firstname . ' ' . $hr->lastname) : 'HR Team';
+
+        if ($company->url != "") {
+            $loginUrl = $company->url . '/login?path=/sf/course';
+        }
+
+        // Send email
+        $mail = new Mail;
+        $mail->subject = 'Course Assignment';
+        $mail->to = $staff->email;
+        $mail->user_id = $staff->id;
+        $mail->company_id = $company->id;
+        $mail->email_notification_id = $email_notification_id;
+        $user_name = $staff->firstname . ' ' . $staff->lastname;
+
+        $msg = $templateMessage;
+        $msg = str_replace('{{course}}', $course->name, $msg);
+        $msg = str_replace('{{name}}', $user_name, $msg);
+        $msg = str_replace('{{login}}', $loginUrl, $msg);
+        $msg = str_replace('{{duration}}', $daysLeft, $msg);
+        $msg = str_replace('{{hrName}}', $hrName, $msg);
+        $msg = str_replace('{{companyName}}', $company->name, $msg);
+        $mail->template = 'company';
+        $mail->content = $msg;
+        $mail->save();
+
+        SendEmail::dispatch($mail);
     }
 
     public function assignCourseToAllStaff(Request $request, $course_id)
@@ -3225,7 +3399,7 @@ class HrCourseController extends Controller
                 ->orderBy('id', 'desc')
                 ->get();
 
-                $learning_staffs = Learning_path_staff::where('learning_path_id', $learning_path_id)
+            $learning_staffs = Learning_path_staff::where('learning_path_id', $learning_path_id)
                 ->with('user')
                 ->whereHas('user', function ($query) use ($searchTerm) {
                     if ($searchTerm) $query->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");

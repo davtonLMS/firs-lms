@@ -31,7 +31,7 @@ class OIDCAuthController extends Controller
 
         // dd($authData);
         return view('auth.oidc-login', [
-            'auth_url' => $authData['url'],
+            'auth_url' => $authData['url'], 
         ]);
     }
 
@@ -51,7 +51,7 @@ class OIDCAuthController extends Controller
                     'error_description' => $request->get('error_description'),
                 ]);
 
-                return redirect()->route('oidc.login')
+                return redirect()->route('login')
                     ->withErrors(['oidc' => 'Authentication failed: ' . $request->get('error_description', $request->get('error'))]);
             }
 
@@ -62,7 +62,7 @@ class OIDCAuthController extends Controller
                     'has_state' => $request->has('state'),
                 ]);
 
-                return redirect()->route('oidc.login')
+                return redirect()->route('login')
                     ->withErrors(['oidc' => 'Invalid callback parameters']);
             }
 
@@ -83,7 +83,7 @@ class OIDCAuthController extends Controller
             if (!$tokenResult['success']) {
                 Log::error('OIDC Token Exchange Failed', ['error' => $tokenResult['error']]);
 
-                return redirect()->route('oidc.login')
+                return redirect()->route('login')
                     ->withErrors(['oidc' => 'Failed to exchange authorization code for tokens']);
             }
 
@@ -95,7 +95,7 @@ class OIDCAuthController extends Controller
             if (!$userInfoResult['success']) {
                 Log::error('OIDC UserInfo Failed', ['error' => $userInfoResult['error']]);
 
-                return redirect()->route('oidc.login')
+                return redirect()->route('login')
                     ->withErrors(['oidc' => 'Failed to get user information']);
             }
 
@@ -109,7 +109,7 @@ class OIDCAuthController extends Controller
             $user = $this->findOrCreateUser($userData, $tokenData);
 
             if (!$user) {
-                return redirect()->route('oidc.login')
+                return redirect()->route('login')
                     ->withErrors(['oidc' => 'Failed to create or find user account']);
             }
 
@@ -133,7 +133,7 @@ class OIDCAuthController extends Controller
                 'trace' => $e->getTraceAsString(),
             ]);
 
-            return redirect()->route('oidc.login')
+            return redirect()->route('login')
                 ->withErrors(['oidc' => 'An unexpected error occurred during authentication']);
         }
     }
@@ -161,7 +161,7 @@ class OIDCAuthController extends Controller
             return redirect($logoutUrl);
         }
 
-        return redirect()->route('oidc.login')
+        return redirect()->route('login')
             ->with('success', 'You have been logged out successfully');
     }
 

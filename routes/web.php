@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\Auth\OIDCAuthController;
+use App\Http\Controllers\Auth\ZohoController;
 use App\Http\Controllers\CaptchaServiceController;
 use App\Http\Controllers\ChatController;
 use App\Http\Controllers\CommunityController;
@@ -141,7 +142,7 @@ Route::get('invoice/view/{id}', [TransactionController::class,'invoiceView']);
 
 
 Route::get('/phpinfo', function () {
-    phpinfo();
+    phpinfo(); 
 });
 
 Route::get('/davton/oidc/redirect', [OIDCAuthController::class, 'handleOIDCredirect']);
