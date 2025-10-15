@@ -3146,7 +3146,7 @@ class HrCourseController extends Controller
 
             $path = Learning_path::find($request->input('id'));
             $path->name = $name;
-            //            $path->level = $level_count;
+            //            $path->level = $level_count;  
             $path->save();
 
 

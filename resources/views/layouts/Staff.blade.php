@@ -259,14 +259,14 @@
                 window.addEventListener(event, resetTimer);
             });
 
-            // Start the timer initially
+            // Start the timer initially 
             resetTimer();
         })();
     </script>
 
     @endif
 
-    @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
+    <!-- @if(Auth::user()->password_update == 0 && @$pagename == "dashboard")
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
     <script type="text/javascript">
         let userName = "Welcome {{Auth::user()->firstname}}"
@@ -278,7 +278,7 @@
             window.location = "{{ url('/sf/changepassword') }}";
         });
     </script>
-    @endif
+    @endif --> 
 
     <script>
         function initTheme() {
