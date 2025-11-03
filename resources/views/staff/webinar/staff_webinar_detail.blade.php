@@ -67,7 +67,8 @@
                                 @if($webinar->date == date('Y-m-d'))
                                 <div class="row">
                                     <div class="col-lg-2">
-                                        @if($webinar->medium->name == 'Zoom')
+                                        
+                                        @if($webinar->medium->name == 'Zoom') 
                                         <div class="mb-3">
                                             <svg width="48" height="48" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                                                 <rect width="48" height="48" rx="8" fill="#2D8CFF" />
@@ -98,7 +99,7 @@
                                     </div>
                                     <div class="col-lg-10">
                                         <div class="mb-3">
-                                            <a class="btn btn-green font-12 px-4 btn-block" href="{{ url('webinar/register/'.$webinar->slug) }}">Join Now</a>
+                                            <a class="btn btn-green font-12 px-4 btn-block" href="{{ url($webinar->link) }}">Join Now</a>
                                         </div>
                                     </div>
                                 </div>
