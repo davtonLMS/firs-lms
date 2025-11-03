@@ -16,13 +16,13 @@ class CheckSubscription
      */
     public function handle(Request $request, Closure $next)
     {
-        $subscription = $request->subscription;
+        // $subscription = $request->subscription;
 
-        if(is_null($subscription))
-        {
-            session(['error'=>'Your subscription has expired, Please renew your subscription to access this feature.']);
-            return back();
-        }
+        // if(is_null($subscription))
+        // {
+        //     session(['error'=>'Your subscription has expired, Please renew your subscription to access this feature.']);
+        //     return back();
+        // }
 
         return $next($request);
     }
