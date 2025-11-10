@@ -264,8 +264,8 @@
         }
 
         .logo-wrapper {
-            width: 118px;
-            height: 84px;
+            width: 200px;
+            height: 50px;
             opacity: 0px;
             margin-bottom: 40px;
         }
