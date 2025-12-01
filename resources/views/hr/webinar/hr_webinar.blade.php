@@ -138,6 +138,7 @@ $today = now()->format('Y-m-d');
     <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
         <form action="{{ url('hr/webinar/add') }}" method="post" class="modal-content" enctype="multipart/form-data">
             @csrf
+            <input type="hidden" id="companyId" name="companyId" value="{{$company->id}}">
             <div class="modal-header">
                 <h5 class="modal-title" id="exampleModalLabel">Create Webinar</h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -189,15 +190,15 @@ $today = now()->format('Y-m-d');
                                                     </div>
 
                                                     <div class="mt-3" id="category-view" class="toggle-view" style="display: none;">
-                                                        <select multiple class="custom-select select2" name="department[]" style="width: 100%; height: 40px !important">
+                                                        <select multiple class="custom-select select2" name="department[]" style="width: 100%; height: 40px !important" id="select-department">
                                                             <option value="">Select Office/Department</option>
-                                                            @foreach($department as $dept)
+                                                            {{-- @foreach($department as $dept)
                                                             <option value="{{ $dept->id }}">{{ $dept->name }}
-                                                                @if(is_object($dept->staff))
-                                                                ({{ $dept->staff->count() }})
-                                                                @endif
+                                                            @if(is_object($dept->staff))
+                                                            ({{ $dept->staff->count() }})
+                                                            @endif
                                                             </option>
-                                                            @endforeach
+                                                            @endforeach--}}
                                                         </select>
                                                     </div>
                                                 </div>
@@ -209,15 +210,15 @@ $today = now()->format('Y-m-d');
                                                     </div>
 
                                                     <div class="mt-3" id="subsidiary-view" class="toggle-view" style="display: none;">
-                                                        <select multiple class="custom-select select2" name="subsidiary[]" style="width: 100%; height: 40px !important">
+                                                        <select multiple class="custom-select select2" name="subsidiary[]" style="width: 100%; height: 40px !important" id="select-subsidiary">
                                                             <option value="">Select Job title</option>
-                                                            @foreach($subsidiary as $subs)
+                                                            {{-- @foreach($subsidiary as $subs)
                                                             <option value="{{ $subs->id }}">{{ $subs->name }}
-                                                                @if(is_object($subs->staff))
-                                                                ({{ $subs->staff->count() }})
-                                                                @endif
+                                                            @if(is_object($subs->staff))
+                                                            ({{ $subs->staff->count() }})
+                                                            @endif
                                                             </option>
-                                                            @endforeach
+                                                            @endforeach--}}
                                                         </select>
                                                     </div>
                                                 </div>
@@ -228,15 +229,15 @@ $today = now()->format('Y-m-d');
                                                         <input type="checkbox" class="select-tick">
                                                     </div>
 
-                                                    <div class="mt-3" id="division-view" class="toggle-view" style="display: none;"> <select multiple class="custom-select select2" name="division[]" style="width: 100%; height: 40px !important">
+                                                    <div class="mt-3" id="division-view" class="toggle-view" style="display: none;"> <select multiple class="custom-select select2" name="division[]" style="width: 100%; height: 40px !important" id="select-division">
                                                             <option value="">Select Group</option>
-                                                            @foreach($division as $div)
+                                                            {{-- @foreach($division as $div)
                                                             <option value="{{ $div->id }}">{{ $div->name }}
-                                                                @if(is_object($div->staff))
-                                                                ({{ $div->staff->count() }})
-                                                                @endif
+                                                            @if(is_object($div->staff))
+                                                            ({{ $div->staff->count() }})
+                                                            @endif
                                                             </option>
-                                                            @endforeach
+                                                            @endforeach--}}
                                                         </select>
                                                     </div>
                                                 </div>
@@ -448,7 +449,7 @@ $today = now()->format('Y-m-d');
                     <div class="col-lg-12" id="edit-webinar-speaker-wrapper">
 
                     </div>
-              
+
                 </div>
                 <div class="row">
                     <div class="col-lg-3 ml-auto mx-0">
@@ -460,4 +461,6 @@ $today = now()->format('Y-m-d');
     </div>
 </div>
 <!-- Webinar Modal End -->
+
+
 @endsection
