@@ -369,30 +369,36 @@
                     </div>
                     <h3 class="text-start mb-4">Welcome Back! </h3>
                     <p class="text-start mb-4">Let's learn something new today</p>
-                    <!-- <form action="{{ route('login') }}" method="post">
-                        @csrf 
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input name="email" type="email" class="form-control" id="email" placeholder="" />
-                        </div>
-                        <div class="form-group">
-                            <label for="password">Password</label>
-                            <div class="position-relative">
-                                <input name="password" type="password" class="form-control" id="password" placeholder="" autocomplete="off" />
-                                <span class="position-absolute right-4 top-0" id="change"><i class="bi bi-eye" id="icon"></i></span>
-                            </div>
-                        </div>
-                        <div class="form-group form-check">
-                            <input type="checkbox" class="form-check-input" id="rememberMe" />
-                            <label class="form-check-label" for="rememberMe">Remember Me</label>
-                            <a href="#" class="float-right forgetpass" id="forgot-pwd">Forgot Password?</a>
-                        </div>
-                        <button type="submit" class="btn btn-block">Login</button>
-                    </form> -->
 
-                    <a href="{{ $auth_url }}" class="btn btn-block">
-                        Login with SSO
-                    </a>
+                    @php
+                        @if (config('app.env') == 'local')
+                        <form action="{{ route('login') }}" method="post">
+                            @csrf 
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input name="email" type="email" class="form-control" id="email" placeholder="" />
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <div class="position-relative">
+                                    <input name="password" type="password" class="form-control" id="password" placeholder="" autocomplete="off" />
+                                    <span class="position-absolute right-4 top-0" id="change"><i class="bi bi-eye" id="icon"></i></span>
+                                </div>
+                            </div>
+                            <div class="form-group form-check">
+                                <input type="checkbox" class="form-check-input" id="rememberMe" />
+                                <label class="form-check-label" for="rememberMe">Remember Me</label>
+                                <a href="#" class="float-right forgetpass" id="forgot-pwd">Forgot Password?</a>
+                            </div>
+                            <button type="submit" class="btn btn-block">Login</button>
+                        </form>
+                        @else
+                        <a href="{{ $auth_url }}" class="btn btn-block">
+                            Login with SSO
+                        </a>
+                        @endif
+                    @endphp
+
 
                     @if (session('success'))
                         <div class="success-message">

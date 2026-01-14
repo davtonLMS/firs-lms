@@ -115,21 +115,24 @@ class HrWebinarController extends Controller
             }
 
 
-            $staff_role_id = Role::getId('staff');
-            $this->data['staffs'] = User::where('company_id', $company->id)
-                ->where('role_id', $staff_role_id)->get();
+            // $staff_role_id = Role::getId('staff');
 
-            $this->data['department'] = Department::where('company_id', $company->id)
-                ->orderBy('id', 'desc')->get();
 
-            $this->data['division'] = Division::where('company_id', $company->id)
-                ->orderBy('id', 'desc')->get();
-            $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
-                ->orderBy('id', 'desc')->get();
+            // $staffQuery = User::where('company_id', $company->id)
+            //     ->where('role_id', $staff_role_id);
 
+            // $this->data['staffs'] = $staffQuery->limit(10)->get();
+
+            // $this->data['department'] = Department::where('company_id', $company->id)
+            //     ->orderBy('id', 'desc')->get();
+
+            // $this->data['division'] = Division::where('company_id', $company->id)
+            //     ->orderBy('id', 'desc')->get();
+            // $this->data['subsidiary'] = Subsidiary::where('company_id', $company->id)
+            //     ->orderBy('id', 'desc')->get();
             $this->data['webinarpage'] = 'yes';
 
-            return view('hr.webinar.hr_webinar')->with($this->data); 
+            return view('hr.webinar.hr_webinar')->with($this->data);
         } catch (\Exception $e) {
             throw new PageException($e);
         }
