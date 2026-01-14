@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Hr;
 
-use App\Exceptions\PageException;
+use App\Exceptions\PageException; 
 use App\Http\Controllers\Controller;
 
 use App\Import\ExcelImport;

@@ -78,6 +78,12 @@
             </a>
         </li>
 
+        <li class="<?php echo setActivePage($pagename,'reports'); ?>">
+            <a href="{{ url('hr/trainers') }}">
+                <img src="{{ asset('hr/img/training-calender.svg') }}" alt="reports" class="mb-1 mr-3 img-fluid" width="15" /> Trainers
+            </a>
+        </li>
+
         <p class="text-dull text-left ml-4 my-2 font-12">Communications</p>
 
         <li class="<?php echo setActivePage($pagename,'community'); ?>">

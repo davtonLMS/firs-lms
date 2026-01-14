@@ -50,7 +50,7 @@ class CustomResetPasswordNotification extends Notification
         $name = "FIRS LMS";
         $append = "password/reset/".$this->token."?email=".$notifiable->email;
         // $loginUrl = "https://".$company->domain.".davtonlms.com/".$append;
-        $loginUrl = "https://learning.firs.gov.ng/".$append;
+        $loginUrl = "https://learning.nrs.gov.ng/".$append;
         if($company->url != "") {
             Config::set('app.name', $company->name." LMS");
             $name = $company->name;

@@ -7,7 +7,7 @@
     <meta name="description" content="DavtonLearn">
     <meta name="author" content="">
     <title>{{ $title ?? 'FIRS LMS' }}</title>
-    <link rel="shortcut icon" href="{{ asset('hr/img/firfavicon.png') }}">
+    <link rel="shortcut icon" href="{{ asset('hr/img/firfavicon.png') }}"> 
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
@@ -275,10 +275,12 @@
 
 
         const fileChosen = document.getElementById('xlsx-chosen');
-
-        actualBtn.addEventListener('change', function () {
-            fileChosen.textContent = this.files[0].name
-        })
+        if (actualBtn) {
+            actualBtn.addEventListener('change', function () {
+                    fileChosen.textContent = this.files[0].name
+                })
+        }
+            
     </script>
 
 
@@ -983,7 +985,21 @@
                 }
             });
 
-            console.log("got here");
+          
+            $('#photoInput').change(function() {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        $('#photoPreview').html(`<img src="${e.target.result}" class="rounded-circle w-100 h-100" style="object-fit: cover;">`);
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+
+                $('#BioInputField').on('input', function() {
+                    $('#bioCount').text($(this).val().length);
+                });
 
         });
     </script>

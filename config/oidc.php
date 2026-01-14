@@ -9,7 +9,7 @@ return [
 
     'client_id' => env('OIDC_CLIENT_ID', 'Byl5vcwgughMnkHvU4UrP8JosB8a'),
     'client_secret' => env('OIDC_CLIENT_SECRET', 'qfc5RZsn7FR8PvmQlfa5TsTfzlxXu6LhCw50awMwwJIa'),
-    'redirect_uri' => env('OIDC_REDIRECT_URI', 'https://learning.firs.gov.ng/davton/oidc/redirect'),
+    'redirect_uri' => env('OIDC_REDIRECT_URI', 'https://learning.nrs.gov.ng/davton/oidc/redirect'),
     // 'redirect_uri' => env('OIDC_REDIRECT_URI', env('APP_URL') . '/davton/oidc/redirect'),
 
     'authorize_url' => env('OIDC_AUTHORIZE_URL', 'https://sso.firs.gov.ng/oauth2/authorize'),

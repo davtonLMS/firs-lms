@@ -14,7 +14,6 @@
 
             <div class="row mx-md-2 my-5">
                 <div class="col-md-12">
-
                     <div class="row">
                         <div class="col-lg-12 my-2">
                             <p class="text-green text-uppercase mb-0">Subsidiary</p>

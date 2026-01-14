@@ -155,7 +155,7 @@ return [
     |
     */
 
-    'domain' => env('SESSION_DOMAIN', '.firs.gov.ng'),
+    'domain' => env('SESSION_DOMAIN', '.nrs.gov.ng'),
 
     /*
     |--------------------------------------------------------------------------
