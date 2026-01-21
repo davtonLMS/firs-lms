@@ -284,7 +284,7 @@ $value = Cache::get('your_cache_key');
     </script>
 
 
-    @if($webinarpage == 'yes')
+    @if(isset($webinarpage) && $webinarpage == 'yes')
     <script>
         $(document).ready(function() {
             const baseUrl = "{{ url('api/company/' . $company->id) }}";
