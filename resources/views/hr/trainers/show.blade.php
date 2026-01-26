@@ -113,7 +113,7 @@
                                         <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
                                         <div>
                                             <small class="text-muted d-block">Academic qualification</small>
-                                            <p class="mb-0">{{ $trainer->academic_qualification }}</p>
+                                            <p class="mb-0">{!! nl2br(e($trainer->academic_qualification)) !!}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -258,10 +258,41 @@
                         <label class="form-label">Years of Experience with other relevant organization *</label>
                         <input type="number" class="form-control" name="years_of_experience_other" value="{{ $trainer->years_of_experience_other }}" required>
                     </div>
+
                     <div class="mb-3">
-                        <label class="form-label">Academic qualification *</label>
-                        <input type="text" class="form-control" name="academic_qualification" value="{{ $trainer->academic_qualification }}" required>
+                        <label class="form-label">Academic Qualifications *</label>
+                        <div id="edit-qualifications-container">
+                            @php
+                            $qualifications = array_filter(
+                            array_map('trim',
+                            explode("\n", str_replace('• ', '', $trainer->academic_qualification))
+                            )
+                            );
+                            @endphp
+
+                            @if(count($qualifications) > 0)
+                            @foreach($qualifications as $qualification)
+                            <div class="qualification-item mb-2 d-flex align-items-center">
+                                <input type="text" class="form-control" name="academic_qualification[]" value="{{ $qualification }}" required>
+                                <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            @endforeach
+                            @else
+                            <div class="qualification-item mb-2 d-flex align-items-center">
+                                <input type="text" class="form-control" name="academic_qualification[]" required>
+                                <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification" style="display:none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            @endif
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edit-add-qualification">
+                            <i class="fas fa-plus"></i> Add Another Qualification
+                        </button>
                     </div>
+
                     <div class="mb-3">
                         <label class="form-label">Additional Value Items</label>
                         <input type="text" class="form-control" name="additional_value_items" value="{{ $trainer->additional_value_items }}">
@@ -346,6 +377,59 @@
         }
 
 
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Edit Modal - Add qualification
+        const editAddBtn = document.getElementById('edit-add-qualification');
+        if (editAddBtn) {
+            editAddBtn.addEventListener('click', function() {
+                const container = document.getElementById('edit-qualifications-container');
+
+                const newItem = document.createElement('div');
+                newItem.className = 'qualification-item mb-2 d-flex align-items-center';
+                newItem.innerHTML = `
+                <input type="text" class="form-control" name="academic_qualification[]" placeholder="e.g., M.Sc Data Science">
+                <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+                container.appendChild(newItem);
+                updateEditRemoveButtons();
+            });
+        }
+
+        // Edit Modal - Remove qualification
+        const editContainer = document.getElementById('edit-qualifications-container');
+        if (editContainer) {
+            editContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-qualification') || e.target.closest('.remove-qualification')) {
+                    const item = e.target.closest('.qualification-item');
+                    item.remove();
+                    updateEditRemoveButtons();
+                }
+            });
+        }
+
+        // Show/hide remove buttons in edit modal
+        function updateEditRemoveButtons() {
+            const items = document.querySelectorAll('#edit-qualifications-container .qualification-item');
+            items.forEach((item) => {
+                const removeBtn = item.querySelector('.remove-qualification');
+                if (items.length > 1) {
+                    removeBtn.style.display = 'block';
+                } else {
+                    removeBtn.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize on modal open
+        $('#editModal').on('shown.bs.modal', function() {
+            updateEditRemoveButtons();
+        });
     });
 </script>
 @endsection

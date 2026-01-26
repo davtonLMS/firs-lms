@@ -83,8 +83,18 @@
                         <input type="number" class="form-control" name="years_of_experience_other" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Academic qualification *</label>
-                        <input type="text" class="form-control" name="academic_qualification" required>
+                        <label class="form-label">Academic Qualifications *</label>
+                        <div id="qualifications-container">
+                            <div class="qualification-item mb-2 d-flex align-items-center">
+                                <input type="text" class="form-control" name="academic_qualification[]" required placeholder="e.g., B.Sc Computer Science">
+                                <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification" style="display:none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="add-qualification">
+                            <i class="fas fa-plus"></i> Add Another Qualification
+                        </button>
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Additional Value Items</label>
@@ -122,5 +132,48 @@
 </div>
 
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        let qualificationCount = 1;
 
+        // Add new qualification field
+        document.getElementById('add-qualification').addEventListener('click', function() {
+            qualificationCount++;
+            const container = document.getElementById('qualifications-container');
+
+            const newItem = document.createElement('div');
+            newItem.className = 'qualification-item mb-2 d-flex align-items-center';
+            newItem.innerHTML = `
+            <input type="text" class="form-control" name="academic_qualification[]" placeholder="e.g., M.Sc Data Science">
+            <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+
+            container.appendChild(newItem);
+            updateRemoveButtons();
+        });
+
+        // Remove qualification field
+        document.getElementById('qualifications-container').addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-qualification') || e.target.closest('.remove-qualification')) {
+                const item = e.target.closest('.qualification-item');
+                item.remove();
+                qualificationCount--;
+                updateRemoveButtons();
+            }
+        });
+
+        // Show/hide remove buttons
+        function updateRemoveButtons() {
+            const items = document.querySelectorAll('.qualification-item');
+            items.forEach((item, index) => {
+                const removeBtn = item.querySelector('.remove-qualification');
+                if (items.length > 1) {
+                    removeBtn.style.display = 'block';
+                } else {
+                    removeBtn.style.display = 'none';
+                }
+            });
+        }
+    });
 </script>

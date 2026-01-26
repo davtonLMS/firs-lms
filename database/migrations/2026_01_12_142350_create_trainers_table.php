@@ -23,7 +23,7 @@ return new class extends Migration
             $table->string('ir_number');
             $table->string('years_of_experience_firs');
             $table->string('years_of_experience_other');
-            $table->string('academic_qualification');
+            $table->text('academic_qualification');
             $table->string('additional_value_items')->unique();
             $table->string('email')->unique();
             $table->string('phone')->nullable();

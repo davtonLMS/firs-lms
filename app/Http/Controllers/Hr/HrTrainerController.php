@@ -75,7 +75,8 @@ class HrTrainerController extends Controller
             'ir_number' => 'required|string|max:15',
             'years_of_experience_firs' => 'required|string|max:255',
             'years_of_experience_other' => 'required|string|max:255',
-            'academic_qualification' => 'required|string|max:255',
+            'academic_qualification' => 'required|array|min:1', // Changed to array
+            'academic_qualification.*' => 'required|string|max:500',
             'additional_value_items' => 'nullable|string|max:3000',
             'email' => 'required|email|unique:trainers,email',
             'phone' => 'nullable|string|max:20',
@@ -89,10 +90,13 @@ class HrTrainerController extends Controller
             'ir_number.required' => 'IR number is required!',
             'years_of_experience_firs.required' => 'Years of experience with FIRS is required!',
             'years_of_experience_other.required' => 'Years of experience with other organizations is required!',
-            'academic_qualification.required' => 'Academic qualification is required!',
+            'academic_qualification.required' => 'At least one academic qualification is required!',
+            'academic_qualification.*.required' => 'Academic qualification cannot be empty!',
             'email.required' => 'Email address is required!',
             'email.unique' => 'This email is already registered!',
         ]);
+
+        $data['academic_qualification'] = '• ' . implode("\n• ", array_filter($request->academic_qualification));
 
         if ($request->hasFile('image')) {
             if ($request->file('image')->isValid()) {
@@ -125,21 +129,32 @@ class HrTrainerController extends Controller
             $this->data['company'] = $company = $request->tenant;
             $trainer = Trainer::findOrFail($id);
 
-            $data = $request->validate([
-                'name' => 'required|string|max:255',
-                'job_title' => 'required|string|max:255',
-                'expertise' => 'required|string|max:255',
-                'bio' => 'required|string|max:3000',
-                'ir_number' => 'required|string|max:15',
-                'years_of_experience_firs' => 'required|string|max:255',
-                'years_of_experience_other' => 'required|string|max:255',
-                'academic_qualification' => 'required|string|max:255',
-                'additional_value_items' => 'nullable|string|max:3000',
-                'email' => 'required|email|unique:trainers,email,' . $trainer->id,
-                'phone' => 'nullable|string|max:20',
-                'linkedin' => 'nullable|url',
-                'image' => 'nullable|image|max:2048'
-            ]);
+            $data = $request->validate(
+                [
+                    'name' => 'required|string|max:255',
+                    'job_title' => 'required|string|max:255',
+                    'expertise' => 'required|string|max:255',
+                    'bio' => 'required|string|max:3000',
+                    'ir_number' => 'required|string|max:15',
+                    'years_of_experience_firs' => 'required|string|max:255',
+                    'years_of_experience_other' => 'required|string|max:255',
+                    'academic_qualification' => 'required|array|min:1',
+                    'academic_qualification.*' => 'required|string|max:500',
+                    'additional_value_items' => 'nullable|string|max:3000',
+                    'email' => 'required|email|unique:trainers,email,' . $trainer->id,
+                    'phone' => 'nullable|string|max:20',
+                    'linkedin' => 'nullable|url',
+                    'image' => 'nullable|image|max:2048'
+                ],
+                [
+                    'academic_qualification.required' => 'At least one academic qualification is required!',
+                    'academic_qualification.*.required' => 'Academic qualification cannot be empty!',
+                    'email.unique' => 'This email is already registered!',
+                ]
+            );
+
+             // Convert array to bullet-point format
+    $data['academic_qualification'] = '• ' . implode("\n• ", array_filter($request->academic_qualification));
 
             if ($request->hasFile('image')) {
                 if ($request->file('image')->isValid()) {
