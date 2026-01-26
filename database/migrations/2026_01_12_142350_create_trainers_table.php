@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('years_of_experience_firs');
             $table->string('years_of_experience_other');
             $table->text('academic_qualification');
-            $table->string('additional_value_items')->unique();
+            $table->text('additional_value_items')->nullable();
             $table->string('email')->unique();
             $table->string('phone')->nullable();
             $table->string('linkedin')->nullable();

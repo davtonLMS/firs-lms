@@ -83,7 +83,7 @@
                         <input type="number" class="form-control" name="years_of_experience_other" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label">Academic Qualifications *</label>
+                        <label class="form-label">Academic & professional Qualifications *</label>
                         <div id="qualifications-container">
                             <div class="qualification-item mb-2 d-flex align-items-center">
                                 <input type="text" class="form-control" name="academic_qualification[]" required placeholder="e.g., B.Sc Computer Science">
@@ -98,7 +98,17 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Additional Value Items</label>
-                        <input type="text" class="form-control" name="additional_value_items">
+                        <div id="additional-items-container">
+                            <div class="additional-item mb-2 d-flex align-items-center">
+                                <input type="text" class="form-control" name="additional_value_items[]" placeholder="e.g., Certified Trainer">
+                                <button type="button" class="btn btn-sm btn-danger ms-2 remove-additional-item" style="display:none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="add-additional-item">
+                            <i class="fas fa-plus"></i> Add Another Item
+                        </button>
                     </div>
 
 
@@ -176,4 +186,105 @@
             });
         }
     });
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // ============ ACADEMIC QUALIFICATIONS ============
+    let qualificationCount = 1;
+
+    // Add new qualification field
+    document.getElementById('add-qualification').addEventListener('click', function() {
+        qualificationCount++;
+        const container = document.getElementById('qualifications-container');
+        
+        const newItem = document.createElement('div');
+        newItem.className = 'qualification-item mb-2 d-flex align-items-center';
+        newItem.innerHTML = `
+            <input type="text" class="form-control" name="academic_qualification[]" placeholder="e.g., M.Sc Data Science">
+            <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        
+        container.appendChild(newItem);
+        updateQualificationRemoveButtons();
+    });
+
+    // Remove qualification field
+    document.getElementById('qualifications-container').addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-qualification') || e.target.closest('.remove-qualification')) {
+            const item = e.target.closest('.qualification-item');
+            item.remove();
+            qualificationCount--;
+            updateQualificationRemoveButtons();
+        }
+    });
+
+    // Show/hide remove buttons for qualifications
+    function updateQualificationRemoveButtons() {
+        const items = document.querySelectorAll('.qualification-item');
+        items.forEach((item, index) => {
+            const removeBtn = item.querySelector('.remove-qualification');
+            if (items.length > 1) {
+                removeBtn.style.display = 'block';
+            } else {
+                removeBtn.style.display = 'none';
+            }
+        });
+    }
+
+    // ============ ADDITIONAL VALUE ITEMS ============
+    let additionalItemCount = 1;
+
+    // Add new additional item field
+    const addAdditionalBtn = document.getElementById('add-additional-item');
+    if (addAdditionalBtn) {
+        addAdditionalBtn.addEventListener('click', function() {
+            additionalItemCount++;
+            const container = document.getElementById('additional-items-container');
+            
+            const newItem = document.createElement('div');
+            newItem.className = 'additional-item mb-2 d-flex align-items-center';
+            newItem.innerHTML = `
+                <input type="text" class="form-control" name="additional_value_items[]" placeholder="e.g., Published Author">
+                <button type="button" class="btn btn-sm btn-danger ms-2 remove-additional-item">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(newItem);
+            updateAdditionalItemRemoveButtons();
+        });
+    }
+
+    // Remove additional item field
+    const additionalContainer = document.getElementById('additional-items-container');
+    if (additionalContainer) {
+        additionalContainer.addEventListener('click', function(e) {
+            if (e.target.classList.contains('remove-additional-item') || e.target.closest('.remove-additional-item')) {
+                const item = e.target.closest('.additional-item');
+                item.remove();
+                additionalItemCount--;
+                updateAdditionalItemRemoveButtons();
+            }
+        });
+    }
+
+    // Show/hide remove buttons for additional items
+    function updateAdditionalItemRemoveButtons() {
+        const items = document.querySelectorAll('.additional-item');
+        items.forEach((item) => {
+            const removeBtn = item.querySelector('.remove-additional-item');
+            if (items.length > 1) {
+                removeBtn.style.display = 'block';
+            } else {
+                removeBtn.style.display = 'none';
+            }
+        });
+    }
+
+    // Initialize remove buttons on page load
+    updateQualificationRemoveButtons();
+    updateAdditionalItemRemoveButtons();
+});
 </script>

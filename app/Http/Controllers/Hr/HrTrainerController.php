@@ -77,7 +77,8 @@ class HrTrainerController extends Controller
             'years_of_experience_other' => 'required|string|max:255',
             'academic_qualification' => 'required|array|min:1', // Changed to array
             'academic_qualification.*' => 'required|string|max:500',
-            'additional_value_items' => 'nullable|string|max:3000',
+            'additional_value_items' => 'nullable|array',
+            'additional_value_items.*' => 'nullable|string|max:500',
             'email' => 'required|email|unique:trainers,email',
             'phone' => 'nullable|string|max:20',
             'linkedin' => 'nullable|url',
@@ -97,6 +98,13 @@ class HrTrainerController extends Controller
         ]);
 
         $data['academic_qualification'] = '• ' . implode("\n• ", array_filter($request->academic_qualification));
+
+        // Handle additional value items (can be empty)
+        if ($request->has('additional_value_items') && !empty(array_filter($request->additional_value_items))) {
+            $data['additional_value_items'] = '• ' . implode("\n• ", array_filter($request->additional_value_items));
+        } else {
+            $data['additional_value_items'] = null;
+        }
 
         if ($request->hasFile('image')) {
             if ($request->file('image')->isValid()) {
@@ -140,7 +148,8 @@ class HrTrainerController extends Controller
                     'years_of_experience_other' => 'required|string|max:255',
                     'academic_qualification' => 'required|array|min:1',
                     'academic_qualification.*' => 'required|string|max:500',
-                    'additional_value_items' => 'nullable|string|max:3000',
+                    'additional_value_items' => 'nullable|array',
+                    'additional_value_items.*' => 'nullable|string|max:500',
                     'email' => 'required|email|unique:trainers,email,' . $trainer->id,
                     'phone' => 'nullable|string|max:20',
                     'linkedin' => 'nullable|url',
@@ -153,8 +162,14 @@ class HrTrainerController extends Controller
                 ]
             );
 
-             // Convert array to bullet-point format
-    $data['academic_qualification'] = '• ' . implode("\n• ", array_filter($request->academic_qualification));
+            // Convert array to bullet-point format
+            $data['academic_qualification'] = '• ' . implode("\n• ", array_filter($request->academic_qualification));
+
+            if ($request->has('additional_value_items') && !empty(array_filter($request->additional_value_items))) {
+                $data['additional_value_items'] = '• ' . implode("\n• ", array_filter($request->additional_value_items));
+            } else {
+                $data['additional_value_items'] = null;
+            }
 
             if ($request->hasFile('image')) {
                 if ($request->file('image')->isValid()) {

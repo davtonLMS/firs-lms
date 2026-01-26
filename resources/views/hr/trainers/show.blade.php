@@ -112,26 +112,36 @@
                                     <div class="d-flex">
                                         <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
                                         <div>
-                                            <small class="text-muted d-block">Academic qualification</small>
+                                            <small class="text-muted d-block">Academic & professional qualification</small>
                                             <p class="mb-0">{!! nl2br(e($trainer->academic_qualification)) !!}</p>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            @if($trainer->expertise)
-                            <div class="mt-3">
-                                <div class="d-flex">
-                                    <i class="fa fa-star text-muted mr-3 mt-1"></i>
-                                    <div>
-                                        <small class="text-muted d-block">Expertise</small>
-                                        <div class="mt-2">
-                                            <span class="badge badge-light text-dark">{{ $trainer->expertise }}</span>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Additional Value</small>
+                                            <p class="mb-0">{!! nl2br(e($trainer->additional_value_items)) !!}</p>
                                         </div>
                                     </div>
                                 </div>
+                                @if($trainer->expertise)
+                                <div class="mt-3">
+                                    <div class="d-flex">
+                                        <i class="fa fa-star text-muted mr-3 mt-1"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Expertise</small>
+                                            <div class="mt-2">
+                                                <span class="badge badge-light text-dark">{{ $trainer->expertise }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @endif
                             </div>
-                            @endif
+
+
                         </div>
                     </div>
                 </div>
@@ -260,7 +270,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Academic Qualifications *</label>
+                        <label class="form-label">Academic & professional Qualifications *</label>
                         <div id="edit-qualifications-container">
                             @php
                             $qualifications = array_filter(
@@ -295,7 +305,39 @@
 
                     <div class="mb-3">
                         <label class="form-label">Additional Value Items</label>
-                        <input type="text" class="form-control" name="additional_value_items" value="{{ $trainer->additional_value_items }}">
+                        <div id="edit-additional-items-container">
+                            @php
+                            $additionalItems = [];
+                            if ($trainer->additional_value_items) {
+                            $additionalItems = array_filter(
+                            array_map('trim',
+                            explode("\n", str_replace('• ', '', $trainer->additional_value_items))
+                            )
+                            );
+                            }
+                            @endphp
+
+                            @if(count($additionalItems) > 0)
+                            @foreach($additionalItems as $item)
+                            <div class="additional-item mb-2 d-flex align-items-center">
+                                <input type="text" class="form-control" name="additional_value_items[]" value="{{ $item }}" placeholder="e.g., Certified Trainer">
+                                <button type="button" class="btn btn-sm btn-danger ms-2 remove-additional-item">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            @endforeach
+                            @else
+                            <div class="additional-item mb-2 d-flex align-items-center">
+                                <input type="text" class="form-control" name="additional_value_items[]" placeholder="e.g., Certified Trainer">
+                                <button type="button" class="btn btn-sm btn-danger ms-2 remove-additional-item" style="display:none;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            @endif
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="edit-add-additional-item">
+                            <i class="fas fa-plus"></i> Add Another Item
+                        </button>
                     </div>
 
                     <div class="mb-3">
@@ -429,6 +471,102 @@
         // Initialize on modal open
         $('#editModal').on('shown.bs.modal', function() {
             updateEditRemoveButtons();
+        });
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ============ EDIT MODAL - QUALIFICATIONS ============
+        const editAddQualificationBtn = document.getElementById('edit-add-qualification');
+        if (editAddQualificationBtn) {
+            editAddQualificationBtn.addEventListener('click', function() {
+                const container = document.getElementById('edit-qualifications-container');
+
+                const newItem = document.createElement('div');
+                newItem.className = 'qualification-item mb-2 d-flex align-items-center';
+                newItem.innerHTML = `
+                <input type="text" class="form-control" name="academic_qualification[]" placeholder="e.g., M.Sc Data Science">
+                <button type="button" class="btn btn-sm btn-danger ms-2 remove-qualification">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+                container.appendChild(newItem);
+                updateEditQualificationRemoveButtons();
+            });
+        }
+
+        const editQualContainer = document.getElementById('edit-qualifications-container');
+        if (editQualContainer) {
+            editQualContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-qualification') || e.target.closest('.remove-qualification')) {
+                    const item = e.target.closest('.qualification-item');
+                    item.remove();
+                    updateEditQualificationRemoveButtons();
+                }
+            });
+        }
+
+        function updateEditQualificationRemoveButtons() {
+            const items = document.querySelectorAll('#edit-qualifications-container .qualification-item');
+            items.forEach((item) => {
+                const removeBtn = item.querySelector('.remove-qualification');
+                if (items.length > 1) {
+                    removeBtn.style.display = 'block';
+                } else {
+                    removeBtn.style.display = 'none';
+                }
+            });
+        }
+
+        // ============ EDIT MODAL - ADDITIONAL ITEMS ============
+        const editAddAdditionalBtn = document.getElementById('edit-add-additional-item');
+        if (editAddAdditionalBtn) {
+            editAddAdditionalBtn.addEventListener('click', function() {
+                const container = document.getElementById('edit-additional-items-container');
+
+                const newItem = document.createElement('div');
+                newItem.className = 'additional-item mb-2 d-flex align-items-center';
+                newItem.innerHTML = `
+                <input type="text" class="form-control" name="additional_value_items[]" placeholder="e.g., Published Author">
+                <button type="button" class="btn btn-sm btn-danger ms-2 remove-additional-item">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+
+                container.appendChild(newItem);
+                updateEditAdditionalItemRemoveButtons();
+            });
+        }
+
+        const editAdditionalContainer = document.getElementById('edit-additional-items-container');
+        if (editAdditionalContainer) {
+            editAdditionalContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('remove-additional-item') || e.target.closest('.remove-additional-item')) {
+                    const item = e.target.closest('.additional-item');
+                    item.remove();
+                    updateEditAdditionalItemRemoveButtons();
+                }
+            });
+        }
+
+        function updateEditAdditionalItemRemoveButtons() {
+            const items = document.querySelectorAll('#edit-additional-items-container .additional-item');
+            items.forEach((item) => {
+                const removeBtn = item.querySelector('.remove-additional-item');
+                if (items.length > 1) {
+                    removeBtn.style.display = 'block';
+                } else {
+                    removeBtn.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize when modal opens
+        $('#editModal').on('shown.bs.modal', function() {
+            updateEditQualificationRemoveButtons();
+            updateEditAdditionalItemRemoveButtons();
         });
     });
 </script>
