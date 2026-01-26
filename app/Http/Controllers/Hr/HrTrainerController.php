@@ -65,23 +65,34 @@ class HrTrainerController extends Controller
 
     public function store(Request $request)
     {
-
-        // dd($request->all());
         $this->data['company'] = $company = $request->tenant;
+
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'job_title' => 'required|string|max:255',
             'expertise' => 'required|string|max:255',
             'bio' => 'required|string|max:3000',
+            'ir_number' => 'required|string|max:15',
+            'years_of_experience_firs' => 'required|string|max:255',
+            'years_of_experience_other' => 'required|string|max:255',
+            'academic_qualification' => 'required|string|max:255',
+            'additional_value_items' => 'nullable|string|max:3000',
             'email' => 'required|email|unique:trainers,email',
             'phone' => 'nullable|string|max:20',
             'linkedin' => 'nullable|url',
             'image' => 'nullable|image|max:2048'
+        ], [
+            'name.required' => 'Trainer name is required!',
+            'job_title.required' => 'Job title is required!',
+            'expertise.required' => 'Area of expertise is required!',
+            'bio.required' => 'Bio is required!',
+            'ir_number.required' => 'IR number is required!',
+            'years_of_experience_firs.required' => 'Years of experience with FIRS is required!',
+            'years_of_experience_other.required' => 'Years of experience with other organizations is required!',
+            'academic_qualification.required' => 'Academic qualification is required!',
+            'email.required' => 'Email address is required!',
+            'email.unique' => 'This email is already registered!',
         ]);
-
-        // if ($request->hasFile('photo')) {
-        //     $data['photo'] = $request->file('photo')->store('trainers', 'public');
-        // }
 
         if ($request->hasFile('image')) {
             if ($request->file('image')->isValid()) {
@@ -89,8 +100,10 @@ class HrTrainerController extends Controller
                 $data['photo'] = 'images/' . $path;
             }
         }
+
         $data['company_id'] = $company->id;
         Trainer::create($data);
+
         return redirect('hr/trainers')->with('success', 'Trainer record added!');
     }
 
@@ -117,6 +130,11 @@ class HrTrainerController extends Controller
                 'job_title' => 'required|string|max:255',
                 'expertise' => 'required|string|max:255',
                 'bio' => 'required|string|max:3000',
+                'ir_number' => 'required|string|max:15',
+                'years_of_experience_firs' => 'required|string|max:255',
+                'years_of_experience_other' => 'required|string|max:255',
+                'academic_qualification' => 'required|string|max:255',
+                'additional_value_items' => 'nullable|string|max:3000',
                 'email' => 'required|email|unique:trainers,email,' . $trainer->id,
                 'phone' => 'nullable|string|max:20',
                 'linkedin' => 'nullable|url',

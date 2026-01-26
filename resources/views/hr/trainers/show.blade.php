@@ -81,6 +81,42 @@
                                         </div>
                                     </div>
                                 </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
+                                        <div>
+                                            <small class="text-muted d-block">IR Number </small>
+                                            <p class="mb-0">{{ $trainer->ir_number }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Years of experience with FIRS</small>
+                                            <p class="mb-0">{{ $trainer->years_of_experience_firs }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Years of Experience with other relevant organization</small>
+                                            <p class="mb-0">{{ $trainer->years_of_experience_other }}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="d-flex">
+                                        <i class="fa fa-calendar text-muted mr-3 mt-1"></i>
+                                        <div>
+                                            <small class="text-muted d-block">Academic qualification</small>
+                                            <p class="mb-0">{{ $trainer->academic_qualification }}</p>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
 
                             @if($trainer->expertise)
@@ -202,20 +238,33 @@
 
                     <div class="mb-3">
                         <label class="form-label">Job Title *</label>
-                        <select class="custom-select select2 filter form-select" name="job_title" required>
-                            <option value="">Select Title</option>
-                            <option value="Data Scientist" {{ $trainer->job_title == 'Data Scientist' ? 'selected' : '' }}>Data Scientist</option>
-                            <option value="Software Engineer" {{ $trainer->job_title == 'Software Engineer' ? 'selected' : '' }}>Software Engineer</option>
-                        </select>
+                        <input type="text" class="form-control" name="job_title" value="{{ $trainer->job_title }}" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Area of Expertise *</label>
-                        <select class="custom-select select2 filter form-select" name="expertise" required>
-                            <option value="">Select Expertise</option>
-                            <option value="Leadership" {{ $trainer->expertise == 'Leadership' ? 'selected' : '' }}>Leadership</option>
-                            <option value="Technical Skills" {{ $trainer->expertise == 'Technical Skills' ? 'selected' : '' }}>Technical Skills</option>
-                        </select>
+                        <input type="text" class="form-control" name="expertise" value="{{ $trainer->expertise }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">IR Number *</label>
+                        <input type="text" class="form-control" name="ir_number" value="{{ $trainer->ir_number }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Years of Experience with FIRS *</label>
+                        <input type="number" class="form-control" name="years_of_experience_firs" value="{{ $trainer->years_of_experience_firs }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Years of Experience with other relevant organization *</label>
+                        <input type="number" class="form-control" name="years_of_experience_other" value="{{ $trainer->years_of_experience_other }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Academic qualification *</label>
+                        <input type="text" class="form-control" name="academic_qualification" value="{{ $trainer->academic_qualification }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Additional Value Items</label>
+                        <input type="text" class="form-control" name="additional_value_items" value="{{ $trainer->additional_value_items }}">
                     </div>
 
                     <div class="mb-3">
@@ -260,11 +309,11 @@
 
 
 <script>
- window.deleteTrainer = function () {
-    if (confirm('Are you sure you want to delete this trainer?')) {
-        document.getElementById('delete-trainer-form').submit();
-    }
-};
+    window.deleteTrainer = function() {
+        if (confirm('Are you sure you want to delete this trainer?')) {
+            document.getElementById('delete-trainer-form').submit();
+        }
+    };
 
     document.addEventListener('DOMContentLoaded', function() {
         // Photo preview for edit

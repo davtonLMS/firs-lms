@@ -8,7 +8,25 @@
         </div>
     </nav>
     <div class="row mx-md-2 my-5 ">
+        @if(session('error'))
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        @endif
+
+        @if($errors->any())
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <ul class="mb-0">
+                @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        @endif
         <div class="col-md-12">
+
             <form id="addTrainerForm" enctype="multipart/form-data" method="POST" action="{{ url('hr/trainers') }}">
                 @csrf
                 <div class="">
@@ -35,27 +53,45 @@
 
                     <div class="mb-3">
                         <label class="form-label">Job Title *</label>
-                        <select class="custom-select select2 filter form-select" name="job_title" required>
+                        <!-- <select class="custom-select select2 filter form-select" name="job_title" required>
                             <option value="">Select Title</option>
                             <option value="Data Scientist">Data Scientist</option>
                             <option value="Software Engineer">Software Engineer</option>
-                        </select>
+                        </select> -->
+                        <input type="text" class="form-control" name="job_title" required>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Area of Expertise *</label>
-                        <select class=" custom-select select2 filter form-select" name="expertise" required>
-                            <option value="">Select Expertise</option>
-                            <option value="Leadership">Leadership</option>
-                            <option value="Technical Skills">Technical Skills</option>
-                        </select>
+                        <input type="text" class="form-control" name="expertise" required>
                     </div>
-
                     <div class="mb-3">
                         <label class="form-label">Bio *</label>
                         <textarea class="form-control" name="bio" rows="4" maxlength="3000" id="BioInputField" required></textarea>
                         <div class="text-end text-muted small"><span id="bioCount">0</span>/3000</div>
                     </div>
+                    <div class="mb-3">
+                        <label class="form-label">IR Number *</label>
+                        <input type="text" class="form-control" name="ir_number" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Years of Experience with FIRS *</label>
+                        <input type="number" class="form-control" name="years_of_experience_firs" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Years of Experience with other relevant organization *</label>
+                        <input type="number" class="form-control" name="years_of_experience_other" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Academic qualification *</label>
+                        <input type="text" class="form-control" name="academic_qualification" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Additional Value Items</label>
+                        <input type="text" class="form-control" name="additional_value_items">
+                    </div>
+
+
 
                     <h6 class="fw-bold mt-4 mb-3">Contact Details</h6>
 

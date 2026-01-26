@@ -20,6 +20,11 @@ return new class extends Migration
             $table->string('job_title');
             $table->string('expertise');
             $table->text('bio');
+            $table->string('ir_number');
+            $table->string('years_of_experience_firs');
+            $table->string('years_of_experience_other');
+            $table->string('academic_qualification');
+            $table->text('additional_value_items')->unique();
             $table->string('email')->unique();
             $table->string('phone')->nullable();
             $table->string('linkedin')->nullable();
