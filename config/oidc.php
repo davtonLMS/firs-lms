@@ -7,15 +7,15 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'client_id' => env('OIDC_CLIENT_ID', 'Byl5vcwgughMnkHvU4UrP8JosB8a'),
-    'client_secret' => env('OIDC_CLIENT_SECRET', 'qfc5RZsn7FR8PvmQlfa5TsTfzlxXu6LhCw50awMwwJIa'),
+    'client_id' => env('OIDC_CLIENT_ID', 'HyC6BosIrNCaxDvNGbGZWcF8kMwa'),
+    'client_secret' => env('OIDC_CLIENT_SECRET', 'FSXKjPj49NkkMBmh94BibOCEufXiaHRvOjlUvaMfzjAa'),
     'redirect_uri' => env('OIDC_REDIRECT_URI', 'https://learning.nrs.gov.ng/davton/oidc/redirect'),
     // 'redirect_uri' => env('OIDC_REDIRECT_URI', env('APP_URL') . '/davton/oidc/redirect'),
 
-    'authorize_url' => env('OIDC_AUTHORIZE_URL', 'https://sso.firs.gov.ng/oauth2/authorize'),
-    'token_url' => env('OIDC_TOKEN_URL', 'https://sso.firs.gov.ng/oauth2/token'),
-    'userinfo_url' => env('OIDC_USERINFO_URL', 'https://sso.firs.gov.ng/oauth2/userinfo'),
-    'logout_url' => env('OIDC_LOGOUT_URL', 'https://sso.firs.gov.ng/oidc/logout'),
+    'authorize_url' => env('OIDC_AUTHORIZE_URL', 'https://sso.nrs.gov.ng/oauth2/authorize'),
+    'token_url' => env('OIDC_TOKEN_URL', 'https://sso.nrs.gov.ng/oauth2/token'),
+    'userinfo_url' => env('OIDC_USERINFO_URL', 'https://sso.nrs.gov.ng/oauth2/userinfo'),
+    'logout_url' => env('OIDC_LOGOUT_URL', 'https://sso.nrs.gov.ng/oidc/logout'),
 
     'scopes' => env('OIDC_SCOPES', 'openid profile email'),
     'session_timeout' => env('OIDC_SESSION_TIMEOUT', 3600), // 1 hour
@@ -25,6 +25,7 @@ return [
     | User Role Mapping
     |--------------------------------------------------------------------------
     */
+
     'role_mapping' => [
         'hr' => 'hr',
         'user' => 'staff',
