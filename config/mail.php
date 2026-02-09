@@ -51,7 +51,7 @@ return [
             'host' => env('MAIL_HOST', 'smtp-mail.outlook.com'),
             'port' => env('MAIL_PORT', 587),
             'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('MAIL_USERNAME','lms'),
+            'username' => env('MAIL_USERNAME','lms@nrs.gov.ng'),
             'password' => env('MAIL_PASSWORD','Learning@12345'),
             'timeout' => null,
             'auth_mode' => null,
@@ -104,8 +104,8 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'lms@firs.gov.ng'),
-        'name' => env('MAIL_FROM_NAME', 'FIRS LMS'),
+        'address' => env('MAIL_FROM_ADDRESS', 'lms@nrs.gov.ng'),
+        'name' => env('MAIL_FROM_NAME', 'NRS LMS'),
     ],
 
     /*
