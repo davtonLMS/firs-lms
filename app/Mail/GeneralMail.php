@@ -75,7 +75,7 @@ class GeneralMail extends Mailable
 
             } else {
                 return $this->view($this->data['template'])
-                    ->from('lms@firs.gov.ng')
+                    ->from('lms@nrs.gov.ng')
                     ->subject($this->data['subject'])
                     ->with([ 'msg' => $this->data['msg']]);
             }
@@ -84,3 +84,10 @@ class GeneralMail extends Mailable
 
     }
 }
+
+// Lms@nrs.gov.ng
+// Password is Learning@12345
+
+// host: smtp-mail.outlook.com
+// port: 587
+// security: tls
