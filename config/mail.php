@@ -51,7 +51,7 @@ return [
             'host' => env('MAIL_HOST', 'smtp-mail.outlook.com'),
             'port' => env('MAIL_PORT', 587),
             'encryption' => env('MAIL_ENCRYPTION', 'tls'),
-            'username' => env('MAIL_USERNAME','lms@nrs.gov.ng'),
+            'username' => env('MAIL_USERNAME','lms'),
             'password' => env('MAIL_PASSWORD','Learning@12345'),
             'timeout' => null,
             'auth_mode' => null,
