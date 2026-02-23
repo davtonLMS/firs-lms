@@ -12,9 +12,9 @@ use App\Models\Gender;
 use App\Models\Group;
 use App\Models\Setting;
 use Illuminate\Http\Request;
-
-
-use Validator;
+use App\Services\NRSSSOService;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Validator;
 
 use App\Models\Card;
 use App\Models\Transaction;
@@ -227,5 +227,133 @@ class DataController extends Controller
         }
 
         return $query->limit(10)->get();
+    }
+
+    /**
+     * Test NRS SSO Service - Fetch user info from NRS database
+     *
+     * @param Request $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function testNRSSSO(Request $request)
+    {
+        try {
+            // Validate request
+            $validator = Validator::make($request->all(), [
+                'email' => 'required|email',
+                'include_line_manager' => 'sometimes|boolean',
+                'include_direct_reports' => 'sometimes|boolean',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Validation failed',
+                    'errors' => $validator->errors(),
+                ], 422);
+            }
+
+            $email = $request->input('email');
+            $includeLineManager = $request->input('include_line_manager', false);
+            $includeDirectReports = $request->input('include_direct_reports', false);
+
+            Log::info('NRS SSO Test API Called', [
+                'email' => $email,
+                'include_line_manager' => $includeLineManager,
+                'include_direct_reports' => $includeDirectReports,
+            ]);
+
+            // Initialize NRS SSO Service
+            $nrsSSOService = new NRSSSOService();
+
+            // Test 1: Test login/authentication
+            Log::info('Testing NRS SSO Login...');
+            $loginResult = $nrsSSOService->login();
+
+            if (!$loginResult['success']) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'NRS SSO Authentication failed',
+                    'error' => $loginResult['error'] ?? 'Unknown error',
+                    'login_result' => $loginResult,
+                ], 500);
+            }
+
+            $accessToken = $loginResult['data']['accessToken'] ?? null;
+
+            if (!$accessToken) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No access token received',
+                    'login_result' => $loginResult,
+                ], 500);
+            }
+
+            // Test 2: Test getUserInfo with access token
+            Log::info('Testing NRS SSO getUserInfo...');
+            $userInfoResult = $nrsSSOService->getUserInfo(
+                $accessToken,
+                $email,
+                $includeLineManager,
+                $includeDirectReports
+            );
+
+            // Test 3: Test autoFetchUserInfo (automatic flow)
+            Log::info('Testing NRS SSO autoFetchUserInfo...');
+            $autoFetchResult = $nrsSSOService->autoFetchUserInfo(
+                $email,
+                $includeLineManager,
+                $includeDirectReports
+            );
+
+            // Return comprehensive test results
+            return response()->json([
+                'success' => true,
+                'message' => 'NRS SSO Test completed',
+                'test_results' => [
+                    'authentication' => [
+                        'success' => $loginResult['success'],
+                        'has_access_token' => !empty($accessToken),
+                        'access_token_preview' => $accessToken ? substr($accessToken, 0, 20) . '...' : null,
+                        'data' => [
+                            'status' => $loginResult['data']['status'] ?? null,
+                            'message' => $loginResult['data']['message'] ?? null,
+                        ],
+                    ],
+                    'getUserInfo_with_token' => [
+                        'success' => $userInfoResult['success'],
+                        'has_data' => !empty($userInfoResult['data']),
+                        'data' => $userInfoResult['data'] ?? null,
+                        'error' => $userInfoResult['error'] ?? null,
+                        'status_code' => $userInfoResult['status_code'] ?? null,
+                    ],
+                    'autoFetchUserInfo' => [
+                        'success' => $autoFetchResult['success'],
+                        'has_data' => !empty($autoFetchResult['data']),
+                        'data' => $autoFetchResult['data'] ?? null,
+                        'error' => $autoFetchResult['error'] ?? null,
+                    ],
+                ],
+                'request_params' => [
+                    'email' => $email,
+                    'include_line_manager' => $includeLineManager,
+                    'include_direct_reports' => $includeDirectReports,
+                ],
+            ], 200);
+
+        } catch (\Exception $e) {
+            Log::error('NRS SSO Test API Exception', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+            ]);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Test failed with exception',
+                'error' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+            ], 500);
+        }
     }
 }
