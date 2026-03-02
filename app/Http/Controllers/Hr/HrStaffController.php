@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\Hr;
 
-use App\Exceptions\PageException; 
+use App\Exceptions\PageException;
 use App\Http\Controllers\Controller;
 
 use App\Import\ExcelImport;
@@ -117,7 +117,7 @@ class HrStaffController extends Controller
 
             $staffs = User::with(['status'])->where('company_id', $company->id)
                 ->where('role_id', $staff_role_id)
-                ->select('firstname', 'lastname', 'staffid', 'subsidiary_id', 'email', 'id', 'department_id', 'created_at', 'division_id', 'stafflevel', 'job_title', 'gender_id', 'phone', "status_id")
+                ->select('firstname', 'lastname', 'staffid', 'subsidiary_id', 'email', 'id', 'department_id', 'created_at', 'division_id', 'stafflevel', 'job_title', 'gender_id', 'phone', "status_id", "image")
                 ->orderBy('id', 'desc');
 
             // $staffs->load(['subsidiary', 'gender', 'division']);
@@ -144,7 +144,7 @@ class HrStaffController extends Controller
                 $staffs->whereRaw("MATCH (`firstname`,`lastname`,`email`,`staffid`) AGAINST ('" . $searchTerm . "')");
             }
 
-            $this->data['staffs'] = $staffs->paginate(30); 
+            $this->data['staffs'] = $staffs->paginate(500);
 
 
             // dd($staffs->paginate(1));

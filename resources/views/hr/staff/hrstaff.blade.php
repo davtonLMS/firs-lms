@@ -115,7 +115,7 @@
                                                 <th class="text-dark text-center">#</th>
                                                 <th class="text-dark">Full Name</th>
                                                 <th class="text-dark">Email</th>
-                                                <th class="text-dark select-filter">Gender</th>
+                                                <th class="text-dark select-filter">Staff ID</th>
                                                 <th class="text-dark select-filter">Job Title</th>
                                                 <th class="text-dark select-filter">Office</th>
                                                 <th class="text-dark select-filter">Status</th>
@@ -130,13 +130,16 @@
                                                     <input type="checkbox" id="select-tick">
                                                 </td>
                                                 <td class="text-dark">{{ $i }}</td>
-                                                <td class="text-dark" data-fullname="{{ $sta->firstname.' '.$sta->lastname }}">{{ $sta->firstname.' '.$sta->lastname }} {{ $sta->staffid }}</td>
+                                                <td class="text-dark" data-fullname="{{ $sta->firstname.' '.$sta->lastname }}">{{ $sta->firstname.' '.$sta->lastname }}</td>
                                                 <td class="text-dark">{{ $sta->email }}</td>
                                                 <td class="text-dark ">
+                                                     {{ $sta->staffid }}
+                                                </td>
+                                                <!-- <td class="text-dark ">
                                                     @if(is_object($sta->gender))
                                                     {{ $sta->gender->name }}
                                                     @endif
-                                                </td>
+                                                </td> -->
                                                 <td class="text-dark ">
                                                     @if(is_object($sta->subsidiary))
                                                     {{ $sta->subsidiary->name }}
@@ -151,37 +154,39 @@
                                                     @if(is_object($sta->status))
                                                     {{ $sta->status->name }}
                                                     @endif
+
                                                 </td>
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($sta->created_at)) }}</td>
                                                 <td class="text-dark" style="min-width: 100px">
                                                     {{-- <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>--}}
 
 
-                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                                    <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton-{{ $sta->id }}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                         Options <i class="fa fa-caret-down"></i>
                                                     </a>
 
 
-                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                                                        <a class="dropdown-item font-12 editSingleStaff"
-
+                                                    <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-{{ $sta->id }}">
+                                                        <a class="dropdown-item font-12 viewSingleStaff" href="#" data-toggle="modal" data-target="#view-single-staff"
                                                             data-fname="{{ $sta->firstname }}"
                                                             data-lname="{{ $sta->lastname }}"
                                                             data-email="{{ $sta->email }}"
                                                             data-staff_id="{{ $sta->staffid }}"
                                                             data-staff_level="{{ $sta->stafflevel }}"
-                                                            data-department_id="{{ $sta->department_id }}"
-                                                            data-division_id="{{ $sta->division_id }}"
                                                             data-job_title="{{ $sta->job_title }}"
-                                                            data-gender_id="{{ $sta->gender_id }}"
                                                             data-phone="{{ $sta->phone }}"
-                                                            data-id="{{ $sta->id }}">Edit Detail</a>
+                                                            data-department_name="{{ is_object($sta->department) ? $sta->department->name : '' }}"
+                                                            data-subsidiary_name="{{ is_object($sta->subsidiary) ? $sta->subsidiary->name : '' }}"
+                                                            data-division_name="{{ is_object($sta->division) ? $sta->division->name : '' }}"
+                                                            data-gender_name="{{ is_object($sta->gender) ? $sta->gender->name : '' }}"
+                                                            data-status_name="{{ is_object($sta->status) ? $sta->status->name : '' }}"
+                                                            data-created_at="{{ date('Y-m-d', strtotime($sta->created_at)) }}"
+                                                            data-image="{{ $sta->image ? asset($sta->image) : '' }}">View Detail</a>
 
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/report/'.$sta->id) }}">View report</a>
                                                         <a class="dropdown-item font-12" href="{{ url('hr/staff/course/'.$sta->id) }}">View Courses</a>
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_staff_to_group" data-id="{{ $sta->id }}">Assign Staff to Group</a>
                                                         <a class="dropdown-item font-12 get_id" href="#" data-toggle="modal" data-target="#assign_course_to_staff" data-id="{{ $sta->id }}">Assign Course</a>
-                                                        <a class="dropdown-item font-12 d-lg-none" href="#" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>
 
                                                         @if(is_object($sta->status))
                                                         @if($sta->status->slug == 'inactive')
@@ -592,106 +597,77 @@
 <!-- single staff upload Modal End -->
 
 <!-- Edit single staff Modal -->
-<div class="modal fade" id="edit-single-staff" tabindex="-1" role="dialog" aria-labelledby="editSingleStaff" aria-hidden="true">
+<div class="modal fade" id="view-single-staff" tabindex="-1" role="dialog" aria-labelledby="viewSingleStaff" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Edit Staff Detail</h6>
+                <h6 class="modal-title text-center mx-auto">View Staff Detail</h6>
                 <button class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
                         <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
                     </span> </button>
             </div>
             <div class="modal-body">
-                <form action="{{ url('hr/staff/edit') }}" method="post">
-                    @csrf
-                    <div class="form-row">
-                        <div class="form-group col-lg-4">
-                            <input type="hidden" id="ess_id" name="user_id">
-                            <label for="ess_fname" class="font-12">First name</label>
-                            <input type="text" id="ess_fname" name="firstname" class="form-control " placeholder="First Name">
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <label for="esslname" class="font-12">Last name</label>
-                            <input type="text" id="ess_lname" name="lastname" class="form-control " placeholder="Last Name">
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <label for="ess_email" class="font-12">Email</label>
-                            <input type="text" id="ess_email" name="email" class="form-control" placeholder="Email">
-                        </div>
+                <div class="text-center mb-4">
+                    <div id="view-staff-avatar-wrap" class="d-inline-block position-relative" style="width: 80px; height: 80px;">
+                        <img id="view-staff-avatar-img" src="" alt="" class="rounded-circle position-absolute" style="width: 80px; height: 80px; object-fit: cover; top: 0; left: 0; display: none;">
+                        <div id="view-staff-avatar-initials" class="rounded-circle d-flex align-items-center justify-content-center text-white font-weight-bold font-18 position-absolute" style="width: 80px; height: 80px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%); top: 0; left: 0; display: none;"></div>
                     </div>
-
-                    <div class="form-row">
-                        <div class="form-group col-lg-4">
-                            <input type="text" id="ess_sid" name="staff_id" class="form-control " placeholder="Staff ID">
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <label for="staff_id" class="font-12">Staff Phone Number</label>
-                            <input type="text" id="ess_phone" name="staff_phone" class="form-control " placeholder="Staff Tel No.">
-                        </div>
-                        <div class="form-group col-lg-4">
-                            <label for="ess_did" class="font-12">Staff Department</label>
-
-                            <select name="department_id" type="text" id="ess_did" class="custom-select">
-                                <option>Staff Department</option>
-                                @foreach($department as $dep)
-                                <option value="{{ $dep->id }}">{{ $dep->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                </div>
+                <div class="view-staff-details">
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">First name</div>
+                        <div class="col-7 font-14" id="view_ess_fname">—</div>
                     </div>
-                    <!-- <div class="form-group col-lg-4">
-                            <input type="text" id="ess_phone" name="staff_phone" class="form-control " placeholder="Staff Tel No.">
-                        </div> -->
-                    <div class="form-row">
-
-                        <div class="form-group col-lg-4">
-                            <select name="department_id" type="text" id="ess_did" class="custom-select">
-                                <option>Staff Department</option>
-                                @foreach($department as $dep)
-                                <option value="{{ $dep->id }}">{{ $dep->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Last name</div>
+                        <div class="col-7 font-14" id="view_ess_lname">—</div>
                     </div>
-                    <div class="form-row">
-                        <div class="form-group col-lg-6">
-                            <label for="ess_stafflevel" class="font-12">Staff Level</label>
-
-                            <input type="text" id="ess_stafflevel" name="staff_level" class="form-control" placeholder="Staff Level/Grade e.g. Supervisor, Analyst e.t.c">
-                        </div>
-
-                        <div class="form-group col-lg-6">
-                            <label for="ess_gid" class="font-12">Gender</label>
-                            <select type="text" name="gender_id" id="ess_gid" class="custom-select" required>
-                                <option>Select Gender</option>
-                                @foreach($gender as $gen)
-                                <option value="{{ $gen->id }}">{{ $gen->name }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group col-lg-6">
-                                <input type="text" name="job_title" class="form-control rounded-0" placeholder="Job Title " id="ess_jtitle">
-                            </div>
-                            <div class="form-group col-lg-6">
-                                <select type="text" class="custom-select dim" name="division_id" id="ess_dvid">
-                                    <option>Group</option>
-                                    @foreach($groups as $dep)
-                                    <option value="{{ $dep->id }}">{{ $dep->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Email</div>
+                        <div class="col-7 font-14" id="view_ess_email">—</div>
                     </div>
-                    <!-- <div class="row mt-5"> -->
-                    <div class="col-lg-4 ml-auto mx-0" id="submit">
-                        <button type="submit" class="btn btn-success font-14 btn-block ml-auto">Save</button>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Staff ID</div>
+                        <div class="col-7 font-14" id="view_ess_sid">—</div>
                     </div>
-                    <!-- </div> -->
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Phone</div>
+                        <div class="col-7 font-14" id="view_ess_phone">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Department</div>
+                        <div class="col-7 font-14" id="view_ess_department">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Office</div>
+                        <div class="col-7 font-14" id="view_ess_subsidiary">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Staff Level</div>
+                        <div class="col-7 font-14" id="view_ess_stafflevel">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Gender</div>
+                        <div class="col-7 font-14" id="view_ess_gender">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Job Title</div>
+                        <div class="col-7 font-14" id="view_ess_jtitle">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Group</div>
+                        <div class="col-7 font-14" id="view_ess_division">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Status</div>
+                        <div class="col-7 font-14" id="view_ess_status">—</div>
+                    </div>
+                    <div class="form-row mb-2">
+                        <div class="col-5 font-14 text-muted">Registered On</div>
+                        <div class="col-7 font-14" id="view_ess_created_at">—</div>
+                    </div>
+                </div>
             </div>
-
-            </form>
         </div>
     </div>
 </div>
@@ -704,7 +680,7 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6> 
+                <h6 class="modal-title text-center mx-auto">Assign Course to Staff</h6>
                 <button type="button" class="close pr-3 ml-0" data-dismiss="modal" aria-label="Close"> <span aria-hidden="true">
                         <img src="{{ asset('admin/img/modal_cancel.svg') }}" alt="close modal" />
                     </span> </button>

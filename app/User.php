@@ -3,6 +3,7 @@
 namespace App;
 
 use App\Models\Group_staff;
+use App\Models\User_direct_report;
 use App\Notifications\CustomResetPasswordNotification;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -100,5 +101,45 @@ class User extends Authenticatable
 
     public function group(){
         return $this->hasOne(Group_staff::class, 'user_id', 'id');
+    }
+
+    /**
+     * Pivot records for NRS direct reports (manager -> staff).
+     */
+    public function directReportLinks()
+    {
+        return $this->hasMany(User_direct_report::class, 'user_id');
+    }
+
+    /**
+     * Users who report directly to this user (from NRS).
+     */
+    public function directReports()
+    {
+        return $this->hasManyThrough(
+            User::class,
+            User_direct_report::class,
+            'user_id',
+            'id',
+            'id',
+            'direct_report_user_id'
+        );
+    }
+
+    /**
+     * The direct report link where this user is the reportee (who they report to).
+     */
+    public function reportsToLink()
+    {
+        return $this->hasOne(User_direct_report::class, 'direct_report_user_id');
+    }
+
+    /**
+     * Manager user (who this user reports to), if any.
+     */
+    public function getManagerUserAttribute()
+    {
+        $link = $this->reportsToLink;
+        return $link ? $link->user : null;
     }
 }

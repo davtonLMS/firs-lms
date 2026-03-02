@@ -4,34 +4,32 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\Company;
-use App\Models\Department;
-use App\Models\Division;
-use App\Models\Subsidiary;
 use Illuminate\Http\Request;
 use App\Models\Role;
+use App\Services\NRSUserSyncService;
 use App\Services\OIDCService;
 use App\Services\NRSSSOService;
 use App\User;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 
 class OIDCAuthController extends Controller
 {
     protected $oidcService;
     protected $nrsSSOService;
+    protected $nrsUserSyncService;
 
-    public function __construct(OIDCService $oidcService, NRSSSOService $nrsSSOService)
+    public function __construct(OIDCService $oidcService, NRSSSOService $nrsSSOService, NRSUserSyncService $nrsUserSyncService)
     {
         $this->oidcService = $oidcService;
         $this->nrsSSOService = $nrsSSOService;
+        $this->nrsUserSyncService = $nrsUserSyncService;
     }
 
     public function showLogin()
     {
-        if (Auth::check()) {
-            return $this->redirectToDashboard(Auth::user());
+        if (auth()->check()) {
+            return $this->redirectToDashboard(auth()->user());
         }
 
         $authData = $this->oidcService->getAuthorizationUrl();
@@ -73,7 +71,7 @@ class OIDCAuthController extends Controller
                     ->withErrors(['oidc' => 'Invalid callback parameters']);
             }
 
-            // // Validate state for CSRF protection 
+            // // Validate state for CSRF protection
             // if (!$this->oidcService->validateState($request->get('state'))) {
             //     Log::error('OIDC State Validation Failed', [
             //         'received_state' => $request->get('state'),
@@ -124,7 +122,7 @@ class OIDCAuthController extends Controller
             $this->storeOIDCSession($tokenData);
 
             // Log the user in
-            Auth::login($user);
+            auth()->login($user);
 
             Log::info('OIDC Login Success', [
                 'user_id' => $user->id,
@@ -151,7 +149,7 @@ class OIDCAuthController extends Controller
 
     public function logout(Request $request)
     {
-        $user = Auth::user();
+        $user = auth()->user();
 
         Log::info('OIDC Logout', [
             'user_id' => $user->id ?? null,
@@ -159,7 +157,7 @@ class OIDCAuthController extends Controller
         ]);
 
         // Clear Laravel session
-        Auth::logout();
+        auth()->logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
@@ -294,138 +292,7 @@ class OIDCAuthController extends Controller
     protected function updateUserFromNRS(User $user): void
     {
         try {
-            Log::info('Updating user from NRS', [
-                'user_id' => $user->id,
-                'email' => $user->email,
-            ]);
-
-            // Fetch user info from NRS SSO - include line manager and direct reports
-            $nrsResult = $this->nrsSSOService->autoFetchUserInfo($user->email, true, true);
-
-            if (!$nrsResult['success']) {
-                Log::warning('Failed to fetch user info from NRS', [
-                    'user_id' => $user->id,
-                    'email' => $user->email,
-                    'error' => $nrsResult['error'] ?? 'Unknown error',
-                ]);
-                return;
-            }
-
-            $nrsData = $nrsResult['data'] ?? [];
-
-            if (empty($nrsData)) {
-                Log::warning('Empty NRS data received', [
-                    'user_id' => $user->id,
-                    'email' => $user->email,
-                ]);
-                return;
-            }
-
-            Log::info('NRS Data Received', [
-                'nrs_data' => $nrsData,
-            ]);
-
-            // Prepare update data
-            $updateData = [];
-
-            // Update basic user information - NRS API uses givenName and surname
-            if (isset($nrsData['givenName'])) {
-                $updateData['firstname'] = $nrsData['givenName'];
-            }
-
-            if (isset($nrsData['surname'])) {
-                $updateData['lastname'] = $nrsData['surname'];
-            }
-
-            // Update phone - NRS API uses 'mobile'
-            if (isset($nrsData['mobile']) && !empty($nrsData['mobile'])) {
-                $updateData['phone'] = $nrsData['mobile'];
-            }
-
-            // Update staff ID - NRS API uses 'employeeId'
-            if (isset($nrsData['employeeId']) && !empty($nrsData['employeeId'])) {
-                $updateData['staffid'] = $nrsData['employeeId'];
-            }
-
-            // Update staff level/rank - NRS API uses 'title'
-            if (isset($nrsData['title']) && !empty($nrsData['title'])) {
-                $updateData['stafflevel'] = $nrsData['title'];
-            }
-
-            // Update department - NRS API uses 'department'
-            if (isset($nrsData['department']) && !empty($nrsData['department']) && $user->company_id) {
-                $departmentName = $nrsData['department'];
-                $departmentSlug = Str::slug($departmentName);
-                $department = Department::where('slug', $departmentSlug)
-                    ->where('company_id', $user->company_id)
-                    ->first();
-
-                if (!$department) {
-                    $department = new Department();
-                    $department->company_id = $user->company_id;
-                    $department->name = $departmentName;
-                    $department->slug = $departmentSlug;
-                    $department->save();
-                }
-
-                $updateData['department_id'] = $department->id;
-            }
-
-            // Note: NRS API response doesn't include division or subsidiary in the sample
-            // Keeping these for future use if needed
-            if (isset($nrsData['division']) && !empty($nrsData['division']) && $user->company_id) {
-                $divisionName = $nrsData['division'];
-                $divisionSlug = Str::slug($divisionName);
-                $division = Division::where('slug', $divisionSlug)
-                    ->where('company_id', $user->company_id)
-                    ->first();
-
-                if (!$division) {
-                    $division = new Division();
-                    $division->company_id = $user->company_id;
-                    $division->name = $divisionName;
-                    $division->slug = $divisionSlug;
-                    $division->save();
-                }
-
-                $updateData['division_id'] = $division->id;
-            }
-
-            if (isset($nrsData['subsidiary']) && !empty($nrsData['subsidiary']) && $user->company_id) {
-                $subsidiaryName = $nrsData['subsidiary'];
-                $subsidiarySlug = Str::slug($subsidiaryName);
-                $subsidiary = Subsidiary::where('slug', $subsidiarySlug)
-                    ->where('company_id', $user->company_id)
-                    ->first();
-
-                if (!$subsidiary) {
-                    $subsidiary = new Subsidiary();
-                    $subsidiary->company_id = $user->company_id;
-                    $subsidiary->name = $subsidiaryName;
-                    $subsidiary->slug = $subsidiarySlug;
-                    $subsidiary->save();
-                }
-
-                $updateData['subsidiary_id'] = $subsidiary->id;
-            }
-
-
-
-            // Update user if we have data to update
-            if (!empty($updateData)) {
-                $user->update($updateData);
-
-                Log::info('User updated from NRS successfully', [
-                    'user_id' => $user->id,
-                    'email' => $user->email,
-                    'updated_fields' => array_keys($updateData),
-                ]);
-            } else {
-                Log::info('No user data to update from NRS', [
-                    'user_id' => $user->id,
-                    'email' => $user->email,
-                ]);
-            }
+            $this->nrsUserSyncService->syncUserFromNRS($user);
         } catch (\Exception $e) {
             Log::error('Error updating user from NRS', [
                 'user_id' => $user->id,
@@ -433,7 +300,7 @@ class OIDCAuthController extends Controller
                 'message' => $e->getMessage(),
                 'trace' => $e->getTraceAsString(),
             ]);
-            // Don't throw exception - allow login to continue even if NRS update fails
+            // Don't throw - allow login to continue even if NRS update fails
         }
     }
 

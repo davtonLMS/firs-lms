@@ -7,7 +7,7 @@
     <meta name="description" content="DavtonLearn">
     <meta name="author" content="">
     <title>{{ $title ?? 'FIRS LMS' }}</title>
-    <link rel="shortcut icon" href="{{ asset('hr/img/firfavicon.png') }}"> 
+    <link rel="shortcut icon" href="{{ asset('hr/img/firfavicon.png') }}">
 
     <!-- Bootstrap CSS CDN -->
     <link rel="stylesheet" href="{{ asset('hr/css/bootstrap.min.css') }}">
@@ -280,7 +280,7 @@ $value = Cache::get('your_cache_key');
                     fileChosen.textContent = this.files[0].name
                 })
         }
-            
+
     </script>
 
 
@@ -442,10 +442,10 @@ $value = Cache::get('your_cache_key');
                     //         console.error(err);
                     //     });
                     preview.innerHTML = `
-                            <embed 
-                                src="${fileUrl}#toolbar=0" 
-                                type="application/pdf" 
-                                height="100%" 
+                            <embed
+                                src="${fileUrl}#toolbar=0"
+                                type="application/pdf"
+                                height="100%"
                                 style="width: 100%; background: url(https://thumbs.gfycat.com/DearWellinformedDalmatian-size_restricted.gif) center center no-repeat;">
                         `;
 
@@ -469,7 +469,7 @@ $value = Cache::get('your_cache_key');
 
             });
 
-            // Edit library button 
+            // Edit library button
             $('.EditLibraryResource').click(function() {
 
                 $('#edittitle').val('');
@@ -502,7 +502,7 @@ $value = Cache::get('your_cache_key');
             const editheaderUpload = document.getElementById('editheader-upload');
 
             const editheaderChosen = document.getElementById('editheader-chosen');
-            //changging files 
+            //changging files
             // Handle file selection for edit - show filename
             // document.getElementById('editheader-upload').addEventListener('change', function() {
             //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
@@ -519,7 +519,7 @@ $value = Cache::get('your_cache_key');
 
             // document.getElementById('editresource-upload').addEventListener('change', function() {
             //     console.log("Her heheheh");
-            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen'; 
+            //     const fileName = this.files[0] ? this.files[0].name : 'No file chosen';
             //     document.getElementById('editresource-chosen').textContent = fileName;
 
             // });
@@ -768,7 +768,7 @@ $value = Cache::get('your_cache_key');
                                         <td class="">${staff.users.firstname}</td>
                                         <td class="">${staff.users.lastname}</td>
                                         <td class="">${staff.users.email}</td>
-                                  
+
                                   <td class="">
                                             <a href="#" class="dropdown-togge btn btn-outline--green py-1 font-11 py-1 px-2 bg-transparent" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                                 Options <i class="fa fa-caret-down"></i>
@@ -984,26 +984,26 @@ $value = Cache::get('your_cache_key');
                             <div class="row">
                                 <div class="form-group col-lg-4">
                                     <div class="input-group mb-3 col-sm-12 px-0">
-                                        <input 
-                                            name="speaker[${x}]" 
-                                            type="text" 
-                                            placeholder="Enter Speaker's Name" 
+                                        <input
+                                            name="speaker[${x}]"
+                                            type="text"
+                                            placeholder="Enter Speaker's Name"
                                             class="form-control w-100 mb-3"
                                         >
                                     </div>
                                 </div>
                                 <div class="form-group col-lg-6">
-                                    <textarea 
-                                        name="speaker_bio[${x}]" 
-                                        placeholder="Enter Speaker's Bio" 
-                                        class="form-control" 
+                                    <textarea
+                                        name="speaker_bio[${x}]"
+                                        placeholder="Enter Speaker's Bio"
+                                        class="form-control"
                                         rows="3"
                                     ></textarea>
                                 </div>
                                 <div class="form-group col-lg-2">
-                                    <button 
-                                        type="button" 
-                                        class="btn btn-success btn-block remove_field_spk" 
+                                    <button
+                                        type="button"
+                                        class="btn btn-success btn-block remove_field_spk"
                                         id="webinar-speakeradd"
                                     >
                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1052,7 +1052,7 @@ $value = Cache::get('your_cache_key');
                 }
             });
 
-          
+
             $('#photoInput').change(function() {
                 const file = this.files[0];
                 if (file) {
@@ -1204,7 +1204,7 @@ $value = Cache::get('your_cache_key');
 
 
         $(document).ready(function() {
-            // fetch user 
+            // fetch user
             $(".select-search-staff-user").select2({
                 placeholder: 'Search users...',
                 minimumInputLength: 1,
@@ -1311,7 +1311,7 @@ $value = Cache::get('your_cache_key');
                             });
 
                         column.data().unique().sort().each(function(d, j) {
-                            // select.append( '<option>'+d+'</option>' ) 
+                            // select.append( '<option>'+d+'</option>' )
                         });
                     });
                 },
@@ -1477,30 +1477,45 @@ $value = Cache::get('your_cache_key');
     <script>
         $(document).ready(function() {
 
-            $('.editSingleStaff').click(function() {
-                var firstname = $(this).attr("data-fname");
-                var lastname = $(this).attr("data-lname");
-                var email = $(this).attr("data-email");
-                var phone = $(this).attr("data-phone");
-                var staff_id = $(this).attr("data-staff_id");
-                var staff_level = $(this).attr("data-staff_level");
-                var department_id = $(this).attr("data-department_id");
-                var gender_id = $(this).attr("data-gender_id");
-                var id = $(this).attr("data-id");
+            $(document).on('click', '.viewSingleStaff', function(e) {
+                e.preventDefault();
+                var $el = $(this);
+                var firstname = $el.attr("data-fname") || '';
+                var lastname = $el.attr("data-lname") || '';
+                var image = ($el.attr("data-image") || '').toString().trim();
 
-                console.log("firstname", firstname);
+                $('#view_ess_fname').text(firstname || '—');
+                $('#view_ess_lname').text(lastname || '—');
+                $('#view_ess_email').text($el.attr("data-email") || '—');
+                $('#view_ess_sid').text($el.attr("data-staff_id") || '—');
+                $('#view_ess_phone').text($el.attr("data-phone") || '—');
+                $('#view_ess_department').text($el.attr("data-department_name") || '—');
+                $('#view_ess_subsidiary').text($el.attr("data-subsidiary_name") || '—');
+                $('#view_ess_stafflevel').text($el.attr("data-staff_level") || '—');
+                $('#view_ess_gender').text($el.attr("data-gender_name") || '—');
+                $('#view_ess_jtitle').text($el.attr("data-job_title") || '—');
+                $('#view_ess_division').text($el.attr("data-division_name") || '—');
+                $('#view_ess_status').text($el.attr("data-status_name") || '—');
+                $('#view_ess_created_at').text($el.attr("data-created_at") || '—');
 
-                $('#ess_fname').val(firstname);
-                $('#ess_lname').val(lastname);
-                $('#ess_email').val(email);
-                $('#ess_phone').val(phone);
-                $('#ess_sid').val(staff_id);
-                $('#ess_stafflevel').val(staff_level);
-                $('#ess_did').val(department_id);
-                $('#ess_gid').val(gender_id);
-                $('#ess_id').val(id);
+                var $img = $('#view-staff-avatar-img');
+                var $initials = $('#view-staff-avatar-initials');
+                var hasImage = image && image.length > 0;
 
-                $('#edit-single-staff').modal('show');
+
+                if (hasImage) {
+                    $img.attr('src', image).attr('alt', firstname + ' ' + lastname);
+                    $img.css({ display: 'block', zIndex: 2 });
+                    $initials.css({ display: 'none', zIndex: 1 });
+                } else {
+                    $img.attr('src', '');
+                    $img.css({ display: 'none', zIndex: 1 });
+                    $initials.css({ display: 'flex', zIndex: 2 });
+                    var initials = ((firstname.charAt(0) || '') + (lastname.charAt(0) || '')).toUpperCase() || '?';
+                    $initials.text(initials);
+                }
+
+                $('#view-single-staff').modal('show');
             });
 
 
@@ -2264,26 +2279,26 @@ $value = Cache::get('your_cache_key');
                                 <div class="row">
                                     <div class="form-group col-lg-4">
                                         <div class="input-group mb-3 col-sm-12 px-0">
-                                            <input 
-                                                name="speaker[${key}]" 
-                                                type="text" 
-                                                value="${name}" 
-                                                placeholder="Enter Speaker's Name" 
+                                            <input
+                                                name="speaker[${key}]"
+                                                type="text"
+                                                value="${name}"
+                                                placeholder="Enter Speaker's Name"
                                                 class="form-control w-100 mb-3"
                                             >
                                         </div>
                                     </div>
                                     <div class="form-group col-lg-6">
-                                        <textarea 
-                                            name="speaker_bio[${key}]" 
-                                            placeholder="Enter Speaker's Bio" 
-                                            class="form-control" 
+                                        <textarea
+                                            name="speaker_bio[${key}]"
+                                            placeholder="Enter Speaker's Bio"
+                                            class="form-control"
                                             rows="3"
                                         >${bio}</textarea>
                                     </div>
                                     <div class="form-group col-lg-2">
-                                        <button 
-                                            type="button" 
+                                        <button
+                                            type="button"
                                             class="btn btn-success btn-block remove_field_spk_edit"
                                         >
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
@@ -2315,26 +2330,26 @@ $value = Cache::get('your_cache_key');
                                     <div class="row">
                                         <div class="form-group col-lg-4">
                                             <div class="input-group mb-3 col-sm-12 px-0">
-                                                <input 
-                                                    name="speaker[${x}]" 
-                                                    type="text" 
-                                                    placeholder="Enter Speaker's Name" 
+                                                <input
+                                                    name="speaker[${x}]"
+                                                    type="text"
+                                                    placeholder="Enter Speaker's Name"
                                                     class="form-control w-100 mb-3"
                                                 >
                                             </div>
                                         </div>
                                         <div class="form-group col-lg-6">
-                                            <textarea 
-                                                name="speaker_bio[${x}]" 
-                                                placeholder="Enter Speaker's Bio" 
-                                                class="form-control" 
+                                            <textarea
+                                                name="speaker_bio[${x}]"
+                                                placeholder="Enter Speaker's Bio"
+                                                class="form-control"
                                                 rows="3"
                                             ></textarea>
                                         </div>
                                         <div class="form-group col-lg-2">
-                                            <button 
-                                                type="button" 
-                                                class="btn btn-success btn-block remove_field_spk_edit" 
+                                            <button
+                                                type="button"
+                                                class="btn btn-success btn-block remove_field_spk_edit"
                                                 id="webinar-speakeradd"
                                             >
                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

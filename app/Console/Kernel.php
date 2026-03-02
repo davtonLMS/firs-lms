@@ -32,6 +32,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('command:courseStartDateReminder')->daily();
         $schedule->command('command:setCourseUserStatus')->hourly();
         $schedule->command('command:setCourseUserStatus')->daily();
+        // Sync all users from NRS in background (dispatches chunked jobs; run queue workers to process)
+        $schedule->command('nrs:sync-users')->monthly();
         // $schedule->command('command:groupstaff:remove')->daily();
         // $schedule->command('courses:check-expired')->daily();
     }

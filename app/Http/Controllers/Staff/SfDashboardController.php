@@ -154,7 +154,8 @@ class SfDashboardController extends Controller
     {
         try {
 
-            $this->data['user'] = $user = User::find(Auth::id());
+            $this->data['user'] = $user = User::with(['directReports', 'reportsToLink.user', 'gender'])
+                ->find(Auth::id());
             $this->data['pagename'] = 'setting';
 
             $this->data['subscription'] = $request->subscription;
@@ -179,34 +180,19 @@ class SfDashboardController extends Controller
             }
 
 
-            if(isset($_POST) && !empty($_POST)){
-
-
-                $user->firstname = $request->input('firstname');
-                $user->lastname = $request->input('lastname');
-                $user->email = $request->input('email');
-                $user->phone = $request->input('phone');
-                $user->gender_id = $request->input('gender_id');
-
-
-
-                if ($request->hasFile('image')) {
-                    if ($request->file('image')->isValid()) {
-                        $path = $request->file('image')->store('');
-                        $user->image = 'images/'.$path;
-                    }
+            if ($request->isMethod('post') && $request->hasFile('image')) {
+                if ($request->file('image')->isValid()) {
+                    $path = $request->file('image')->store('');
+                    $user->image = 'images/' . $path;
+                    $user->save();
+                    return redirect('sf/profile')->with('success', 'Photo updated successfully!');
                 }
-
-                $user->save();
-
-                if($user){
-                    return redirect('sf/profile')->with('success','Profile updated successfully!');
-                }
-
             }
 
 
-            $this->data['assigned_course'] = Course_user::where('user_id',$user->id)->count();
+            $this->data['assigned_course'] = Course_user::where('user_id', $user->id)->count();
+            $this->data['direct_reports'] = $user->directReports;
+            $this->data['manager_user'] = $user->manager_user;
 
             return view('staff.dashboard.staff_profile')->with($this->data);
         } catch (\Exception $e){

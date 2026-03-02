@@ -38,6 +38,6 @@ Route::get("company/{id}/subsidiaries", [DataController::class, "getSubsidiaryBy
 Route::get("company/{id}/divisions", [DataController::class, "getDivisionByCompany"]);
 
 // NRS SSO Test Endpoint
-// Route::post("test/nrs-sso", [DataController::class, "testNRSSSO"]);
+Route::post("test/nrs-sso", [DataController::class, "testNRSSSO"]);
 // Route::get("test/nrs-sso", [DataController::class, "testNRSSSO"]);
 
