@@ -369,7 +369,7 @@
                     </div>
                     <h3 class="text-start mb-4">Welcome Back! </h3>
                     <p class="text-start mb-4">Let's learn something new today</p>
-                    <form action="{{ route('login') }}" method="post">
+                    <!-- <form action="{{ route('login') }}" method="post">
                         @csrf
                         <div class="form-group">
                             <label for="email">Email</label>
@@ -388,7 +388,7 @@
                             <a href="#" class="float-right forgetpass" id="forgot-pwd">Forgot Password?</a>
                         </div>
                         <button type="submit" class="btn btn-block">Login</button>
-                    </form>
+                    </form> -->
 
                     <a href="{{ $auth_url }}" class="btn btn-block">
                         Login with SSO
