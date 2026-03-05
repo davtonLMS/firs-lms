@@ -129,7 +129,7 @@ $value = Cache::get('your_cache_key');
                 <div class="collapse navbar-collapse p-3" id="navbarNav">
                     <ul class="nav navbar-nav ml-auto">
 
-                        <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
+                        <!-- <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
                             <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown"
                                 aria-haspopup="true" aria-expanded="false">
                                 {{ Auth::user()->firstname . ' ' . Auth::user()->lastname }}
@@ -138,6 +138,59 @@ $value = Cache::get('your_cache_key');
                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
                                 <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
                                 <a class="dropdown-item font-12" href="{{ url('hr/setting') }}">Setting</a>
+                            </div>
+                        </li> -->
+                        @php
+                            $navUser = Auth::user();
+                            $navHasImage = $navUser->image && is_file(public_path($navUser->image));
+                            $navAvatarUrl = $navHasImage ? asset($navUser->image) : null;
+                            $navDisplayName = trim($navUser->firstname . ' ' . $navUser->lastname) ?: ($navUser->email ?? 'User');
+                            $navInitials = '';
+                            if (trim($navUser->firstname ?? '') && trim($navUser->lastname ?? '')) {
+                                $navInitials = strtoupper(mb_substr($navUser->firstname, 0, 1) . mb_substr($navUser->lastname, 0, 1));
+                            } elseif (!empty($navUser->email)) {
+                                $navInitials = strtoupper(mb_substr($navUser->email, 0, 2));
+                            } else {
+                                $navInitials = '?';
+                            }
+                        @endphp
+                        <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
+                            <a class="nav-link text-white dropdown-toggle d-flex align-items-center py-2" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="staff-nav-avatar rounded-circle d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0">
+                                    @if($navAvatarUrl)
+                                        <img src="{{ $navAvatarUrl }}" alt="" class="rounded-circle " style="object-fit: cover; position: absolute; width: 36px; height: 36px;" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none'); this.nextElementSibling.classList.add('d-flex');">
+                                        <span class="text-white font-weight-bold d-none align-items-center justify-content-center w-100 h-100" style="font-size: 0.85rem;">{{ $navInitials }}</span>
+                                    @else
+                                        <span class="text-white font-weight-bold" style="font-size: 0.85rem;">{{ $navInitials }}</span>
+                                    @endif
+                                </span>
+                                <span class="ml-2 d-none d-md-inline">{{ $navDisplayName }}</span>
+                            </a>
+
+                            <div class="dropdown-menu dropdown-menu-right shadow border-0" aria-labelledby="userMenu" style="min-width: 240px;">
+                                <div class="dropdown-header py-3 border-bottom bg-light">
+                                    <div class="d-flex align-items-center">
+                                        <span class="staff-dropdown-avatar rounded-circle d-flex align-items-center justify-content-center overflow-hidden mr-3 position-relative">
+                                            @if($navAvatarUrl)
+                                                <img src="{{ $navAvatarUrl }}" alt="" class="rounded-circle position-absolute w-100 h-100" style="object-fit: cover; left: 0; top: 0;" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none'); this.nextElementSibling.classList.add('d-flex');">
+                                                <span class="text-white font-weight-bold d-none align-items-center justify-content-center position-absolute w-100 h-100" style="font-size: 1.1rem; left: 0; top: 0;">{{ $navInitials }}</span>
+                                            @else
+                                                <span class="text-white font-weight-bold" style="font-size: 1.1rem;">{{ $navInitials }}</span>
+                                            @endif
+                                        </span>
+                                        <div class="min-w-0">
+                                            <div class="font-weight-bold text-dark text-truncate">{{ $navDisplayName }}</div>
+                                            @if(!empty($navUser->email))
+                                                <div class="small text-muted text-truncate">{{ $navUser->email }}</div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a class="dropdown-item font-12 py-2" href="{{ url('hr/setting') }}"><i class="fas fa-cog mr-2 text-muted"></i>Setting</a>
+
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item font-12 py-2 text-danger" href="{{ url('logout') }}"><i class="fas fa-sign-out-alt mr-2"></i>Log Out</a>
                             </div>
                         </li>
 

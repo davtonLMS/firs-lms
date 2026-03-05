@@ -91,7 +91,7 @@ class SfDashboardController extends Controller
 
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
-            return view('staff.dashboard.staff_dashboard')->with($this->data);
+            return view('staff.dashboard.staff_dashboard')->with($this->data); 
         } catch (\Exception $e){
             throw new PageException($e);
         }

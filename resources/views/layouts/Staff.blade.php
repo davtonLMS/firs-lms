@@ -117,23 +117,50 @@
             background-color: #20A35433 !important;
             padding: 5px;
         }
+
+        .staff-nav-avatar {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            width: 36px;
+            height: 36px;
+            max-width: 36px;
+            max-height: 36px;
+        }
+        .staff-dropdown-avatar {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            max-width: 48px;
+            flex-shrink: 0;
+        }
+        .top_nav .top_nav-strip {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            max-height: 120px;
+            object-fit: cover;
+            pointer-events: none;
+        }
     </style>
 </head>
 
 <body class="dashboard-body">
-    <!-- 2. AddChat widget  this is kust-->    
+    <!-- 2. AddChat widget  this is kust-->
     <div id="addchat_app"
         data-baseurl="<?= url('') ?>"
         data-csrfname="<?= 'X-CSRF-Token' ?>"
         data-csrftoken="<?= csrf_token() ?>"></div>
 
     <div class="top_nav">
-        <img src="{{ asset('hr/img/top_strip.jpg') }}" class="img-fluid position-absolute" />
+        <img src="{{ asset('hr/img/top_strip.jpg') }}" class="top_nav-strip" alt="" onerror="this.style.display='none'">
         <div class="container-fluid dashboard_nav p-0" style="background-color: {{ $company->color ?? '' }};">
             <nav class="navbar navbar-expand-lg navbar-dark p-5 p-lg-0">
                 <div class="logo-wrapper mx-auto text-center align-items-center d-flex">
                     <a class="navbar-brand px-4 mx-auto" href="#">
-                        <img src="{{ asset( $company->logo ?? '' ) }}" class="mw-100" alt="FIRS logo">
+                        @if(!empty($company->logo))
+                        <img src="{{ asset($company->logo) }}" class="mw-100" alt="Logo" onerror="this.style.display='none'">
+                        @endif
                     </a>
                 </div>
                 <button class="navbar-toggler" type="button" aria-expanded="false" aria-label="Toggle navigation" style="right: 15px; position: absolute;">
@@ -153,18 +180,60 @@
                             <span>Dark Mode</span>
                         </div>
                         @endif
+                        @php
+                            $navUser = Auth::user();
+                            $navHasImage = $navUser->image && is_file(public_path($navUser->image));
+                            $navAvatarUrl = $navHasImage ? asset($navUser->image) : null;
+                            $navDisplayName = trim($navUser->firstname . ' ' . $navUser->lastname) ?: ($navUser->email ?? 'User');
+                            $navInitials = '';
+                            if (trim($navUser->firstname ?? '') && trim($navUser->lastname ?? '')) {
+                                $navInitials = strtoupper(mb_substr($navUser->firstname, 0, 1) . mb_substr($navUser->lastname, 0, 1));
+                            } elseif (!empty($navUser->email)) {
+                                $navInitials = strtoupper(mb_substr($navUser->email, 0, 2));
+                            } else {
+                                $navInitials = '?';
+                            }
+                        @endphp
                         <li class="nav-item dropdown pr-md-4 pl-2" style="z-index: 9999999">
-                            <a class="nav-link text-white dropdown-toggle" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                {{ Auth::user()->firstname.' '.Auth::user()->lastname }}
+                            <a class="nav-link text-white dropdown-toggle d-flex align-items-center py-2" href="#" id="userMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="staff-nav-avatar rounded-circle d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0">
+                                    @if($navAvatarUrl)
+                                        <img src="{{ $navAvatarUrl }}" alt="" class="rounded-circle " style="object-fit: cover; position: absolute; width: 36px; height: 36px;" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none'); this.nextElementSibling.classList.add('d-flex');">
+                                        <span class="text-white font-weight-bold d-none align-items-center justify-content-center w-100 h-100" style="font-size: 0.85rem;">{{ $navInitials }}</span>
+                                    @else
+                                        <span class="text-white font-weight-bold" style="font-size: 0.85rem;">{{ $navInitials }}</span>
+                                    @endif
+                                </span>
+                                <span class="ml-2 d-none d-md-inline">{{ $navDisplayName }}</span>
                             </a>
 
-                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userMenu">
-                                <a class="dropdown-item font-12" href="{{ url('logout') }}">Log Out</a>
-                                <a class="dropdown-item font-12" href="#" onclick="startFCM()">Allow notification</a>
+                            <div class="dropdown-menu dropdown-menu-right shadow border-0" aria-labelledby="userMenu" style="min-width: 240px;">
+                                <div class="dropdown-header py-3 border-bottom bg-light">
+                                    <div class="d-flex align-items-center">
+                                        <span class="staff-dropdown-avatar rounded-circle d-flex align-items-center justify-content-center overflow-hidden mr-3 position-relative">
+                                            @if($navAvatarUrl)
+                                                <img src="{{ $navAvatarUrl }}" alt="" class="rounded-circle position-absolute w-100 h-100" style="object-fit: cover; left: 0; top: 0;" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('d-none'); this.nextElementSibling.classList.add('d-flex');">
+                                                <span class="text-white font-weight-bold d-none align-items-center justify-content-center position-absolute w-100 h-100" style="font-size: 1.1rem; left: 0; top: 0;">{{ $navInitials }}</span>
+                                            @else
+                                                <span class="text-white font-weight-bold" style="font-size: 1.1rem;">{{ $navInitials }}</span>
+                                            @endif
+                                        </span>
+                                        <div class="min-w-0">
+                                            <div class="font-weight-bold text-dark text-truncate">{{ $navDisplayName }}</div>
+                                            @if(!empty($navUser->email))
+                                                <div class="small text-muted text-truncate">{{ $navUser->email }}</div>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                                <a class="dropdown-item font-12 py-2" href="{{ url('sf/profile') }}"><i class="fas fa-user mr-2 text-muted"></i>Profile</a>
+                                <a class="dropdown-item font-12 py-2" href="{{ url('sf/setting') }}"><i class="fas fa-cog mr-2 text-muted"></i>Setting</a>
+                                <!-- <a class="dropdown-item font-12 py-2" href="#" onclick="startFCM(); return false;"><i class="fas fa-bell mr-2 text-muted"></i>Allow notification</a> -->
                                 @if(Auth::user()->sub_admin == '1')
-                                <a class="dropdown-item font-12" href="{{ url('hr/dashboard') }}">Switch To Sub Admin</a>
+                                <a class="dropdown-item font-12 py-2" href="{{ url('hr/dashboard') }}"><i class="fas fa-users-cog mr-2 text-muted"></i>Switch To Sub Admin</a>
                                 @endif
-                                <a class="dropdown-item font-12" href="{{ url('sf/setting') }}">Setting</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item font-12 py-2 text-danger" href="{{ url('logout') }}"><i class="fas fa-sign-out-alt mr-2"></i>Log Out</a>
                             </div>
                         </li>
 
@@ -259,7 +328,7 @@
                 window.addEventListener(event, resetTimer);
             });
 
-            // Start the timer initially 
+            // Start the timer initially
             resetTimer();
         })();
     </script>
@@ -278,7 +347,7 @@
             window.location = "{{ url('/sf/changepassword') }}";
         });
     </script>
-    @endif --> 
+    @endif -->
 
     <script>
         function initTheme() {

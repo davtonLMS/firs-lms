@@ -9,6 +9,7 @@ class NRSSSOService
 {
     protected $config;
     protected $baseUrl;
+    protected $baseUrl_IP;
     protected $apiKey;
     protected $clientId;
     protected $clientSecret;
@@ -17,6 +18,7 @@ class NRSSSOService
         $this->config = config('nrs_sso');
         // Ensure base URL doesn't have trailing slash
         $this->baseUrl = rtrim($this->config['base_url'] ?? '', '/');
+        $this->baseUrl_IP = rtrim($this->config['base_url_ip'] ?? '', '/');
         $this->apiKey = $this->config['api_key'] ?? '';
         $this->clientId = $this->config['client_id'] ?? '';
         $this->clientSecret = $this->config['client_secret'] ?? '';
@@ -146,6 +148,83 @@ class NRSSSOService
             if (!empty($accessToken)) {
                 $headers['Authorization'] = 'Bearer ' . $accessToken;
             }
+
+            $response = Http::withHeaders($headers)->get($completeUrl);
+
+            if ($response->successful()) {
+                $userData = $response->json();
+
+                Log::info('NRS SSO UserInfo Success', [
+                    'email' => $email,
+                    'has_data' => !empty($userData),
+                ]);
+
+                return [
+                    'success' => true,
+                    'data' => $userData,
+                ];
+            } else {
+                $errorBody = $response->body();
+                $errorJson = $response->json();
+
+                Log::error('NRS SSO FAILED - URL: ' . $completeUrl . ' | Status: ' . $response->status() . ' | Error: ' . $errorBody);
+
+                return [
+                    'success' => false,
+                    'error' => 'UserInfo request failed: ' . $errorBody,
+                    'error_details' => $errorJson,
+                    'status_code' => $response->status(),
+                ];
+            }
+        } catch (\Exception $e) {
+            Log::error('NRS SSO UserInfo Exception', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'email' => $email,
+            ]);
+
+            return [
+                'success' => false,
+                'error' => 'UserInfo request exception: ' . $e->getMessage(),
+            ];
+        }
+    }
+
+    public function getUserInfoNEW(
+        string $email,
+        bool $includeLineManager = false,
+        bool $includeDirectReports = false
+    ): array {
+        try {
+            // Normalize email to uppercase as NRS API appears to be case-sensitive
+            $normalizedEmail = strtoupper(trim($email));
+
+            if (empty($normalizedEmail)) {
+                Log::error('NRS SSO getUserInfo: Empty email provided');
+                return [
+                    'success' => false,
+                    'error' => 'Email is required',
+                ];
+            }
+
+            // Use static endpoint as provided by NRS API
+            $endpoint = '/v1/services/sso-user-lookup';
+            $fullUrl = $this->baseUrl_IP . $endpoint;
+
+            // Build URL exactly as Postman: email=MUHAMMAD.LAWAL@NRS.GOV.NG&includeLineManager=true&includeDirectReports=true
+            // Always include both parameters as true to match Postman
+            $completeUrl = $fullUrl . '?email=' . $normalizedEmail . '&includeLineManager=true&includeDirectReports=true';
+
+            // Log only the URL
+            Log::info('NRS SSO URL: ' . $completeUrl);
+
+            $headers = [
+                // 'X-Api-Key' => trim($this->apiKey),
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+            ];
+
+
 
             $response = Http::withHeaders($headers)->get($completeUrl);
 
@@ -330,6 +409,56 @@ class NRSSSOService
                 'success' => true,
                 'data' => $userInfoResult['data'],
                 'access_token' => $accessToken,
+            ];
+        } catch (\Exception $e) {
+            Log::error('NRS SSO AutoFetch Exception', [
+                'message' => $e->getMessage(),
+                'trace' => $e->getTraceAsString(),
+                'email' => $email,
+            ]);
+
+            return [
+                'success' => false,
+                'error' => 'AutoFetch exception: ' . $e->getMessage(),
+            ];
+        }
+    }
+
+    public function autoFetchUserInfoNew(
+        string $email,
+        bool $includeLineManager = false,
+        bool $includeDirectReports = false
+    ): array {
+        try {
+
+
+            // Step 2: Fetch user info using the access token
+            $userInfoResult = $this->getUserInfoNew(
+                $email,
+                $includeLineManager,
+                $includeDirectReports
+            );
+
+            if (!$userInfoResult['success']) {
+                Log::error('NRS SSO AutoFetch: UserInfo fetch failed', [
+                    'email' => $email,
+                    'error' => $userInfoResult['error'] ?? 'Unknown error',
+                ]);
+
+                return [
+                    'success' => false,
+                    'error' => 'Failed to fetch user info: ' . ($userInfoResult['error'] ?? 'Unknown error'),
+                ];
+            }
+
+            Log::info('NRS SSO AutoFetch: Success', [
+                'email' => $email,
+                'has_user_data' => !empty($userInfoResult['data']),
+            ]);
+
+            return [
+                'success' => true,
+                'data' => $userInfoResult['data'],
             ];
         } catch (\Exception $e) {
             Log::error('NRS SSO AutoFetch Exception', [

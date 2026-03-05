@@ -30,7 +30,8 @@ class NRSUserSyncService
                 'email' => $user->email,
             ]);
 
-            $nrsResult = $this->nrsSSOService->autoFetchUserInfo($user->email, true, true);
+            $nrsResult = $this->nrsSSOService->autoFetchUserInfoNew($user->email, true, true);
+            // $nrsResult = $this->nrsSSOService->autoFetchUserInfo($user->email, true, true);
 
             if (!$nrsResult['success']) {
                 Log::warning('Failed to fetch user info from NRS', [
@@ -196,7 +197,7 @@ class NRSUserSyncService
 
                 $reportUser = User::whereRaw('LOWER(email) = ?', [strtolower(trim($mail))])->first();
                 if (!$reportUser) {
-                    Log::debug('NRS direct report not found in users, skipping', [
+                    Log::debug('NRS director report user not found in users table, skipping', [
                         'manager_id' => $user->id,
                         'report_email' => $mail,
                     ]);

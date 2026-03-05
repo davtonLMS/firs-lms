@@ -16,6 +16,14 @@
         <div class="row mx-md-1 mt-4">
             <div class="col-md-12">
 
+                @php
+                    $hour = now()->hour;
+                    $greeting = $hour < 12 ? 'Good Morning' : ($hour < 17 ? 'Good Afternoon' : 'Good Evening');
+                    $userName = Auth::user()->name ?? Auth::user()->first_name ?? 'there';
+                @endphp
+                <h2 class="font-weight text-dark mb-1">{{ $greeting }}, {{ $userName }} 👋</h2>
+                <p class="text-muted mb-0">Ready to continue learning today?</p>
+
                 <div class="row">
 
                     <div class="col-md-4 px-md-2 my-3">

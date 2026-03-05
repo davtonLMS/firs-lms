@@ -267,40 +267,40 @@ class DataController extends Controller
             $nrsSSOService = new NRSSSOService();
 
             // Test 1: Test login/authentication
-            Log::info('Testing NRS SSO Login...');
-            $loginResult = $nrsSSOService->login();
+            // Log::info('Testing NRS SSO Login...');
+            // $loginResult = $nrsSSOService->login();
 
-            if (!$loginResult['success']) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'NRS SSO Authentication failed',
-                    'error' => $loginResult['error'] ?? 'Unknown error',
-                    'login_result' => $loginResult,
-                ], 500);
-            }
+            // if (!$loginResult['success']) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'NRS SSO Authentication failed',
+            //         'error' => $loginResult['error'] ?? 'Unknown error',
+            //         'login_result' => $loginResult,
+            //     ], 500);
+            // }
 
-            $accessToken = $loginResult['data']['accessToken'] ?? null;
+            // $accessToken = $loginResult['data']['accessToken'] ?? null;
 
-            if (!$accessToken) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'No access token received',
-                    'login_result' => $loginResult,
-                ], 500);
-            }
+            // if (!$accessToken) {
+            //     return response()->json([
+            //         'success' => false,
+            //         'message' => 'No access token received',
+            //         'login_result' => $loginResult,
+            //     ], 500);
+            // }
 
             // Test 2: Test getUserInfo with access token
-            Log::info('Testing NRS SSO getUserInfo...');
-            $userInfoResult = $nrsSSOService->getUserInfo(
-                $accessToken,
-                $email,
-                $includeLineManager,
-                $includeDirectReports
-            );
+            // Log::info('Testing NRS SSO getUserInfo...');
+            // $userInfoResult = $nrsSSOService->getUserInfoNEW(
+            //     // $accessToken,
+            //     $email,
+            //     $includeLineManager,
+            //     $includeDirectReports
+            // );
 
             // Test 3: Test autoFetchUserInfo (automatic flow)
-            Log::info('Testing NRS SSO autoFetchUserInfo...');
-            $autoFetchResult = $nrsSSOService->autoFetchUserInfo(
+            Log::info('Testing NRS SSO autoFetchUserInfo ew...');
+            $autoFetchResult = $nrsSSOService->autoFetchUserInfoNew(
                 $email,
                 $includeLineManager,
                 $includeDirectReports
@@ -311,22 +311,22 @@ class DataController extends Controller
                 'success' => true,
                 'message' => 'NRS SSO Test completed',
                 'test_results' => [
-                    'authentication' => [
-                        'success' => $loginResult['success'],
-                        'has_access_token' => !empty($accessToken),
-                        'access_token_preview' => $accessToken ? substr($accessToken, 0, 20) . '...' : null,
-                        'data' => [
-                            'status' => $loginResult['data']['status'] ?? null,
-                            'message' => $loginResult['data']['message'] ?? null,
-                        ],
-                    ],
-                    'getUserInfo_with_token' => [
-                        'success' => $userInfoResult['success'],
-                        'has_data' => !empty($userInfoResult['data']),
-                        'data' => $userInfoResult['data'] ?? null,
-                        'error' => $userInfoResult['error'] ?? null,
-                        'status_code' => $userInfoResult['status_code'] ?? null,
-                    ],
+                    // 'authentication' => [
+                    //     'success' => $loginResult['success'],
+                    //     'has_access_token' => !empty($accessToken),
+                    //     'access_token_preview' => $accessToken ? substr($accessToken, 0, 20) . '...' : null,
+                    //     'data' => [
+                    //         'status' => $loginResult['data']['status'] ?? null,
+                    //         'message' => $loginResult['data']['message'] ?? null,
+                    //     ],
+                    // ],
+                    // 'getUserInfo_with_token' => [
+                    //     'success' => $userInfoResult['success'],
+                    //     'has_data' => !empty($userInfoResult['data']),
+                    //     'data' => $userInfoResult['data'] ?? null,
+                    //     'error' => $userInfoResult['error'] ?? null,
+                    //     'status_code' => $userInfoResult['status_code'] ?? null,
+                    // ],
                     'autoFetchUserInfo' => [
                         'success' => $autoFetchResult['success'],
                         'has_data' => !empty($autoFetchResult['data']),

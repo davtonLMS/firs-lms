@@ -44,7 +44,7 @@ class HrDashboardController extends Controller
             $this->data['course_count'] = Course_company::where('company_id',$company->id)->has('course')->count();
             $this->data['department_count'] = Department::where('company_id',$company->id)->count();
 
-            return view('hr.dashboard.hrdashboard')->with($this->data);
+            return view('hr.dashboard.hrdashboard')->with($this->data); 
         } catch (\Exception $e){
             throw new PageException($e);
         }
