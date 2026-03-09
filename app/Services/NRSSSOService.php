@@ -34,6 +34,13 @@ class NRSSSOService
     public function login(): array
     {
         try {
+            if (!$this->isAbsoluteUrl($this->baseUrl)) {
+                Log::error('NRS SSO: base_url is missing or not absolute. Set NRS_SSO_BASE_URL in .env (e.g. https://gateway.nrs.gov.ng).');
+                return [
+                    'success' => false,
+                    'error' => 'NRS SSO base URL not configured. Set NRS_SSO_BASE_URL in .env to a full URL (e.g. https://gateway.nrs.gov.ng).',
+                ];
+            }
             $response = Http::withHeaders([
                 'X-API-Key' => $this->apiKey,
                 'Content-Type' => 'application/json',
@@ -190,12 +197,23 @@ class NRSSSOService
         }
     }
 
+    /**
+     * Fetch user info from NRS using internal IP (no login). Use when app and NRS are on same network.
+     * Requires NRS_SSO_BASE_URL_IP in .env (e.g. http://10.2.0.128:8089).
+     */
     public function getUserInfoNEW(
         string $email,
         bool $includeLineManager = false,
         bool $includeDirectReports = false
     ): array {
         try {
+            if (!$this->isAbsoluteUrl($this->baseUrl_IP)) {
+                Log::error('NRS SSO: base_url_ip is missing or not absolute. Set NRS_SSO_BASE_URL_IP in .env for direct (no-login) access, e.g. http://10.2.0.128:8089');
+                return [
+                    'success' => false,
+                    'error' => 'NRS SSO base URL (IP) not configured. Set NRS_SSO_BASE_URL_IP in .env to the full internal API URL (e.g. http://10.2.0.128:8089).',
+                ];
+            }
             // Normalize email to uppercase as NRS API appears to be case-sensitive
             $normalizedEmail = strtoupper(trim($email));
 
@@ -424,16 +442,18 @@ class NRSSSOService
         }
     }
 
+    /**
+     * Fetch user info directly from NRS (no login). Use when app and NRS API are on same network.
+     * Uses NRS_SSO_BASE_URL_IP; ensure it is set in .env on the server.
+     */
     public function autoFetchUserInfoNew(
         string $email,
         bool $includeLineManager = false,
         bool $includeDirectReports = false
     ): array {
         try {
-
-
-            // Step 2: Fetch user info using the access token
-            $userInfoResult = $this->getUserInfoNew(
+            // Direct call to user lookup (uses base_url_ip; no auth/login)
+            $userInfoResult = $this->getUserInfoNEW(
                 $email,
                 $includeLineManager,
                 $includeDirectReports
@@ -529,5 +549,14 @@ class NRSSSOService
                 'error' => 'Token refresh exception: ' . $e->getMessage(),
             ];
         }
+    }
+
+    /**
+     * Ensure we never request a relative URL (avoids "Could not resolve host: api" when base URL is missing).
+     */
+    protected function isAbsoluteUrl(string $url): bool
+    {
+        $url = trim($url);
+        return $url !== '' && (str_starts_with($url, 'http://') || str_starts_with($url, 'https://'));
     }
 }

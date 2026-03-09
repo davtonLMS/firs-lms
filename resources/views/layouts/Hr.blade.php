@@ -189,7 +189,7 @@ $value = Cache::get('your_cache_key');
 
                                 <a class="dropdown-item font-12 py-2" href="{{ url('hr/setting') }}"><i class="fas fa-cog mr-2 text-muted"></i>Setting</a>
 
-                                <div class="dropdown-divider"></div>
+                                <!-- <div class="dropdown-divider"></div> -->
                                 <a class="dropdown-item font-12 py-2 text-danger" href="{{ url('logout') }}"><i class="fas fa-sign-out-alt mr-2"></i>Log Out</a>
                             </div>
                         </li>
