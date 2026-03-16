@@ -118,7 +118,7 @@
                                                 <th class="text-dark select-filter">Staff ID</th>
                                                 <th class="text-dark select-filter">Job Title</th>
                                                 <th class="text-dark select-filter">Office</th>
-                                                <th class="text-dark select-filter">Status</th>
+                                                <!-- <th class="text-dark select-filter">Status</th> -->
                                                 <th class="text-dark">Registered On</th>
                                                 <th class="text-dark" style="min-width: 100px">ACTION</th>
                                             </tr>
@@ -150,12 +150,12 @@
                                                     {{ $sta->department->name }}
                                                     @endif
                                                 </td>
-                                                <td class="text-dark">
+                                                <!-- <td class="text-dark">
                                                     @if(is_object($sta->status))
                                                     {{ $sta->status->name }}
                                                     @endif
 
-                                                </td>
+                                                </td> -->
                                                 <td class="text-dark">{{ date('Y-m-d', strtotime($sta->created_at)) }}</td>
                                                 <td class="text-dark" style="min-width: 100px">
                                                     {{-- <a href="#" class="btn btn-outline--green py-1 font-11 bg-transparent d-none d-lg-inline" data-toggle="modal" data-target="#edit-single-staff">View Detail</a>--}}
