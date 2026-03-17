@@ -161,10 +161,10 @@ class NRSSSOService
             if ($response->successful()) {
                 $userData = $response->json();
 
-                Log::info('NRS SSO UserInfo Success', [
-                    'email' => $email,
-                    'has_data' => !empty($userData),
-                ]);
+                // Log::info('NRS SSO UserInfo Success', [
+                //     'email' => $email,
+                //     'has_data' => !empty($userData),
+                // ]);
 
                 return [
                     'success' => true,

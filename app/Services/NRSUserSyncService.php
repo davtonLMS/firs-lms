@@ -52,20 +52,20 @@ class NRSUserSyncService
                 return;
             }
 
-            Log::info('NRS Data Received', [
-                'nrs_data' => $nrsData,
-            ]);
+            // Log::info('NRS Data Received', [
+            //     'nrs_data' => $nrsData,
+            // ]);
 
             $updateData = $this->buildUpdateDataFromNRS($nrsData, $user);
 
             if (!empty($updateData)) {
                 $user->update($updateData);
 
-                Log::info('User updated from NRS successfully', [
-                    'user_id' => $user->id,
-                    'email' => $user->email,
-                    'updated_fields' => array_keys($updateData),
-                ]);
+                // Log::info('User updated from NRS successfully', [
+                //     'user_id' => $user->id,
+                //     'email' => $user->email,
+                //     'updated_fields' => array_keys($updateData),
+                // ]);
             } else {
                 Log::info('No user data to update from NRS', [
                     'user_id' => $user->id,
